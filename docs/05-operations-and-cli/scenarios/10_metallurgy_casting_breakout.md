@@ -1,58 +1,80 @@
-# Scenario 10: Continuous Metallurgy Caster Mold Phase-Plane Breakout Guard
-
-* **Catalog Slug:** `10_metallurgy_casting_breakout`
-* **Sector / Domain:** ICS / Heavy Industry & Steel/Metallurgy Smelting
-* **Primary Cartridge:** `ics-guard` (`aryo ics`)
-* **Subnet & Topology:** Isolated SSFS bridge subnet (9 containers: `matrix-nexus`, 3 Sentinel caster guards, 3 mold thermocouple & withdrawal-roll PLC simulators, 1 apparatus generator)
-
----
+# Scenario 10: `10_metallurgy_casting_breakout` — Continuous Metallurgy Caster Mold Phase-Plane
 
 ## 1. Operational Overview & Threat Model
-Models a continuous steel casting mill where copper mold thermocouple arrays and molten-metal withdrawal speed drives are synchronized via Modbus TCP to prevent catastrophic liquid-steel mold breakouts.
+This digital twin models a **continuous steel/metallurgy slab caster** with high-temperature mold thermocouple matrices and hydraulic strand withdrawal drives (`Modbus TCP :502`). It prevents catastrophic **molten-metal mold breakouts** induced by adversarial strand-speed acceleration or cooling-water spray valve tampering via phase-plane thermal ODE monitoring and Nagumo CBF enforcement.
 
-* **Threat Vector:** Adversaries manipulating caster withdrawal speeds or falsifying mold thermocouple profiles to cause shell tearing and molten-steel breakout onto the foundry floor.
-* **Defense Invariant:** Nagumo CBF thermal phase-plane invariance paired with deterministic PLC write-lock enforcement.
+* **Domain Cartridge:** `ics-guard` (`aryo-ics`, Thermal Phase-Plane ODE + Nagumo CBF)
+* **Ingress Core:** Bus A (`AF_XDP` Modbus TCP `:502`)
+* **Isolated Twin Subnet:** `10.240.110.0/24`
+* **Catalog Location:** `~/.sentinel/scenarios/catalog/10_metallurgy_casting_breakout/scenario.yaml`
 
 ---
 
-## 2. Provision & Launch Commands (`UP`)
+## 2. Architecture Schematic
+
+```mermaid
+flowchart LR
+    subgraph SUBNET["Isolated Metallurgy Caster Twin Subnet: 10.240.110.0/24"]
+        APP["matrix-apparatus-10_metallurgy_casting_breakout<br/>(Caster Modbus PCAP + Breakout Tamper :18210)"]
+        D1["matrix-device-01<br/>(Mold-Thermocouple-PLC :15701->502)"]
+        D2["matrix-device-02<br/>(Strand-Drive-PLC :15702->502)"]
+        D3["matrix-device-03<br/>(Spray-Cooling-PLC :15703->502)"]
+
+        E1["matrix-edge-01<br/>Mold-Guard-01 + ics_guard.so"]
+        E2["matrix-edge-02<br/>Strand-Guard-02 + Nagumo CBF"]
+        E3["matrix-edge-03<br/>Cooling-Guard-03"]
+
+        NEX["matrix-nexus (10.240.110.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+    end
+
+    APP -->|Strand Overspeed & Spray Kill| E1 & E2 & E3
+    E1 <--> D1
+    E2 <--> D2
+    E3 <--> D3
+    E1 & E2 & E3 -->|Breakout Alerts :50051| NEX
+```
+
+---
+
+## 3. Lifecycle Commands (Provision, Up, Status & Down)
+
+### Provision & Launch
 ```bash
-aryo scenario provision 10_metallurgy_casting_breakout
+aryo scenario provision 10_metallurgy_casting_breakout --up
+# Or launch directly:
 aryo scenario up 10_metallurgy_casting_breakout
 ```
 
----
-
-## 3. Display Live Containers & Telemetry Results
+### Inspect Live Status & Telemetry
 ```bash
 aryo matrix scenario status --name 10_metallurgy_casting_breakout
 curl -s http://localhost:9443/api/v1/fleet/nodes | jq .
-docker logs --tail 30 matrix-edge-01-10_metallurgy_casting_breakout
 ```
 
----
-
-## 4. Test, Audit Attacks & Generate Compliance Reports
-```bash
-# 1. Verify thermal CBF invariance & Modbus write-lock
-aryo ics bench
-aryo ics verify-cbf
-aryo ics verify-modbus
-
-# 2. Execute HIL thermal phase-plane & CBF reachability audits
-aryo lab cbf
-aryo lab hil --duration 30
-
-# 3. Export compliance reports
-nexus-ctl report cmmc
-aryo report scada
-aryo report nis2
-```
-
----
-
-## 5. Teardown Commands (`DOWN`)
+### Dismantle (Down)
 ```bash
 aryo scenario down 10_metallurgy_casting_breakout
-aryo matrix scenario status --name 10_metallurgy_casting_breakout
+```
+
+---
+
+## 4. Attack Testing, Audits & Compliance Reporting
+
+### Thermal Breakout & Modbus Audits
+```bash
+# 1. Verify Modbus write-lock and Nagumo CBF thermal safety barrier
+aryo ics verify-modbus
+aryo ics verify-cbf
+
+# 2. Run HIL thermal phase-plane & mold sensor audits
+aryo lab hil --duration 30
+aryo sensor list --search mold --limit 5
+```
+
+### Compliance Reports & Production Blueprint
+```bash
+nexus-ctl report cmmc
+nexus-ctl report scada
+sentinel-ctl blueprint from-scenario 10_metallurgy_casting_breakout \
+  --site SteelMill-Caster-10 --interface ens160 --af-xdp ZEROCOPY
 ```

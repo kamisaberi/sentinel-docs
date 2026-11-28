@@ -1,58 +1,83 @@
-# Scenario 07: Offshore Subsea BOP Hydraulic Shear-Ram Pressure Sentinel
-
-* **Catalog Slug:** `07_offshore_bop_hydraulic_sentinel`
-* **Sector / Domain:** ICS / Offshore Oil & Gas / Subsea Wellhead Control
-* **Primary Cartridge:** `ics-guard` (`aryo ics`)
-* **Subnet & Topology:** Isolated SSFS bridge subnet (9 containers: `matrix-nexus`, 3 Sentinel subsea MUX guards, 3 BOP hydraulic accumulator & annular pressure controllers, 1 apparatus generator)
-
----
+# Scenario 07: `07_offshore_bop_hydraulic_sentinel` — Subsea BOP Hydraulic Shear-Ram Pressure Sentinel
 
 ## 1. Operational Overview & Threat Model
-Models an offshore drilling platform's Blowout Preventer (BOP) hydraulic control pod, monitoring accumulator pressure, Annular Pressure Buildup (APB, sensor `#256`–`#260`), and blind shear-ram actuation commands over subsea MUX umbilical links.
+This digital twin models an **offshore deepwater Blowout Preventer (BOP) hydraulic control pod** connected via subsea MUX umbilical and Modbus TCP pressure/accumulator controllers. It defends against **Annular Pressure Buildup (APB) spoofing** and unauthorized blind-shear-ram actuation commands that could compromise wellhead integrity or trigger catastrophic subsea blowouts.
 
-* **Threat Vector:** Unauthorized hydraulic bleed commands or spoofed annular pressure telemetry intended to prevent emergency shear-ram closure during a kick event.
-* **Defense Invariant:** Sub-120 ns deterministic actuator gating, fluid-shock ODE verification, and physical air-gap latch enforcement.
+* **Domain Cartridge:** `ics-guard` (`aryo-ics`, `< 15 ns` deterministic gate + Fluid-Shock ODE)
+* **Ingress Core:** Bus A (`AF_XDP` Modbus TCP `:502`)
+* **Isolated Twin Subnet:** `10.240.107.0/24`
+* **Catalog Location:** `~/.sentinel/scenarios/catalog/07_offshore_bop_hydraulic_sentinel/scenario.yaml`
 
 ---
 
-## 2. Provision & Launch Commands (`UP`)
+## 2. Architecture Schematic
+
+```mermaid
+flowchart LR
+    subgraph SUBNET["Isolated Subsea BOP Twin Subnet: 10.240.107.0/24"]
+        APP["matrix-apparatus-07_offshore_bop_hydraulic_sentinel<br/>(MUX Umbilical Traffic & Shear-Ram Override :18207)"]
+        D1["matrix-device-01<br/>(Yellow-Pod-BOP :15701->502)"]
+        D2["matrix-device-02<br/>(Blue-Pod-BOP :15702->502)"]
+        D3["matrix-device-03<br/>(Accumulator-Bank :15703->502)"]
+
+        E1["matrix-edge-01<br/>BOP-Sentinel-01 + ics_guard.so"]
+        E2["matrix-edge-02<br/>APB-Guard-02 + Fluid ODE"]
+        E3["matrix-edge-03<br/>ShearRam-Interlock-03"]
+
+        NEX["matrix-nexus (10.240.107.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+    end
+
+    APP -->|Unauthorized Shear-Ram & APB Spoof| E1 & E2 & E3
+    E1 <--> D1
+    E2 <--> D2
+    E3 <--> D3
+    E1 & E2 & E3 -->|Subsea Telemetry :50051| NEX
+```
+
+---
+
+## 3. Lifecycle Commands (Provision, Up, Status & Down)
+
+### Provision & Launch
 ```bash
-aryo scenario provision 07_offshore_bop_hydraulic_sentinel
+aryo scenario provision 07_offshore_bop_hydraulic_sentinel --up
+# Or launch directly:
 aryo scenario up 07_offshore_bop_hydraulic_sentinel
 ```
 
----
-
-## 3. Display Live Containers & Telemetry Results
+### Inspect Live Status & Telemetry
 ```bash
 aryo matrix scenario status --name 07_offshore_bop_hydraulic_sentinel
 curl -s http://localhost:9443/api/v1/fleet/nodes | jq .
-docker logs --tail 30 matrix-edge-01-07_offshore_bop_hydraulic_sentinel
+```
+
+### Dismantle (Down)
+```bash
+aryo scenario down 07_offshore_bop_hydraulic_sentinel
 ```
 
 ---
 
-## 4. Test, Audit Attacks & Generate Compliance Reports
+## 4. Attack Testing, Audits & Compliance Reporting
+
+### Subsea Fluid-Shock & Interlock Audits
 ```bash
-# 1. Verify Modbus/hydraulic write-lock & air-gap latch
-aryo ics bench
+# 1. Verify Modbus write-lock & actuator air-gap latch
 aryo ics verify-modbus
 aryo ics airgap-status
 
-# 2. Execute subsea APB fluid-shock & marine-subsea audits
+# 2. Run Subsea APB (#256-#260) & Marine-Subsea scientific audits
 aryo lab fluid-shock
 aryo lab marine-subsea
 
-# 3. Export compliance reports
-nexus-ctl report cmmc
-aryo report scada
-aryo report nis2
+# 3. Inspect subsea APB pressure sensor (#054) in 570-sensor catalog
+aryo sensor inspect s054
 ```
 
----
-
-## 5. Teardown Commands (`DOWN`)
+### Compliance Reports & Production Blueprint
 ```bash
-aryo scenario down 07_offshore_bop_hydraulic_sentinel
-aryo matrix scenario status --name 07_offshore_bop_hydraulic_sentinel
+nexus-ctl report cmmc
+nexus-ctl report scada
+sentinel-ctl blueprint from-scenario 07_offshore_bop_hydraulic_sentinel \
+  --site Offshore-Rig-BOP-01 --interface ens160 --af-xdp ZEROCOPY
 ```
