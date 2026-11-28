@@ -1,59 +1,82 @@
-# Scenario 02: IEEE C37.118 Synchrophasor Grid Frequency & ROCOF Cascade Guard
-
-* **Catalog Slug:** `02_synchrophasor_grid_stability`
-* **Sector / Domain:** ICS / Energy / Wide-Area Transmission Grids
-* **Primary Cartridge:** `ics-guard` (`aryo ics`)
-* **Subnet & Topology:** Isolated SSFS bridge subnet (9 containers: `matrix-nexus`, 3 Sentinel PMU guards, 3 Phasor Measurement Unit device simulators, 1 apparatus generator)
-
----
+# Scenario 02: `02_synchrophasor_grid_stability` — IEEE C37.118 PMU Frequency & ROCOF Cascade Guard
 
 ## 1. Operational Overview & Threat Model
-Models a wide-area transmission grid monitored by **IEEE C37.118 synchrophasors (PMUs)** streaming GPS-synchronized phase angle, frequency (50/60 Hz), and Rate of Change of Frequency (ROCOF) telemetry.
+This digital twin models a wide-area **IEEE C37.118 Synchrophasor Measurement Unit (PMU)** grid monitoring corridor. It detects and mitigates GPS-spoofed phase-angle manipulation, harmonic Total Harmonic Distortion (THD) injection, and Rate-of-Change-of-Frequency (ROCOF) false data injection attacks (FDIA) engineered to trigger cascading regional load-shedding blackouts.
 
-* **Threat Vector:** False Data Injection Attacks (FDIA), GPS time-spoofing phase shifts, and harmonic distortion (THD) injections crafted to deceive Automatic Generation Control (AGC) into triggering under-frequency load shedding (UFLS) blackouts.
-* **Defense Invariant:** Deterministic sub-120 ns PMU frame verification paired with cross-modal swing-equation physics and harmonic stability validation.
+* **Domain Cartridge:** `ics-guard` (`aryo-ics`, `< 15 ns` deterministic gate)
+* **Ingress Core:** Bus A (`AF_PACKET` + PTP `SO_TIMESTAMPING` precision synchronization)
+* **Isolated Twin Subnet:** `10.240.102.0/24`
+* **Catalog Location:** `~/.sentinel/scenarios/catalog/02_synchrophasor_grid_stability/scenario.yaml`
 
 ---
 
-## 2. Provision & Launch Commands (`UP`)
+## 2. Architecture Schematic
+
+```mermaid
+flowchart LR
+    subgraph SUBNET["Isolated Synchrophasor Twin Subnet: 10.240.102.0/24"]
+        APP["matrix-apparatus-02_synchrophasor_grid_stability<br/>(PMU Stream & ROCOF FDIA Injector :18202)"]
+        PMU1["matrix-device-01<br/>(PMU-North-01 :15701)"]
+        PMU2["matrix-device-02<br/>(PMU-Central-02 :15702)"]
+        PMU3["matrix-device-03<br/>(PMU-South-03 :15703)"]
+
+        E1["matrix-edge-01<br/>PDC-Guard-01 + ics_guard.so"]
+        E2["matrix-edge-02<br/>PDC-Guard-02 + INT8 AE"]
+        E3["matrix-edge-03<br/>PDC-Guard-03"]
+
+        NEX["matrix-nexus (10.240.102.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+    end
+
+    APP -->|IEEE C37.118 + ROCOF/THD Spoof| E1 & E2 & E3
+    E1 <--> PMU1
+    E2 <--> PMU2
+    E3 <--> PMU3
+    E1 & E2 & E3 -->|Fleet Telemetry :50051| NEX
+```
+
+---
+
+## 3. Lifecycle Commands (Provision, Up, Status & Down)
+
+### Provision & Launch
 ```bash
-aryo scenario provision 02_synchrophasor_grid_stability
+aryo scenario provision 02_synchrophasor_grid_stability --up
+# Or launch directly if already provisioned:
 aryo scenario up 02_synchrophasor_grid_stability
 ```
 
----
-
-## 3. Display Live Containers & Telemetry Results
+### Inspect Live Status & Telemetry
 ```bash
 aryo matrix scenario status --name 02_synchrophasor_grid_stability
 curl -s http://localhost:9443/api/v1/fleet/nodes | jq .
-docker logs --tail 30 matrix-edge-01-02_synchrophasor_grid_stability
 ```
 
----
-
-## 4. Test, Audit Attacks & Generate Compliance Reports
-```bash
-# 1. Verify Tier-1 ICS latency & physical air-gap posture
-aryo ics bench
-aryo ics verify-cbf
-aryo ics airgap-status
-
-# 2. Execute PMU harmonic distortion, ROCOF cascade & FDIA causality audits
-aryo lab ics-pmu-harmonics
-aryo lab power-grid
-aryo lab fdia
-
-# 3. Export regulatory compliance evidence
-nexus-ctl report cmmc
-aryo report scada
-aryo report nis2
-```
-
----
-
-## 5. Teardown Commands (`DOWN`)
+### Dismantle (Down)
 ```bash
 aryo scenario down 02_synchrophasor_grid_stability
-aryo matrix scenario status --name 02_synchrophasor_grid_stability
+```
+
+---
+
+## 4. Attack Testing, Audits & Compliance Reporting
+
+### Attack Simulation & Scientific Audits
+```bash
+# 1. Run IEEE C37.118 frequency, ROCOF & THD harmonic distortion harness
+aryo lab ics-pmu-harmonics
+
+# 2. Run power-grid ROCOF cascade collapse audit (#212) & THD (#206)
+aryo lab power-grid
+
+# 3. Verify Tier-1 ICS latency and Modbus/IEC-104 interlocks
+aryo ics bench
+aryo ics verify-iec104
+```
+
+### Compliance Reports & Production Blueprint
+```bash
+nexus-ctl report cmmc
+nexus-ctl report scada
+sentinel-ctl blueprint from-scenario 02_synchrophasor_grid_stability \
+  --site PDC-Corridor-01 --interface ens160 --af-xdp ZEROCOPY
 ```

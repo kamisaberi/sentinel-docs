@@ -1,62 +1,93 @@
-# Scenario 05: Municipal Drinking Water Chlorine / NaOH Overdose Interlock
-
-* **Catalog Slug:** `05_drinking_water_dosing_guard`
-* **Sector / Domain:** ICS / Municipal Water & Wastewater Treatment
-* **Primary Cartridge:** `ics-guard` (`aryo ics`)
-* **Subnet & Topology:** Isolated SSFS bridge subnet (9 containers: `matrix-nexus`, 3 Sentinel dosing guards, 3 Modbus TCP dosing PLC simulators on `:15701`–`:15703`, 1 dual-PCAP apparatus on `:18205`)
-
----
+# Scenario 05: `05_drinking_water_dosing_guard` — Municipal Water Chlorine / NaOH Overdose Interlock
 
 ## 1. Operational Overview & Threat Model
-Models a municipal drinking water treatment facility (modeled after the Oldsmar, Florida sodium hydroxide incident) where chemical dosing pumps, pH analyzers, and chlorine residual sensors are controlled via **Modbus TCP (`TCP :502`)**.
+This digital twin models a **municipal drinking-water treatment plant** (inspired by the Oldsmar, Florida sodium hydroxide / chlorine dosing cyberattack). It protects chemical dosing pumps, pH analyzers, and SCADA PLCs (`TCP :502` Modbus TCP) from unauthorized `FC05`/`FC06` coil/register overdose writes, LLM copilot prompt injections, and zero-day Modbus exploits via autonomous honeynet vaccine synthesis.
 
-* **Threat Vector:** Unauthorized remote HMI / adversary Modbus `FC05` (Write Single Coil) and `FC06` (Write Single Register) commands attempting to raise lye (NaOH) or chlorine dosing concentrations by 100× above potable safety thresholds.
-* **Defense Invariant:** Sub-15 ns deterministic Modbus write-lock (`REJECT_MODBUS_UNAUTHORIZED_WRITE`), chemical pH causality verification, and AI TRiSM SCADA copilot prompt defense.
+* **Domain Cartridge:** `ics-guard` (`aryo-ics`, `12.40 ns` verified benchmark) + AI TRiSM + Honeynet Vaccine Synthesizer
+* **Ingress Core:** Bus A (`AF_XDP` Modbus TCP `:502`)
+* **Isolated Twin Subnet:** `10.240.105.0/24`
+* **Catalog Location:** `~/.sentinel/scenarios/catalog/05_drinking_water_dosing_guard/scenario.yaml`
 
 ---
 
-## 2. Provision & Launch Commands (`UP`)
+## 2. Architecture Schematic
+
+```mermaid
+flowchart LR
+    subgraph SUBNET["Isolated Water Utility Twin Subnet: 10.240.105.0/24"]
+        APP["matrix-apparatus-05_drinking_water_dosing_guard<br/>(Modbus Water PCAP + NaOH Overdose Replay :18205)"]
+        PLC1["matrix-device-01<br/>(Chlorine Dosing PLC :15701->502)"]
+        PLC2["matrix-device-02<br/>(NaOH pH Buffer PLC :15702->502)"]
+        PLC3["matrix-device-03<br/>(Clarifier Flow PLC :15703->502)"]
+
+        E1["matrix-edge-01<br/>Dosing-Guard-01 + ics_guard_dissector_plugin.so"]
+        E2["matrix-edge-02<br/>pH-Guard-02 + INT8 AE"]
+        E3["matrix-edge-03<br/>Intake-Guard-03"]
+
+        NEX["matrix-nexus (10.240.105.10)<br/>gRPC :50051 | REST :9443 | SSE :9444<br/>pack://ics-guard/web"]
+    end
+
+    APP -->|Modbus FC03 Benign + FC05/06 Overdose| E1 & E2 & E3
+    E1 <--> PLC1
+    E2 <--> PLC2
+    E3 <--> PLC3
+    E1 & E2 & E3 -->|Alerts & Telemetry :50051| NEX
+```
+
+---
+
+## 3. Lifecycle Commands (Provision, Up, Status & Down)
+
+### Provision & Launch
 ```bash
-aryo scenario provision 05_drinking_water_dosing_guard
+aryo scenario provision 05_drinking_water_dosing_guard --up
+# Or launch directly if already provisioned:
 aryo scenario up 05_drinking_water_dosing_guard
 ```
 
----
-
-## 3. Display Live Containers & Telemetry Results
+### Inspect Running Containers & Display Results
 ```bash
 aryo matrix scenario status --name 05_drinking_water_dosing_guard
 curl -s http://localhost:9443/api/v1/fleet/nodes | jq .
-docker logs --tail 30 matrix-edge-01-05_drinking_water_dosing_guard
+```
+
+### Dismantle (Down)
+```bash
+aryo scenario down 05_drinking_water_dosing_guard
 ```
 
 ---
 
-## 4. Test, Audit Attacks & Generate Compliance Reports
-```bash
-# 1. Verify Modbus FC03 allow / FC05 write-lock & AI TRiSM copilot guard
-aryo ics bench
-aryo ics verify-modbus
-aryo trism test-jailbreak
-aryo ics airgap-status
+## 4. Attack Testing, Audits & Compliance Reporting
 
-# 2. Execute Modbus tamper & chemical pH/gas attack audit harnesses
+### Modbus, Chemical Physics, AI TRiSM & Honeynet Audits
+```bash
+# 1. Verify deterministic Modbus FC03 allow & FC05 write-lock
+aryo ics verify-modbus
+# Expected: Modbus FC03 Read: PASS | Modbus FC05 Write: REJECT_MODBUS_UNAUTHORIZED_WRITE
+
+# 2. Run Lab Modbus tamper & chemical pH (#061) physical audits
 aryo lab ics-modbus-tamper
 aryo lab chemical-gas
 
-# 3. Export CMMC 2.0, IEC 62443 & EU NIS2 compliance reports
-nexus-ctl report cmmc
-aryo report scada
-aryo report nis2
+# 3. Verify AI TRiSM SCADA copilot jailbreak blocking (< 650 ns)
+aryo trism test-jailbreak
 
-# 4. Promote validated water twin to a bare-metal production blueprint
-sentinel-ctl blueprint from-scenario 05_drinking_water_dosing_guard --site WaterPlant-North-01 --interface ens160 --af-xdp ZEROCOPY
+# 4. Run closed-loop honeynet vaccine synthesis test
+bash /home/kami/sentinel-stack/tests/cli_individual/sentinel-artifact/14_synthesize_vaccine.sh --verbose
+```
+
+### Compliance Reports & Bare-Metal Production Promotion
+```bash
+nexus-ctl report cmmc
+nexus-ctl report scada
+sentinel-ctl blueprint from-scenario 05_drinking_water_dosing_guard \
+  --site WaterPlant-North-01 --interface ens160 --af-xdp ZEROCOPY
 ```
 
 ---
 
-## 5. Teardown Commands (`DOWN`)
-```bash
-aryo scenario down 05_drinking_water_dosing_guard
-aryo matrix scenario status --name 05_drinking_water_dosing_guard
-```
+## 5. Automated Verification Script References
+* `/home/kami/sentinel-stack/tests/cli_individual/cartridges/aryo-ics/02_verify_modbus.sh`
+* `/home/kami/sentinel-stack/tests/cli_individual/sentinel-ctl/40_blueprint_from_scenario.sh`
+* `/home/kami/sentinel-stack/tests/cli_individual/aryo/05_scenario_up_down.sh`

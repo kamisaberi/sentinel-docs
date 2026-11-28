@@ -1,59 +1,83 @@
-# Scenario 04: Nuclear Control Rod Hydraulic Stability Verifier
-
-* **Catalog Slug:** `04_nuclear_control_rod_verifier`
-* **Sector / Domain:** ICS / Nuclear Generation / Safety Instrumented Systems (SIS)
-* **Primary Cartridge:** `ics-guard` (`aryo ics`)
-* **Subnet & Topology:** Isolated SSFS bridge subnet (9 containers: `matrix-nexus`, 3 Sentinel SIS boundary guards, 3 hydraulic control-rod drive PLC simulators, 1 Triconex/SIS attack apparatus)
-
----
+# Scenario 04: `04_nuclear_control_rod_verifier` — Nuclear Control Rod Hydraulic Stability Verifier
 
 ## 1. Operational Overview & Threat Model
-Models a Small Modular Reactor (SMR) / pressurized water reactor control-rod drive mechanism (CRDM) protected by a Safety Instrumented System (SIS) and hydraulic scram interlocks.
+This digital twin models a **Nuclear Reactor Control Rod Drive Mechanism (CRDM) & Safety Instrumented System (SIS)** hydraulic stability monitoring enclave. It defends against **Triton / TriStation SIS logic-tampering** and rapid control-rod withdrawal commands by pairing deterministic protocol dissection with physical hydraulic stability verification and hardware-rooted Live-SBOM memory integrity.
 
-* **Threat Vector:** TRITON / TRISIS-class SIS logic tampering attempting to suppress emergency scram trips or induce uncommanded control-rod withdrawal reactivity spikes.
-* **Defense Invariant:** Sub-120 ns deterministic SIS protocol inspection, Nagumo CBF reactivity/thermal invariance, and physical actuator air-gap latching.
+* **Domain Cartridge:** `ics-guard` (`aryo-ics`) + Live-SBOM W^X Guard
+* **Ingress Core:** Bus A (`AF_XDP` deterministic SIS frame gate)
+* **Isolated Twin Subnet:** `10.240.104.0/24`
+* **Catalog Location:** `~/.sentinel/scenarios/catalog/04_nuclear_control_rod_verifier/scenario.yaml`
 
 ---
 
-## 2. Provision & Launch Commands (`UP`)
+## 2. Architecture Schematic
+
+```mermaid
+flowchart LR
+    subgraph SUBNET["Isolated Nuclear SIS Twin Subnet: 10.240.104.0/24"]
+        APP["matrix-apparatus-04_nuclear_control_rod_verifier<br/>(Triton SIS Logic Tamper & Hydraulic Spike :18204)"]
+        SIS1["matrix-device-01<br/>(CRDM Hydraulic PLC :15701)"]
+        SIS2["matrix-device-02<br/>(Primary Coolant Pump :15702)"]
+        SIS3["matrix-device-03<br/>(TriStation SIS Node :15703)"]
+
+        E1["matrix-edge-01<br/>SIS-Guard-01 + ics_guard.so"]
+        E2["matrix-edge-02<br/>Coolant-Guard-02 + CBF"]
+        E3["matrix-edge-03<br/>Reactor-Core-Guard-03"]
+
+        NEX["matrix-nexus (10.240.104.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+    end
+
+    APP -->|TriStation SIS Override| E1 & E2 & E3
+    E1 <--> SIS1
+    E2 <--> SIS2
+    E3 <--> SIS3
+    E1 & E2 & E3 -->|Zero-Trust Telemetry :50051| NEX
+```
+
+---
+
+## 3. Lifecycle Commands (Provision, Up, Status & Down)
+
+### Provision & Launch
 ```bash
-aryo scenario provision 04_nuclear_control_rod_verifier
+aryo scenario provision 04_nuclear_control_rod_verifier --up
+# Or launch directly:
 aryo scenario up 04_nuclear_control_rod_verifier
 ```
 
----
-
-## 3. Display Live Containers & Telemetry Results
+### Inspect Live Status & Telemetry
 ```bash
 aryo matrix scenario status --name 04_nuclear_control_rod_verifier
 curl -s http://localhost:9443/api/v1/fleet/nodes | jq .
-docker logs --tail 30 matrix-edge-01-04_nuclear_control_rod_verifier
+```
+
+### Dismantle (Down)
+```bash
+aryo scenario down 04_nuclear_control_rod_verifier
 ```
 
 ---
 
-## 4. Test, Audit Attacks & Generate Compliance Reports
+## 4. Attack Testing, Audits & Compliance Reporting
+
+### SIS Tamper, CBF & Host Integrity Audits
 ```bash
-# 1. Verify deterministic SIS/CBF gates & actuator air-gap latch
-aryo ics bench
+# 1. Execute Triconex TriStation SIS logic-tamper harness
+aryo lab ics-triton-sis
+
+# 2. Verify Nagumo CBF physical invariance & actuator air-gap
 aryo ics verify-cbf
 aryo ics airgap-status
 
-# 2. Execute TRITON SIS logic tamper & HIL physics verification harnesses
-aryo lab ics-triton-sis
-aryo lab ics-airgap-tripwire
-aryo lab hil --duration 30
-
-# 3. Generate compliance & safety assurance reports
-nexus-ctl report cmmc
-aryo report scada
-aryo report nis2
+# 3. Audit Live-SBOM W^X runtime host integrity
+aryo sbom status
+aryo sbom test-drift
 ```
 
----
-
-## 5. Teardown Commands (`DOWN`)
+### Compliance Reports & Production Blueprint
 ```bash
-aryo scenario down 04_nuclear_control_rod_verifier
-aryo matrix scenario status --name 04_nuclear_control_rod_verifier
+nexus-ctl report cmmc
+nexus-ctl report scada
+sentinel-ctl blueprint from-scenario 04_nuclear_control_rod_verifier \
+  --site Reactor-Unit-01 --interface ens160 --af-xdp ZEROCOPY
 ```

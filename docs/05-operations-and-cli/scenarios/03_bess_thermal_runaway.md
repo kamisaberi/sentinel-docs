@@ -1,60 +1,89 @@
-# Scenario 03: Battery Energy Storage System (BESS) Thermal Runaway Early Warning
-
-* **Catalog Slug:** `03_bess_thermal_runaway`
-* **Sector / Domain:** ICS / Renewable Energy Storage (Utility-Scale Li-Ion BESS)
-* **Primary Cartridge:** `ics-guard` (`aryo ics`)
-* **Subnet & Topology:** Isolated SSFS bridge subnet (9 containers: `matrix-nexus`, 3 Sentinel BMS guards, 3 battery rack Modbus/BMS device simulators, 1 thermal-stress apparatus)
-
----
+# Scenario 03: `03_bess_thermal_runaway` — Battery Energy Storage Cell Runaway Early Warning
 
 ## 1. Operational Overview & Threat Model
-Models a grid-scale lithium-ion Battery Energy Storage System (BESS) governed by Modbus TCP Battery Management System (BMS) controllers and HVAC rack cooling loops.
+This digital twin models a utility-scale **Battery Energy Storage System (BESS)** governed by Modbus TCP Battery Management Systems (BMS) and thermal cooling loops. It protects against adversarial overcharge current commands and cooling-chiller disablement attacks using continuous-time **RK4 thermal plant ODEs and Nagumo Control Barrier Functions (CBF)** to guarantee forward invariance below thermal runaway thresholds ($T < T_{\text{crit}}$).
 
-* **Threat Vector:** Unauthorized BMS Modbus write commands disabling rack cooling chillers or commanding excessive C-rate overcharging to induce exothermic lithium-ion thermal runaway (> 85 °C).
-* **Defense Invariant:** Continuous-time RK4 thermal ODE coupled with a **Nagumo Control Barrier Function (CBF)** enforcing forward invariance inside the safe cell temperature envelope (`h(x) >= 0`).
+* **Domain Cartridge:** `ics-guard` (`aryo-ics`, Nagumo CBF thermal safety barrier)
+* **Ingress Core:** Bus A (`AF_XDP` Modbus TCP `:502`)
+* **Isolated Twin Subnet:** `10.240.103.0/24`
+* **Catalog Location:** `~/.sentinel/scenarios/catalog/03_bess_thermal_runaway/scenario.yaml`
 
 ---
 
-## 2. Provision & Launch Commands (`UP`)
+## 2. Architecture Schematic
+
+```mermaid
+flowchart LR
+    subgraph SUBNET["Isolated BESS Twin Subnet: 10.240.103.0/24"]
+        APP["matrix-apparatus-03_bess_thermal_runaway<br/>(BMS Modbus Traffic & Thermal Overcharge Attack :18203)"]
+        BMS1["matrix-device-01<br/>(Rack-A BMS :15701->502)"]
+        BMS2["matrix-device-02<br/>(Rack-B BMS :15702->502)"]
+        BMS3["matrix-device-03<br/>(HVAC Chiller PLC :15703->502)"]
+
+        E1["matrix-edge-01<br/>BESS-Guard-01 + Nagumo CBF"]
+        E2["matrix-edge-02<br/>BESS-Guard-02 + INT8 AE"]
+        E3["matrix-edge-03<br/>Chiller-Guard-03"]
+
+        NEX["matrix-nexus (10.240.103.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+    end
+
+    APP -->|Modbus Overcharge & Chiller Kill| E1 & E2 & E3
+    E1 <--> BMS1
+    E2 <--> BMS2
+    E3 <--> BMS3
+    E1 & E2 & E3 -->|CBF Alerts :50051| NEX
+```
+
+---
+
+## 3. Lifecycle Commands (Provision, Up, Status & Down)
+
+### Provision & Launch
 ```bash
-aryo scenario provision 03_bess_thermal_runaway
+aryo scenario provision 03_bess_thermal_runaway --up
+# Or launch directly:
 aryo scenario up 03_bess_thermal_runaway
 ```
 
----
-
-## 3. Display Live Containers & Telemetry Results
+### Inspect Live Status & Telemetry
 ```bash
 aryo matrix scenario status --name 03_bess_thermal_runaway
 curl -s http://localhost:9443/api/v1/fleet/nodes | jq .
-docker logs --tail 30 matrix-edge-01-03_bess_thermal_runaway
+```
+
+### Dismantle (Down)
+```bash
+aryo scenario down 03_bess_thermal_runaway
 ```
 
 ---
 
-## 4. Test, Audit Attacks & Generate Compliance Reports
+## 4. Attack Testing, Audits & Compliance Reporting
+
+### Thermal CBF & Modbus Audits
 ```bash
-# 1. Verify Nagumo CBF thermal safety invariance & Modbus write-lock
-aryo ics bench
+# 1. Verify Nagumo CBF thermal safety invariance gate (85C boundary)
 aryo ics verify-cbf
+# Expected: [aryo-ics] Nagumo CBF Invariance (85C): PASS
+
+# 2. Verify Modbus write-lock & actuator air-gap latch
 aryo ics verify-modbus
 aryo ics airgap-status
 
-# 2. Run closed-loop CBF reachability & HIL thermal runaway audits
-aryo lab cbf
+# 3. Execute full RK4 ODE CBF reachability & HIL co-simulation
 aryo lab ics-airgap-tripwire
-aryo lab hil --duration 30
+aryo lab cbf
+```
 
-# 3. Export compliance reports
+### Compliance Reports & Production Blueprint
+```bash
 nexus-ctl report cmmc
-aryo report scada
-aryo report nis2
+nexus-ctl report scada
+sentinel-ctl blueprint from-scenario 03_bess_thermal_runaway \
+  --site BESS-Farm-01 --interface ens160 --af-xdp ZEROCOPY
 ```
 
 ---
 
-## 5. Teardown Commands (`DOWN`)
-```bash
-aryo scenario down 03_bess_thermal_runaway
-aryo matrix scenario status --name 03_bess_thermal_runaway
-```
+## 5. Automated Verification Script Reference
+* `/home/kami/sentinel-stack/tests/cli_individual/cartridges/aryo-ics/05_verify_cbf.sh`

@@ -1,73 +1,108 @@
-# Scenario 01: 110–330 kV Substation Busbar Differential Relay & Trip Guard
-
-* **Catalog Slug:** `01_substation_busbar_trip`
-* **Sector / Domain:** ICS / Energy / High-Voltage Transmission Substations
-* **Primary Cartridge:** `ics-guard` (`aryo ics`) + `net-guard` (`aryo net` Non-IP L2 GOOSE `0x88B8`)
-* **Subnet & Topology:** `10.240.101.0/24` (9 containers: `matrix-nexus`, 3 Sentinel edge relay guards, 3 busbar protection IED devices on `:15701`–`:15703`, 1 dual-PCAP attack apparatus on `:18201`)
-
----
+# Scenario 01: `01_substation_busbar_trip` — 110–330 kV Busbar Differential Relay & Trip Guard
 
 ## 1. Operational Overview & Threat Model
-This digital twin models a high-voltage (110–330 kV) transmission substation where busbar differential protection relays communicate over **IEC 60870-5-104 (`TCP :2404`)** and **Non-IP Layer-2 IEC 61850 GOOSE (`EtherType 0x88B8`)**.
+This digital twin models a high-voltage **110–330 kV transmission substation** governed by IEC 60870-5-104 (`TCP :2404`) and Non-IP Layer-2 IEC 61850 GOOSE (`0x88B8`) differential protection relays. It defends against **Industroyer / Industroyer2** automated circuit-breaker de-energization campaigns where compromised HMIs or VLAN-resident attackers issue spurious `COT=6` activation commands or spoofed `stNum` GOOSE trip frames.
 
-* **Threat Vector:** Industroyer / Industroyer2 automated circuit-breaker de-energization via forged IEC-104 `COT=6` Activation frames and spoofed GOOSE `stNum` state-number injections designed to trip busbar breakers simultaneously and trigger regional blackouts.
-* **Defense Invariant:** Sub-120 ns Tier-1 deterministic C++20 telecontrol and L2 GOOSE gating (`12.40 ns` verified mean) paired with calibrated INT8 autoencoder anomaly scoring and zero cloud egress.
+* **Domain Cartridge:** `ics-guard` (`aryo-ics`, `11.96 ns` mean / `12.87 ns` P99) & `net-guard` (`aryo-net` L2 GOOSE)
+* **Ingress Core:** Bus A (`AF_PACKET` Raw L2 `0x88B8` + `AF_XDP` line-rate UMEM)
+* **Isolated Twin Subnet:** `10.240.101.0/24` (`matrix_01_substation_busbar_trip_01_substation_busbar_trip-net`)
+* **Catalog Location:** `~/.sentinel/scenarios/catalog/01_substation_busbar_trip/scenario.yaml`
 
 ---
 
-## 2. Provision & Launch Commands (`UP`)
-```bash
-# Optional: Re-provision CAS-deduplicated ONNX & PCAP assets from recipe
-aryo scenario provision 01_substation_busbar_trip
+## 2. Architecture Schematic
 
-# Compile SSFS scenario.yaml and launch all 9 containers
+```mermaid
+flowchart LR
+    subgraph SUBNET["Isolated Substation Twin Subnet: 10.240.101.0/24"]
+        APP["matrix-apparatus-01_substation_busbar_trip<br/>(Dual-PCAP Traffic & IEC-104/GOOSE Replay :18201)"]
+        DEV1["matrix-device-01<br/>(Busbar-Diff-Relay-01 :15701->502)"]
+        DEV2["matrix-device-02<br/>(Bay-02 Relay :15702->502)"]
+        DEV3["matrix-device-03<br/>(Bay-03 Relay :15703->502)"]
+
+        EDGE1["matrix-edge-01 (10.240.101.101)<br/>HV-Relay-Bay01 + ics_guard_dissector_plugin.so"]
+        EDGE2["matrix-edge-02 (10.240.101.102)<br/>MU-02 + OpenVINO INT8 AE"]
+        EDGE3["matrix-edge-03 (10.240.101.103)<br/>Bay-03 Guard"]
+
+        NEX["matrix-nexus (10.240.101.10)<br/>gRPC :50051 | REST :9443 | SSE :9444<br/>pack://ics-guard/web"]
+    end
+
+    APP -->|Benign + Industroyer2 COT=6| EDGE1 & EDGE2 & EDGE3
+    EDGE1 <--> DEV1
+    EDGE2 <--> DEV2
+    EDGE3 <--> DEV3
+    EDGE1 & EDGE2 & EDGE3 -->|gRPC Heartbeats & Verdicts :50051| NEX
+```
+
+---
+
+## 3. Lifecycle Commands (Provision, Up, Status & Down)
+
+### Provision (First-Time Asset Download & CAS Calibration)
+```bash
+aryo scenario provision 01_substation_busbar_trip --up
+```
+
+### Launch Digital Twin (Up)
+```bash
 aryo scenario up 01_substation_busbar_trip
 ```
 
----
-
-## 3. Display Live Containers & Telemetry Results
+### Inspect Running Containers & Display Live Telemetry Results
 ```bash
-# Inspect live containers, health checks, and exposed ports (:9443, :15701-15703, :18201)
+# 1. Verify all 9 containers & exposed ports
 aryo matrix scenario status --name 01_substation_busbar_trip
+aryo ics grid-status
 
-# Query live Nexus C2 fleet node telemetry
+# 2. Query live Nexus REST fleet state
 curl -s http://localhost:9443/api/v1/fleet/nodes | jq .
 
-# Stream live edge relay dissector logs
-docker logs --tail 30 matrix-edge-01-01_substation_busbar_trip
+# 3. Stream real-time Server-Sent Events (SSE) alerts
+curl -N http://localhost:9444/api/v1/stream/events
+```
+
+### Dismantle Digital Twin (Down)
+```bash
+aryo scenario down 01_substation_busbar_trip
 ```
 
 ---
 
-## 4. Test, Audit Attacks & Generate Compliance Reports
+## 4. Attack Testing, Audits & Compliance Reporting
+
+### Deterministic Cartridge & Scientific Lab Audits
 ```bash
-# 1. Verify sub-120 ns hardware latency & deterministic IEC-104 / L2 GOOSE gates
+# 1. Verify sub-120 ns Tier-1 hardware latency benchmark
 aryo ics bench
+
+# 2. Verify IEC-104 COT=6 spurious breaker trip interception
 aryo ics verify-iec104
+# Expected: [aryo-ics] IEC-104 Breaker Trip (COT=6): REJECT_IEC104_SPURIOUS_TRIP
+
+# 3. Verify Non-IP L2 IEC 61850 GOOSE (0x88B8) stNum anti-spoof
 aryo net verify-goose
+# Expected: [aryo-net] GOOSE Nominal: PASS | Spoofed stNum: REJECT_GOOSE_SPOOFED_STNUM
+
+# 4. Inspect actuator air-gap tripwire latch & run Industroyer2 Lab harness
 aryo ics airgap-status
-
-# 2. Execute full Industroyer2 IEC-104 & GOOSE attack audit harnesses
 aryo lab ics-iec104-trip
-aryo lab net-goose-l2-trip
+```
 
-# 3. Generate live CMMC 2.0, IEC 62443 SCADA & EU NIS2 compliance reports
+### Compliance Reports & Bare-Metal Production Promotion
+```bash
+# Export CMMC 2.0 / IEC 62443 / EU NIS2 audit reports
 nexus-ctl report cmmc
-aryo report scada
+nexus-ctl report scada
 aryo report nis2
 
-# 4. Optional: Promote validated twin to a bare-metal substation blueprint
-sentinel-ctl blueprint from-scenario 01_substation_busbar_trip --site Substation-330kV-01 --interface ens160 --af-xdp ZEROCOPY
+# Convert validated twin into a bare-metal substation blueprint
+sentinel-ctl blueprint from-scenario 01_substation_busbar_trip \
+  --site Substation-HV-01 --interface ens160 --af-xdp ZEROCOPY
 ```
 
 ---
 
-## 5. Teardown Commands (`DOWN`)
-```bash
-# Stop all 9 containers, remove subnet, and purge temporary SSFS workspace
-aryo scenario down 01_substation_busbar_trip
-
-# Confirm clean port and container release
-aryo matrix scenario status --name 01_substation_busbar_trip
-```
+## 5. Automated Verification Script References
+* `/home/kami/sentinel-stack/tests/cli_individual/cartridges/aryo-ics/01_bench.sh`
+* `/home/kami/sentinel-stack/tests/cli_individual/cartridges/aryo-ics/04_verify_iec104.sh`
+* `/home/kami/sentinel-stack/tests/cli_individual/cartridges/aryo-net/03_verify_goose.sh`
