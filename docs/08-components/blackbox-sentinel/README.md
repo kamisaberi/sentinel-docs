@@ -4,8 +4,8 @@
 [![Standard: ISO C++20](https://img.shields.io/badge/Standard-ISO%20C%2B%2B20-teal.svg)](https://en.cppreference.com/w/cpp/20)
 [![Kernel: eBPF CO-RE](https://img.shields.io/badge/Kernel-eBPF%20CO--RE%20%7C%20BTF-orange.svg)](https://ebpf.io/)
 [![Ingestion: AF_XDP UMEM](https://img.shields.io/badge/Ingestion-AF__XDP%20Zero--Copy-success.svg)](https://www.kernel.org/doc/html/latest/networking/af_xdp.html)
-[![Extensibility: 3--Tier](https://img.shields.io/badge/Extensibility-Native%20%7C%20LuaJIT%20%7C%20Wasm3-purple.svg)](#extensibility-subsystem)
-[![In-Kernel Mitigation SLA](https://img.shields.io/badge/Mitigation%20SLA-%3C%200.84%20%C2%B5s-red.svg)](#empirical-benchmarks)
+![Extensibility: 3--Tier](https://img.shields.io/badge/Extensibility-Native%20%7C%20LuaJIT%20%7C%20Wasm3-purple.svg)
+![In-Kernel Mitigation SLA](https://img.shields.io/badge/Mitigation%20SLA-%3C%200.84%20%C2%B5s-red.svg)
 
 **Blackbox Sentinel (`sentinel`)** is an autonomous, air-gapped **Cyber-Physical Systems (CPS) Extended Detection and Response (XDR) & SIEM appliance daemon**. Engineered in native ISO C++20, Linux kernel eBPF/XDP, and WebAssembly, Sentinel bridges the digital cyber plane with physical OT operational reality. It enforces active in-kernel mitigation in **$0.84\,\mu\text{s}$ ($< 1.0\,\text{ms}$ SLA)**, sustains line rates scaling to **10,000,000+ events/second** on 10GbE/100GbE interfaces with **$0.00 cloud data egress**, and hosts an isolated **3-Tier Extensibility Engine**.
 

@@ -1,10 +1,10 @@
 # Sentinel-Hub: The Official Aryorithm Artifact & Package Registry
 
 [![Registry: hub.aryorithm.com](https://img.shields.io/badge/Registry-hub.aryorithm.com-00F0FF.svg)](https://hub.aryorithm.com)
-[![Format: .spkg Container](https://img.shields.io/badge/Package%20Format-.spkg%20(ARYOSPKG)-purple.svg)](#the-spkg-container-specification)
-[![Signatures: Ed25519 Merkle](https://img.shields.io/badge/Security-Ed25519%20Merkle%20Sealed-10B981.svg)](#cryptographic-provenance--auditability)
-[![Protocol: SLAB 0x534C4142](https://img.shields.io/badge/Protocol-SLAB%20Zero--Copy-orange.svg)](#slab-universal-wire-protocol-research-datasets)
-[![Compliance: IEC 62443 / CMMC](https://img.shields.io/badge/Compliance-IEC%2062443%20%7C%20CMMC%202.0-blue.svg)](#statutory-compliance-mappings)
+![Format: .spkg Container](https://img.shields.io/badge/Package%20Format-.spkg%20(ARYOSPKG)-purple.svg)
+![Signatures: Ed25519 Merkle](https://img.shields.io/badge/Security-Ed25519%20Merkle%20Sealed-10B981.svg)
+![Protocol: SLAB 0x534C4142](https://img.shields.io/badge/Protocol-SLAB%20Zero--Copy-orange.svg)
+![Compliance: IEC 62443 / CMMC](https://img.shields.io/badge/Compliance-IEC%2062443%20%7C%20CMMC%202.0-blue.svg)
 
 **Sentinel-Hub** is the official decentralized registry and artifact repository powering **`hub.aryorithm.com`** for the **Aryorithm / Blackbox Sentinel** cyber-physical active defense ecosystem.
 

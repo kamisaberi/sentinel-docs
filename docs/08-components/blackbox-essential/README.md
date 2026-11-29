@@ -4,7 +4,7 @@
 [![Standard: C++20](https://img.shields.io/badge/Standard-C%2B%2B20-teal.svg)](https://en.cppreference.com/w/cpp/20)
 [![Kernel: eBPF CO-RE](https://img.shields.io/badge/eBPF-CO--RE%20%7C%20BTF-orange.svg)](https://ebpf.io/)
 [![Ingestion: AF_XDP](https://img.shields.io/badge/AF__XDP-Zero--Copy%20UMEM-success.svg)](https://www.kernel.org/doc/html/latest/networking/af_xdp.html)
-[![Mitigation SLA](https://img.shields.io/badge/Mitigation%20SLA-%3C%200.84%20%C2%B5s-red.svg)](#benchmarks)
+![Mitigation SLA](https://img.shields.io/badge/Mitigation%20SLA-%3C%200.84%20%C2%B5s-red.svg)
 
 **Blackbox Essential (`libblackbox.so`)** is the low-latency kernel mitigation and packet concurrency core of the Aryorithm cybersecurity ecosystem. Built in native ISO C++20 and Linux kernel eBPF/XDP, it bypasses the operating system network stack to ingest frames via **AF_XDP UMEM descriptor rings** and enforce autonomous, air-gapped threat mitigation in **$0.84\,\mu\text{s}$ ($< 1.0\,\mu\text{s}$ SLA)** directly at the NIC driver ring.
 
