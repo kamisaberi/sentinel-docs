@@ -78,9 +78,9 @@ flowchart LR
     CRYO["RuO2 mK Thermometers & Condensing Baratrons"] --> ENTH["3He/4He Enthalpy & Capillary Pressure Solver"]
     GHS["Gas-Handling PLC Compressor & Valve Commands"] --> GATE["ics-guard Cryogenic Gate"]
     
-    ENTH --> CBF{"Cryostat Safe?<br/>P_cond <= 2.8 bar & T_mc <= 20 mK?"}
+    ENTH --> CBF{"Cryostat Safe?<br/>P_cond ≤ 2.8 bar & T_mc ≤ 20 mK?"}
     GATE --> CBF
     
-    CBF -->|Breach: Capillary Clog or Overpressure| DUMP["Halt Compressors & Open 3He Dump Tanks (< 500 ms)"]
-    CBF -->|Stable: h >= 0| QPU["10 mK Superconducting Quantum Processor"]
+    CBF -->|"Breach: Capillary Clog or Overpressure"| DUMP["Halt Compressors & Open 3He Dump Tanks (＜ 500 ms)"]
+    CBF -->|"Stable: h ≥ 0"| QPU["10 mK Superconducting Quantum Processor"]
 ```

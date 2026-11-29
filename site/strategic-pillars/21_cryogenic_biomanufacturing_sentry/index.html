@@ -4579,9 +4579,9 @@ Compliance Posture  : FDA 21 CFR Part 11 / EU GMP Annex 1 Certified
     INGRESS --&gt; CRYO_ENGINE["Cryo Sentry Engine (aryo cryo)"]
     CRYO_ENGINE --&gt; RK4_PREDICTOR["RK4 Dual-Phase Thermodynamic Predictor"]
 
-    RK4_PREDICTOR --&gt; EVAL{"Predictive Invariant h(T) &gt;= 0 (6h Horizon)"}
-    EVAL --&gt;|Nominal: Thermal Balance Holds| PERMIT["Pass Chiller Modulation Commands"]
-    EVAL --&gt;|Covert Warming Trend Detected| EMERGENCY["Trip Emergency Auxiliary LN2 Solenoid (&lt; 50 ms)"]
+    RK4_PREDICTOR --&gt; EVAL{"Predictive Invariant h(T) ≥ 0 (6h Horizon)"}
+    EVAL --&gt;|"Nominal: Thermal Balance Holds"| PERMIT["Pass Chiller Modulation Commands"]
+    EVAL --&gt;|"Covert Warming Trend Detected"| EMERGENCY["Trip Emergency Auxiliary LN2 Solenoid (＜ 50 ms)"]
     EMERGENCY --&gt; BATCH_SAVED["Biological Batches Preserved at -80C"]</code></pre>
 
 

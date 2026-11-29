@@ -92,9 +92,9 @@ flowchart TD
     MIRNOV["1 MHz Mirnov Magnetic Pickup Coils"] --> GATING
     INTERFEROMETER["Electron Density Laser Interferometer"] --> GATING
     
-    GATING --> EVAL{"Grad-Shafranov MHD Barrier (q95 >= 2.0 & VDE Stability)"}
-    EVAL -->|Nominal: Stable Equilibrium| PASS["Pass Microsecond Coil Current Setpoints"]
-    EVAL -->|VDE or Density Limit Disruption Detected| MITIGATE["Trip Shattered Pellet Injector (< 100 µs)"]
+    GATING --> EVAL{"Grad-Shafranov MHD Barrier (q95 ≥ 2.0 & VDE Stability)"}
+    EVAL -->|"Nominal: Stable Equilibrium"| PASS["Pass Microsecond Coil Current Setpoints"]
+    EVAL -->|"VDE or Density Limit Disruption Detected"| MITIGATE["Trip Shattered Pellet Injector (＜ 100 µs)"]
     
     MITIGATE --> SHATTER["Inject Cryogenic Neon Pellets: Plasma Thermal Quenched Safely"]
 ```

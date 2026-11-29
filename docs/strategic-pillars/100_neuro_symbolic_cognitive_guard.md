@@ -80,9 +80,9 @@ flowchart TB
     TRISM["AI TRiSM Token & Tool-Calling Governor"] --> ARB
     
     ARB --> TYPE{"Action Classification"}
-    TYPE -->|Sub-µs Kinetic Reflex Clamp| REFLEX["Execute Immediately (< 120 ns) to Preserve Life & Hardware"]
-    TYPE -->|Irreversible Strategic Macro-Transition| DUAL{"Dual-Custody Check<br/>2x TPM 2.0 + ML-DSA-65 Sigs?"}
+    TYPE -->|"Sub-µs Kinetic Reflex Clamp"| REFLEX["Execute Immediately (＜ 120 ns) to Preserve Life & Hardware"]
+    TYPE -->|"Irreversible Strategic Macro-Transition"| DUAL{"Dual-Custody Check<br/>2x TPM 2.0 + ML-DSA-65 Sigs?"}
     
-    DUAL -->|Missing Hardware Signature| BLOCK["BLOCK MACRO ACTION & ALERT CISO"]
-    DUAL -->|Cryptographically Attested| EXEC["Execute Sovereign Transition + Seal zk-SLA Proof"]
+    DUAL -->|"Missing Hardware Signature"| BLOCK["BLOCK MACRO ACTION & ALERT CISO"]
+    DUAL -->|"Cryptographically Attested"| EXEC["Execute Sovereign Transition + Seal zk-SLA Proof"]
 ```

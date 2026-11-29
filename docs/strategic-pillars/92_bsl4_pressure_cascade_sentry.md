@@ -78,9 +78,9 @@ flowchart LR
     DP["Differential Pressure Transmitters (#055)"] --> HVAC["Multi-Zone Coupled Airflow ODE Solver"]
     BMS["BACnet / Modbus Fan & Damper Commands"] --> GATE["ics-guard Biosafety Gate"]
     
-    HVAC --> CBF{"Inward Flow Safe?<br/>Delta_P <= -15 Pa Every Zone?"}
+    HVAC --> CBF{"Inward Flow Safe?<br/>Delta_P ≤ -15 Pa Every Zone?"}
     GATE --> CBF
     
-    CBF -->|Breach: Positive Pressure Risk| ISOLATE["Trip Supply Fans & Snap Hermetic Dampers (< 20 ms)"]
-    CBF -->|Negative Cascade: h >= 0| EXHAUST["Dual-Stage HEPA BIBO Exhaust"]
+    CBF -->|"Breach: Positive Pressure Risk"| ISOLATE["Trip Supply Fans & Snap Hermetic Dampers (＜ 20 ms)"]
+    CBF -->|"Negative Cascade: h ≥ 0"| EXHAUST["Dual-Stage HEPA BIBO Exhaust"]
 ```

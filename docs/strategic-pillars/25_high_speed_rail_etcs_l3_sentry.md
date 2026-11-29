@@ -97,9 +97,9 @@ flowchart LR
     INGRESS --> RAIL_GUARD["ETCS L3 Rail Sentry (aryo rail)"]
     ODOMETRY["Doppler Radar & Axle Tachometers"] --> RAIL_GUARD
     
-    RAIL_GUARD --> EVAL{"ERA EBD Braking Invariant h(x, v) >= 0"}
-    EVAL -->|Movement Authority Safe| PERMIT["Pass Target Speed to Traction Controller"]
-    EVAL -->|Headway Violation / Spoofed MA| BRAKE["Dump Brake Pipe: Emergency Braking Tripped (< 10 ms)"]
+    RAIL_GUARD --> EVAL{"ERA EBD Braking Invariant h(x, v) ≥ 0"}
+    EVAL -->|"Movement Authority Safe"| PERMIT["Pass Target Speed to Traction Controller"]
+    EVAL -->|"Headway Violation / Spoofed MA"| BRAKE["Dump Brake Pipe: Emergency Braking Tripped (＜ 10 ms)"]
     
     BRAKE --> STOPPED["Train Safely Brought to Stop Before Collision Point"]
 ```

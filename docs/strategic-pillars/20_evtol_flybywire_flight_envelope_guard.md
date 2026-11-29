@@ -100,8 +100,8 @@ flowchart TD
     IMU["Redundant Fiber-Optic Gyros & Accelerometers"] --> GUARD
     
     GUARD --> EVAL{"Nagumo CBF Evaluator (Stall, VRS, Energy Bounds)"}
-    EVAL -->|Command Within Safe Envelope| PERMIT["Pass Commanded DEP Motor RPM & Tilt Angles"]
-    EVAL -->|Command Violates Flight Safety| OVERRIDE["Sub-20 µs Quadratic Programming Recovery Override"]
+    EVAL -->|"Command Within Safe Envelope"| PERMIT["Pass Commanded DEP Motor RPM & Tilt Angles"]
+    EVAL -->|"Command Violates Flight Safety"| OVERRIDE["Sub-20 µs Quadratic Programming Recovery Override"]
     
     PERMIT --> MOTORS["DEP Motor Inverters & Tilt-Wing Actuators"]
     OVERRIDE --> MOTORS

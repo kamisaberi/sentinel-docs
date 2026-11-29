@@ -78,9 +78,9 @@ flowchart LR
     EDGE["Capacitive Edge Sensors & Shack-Hartmann WFS"] --> ZERN["Zernike Wavefront & Gap Geometry Solver"]
     WFSC["Autonomous WFSC Hexapod Commands"] --> GATE["ccsds-guard / motion-guard Optics Gate"]
     
-    ZERN --> CBF{"Clearance & Phase Safe?<br/>Gap >= g_min & WFE <= 5 nm?"}
+    ZERN --> CBF{"Clearance & Phase Safe?<br/>Gap ≥ g_min & WFE ≤ 5 nm?"}
     GATE --> CBF
     
-    CBF -->|Breach: Segment Clash or De-Phasing| FREEZE["Freeze Piezo Hexapod DACs (< 1 µs)"]
-    CBF -->|Safe: h >= 0| HEXAPODS["36-Segment Primary Mirror Hexapods"]
+    CBF -->|"Breach: Segment Clash or De-Phasing"| FREEZE["Freeze Piezo Hexapod DACs (＜ 1 µs)"]
+    CBF -->|"Safe: h ≥ 0"| HEXAPODS["36-Segment Primary Mirror Hexapods"]
 ```

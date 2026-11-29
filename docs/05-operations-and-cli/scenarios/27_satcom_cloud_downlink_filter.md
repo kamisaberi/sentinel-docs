@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Cloud-Coverage-Gate-02 + ShmRing"]
         E3["matrix-edge-03<br/>Uplink-Integrity-Guard-03"]
 
-        NEX["matrix-nexus (10.240.127.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.127.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Corrupted Hyperspectral Frames| E1 & E2 & E3
+    APP -->|"Corrupted Hyperspectral Frames"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|Downlink Bandwidth Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Downlink Bandwidth Telemetry :50051"| NEX
 ```
 
 ---

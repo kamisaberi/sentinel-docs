@@ -1416,15 +1416,15 @@
 <hr />
 <h2 id="1-the-4-universal-ingress-buses">1. The 4 Universal Ingress Buses</h2>
 <pre class="mermaid"><code>graph TD
-    BA[Bus A: AF_PACKET Raw L2 / IP] --&gt; IM[IngressManager]
-    BB[Bus B: SocketCAN / CAN-FD] --&gt; IM
-    BC[Bus C: POSIX ShmRing /dev/shm] --&gt; IM
-    BD[Bus D: V4L2 Video / MIPI-CSI2] --&gt; IM
+    BA["Bus A: AF_PACKET Raw L2 / IP"] --&gt; IM["IngressManager"]
+    BB["Bus B: SocketCAN / CAN-FD"] --&gt; IM
+    BC["Bus C: POSIX ShmRing /dev/shm"] --&gt; IM
+    BD["Bus D: V4L2 Video / MIPI-CSI2"] --&gt; IM
 
-    IM --&gt; |Tag reserved: 0..4| MR[2-Tier ModelRouter]
-    MR --&gt; |Tier 1: &lt; 120 ns| REFLEX[Cartridge Reflex Dissector]
-    REFLEX --&gt; |Pass| AI[Tier 2: xInfer Neural Inference]
-    AI --&gt; |Threat Detected| KDROP[KernelDropInjector -&gt; eBPF Map]</code></pre>
+    IM --&gt; |"Tag reserved: 0..4"| MR["2-Tier ModelRouter"]
+    MR --&gt; |"Tier 1: ＜ 120 ns"| REFLEX["Cartridge Reflex Dissector"]
+    REFLEX --&gt; |"Pass"| AI["Tier 2: xInfer Neural Inference"]
+    AI --&gt; |"Threat Detected"| KDROP["KernelDropInjector -&gt; eBPF Map"]</code></pre>
 <ul>
 <li><strong>Bus A (Raw Layer-2 &amp; Ethernet):</strong> <code>AF_PACKET</code> (<code>SOCK_RAW</code>, <code>htons(ETH_P_ALL)</code>) with <code>SO_TIMESTAMPING</code> hardware PTP timestamps and <code>PACKET_OUTGOING</code> suppression. Parses Non-IP L2 frames (<strong>IEC 61850 GOOSE <code>0x88B8</code></strong>, <strong>SV <code>0x88BA</code></strong>, <strong>EtherCAT <code>0x88A4</code></strong>) directly on the wire.</li>
 <li><strong>Bus B (Fieldbus CAN / CAN-FD):</strong> Native Linux <code>AF_CAN</code> (<code>vcan0</code>/<code>can0</code>) or Docker <code>AF_UNIX</code> datagram bridge (<code>can://bus0</code>) receiving standard 16-byte/64-byte <code>struct can_frame</code> structures.</li>

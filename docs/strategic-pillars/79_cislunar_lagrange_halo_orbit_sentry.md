@@ -78,9 +78,9 @@ flowchart LR
     RAD["Star Trackers & DSN Doppler Radiometrics"] --> CR3BP["CR3BP 3-Body & Floquet Manifold Solver"]
     BURN["CCSDS 133 Station-Keeping Burn Commands"] --> GATE["ccsds-guard Astrodynamics Gate"]
     
-    CR3BP --> CBF{"Manifold Safe?<br/>Unstable Projection <= R_tube?"}
+    CR3BP --> CBF{"Manifold Safe?<br/>Unstable Projection ≤ R_tube?"}
     GATE --> CBF
     
-    CBF -->|Breach: Escape or Lunar Impact Vector| VETO["Veto Thruster Valve Firing (< 15 ms)"]
-    CBF -->|Safe: h >= 0| THRUSTER["NRHO Station-Keeping Thrusters"]
+    CBF -->|"Breach: Escape or Lunar Impact Vector"| VETO["Veto Thruster Valve Firing (＜ 15 ms)"]
+    CBF -->|"Safe: h ≥ 0"| THRUSTER["NRHO Station-Keeping Thrusters"]
 ```

@@ -4564,11 +4564,11 @@ Verdict             : [PASS - ZERO PATHOGEN EXFILTRATION GRADIENT VERIFIED]
     DP["Differential Pressure Transmitters (#055)"] --&gt; HVAC["Multi-Zone Coupled Airflow ODE Solver"]
     BMS["BACnet / Modbus Fan &amp; Damper Commands"] --&gt; GATE["ics-guard Biosafety Gate"]
 
-    HVAC --&gt; CBF{"Inward Flow Safe?&lt;br/&gt;Delta_P &lt;= -15 Pa Every Zone?"}
+    HVAC --&gt; CBF{"Inward Flow Safe?&lt;br/&gt;Delta_P ≤ -15 Pa Every Zone?"}
     GATE --&gt; CBF
 
-    CBF --&gt;|Breach: Positive Pressure Risk| ISOLATE["Trip Supply Fans &amp; Snap Hermetic Dampers (&lt; 20 ms)"]
-    CBF --&gt;|Negative Cascade: h &gt;= 0| EXHAUST["Dual-Stage HEPA BIBO Exhaust"]</code></pre>
+    CBF --&gt;|"Breach: Positive Pressure Risk"| ISOLATE["Trip Supply Fans &amp; Snap Hermetic Dampers (＜ 20 ms)"]
+    CBF --&gt;|"Negative Cascade: h ≥ 0"| EXHAUST["Dual-Stage HEPA BIBO Exhaust"]</code></pre>
 
 
 

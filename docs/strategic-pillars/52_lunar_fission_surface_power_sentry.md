@@ -78,9 +78,9 @@ flowchart LR
     TC["CCSDS 133 Uplink Telecommands"] --> AUTH["ccsds-guard SDLS & Anti-Replay Gate"]
     HEAT["NaK Heat-Pipe & Core Thermocouples"] --> ODE["Capillary Heat-Pipe & Stirling PV Solver"]
     
-    AUTH --> CBF{"Thermal Barrier<br/>T_freeze < T_core < T_max?"}
+    AUTH --> CBF{"Thermal Barrier<br/>T_freeze ＜ T_core ＜ T_max?"}
     ODE --> CBF
     
-    CBF -->|Breach: Load Drop or Core Excursion| SCRAM["Release BeO Reflector Spring Latches (< 15 ms)"]
-    CBF -->|Nominal: h >= 0| HABITAT["40 kWe Lunar Habitat Microgrid"]
+    CBF -->|"Breach: Load Drop or Core Excursion"| SCRAM["Release BeO Reflector Spring Latches (＜ 15 ms)"]
+    CBF -->|"Nominal: h ≥ 0"| HABITAT["40 kWe Lunar Habitat Microgrid"]
 ```

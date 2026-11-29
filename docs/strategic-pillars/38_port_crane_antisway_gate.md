@@ -101,10 +101,10 @@ flowchart TD
     HOIST_ENCODER["Cable Length Rotary Encoder"] --> INGRESS
     
     INGRESS --> CRANE_GUARD["Port Crane Anti-Sway Sentry (aryo port-crane)"]
-    CRANE_GUARD --> EVAL{"Nonlinear Pendulum Barrier h(theta, theta_dot) >= 0"}
+    CRANE_GUARD --> EVAL{"Nonlinear Pendulum Barrier h(theta, theta_dot) ≥ 0"}
     
-    EVAL -->|Nominal: Sway Angle <= 1.5 deg| PASS["Pass VFD Drive Acceleration"]
-    EVAL -->|Resonance Amplification Detected| SHAPE["Apply ZVD Anti-Sway Reshaping (< 2 ms)"]
+    EVAL -->|"Nominal: Sway Angle ≤ 1.5 deg"| PASS["Pass VFD Drive Acceleration"]
+    EVAL -->|"Resonance Amplification Detected"| SHAPE["Apply ZVD Anti-Sway Reshaping (＜ 2 ms)"]
     
     SHAPE --> MOTORS["Trolley Inverter Drive: Container Landed With Zero Sway"]
 ```

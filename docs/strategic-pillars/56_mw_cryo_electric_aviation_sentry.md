@@ -78,9 +78,9 @@ flowchart LR
     ARC["Optical Arc Photodiodes & HTS Quench Taps"] --> PASCHEN["Altitude Paschen & Quench Solver"]
     FADEC["AFDX / CANaerospace Thrust Commands"] --> GATE["ccsds-guard / motion-guard Gate"]
     
-    PASCHEN --> CBF{"Yaw & Dielectric Safe?<br/>h(T_port, T_stbd) >= 0"}
+    PASCHEN --> CBF{"Yaw & Dielectric Safe?<br/>h(T_port, T_stbd) ≥ 0"}
     GATE --> CBF
     
-    CBF -->|Arc Fault or Yaw Breach| ISOLATE["Trip SiC Breaker (< 50 µs) & Balance Opposing Wing (< 5 ms)"]
-    CBF -->|Nominal: h >= 0| INVERTERS["5 MW Cryo Wing Propulsors"]
+    CBF -->|"Arc Fault or Yaw Breach"| ISOLATE["Trip SiC Breaker (＜ 50 µs) & Balance Opposing Wing (＜ 5 ms)"]
+    CBF -->|"Nominal: h ≥ 0"| INVERTERS["5 MW Cryo Wing Propulsors"]
 ```

@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Radar-Matcher-02 + xinfer AE"]
         E3["matrix-edge-03<br/>Helm-Safety-Barrier-03"]
 
-        NEX["matrix-nexus (10.240.117.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.117.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Spoofed NMEA AIS Vessel Tracks| E1 & E2 & E3
+    APP -->|"Spoofed NMEA AIS Vessel Tracks"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|Nav Correlation Alerts :50051| NEX
+    E1 & E2 & E3 -->|"Nav Correlation Alerts :50051"| NEX
 ```
 
 ---

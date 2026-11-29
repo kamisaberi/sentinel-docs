@@ -79,9 +79,9 @@ flowchart LR
     SEIS["Vacuum Seismometers & Quadrant Photodiodes"] --> PEND["12-DOF Quadruple Pendulum ODE Solver"]
     DSP["Active Seismic Control Loop Commands"] --> GATE["ics-guard / motion-guard Fast-Path"]
     
-    PEND --> CBF{"Pendulum Energy Barrier<br/>E_total <= E_fiber_safe?"}
+    PEND --> CBF{"Pendulum Energy Barrier<br/>E_total ≤ E_fiber_safe?"}
     GATE --> CBF
     
-    CBF -->|Breach: Eigenmode Resonance| CLAMP["Clamp Voice-Coil DACs & Engage Eddy Stops (< 10 µs)"]
-    CBF -->|Safe: h >= 0| MIRRORS["Fused-Silica Test Mass Mirrors (TEM_00 Locked)"]
+    CBF -->|"Breach: Eigenmode Resonance"| CLAMP["Clamp Voice-Coil DACs & Engage Eddy Stops (＜ 10 µs)"]
+    CBF -->|"Safe: h ≥ 0"| MIRRORS["Fused-Silica Test Mass Mirrors (TEM_00 Locked)"]
 ```

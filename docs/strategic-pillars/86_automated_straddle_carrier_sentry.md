@@ -79,9 +79,9 @@ flowchart LR
     LIDAR["3D LiDAR & Hoist Load Cells (MOT1)"] --> DYN["4WIS Kinematics & Rollover (LTR) Solver"]
     FMS["FMS Dispatch & Steering Commands"] --> GATE["motion-guard / vision-guard Port Gate"]
     
-    DYN --> CBF{"Kinematics Safe?<br/>LTR <= 0.75 & Clearance Safe?"}
+    DYN --> CBF{"Kinematics Safe?<br/>LTR ≤ 0.75 & Clearance Safe?"}
     GATE --> CBF
     
-    CBF -->|Breach: Rollover or Stack Impact| BRAKE["Clamp Steering Rate & Fire Brakes (< 20 ms)"]
-    CBF -->|Safe: h >= 0| DRIVES["4WIS Traction & Hoist Drives"]
+    CBF -->|"Breach: Rollover or Stack Impact"| BRAKE["Clamp Steering Rate & Fire Brakes (＜ 20 ms)"]
+    CBF -->|"Safe: h ≥ 0"| DRIVES["4WIS Traction & Hoist Drives"]
 ```

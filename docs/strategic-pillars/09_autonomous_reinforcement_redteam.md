@@ -82,12 +82,12 @@ Fleet Readiness      : IMMUNIZED BEFORE ADVERSARY WEAPONIZATION
 
 ```mermaid
 flowchart LR
-    RL["Autonomous RL Agent (sentinel-lab)"] -->|Perturbs Multi-Bus Inputs| TWIN["Digital Twin Scenario (sentinel-matrix)"]
+    RL["Autonomous RL Agent (sentinel-lab)"] -->|"Perturbs Multi-Bus Inputs"| TWIN["Digital Twin Scenario (sentinel-matrix)"]
     TWIN --> ODE["Continuous RK4 Plant ODE Simulation"]
     
     ODE --> EVAL{"Safety Barrier State h(x)"}
-    EVAL -->|h(x) >= 0: Plant Safe| RL
-    EVAL -->|h(x) < 0: Physical Failure Induced| HARVEST["Capture Exploit Action Trajectory"]
+    EVAL -->|"h(x) ≥ 0: Plant Safe"| RL
+    EVAL -->|"h(x) ＜ 0: Physical Failure Induced"| HARVEST["Capture Exploit Action Trajectory"]
     
     HARVEST --> SYNTH["sentinel-artifact synthesize-vaccine"]
     SYNTH --> DEPLOY["Auto-Deploy eBPF Clamp to Production Fleet"]

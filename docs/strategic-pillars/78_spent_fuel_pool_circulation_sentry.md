@@ -78,9 +78,9 @@ flowchart LR
     LEVEL["Ultrasonic Level & Pool RTD Grids"] --> ODE["Decay-Heat & Evaporation Mass-Balance Solver"]
     PLC["Drain Valve & HX Pump Commands"] --> GATE["ics-guard Nuclear Pool Gate"]
     
-    ODE --> CBF{"Pool Safe?<br/>Depth >= 7.0m & Subcooled?"}
+    ODE --> CBF{"Pool Safe?<br/>Depth ≥ 7.0m & Subcooled?"}
     GATE --> CBF
     
-    CBF -->|Breach: Siphon Drain or HX Loss| MAKEUP["Lock Drain Valves & Open Gravity Make-Up (< 2 s)"]
-    CBF -->|Nominal: h >= 0| POOL["Submerged Spent Fuel Assemblies"]
+    CBF -->|"Breach: Siphon Drain or HX Loss"| MAKEUP["Lock Drain Valves & Open Gravity Make-Up (＜ 2 s)"]
+    CBF -->|"Nominal: h ≥ 0"| POOL["Submerged Spent Fuel Assemblies"]
 ```

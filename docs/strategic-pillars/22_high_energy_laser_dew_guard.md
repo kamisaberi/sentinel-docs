@@ -91,10 +91,10 @@ flowchart LR
     PUMP_DIODES["Solid-State Laser Pump Diodes (300 kW Optical Energy)"] --> RESONATOR["Resonator Cavity & Deformable Mirror"]
     RESONATOR --> WINDOW["Output Zinc Selenide (ZnSe) Window"]
     
-    WINDOW -.->|Optical Back-Scatter Reflection| PHOTODIODE["InGaAs Fast Back-Reflection Sensor (< 1 ns)"]
+    WINDOW -.->|"Optical Back-Scatter Reflection"| PHOTODIODE["InGaAs Fast Back-Reflection Sensor (＜ 1 ns)"]
     PHOTODIODE --> DEW_GUARD["DEW Optic Guard Fast-Path (aryo dew)"]
     
-    DEW_GUARD --> EVAL{"Ablation Invariant h(P_refl) >= 0"}
-    EVAL -->|Back-Reflection Spike / Coolant Drop| CROWBAR["Hardware RF Gate Quench (< 840 ns)"]
+    DEW_GUARD --> EVAL{"Ablation Invariant h(P_refl) ≥ 0"}
+    EVAL -->|"Back-Reflection Spike / Coolant Drop"| CROWBAR["Hardware RF Gate Quench (＜ 840 ns)"]
     CROWBAR --> DUMP["Laser Pumping Halted: Optics Preserved"]
 ```

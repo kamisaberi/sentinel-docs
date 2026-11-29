@@ -4561,15 +4561,15 @@ Verdict             : [ARMED - PATIENT SAFETY INVARIANT VERIFIED]
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart LR
-    MASTER["Surgeon Master Console (f_m, v_m)"] --&gt;|5G URLLC + TSN 802.1Qbv| GATE["motion-guard Bilateral Haptic Gate"]
-    GATE --&gt; TDPA{"Passivity Observer&lt;br/&gt;E_obs(t) &gt;= 0?"}
+    MASTER["Surgeon Master Console (f_m, v_m)"] --&gt;|"5G URLLC + TSN 802.1Qbv"| GATE["motion-guard Bilateral Haptic Gate"]
+    GATE --&gt; TDPA{"Passivity Observer&lt;br/&gt;E_obs(t) ≥ 0?"}
 
-    TDPA --&gt;|E_obs &lt; 0: Jitter Energy Spike| DAMP["Activate Adaptive TDPA Damping (&lt; 1 ms)"]
-    TDPA --&gt;|E_obs &gt;= 0: Strictly Passive| CBF{"Tissue Force CBF&lt;br/&gt;||F|| &lt;= F_rupture?"}
+    TDPA --&gt;|"E_obs ＜ 0: Jitter Energy Spike"| DAMP["Activate Adaptive TDPA Damping (＜ 1 ms)"]
+    TDPA --&gt;|"E_obs ≥ 0: Strictly Passive"| CBF{"Tissue Force CBF&lt;br/&gt;||"F"|| ≤ F_rupture?"}
 
     DAMP --&gt; CBF
-    CBF --&gt;|Breach: Puncture Risk| STO["Clamp Torque &amp; Latch Safe Stop"]
-    CBF --&gt;|Safe: h(F) &gt;= 0| SLAVE["Remote Surgical Manipulator (f_s, v_s)"]</code></pre>
+    CBF --&gt;|"Breach: Puncture Risk"| STO["Clamp Torque &amp; Latch Safe Stop"]
+    CBF --&gt;|"Safe: h(F) ≥ 0"| SLAVE["Remote Surgical Manipulator (f_s, v_s)"]</code></pre>
 
 
 

@@ -4570,8 +4570,8 @@ Proof Digest       : SHA256:8f4c2e19a0... (Anchored to TPM PCR10)
     PARSER --&gt; SMT_GEN["First-Order Logic SMT-LIB2 Generator"]
     SMT_GEN --&gt; Z3["Z3 / dReal Non-Linear SMT Solver"]
 
-    Z3 --&gt;|SAT: Counterexample Found| REJECT["REJECT BLUEPRINT&lt;br/&gt;Unsafe Parameter Hole Identified"]
-    Z3 --&gt;|UNSAT: No Counterexample Exists| CERT["Generate Signed Mathematical Proof Certificate"]
+    Z3 --&gt;|"SAT: Counterexample Found"| REJECT["REJECT BLUEPRINT&lt;br/&gt;Unsafe Parameter Hole Identified"]
+    Z3 --&gt;|"UNSAT: No Counterexample Exists"| CERT["Generate Signed Mathematical Proof Certificate"]
     CERT --&gt; SEAL["Embed Proof into .blueprint Manifest (Ed25519 Signed)"]
     SEAL --&gt; TPM["Extend TPM 2.0 PCR10 Attestation Hash"]</code></pre>
 

@@ -101,9 +101,9 @@ flowchart TD
     SPND["In-Core Self-Powered Neutron Detectors (SPND, 100 kHz)"] --> NTP_GUARD
     TURBOPUMP["Turbopump Propellant Mass Flow Sensors"] --> NTP_GUARD
     
-    NTP_GUARD --> EVAL{"Point-Kinetics & Thermal Barrier h(rho, T_fuel) >= 0"}
-    EVAL -->|Nominal: Sub-Critical Reactivity & Stable Cooling| PERMIT["Pass Throttle & Drum Motor Step Commands"]
-    EVAL -->|Reactivity Surge / Thermal Runaway Detected| SCRAM["Trip Pneumatic SCRAM Latches (< 10 ms)"]
+    NTP_GUARD --> EVAL{"Point-Kinetics & Thermal Barrier h(rho, T_fuel) ≥ 0"}
+    EVAL -->|"Nominal: Sub-Critical Reactivity & Stable Cooling"| PERMIT["Pass Throttle & Drum Motor Step Commands"]
+    EVAL -->|"Reactivity Surge / Thermal Runaway Detected"| SCRAM["Trip Pneumatic SCRAM Latches (＜ 10 ms)"]
     
     SCRAM --> DRUMS["Control Drums Spring-Driven to Poison Position: Reactor Safe"]
 ```

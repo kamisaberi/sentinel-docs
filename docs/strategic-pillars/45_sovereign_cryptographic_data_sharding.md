@@ -96,12 +96,12 @@ Zeroization Sentry  : ARMED (< 1 µs Automated Quorum Scrub on Tamper)
 flowchart TD
     ASSET["Classified Blueprint / Sovereign Dataset (S)"] --> SSS["Shamir's Secret Sharing Polynomial Split (k=3, n=5 over GF(2^8))"]
     
-    SSS -->|PQC Tunnel| NL["Shard #1: Netherlands (TPM Sealed)"]
-    SSS -->|PQC Tunnel| CH["Shard #2: Switzerland (TPM Sealed)"]
-    SSS -->|PQC Tunnel| IS["Shard #3: Iceland (TPM Sealed)"]
-    SSS -->|PQC Tunnel| SE["Shard #4: Sweden (TPM Sealed)"]
-    SSS -->|PQC Tunnel| DE["Shard #5: Germany (TPM Sealed)"]
+    SSS -->|"PQC Tunnel"| NL["Shard #1: Netherlands (TPM Sealed)"]
+    SSS -->|"PQC Tunnel"| CH["Shard #2: Switzerland (TPM Sealed)"]
+    SSS -->|"PQC Tunnel"| IS["Shard #3: Iceland (TPM Sealed)"]
+    SSS -->|"PQC Tunnel"| SE["Shard #4: Sweden (TPM Sealed)"]
+    SSS -->|"PQC Tunnel"| DE["Shard #5: Germany (TPM Sealed)"]
     
-    SUBPOENA["Foreign Extraterritorial Subpoena / Single DC Seizure"] -.->|Seizes 1 or 2 Shards| ZERO_INFO["0 Bits of Information Leaked (Information-Theoretic Secrecy)"]
-    SUBPOENA -.->|Triggers Tamper Alert| SCRUB["Surviving Nodes Auto-Zeroize Shards (< 1 µs)"]
+    SUBPOENA["Foreign Extraterritorial Subpoena / Single DC Seizure"] -.->|"Seizes 1 or 2 Shards"| ZERO_INFO["0 Bits of Information Leaked (Information-Theoretic Secrecy)"]
+    SUBPOENA -.->|"Triggers Tamper Alert"| SCRUB["Surviving Nodes Auto-Zeroize Shards (＜ 1 µs)"]
 ```

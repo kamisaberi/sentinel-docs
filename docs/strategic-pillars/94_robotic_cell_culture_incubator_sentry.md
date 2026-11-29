@@ -78,9 +78,9 @@ flowchart LR
     GAS["NDIR CO2, Zirconia O2 & PT1000 Sensors"] --> DIFF["Gas Diffusion & Thermal Inertia Solver"]
     GANTRY["Robotic Plate-Handler & Gas Valve Commands"] --> GATE["ics-guard / motion-guard Lab Gate"]
     
-    DIFF --> CBF{"Vault Safe?<br/>|dT| <= 0.1 C & |dCO2| <= 0.1%?"}
+    DIFF --> CBF{"Vault Safe?<br/>|"dT"| ≤ 0.1 C & |"dCO2"| ≤ 0.1%?"}
     GATE --> CBF
     
-    CBF -->|Breach: Gas Drift or Door Held Open| LOCK["Close Airlock & Flag Affected Barcodes"]
-    CBF -->|Nominal: h >= 0| SEAL["Seal GLP Provenance in CasStore + TPM"]
+    CBF -->|"Breach: Gas Drift or Door Held Open"| LOCK["Close Airlock & Flag Affected Barcodes"]
+    CBF -->|"Nominal: h ≥ 0"| SEAL["Seal GLP Provenance in CasStore + TPM"]
 ```

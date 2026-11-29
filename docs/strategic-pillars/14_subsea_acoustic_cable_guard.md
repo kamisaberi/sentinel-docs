@@ -80,11 +80,11 @@ Target Contact      : DETECTED at km 42.18
 flowchart LR
     SUBSEA_CABLE["Subsea Fiber-Optic Telecommunication Cable (Seafloor)"] --> INTERROGATOR["DAS C-OTDR Optical Interrogator (Coastal Landing Station)"]
     
-    VESSEL["Adversary Vessel / Anchor Drag / Sabotage Diver"] -.->|Acoustic Shockwave Strain| SUBSEA_CABLE
+    VESSEL["Adversary Vessel / Anchor Drag / Sabotage Diver"] -.->|"Acoustic Shockwave Strain"| SUBSEA_CABLE
     
-    INTERROGATOR -->|Real-Time Fiber Strain I(z, t)| DSP["Hydroacoustic Waveform Ingress (Bus A / AF_XDP)"]
+    INTERROGATOR -->|"Real-Time Fiber Strain I(z, t)"| DSP["Hydroacoustic Waveform Ingress (Bus A / AF_XDP)"]
     DSP --> BPF["Blade-Pass Frequency & Cavitation Classifier (xinfer)"]
     
-    BPF -->|Contact Classified: Anchor Dragging| C2["Maritime Nexus C2 Mesh"]
+    BPF -->|"Contact Classified: Anchor Dragging"| C2["Maritime Nexus C2 Mesh"]
     C2 --> COAST_GUARD["Automatic Dispatch to Naval Patrol & Coast Guard"]
 ```

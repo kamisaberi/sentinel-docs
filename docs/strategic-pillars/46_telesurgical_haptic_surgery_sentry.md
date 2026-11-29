@@ -75,13 +75,13 @@ Verdict             : [ARMED - PATIENT SAFETY INVARIANT VERIFIED]
 
 ```mermaid
 flowchart LR
-    MASTER["Surgeon Master Console (f_m, v_m)"] -->|5G URLLC + TSN 802.1Qbv| GATE["motion-guard Bilateral Haptic Gate"]
-    GATE --> TDPA{"Passivity Observer<br/>E_obs(t) >= 0?"}
+    MASTER["Surgeon Master Console (f_m, v_m)"] -->|"5G URLLC + TSN 802.1Qbv"| GATE["motion-guard Bilateral Haptic Gate"]
+    GATE --> TDPA{"Passivity Observer<br/>E_obs(t) ≥ 0?"}
     
-    TDPA -->|E_obs < 0: Jitter Energy Spike| DAMP["Activate Adaptive TDPA Damping (< 1 ms)"]
-    TDPA -->|E_obs >= 0: Strictly Passive| CBF{"Tissue Force CBF<br/>||F|| <= F_rupture?"}
+    TDPA -->|"E_obs ＜ 0: Jitter Energy Spike"| DAMP["Activate Adaptive TDPA Damping (＜ 1 ms)"]
+    TDPA -->|"E_obs ≥ 0: Strictly Passive"| CBF{"Tissue Force CBF<br/>||"F"|| ≤ F_rupture?"}
     
     DAMP --> CBF
-    CBF -->|Breach: Puncture Risk| STO["Clamp Torque & Latch Safe Stop"]
-    CBF -->|Safe: h(F) >= 0| SLAVE["Remote Surgical Manipulator (f_s, v_s)"]
+    CBF -->|"Breach: Puncture Risk"| STO["Clamp Torque & Latch Safe Stop"]
+    CBF -->|"Safe: h(F) ≥ 0"| SLAVE["Remote Surgical Manipulator (f_s, v_s)"]
 ```

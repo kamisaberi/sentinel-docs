@@ -79,9 +79,9 @@ flowchart LR
     PROBES["Cavity I/Q Pickup Probes & Reflected Power"] --> LORENTZ["Lorentz Detuning & Microphonics ODE"]
     LLRF["FPGA LLRF Piezo & Klystron Commands"] --> GATE["ics-guard / motion-guard RF Gate"]
     
-    LORENTZ --> CBF{"Resonance Safe?<br/>|Delta_f| <= 50 Hz?"}
+    LORENTZ --> CBF{"Resonance Safe?<br/>|"Delta_f"| ≤ 50 Hz?"}
     GATE --> CBF
     
-    CBF -->|Breach: Piezo Resonance or Quench| CLAMP["Clamp Piezo DACs & Trip RF PIN-Diode (< 5 µs)"]
-    CBF -->|Locked: h >= 0| CAVITY["2.0 K Niobium SRF Cavity"]
+    CBF -->|"Breach: Piezo Resonance or Quench"| CLAMP["Clamp Piezo DACs & Trip RF PIN-Diode (＜ 5 µs)"]
+    CBF -->|"Locked: h ≥ 0"| CAVITY["2.0 K Niobium SRF Cavity"]
 ```

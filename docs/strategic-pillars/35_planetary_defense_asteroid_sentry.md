@@ -104,9 +104,9 @@ flowchart TD
     ASTEROID_EPHEMERIS["High-Precision Target Asteroid Ephemeris (DE440 Solar System Model)"] --> DEFENSE_SENTRY
     DEFENSE_SENTRY --> NBODY["N-Body Relativistic Orbit Propagator (100-Year Forward Horizon)"]
     
-    NBODY --> EVAL{"Future Earth Encounter B-Plane Barrier h(B, Delta_v) >= 0"}
-    EVAL -->|Trajectory Safe: Zero Earth Collision Risk| EXECUTE["Authorize High-Thrust Kinetic Impact Burn"]
-    EVAL -->|Earth-Crossing Resonant Keyhole Risk Detected| VETO["Veto Thruster Firing (< 10 µs)"]
+    NBODY --> EVAL{"Future Earth Encounter B-Plane Barrier h(B, Delta_v) ≥ 0"}
+    EVAL -->|"Trajectory Safe: Zero Earth Collision Risk"| EXECUTE["Authorize High-Thrust Kinetic Impact Burn"]
+    EVAL -->|"Earth-Crossing Resonant Keyhole Risk Detected"| VETO["Veto Thruster Firing (＜ 10 µs)"]
     
     VETO --> SAFE_DRIFT["Spacecraft Enters Passive Flyby: Earth Collateral Safe"]
 ```

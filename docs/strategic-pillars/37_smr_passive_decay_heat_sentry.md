@@ -100,9 +100,9 @@ flowchart TD
     INGRESS --> SMR_GUARD["SMR Passive Safety Sentry (aryo smr)"]
     SMR_GUARD --> THERMOSIPHON["Boussinesq Natural Circulation ODE Engine"]
     
-    THERMOSIPHON --> EVAL{"Convective Heat Invariant h(m_dot, P_decay) >= 0"}
-    EVAL -->|Nominal: Natural Circulation Stable| PERMIT["Pass Valve Setpoints"]
-    EVAL -->|Convective Stalling / Damper Closure Detected| GRAVITY["De-Energize Damper Magnets (< 50 ms)"]
+    THERMOSIPHON --> EVAL{"Convective Heat Invariant h(m_dot, P_decay) ≥ 0"}
+    EVAL -->|"Nominal: Natural Circulation Stable"| PERMIT["Pass Valve Setpoints"]
+    EVAL -->|"Convective Stalling / Damper Closure Detected"| GRAVITY["De-Energize Damper Magnets (＜ 50 ms)"]
     
     GRAVITY --> DUMP["Gravity Drops Coolant Louvers: Core Invariant Preserved"]
 ```

@@ -100,8 +100,8 @@ flowchart TD
     SSA_SHIELD --> COWELL["Cowell J2-J4 / Atmospheric Drag Astrodynamic Propagator"]
     
     COWELL --> EVAL{"Encounter Plane Collision Probability (Real Pc vs Spoofed Pc)"}
-    EVAL -->|Legitimate Threat: Real Pc >= 1e-4| AUTHORIZE["Authorize Safe Fuel-Optimal Avoidance Burn"]
-    EVAL -->|Spoofed Threat: Real Pc < 1e-7| VETO["Veto Thruster Firing (< 15 ms)"]
+    EVAL -->|"Legitimate Threat: Real Pc ≥ 1e-4"| AUTHORIZE["Authorize Safe Fuel-Optimal Avoidance Burn"]
+    EVAL -->|"Spoofed Threat: Real Pc ＜ 1e-7"| VETO["Veto Thruster Firing (＜ 15 ms)"]
     
     VETO --> FUEL_SAVED["Propellant Preserved: Lifetime Exhaustion Prevented"]
 ```

@@ -77,9 +77,9 @@ flowchart LR
     POS["Optical Cross-Slot Position & Stator CTs"] --> PARK["Park-Clarke dq Electromagnetic Solver"]
     INV["Wayside Converter Section Switch Commands"] --> GATE["motion-guard / ics-guard Stator Gate"]
     
-    PARK --> CBF{"Phase Sync Safe?<br/>|Delta_theta| <= 1.5 deg?"}
+    PARK --> CBF{"Phase Sync Safe?<br/>|"Delta_theta"| ≤ 1.5 deg?"}
     GATE --> CBF
     
-    CBF -->|Breach: Phase Inversion or Shock| CUT["Disable Section IGBT Gates (< 10 µs)"]
-    CBF -->|Synchronized: h >= 0| STATOR["10 MVA Long-Stator LSM Windings"]
+    CBF -->|"Breach: Phase Inversion or Shock"| CUT["Disable Section IGBT Gates (＜ 10 µs)"]
+    CBF -->|"Synchronized: h ≥ 0"| STATOR["10 MVA Long-Stator LSM Windings"]
 ```

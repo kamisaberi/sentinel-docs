@@ -78,9 +78,9 @@ flowchart LR
     GCMS["Gas Chromatograph & SOEC Impedance Sensors"] --> ODE["Sabatier Stoichiometry & Thermal Gradient ODE"]
     UPLINK["CCSDS / Autonomous Propellant Setpoints"] --> GATE["ccsds-guard / ics-guard Gate"]
     
-    ODE --> CBF{"ISRU Barrier<br/>|dT/dt| <= 3 K/min & Ratio ~ 4:1?"}
+    ODE --> CBF{"ISRU Barrier<br/>|"dT/dt"| ≤ 3 K/min & Ratio ~ 4:1?"}
     GATE --> CBF
     
-    CBF -->|Breach: Ceramic Shock or Coking| PURGE["Isolate Reactant Valves & Inert Purge (< 100 ms)"]
-    CBF -->|Safe: h >= 0| LIQUIFY["Cryogenic LOX / CH4 Liquefaction Tanks"]
+    CBF -->|"Breach: Ceramic Shock or Coking"| PURGE["Isolate Reactant Valves & Inert Purge (＜ 100 ms)"]
+    CBF -->|"Safe: h ≥ 0"| LIQUIFY["Cryogenic LOX / CH4 Liquefaction Tanks"]
 ```

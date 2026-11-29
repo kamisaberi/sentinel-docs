@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02 (10.240.126.102)<br/>Downgrade-Interceptor-02 + OpenSSL 3.5.5"]
         E3["matrix-edge-03 (10.240.126.103)<br/>MTU-Defrag-Governor-03"]
 
-        NEX["matrix-nexus (10.240.126.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.126.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Classical-Only TLS Downgrade Attempt| E1 & E2 & E3
+    APP -->|"Classical-Only TLS Downgrade Attempt"| E1 & E2 & E3
     E1 <--> CLIENT
     E2 <--> SERVER
     E3 <--> PROXY
-    E1 & E2 & E3 -->|PQC Handshake Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"PQC Handshake Telemetry :50051"| NEX
 ```
 
 ---

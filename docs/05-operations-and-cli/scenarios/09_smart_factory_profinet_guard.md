@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Line-Guard-02 + INT8 AE"]
         E3["matrix-edge-03<br/>Cell-Guard-03"]
 
-        NEX["matrix-nexus (10.240.109.10)<br/>gRPC :50051 | REST :9443 | SSE :9444<br/>pack://ics-guard/web"]
+        NEX["matrix-nexus (10.240.109.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444<br/>pack://ics-guard/web"]
     end
 
-    APP -->|S7Comm 0x29 CPU STOP & Logic Write| E1 & E2 & E3
+    APP -->|"S7Comm 0x29 CPU STOP & Logic Write"| E1 & E2 & E3
     E1 <--> PLC1
     E2 <--> PLC2
     E3 <--> PLC3
-    E1 & E2 & E3 -->|Fleet Verdicts :50051| NEX
+    E1 & E2 & E3 -->|"Fleet Verdicts :50051"| NEX
 ```
 
 ---

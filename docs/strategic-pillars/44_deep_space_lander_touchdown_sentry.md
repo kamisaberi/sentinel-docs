@@ -99,9 +99,9 @@ flowchart TD
     BUS_C --> LANDER_GUARD["Deep-Space Lander Sentry (aryo deep-space-lander)"]
     DOPPLER["Doppler Velocimeter & IMU Kinematics"] --> LANDER_GUARD
     
-    LANDER_GUARD --> EVAL{"Slope (<= 8 deg), Impact Speed & Propellant Barrier h >= 0"}
-    EVAL -->|Certified Smooth Pad & Sufficient Fuel| LAND["Authorize Final Powered Touchdown Sequence"]
-    EVAL -->|Boulder / Steep Crater / Fuel Exhaustion Risk| ABORT["Clamp Divert & Engage Hover Hold (< 15 ms)"]
+    LANDER_GUARD --> EVAL{"Slope (≤ 8 deg), Impact Speed & Propellant Barrier h ≥ 0"}
+    EVAL -->|"Certified Smooth Pad & Sufficient Fuel"| LAND["Authorize Final Powered Touchdown Sequence"]
+    EVAL -->|"Boulder / Steep Crater / Fuel Exhaustion Risk"| ABORT["Clamp Divert & Engage Hover Hold (＜ 15 ms)"]
     
     ABORT --> SAFE_PAD["Revert to Pre-Certified Safe Pad: Lander Preserved"]
 ```

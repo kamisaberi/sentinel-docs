@@ -86,8 +86,8 @@ flowchart TD
     STAGE_DRIVE["Stage Linear Induction Motors (10g Acceleration)"] <--> FAB_SENTRY
     VACUUM["Chamber Ionization Pressure Gauge (#532)"] --> FAB_SENTRY
     
-    FAB_SENTRY --> EVAL{"Nagumo Clearance Invariant h(p, v) >= 0"}
-    EVAL -->|Nominal: Clearance Preserved| PASS["Pass Microsecond Positioning Command"]
-    EVAL -->|Violation: Stage Collision Imminent| CROWBAR["Optocoupled Crowbar Trip (< 10 ns)"]
+    FAB_SENTRY --> EVAL{"Nagumo Clearance Invariant h(p, v) ≥ 0"}
+    EVAL -->|"Nominal: Clearance Preserved"| PASS["Pass Microsecond Positioning Command"]
+    EVAL -->|"Violation: Stage Collision Imminent"| CROWBAR["Optocoupled Crowbar Trip (＜ 10 ns)"]
     CROWBAR --> SAFE_BRAKE["Dynamic Braking Clamp: Reticle & Optics Preserved"]
 ```

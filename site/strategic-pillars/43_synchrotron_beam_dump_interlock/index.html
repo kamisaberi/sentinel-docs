@@ -4578,10 +4578,10 @@ Radiation Safety    : CERN SIL-4 / IEC 61508 Beam Protection Invariant Verified
     BPM_SENSORS["Beam Position Monitors (Transverse Orbit x, y)"] --&gt; INGRESS
 
     INGRESS --&gt; SYNC_GUARD["Synchrotron Beam Sentry (aryo synchrotron)"]
-    SYNC_GUARD --&gt; EVAL{"Quench &amp; Aperture Invariant h(E_loss, x_orbit) &gt;= 0"}
+    SYNC_GUARD --&gt; EVAL{"Quench &amp; Aperture Invariant h(E_loss, x_orbit) ≥ 0"}
 
-    EVAL --&gt;|Nominal: Stable Circulating Beam| KEEP["Maintain Closed Optical BIS Interlock Loop"]
-    EVAL --&gt;|Beam Loss Spike / Orbit Excursion Detected| DUMP["Open Optical BIS Loop &amp; Fire Kickers (&lt; 800 ns)"]
+    EVAL --&gt;|"Nominal: Stable Circulating Beam"| KEEP["Maintain Closed Optical BIS Interlock Loop"]
+    EVAL --&gt;|"Beam Loss Spike / Orbit Excursion Detected"| DUMP["Open Optical BIS Loop &amp; Fire Kickers (＜ 800 ns)"]
 
     DUMP --&gt; ABSORBER["350 MJ Beam Safely Extracted to External Graphite Dump"]</code></pre>
 

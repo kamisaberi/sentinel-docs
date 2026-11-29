@@ -4582,8 +4582,8 @@ Airworthiness Level : EASA SC-VTOL Cat Enhanced / FAA Part 135 Compliant
     IMU["Redundant Fiber-Optic Gyros &amp; Accelerometers"] --&gt; GUARD
 
     GUARD --&gt; EVAL{"Nagumo CBF Evaluator (Stall, VRS, Energy Bounds)"}
-    EVAL --&gt;|Command Within Safe Envelope| PERMIT["Pass Commanded DEP Motor RPM &amp; Tilt Angles"]
-    EVAL --&gt;|Command Violates Flight Safety| OVERRIDE["Sub-20 µs Quadratic Programming Recovery Override"]
+    EVAL --&gt;|"Command Within Safe Envelope"| PERMIT["Pass Commanded DEP Motor RPM &amp; Tilt Angles"]
+    EVAL --&gt;|"Command Violates Flight Safety"| OVERRIDE["Sub-20 µs Quadratic Programming Recovery Override"]
 
     PERMIT --&gt; MOTORS["DEP Motor Inverters &amp; Tilt-Wing Actuators"]
     OVERRIDE --&gt; MOTORS</code></pre>

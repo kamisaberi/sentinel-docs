@@ -105,6 +105,6 @@ flowchart LR
     HYBRID_KEM --> SS["Joint Key Derivation: HKDF(ss_classical || ss_quantum)"]
     SS --> TUNNEL["Post-Quantum Encrypted Tunnel (gRPC :50051 / SSE :9444)"]
     
-    ADVERSARY["Quantum Adversary (Harvest-Now-Decrypt-Later)"] -.->|Intercepts Ciphertext| ARCHIVE[("Adversary Storage Archive")]
-    ARCHIVE -.->|CRQC Quantum Attack (Shor's Algorithm)| FAIL["DECRYPTION FAILED<br/>M-LWE Lattice Remains Mathematically Unbroken"]
+    ADVERSARY["Quantum Adversary (Harvest-Now-Decrypt-Later)"] -.->|"Intercepts Ciphertext"| ARCHIVE[("Adversary Storage Archive")]
+    ARCHIVE -.->|"CRQC Quantum Attack (Shor's Algorithm)"| FAIL["DECRYPTION FAILED<br/>M-LWE Lattice Remains Mathematically Unbroken"]
 ```

@@ -100,9 +100,9 @@ flowchart LR
     PRESSURE_SENSORS["Piezoresistive Dynamic Pressure Array (#052)"] --> SWRO_SENTRY
     ORP_PROBES["Oxidation-Reduction Potential (ORP) Chlorine Probes"] --> SWRO_SENTRY
     
-    SWRO_SENTRY --> EVAL{"Kedem-Katchalsky & Burst Invariant h(Delta_P, ORP) >= 0"}
-    EVAL -->|Nominal: Pressure & Chemistry Safe| PASS["Pass VFD & Valve Setpoints"]
-    EVAL -->|Pressure Shockwave or Chlorine Surge| DUMP["Trip Pilot-Operated Dump Valve (< 80 ms)"]
+    SWRO_SENTRY --> EVAL{"Kedem-Katchalsky & Burst Invariant h(Delta_P, ORP) ≥ 0"}
+    EVAL -->|"Nominal: Pressure & Chemistry Safe"| PASS["Pass VFD & Valve Setpoints"]
+    EVAL -->|"Pressure Shockwave or Chlorine Surge"| DUMP["Trip Pilot-Operated Dump Valve (＜ 80 ms)"]
     
     DUMP --> OUTFALL["High-Pressure Brine Diverted to Outfall: Membranes Saved"]
 ```

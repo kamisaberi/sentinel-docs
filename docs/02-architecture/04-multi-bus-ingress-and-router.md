@@ -8,15 +8,15 @@
 
 ```mermaid
 graph TD
-    BA[Bus A: AF_PACKET Raw L2 / IP] --> IM[IngressManager]
-    BB[Bus B: SocketCAN / CAN-FD] --> IM
-    BC[Bus C: POSIX ShmRing /dev/shm] --> IM
-    BD[Bus D: V4L2 Video / MIPI-CSI2] --> IM
+    BA["Bus A: AF_PACKET Raw L2 / IP"] --> IM["IngressManager"]
+    BB["Bus B: SocketCAN / CAN-FD"] --> IM
+    BC["Bus C: POSIX ShmRing /dev/shm"] --> IM
+    BD["Bus D: V4L2 Video / MIPI-CSI2"] --> IM
 
-    IM --> |Tag reserved: 0..4| MR[2-Tier ModelRouter]
-    MR --> |Tier 1: < 120 ns| REFLEX[Cartridge Reflex Dissector]
-    REFLEX --> |Pass| AI[Tier 2: xInfer Neural Inference]
-    AI --> |Threat Detected| KDROP[KernelDropInjector -> eBPF Map]
+    IM --> |"Tag reserved: 0..4"| MR["2-Tier ModelRouter"]
+    MR --> |"Tier 1: ＜ 120 ns"| REFLEX["Cartridge Reflex Dissector"]
+    REFLEX --> |"Pass"| AI["Tier 2: xInfer Neural Inference"]
+    AI --> |"Threat Detected"| KDROP["KernelDropInjector -> eBPF Map"]
 ```
 
 * **Bus A (Raw Layer-2 & Ethernet):** `AF_PACKET` (`SOCK_RAW`, `htons(ETH_P_ALL)`) with `SO_TIMESTAMPING` hardware PTP timestamps and `PACKET_OUTGOING` suppression. Parses Non-IP L2 frames (**IEC 61850 GOOSE `0x88B8`**, **SV `0x88BA`**, **EtherCAT `0x88A4`**) directly on the wire.

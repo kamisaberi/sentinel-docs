@@ -81,6 +81,6 @@ flowchart LR
     STEFAN --> CBF{"Core Excursion?<br/>T_core > T_scram & Blower ON?"}
     GATE --> CBF
     
-    CBF -->|Malicious Over-Cooling During Excursion| CUT["Cut Blowers & Fire Induction Drain (< 50 ms)"]
-    CBF -->|Nominal: h >= 0| VALVE["FLiBe Freeze-Plug Drain Valve"]
+    CBF -->|"Malicious Over-Cooling During Excursion"| CUT["Cut Blowers & Fire Induction Drain (＜ 50 ms)"]
+    CBF -->|"Nominal: h ≥ 0"| VALVE["FLiBe Freeze-Plug Drain Valve"]
 ```

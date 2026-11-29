@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>BESS-Guard-02 + INT8 AE"]
         E3["matrix-edge-03<br/>Chiller-Guard-03"]
 
-        NEX["matrix-nexus (10.240.103.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.103.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Modbus Overcharge & Chiller Kill| E1 & E2 & E3
+    APP -->|"Modbus Overcharge & Chiller Kill"| E1 & E2 & E3
     E1 <--> BMS1
     E2 <--> BMS2
     E3 <--> BMS3
-    E1 & E2 & E3 -->|CBF Alerts :50051| NEX
+    E1 & E2 & E3 -->|"CBF Alerts :50051"| NEX
 ```
 
 ---

@@ -93,11 +93,11 @@ flowchart TD
         ROGUE["UAV-04 (ROGUE / Jammed: Injecting False Vectors)"]
     end
     
-    UAV1 <-->|aBFT Threshold Encrypted Shares| UAV2
-    UAV2 <-->|aBFT Threshold Encrypted Shares| UAV3
-    ROGUE -.->|Injects Conflicting State| UAV1 & UAV2 & UAV3
+    UAV1 <-->|"aBFT Threshold Encrypted Shares"| UAV2
+    UAV2 <-->|"aBFT Threshold Encrypted Shares"| UAV3
+    ROGUE -.->|"Injects Conflicting State"| UAV1 & UAV2 & UAV3
     
     UAV1 & UAV2 & UAV3 --> CONSENSUS{"aBFT Consensus Quorum (2f+1 Votes)"}
-    CONSENSUS -->|Vote Fails for Rogue Claims| ISOLATE["Isolate UAV-04 & Strike From Command Mesh"]
-    CONSENSUS -->|Valid Threat Agreed| ENFORCE["Autonomous Swarm Maneuver Executed Without Cloud"]
+    CONSENSUS -->|"Vote Fails for Rogue Claims"| ISOLATE["Isolate UAV-04 & Strike From Command Mesh"]
+    CONSENSUS -->|"Valid Threat Agreed"| ENFORCE["Autonomous Swarm Maneuver Executed Without Cloud"]
 ```

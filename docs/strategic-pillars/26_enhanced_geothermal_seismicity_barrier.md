@@ -103,9 +103,9 @@ flowchart TD
     INGRESS --> SEISMIC_GUARD["EGS Seismicity Sentry (aryo seismics)"]
     SEISMIC_GUARD --> MOHR["Mohr-Coulomb & Gutenberg-Richter b-Value ODE Engine"]
     
-    MOHR --> EVAL{"Coulomb Stress Barrier h(CFS, b) >= 0"}
-    EVAL -->|Nominal: Controlled Micro-Fracturing| PASS["Pass High-Pressure Water Injection Commands"]
-    EVAL -->|Fault Slip Imminent (Delta_CFS Spike)| DUMP["Open Hydraulic Bleed Choke (< 100 ms)"]
+    MOHR --> EVAL{"Coulomb Stress Barrier h(CFS, b) ≥ 0"}
+    EVAL -->|"Nominal: Controlled Micro-Fracturing"| PASS["Pass High-Pressure Water Injection Commands"]
+    EVAL -->|"Fault Slip Imminent (Delta_CFS Spike)"| DUMP["Open Hydraulic Bleed Choke (＜ 100 ms)"]
     
     DUMP --> VENT["Wellhead Pressure Dumped: Tectonic Rupture Preempted"]
 ```

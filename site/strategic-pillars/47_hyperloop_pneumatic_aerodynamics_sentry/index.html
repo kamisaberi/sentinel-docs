@@ -4565,10 +4565,10 @@ Emergency Braking   : ARMED (LIM Regenerative + Eddy-Current &lt; 15 ms)
     LIM["Wayside LIM Propulsion Setpoint"] --&gt; GATE
 
     GATE --&gt; KANT["Solve 1D Kantrowitz Choking Limit M_crit"]
-    KANT --&gt; CBF{"CBF Invariance&lt;br/&gt;M_pod &lt;= 0.92 * M_crit?"}
+    KANT --&gt; CBF{"CBF Invariance&lt;br/&gt;M_pod ≤ 0.92 * M_crit?"}
 
-    CBF --&gt;|Breach: Venting or Overspeed| BRAKE["Cut LIM Drive &amp; Deploy Eddy-Current Brakes (&lt; 15 ms)"]
-    CBF --&gt;|Nominal: h(M) &gt;= 0| CRUISE["Sanctioned Subsonic Annular Flow"]</code></pre>
+    CBF --&gt;|"Breach: Venting or Overspeed"| BRAKE["Cut LIM Drive &amp; Deploy Eddy-Current Brakes (＜ 15 ms)"]
+    CBF --&gt;|"Nominal: h(M) ≥ 0"| CRUISE["Sanctioned Subsonic Annular Flow"]</code></pre>
 
 
 

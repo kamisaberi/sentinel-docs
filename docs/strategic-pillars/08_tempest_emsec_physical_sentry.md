@@ -99,7 +99,7 @@ flowchart TD
     PMU --> SENTRY["EMSEC Sentry Kernel Daemon (blackbox-essential)"]
     
     SENTRY --> ENTROPY["Real-Time Shannon Spectral Entropy Evaluation"]
-    ENTROPY -->|Low Entropy Spike: Modulation Detected| DITHER["Activate Microarchitectural Instruction Dithering"]
+    ENTROPY -->|"Low Entropy Spike: Modulation Detected"| DITHER["Activate Microarchitectural Instruction Dithering"]
     
     DITHER --> JITTER["Inject Cycle Stealing & Pipeline Flushes (mfence/lfence)"]
     JITTER --> COLLAPSE["Side-Channel SNR Collapses to Zero<br/>Covert Transmission Rendered Undecodable"]

@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Quote-Stuffing-Barrier-02"]
         E3["matrix-edge-03<br/>L2-Book-Risk-Gate-03"]
 
-        NEX["matrix-nexus (10.240.125.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.125.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Adversarial SBE Quote Stuffing| E1 & E2 & E3
+    APP -->|"Adversarial SBE Quote Stuffing"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|Book Depth Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Book Depth Telemetry :50051"| NEX
 ```
 
 ---

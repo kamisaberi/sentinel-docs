@@ -147,7 +147,7 @@ graph TD
     end
 
     subgraph T0["Tier 0: Foundational Silicon, Kernel & Storage Cores"]
-        BB["blackbox-essential (libblackbox.so: eBPF/XDP < 0.84 µs, W^X SIGKILL)"]
+        BB["blackbox-essential (libblackbox.so: eBPF/XDP ＜ 0.84 µs, W^X SIGKILL)"]
         XI["xinfer-essential (libxinfer.so: 16-Target Zero-Copy C++20 Inference)"]
         FS["sentinel-fs (libsentinelfs.so & sfs: Tier-0 SSFS & SHA-256 CAS)"]
     end

@@ -77,11 +77,11 @@ Verdict             : [CERTIFIED CLEAN - ZERO SLEEPER BACKDOORS]
 
 ```mermaid
 flowchart TD
-    WORKERS["64 Distributed GPU Training Workers"] -->|Submit Gradient Tensors Delta_W| ALLREDUCE["xinfer-forge Zero-Copy ShmRing"]
+    WORKERS["64 Distributed GPU Training Workers"] -->|"Submit Gradient Tensors Delta_W"| ALLREDUCE["xinfer-forge Zero-Copy ShmRing"]
     ALLREDUCE --> SPECTRAL["Power-Iteration Spectral Norm & Cosine Similarity Audit"]
     
-    SPECTRAL -->|Outlier Spike: Backdoor Detected| QUARANTINE["Quarantine Poisoned Worker & Rollback (< 20 ms)"]
-    SPECTRAL -->|Within Lipschitz Bounds| GOLDEN["Golden Attack Safety Regression Gate"]
+    SPECTRAL -->|"Outlier Spike: Backdoor Detected"| QUARANTINE["Quarantine Poisoned Worker & Rollback (＜ 20 ms)"]
+    SPECTRAL -->|"Within Lipschitz Bounds"| GOLDEN["Golden Attack Safety Regression Gate"]
     
-    GOLDEN -->|PASS| SEAL["Seal Certified Weights in CasStore + TPM PCR10"]
+    GOLDEN -->|"PASS"| SEAL["Seal Certified Weights in CasStore + TPM PCR10"]
 ```

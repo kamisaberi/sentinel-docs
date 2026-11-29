@@ -78,9 +78,9 @@ flowchart LR
     CAL["Beamline Calorimeters & Cryo DT Sensors"] --> SYM["Legendre Mode & Energy Balance Solver"]
     MOR["Master Oscillator Firing Sequence"] --> GATE["ics-guard Optical Timing Gate"]
     
-    SYM --> CBF{"Implosion Safe?<br/>Imbalance <= 0.5% & Cryo Locked?"}
+    SYM --> CBF{"Implosion Safe?<br/>Imbalance ≤ 0.5% & Cryo Locked?"}
     GATE --> CBF
     
-    CBF -->|Breach: Asymmetry or Jitter| VETO["Veto Pockels-Cell Seed Trigger (< 10 ns)"]
-    CBF -->|Symmetric: h >= 0| CHAMBER["Gold Hohlraum Fusion Target Chamber"]
+    CBF -->|"Breach: Asymmetry or Jitter"| VETO["Veto Pockels-Cell Seed Trigger (＜ 10 ns)"]
+    CBF -->|"Symmetric: h ≥ 0"| CHAMBER["Gold Hohlraum Fusion Target Chamber"]
 ```

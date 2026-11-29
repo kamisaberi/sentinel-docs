@@ -93,10 +93,10 @@ flowchart LR
     FLIGHT_ECU["Hypersonic Flight ECU (Fuel Flow & Cowl Actuators)"] --> BUS_C
     
     BUS_C --> SCRAMJET_GUARD["Scramjet Unstart Sentry (aryo scramjet)"]
-    SCRAMJET_GUARD --> EVAL{"Waltrup-Billig Shock-Train Invariant h(x) >= 0"}
+    SCRAMJET_GUARD --> EVAL{"Waltrup-Billig Shock-Train Invariant h(x) ≥ 0"}
     
-    EVAL -->|Nominal: Shock Deep in Isolator| PASS["Pass Fuel Flow Setpoints"]
-    EVAL -->|Shock-Train Expulsion Imminent| MITIGATE["Actuate Bleed Doors & Lean Fuel (< 50 µs)"]
+    EVAL -->|"Nominal: Shock Deep in Isolator"| PASS["Pass Fuel Flow Setpoints"]
+    EVAL -->|"Shock-Train Expulsion Imminent"| MITIGATE["Actuate Bleed Doors & Lean Fuel (＜ 50 µs)"]
     
     MITIGATE --> SWALLOWED["Shock-Train Swallowed: Hypersonic Vehicle Preserved"]
 ```

@@ -4564,11 +4564,11 @@ Verdict             : [PASS - MILLIKELVIN QUANTUM CRYOGENICS SECURED]
     CRYO["RuO2 mK Thermometers &amp; Condensing Baratrons"] --&gt; ENTH["3He/4He Enthalpy &amp; Capillary Pressure Solver"]
     GHS["Gas-Handling PLC Compressor &amp; Valve Commands"] --&gt; GATE["ics-guard Cryogenic Gate"]
 
-    ENTH --&gt; CBF{"Cryostat Safe?&lt;br/&gt;P_cond &lt;= 2.8 bar &amp; T_mc &lt;= 20 mK?"}
+    ENTH --&gt; CBF{"Cryostat Safe?&lt;br/&gt;P_cond ≤ 2.8 bar &amp; T_mc ≤ 20 mK?"}
     GATE --&gt; CBF
 
-    CBF --&gt;|Breach: Capillary Clog or Overpressure| DUMP["Halt Compressors &amp; Open 3He Dump Tanks (&lt; 500 ms)"]
-    CBF --&gt;|Stable: h &gt;= 0| QPU["10 mK Superconducting Quantum Processor"]</code></pre>
+    CBF --&gt;|"Breach: Capillary Clog or Overpressure"| DUMP["Halt Compressors &amp; Open 3He Dump Tanks (＜ 500 ms)"]
+    CBF --&gt;|"Stable: h ≥ 0"| QPU["10 mK Superconducting Quantum Processor"]</code></pre>
 
 
 

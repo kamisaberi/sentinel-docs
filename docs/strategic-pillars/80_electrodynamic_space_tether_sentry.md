@@ -77,9 +77,9 @@ flowchart LR
     MAG["3-Axis Magnetometers & Reel Load Cells"] --> WAVE["Lumped-Mass Lorentz String Vibration Solver"]
     MOD["Hollow-Cathode Current Modulation Commands"] --> GATE["ccsds-guard / motion-guard Tether Gate"]
     
-    WAVE --> CBF{"Dynamics Safe?<br/>Skip-Rope <= 2% & Tension Safe?"}
+    WAVE --> CBF{"Dynamics Safe?<br/>Skip-Rope ≤ 2% & Tension Safe?"}
     GATE --> CBF
     
-    CBF -->|Breach: Parametric Skip-Rope Resonance| CUT["Disconnect Hollow-Cathode Emitter (< 2 ms)"]
-    CBF -->|Safe: h >= 0| TETHER["20 km Electrodynamic Space Tether"]
+    CBF -->|"Breach: Parametric Skip-Rope Resonance"| CUT["Disconnect Hollow-Cathode Emitter (＜ 2 ms)"]
+    CBF -->|"Safe: h ≥ 0"| TETHER["20 km Electrodynamic Space Tether"]
 ```

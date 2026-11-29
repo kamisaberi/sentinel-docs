@@ -4581,9 +4581,9 @@ Sovereign Posture   : Transcontinental Grid Synchronization Integrity Certified
     TURBINE_SENSORS["Turbine-Generator Shaft Torsional Gauges"] --&gt; HVDC_SENTRY
     MMC_VALVE_HALL["Modular Multilevel Converter (432 Submodules)"] &lt;--&gt; HVDC_SENTRY
 
-    HVDC_SENTRY --&gt; EVAL{"Lyapunov &amp; Torsional Invariant h(I_arm, theta) &gt;= 0"}
-    EVAL --&gt;|Nominal: Stable Commutation &amp; Power Flow| PASS["Pass Optical IGBT Firing Pulses"]
-    EVAL --&gt;|SSTI Resonance / Commutation Failure Detected| INHIBIT["Inhibit Valve Firing &amp; Trip Breakers (&lt; 5 µs)"]
+    HVDC_SENTRY --&gt; EVAL{"Lyapunov &amp; Torsional Invariant h(I_arm, theta) ≥ 0"}
+    EVAL --&gt;|"Nominal: Stable Commutation &amp; Power Flow"| PASS["Pass Optical IGBT Firing Pulses"]
+    EVAL --&gt;|"SSTI Resonance / Commutation Failure Detected"| INHIBIT["Inhibit Valve Firing &amp; Trip Breakers (＜ 5 µs)"]
 
     INHIBIT --&gt; PROTECTED["Turbine Shaft Preserved: Supergrid Collapse Preempted"]</code></pre>
 

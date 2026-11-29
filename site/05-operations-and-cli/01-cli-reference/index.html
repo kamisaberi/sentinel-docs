@@ -2678,25 +2678,25 @@
 <pre class="mermaid"><code>flowchart TD
     USER([Operator / Developer / CI]) --&gt; ARYO["aryo (v2.5.0 Master Umbrella CLI)"]
 
-    ARYO --&gt;|status, login, whoami, appliance, hardware, license,&lt;br/&gt;cache, sbom, trism, 5g, hub search/info/visibility/yank,&lt;br/&gt;blueprint non-publish, model/dataset/pcap/scenario vault| CTL["sentinel-ctl (Tier 1 Appliance &amp; Vault)"]
-    ARYO --&gt;|publish, blueprint publish, slab convert/verify,&lt;br/&gt;package/artifact: new, keygen, pack, inspect, verify, test,&lt;br/&gt;extract-source, synthesize-vaccine| ART["sentinel-artifact (Tier 1 Crypto SDK)"]
-    ARYO --&gt;|auth, fleet, ota, report, threat drop,&lt;br/&gt;hub broadcast/new| NEX["nexus-ctl (Tier 4 Fleet C2)"]
-    ARYO --&gt;|matrix *, scenario up/down, sensor *| MAT["sentinel-matrix (Tier 3 Digital Twin)"]
-    ARYO --&gt;|forge *| FRG["forge-cli (Tier 1 Continual AI)"]
-    ARYO --&gt;|lab *| LAB["sentinel_lab + 23 Python Harnesses"]
-    ARYO --&gt;|ics, aerospace, net, motion, vision| PLUG["Dynamic Tier-2 Plugins (aryo-*)"]
-    ARYO --&gt;|stack, service, system, scenario list-recipes/provision| STK["sentinel-stack Scripts &amp; systemctl"]
+    ARYO --&gt;|"status, login, whoami, appliance, hardware, license,&lt;br/&gt;cache, sbom, trism, 5g, hub search/info/visibility/yank,&lt;br/&gt;blueprint non-publish, model/dataset/pcap/scenario vault"| CTL["sentinel-ctl (Tier 1 Appliance &amp; Vault)"]
+    ARYO --&gt;|"publish, blueprint publish, slab convert/verify,&lt;br/&gt;package/artifact: new, keygen, pack, inspect, verify, test,&lt;br/&gt;extract-source, synthesize-vaccine"| ART["sentinel-artifact (Tier 1 Crypto SDK)"]
+    ARYO --&gt;|"auth, fleet, ota, report, threat drop,&lt;br/&gt;hub broadcast/new"| NEX["nexus-ctl (Tier 4 Fleet C2)"]
+    ARYO --&gt;|"matrix *, scenario up/down, sensor *"| MAT["sentinel-matrix (Tier 3 Digital Twin)"]
+    ARYO --&gt;|"forge *"| FRG["forge-cli (Tier 1 Continual AI)"]
+    ARYO --&gt;|"lab *"| LAB["sentinel_lab + 23 Python Harnesses"]
+    ARYO --&gt;|"ics, aerospace, net, motion, vision"| PLUG["Dynamic Tier-2 Plugins (aryo-*)"]
+    ARYO --&gt;|"stack, service, system, scenario list-recipes/provision"| STK["sentinel-stack Scripts &amp; systemctl"]
 
     CTL &amp; ART &amp; MAT --&gt; SSFS[("Tier 0: sentinel-fs / SSFS &amp; SHA-256 CAS")]</code></pre>
 <hr />
 <h2 id="3-decision-flowchart-which-command-should-i-run">3. Decision Flowchart: <em>"Which Command Should I Run?"</em></h2>
 <pre class="mermaid"><code>flowchart LR
     Q1{"What is your goal?"}
-    Q1 --&gt;|Build, sign, test, or&lt;br/&gt;publish an extension/asset| A1["sentinel-artifact&lt;br/&gt;(or aryo artifact / aryo publish)"]
-    Q1 --&gt;|Operate, audit, or secure&lt;br/&gt;a local edge appliance| A2["sentinel-ctl&lt;br/&gt;(or aryo status / sbom / trism / blueprint)"]
-    Q1 --&gt;|Launch a digital twin&lt;br/&gt;or inject sensor chaos| A3["sentinel-matrix&lt;br/&gt;(or aryo scenario / aryo matrix / aryo sensor)"]
-    Q1 --&gt;|Manage fleet C2, OTA,&lt;br/&gt;or compliance reports| A4["aryo fleet / threat / ota / report&lt;br/&gt;(delegates to nexus-ctl)"]
-    Q1 --&gt;|Benchmark a domain&lt;br/&gt;cartridge or HIL physics| A5["aryo ics|aerospace|net|motion|vision&lt;br/&gt;or aryo lab &lt;module&gt;"]</code></pre>
+    Q1 --&gt;|"Build, sign, test, or&lt;br/&gt;publish an extension/asset"| A1["sentinel-artifact&lt;br/&gt;(or aryo artifact / aryo publish)"]
+    Q1 --&gt;|"Operate, audit, or secure&lt;br/&gt;a local edge appliance"| A2["sentinel-ctl&lt;br/&gt;(or aryo status / sbom / trism / blueprint)"]
+    Q1 --&gt;|"Launch a digital twin&lt;br/&gt;or inject sensor chaos"| A3["sentinel-matrix&lt;br/&gt;(or aryo scenario / aryo matrix / aryo sensor)"]
+    Q1 --&gt;|"Manage fleet C2, OTA,&lt;br/&gt;or compliance reports"| A4["aryo fleet / threat / ota / report&lt;br/&gt;(delegates to nexus-ctl)"]
+    Q1 --&gt;|"Benchmark a domain&lt;br/&gt;cartridge or HIL physics"| A5["aryo ics|"aerospace"|net|"motion"|vision&lt;br/&gt;or aryo lab ＜ module&gt;"]</code></pre>
 <hr />
 <h2 id="4-environment-variables-privilege-aware-ssfs-precedence">4. Environment Variables &amp; Privilege-Aware SSFS Precedence</h2>
 <p>All Tier 0–4 utilities linked against <code>libsentinelfs.so</code> obey deterministic root resolution with zero hardcoded developer paths:</p>

@@ -96,10 +96,10 @@ flowchart LR
     GRAVIMETER["Cold-Atom Quantum Gravimeter (Gravity Gradient Tensor)"] --> INGRESS
     
     INGRESS --> QNAV_GUARD["Quantum Navigation Sentry (aryo quantum-nav)"]
-    QNAV_GUARD --> EVAL{"Maxwell Continuity & Cross-Modal Barrier h(r_mag, r_grav) >= 0"}
+    QNAV_GUARD --> EVAL{"Maxwell Continuity & Cross-Modal Barrier h(r_mag, r_grav) ≥ 0"}
     
-    EVAL -->|Consistent Natural Field| FUSE["Fuse Magnetometer & Gravimeter in Navigation EKF"]
-    EVAL -->|Magnetic Spoofing / Curl Violation Detected| ISOLATE["Isolate Magnetometer Channel (< 10 µs)"]
+    EVAL -->|"Consistent Natural Field"| FUSE["Fuse Magnetometer & Gravimeter in Navigation EKF"]
+    EVAL -->|"Magnetic Spoofing / Curl Violation Detected"| ISOLATE["Isolate Magnetometer Channel (＜ 10 µs)"]
     
     ISOLATE --> FALLBACK["Pure Cold-Atom Gravimetric Holdover: Zero Drift Maintained"]
 ```

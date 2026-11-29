@@ -96,10 +96,10 @@ flowchart TD
     PMU_GEN["Generator-Side IEEE C37.118 PMU (PTP Synchronized)"] --> INGRESS
     
     INGRESS --> BS_GUARD["Black-Start Synchrocheck Sentry (aryo blackstart)"]
-    BS_GUARD --> EVAL{"Zero-Crossing Phase, Slip & Ferranti Barrier h >= 0"}
+    BS_GUARD --> EVAL{"Zero-Crossing Phase, Slip & Ferranti Barrier h ≥ 0"}
     
-    EVAL -->|Within Safe Window (|Delta_d| <= 5 deg, |Delta_f| <= 0.05 Hz)| PERMIT["Authorize Breaker Close Coil Energization"]
-    EVAL -->|Out-of-Phase / Ferranti Surge Detected| VETO["Drop Close Command & Latch Coil (< 500 ns)"]
+    EVAL -->|"Within Safe Window ("|Delta_d|"≤ 5 deg,"|Delta_f|"≤ 0.05 Hz)"| PERMIT["Authorize Breaker Close Coil Energization"]
+    EVAL -->|"Out-of-Phase / Ferranti Surge Detected"| VETO["Drop Close Command & Latch Coil (＜ 500 ns)"]
     
     VETO --> PROTECTED["Turbine Rotor Shaft Preserved: Grid Restoration Intact"]
 ```

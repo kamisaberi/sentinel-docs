@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02 (10.240.137.102)<br/>Defect-Classifier-02 + INT8 OpenVINO"]
         E3["matrix-edge-03 (10.240.137.103)<br/>Sorter-Actuation-Gate-03"]
 
-        NEX["matrix-nexus (10.240.137.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.137.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Unauthorized GVCP WRITEREG_CMD| E1 & E2 & E3
+    APP -->|"Unauthorized GVCP WRITEREG_CMD"| E1 & E2 & E3
     E1 <--> CAM
     E2 <--> VALVE
     E3 <--> PLC
-    E1 & E2 & E3 -->|Optical Sorter Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Optical Sorter Telemetry :50051"| NEX
 ```
 
 ---

@@ -100,9 +100,9 @@ flowchart TD
     
     ELECTRODES["Intracortical Electrode Array (Motor Cortex Implants)"] <--> BCI_GUARD
     
-    BCI_GUARD --> EVAL{"Shannon Limit & Biphasic Balance Barrier h(I) >= 0"}
-    EVAL -->|Nominal: Charge-Balanced & Within Safe k-Bounds| STIMULATE["Deliver Safe Therapeutic / Motor Stimulation"]
-    EVAL -->|Tissue-Damage Threat / Unbalanced DC Pulse| CROWBAR["Trip Solid-State Crowbar Shunt (< 1 µs)"]
+    BCI_GUARD --> EVAL{"Shannon Limit & Biphasic Balance Barrier h(I) ≥ 0"}
+    EVAL -->|"Nominal: Charge-Balanced & Within Safe k-Bounds"| STIMULATE["Deliver Safe Therapeutic / Motor Stimulation"]
+    EVAL -->|"Tissue-Damage Threat / Unbalanced DC Pulse"| CROWBAR["Trip Solid-State Crowbar Shunt (＜ 1 µs)"]
     
     CROWBAR --> GROUND["Electrodes Grounded: Neural Tissue & Patient Preserved"]
 ```

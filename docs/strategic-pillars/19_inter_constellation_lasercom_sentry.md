@@ -93,7 +93,7 @@ flowchart LR
     SENSOR --> SENTRY["Lasercom Sentry Monitor (aryo lasercom)"]
     SENTRY --> EVAL{"Optical Power & Pointing Gate h(P, theta)"}
     
-    EVAL -->|Nominal: Low Power & In-Track| PERMIT["Maintain 10 Gbps Data Reception"]
-    EVAL -->|High Power ASAT Blinding Detected| TRIP["Fast Shutter Close & Mirror Dump (< 5 µs)"]
+    EVAL -->|"Nominal: Low Power & In-Track"| PERMIT["Maintain 10 Gbps Data Reception"]
+    EVAL -->|"High Power ASAT Blinding Detected"| TRIP["Fast Shutter Close & Mirror Dump (＜ 5 µs)"]
     TRIP --> DUMP["Beam Safely Diverted to Internal Graphite Absorber"]
 ```

@@ -105,15 +105,15 @@ aryo net qkd-bind --stream goose_l2 --endpoint https://qkd-kms.substation.intern
 
 ```mermaid
 flowchart LR
-    SUB_A["Substation Alpha (Sentinel Node)"] <-->|Quantum Fiber: Entangled Photons| SUB_B["Substation Beta (Sentinel Node)"]
+    SUB_A["Substation Alpha (Sentinel Node)"] <-->|"Quantum Fiber: Entangled Photons"| SUB_B["Substation Beta (Sentinel Node)"]
     
     SUB_A --> QKD_A["QKD KMS Appliance (ETSI GS QKD 014)"]
     SUB_B --> QKD_B["QKD KMS Appliance (ETSI GS QKD 014)"]
     
-    QKD_A -->|Quantum Key Ingestion (Every 10s)| NET_A["net-guard (pqc_kem_engine.hpp)"]
-    QKD_B -->|Quantum Key Ingestion (Every 10s)| NET_B["net-guard (pqc_kem_engine.hpp)"]
+    QKD_A -->|"Quantum Key Ingestion (Every 10s)"| NET_A["net-guard (pqc_kem_engine.hpp)"]
+    QKD_B -->|"Quantum Key Ingestion (Every 10s)"| NET_B["net-guard (pqc_kem_engine.hpp)"]
     
-    NET_A <-->|Physically Encrypted GOOSE / PMU Feed| NET_B
+    NET_A <-->|"Physically Encrypted GOOSE / PMU Feed"| NET_B
     
-    EAVESDROPPER["Eavesdropper Intercepts Fiber"] -.->|Quantum State Collapses| ABORT["QBER Spikes >= 11% -> Channel Aborted"]
+    EAVESDROPPER["Eavesdropper Intercepts Fiber"] -.->|"Quantum State Collapses"| ABORT["QBER Spikes ≥ 11% -> Channel Aborted"]
 ```

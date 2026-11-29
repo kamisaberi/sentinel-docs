@@ -78,9 +78,9 @@ flowchart LR
     SHUNT["Anode Current Shunts & Xenon Flow Sensors"] --> PLASMA["Breathing-Mode & Hall Parameter Solver"]
     PPU["PPU Voltage & Flow Valve Commands"] --> GATE["ccsds-guard / ics-guard SEP Gate"]
     
-    PLASMA --> CBF{"Discharge Stable?<br/>I_d < I_arc & Flow >= min?"}
+    PLASMA --> CBF{"Discharge Stable?<br/>I_d ＜ I_arc & Flow ≥ min?"}
     GATE --> CBF
     
-    CBF -->|Breach: Cathode Starvation or Arc| CLAMP["Clamp 600V PPU Bus & Lock Flow (< 50 µs)"]
-    CBF -->|Nominal: h >= 0| THRUSTER["50 kW Magnetically Shielded Hall Thruster"]
+    CBF -->|"Breach: Cathode Starvation or Arc"| CLAMP["Clamp 600V PPU Bus & Lock Flow (＜ 50 µs)"]
+    CBF -->|"Nominal: h ≥ 0"| THRUSTER["50 kW Magnetically Shielded Hall Thruster"]
 ```

@@ -77,9 +77,9 @@ flowchart LR
     THERM["High-Temp Plume Thermocouples & Sonar"] --> JAC["7-DOF Jacobian & Plume Thermal ODE"]
     ROV["Umbilical / Autonomous Path Commands"] --> GATE["motion-guard Subsea Robotic Gate"]
     
-    JAC --> CBF{"Sampling Safe?<br/>T_probe <= 420 C & Torque Safe?"}
+    JAC --> CBF{"Sampling Safe?<br/>T_probe ≤ 420 C & Torque Safe?"}
     GATE --> CBF
     
-    CBF -->|Breach: Superheated Throat Entry| WITHDRAW["Freeze Joints & Orthogonal Withdraw (< 5 ms)"]
-    CBF -->|Safe: h >= 0| ARM["7-DOF Titanium Manipulator Arm"]
+    CBF -->|"Breach: Superheated Throat Entry"| WITHDRAW["Freeze Joints & Orthogonal Withdraw (＜ 5 ms)"]
+    CBF -->|"Safe: h ≥ 0"| ARM["7-DOF Titanium Manipulator Arm"]
 ```

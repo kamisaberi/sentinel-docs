@@ -77,9 +77,9 @@ flowchart LR
     INTERF["Gas-Jet Interferometer & Focal Centroid Cams"] --> WAKE["Relativistic a0 & Plasma Wavelength Solver"]
     CPA["CPA Regenerative Amplifier Shot Trigger"] --> GATE["ccsds-guard / ics-guard Shot Gate"]
     
-    WAKE --> CBF{"Blowout Safe?<br/>n_e in Bounds & Pointing <= 3 urad?"}
+    WAKE --> CBF{"Blowout Safe?<br/>n_e in Bounds & Pointing ≤ 3 urad?"}
     GATE --> CBF
     
-    CBF -->|Breach: Gas Failure or Mirror Drift| VETO["Veto CPA Pockels-Cell Shot (< 10 ns)"]
-    CBF -->|Aligned: h >= 0| TARGET["Supersonic Plasma Wakefield Channel"]
+    CBF -->|"Breach: Gas Failure or Mirror Drift"| VETO["Veto CPA Pockels-Cell Shot (＜ 10 ns)"]
+    CBF -->|"Aligned: h ≥ 0"| TARGET["Supersonic Plasma Wakefield Channel"]
 ```

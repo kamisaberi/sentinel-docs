@@ -4579,9 +4579,9 @@ Braking Intervention: ARMED (SIL-4 Emergency Electro-Pneumatic Drop Active)
     INGRESS --&gt; RAIL_GUARD["ETCS L3 Rail Sentry (aryo rail)"]
     ODOMETRY["Doppler Radar &amp; Axle Tachometers"] --&gt; RAIL_GUARD
 
-    RAIL_GUARD --&gt; EVAL{"ERA EBD Braking Invariant h(x, v) &gt;= 0"}
-    EVAL --&gt;|Movement Authority Safe| PERMIT["Pass Target Speed to Traction Controller"]
-    EVAL --&gt;|Headway Violation / Spoofed MA| BRAKE["Dump Brake Pipe: Emergency Braking Tripped (&lt; 10 ms)"]
+    RAIL_GUARD --&gt; EVAL{"ERA EBD Braking Invariant h(x, v) ≥ 0"}
+    EVAL --&gt;|"Movement Authority Safe"| PERMIT["Pass Target Speed to Traction Controller"]
+    EVAL --&gt;|"Headway Violation / Spoofed MA"| BRAKE["Dump Brake Pipe: Emergency Braking Tripped (＜ 10 ms)"]
 
     BRAKE --&gt; STOPPED["Train Safely Brought to Stop Before Collision Point"]</code></pre>
 

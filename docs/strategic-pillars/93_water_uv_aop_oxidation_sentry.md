@@ -78,9 +78,9 @@ flowchart LR
     UV["UV-254 nm Photodiodes & UVT Spectrophotometers"] --> PHOTO["Photolytic Fluence & Radical ODE Solver"]
     PLC["Peroxide Pump & UV Ballast Commands"] --> GATE["ics-guard Water Chemistry Gate"]
     
-    PHOTO --> CBF{"Photolysis Safe?<br/>Fluence >= 400 & H2O2 Matched?"}
+    PHOTO --> CBF{"Photolysis Safe?<br/>Fluence ≥ 400 & H2O2 Matched?"}
     GATE --> CBF
     
-    CBF -->|Breach: Lamp Dim or Peroxide Spike| CUT["Cut H2O2 Metering Pumps & Divert Outflow (< 50 ms)"]
-    CBF -->|Safe: h >= 0| MAINS["Municipal Potable Distribution Mains"]
+    CBF -->|"Breach: Lamp Dim or Peroxide Spike"| CUT["Cut H2O2 Metering Pumps & Divert Outflow (＜ 50 ms)"]
+    CBF -->|"Safe: h ≥ 0"| MAINS["Municipal Potable Distribution Mains"]
 ```

@@ -4581,9 +4581,9 @@ Abort Interlock     : ARMED (Sub-15 ms Vertical Hover Stabilization Ready)
     BUS_C --&gt; LANDER_GUARD["Deep-Space Lander Sentry (aryo deep-space-lander)"]
     DOPPLER["Doppler Velocimeter &amp; IMU Kinematics"] --&gt; LANDER_GUARD
 
-    LANDER_GUARD --&gt; EVAL{"Slope (&lt;= 8 deg), Impact Speed &amp; Propellant Barrier h &gt;= 0"}
-    EVAL --&gt;|Certified Smooth Pad &amp; Sufficient Fuel| LAND["Authorize Final Powered Touchdown Sequence"]
-    EVAL --&gt;|Boulder / Steep Crater / Fuel Exhaustion Risk| ABORT["Clamp Divert &amp; Engage Hover Hold (&lt; 15 ms)"]
+    LANDER_GUARD --&gt; EVAL{"Slope (≤ 8 deg), Impact Speed &amp; Propellant Barrier h ≥ 0"}
+    EVAL --&gt;|"Certified Smooth Pad &amp; Sufficient Fuel"| LAND["Authorize Final Powered Touchdown Sequence"]
+    EVAL --&gt;|"Boulder / Steep Crater / Fuel Exhaustion Risk"| ABORT["Clamp Divert &amp; Engage Hover Hold (＜ 15 ms)"]
 
     ABORT --&gt; SAFE_PAD["Revert to Pre-Certified Safe Pad: Lander Preserved"]</code></pre>
 

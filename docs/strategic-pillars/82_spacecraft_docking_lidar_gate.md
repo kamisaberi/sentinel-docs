@@ -78,9 +78,9 @@ flowchart LR
     LIDAR["3D Flash LiDAR & Optical Camera Fusion"] --> CW["Clohessy-Wiltshire 6-DOF Relative Solver"]
     RCS["Autonomous RCS Thruster Commands"] --> GATE["ccsds-guard / motion-guard Proximity Gate"]
     
-    CW --> CBF{"Approach Safe?<br/>v_rel <= 0.05 m/s & Cone <= 2 deg?"}
+    CW --> CBF{"Approach Safe?<br/>v_rel ≤ 0.05 m/s & Cone ≤ 2 deg?"}
     GATE --> CBF
     
-    CBF -->|Breach: Overspeed or Misalignment| CAM["Inhibit Forward RCS & Fire Abort CAM (< 5 ms)"]
-    CBF -->|Safe: h >= 0| DOCK["IDSS Soft-Capture Docking Mechanism"]
+    CBF -->|"Breach: Overspeed or Misalignment"| CAM["Inhibit Forward RCS & Fire Abort CAM (＜ 5 ms)"]
+    CBF -->|"Safe: h ≥ 0"| DOCK["IDSS Soft-Capture Docking Mechanism"]
 ```

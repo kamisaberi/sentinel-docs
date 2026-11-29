@@ -80,9 +80,9 @@ flowchart LR
     MS["Off-Gas Mass Spec (OUR / RQ) & Jacket Thermopiles"] --> ODE["Luedeking-Piret & Thermal Balance Solver"]
     PLC["Substrate Feed & Jacket Valve Commands"] --> GATE["ics-guard Bioprocess Gate"]
     
-    ODE --> CBF{"Thermal Barrier<br/>q_met <= q_cool & T <= 38.5 C?"}
+    ODE --> CBF{"Thermal Barrier<br/>q_met ≤ q_cool & T ≤ 38.5 C?"}
     GATE --> CBF
     
-    CBF -->|Breach: Exothermic Runaway| CLAMP["Lock Substrate Pumps & Open Cooling Bypass (< 2 s)"]
-    CBF -->|Nominal: h >= 0| VESSEL["500,000 L SAF Fermenter"]
+    CBF -->|"Breach: Exothermic Runaway"| CLAMP["Lock Substrate Pumps & Open Cooling Bypass (＜ 2 s)"]
+    CBF -->|"Nominal: h ≥ 0"| VESSEL["500,000 L SAF Fermenter"]
 ```

@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02 (10.240.138.102)<br/>Fall-Predictor-02 + Zero-Retention"]
         E3["matrix-edge-03 (10.240.138.103)<br/>Privacy-Airgap-Sentry-03"]
 
-        NEX["matrix-nexus (10.240.138.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.138.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Persistent Disk Write & Video Exfiltration| E1 & E2 & E3
+    APP -->|"Persistent Disk Write & Video Exfiltration"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|Privacy-Attested Alert Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Privacy-Attested Alert Telemetry :50051"| NEX
 ```
 
 ---

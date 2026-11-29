@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Shelf-Weight-Fusion-02 + xinfer"]
         E3["matrix-edge-03<br/>Privacy-Enforcer-03 + 0-Byte Disk Gate"]
 
-        NEX["matrix-nexus (10.240.145.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.145.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Unauthorized Image Persistence & Weight Tampering| E1 & E2 & E3
+    APP -->|"Unauthorized Image Persistence & Weight Tampering"| E1 & E2 & E3
     E1 <--> GRID
     E2 <--> SHELF
     E3 <--> GATE
-    E1 & E2 & E3 -->|Zero-Retention Session Logs :50051| NEX
+    E1 & E2 & E3 -->|"Zero-Retention Session Logs :50051"| NEX
 ```
 
 ---

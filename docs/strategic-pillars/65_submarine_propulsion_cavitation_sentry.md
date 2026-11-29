@@ -79,9 +79,9 @@ flowchart LR
     HYDRO["Hull Hydrophones, Depth & Shaft RPM Sensors"] --> SIGMA["Cavitation Inception Number (sigma) Solver"]
     IPMS["Shipboard IPMS Throttle & Pitch Commands"] --> GATE["motion-guard / ics-guard Stealth Gate"]
     
-    SIGMA --> CBF{"Acoustic Stealth Safe?<br/>sigma >= 1.15 * sigma_crit?"}
+    SIGMA --> CBF{"Acoustic Stealth Safe?<br/>sigma ≥ 1.15 * sigma_crit?"}
     GATE --> CBF
     
-    CBF -->|Breach: Cavitation Inception Risk| CLAMP["Clamp Shaft Torque Slew & Trim Pitch (< 10 ms)"]
-    CBF -->|Silent: h >= 0| PUMPJET["Submarine Pump-Jet Propulsor"]
+    CBF -->|"Breach: Cavitation Inception Risk"| CLAMP["Clamp Shaft Torque Slew & Trim Pitch (＜ 10 ms)"]
+    CBF -->|"Silent: h ≥ 0"| PUMPJET["Submarine Pump-Jet Propulsor"]
 ```

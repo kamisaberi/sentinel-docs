@@ -76,11 +76,11 @@ Verdict             : [PASS - DIELECTRIC INSULATION ENVELOPE VERIFIED]
 ```mermaid
 flowchart LR
     UHF["UHF Partial Discharge & SF6 Density Sensors"] --> PASCHEN["Paschen Law Dielectric Margin Solver"]
-    GOOSE["IEC 61850 GOOSE (0x88B8) Breaker Command"] --> DISSECT["net-guard / ics-guard L2 Gate (< 120 ns)"]
+    GOOSE["IEC 61850 GOOSE (0x88B8) Breaker Command"] --> DISSECT["net-guard / ics-guard L2 Gate (＜ 120 ns)"]
     
-    PASCHEN --> CHECK{"Dielectric Safe?<br/>V_sys <= 0.85 * V_B & Low PD"}
+    PASCHEN --> CHECK{"Dielectric Safe?<br/>V_sys ≤ 0.85 * V_B & Low PD"}
     DISSECT --> CHECK
     
-    CHECK -->|Unsafe: Low Gas or High PD| LOCK["DROP GOOSE FRAME & LOCK CLOSE COIL (< 120 ns)"]
-    CHECK -->|Safe: h >= 0| BREAKER["800 kV GIS Circuit Breaker"]
+    CHECK -->|"Unsafe: Low Gas or High PD"| LOCK["DROP GOOSE FRAME & LOCK CLOSE COIL (＜ 120 ns)"]
+    CHECK -->|"Safe: h ≥ 0"| BREAKER["800 kV GIS Circuit Breaker"]
 ```

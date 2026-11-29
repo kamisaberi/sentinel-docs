@@ -24,14 +24,14 @@ flowchart LR
         EDGE2["matrix-edge-02 (10.240.101.102)<br/>MU-02 + OpenVINO INT8 AE"]
         EDGE3["matrix-edge-03 (10.240.101.103)<br/>Bay-03 Guard"]
 
-        NEX["matrix-nexus (10.240.101.10)<br/>gRPC :50051 | REST :9443 | SSE :9444<br/>pack://ics-guard/web"]
+        NEX["matrix-nexus (10.240.101.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444<br/>pack://ics-guard/web"]
     end
 
-    APP -->|Benign + Industroyer2 COT=6| EDGE1 & EDGE2 & EDGE3
+    APP -->|"Benign + Industroyer2 COT=6"| EDGE1 & EDGE2 & EDGE3
     EDGE1 <--> DEV1
     EDGE2 <--> DEV2
     EDGE3 <--> DEV3
-    EDGE1 & EDGE2 & EDGE3 -->|gRPC Heartbeats & Verdicts :50051| NEX
+    EDGE1 & EDGE2 & EDGE3 -->|"gRPC Heartbeats & Verdicts :50051"| NEX
 ```
 
 ---

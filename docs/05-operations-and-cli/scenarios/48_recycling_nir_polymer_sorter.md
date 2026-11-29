@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>PVC-Contaminant-Filter-02 + ics_guard.so"]
         E3["matrix-edge-03<br/>Pneumatic-Timing-Governor-03"]
 
-        NEX["matrix-nexus (10.240.148.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.148.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Spoofed NIR Spectra & Ejector Inhibit| E1 & E2 & E3
+    APP -->|"Spoofed NIR Spectra & Ejector Inhibit"| E1 & E2 & E3
     E1 <--> NIR
     E2 <--> PNEU
     E3 <--> S7
-    E1 & E2 & E3 -->|Purity & Ejection Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Purity & Ejection Telemetry :50051"| NEX
 ```
 
 ---

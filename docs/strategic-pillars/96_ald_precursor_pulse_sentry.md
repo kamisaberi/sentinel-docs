@@ -78,9 +78,9 @@ flowchart LR
     VALVE["Optical Valve Position & Baratron Vacuum"] --> LANG["Langmuir Adsorption & Purge Decay Solver"]
     RECIPE["SECS/GEM & EtherCAT Valve Pulse Commands"] --> GATE["ics-guard / motion-guard Fab Gate"]
     
-    LANG --> CBF{"Pulse Safe?<br/>u_A * u_B == 0 & Purge >= 50 ms?"}
+    LANG --> CBF{"Pulse Safe?<br/>u_A * u_B == 0 & Purge ≥ 50 ms?"}
     GATE --> CBF
     
-    CBF -->|Breach: Overlap or Truncated Purge| LOCK["Lock Precursor Valves & Hold N2 Purge (< 1 ms)"]
-    CBF -->|Safe: h >= 0| CHAMBER["300 mm Sub-2nm ALD Vacuum Chamber"]
+    CBF -->|"Breach: Overlap or Truncated Purge"| LOCK["Lock Precursor Valves & Hold N2 Purge (＜ 1 ms)"]
+    CBF -->|"Safe: h ≥ 0"| CHAMBER["300 mm Sub-2nm ALD Vacuum Chamber"]
 ```

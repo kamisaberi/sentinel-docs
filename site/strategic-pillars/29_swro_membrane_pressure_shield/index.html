@@ -4583,9 +4583,9 @@ Operational Posture : MUNICIPAL POTABLE WATER DRINKING INTEGRITY ASSURED
     PRESSURE_SENSORS["Piezoresistive Dynamic Pressure Array (#052)"] --&gt; SWRO_SENTRY
     ORP_PROBES["Oxidation-Reduction Potential (ORP) Chlorine Probes"] --&gt; SWRO_SENTRY
 
-    SWRO_SENTRY --&gt; EVAL{"Kedem-Katchalsky &amp; Burst Invariant h(Delta_P, ORP) &gt;= 0"}
-    EVAL --&gt;|Nominal: Pressure &amp; Chemistry Safe| PASS["Pass VFD &amp; Valve Setpoints"]
-    EVAL --&gt;|Pressure Shockwave or Chlorine Surge| DUMP["Trip Pilot-Operated Dump Valve (&lt; 80 ms)"]
+    SWRO_SENTRY --&gt; EVAL{"Kedem-Katchalsky &amp; Burst Invariant h(Delta_P, ORP) ≥ 0"}
+    EVAL --&gt;|"Nominal: Pressure &amp; Chemistry Safe"| PASS["Pass VFD &amp; Valve Setpoints"]
+    EVAL --&gt;|"Pressure Shockwave or Chlorine Surge"| DUMP["Trip Pilot-Operated Dump Valve (＜ 80 ms)"]
 
     DUMP --&gt; OUTFALL["High-Pressure Brine Diverted to Outfall: Membranes Saved"]</code></pre>
 

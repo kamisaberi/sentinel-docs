@@ -24,14 +24,14 @@ The Aryorithm Blackbox Sentinel ecosystem exposes a rich command-line surface sp
 flowchart TD
     USER([Operator / Developer / CI]) --> ARYO["aryo (v2.5.0 Master Umbrella CLI)"]
 
-    ARYO -->|status, login, whoami, appliance, hardware, license,<br/>cache, sbom, trism, 5g, hub search/info/visibility/yank,<br/>blueprint non-publish, model/dataset/pcap/scenario vault| CTL["sentinel-ctl (Tier 1 Appliance & Vault)"]
-    ARYO -->|publish, blueprint publish, slab convert/verify,<br/>package/artifact: new, keygen, pack, inspect, verify, test,<br/>extract-source, synthesize-vaccine| ART["sentinel-artifact (Tier 1 Crypto SDK)"]
-    ARYO -->|auth, fleet, ota, report, threat drop,<br/>hub broadcast/new| NEX["nexus-ctl (Tier 4 Fleet C2)"]
-    ARYO -->|matrix *, scenario up/down, sensor *| MAT["sentinel-matrix (Tier 3 Digital Twin)"]
-    ARYO -->|forge *| FRG["forge-cli (Tier 1 Continual AI)"]
-    ARYO -->|lab *| LAB["sentinel_lab + 23 Python Harnesses"]
-    ARYO -->|ics, aerospace, net, motion, vision| PLUG["Dynamic Tier-2 Plugins (aryo-*)"]
-    ARYO -->|stack, service, system, scenario list-recipes/provision| STK["sentinel-stack Scripts & systemctl"]
+    ARYO -->|"status, login, whoami, appliance, hardware, license,<br/>cache, sbom, trism, 5g, hub search/info/visibility/yank,<br/>blueprint non-publish, model/dataset/pcap/scenario vault"| CTL["sentinel-ctl (Tier 1 Appliance & Vault)"]
+    ARYO -->|"publish, blueprint publish, slab convert/verify,<br/>package/artifact: new, keygen, pack, inspect, verify, test,<br/>extract-source, synthesize-vaccine"| ART["sentinel-artifact (Tier 1 Crypto SDK)"]
+    ARYO -->|"auth, fleet, ota, report, threat drop,<br/>hub broadcast/new"| NEX["nexus-ctl (Tier 4 Fleet C2)"]
+    ARYO -->|"matrix *, scenario up/down, sensor *"| MAT["sentinel-matrix (Tier 3 Digital Twin)"]
+    ARYO -->|"forge *"| FRG["forge-cli (Tier 1 Continual AI)"]
+    ARYO -->|"lab *"| LAB["sentinel_lab + 23 Python Harnesses"]
+    ARYO -->|"ics, aerospace, net, motion, vision"| PLUG["Dynamic Tier-2 Plugins (aryo-*)"]
+    ARYO -->|"stack, service, system, scenario list-recipes/provision"| STK["sentinel-stack Scripts & systemctl"]
 
     CTL & ART & MAT --> SSFS[("Tier 0: sentinel-fs / SSFS & SHA-256 CAS")]
 ```
@@ -43,11 +43,11 @@ flowchart TD
 ```mermaid
 flowchart LR
     Q1{"What is your goal?"}
-    Q1 -->|Build, sign, test, or<br/>publish an extension/asset| A1["sentinel-artifact<br/>(or aryo artifact / aryo publish)"]
-    Q1 -->|Operate, audit, or secure<br/>a local edge appliance| A2["sentinel-ctl<br/>(or aryo status / sbom / trism / blueprint)"]
-    Q1 -->|Launch a digital twin<br/>or inject sensor chaos| A3["sentinel-matrix<br/>(or aryo scenario / aryo matrix / aryo sensor)"]
-    Q1 -->|Manage fleet C2, OTA,<br/>or compliance reports| A4["aryo fleet / threat / ota / report<br/>(delegates to nexus-ctl)"]
-    Q1 -->|Benchmark a domain<br/>cartridge or HIL physics| A5["aryo ics|aerospace|net|motion|vision<br/>or aryo lab <module>"]
+    Q1 -->|"Build, sign, test, or<br/>publish an extension/asset"| A1["sentinel-artifact<br/>(or aryo artifact / aryo publish)"]
+    Q1 -->|"Operate, audit, or secure<br/>a local edge appliance"| A2["sentinel-ctl<br/>(or aryo status / sbom / trism / blueprint)"]
+    Q1 -->|"Launch a digital twin<br/>or inject sensor chaos"| A3["sentinel-matrix<br/>(or aryo scenario / aryo matrix / aryo sensor)"]
+    Q1 -->|"Manage fleet C2, OTA,<br/>or compliance reports"| A4["aryo fleet / threat / ota / report<br/>(delegates to nexus-ctl)"]
+    Q1 -->|"Benchmark a domain<br/>cartridge or HIL physics"| A5["aryo ics|"aerospace"|net|"motion"|vision<br/>or aryo lab ＜ module>"]
 ```
 
 ---

@@ -78,9 +78,9 @@ flowchart LR
     CCD["180x Car Control Devices (Pressure & Force)"] --> LONG["Longitudinal Multi-Body Coupler ODE"]
     LOCO["Head-End Locomotive Brake Commands"] --> GATE["motion-guard / ics-guard Rail Gate"]
     
-    LONG --> CBF{"Trainline Safe?<br/>F_coupler < Yield & Uniform?"}
+    LONG --> CBF{"Trainline Safe?<br/>F_coupler ＜ Yield & Uniform?"}
     GATE --> CBF
     
-    CBF -->|Breach: Asymmetric Brake Spoof| DUMP["Vent Main Brake Pipe Both Ends (< 50 ms)"]
-    CBF -->|Synchronized: h >= 0| BRAKES["Uniform 180-Car ECP Actuation"]
+    CBF -->|"Breach: Asymmetric Brake Spoof"| DUMP["Vent Main Brake Pipe Both Ends (＜ 50 ms)"]
+    CBF -->|"Synchronized: h ≥ 0"| BRAKES["Uniform 180-Car ECP Actuation"]
 ```

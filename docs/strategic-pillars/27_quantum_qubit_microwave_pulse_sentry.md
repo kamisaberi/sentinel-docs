@@ -95,9 +95,9 @@ flowchart LR
     Q_HOST["Quantum Classical Host (Transpiled Circuit Instructions)"] --> FPGA["High-Speed FPGA Controller (AWG Pulse Synthesis)"]
     FPGA --> SENTRY["Qubit Pulse Sentry (aryo quantum-qubit / Bus C)"]
     
-    SENTRY --> EVAL{"Bloch-Sphere Hamiltonian Invariant h(Omega, Delta_phi) >= 0"}
-    EVAL -->|Nominal: Unitary Rotation Verified| DAC["High-Speed DAC (Microwave Ingress to 10 mK Cryostat)"]
-    EVAL -->|Non-Unitary Tamper / Leakage Spike| ZEROIZE["Zeroize Digital SerDes Stream (< 20 ns)"]
+    SENTRY --> EVAL{"Bloch-Sphere Hamiltonian Invariant h(Omega, Delta_phi) ≥ 0"}
+    EVAL -->|"Nominal: Unitary Rotation Verified"| DAC["High-Speed DAC (Microwave Ingress to 10 mK Cryostat)"]
+    EVAL -->|"Non-Unitary Tamper / Leakage Spike"| ZEROIZE["Zeroize Digital SerDes Stream (＜ 20 ns)"]
     
     DAC --> TRANSMON["Transmon Qubit Array (State Fidelity Preserved)"]
     ZEROIZE --> REJECT["Qubit Decoherence & Algorithm Corruption Prevented"]

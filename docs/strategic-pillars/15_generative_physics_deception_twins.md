@@ -81,13 +81,13 @@ Vaccine Synthesis   : COMPLETED (Auto-compiled in-kernel eBPF vaccine ready)
 
 ```mermaid
 flowchart LR
-    ATTACKER["Adversary / APT Group (Volt Typhoon / Sandworm)"] -->|Probes Modbus :502 / S7Comm :102| DECOY["mock_plc Deceptive Decoy Gateway"]
+    ATTACKER["Adversary / APT Group (Volt Typhoon / Sandworm)"] -->|"Probes Modbus :502 / S7Comm :102"| DECOY["mock_plc Deceptive Decoy Gateway"]
     
     DECOY --> ODE["Real-Time RK4 Plant ODE Simulator"]
-    ODE -->|Computes Realistic Thermal Lag & Pressure Slopes| RESP["Physics-Compliant SCADA Responses Returned to Attacker"]
+    ODE -->|"Computes Realistic Thermal Lag & Pressure Slopes"| RESP["Physics-Compliant SCADA Responses Returned to Attacker"]
     RESP --> ATTACKER
     
-    DECOY -->|Silently Spools Attacker Exploits| SPOOL["Exploit JSON Capture (/var/run/sentinel/honeynet_spool/)"]
+    DECOY -->|"Silently Spools Attacker Exploits"| SPOOL["Exploit JSON Capture (/var/run/sentinel/honeynet_spool/)"]
     SPOOL --> VACCINE["sentinel-artifact synthesize-vaccine"]
     VACCINE --> FLEET["Immunity Broadcast to Real Production Nodes via Nexus"]
 ```

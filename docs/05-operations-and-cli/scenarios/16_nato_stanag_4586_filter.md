@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Kinematic-Filter-02 + 3D Teleport Guard"]
         E3["matrix-edge-03<br/>Flight-Director-03"]
 
-        NEX["matrix-nexus (10.240.116.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.116.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Spoofed Waypoints & Teleport Vectors| E1 & E2 & E3
+    APP -->|"Spoofed Waypoints & Teleport Vectors"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|Flight Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Flight Telemetry :50051"| NEX
 ```
 
 ---

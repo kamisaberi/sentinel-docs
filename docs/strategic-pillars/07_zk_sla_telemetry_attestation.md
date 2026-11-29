@@ -87,9 +87,9 @@ flowchart TD
     CIRCUIT --> PROVER["zk-STARK Prover Engine (sentinel-lab)"]
     
     PROVER --> PROOF["Succinct zk-STARK Proof Certificate (proof.zk, ~84 kB)"]
-    RAW -.->|Mathematically Stripped| PRIVACY[("Zero Data Leakage / Full Privacy")]
+    RAW -.->|"Mathematically Stripped"| PRIVACY[("Zero Data Leakage / Full Privacy")]
     
     PROOF --> AUDITOR["External Auditor / Regulators (EU NIS2 / Munich Re)"]
-    AUDITOR --> VERIFIER["Lightweight STARK Verifier (< 15 ms)"]
-    VERIFIER -->|Verdict: TRUE| CERTIFIED["Compliance Certified Without Viewing Plant Data"]
+    AUDITOR --> VERIFIER["Lightweight STARK Verifier (＜ 15 ms)"]
+    VERIFIER -->|"Verdict: TRUE"| CERTIFIED["Compliance Certified Without Viewing Plant Data"]
 ```

@@ -4581,8 +4581,8 @@ Propellant Reserve  : 100% Nominal (Station-Keeping Lifetime Protected)
     SSA_SHIELD --&gt; COWELL["Cowell J2-J4 / Atmospheric Drag Astrodynamic Propagator"]
 
     COWELL --&gt; EVAL{"Encounter Plane Collision Probability (Real Pc vs Spoofed Pc)"}
-    EVAL --&gt;|Legitimate Threat: Real Pc &gt;= 1e-4| AUTHORIZE["Authorize Safe Fuel-Optimal Avoidance Burn"]
-    EVAL --&gt;|Spoofed Threat: Real Pc &lt; 1e-7| VETO["Veto Thruster Firing (&lt; 15 ms)"]
+    EVAL --&gt;|"Legitimate Threat: Real Pc ≥ 1e-4"| AUTHORIZE["Authorize Safe Fuel-Optimal Avoidance Burn"]
+    EVAL --&gt;|"Spoofed Threat: Real Pc ＜ 1e-7"| VETO["Veto Thruster Firing (＜ 15 ms)"]
 
     VETO --&gt; FUEL_SAVED["Propellant Preserved: Lifetime Exhaustion Prevented"]</code></pre>
 

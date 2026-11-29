@@ -106,6 +106,6 @@ flowchart TD
     EGATE_SENTRY --> MORPH_TEST["Neural Face-Morphing Feature Dissection (xinfer)"]
     
     SWIR_TEST & RPPG_TEST & MORPH_TEST --> DECISION{"All Biological Invariants Verified?"}
-    DECISION -->|Spoof / Mask / Morph Detected| LOCKOUT["Lock Turnstile Gate & Alert Border Guard"]
-    DECISION -->|Genuine Live Traveler Verified| PASS["Grant Border Entry & Flush Volatile RAM (< 150 ms)"]
+    DECISION -->|"Spoof / Mask / Morph Detected"| LOCKOUT["Lock Turnstile Gate & Alert Border Guard"]
+    DECISION -->|"Genuine Live Traveler Verified"| PASS["Grant Border Entry & Flush Volatile RAM (＜ 150 ms)"]
 ```

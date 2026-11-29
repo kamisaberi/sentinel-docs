@@ -99,9 +99,9 @@ flowchart TD
     PHOTODIODE --> CLOCK_SENTRY["Atomic Clock Sentry Engine (aryo atomic-clock)"]
     CLOCK_SENTRY --> ALLAN["Real-Time Overlapping Allan Deviation Calculator"]
     
-    ALLAN --> EVAL{"Fractional Stability Barrier sigma_y(tau) <= 1e-17"}
-    EVAL -->|Nominal: Fractional Stability < 1e-17| PASS["Disseminate UTC Timestamps to PTP / Financial Mesh"]
-    EVAL -->|Stealth Phase Walk / Frequency Drift Detected| FLYWHEEL["Switch to Cryogenic Sapphire Flywheel (< 10 µs)"]
+    ALLAN --> EVAL{"Fractional Stability Barrier sigma_y(tau) ≤ 1e-17"}
+    EVAL -->|"Nominal: Fractional Stability ＜ 1e-17"| PASS["Disseminate UTC Timestamps to PTP / Financial Mesh"]
+    EVAL -->|"Stealth Phase Walk / Frequency Drift Detected"| FLYWHEEL["Switch to Cryogenic Sapphire Flywheel (＜ 10 µs)"]
     
     FLYWHEEL --> ISOLATE["Corrupted Laser Isolated: National Time Sovereignly Intact"]
 ```

@@ -78,9 +78,9 @@ flowchart LR
     TAPS["Balanced Quench Voltage Taps & Helium Gauges"] --> BRIDGE["Inductive-Cancelled Resistive Quench Solver"]
     CHOPPER["IGBT Chopper Discharge Commands"] --> GATE["ics-guard Pulsed-Power Gate"]
     
-    BRIDGE --> CBF{"Quench Safe?<br/>|V_res| < 100 mV & P_He Safe?"}
+    BRIDGE --> CBF{"Quench Safe?<br/>|"V_res"| ＜ 100 mV & P_He Safe?"}
     GATE --> CBF
     
-    CBF -->|Breach: Normal Zone Quench| DUMP["Fire Pyrotechnic Dump Switch (< 500 µs)"]
-    CBF -->|Superconducting: h >= 0| COIL["1.2 GJ Cryogenic SMES Magnet"]
+    CBF -->|"Breach: Normal Zone Quench"| DUMP["Fire Pyrotechnic Dump Switch (＜ 500 µs)"]
+    CBF -->|"Superconducting: h ≥ 0"| COIL["1.2 GJ Cryogenic SMES Magnet"]
 ```

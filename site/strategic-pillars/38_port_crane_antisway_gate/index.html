@@ -4584,10 +4584,10 @@ Sovereign Posture   : Critical Maritime Logistics Corridor Integrity Assured
     HOIST_ENCODER["Cable Length Rotary Encoder"] --&gt; INGRESS
 
     INGRESS --&gt; CRANE_GUARD["Port Crane Anti-Sway Sentry (aryo port-crane)"]
-    CRANE_GUARD --&gt; EVAL{"Nonlinear Pendulum Barrier h(theta, theta_dot) &gt;= 0"}
+    CRANE_GUARD --&gt; EVAL{"Nonlinear Pendulum Barrier h(theta, theta_dot) ≥ 0"}
 
-    EVAL --&gt;|Nominal: Sway Angle &lt;= 1.5 deg| PASS["Pass VFD Drive Acceleration"]
-    EVAL --&gt;|Resonance Amplification Detected| SHAPE["Apply ZVD Anti-Sway Reshaping (&lt; 2 ms)"]
+    EVAL --&gt;|"Nominal: Sway Angle ≤ 1.5 deg"| PASS["Pass VFD Drive Acceleration"]
+    EVAL --&gt;|"Resonance Amplification Detected"| SHAPE["Apply ZVD Anti-Sway Reshaping (＜ 2 ms)"]
 
     SHAPE --&gt; MOTORS["Trolley Inverter Drive: Container Landed With Zero Sway"]</code></pre>
 

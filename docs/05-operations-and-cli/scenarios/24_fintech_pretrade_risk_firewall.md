@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Fat-Finger-Gate-02 + xinfer fastpath"]
         E3["matrix-edge-03<br/>Cancel-Rate-Governor-03"]
 
-        NEX["matrix-nexus (10.240.124.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.124.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|500k-Share Fat-Finger & Price Collar Breach| E1 & E2 & E3
+    APP -->|"500k-Share Fat-Finger & Price Collar Breach"| E1 & E2 & E3
     E1 <--> HFT
     E2 <--> MATCH
     E3 <--> FEED
-    E1 & E2 & E3 -->|Pre-Trade Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Pre-Trade Telemetry :50051"| NEX
 ```
 
 ---

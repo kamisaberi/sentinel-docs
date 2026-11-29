@@ -24,7 +24,7 @@ graph TD
     ROOT --> SPKG["spkg/ (installed, cache, staging)"]
     ROOT --> SCEN["scenarios/ (catalog, workspaces, snapshots)"]
     ROOT --> BP["blueprints/ (hardware, apparatus, tsn)"]
-    ROOT --> MOD["models/ (registry/<sha256>, calibrated, forge)"]
+    ROOT --> MOD["models/ (registry/＜ sha256>, calibrated, forge)"]
     ROOT --> SLAB["slab/ (experiments, benchmarks, trajectories)"]
     ROOT --> ART["artifacts/ (pcaps, downloads)"]
     ROOT --> PKI["pki/ (ca, certs, tpm)"]

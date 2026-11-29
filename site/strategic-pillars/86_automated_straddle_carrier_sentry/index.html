@@ -4565,11 +4565,11 @@ Verdict             : [PASS - AUTONOMOUS TERMINAL KINEMATICS VERIFIED]
     LIDAR["3D LiDAR &amp; Hoist Load Cells (MOT1)"] --&gt; DYN["4WIS Kinematics &amp; Rollover (LTR) Solver"]
     FMS["FMS Dispatch &amp; Steering Commands"] --&gt; GATE["motion-guard / vision-guard Port Gate"]
 
-    DYN --&gt; CBF{"Kinematics Safe?&lt;br/&gt;LTR &lt;= 0.75 &amp; Clearance Safe?"}
+    DYN --&gt; CBF{"Kinematics Safe?&lt;br/&gt;LTR ≤ 0.75 &amp; Clearance Safe?"}
     GATE --&gt; CBF
 
-    CBF --&gt;|Breach: Rollover or Stack Impact| BRAKE["Clamp Steering Rate &amp; Fire Brakes (&lt; 20 ms)"]
-    CBF --&gt;|Safe: h &gt;= 0| DRIVES["4WIS Traction &amp; Hoist Drives"]</code></pre>
+    CBF --&gt;|"Breach: Rollover or Stack Impact"| BRAKE["Clamp Steering Rate &amp; Fire Brakes (＜ 20 ms)"]
+    CBF --&gt;|"Safe: h ≥ 0"| DRIVES["4WIS Traction &amp; Hoist Drives"]</code></pre>
 
 
 

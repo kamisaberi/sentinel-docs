@@ -4603,16 +4603,16 @@ Binding Status   : [VERIFIED] Token Binds to Silicon
 <pre class="mermaid"><code>flowchart TD
     subgraph IPC1000["Blackbox Sentinel IPC-1000 (DIN-Rail Ruggedized Enclosure)"]
         TPM["Infineon OPTIGA TPM 2.0 (SPI Bus)"] --&gt; BOOT["Measured Boot (PCRs 0, 2, 10)"]
-        CHASSIS["Chassis Tamper Microswitches"] --&gt;|Tamper Trigger| ZERO["Zeroize Key Storage"]
+        CHASSIS["Chassis Tamper Microswitches"] --&gt;|"Tamper Trigger"| ZERO["Zeroize Key Storage"]
 
         SFP["Dual SFP28 (Intel E810)&lt;br/&gt;Bus A: 10GbE Raw L2 / AF_XDP"] --&gt; CPU["Intel Core Ultra / NXP i.MX95"]
         CAN["Dual Optoisolated CAN-FD&lt;br/&gt;Bus B: SocketCAN"] --&gt; CPU
         CSI["MIPI-CSI2 / USB 3.2 Locking&lt;br/&gt;Bus D: V4L2 Video"] --&gt; CPU
 
-        CPU --&gt;|Nagumo CBF Latch Tripped| RELAY["Optocoupled Form-C Dry-Contact Relay"]
+        CPU --&gt;|"Nagumo CBF Latch Tripped"| RELAY["Optocoupled Form-C Dry-Contact Relay"]
     end
 
-    RELAY --&gt;|Hard Physical Circuit Break| ACTUATOR["External PLC Trip Coil / Motor Actuator"]</code></pre>
+    RELAY --&gt;|"Hard Physical Circuit Break"| ACTUATOR["External PLC Trip Coil / Motor Actuator"]</code></pre>
 
 
 

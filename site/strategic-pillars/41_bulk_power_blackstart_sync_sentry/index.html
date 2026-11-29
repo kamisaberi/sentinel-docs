@@ -4579,10 +4579,10 @@ Restoration State   : SYNCHRONIZATION WINDOW OPEN (Safe Breaker Close Permitted)
     PMU_GEN["Generator-Side IEEE C37.118 PMU (PTP Synchronized)"] --&gt; INGRESS
 
     INGRESS --&gt; BS_GUARD["Black-Start Synchrocheck Sentry (aryo blackstart)"]
-    BS_GUARD --&gt; EVAL{"Zero-Crossing Phase, Slip &amp; Ferranti Barrier h &gt;= 0"}
+    BS_GUARD --&gt; EVAL{"Zero-Crossing Phase, Slip &amp; Ferranti Barrier h ≥ 0"}
 
-    EVAL --&gt;|Within Safe Window (|Delta_d| &lt;= 5 deg, |Delta_f| &lt;= 0.05 Hz)| PERMIT["Authorize Breaker Close Coil Energization"]
-    EVAL --&gt;|Out-of-Phase / Ferranti Surge Detected| VETO["Drop Close Command &amp; Latch Coil (&lt; 500 ns)"]
+    EVAL --&gt;|"Within Safe Window ("|Delta_d|"≤ 5 deg,"|Delta_f|"≤ 0.05 Hz)"| PERMIT["Authorize Breaker Close Coil Energization"]
+    EVAL --&gt;|"Out-of-Phase / Ferranti Surge Detected"| VETO["Drop Close Command &amp; Latch Coil (＜ 500 ns)"]
 
     VETO --&gt; PROTECTED["Turbine Rotor Shaft Preserved: Grid Restoration Intact"]</code></pre>
 

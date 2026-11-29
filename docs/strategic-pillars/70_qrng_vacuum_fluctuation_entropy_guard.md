@@ -79,8 +79,8 @@ flowchart LR
     VAC["Balanced Homodyne Vacuum Shot-Noise ADC"] --> HEALTH["Real-Time Min-Entropy & NIST 800-90B Engine"]
     ELEC["Electronic Noise Floor & Laser Power Monitor"] --> HEALTH
     
-    HEALTH --> CHECK{"Entropy Valid?<br/>H_inf >= 0.998 & QNR >= 10 dB?"}
+    HEALTH --> CHECK{"Entropy Valid?<br/>H_inf ≥ 0.998 & QNR ≥ 10 dB?"}
     
-    CHECK -->|Breach: Bias Injection or Saturation| HALT["Isolate QRNG Pool (< 100 ns) & Alert TPM"]
-    CHECK -->|Verified Quantum: h >= 0| TOEPLITZ["Toeplitz Hashing Extractor -> PQC Keygen"]
+    CHECK -->|"Breach: Bias Injection or Saturation"| HALT["Isolate QRNG Pool (＜ 100 ns) & Alert TPM"]
+    CHECK -->|"Verified Quantum: h ≥ 0"| TOEPLITZ["Toeplitz Hashing Extractor -> PQC Keygen"]
 ```

@@ -78,9 +78,9 @@ flowchart LR
     NDIR["NDIR CO2 Analyzers, Pyrometers & Coriolis Meters"] --> MASS["Mass-Balance & Calciner Thermal ODE"]
     PLC["Kiln Burner & Desorption Valve Commands"] --> GATE["ics-guard Chemical Process Gate"]
     
-    MASS --> CBF{"Desorption Safe?<br/>T <= 890 C & Mass Balanced?"}
+    MASS --> CBF{"Desorption Safe?<br/>T ≤ 890 C & Mass Balanced?"}
     GATE --> CBF
     
-    CBF -->|Breach: Thermal Runaway or Spoof| TRIP["Cut Fuel Burners & Inert Purge (< 500 ms)"]
-    CBF -->|Verified: h >= 0| SEQUESTER["Supercritical CO2 Geological Storage"]
+    CBF -->|"Breach: Thermal Runaway or Spoof"| TRIP["Cut Fuel Burners & Inert Purge (＜ 500 ms)"]
+    CBF -->|"Verified: h ≥ 0"| SEQUESTER["Supercritical CO2 Geological Storage"]
 ```

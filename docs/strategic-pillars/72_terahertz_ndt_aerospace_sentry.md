@@ -78,9 +78,9 @@ flowchart LR
     PCA["THz Photoconductive Antenna Echoes"] --> KK["Kramers-Kronig Dispersion & Fresnel Solver"]
     GANTRY["NDT Gantry Motion & Scan Archive"] --> GATE["vision-guard / ccsds-guard NDT Gate"]
     
-    KK --> CBF{"Causal Physics Valid?<br/>KK Error <= 0.015?"}
+    KK --> CBF{"Causal Physics Valid?<br/>KK Error ≤ 0.015?"}
     GATE --> CBF
     
-    CBF -->|Violation: Synthetic Waveform Spoof| HALT["Quarantine Scan & Lock Part Sign-Off (< 1 ms)"]
-    CBF -->|Causal: h >= 0| SEAL["Seal Certified Aerospace Part in CasStore"]
+    CBF -->|"Violation: Synthetic Waveform Spoof"| HALT["Quarantine Scan & Lock Part Sign-Off (＜ 1 ms)"]
+    CBF -->|"Causal: h ≥ 0"| SEAL["Seal Certified Aerospace Part in CasStore"]
 ```

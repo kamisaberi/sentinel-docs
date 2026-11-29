@@ -99,9 +99,9 @@ flowchart LR
     TURBINE_SENSORS["Turbine-Generator Shaft Torsional Gauges"] --> HVDC_SENTRY
     MMC_VALVE_HALL["Modular Multilevel Converter (432 Submodules)"] <--> HVDC_SENTRY
     
-    HVDC_SENTRY --> EVAL{"Lyapunov & Torsional Invariant h(I_arm, theta) >= 0"}
-    EVAL -->|Nominal: Stable Commutation & Power Flow| PASS["Pass Optical IGBT Firing Pulses"]
-    EVAL -->|SSTI Resonance / Commutation Failure Detected| INHIBIT["Inhibit Valve Firing & Trip Breakers (< 5 µs)"]
+    HVDC_SENTRY --> EVAL{"Lyapunov & Torsional Invariant h(I_arm, theta) ≥ 0"}
+    EVAL -->|"Nominal: Stable Commutation & Power Flow"| PASS["Pass Optical IGBT Firing Pulses"]
+    EVAL -->|"SSTI Resonance / Commutation Failure Detected"| INHIBIT["Inhibit Valve Firing & Trip Breakers (＜ 5 µs)"]
     
     INHIBIT --> PROTECTED["Turbine Shaft Preserved: Supergrid Collapse Preempted"]
 ```

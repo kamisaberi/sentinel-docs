@@ -77,9 +77,9 @@ flowchart LR
     ENC["Optical Wheel Encoders & Helium Flowmeters"] --> THERMAL["Sector Energy & Convective Cooling Solver"]
     TIMING["White Rabbit Linac Beam Pulse Trigger"] --> GATE["ics-guard / motion-guard MPS Gate"]
     
-    THERMAL --> CBF{"Target Safe?<br/>RPM >= 25 & Flow_He >= min?"}
+    THERMAL --> CBF{"Target Safe?<br/>RPM ≥ 25 & Flow_He ≥ min?"}
     GATE --> CBF
     
-    CBF -->|Breach: Wheel Stall or Coolant Loss| KICK["Inhibit RFQ Chopper & Fire Kicker (< 500 ns)"]
-    CBF -->|Synchronized: h >= 0| TARGET["2 GeV / 5 MW Tungsten Target Wheel"]
+    CBF -->|"Breach: Wheel Stall or Coolant Loss"| KICK["Inhibit RFQ Chopper & Fire Kicker (＜ 500 ns)"]
+    CBF -->|"Synchronized: h ≥ 0"| TARGET["2 GeV / 5 MW Tungsten Target Wheel"]
 ```

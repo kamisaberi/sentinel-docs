@@ -101,8 +101,8 @@ flowchart TD
     BIOSEC --> KMER["k-mer Rolling Hash Decomposition (k=21)"]
     KMER --> BLOOM["Select Agent Pathogen Bloom Filter"]
     
-    BLOOM -->|Homology Match >= 85%| TRIP["Trip Actuator Air-Gap Relay (< 1 µs)"]
+    BLOOM -->|"Homology Match ≥ 85%"| TRIP["Trip Actuator Air-Gap Relay (＜ 1 µs)"]
     TRIP --> LOCKOUT["Chemical Reagent Pump Physically Isolated (Synthesis Aborted)"]
     
-    BLOOM -->|Nominal: Safe Sequence| PERMIT["Permit Phosphoramidite Valve Delivery"]
+    BLOOM -->|"Nominal: Safe Sequence"| PERMIT["Permit Phosphoramidite Valve Delivery"]
 ```

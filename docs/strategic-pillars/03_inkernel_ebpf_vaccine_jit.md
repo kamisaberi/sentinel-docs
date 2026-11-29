@@ -108,7 +108,7 @@ flowchart TD
     VACCINE_JIT --> BPF_INSN["Emit Raw struct bpf_insn Bytecode"]
     BPF_INSN --> KERNEL_VERIFIER["Linux Kernel BPF Verifier"]
     
-    KERNEL_VERIFIER -->|Verification PASS| RCU_SWAP["Atomic BPF Tail-Call Table Swap"]
-    RCU_SWAP --> XDP_RING["In-Kernel XDP Driver Hook (< 0.84 µs SLA)"]
+    KERNEL_VERIFIER -->|"Verification PASS"| RCU_SWAP["Atomic BPF Tail-Call Table Swap"]
+    RCU_SWAP --> XDP_RING["In-Kernel XDP Driver Hook (＜ 0.84 µs SLA)"]
     XDP_RING --> MITIGATED["Fleetwide Sub-Microsecond Immunization<br/>Zero Userspace Overhead"]
 ```

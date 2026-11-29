@@ -78,9 +78,9 @@ flowchart LR
     OPT["Optical Interferometer & Eddy-Current Endpoint"] --> PRESTON["Preston MRR & Remaining Thickness Solver"]
     ECAT["SECS/GEM & EtherCAT Downforce Commands"] --> GATE["motion-guard / ics-guard Fab Gate"]
     
-    PRESTON --> CBF{"Wafer Safe?<br/>P_down <= 2.5 psi & d_film > Limit?"}
+    PRESTON --> CBF{"Wafer Safe?<br/>P_down ≤ 2.5 psi & d_film > Limit?"}
     GATE --> CBF
     
-    CBF -->|Breach: Over-Polish or Slurry Starvation| LIFT["Trigger Pneumatic Head-Lift (< 5 ms)"]
-    CBF -->|Safe: h >= 0| PLATEN["300 mm Sub-2nm CMP Platen"]
+    CBF -->|"Breach: Over-Polish or Slurry Starvation"| LIFT["Trigger Pneumatic Head-Lift (＜ 5 ms)"]
+    CBF -->|"Safe: h ≥ 0"| PLATEN["300 mm Sub-2nm CMP Platen"]
 ```

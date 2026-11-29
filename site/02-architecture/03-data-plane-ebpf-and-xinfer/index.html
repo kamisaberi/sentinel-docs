@@ -1418,8 +1418,8 @@
 <p><code>blackbox-essential</code> compiles in-kernel eBPF bytecode using Clang/LLVM CO-RE (Compile Once – Run Everywhere) and attaches to the physical network interface using XDP:</p>
 <pre class="mermaid"><code>graph LR
     WIRE["Incoming Wire Frame"] --&gt; RX["NIC RX Queue"]
-    RX --&gt; XDP{"XDP Driver Hook (&lt; 0.84 µs)"}
-    XDP --&gt;|"Hostile (In eBPF Map)"| DROP["XDP_DROP (&lt; 0.84 µs)"]
+    RX --&gt; XDP{"XDP Driver Hook (＜ 0.84 µs)"}
+    XDP --&gt;|"Hostile (In eBPF Map)"| DROP["XDP_DROP (＜ 0.84 µs)"]
     XDP --&gt;|"Nominal / Unknown"| UMEM["AF_XDP UMEM Zero-Copy"]
     UMEM --&gt; INGRESS["Userspace IngressManager"]</code></pre>
 <ul>

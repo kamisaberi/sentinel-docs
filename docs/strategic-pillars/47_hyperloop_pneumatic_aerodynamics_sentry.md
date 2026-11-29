@@ -79,8 +79,8 @@ flowchart LR
     LIM["Wayside LIM Propulsion Setpoint"] --> GATE
     
     GATE --> KANT["Solve 1D Kantrowitz Choking Limit M_crit"]
-    KANT --> CBF{"CBF Invariance<br/>M_pod <= 0.92 * M_crit?"}
+    KANT --> CBF{"CBF Invariance<br/>M_pod ≤ 0.92 * M_crit?"}
     
-    CBF -->|Breach: Venting or Overspeed| BRAKE["Cut LIM Drive & Deploy Eddy-Current Brakes (< 15 ms)"]
-    CBF -->|Nominal: h(M) >= 0| CRUISE["Sanctioned Subsonic Annular Flow"]
+    CBF -->|"Breach: Venting or Overspeed"| BRAKE["Cut LIM Drive & Deploy Eddy-Current Brakes (＜ 15 ms)"]
+    CBF -->|"Nominal: h(M) ≥ 0"| CRUISE["Sanctioned Subsonic Annular Flow"]
 ```

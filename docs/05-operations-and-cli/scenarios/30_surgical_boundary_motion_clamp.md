@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Artery-CBF-Clamp-02 + surgical_tsn.hpp"]
         E3["matrix-edge-03<br/>Kinematic-Invariance-Gate-03"]
 
-        NEX["matrix-nexus (10.240.130.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.130.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|TSN Jitter & Vascular Breach Commands| E1 & E2 & E3
+    APP -->|"TSN Jitter & Vascular Breach Commands"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|CBF Clamp Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"CBF Clamp Telemetry :50051"| NEX
 ```
 
 ---

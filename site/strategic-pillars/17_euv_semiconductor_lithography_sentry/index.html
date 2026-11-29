@@ -4570,9 +4570,9 @@ Sovereign Posture   : ASML / European Chips Act Compliance Verified
     STAGE_DRIVE["Stage Linear Induction Motors (10g Acceleration)"] &lt;--&gt; FAB_SENTRY
     VACUUM["Chamber Ionization Pressure Gauge (#532)"] --&gt; FAB_SENTRY
 
-    FAB_SENTRY --&gt; EVAL{"Nagumo Clearance Invariant h(p, v) &gt;= 0"}
-    EVAL --&gt;|Nominal: Clearance Preserved| PASS["Pass Microsecond Positioning Command"]
-    EVAL --&gt;|Violation: Stage Collision Imminent| CROWBAR["Optocoupled Crowbar Trip (&lt; 10 ns)"]
+    FAB_SENTRY --&gt; EVAL{"Nagumo Clearance Invariant h(p, v) ≥ 0"}
+    EVAL --&gt;|"Nominal: Clearance Preserved"| PASS["Pass Microsecond Positioning Command"]
+    EVAL --&gt;|"Violation: Stage Collision Imminent"| CROWBAR["Optocoupled Crowbar Trip (＜ 10 ns)"]
     CROWBAR --&gt; SAFE_BRAKE["Dynamic Braking Clamp: Reticle &amp; Optics Preserved"]</code></pre>
 
 

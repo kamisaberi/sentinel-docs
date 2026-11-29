@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>xApp-Policy-Gate-02 + net_guard.so"]
         E3["matrix-edge-03<br/>RIC-Telemetry-03"]
 
-        NEX["matrix-nexus (10.240.122.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.122.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Malicious E2AP RICcontrolRequest| E1 & E2 & E3
+    APP -->|"Malicious E2AP RICcontrolRequest"| E1 & E2 & E3
     E1 <--> RIC
     E2 <--> OCU
     E3 <--> ODU
-    E1 & E2 & E3 -->|E2 Security Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"E2 Security Telemetry :50051"| NEX
 ```
 
 ---

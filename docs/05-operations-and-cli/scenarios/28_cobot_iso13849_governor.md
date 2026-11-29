@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02 (10.240.128.102)<br/>ISO13849-Safety-Gate-02 + PL-e Clamp"]
         E3["matrix-edge-03 (10.240.128.103)<br/>Torque-Sentry-03"]
 
-        NEX["matrix-nexus (10.240.128.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.128.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|EtherCAT 0x88A4 Joint Surge Spike| E1 & E2 & E3
+    APP -->|"EtherCAT 0x88A4 Joint Surge Spike"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|Kinematic Clamp Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Kinematic Clamp Telemetry :50051"| NEX
 ```
 
 ---

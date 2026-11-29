@@ -4585,9 +4585,9 @@ Life-Support Posture: NASA-STD-3001 Human-Rating Safety Invariants 100% Complian
     INGRESS --&gt; ECLSS_GUARD["ECLSS Atmospheric Sentry (aryo eclss)"]
     ECLSS_GUARD --&gt; DALTON["Dalton Multi-Gas Partial Pressure ODE Engine"]
 
-    DALTON --&gt; EVAL{"Atmospheric Survival Barrier h(pO2, pCO2, P_total) &gt;= 0"}
-    EVAL --&gt;|Nominal: Air Composition Safe| PASS["Pass Life-Support Valve &amp; Scrubber Commands"]
-    EVAL --&gt;|Hypoxia or Decompression Detected| ISOLATE["Release Magnetic Bulkhead Hatches (&lt; 25 ms)"]
+    DALTON --&gt; EVAL{"Atmospheric Survival Barrier h(pO2, pCO2, P_total) ≥ 0"}
+    EVAL --&gt;|"Nominal: Air Composition Safe"| PASS["Pass Life-Support Valve &amp; Scrubber Commands"]
+    EVAL --&gt;|"Hypoxia or Decompression Detected"| ISOLATE["Release Magnetic Bulkhead Hatches (＜ 25 ms)"]
 
     ISOLATE --&gt; SEALED["Compromised Module Hermetically Sealed: Crew Preserved"]</code></pre>
 

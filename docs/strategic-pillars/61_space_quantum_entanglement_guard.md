@@ -79,9 +79,9 @@ flowchart LR
     SPAD["SPAD / SNSPD Time-Tagger Coincidence Streams"] --> CHSH["Real-Time CHSH Bell Value Solver (S)"]
     BLIND["Photocurrent & Dark-Count Monitors"] --> GATE["ccsds-guard / net-guard Quantum Gate"]
     
-    CHSH --> CHECK{"Non-Locality Valid?<br/>S >= 2.45 & No Blinding?"}
+    CHSH --> CHECK{"Non-Locality Valid?<br/>S ≥ 2.45 & No Blinding?"}
     GATE --> CHECK
     
-    CHECK -->|S <= 2.0 or Laser Blinding| SHUTTER["Close Electro-Optical Shutter (< 500 ns) & Purge Keys"]
-    CHECK -->|Safe: S > 2.45| KMS["Feed Certified Entangled Keys to ETSI KMS"]
+    CHECK -->|"S ≤ 2.0 or Laser Blinding"| SHUTTER["Close Electro-Optical Shutter (＜ 500 ns) & Purge Keys"]
+    CHECK -->|"Safe: S > 2.45"| KMS["Feed Certified Entangled Keys to ETSI KMS"]
 ```

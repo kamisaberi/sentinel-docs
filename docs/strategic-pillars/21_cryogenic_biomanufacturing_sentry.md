@@ -97,8 +97,8 @@ flowchart TD
     INGRESS --> CRYO_ENGINE["Cryo Sentry Engine (aryo cryo)"]
     CRYO_ENGINE --> RK4_PREDICTOR["RK4 Dual-Phase Thermodynamic Predictor"]
     
-    RK4_PREDICTOR --> EVAL{"Predictive Invariant h(T) >= 0 (6h Horizon)"}
-    EVAL -->|Nominal: Thermal Balance Holds| PERMIT["Pass Chiller Modulation Commands"]
-    EVAL -->|Covert Warming Trend Detected| EMERGENCY["Trip Emergency Auxiliary LN2 Solenoid (< 50 ms)"]
+    RK4_PREDICTOR --> EVAL{"Predictive Invariant h(T) ≥ 0 (6h Horizon)"}
+    EVAL -->|"Nominal: Thermal Balance Holds"| PERMIT["Pass Chiller Modulation Commands"]
+    EVAL -->|"Covert Warming Trend Detected"| EMERGENCY["Trip Emergency Auxiliary LN2 Solenoid (＜ 50 ms)"]
     EMERGENCY --> BATCH_SAVED["Biological Batches Preserved at -80C"]
 ```

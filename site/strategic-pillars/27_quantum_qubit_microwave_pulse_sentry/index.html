@@ -4577,9 +4577,9 @@ SerDes Fast-Gate    : ARMED (Sub-20 ns Hardware Digital Stream Zeroize Ready)
     Q_HOST["Quantum Classical Host (Transpiled Circuit Instructions)"] --&gt; FPGA["High-Speed FPGA Controller (AWG Pulse Synthesis)"]
     FPGA --&gt; SENTRY["Qubit Pulse Sentry (aryo quantum-qubit / Bus C)"]
 
-    SENTRY --&gt; EVAL{"Bloch-Sphere Hamiltonian Invariant h(Omega, Delta_phi) &gt;= 0"}
-    EVAL --&gt;|Nominal: Unitary Rotation Verified| DAC["High-Speed DAC (Microwave Ingress to 10 mK Cryostat)"]
-    EVAL --&gt;|Non-Unitary Tamper / Leakage Spike| ZEROIZE["Zeroize Digital SerDes Stream (&lt; 20 ns)"]
+    SENTRY --&gt; EVAL{"Bloch-Sphere Hamiltonian Invariant h(Omega, Delta_phi) ≥ 0"}
+    EVAL --&gt;|"Nominal: Unitary Rotation Verified"| DAC["High-Speed DAC (Microwave Ingress to 10 mK Cryostat)"]
+    EVAL --&gt;|"Non-Unitary Tamper / Leakage Spike"| ZEROIZE["Zeroize Digital SerDes Stream (＜ 20 ns)"]
 
     DAC --&gt; TRANSMON["Transmon Qubit Array (State Fidelity Preserved)"]
     ZEROIZE --&gt; REJECT["Qubit Decoherence &amp; Algorithm Corruption Prevented"]</code></pre>

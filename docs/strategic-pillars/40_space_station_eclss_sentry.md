@@ -102,9 +102,9 @@ flowchart TD
     INGRESS --> ECLSS_GUARD["ECLSS Atmospheric Sentry (aryo eclss)"]
     ECLSS_GUARD --> DALTON["Dalton Multi-Gas Partial Pressure ODE Engine"]
     
-    DALTON --> EVAL{"Atmospheric Survival Barrier h(pO2, pCO2, P_total) >= 0"}
-    EVAL -->|Nominal: Air Composition Safe| PASS["Pass Life-Support Valve & Scrubber Commands"]
-    EVAL -->|Hypoxia or Decompression Detected| ISOLATE["Release Magnetic Bulkhead Hatches (< 25 ms)"]
+    DALTON --> EVAL{"Atmospheric Survival Barrier h(pO2, pCO2, P_total) ≥ 0"}
+    EVAL -->|"Nominal: Air Composition Safe"| PASS["Pass Life-Support Valve & Scrubber Commands"]
+    EVAL -->|"Hypoxia or Decompression Detected"| ISOLATE["Release Magnetic Bulkhead Hatches (＜ 25 ms)"]
     
     ISOLATE --> SEALED["Compromised Module Hermetically Sealed: Crew Preserved"]
 ```

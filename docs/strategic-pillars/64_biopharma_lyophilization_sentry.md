@@ -78,9 +78,9 @@ flowchart LR
     GAUGES["Pirani / Baratron Manometers & Vial Thermistors"] --> PIKAL["Pikal-Roy Sublimation & MTM ODE Solver"]
     SCADA["SCADA Shelf Heater & Vacuum Valve Commands"] --> GATE["ics-guard Lyophilizer Gate"]
     
-    PIKAL --> CBF{"Sublimation Safe?<br/>T_product < T_g' & P <= 10 Pa?"}
+    PIKAL --> CBF{"Sublimation Safe?<br/>T_product ＜ T_g' & P ≤ 10 Pa?"}
     GATE --> CBF
     
-    CBF -->|Breach: Cake Collapse Risk| CLAMP["Clamp Shelf Thermal Oil & Boost Condenser (< 100 ms)"]
-    CBF -->|Safe: h >= 0| CHAMBER["Sterile Freeze-Drying Chamber"]
+    CBF -->|"Breach: Cake Collapse Risk"| CLAMP["Clamp Shelf Thermal Oil & Boost Condenser (＜ 100 ms)"]
+    CBF -->|"Safe: h ≥ 0"| CHAMBER["Sterile Freeze-Drying Chamber"]
 ```

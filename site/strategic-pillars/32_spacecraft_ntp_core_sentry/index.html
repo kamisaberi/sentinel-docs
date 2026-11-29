@@ -4583,9 +4583,9 @@ Fission Safeguard   : MATHEMATICALLY PROVEN NON-PROMPT-CRITICAL
     SPND["In-Core Self-Powered Neutron Detectors (SPND, 100 kHz)"] --&gt; NTP_GUARD
     TURBOPUMP["Turbopump Propellant Mass Flow Sensors"] --&gt; NTP_GUARD
 
-    NTP_GUARD --&gt; EVAL{"Point-Kinetics &amp; Thermal Barrier h(rho, T_fuel) &gt;= 0"}
-    EVAL --&gt;|Nominal: Sub-Critical Reactivity &amp; Stable Cooling| PERMIT["Pass Throttle &amp; Drum Motor Step Commands"]
-    EVAL --&gt;|Reactivity Surge / Thermal Runaway Detected| SCRAM["Trip Pneumatic SCRAM Latches (&lt; 10 ms)"]
+    NTP_GUARD --&gt; EVAL{"Point-Kinetics &amp; Thermal Barrier h(rho, T_fuel) ≥ 0"}
+    EVAL --&gt;|"Nominal: Sub-Critical Reactivity &amp; Stable Cooling"| PERMIT["Pass Throttle &amp; Drum Motor Step Commands"]
+    EVAL --&gt;|"Reactivity Surge / Thermal Runaway Detected"| SCRAM["Trip Pneumatic SCRAM Latches (＜ 10 ms)"]
 
     SCRAM --&gt; DRUMS["Control Drums Spring-Driven to Poison Position: Reactor Safe"]</code></pre>
 

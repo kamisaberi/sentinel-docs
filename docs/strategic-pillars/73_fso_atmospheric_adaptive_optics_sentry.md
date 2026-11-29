@@ -79,9 +79,9 @@ flowchart LR
     WFS["Shack-Hartmann WFS (5 kHz)"] --> KOLM["Kolmogorov r0 & Rytov Turbulence Solver"]
     AO["AO Wavefront Reconstructor Commands"] --> GATE["net-guard / motion-guard AO Gate"]
     
-    KOLM --> CBF{"Actuator Safe?<br/>|z_i| <= z_max & Shear Safe?"}
+    KOLM --> CBF{"Actuator Safe?<br/>|"z_i"| ≤ z_max & Shear Safe?"}
     GATE --> CBF
     
-    CBF -->|Breach: Beacon Spoof or Shear Risk| PROJ["Project onto Safe Polytope (< 20 µs)"]
-    CBF -->|Safe: h >= 0| DM["1,024-Actuator Deformable Mirror"]
+    CBF -->|"Breach: Beacon Spoof or Shear Risk"| PROJ["Project onto Safe Polytope (＜ 20 µs)"]
+    CBF -->|"Safe: h ≥ 0"| DM["1,024-Actuator Deformable Mirror"]
 ```

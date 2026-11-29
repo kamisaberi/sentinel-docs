@@ -11,8 +11,8 @@ The Data Plane operates at the physical network and memory boundary, processing 
 ```mermaid
 graph LR
     WIRE["Incoming Wire Frame"] --> RX["NIC RX Queue"]
-    RX --> XDP{"XDP Driver Hook (< 0.84 µs)"}
-    XDP -->|"Hostile (In eBPF Map)"| DROP["XDP_DROP (< 0.84 µs)"]
+    RX --> XDP{"XDP Driver Hook (＜ 0.84 µs)"}
+    XDP -->|"Hostile (In eBPF Map)"| DROP["XDP_DROP (＜ 0.84 µs)"]
     XDP -->|"Nominal / Unknown"| UMEM["AF_XDP UMEM Zero-Copy"]
     UMEM --> INGRESS["Userspace IngressManager"]
 ```

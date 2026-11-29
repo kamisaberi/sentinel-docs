@@ -78,9 +78,9 @@ flowchart LR
     FADS["FADS Pressure Ports & Sapphire Pyrometers"] --> FAY["Fay-Riddell Stagnation Heat-Flux Solver"]
     GUIDANCE["Autonomous Guidance Elevon Commands"] --> GATE["ccsds-guard Flight-Envelope Gate"]
     
-    FAY --> CBF{"Thermal Barrier<br/>q_s <= q_max & T <= T_sublimate?"}
+    FAY --> CBF{"Thermal Barrier<br/>q_s ≤ q_max & T ≤ T_sublimate?"}
     GATE --> CBF
     
-    CBF -->|Breach: Pitch-Up Heat Spike| CLAMP["Clamp Angle-of-Attack & Elevons (< 10 µs)"]
-    CBF -->|Safe: h >= 0| ACTUATORS["Hypersonic Control Surfaces"]
+    CBF -->|"Breach: Pitch-Up Heat Spike"| CLAMP["Clamp Angle-of-Attack & Elevons (＜ 10 µs)"]
+    CBF -->|"Safe: h ≥ 0"| ACTUATORS["Hypersonic Control Surfaces"]
 ```

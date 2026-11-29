@@ -4564,11 +4564,11 @@ Verdict             : [PASS - PHOTOCHEMICAL OXIDATION &amp; WATER SAFETY VERIFIE
     UV["UV-254 nm Photodiodes &amp; UVT Spectrophotometers"] --&gt; PHOTO["Photolytic Fluence &amp; Radical ODE Solver"]
     PLC["Peroxide Pump &amp; UV Ballast Commands"] --&gt; GATE["ics-guard Water Chemistry Gate"]
 
-    PHOTO --&gt; CBF{"Photolysis Safe?&lt;br/&gt;Fluence &gt;= 400 &amp; H2O2 Matched?"}
+    PHOTO --&gt; CBF{"Photolysis Safe?&lt;br/&gt;Fluence ≥ 400 &amp; H2O2 Matched?"}
     GATE --&gt; CBF
 
-    CBF --&gt;|Breach: Lamp Dim or Peroxide Spike| CUT["Cut H2O2 Metering Pumps &amp; Divert Outflow (&lt; 50 ms)"]
-    CBF --&gt;|Safe: h &gt;= 0| MAINS["Municipal Potable Distribution Mains"]</code></pre>
+    CBF --&gt;|"Breach: Lamp Dim or Peroxide Spike"| CUT["Cut H2O2 Metering Pumps &amp; Divert Outflow (＜ 50 ms)"]
+    CBF --&gt;|"Safe: h ≥ 0"| MAINS["Municipal Potable Distribution Mains"]</code></pre>
 
 
 

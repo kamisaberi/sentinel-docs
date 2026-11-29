@@ -2438,15 +2438,15 @@
     participant SSFS as sentinel-fs (CAS Storage)
     participant Matrix as scenario_engine.py
 
-    User-&gt;&gt;Lib: provision &lt;recipe_slug&gt; [--up]
-    Lib-&gt;&gt;SSFS: Scaffold ~/.sentinel/scenarios/catalog/&lt;slug&gt;
+    User-&gt;&gt;Lib: provision ＜ recipe_slug&gt; [--up]
+    Lib-&gt;&gt;SSFS: Scaffold ~/.sentinel/scenarios/catalog/＜ slug&gt;
     Lib-&gt;&gt;Fetch: Download PCAP &amp; ONNX URLs
     Fetch-&gt;&gt;SSFS: Check/Commit SHA-256 to artifacts/pcaps &amp; models/registry
     Fetch--&gt;&gt;Lib: Create Hardlinks in scenario catalog
     Lib-&gt;&gt;Lib: Synthesize manifest.json, node YAMLs &amp; scenario.yaml
     opt If --up specified
-        Lib-&gt;&gt;Matrix: load &lt;slug&gt;
-        Matrix-&gt;&gt;SSFS: Compile docker-compose.yml into workspaces/&lt;slug&gt;/
+        Lib-&gt;&gt;Matrix: load ＜ slug&gt;
+        Matrix-&gt;&gt;SSFS: Compile docker-compose.yml into workspaces/＜ slug&gt;/
         Matrix--&gt;&gt;User: Launch Docker Digital Twin Mesh
     end</code></pre>
 <hr />

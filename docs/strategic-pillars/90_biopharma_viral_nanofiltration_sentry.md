@@ -78,9 +78,9 @@ flowchart LR
     TRANSDUCERS["Sanitary Pressure, Coriolis & UV-280 Sensors"] --> DARCY["Darcy Flux & Polarization ODE Solver"]
     PLC["Feed Pump VFD & Valve Commands"] --> GATE["ics-guard Bioprocess Gate"]
     
-    DARCY --> CBF{"Clearance Safe?<br/>0.50 <= TMP <= 1.80 bar?"}
+    DARCY --> CBF{"Clearance Safe?<br/>0.50 ≤ TMP ≤ 1.80 bar?"}
     GATE --> CBF
     
-    CBF -->|Breach: TMP Spike or Pressure Drop| DIVERT["Divert Permeate & Lock Feed Pump (< 100 ms)"]
-    CBF -->|Safe: h >= 0| BULK["Sterile Drug Substance Bulk Tank"]
+    CBF -->|"Breach: TMP Spike or Pressure Drop"| DIVERT["Divert Permeate & Lock Feed Pump (＜ 100 ms)"]
+    CBF -->|"Safe: h ≥ 0"| BULK["Sterile Drug Substance Bulk Tank"]
 ```

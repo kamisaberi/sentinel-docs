@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>PERCLOS-Classifier-02 + xinfer INT8"]
         E3["matrix-edge-03<br/>CAN-Warning-Gate-03"]
 
-        NEX["matrix-nexus (10.240.142.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.142.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Occluded Frames & Injected Gaze Spoofs| E1 & E2 & E3
+    APP -->|"Occluded Frames & Injected Gaze Spoofs"| E1 & E2 & E3
     E1 <--> NIR
     E2 <--> VECU
     E3 <--> HAPTIC
-    E1 & E2 & E3 -->|Driver Alertness Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Driver Alertness Telemetry :50051"| NEX
 ```
 
 ---

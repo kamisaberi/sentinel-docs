@@ -4565,11 +4565,11 @@ Verdict             : [PASS - SUBTERRANEAN FACE STABILITY INVARIANT VERIFIED]
     CELLS["Chamber Earth-Pressure Cells &amp; Belt Scales"] --&gt; RANK["Rankine Earth Pressure &amp; Mass-Balance Solver"]
     PLC["Screw-Conveyor &amp; Advance Jack Commands"] --&gt; GATE["ics-guard / motion-guard TBM Gate"]
 
-    RANK --&gt; CBF{"Face Stable?&lt;br/&gt;1.1*P_act &lt;= P_ch &lt;= 0.9*P_pass?"}
+    RANK --&gt; CBF{"Face Stable?&lt;br/&gt;1.1*P_act ≤ P_ch ≤ 0.9*P_pass?"}
     GATE --&gt; CBF
 
-    CBF --&gt;|Breach: Sinkhole or Blowout Risk| LOCK["Freeze Screw Conveyor &amp; Lock Thrust Jacks (&lt; 100 ms)"]
-    CBF --&gt;|Balanced: h &gt;= 0| SHIELD["14.8 m EPB Tunneling Shield"]</code></pre>
+    CBF --&gt;|"Breach: Sinkhole or Blowout Risk"| LOCK["Freeze Screw Conveyor &amp; Lock Thrust Jacks (＜ 100 ms)"]
+    CBF --&gt;|"Balanced: h ≥ 0"| SHIELD["14.8 m EPB Tunneling Shield"]</code></pre>
 
 
 

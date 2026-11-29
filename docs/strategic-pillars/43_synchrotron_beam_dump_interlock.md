@@ -96,10 +96,10 @@ flowchart LR
     BPM_SENSORS["Beam Position Monitors (Transverse Orbit x, y)"] --> INGRESS
     
     INGRESS --> SYNC_GUARD["Synchrotron Beam Sentry (aryo synchrotron)"]
-    SYNC_GUARD --> EVAL{"Quench & Aperture Invariant h(E_loss, x_orbit) >= 0"}
+    SYNC_GUARD --> EVAL{"Quench & Aperture Invariant h(E_loss, x_orbit) ≥ 0"}
     
-    EVAL -->|Nominal: Stable Circulating Beam| KEEP["Maintain Closed Optical BIS Interlock Loop"]
-    EVAL -->|Beam Loss Spike / Orbit Excursion Detected| DUMP["Open Optical BIS Loop & Fire Kickers (< 800 ns)"]
+    EVAL -->|"Nominal: Stable Circulating Beam"| KEEP["Maintain Closed Optical BIS Interlock Loop"]
+    EVAL -->|"Beam Loss Spike / Orbit Excursion Detected"| DUMP["Open Optical BIS Loop & Fire Kickers (＜ 800 ns)"]
     
     DUMP --> ABSORBER["350 MJ Beam Safely Extracted to External Graphite Dump"]
 ```

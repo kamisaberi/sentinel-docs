@@ -4586,9 +4586,9 @@ Thruster Interlock  : PERMITTED (Validated Safe Planetary Deflection Trajectory)
     ASTEROID_EPHEMERIS["High-Precision Target Asteroid Ephemeris (DE440 Solar System Model)"] --&gt; DEFENSE_SENTRY
     DEFENSE_SENTRY --&gt; NBODY["N-Body Relativistic Orbit Propagator (100-Year Forward Horizon)"]
 
-    NBODY --&gt; EVAL{"Future Earth Encounter B-Plane Barrier h(B, Delta_v) &gt;= 0"}
-    EVAL --&gt;|Trajectory Safe: Zero Earth Collision Risk| EXECUTE["Authorize High-Thrust Kinetic Impact Burn"]
-    EVAL --&gt;|Earth-Crossing Resonant Keyhole Risk Detected| VETO["Veto Thruster Firing (&lt; 10 µs)"]
+    NBODY --&gt; EVAL{"Future Earth Encounter B-Plane Barrier h(B, Delta_v) ≥ 0"}
+    EVAL --&gt;|"Trajectory Safe: Zero Earth Collision Risk"| EXECUTE["Authorize High-Thrust Kinetic Impact Burn"]
+    EVAL --&gt;|"Earth-Crossing Resonant Keyhole Risk Detected"| VETO["Veto Thruster Firing (＜ 10 µs)"]
 
     VETO --&gt; SAFE_DRIFT["Spacecraft Enters Passive Flyby: Earth Collateral Safe"]</code></pre>
 

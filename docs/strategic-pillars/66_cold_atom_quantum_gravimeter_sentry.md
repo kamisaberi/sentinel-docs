@@ -79,9 +79,9 @@ flowchart LR
     MOT["Rb-87 MOT Fluorescence & Raman PLL Sensors"] --> PHASE["Mach-Zehnder Phase-Shift Solver (k_eff * g * T^2)"]
     CTRL["RF Synthesizer & Quadrupole Coil Commands"] --> GATE["ccsds-guard Quantum Metrology Gate"]
     
-    PHASE --> CBF{"Coherence Safe?<br/>sigma_phi <= 2 mrad?"}
+    PHASE --> CBF{"Coherence Safe?<br/>sigma_phi ≤ 2 mrad?"}
     GATE --> CBF
     
-    CBF -->|Breach: Phase Jitter or EMI| ISOLATE["Clamp AOM Shutter & Engage Helmholtz Shield (< 5 µs)"]
-    CBF -->|Nominal: h >= 0| PNT["Output Certified 10^-9 g Inertial Vector"]
+    CBF -->|"Breach: Phase Jitter or EMI"| ISOLATE["Clamp AOM Shutter & Engage Helmholtz Shield (＜ 5 µs)"]
+    CBF -->|"Nominal: h ≥ 0"| PNT["Output Certified 10^-9 g Inertial Vector"]
 ```

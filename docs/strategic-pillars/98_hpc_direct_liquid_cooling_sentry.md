@@ -78,9 +78,9 @@ flowchart LR
     FLOW["Ultrasonic Flowmeters, Dew-Point & Leak Fibers"] --> ZUBER["Zuber Critical Heat Flux & Dew-Point Solver"]
     CDU["CDU Pump VFD & BMC Power Commands"] --> GATE["ics-guard Data-Center Gate"]
     
-    ZUBER --> CBF{"Thermal Safe?<br/>Flow >= CHF_min & Dry?"}
+    ZUBER --> CBF{"Thermal Safe?<br/>Flow ≥ CHF_min & Dry?"}
     GATE --> CBF
     
-    CBF -->|Breach: Flow Loss or Leak| THROTTLE["Throttle GPU Clocks & Trip Rack Rails (< 2 ms)"]
-    CBF -->|Safe: h >= 0| GPUS["120 kW/Rack Liquid-Cooled AI Clusters"]
+    CBF -->|"Breach: Flow Loss or Leak"| THROTTLE["Throttle GPU Clocks & Trip Rack Rails (＜ 2 ms)"]
+    CBF -->|"Safe: h ≥ 0"| GPUS["120 kW/Rack Liquid-Cooled AI Clusters"]
 ```

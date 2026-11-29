@@ -77,9 +77,9 @@ flowchart LR
     WAVE["Bow Wave-Height Radar & 6-DOF IMU"] --> HYDRO["Hydrodynamic Lift & Foil Stall ODE"]
     CAN["CANopen / NMEA 2000 Flap Commands"] --> GATE["motion-guard Marine Flight Gate"]
     
-    HYDRO --> CBF{"Foiling Safe?<br/>|Roll| <= 4 deg & alpha < alpha_stall?"}
+    HYDRO --> CBF{"Foiling Safe?<br/>|"Roll"| ≤ 4 deg & alpha ＜ alpha_stall?"}
     GATE --> CBF
     
-    CBF -->|Breach: Foil Stall or Broach| LAND["Level Flaps & Execute Controlled Touchdown (< 15 ms)"]
-    CBF -->|Nominal: h >= 0| FOILS["Active Submerged Carbon Hydrofoils"]
+    CBF -->|"Breach: Foil Stall or Broach"| LAND["Level Flaps & Execute Controlled Touchdown (＜ 15 ms)"]
+    CBF -->|"Nominal: h ≥ 0"| FOILS["Active Submerged Carbon Hydrofoils"]
 ```

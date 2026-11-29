@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Anti-Replay-Gate-02 + SDLS"]
         E3["matrix-edge-03<br/>Thruster-Interlock-03"]
 
-        NEX["matrix-nexus (10.240.114.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.114.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Spoofed CCSDS 133 AOCS Frames| E1 & E2 & E3
+    APP -->|"Spoofed CCSDS 133 AOCS Frames"| E1 & E2 & E3
     E1 <--> D1
     E2 <--> D2
     E3 <--> D3
-    E1 & E2 & E3 -->|Orbital APID Status :50051| NEX
+    E1 & E2 & E3 -->|"Orbital APID Status :50051"| NEX
 ```
 
 ---

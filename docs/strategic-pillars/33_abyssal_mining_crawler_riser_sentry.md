@@ -103,9 +103,9 @@ flowchart TD
     INCLINOMETERS["Riser Acoustic Inclinometer String"] --> SENTRY
     PRESSURE_CELLS["Hyperbaric Pressure Transmitters (#052)"] --> SENTRY
     
-    SENTRY --> EVAL{"Riser Stress & Cavitation Barrier h(sigma, P) >= 0"}
-    EVAL -->|Nominal: Slurry Flow Balanced| PASS["Pass Nodule Ingestion & Pump Setpoints"]
-    EVAL -->|Riser Buckling or Slurry Collapse Imminent| EQUALIZE["Open Subsea Equalization Bypass (< 40 ms)"]
+    SENTRY --> EVAL{"Riser Stress & Cavitation Barrier h(sigma, P) ≥ 0"}
+    EVAL -->|"Nominal: Slurry Flow Balanced"| PASS["Pass Nodule Ingestion & Pump Setpoints"]
+    EVAL -->|"Riser Buckling or Slurry Collapse Imminent"| EQUALIZE["Open Subsea Equalization Bypass (＜ 40 ms)"]
     
     EQUALIZE --> EQUALIZED["Hydrostatic Pressure Equalized: Riser Buckling Prevented"]
 ```

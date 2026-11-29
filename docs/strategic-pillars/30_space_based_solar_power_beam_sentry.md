@@ -87,15 +87,15 @@ aryo sbsp verify-beam-invariance --max-flux-density 250mw_cm2 --boundary-km 5.0
 
 ```mermaid
 flowchart TD
-    RECTENNA["Terrestrial Rectenna Station (Ground Target)"] -->|Encrypted Pilot Signal| GEO_SATELLITE["Orbital Solar Satellite (1.2 GW Solar Array in GEO)"]
+    RECTENNA["Terrestrial Rectenna Station (Ground Target)"] -->|"Encrypted Pilot Signal"| GEO_SATELLITE["Orbital Solar Satellite (1.2 GW Solar Array in GEO)"]
     GEO_SATELLITE --> PHASE_SHIFTERS["100,000-Element Transmit Phased Array"]
     
     PHASE_SHIFTERS --> SBSP_SENTRY["SBSP Beam Sentry Engine (aryo sbsp)"]
-    SBSP_SENTRY --> EVAL{"Beam Centroid Barrier h(r_c) >= 0"}
+    SBSP_SENTRY --> EVAL{"Beam Centroid Barrier h(r_c) ≥ 0"}
     
-    EVAL -->|Nominal: Centroid Centered on Rectenna| BEAM["Focused 2.45 GHz Power Transmission (1.2 GW)"]
+    EVAL -->|"Nominal: Centroid Centered on Rectenna"| BEAM["Focused 2.45 GHz Power Transmission (1.2 GW)"]
     BEAM --> RECTENNA
     
-    EVAL -->|Steering Tamper / Centroid Drift Detected| SCRAMBLE["Trigger Phase Scramble (< 200 ns)"]
+    EVAL -->|"Steering Tamper / Centroid Drift Detected"| SCRAMBLE["Trigger Phase Scramble (＜ 200 ns)"]
     SCRAMBLE --> DIFFUSE["Beam Coherence Destroyed: Diffuses into Harmless Ambient RF"]
 ```

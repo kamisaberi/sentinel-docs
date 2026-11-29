@@ -4564,11 +4564,11 @@ Verdict             : [PASS - PASSIVE COOLING &amp; CONTAINMENT INVARIANT VERIFI
     LEVEL["Ultrasonic Level &amp; Pool RTD Grids"] --&gt; ODE["Decay-Heat &amp; Evaporation Mass-Balance Solver"]
     PLC["Drain Valve &amp; HX Pump Commands"] --&gt; GATE["ics-guard Nuclear Pool Gate"]
 
-    ODE --&gt; CBF{"Pool Safe?&lt;br/&gt;Depth &gt;= 7.0m &amp; Subcooled?"}
+    ODE --&gt; CBF{"Pool Safe?&lt;br/&gt;Depth ≥ 7.0m &amp; Subcooled?"}
     GATE --&gt; CBF
 
-    CBF --&gt;|Breach: Siphon Drain or HX Loss| MAKEUP["Lock Drain Valves &amp; Open Gravity Make-Up (&lt; 2 s)"]
-    CBF --&gt;|Nominal: h &gt;= 0| POOL["Submerged Spent Fuel Assemblies"]</code></pre>
+    CBF --&gt;|"Breach: Siphon Drain or HX Loss"| MAKEUP["Lock Drain Valves &amp; Open Gravity Make-Up (＜ 2 s)"]
+    CBF --&gt;|"Nominal: h ≥ 0"| POOL["Submerged Spent Fuel Assemblies"]</code></pre>
 
 
 

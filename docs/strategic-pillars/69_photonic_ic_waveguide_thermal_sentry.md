@@ -78,9 +78,9 @@ flowchart LR
     PD["Tap Photodiodes & On-Die Thermal Sensors"] --> THERM["2D Thermo-Optic Diffusion & Phase Solver"]
     DRIVER["PCIe / Host MZI Heater DAC Commands"] --> GATE["xinfer-essential Photonic Gate"]
     
-    THERM --> CBF{"Optical Fidelity Safe?<br/>|Delta_phi| <= 0.02 rad?"}
+    THERM --> CBF{"Optical Fidelity Safe?<br/>|"Delta_phi"| ≤ 0.02 rad?"}
     GATE --> CBF
     
-    CBF -->|Breach: Thermal Crosstalk Attack| CLAMP["Clamp Micro-Heater DAC Currents (< 1 µs)"]
-    CBF -->|Safe: h >= 0| MZI["64x64 MZI Optical Waveguide Mesh"]
+    CBF -->|"Breach: Thermal Crosstalk Attack"| CLAMP["Clamp Micro-Heater DAC Currents (＜ 1 µs)"]
+    CBF -->|"Safe: h ≥ 0"| MZI["64x64 MZI Optical Waveguide Mesh"]
 ```

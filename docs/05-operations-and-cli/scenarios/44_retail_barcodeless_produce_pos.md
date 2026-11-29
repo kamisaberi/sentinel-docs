@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02<br/>Weight-Visual-CrossValidator-02"]
         E3["matrix-edge-03<br/>Shrinkage-Interlock-Gate-03"]
 
-        NEX["matrix-nexus (10.240.144.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.144.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|Adversarial Print Attack & Weight Mismatch| E1 & E2 & E3
+    APP -->|"Adversarial Print Attack & Weight Mismatch"| E1 & E2 & E3
     E1 <--> CAM
     E2 <--> SCALE
     E3 <--> POS
-    E1 & E2 & E3 -->|Item Recognition Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Item Recognition Telemetry :50051"| NEX
 ```
 
 ---

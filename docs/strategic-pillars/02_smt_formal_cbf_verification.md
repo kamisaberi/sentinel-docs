@@ -85,8 +85,8 @@ flowchart TD
     PARSER --> SMT_GEN["First-Order Logic SMT-LIB2 Generator"]
     SMT_GEN --> Z3["Z3 / dReal Non-Linear SMT Solver"]
     
-    Z3 -->|SAT: Counterexample Found| REJECT["REJECT BLUEPRINT<br/>Unsafe Parameter Hole Identified"]
-    Z3 -->|UNSAT: No Counterexample Exists| CERT["Generate Signed Mathematical Proof Certificate"]
+    Z3 -->|"SAT: Counterexample Found"| REJECT["REJECT BLUEPRINT<br/>Unsafe Parameter Hole Identified"]
+    Z3 -->|"UNSAT: No Counterexample Exists"| CERT["Generate Signed Mathematical Proof Certificate"]
     CERT --> SEAL["Embed Proof into .blueprint Manifest (Ed25519 Signed)"]
     SEAL --> TPM["Extend TPM 2.0 PCR10 Attestation Hash"]
 ```

@@ -24,14 +24,14 @@ flowchart LR
         E2["matrix-edge-02 (10.240.136.102)<br/>Weapon-Detector-02 + INT8 TensorRT"]
         E3["matrix-edge-03 (10.240.136.103)<br/>Perimeter-Interlock-03"]
 
-        NEX["matrix-nexus (10.240.136.10)<br/>gRPC :50051 | REST :9443 | SSE :9444"]
+        NEX["matrix-nexus (10.240.136.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
     end
 
-    APP -->|RTSP TEARDOWN Hijack & Blinding Frame| E1 & E2 & E3
+    APP -->|"RTSP TEARDOWN Hijack & Blinding Frame"| E1 & E2 & E3
     E1 <--> CAM1
     E2 <--> CAM2
     E3 <--> CAM3
-    E1 & E2 & E3 -->|Threat Detection Telemetry :50051| NEX
+    E1 & E2 & E3 -->|"Threat Detection Telemetry :50051"| NEX
 ```
 
 ---

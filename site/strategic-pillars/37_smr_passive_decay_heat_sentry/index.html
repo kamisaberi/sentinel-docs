@@ -4583,9 +4583,9 @@ Passive Compliance  : NRC 10 CFR 50.62 / IAEA Safety Fundamentals Certified
     INGRESS --&gt; SMR_GUARD["SMR Passive Safety Sentry (aryo smr)"]
     SMR_GUARD --&gt; THERMOSIPHON["Boussinesq Natural Circulation ODE Engine"]
 
-    THERMOSIPHON --&gt; EVAL{"Convective Heat Invariant h(m_dot, P_decay) &gt;= 0"}
-    EVAL --&gt;|Nominal: Natural Circulation Stable| PERMIT["Pass Valve Setpoints"]
-    EVAL --&gt;|Convective Stalling / Damper Closure Detected| GRAVITY["De-Energize Damper Magnets (&lt; 50 ms)"]
+    THERMOSIPHON --&gt; EVAL{"Convective Heat Invariant h(m_dot, P_decay) ≥ 0"}
+    EVAL --&gt;|"Nominal: Natural Circulation Stable"| PERMIT["Pass Valve Setpoints"]
+    EVAL --&gt;|"Convective Stalling / Damper Closure Detected"| GRAVITY["De-Energize Damper Magnets (＜ 50 ms)"]
 
     GRAVITY --&gt; DUMP["Gravity Drops Coolant Louvers: Core Invariant Preserved"]</code></pre>
 
