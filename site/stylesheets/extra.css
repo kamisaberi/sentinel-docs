@@ -1,94 +1,184 @@
 /* ==============================================================================
-   ARYORITHM MASTER DOCUMENTATION — CLEAN STANDARD WEB TYPOGRAPHY & DEEP-TECH UI
+   ARYORITHM TECHNOLOGIES B.V. — SOVEREIGN GLASSMORPHIC DOCUMENTATION DESIGN SYSTEM
    ============================================================================== */
 
-/* 1. Global Canvas & Color Tokens (Dark Slate Mode) */
+/* 1. Color Tokens — Sovereign Dark Mode (slate) */
 [data-md-color-scheme="slate"] {
-  --md-default-bg-color: #060911;
+  --md-primary-fg-color: #090d16;
+  --md-primary-fg-color--light: #0f172a;
+  --md-primary-fg-color--dark: #05080f;
+  --md-accent-fg-color: #38bdf8;
+  --md-default-bg-color: #070b12;
   --md-default-fg-color: #e2e8f0;
   --md-default-fg-color--light: #94a3b8;
   --md-default-fg-color--lighter: #64748b;
-  --md-code-bg-color: #0b101b;
+  --md-code-bg-color: #0c121e;
   --md-code-fg-color: #e2e8f0;
-  --md-typeset-a-color: #22d3ee;
+  --md-typeset-a-color: #38bdf8;
+  --aryo-surface: rgba(15, 23, 42, 0.65);
+  --aryo-surface-hover: rgba(30, 41, 59, 0.78);
+  --aryo-border: rgba(148, 163, 184, 0.14);
+  --aryo-border-glow: rgba(56, 189, 248, 0.42);
+  --aryo-header-bg: rgba(7, 11, 18, 0.84);
+  --aryo-sidebar-bg: #080c15;
 }
 
-/* 2. Full-Width Viewport Canvas Expansion */
+/* 2. Color Tokens — Enterprise Light Mode (default) */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0f172a;
+  --md-primary-fg-color--light: #1e293b;
+  --md-primary-fg-color--dark: #020617;
+  --md-accent-fg-color: #0284c7;
+  --md-default-bg-color: #f8fafc;
+  --md-default-fg-color: #0f172a;
+  --md-default-fg-color--light: #475569;
+  --md-default-fg-color--lighter: #64748b;
+  --md-code-bg-color: #f1f5f9;
+  --md-code-fg-color: #0f172a;
+  --md-typeset-a-color: #0284c7;
+  --aryo-surface: #ffffff;
+  --aryo-surface-hover: #f1f5f9;
+  --aryo-border: rgba(15, 23, 42, 0.10);
+  --aryo-border-glow: rgba(2, 132, 199, 0.40);
+  --aryo-header-bg: rgba(15, 23, 42, 0.94);
+  --aryo-sidebar-bg: #f1f5f9;
+}
+
+/* 3. Balanced Fluid Enterprise Viewport */
 .md-grid {
-  max-width: 98% !important;
+  max-width: 1620px !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
-/* 3. Frosted-Glass Top Header */
-[data-md-color-scheme="slate"] .md-header {
-  background-color: rgba(6, 9, 17, 0.82) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.12) !important;
+/* 4. Frosted-Glass Sticky Header & Horizontal Top-Level Tab Ribbon */
+.md-header {
+  background-color: var(--aryo-header-bg) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--aryo-border) !important;
   box-shadow: none !important;
 }
 
-/* 4. Primary Navigation Rail */
+.md-tabs {
+  background-color: var(--aryo-header-bg) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid var(--aryo-border) !important;
+}
+
+.md-tabs__link {
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  opacity: 0.78 !important;
+  padding-top: 0.65rem !important;
+  padding-bottom: 0.65rem !important;
+  transition: color 0.15s ease, opacity 0.15s ease !important;
+}
+
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1 !important;
+  color: #38bdf8 !important;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  border-bottom: 2px solid #38bdf8 !important;
+}
+
+/* 5. Left Navigation Sidebar — Clean, Uncluttered, Natural Casing */
 .md-sidebar--primary {
-  width: 18.5rem !important;
+  width: 17.5rem !important;
 }
 
 .md-sidebar--primary .md-sidebar__scrollwrap {
-  background-color: #080c16;
-  border-right: 1px solid rgba(148, 163, 184, 0.1);
-  padding: 0.5rem 0.35rem !important;
+  background-color: var(--aryo-sidebar-bg) !important;
+  border-right: 1px solid var(--aryo-border) !important;
+  padding: 0.6rem 0.5rem !important;
 }
 
-[data-md-color-scheme="default"] .md-sidebar--primary .md-sidebar__scrollwrap {
-  background-color: #0f172a;
-  border-right: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-/* Category & Section Headers */
-.md-nav__item--nested > .md-nav__link,
-.md-nav__item--nested > label.md-nav__link {
-  font-weight: 600 !important;
-  letter-spacing: 0.05em !important;
+/* Section Labels in Sidebar */
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
-  color: #94a3b8 !important;
+  color: var(--md-default-fg-color--light) !important;
+  margin-top: 0.8rem !important;
+  margin-bottom: 0.25rem !important;
 }
 
-/* Active Navigation Item */
-.md-nav__item--active > .md-nav__link {
-  background-color: rgba(34, 211, 238, 0.12) !important;
-  color: #22d3ee !important;
+/* Regular & Nested Links: Natural Title Casing (No Shouting All-Caps) */
+.md-nav__link {
+  font-size: 0.78rem !important;
+  line-height: 1.35 !important;
+  padding: 0.36rem 0.6rem !important;
+  border-radius: 6px !important;
+  margin: 1px 0 !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+.md-nav__link:hover {
+  background-color: rgba(56, 189, 248, 0.08) !important;
+}
+
+/* Active Page Pill Indicator */
+.md-nav__item .md-nav__link--active {
+  background-color: rgba(56, 189, 248, 0.13) !important;
+  color: #38bdf8 !important;
   font-weight: 600 !important;
-  border-left: 3px solid #22d3ee !important;
+  border-left: 3px solid #38bdf8 !important;
+  border-top-left-radius: 2px !important;
+  border-bottom-left-radius: 2px !important;
 }
 
-/* Sleek Custom Scrollbars */
+/* Ultra-Sleek Sidebar Scrollbars */
 .md-sidebar__scrollwrap::-webkit-scrollbar {
   width: 4px;
 }
 .md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.35);
-  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 4px;
 }
 .md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.55);
+  background: rgba(56, 189, 248, 0.55);
 }
 
-/* 5. Main Content Canvas & Heading Code Integration */
+/* 6. Main Article Canvas & Typography */
 .md-content {
-  padding-left: 2rem !important;
-  padding-right: 2rem !important;
+  padding-left: 1.75rem !important;
+  padding-right: 1.75rem !important;
 }
 
-/* Headings: Clean Gradient on H1, standard font scaling */
+.md-typeset {
+  font-size: 0.84rem !important;
+  line-height: 1.68 !important;
+}
+
 [data-md-color-scheme="slate"] .md-typeset h1 {
-  background: linear-gradient(90deg, #f8fafc 0%, #22d3ee 100%);
+  background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.8em;
 }
 
-/* Integrate code tags seamlessly inside headings (prevents misaligned badge boxes) */
+.md-typeset h2 {
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  border-bottom: 1px solid var(--aryo-border) !important;
+  padding-bottom: 0.35rem !important;
+  margin-top: 1.8em !important;
+}
+
+.md-typeset h3 {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Seamless Code Inside Headings */
 .md-typeset h1 code,
 .md-typeset h2 code,
 .md-typeset h3 code {
@@ -100,40 +190,153 @@
   font-weight: inherit !important;
 }
 
-/* 6. Code Blocks & Inline Code (Natural scaling, dark styling) */
-[data-md-color-scheme="slate"] .md-typeset pre > code {
-  background-color: #0b101b !important;
-  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+/* 7. Code Blocks, Inline Code, Tables & Mermaid */
+.md-typeset pre > code {
+  background-color: var(--md-code-bg-color) !important;
+  border: 1px solid var(--aryo-border) !important;
   border-radius: 8px !important;
+  font-size: 0.78rem !important;
 }
 
 [data-md-color-scheme="slate"] .md-typeset code {
-  background-color: rgba(30, 41, 59, 0.70);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  border-radius: 4px;
-  color: #67e8f9;
+  background-color: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 5px;
+  color: #7dd3fc;
+  padding: 0.1em 0.38em;
 }
 
-/* 7. Data Tables */
-[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
-  background-color: #0b101b !important;
-  border: 1px solid rgba(148, 163, 184, 0.16) !important;
+.md-typeset table:not([class]) {
+  background-color: var(--md-code-bg-color) !important;
+  border: 1px solid var(--aryo-border) !important;
   border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.25) !important;
 }
 
-[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
-  background-color: rgba(15, 23, 42, 0.95) !important;
-  color: #22d3ee !important;
-  font-weight: 600 !important;
+.md-typeset table:not([class]) th {
+  background-color: rgba(15, 23, 42, 0.90) !important;
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+  font-size: 0.73rem !important;
+  letter-spacing: 0.04em !important;
   text-transform: uppercase !important;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.20) !important;
+  border-bottom: 1px solid var(--aryo-border) !important;
 }
 
-/* 8. Framed Mermaid Containers */
-[data-md-color-scheme="slate"] .md-typeset pre.mermaid {
-  background-color: #0b101b !important;
-  border: 1px solid rgba(34, 211, 238, 0.20) !important;
-  border-radius: 10px !important;
+.md-typeset pre.mermaid {
+  background-color: var(--md-code-bg-color) !important;
+  border: 1px solid var(--aryo-border) !important;
+  border-radius: 12px !important;
   padding: 1.5rem !important;
   text-align: center !important;
+}
+
+/* 8. Interactive Bento-Grid Command Center (Landing Page & Overviews) */
+.aryo-hero {
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.06) 45%, transparent 70%),
+              var(--aryo-surface);
+  border: 1px solid var(--aryo-border);
+  border-radius: 14px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.aryo-hero-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  border-radius: 999px;
+  padding: 0.2rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.aryo-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0 1.8rem 0;
+}
+
+.aryo-stat-card {
+  background: var(--aryo-surface);
+  border: 1px solid var(--aryo-border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+}
+
+.aryo-stat-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #38bdf8;
+  line-height: 1.2;
+}
+
+.aryo-stat-label {
+  font-size: 0.73rem;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.25rem;
+}
+
+.aryo-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 2rem 0;
+}
+
+.aryo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--aryo-surface);
+  border: 1px solid var(--aryo-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  text-decoration: none !important;
+  color: var(--md-default-fg-color) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.aryo-card:hover {
+  transform: translateY(-3px);
+  background: var(--aryo-surface-hover);
+  border-color: var(--aryo-border-glow);
+  box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.35), 0 0 15px -3px rgba(56, 189, 248, 0.15);
+}
+
+.aryo-card-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+  margin-bottom: 0.4rem;
+}
+
+.aryo-card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  color: var(--md-default-fg-color);
+}
+
+.aryo-card-desc {
+  font-size: 0.77rem;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.5;
+  margin-bottom: 0.85rem;
+}
+
+.aryo-card-link {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #38bdf8;
 }
