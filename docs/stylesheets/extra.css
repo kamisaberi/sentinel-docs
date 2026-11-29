@@ -1,5 +1,6 @@
 /* ==============================================================================
-   ARYORITHM TECHNOLOGIES B.V. — SOVEREIGN GLASSMORPHIC DOCUMENTATION DESIGN SYSTEM
+   ARYORITHM TECHNOLOGIES B.V. — STANDARD WEB TYPOGRAPHY (16PX BASE) & WIDE UI
+   Matches https://aryorithm.com/ standard enterprise readability
    ============================================================================== */
 
 /* 1. Color Tokens — Sovereign Dark Mode (slate) */
@@ -9,17 +10,17 @@
   --md-primary-fg-color--dark: #05080f;
   --md-accent-fg-color: #38bdf8;
   --md-default-bg-color: #070b12;
-  --md-default-fg-color: #e2e8f0;
-  --md-default-fg-color--light: #94a3b8;
-  --md-default-fg-color--lighter: #64748b;
+  --md-default-fg-color: #f1f5f9;
+  --md-default-fg-color--light: #cbd5e1;
+  --md-default-fg-color--lighter: #94a3b8;
   --md-code-bg-color: #0c121e;
-  --md-code-fg-color: #e2e8f0;
+  --md-code-fg-color: #f1f5f9;
   --md-typeset-a-color: #38bdf8;
-  --aryo-surface: rgba(15, 23, 42, 0.65);
-  --aryo-surface-hover: rgba(30, 41, 59, 0.78);
-  --aryo-border: rgba(148, 163, 184, 0.14);
-  --aryo-border-glow: rgba(56, 189, 248, 0.42);
-  --aryo-header-bg: rgba(7, 11, 18, 0.84);
+  --aryo-surface: rgba(15, 23, 42, 0.72);
+  --aryo-surface-hover: rgba(30, 41, 59, 0.85);
+  --aryo-border: rgba(148, 163, 184, 0.16);
+  --aryo-border-glow: rgba(56, 189, 248, 0.48);
+  --aryo-header-bg: rgba(7, 11, 18, 0.88);
   --aryo-sidebar-bg: #080c15;
 }
 
@@ -31,33 +32,42 @@
   --md-accent-fg-color: #0284c7;
   --md-default-bg-color: #f8fafc;
   --md-default-fg-color: #0f172a;
-  --md-default-fg-color--light: #475569;
+  --md-default-fg-color--light: #334155;
   --md-default-fg-color--lighter: #64748b;
   --md-code-bg-color: #f1f5f9;
   --md-code-fg-color: #0f172a;
   --md-typeset-a-color: #0284c7;
   --aryo-surface: #ffffff;
   --aryo-surface-hover: #f1f5f9;
-  --aryo-border: rgba(15, 23, 42, 0.10);
-  --aryo-border-glow: rgba(2, 132, 199, 0.40);
-  --aryo-header-bg: rgba(15, 23, 42, 0.94);
+  --aryo-border: rgba(15, 23, 42, 0.12);
+  --aryo-border-glow: rgba(2, 132, 199, 0.45);
+  --aryo-header-bg: rgba(15, 23, 42, 0.95);
   --aryo-sidebar-bg: #f1f5f9;
 }
 
-/* 3. Balanced Fluid Enterprise Viewport */
-.md-grid {
-  max-width: 1620px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
+/* 3. Global Viewport & Box Sizing (Zero Horizontal Scrollbars) */
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  font-size: 16px !important;
 }
 
-/* 4. Frosted-Glass Sticky Header & Horizontal Top-Level Tab Ribbon */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+/* 4. 100% Full-Width Header & Top Navigation Bar (Standard 15px Nav Font) */
 .md-header {
   background-color: var(--aryo-header-bg) !important;
   backdrop-filter: blur(16px) !important;
   -webkit-backdrop-filter: blur(16px) !important;
   border-bottom: 1px solid var(--aryo-border) !important;
   box-shadow: none !important;
+}
+
+.md-header__title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
 }
 
 .md-tabs {
@@ -67,289 +77,13 @@
   border-bottom: 1px solid var(--aryo-border) !important;
 }
 
-.md-tabs__link {
-  font-size: 0.74rem !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.02em !important;
-  opacity: 0.78 !important;
-  padding-top: 0.65rem !important;
-  padding-bottom: 0.65rem !important;
-  transition: color 0.15s ease, opacity 0.15s ease !important;
-}
-
-.md-tabs__link:hover,
-.md-tabs__item--active .md-tabs__link {
-  opacity: 1 !important;
-  color: #38bdf8 !important;
-}
-
-.md-tabs__item--active .md-tabs__link {
-  border-bottom: 2px solid #38bdf8 !important;
-}
-
-/* 5. Left Navigation Sidebar — Clean, Uncluttered, Natural Casing */
-.md-sidebar--primary {
-  width: 17.5rem !important;
-}
-
-.md-sidebar--primary .md-sidebar__scrollwrap {
-  background-color: var(--aryo-sidebar-bg) !important;
-  border-right: 1px solid var(--aryo-border) !important;
-  padding: 0.6rem 0.5rem !important;
-}
-
-/* Section Labels in Sidebar */
-.md-nav--primary .md-nav__item--section > .md-nav__link {
-  font-size: 0.68rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
-  text-transform: uppercase !important;
-  color: var(--md-default-fg-color--light) !important;
-  margin-top: 0.8rem !important;
-  margin-bottom: 0.25rem !important;
-}
-
-/* Regular & Nested Links: Natural Title Casing (No Shouting All-Caps) */
-.md-nav__link {
-  font-size: 0.78rem !important;
-  line-height: 1.35 !important;
-  padding: 0.36rem 0.6rem !important;
-  border-radius: 6px !important;
-  margin: 1px 0 !important;
-  transition: background-color 0.12s ease, color 0.12s ease !important;
-}
-
-.md-nav__link:hover {
-  background-color: rgba(56, 189, 248, 0.08) !important;
-}
-
-/* Active Page Pill Indicator */
-.md-nav__item .md-nav__link--active {
-  background-color: rgba(56, 189, 248, 0.13) !important;
-  color: #38bdf8 !important;
-  font-weight: 600 !important;
-  border-left: 3px solid #38bdf8 !important;
-  border-top-left-radius: 2px !important;
-  border-bottom-left-radius: 2px !important;
-}
-
-/* Ultra-Sleek Sidebar Scrollbars */
-.md-sidebar__scrollwrap::-webkit-scrollbar {
-  width: 4px;
-}
-.md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
-  border-radius: 4px;
-}
-.md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.55);
-}
-
-/* 6. Main Article Canvas & Typography */
-.md-content {
-  padding-left: 1.75rem !important;
-  padding-right: 1.75rem !important;
-}
-
-.md-typeset {
-  font-size: 0.84rem !important;
-  line-height: 1.68 !important;
-}
-
-[data-md-color-scheme="slate"] .md-typeset h1 {
-  background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.8em;
-}
-
-.md-typeset h2 {
-  font-weight: 700 !important;
-  letter-spacing: -0.015em !important;
-  border-bottom: 1px solid var(--aryo-border) !important;
-  padding-bottom: 0.35rem !important;
-  margin-top: 1.8em !important;
-}
-
-.md-typeset h3 {
-  font-weight: 600 !important;
-  letter-spacing: -0.01em !important;
-}
-
-/* Seamless Code Inside Headings */
-.md-typeset h1 code,
-.md-typeset h2 code,
-.md-typeset h3 code {
-  font-size: inherit !important;
-  color: inherit !important;
-  background-color: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  font-weight: inherit !important;
-}
-
-/* 7. Code Blocks, Inline Code, Tables & Mermaid */
-.md-typeset pre > code {
-  background-color: var(--md-code-bg-color) !important;
-  border: 1px solid var(--aryo-border) !important;
-  border-radius: 8px !important;
-  font-size: 0.78rem !important;
-}
-
-[data-md-color-scheme="slate"] .md-typeset code {
-  background-color: rgba(30, 41, 59, 0.65);
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  border-radius: 5px;
-  color: #7dd3fc;
-  padding: 0.1em 0.38em;
-}
-
-.md-typeset table:not([class]) {
-  background-color: var(--md-code-bg-color) !important;
-  border: 1px solid var(--aryo-border) !important;
-  border-radius: 8px !important;
-  overflow: hidden !important;
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.25) !important;
-}
-
-.md-typeset table:not([class]) th {
-  background-color: rgba(15, 23, 42, 0.90) !important;
-  color: #38bdf8 !important;
-  font-weight: 700 !important;
-  font-size: 0.73rem !important;
-  letter-spacing: 0.04em !important;
-  text-transform: uppercase !important;
-  border-bottom: 1px solid var(--aryo-border) !important;
-}
-
-.md-typeset pre.mermaid {
-  background-color: var(--md-code-bg-color) !important;
-  border: 1px solid var(--aryo-border) !important;
-  border-radius: 12px !important;
-  padding: 1.5rem !important;
-  text-align: center !important;
-}
-
-/* 8. Interactive Bento-Grid Command Center (Landing Page & Overviews) */
-.aryo-hero {
-  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.06) 45%, transparent 70%),
-              var(--aryo-surface);
-  border: 1px solid var(--aryo-border);
-  border-radius: 14px;
-  padding: 1.8rem 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.aryo-hero-badge {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.30);
-  border-radius: 999px;
-  padding: 0.2rem 0.75rem;
-  margin-bottom: 0.75rem;
-}
-
-.aryo-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.9rem;
-  margin: 1.25rem 0 1.8rem 0;
-}
-
-.aryo-stat-card {
-  background: var(--aryo-surface);
-  border: 1px solid var(--aryo-border);
-  border-radius: 10px;
-  padding: 1rem 1.15rem;
-}
-
-.aryo-stat-value {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #38bdf8;
-  line-height: 1.2;
-}
-
-.aryo-stat-label {
-  font-size: 0.73rem;
-  color: var(--md-default-fg-color--light);
-  margin-top: 0.25rem;
-}
-
-.aryo-bento-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 2rem 0;
-}
-
-.aryo-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--aryo-surface);
-  border: 1px solid var(--aryo-border);
-  border-radius: 12px;
-  padding: 1.25rem 1.35rem;
-  text-decoration: none !important;
-  color: var(--md-default-fg-color) !important;
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.aryo-card:hover {
-  transform: translateY(-3px);
-  background: var(--aryo-surface-hover);
-  border-color: var(--aryo-border-glow);
-  box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.35), 0 0 15px -3px rgba(56, 189, 248, 0.15);
-}
-
-.aryo-card-tag {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.66rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #38bdf8;
-  margin-bottom: 0.4rem;
-}
-
-.aryo-card-title {
-  font-size: 0.98rem;
-  font-weight: 700;
-  margin-bottom: 0.45rem;
-  color: var(--md-default-fg-color);
-}
-
-.aryo-card-desc {
-  font-size: 0.77rem;
-  color: var(--md-default-fg-color--light);
-  line-height: 1.5;
-  margin-bottom: 0.85rem;
-}
-
-.aryo-card-link {
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #38bdf8;
-}
-
-
-/* 9. 100% Full-Width Header & Top Navigation Bar (All 11 Tabs Visible) */
 .md-header__inner,
 .md-tabs__inner {
   max-width: 100% !important;
   width: 100% !important;
   margin: 0 !important;
-  padding-left: 1rem !important;
-  padding-right: 1rem !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
 }
 
 .md-tabs__list {
@@ -357,7 +91,7 @@
   flex-wrap: wrap !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 0.15rem !important;
+  gap: 0.25rem !important;
   width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -370,36 +104,34 @@
 }
 
 .md-tabs__link {
-  font-size: 0.72rem !important;
+  font-size: 15px !important;
   font-weight: 600 !important;
   white-space: nowrap !important;
-  padding: 0.55rem 0.65rem !important;
+  opacity: 0.85 !important;
+  padding: 0.65rem 0.8rem !important;
   margin-top: 0 !important;
   border-radius: 6px 6px 0 0 !important;
+  transition: color 0.15s ease, opacity 0.15s ease, background-color 0.15s ease !important;
 }
 
-
-/* ==============================================================================
-   10. ULTRA-WIDE MIDDLE DOCUMENT PANEL & ZERO HORIZONTAL SCROLLBARS
-   ============================================================================== */
-html, body {
-  overflow-x: hidden !important;
-  max-width: 100vw !important;
+.md-tabs__link:hover,
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1 !important;
+  color: #38bdf8 !important;
+  background-color: rgba(56, 189, 248, 0.08) !important;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box !important;
+.md-tabs__item--active .md-tabs__link {
+  border-bottom: 2px solid #38bdf8 !important;
 }
 
-/* Unlock full viewport width for main layout grid */
+/* 5. Ultra-Wide Main Grid & Sidebars (Standard 14.5px–15px Sidebar Font) */
 .md-grid,
 .md-main__inner {
   max-width: 100% !important;
   width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .md-main__inner {
@@ -410,44 +142,195 @@ html, body {
   width: 100% !important;
 }
 
-/* Compact Left & Right Sidebars so Middle Panel Gets 78%+ of Screen Width */
 .md-sidebar--primary {
-  width: 15.5rem !important;
-  flex: 0 0 15.5rem !important;
+  width: 18rem !important;
+  flex: 0 0 18rem !important;
 }
 
 .md-sidebar--secondary {
-  width: 12.5rem !important;
-  flex: 0 0 12.5rem !important;
+  width: 14rem !important;
+  flex: 0 0 14rem !important;
 }
 
-/* Expand Middle Content Panel to Fill All Remaining Width */
+.md-sidebar--primary .md-sidebar__scrollwrap {
+  background-color: var(--aryo-sidebar-bg) !important;
+  border-right: 1px solid var(--aryo-border) !important;
+  padding: 0.75rem 0.6rem !important;
+}
+
+.md-nav {
+  font-size: 14.5px !important;
+  line-height: 1.45 !important;
+}
+
+.md-nav__title {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.md-nav--primary .md-nav__item--section > .md-nav__link {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  text-transform: uppercase !important;
+  color: var(--md-default-fg-color--light) !important;
+  margin-top: 0.9rem !important;
+  margin-bottom: 0.3rem !important;
+}
+
+.md-nav__link {
+  font-size: 14.5px !important;
+  line-height: 1.45 !important;
+  padding: 0.42rem 0.65rem !important;
+  border-radius: 6px !important;
+  margin: 2px 0 !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+.md-nav__link:hover {
+  background-color: rgba(56, 189, 248, 0.10) !important;
+}
+
+.md-nav__item .md-nav__link--active {
+  background-color: rgba(56, 189, 248, 0.14) !important;
+  color: #38bdf8 !important;
+  font-weight: 600 !important;
+  border-left: 3px solid #38bdf8 !important;
+  border-top-left-radius: 2px !important;
+  border-bottom-left-radius: 2px !important;
+}
+
+.md-sidebar__scrollwrap::-webkit-scrollbar {
+  width: 5px;
+}
+.md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.30);
+  border-radius: 4px;
+}
+.md-sidebar__scrollwrap::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.60);
+}
+
+/* 6. Standard Web Document Typography (16px Body, 34px H1, 25px H2, 20px H3) */
 .md-content {
   flex: 1 1 auto !important;
   min-width: 0 !important;
   max-width: 100% !important;
   width: 100% !important;
-  padding-left: 2rem !important;
-  padding-right: 2rem !important;
+  padding-left: 2.5rem !important;
+  padding-right: 2.5rem !important;
 }
 
 .md-content__inner {
   max-width: 100% !important;
   width: 100% !important;
   margin: 0 !important;
-  padding-top: 1rem !important;
+  padding-top: 1.25rem !important;
 }
 
-/* Eliminate Horizontal Scrollbars on Code Blocks (Clean Wrap) */
+.md-typeset {
+  font-size: 16px !important;
+  line-height: 1.72 !important;
+  color: var(--md-default-fg-color) !important;
+}
+
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol,
+.md-typeset li,
+.md-typeset dd {
+  font-size: 16px !important;
+  line-height: 1.72 !important;
+}
+
+.md-typeset h1 {
+  font-size: 34px !important;
+  line-height: 1.25 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  margin-bottom: 0.75em !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.md-typeset h2 {
+  font-size: 25px !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  border-bottom: 1px solid var(--aryo-border) !important;
+  padding-bottom: 0.4rem !important;
+  margin-top: 1.75em !important;
+  margin-bottom: 0.75em !important;
+}
+
+.md-typeset h3 {
+  font-size: 20px !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  margin-top: 1.4em !important;
+  margin-bottom: 0.5em !important;
+}
+
+.md-typeset h4 {
+  font-size: 17.5px !important;
+  line-height: 1.45 !important;
+  font-weight: 600 !important;
+}
+
+.md-typeset h1 code,
+.md-typeset h2 code,
+.md-typeset h3 code,
+.md-typeset h4 code {
+  font-size: inherit !important;
+  color: inherit !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-weight: inherit !important;
+}
+
+/* Admonitions (Info / Warning / Note Boxes) at Standard 15.5px */
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 15.5px !important;
+  line-height: 1.65 !important;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+/* 7. Code Blocks, Inline Code, Tables & Mermaid at Standard 14.5px–15px */
 .md-typeset pre,
 .md-typeset pre > code {
+  background-color: var(--md-code-bg-color) !important;
+  border: 1px solid var(--aryo-border) !important;
+  border-radius: 8px !important;
+  font-size: 14.5px !important;
+  line-height: 1.6 !important;
   white-space: pre-wrap !important;
   word-break: break-word !important;
   overflow-x: hidden !important;
   max-width: 100% !important;
 }
 
-/* Make Tables Auto-Fit Full Middle Panel Without Unnecessary Scrollbars */
+.md-typeset code {
+  font-size: 14.5px !important;
+  background-color: rgba(30, 41, 59, 0.70);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 5px;
+  color: #7dd3fc;
+  padding: 0.12em 0.4em;
+}
+
 .md-typeset__scrollwrap,
 .md-typeset__table {
   width: 100% !important;
@@ -462,9 +345,30 @@ html, body {
   width: 100% !important;
   max-width: 100% !important;
   table-layout: auto !important;
+  font-size: 15px !important;
+  background-color: var(--md-code-bg-color) !important;
+  border: 1px solid var(--aryo-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
 }
 
-/* Responsive Full-Width Mermaid Containers */
+.md-typeset table:not([class]) th {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  padding: 0.85rem 1rem !important;
+  border-bottom: 1px solid var(--aryo-border) !important;
+}
+
+.md-typeset table:not([class]) td {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  padding: 0.8rem 1rem !important;
+}
+
 .md-typeset .mermaid,
 .md-typeset pre.mermaid {
   width: 100% !important;
@@ -472,9 +376,125 @@ html, body {
   overflow-x: hidden !important;
   display: flex !important;
   justify-content: center !important;
+  background-color: var(--md-code-bg-color) !important;
+  border: 1px solid var(--aryo-border) !important;
+  border-radius: 12px !important;
+  padding: 1.5rem !important;
 }
 
 .md-typeset .mermaid svg {
   max-width: 100% !important;
   height: auto !important;
+}
+
+/* 8. Interactive Bento-Grid Command Center (Standard Web Typography Scale) */
+.aryo-hero {
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.06) 45%, transparent 70%),
+              var(--aryo-surface);
+  border: 1px solid var(--aryo-border);
+  border-radius: 14px;
+  padding: 2rem 2.25rem;
+  margin-bottom: 1.75rem;
+  font-size: 16.5px !important;
+}
+
+.aryo-hero-badge {
+  display: inline-block;
+  font-size: 13px !important;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.30);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.aryo-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.1rem;
+  margin: 1.4rem 0 2rem 0;
+}
+
+.aryo-stat-card {
+  background: var(--aryo-surface);
+  border: 1px solid var(--aryo-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+}
+
+.aryo-stat-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 26px !important;
+  font-weight: 800;
+  color: #38bdf8;
+  line-height: 1.25;
+}
+
+.aryo-stat-label {
+  font-size: 14.5px !important;
+  color: var(--md-default-fg-color--light);
+  margin-top: 0.35rem;
+  line-height: 1.45;
+}
+
+.aryo-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.2rem;
+  margin: 1.4rem 0 2.2rem 0;
+}
+
+.aryo-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--aryo-surface);
+  border: 1px solid var(--aryo-border);
+  border-radius: 12px;
+  padding: 1.5rem 1.6rem;
+  text-decoration: none !important;
+  color: var(--md-default-fg-color) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.aryo-card:hover {
+  transform: translateY(-3px);
+  background: var(--aryo-surface-hover);
+  border-color: var(--aryo-border-glow);
+  box-shadow: 0 10px 25px -6px rgba(0, 0, 0, 0.35), 0 0 15px -3px rgba(56, 189, 248, 0.15);
+}
+
+.aryo-card-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #38bdf8;
+  margin-bottom: 0.45rem;
+}
+
+.aryo-card-title {
+  font-size: 19px !important;
+  font-weight: 700;
+  margin-bottom: 0.55rem;
+  color: var(--md-default-fg-color);
+  line-height: 1.35;
+}
+
+.aryo-card-desc {
+  font-size: 15px !important;
+  color: var(--md-default-fg-color--light);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.aryo-card-link {
+  font-size: 14.5px !important;
+  font-weight: 600;
+  color: #38bdf8;
 }
