@@ -1,5 +1,8 @@
 # Pillar 38: Autonomous Container Port & Ship-to-Shore (STS) Crane Anti-Sway Gate (`aryo port-crane`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 38 secures automated maritime terminal logistics hubs (such as the Ports of Rotterdam, Singapore, and Antwerp-Bruges) deploying **Automated Stacking Cranes (ASCs) and 100-meter Ship-to-Shore (STS) gantry cranes**. Handling 40-foot, 30-ton intermodal shipping containers at trolley velocities up to $20\,\text{m/s}$, crane control drives must continuously damp pendular swing. `aryo port-crane` intercepts trolley and hoist inverter commands, enforcing a nonlinear **input-shaping anti-sway Control Barrier Function** in **$< 2\,\text{ms}$** to prevent containers from smashing into vessel superstructures, crushing dock workers, or collapsing container stack yards.
 

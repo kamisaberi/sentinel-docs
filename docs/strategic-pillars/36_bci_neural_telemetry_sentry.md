@@ -1,5 +1,8 @@
 # Pillar 36: Brain-Computer Interface (BCI) & Neural Telemetry Sentry (`aryo bci`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 36 safeguards the most intimate frontier of human-machine integration: **implantable and non-invasive Brain-Computer Interfaces (BCIs)**, deep brain stimulators (DBS), and neural motor-cortex prosthetics (e.g., micro-electrode arrays, stentrodes). Processing real-time action potentials across hundreds of cortical channels, `aryo bci` inspects bidirectional neural telemetry. It prevents **"brainjacking"** attacks—where adversaries inject unconstrained electrical stimulation pulses into subcortical structures (inducing seizures, motor paralysis, or severe cognitive disruption) or covertly exfiltrate decoded linguistic and motor intent from neural spike trains.
 

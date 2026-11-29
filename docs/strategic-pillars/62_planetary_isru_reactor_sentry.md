@@ -1,5 +1,8 @@
 # Pillar 62: Planetary In-Situ Resource Utilization (ISRU) Bi-Propellant Reactor Sentry (`aryo isru`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 62 safeguards autonomous extraterrestrial **In-Situ Resource Utilization (ISRU) chemical plants** (e.g., NASA Mars MOXIE, Artemis Lunar Regolith Electrolysis) that synthesize liquid oxygen ($LOX$) and methane ($CH_4$) rocket propellants from planetary atmospheres and regolith ice. Integrating high-temperature **Solid Oxide Electrolysis Cell (SOEC, $800^\circ\text{C}$)** electrochemistry with catalytic **Sabatier methanation kinetics**, it enforces strict thermal ramp rates ($dT/dt \le 3\,\text{K/min}$) and $H_2/CO_2$ stoichiometric barriers, isolating reactant valves in **$< 100\,\text{ms}$** to prevent ceramic cell cracking or exothermic explosions.
 

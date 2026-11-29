@@ -1,5 +1,8 @@
 # Pillar 08: TEMPEST & EMSEC Physical Side-Channel Sentry (`aryo emsec`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 08 protects physically air-gapped defense enclaves, nuclear reactor vaults, and SCIFs against **electromagnetic, power-line, and acoustic exfiltration channels**. Using high-frequency CPU Performance Monitoring Units (PMUs) and on-board power-rail impedance telemetry, it monitors physical emission profiles. If covert modulation is detected, the kernel dynamically injects **microarchitectural instruction dithering**, collapsing the side-channel signal-to-noise ratio to zero.
 

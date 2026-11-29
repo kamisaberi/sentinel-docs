@@ -1,5 +1,8 @@
 # Pillar 90: Biopharmaceutical Downstream Viral Nanofiltration Sentry (`aryo viral-clearance`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 90 protects downstream biopharmaceutical **20-nanometer viral clearance nanofiltration skids** responsible for removing endogenous retroviruses and parvoviruses from injectable monoclonal antibodies and blood-derived therapeutics. Modeling **pore-blockage and stagnant-film concentration polarization mass-transfer ODEs** in real time, it bounds Transmembrane Pressure ($\Delta \text{TMP} \le 1.8\,\text{bar}$) and minimum Log-Reduction Value ($\text{LRV} \ge 4.0$), clamping diaphragm feed pumps in **$< 100\,\text{ms}$** to prevent viral membrane breakthrough into clinical drug lots.
 

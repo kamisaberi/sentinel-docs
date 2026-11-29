@@ -1,5 +1,8 @@
 # Pillar 82: Autonomous Spacecraft Docking & Berthing Lidar Gate (`aryo space-dock`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 82 protects autonomous **spacecraft orbital rendezvous, proximity operations, and docking** (compliant with the International Docking System Standard / IDSS). Fusing 3D flash LiDAR point clouds with **6-DOF Clohessy-Wiltshire (CW) relative orbital equations**, it enforces strict closing-velocity ($v_{\text{rel}} \le 0.05\,\text{m/s}$) and alignment-cone barriers, clamping Reaction Control System (RCS) cold-gas thrusters in **$< 5\,\text{ms}$** to prevent catastrophic structural collisions with pressurized space station modules.
 

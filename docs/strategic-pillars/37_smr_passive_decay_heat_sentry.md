@@ -1,5 +1,8 @@
 # Pillar 37: Small Modular Reactor (SMR) Passive Decay-Heat & Circulation Sentry (`aryo smr`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 37 enforces physics-based cyber defense for **Generation IV Small Modular Reactors (SMRs) and transportable microreactors** (e.g., NuScale, Westinghouse eVinci, Rolls-Royce SMR, Terrestrial Energy). Built around natural passive safety principles, SMRs reject core decay heat through unassisted buoyancy-driven natural circulation without external electrical power or active pumps. `aryo smr` models coupled Rayleigh-Bénard thermal-convective momentum ODEs, mathematically preventing adversaries from tampering with passive containment isolation valves or heat-pipe condenser louvers to induce core dryout during station blackout events.
 

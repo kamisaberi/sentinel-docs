@@ -1,5 +1,8 @@
 # Pillar 43: Superconducting Synchrotron & Particle Accelerator Beam Dump Sentry (`aryo synchrotron`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 43 delivers sub-microsecond physical protection for **high-energy circular synchrotrons, free-electron lasers, and hadron colliders** (e.g., CERN LHC, European XFEL, medical proton/carbon hadron-therapy centers). Circulating relativistic particle bunches storing upwards of $350\,\text{MJ}$ of kinetic energy (equivalent to a high-speed train at full velocity), a millisecond orbit excursion or superconducting dipole quench will slice through vacuum pipes and vaporize cryogenic magnets. `aryo synchrotron` ingests $40\,\text{MHz}$ Beam Loss Monitor (BLM) diamond detector telemetry and triggers fast extraction kicker magnets in **$< 800\,\text{ns}$**, safely dumping the beam into external graphite absorber blocks.
 

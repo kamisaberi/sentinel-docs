@@ -1,5 +1,8 @@
 # Pillar 72: Terahertz (THz) Non-Destructive Aerospace Skin Sentry (`aryo thz-ndt`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 72 secures industrial **0.1–10 THz pulsed Terahertz Time-Domain Spectroscopy (THz-TDS)** scanners used for non-destructive testing (NDT) of stealth aircraft radar-absorbent coatings, carbon-fiber composite wings, and solid rocket motor propellant grains. By enforcing **Kramers-Kronig dielectric dispersion invariance** across raw femtosecond optical delay-line waveforms, it prevents adversaries from spoofing calibration curves to conceal sub-surface delaminations, voids, or micro-fractures.
 

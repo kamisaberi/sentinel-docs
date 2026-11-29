@@ -1,5 +1,8 @@
 # Pillar 53: Ultra-High-Voltage (UHV) Gas-Insulated Switchgear (GIS) Dielectric Sentry (`aryo gis-substation`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 53 defends **800 kV–1,200 kV Ultra-High-Voltage (UHV) Gas-Insulated Switchgear (GIS)** substations that distribute primary electrical power for major metropolitan grids. Operating enclosed metallic chambers pressurized with $SF_6$ or $C_4F_7N$ eco-gas dielectrics, it fuses continuous **Paschen's Law dielectric breakdown calculations** with Ultra-High-Frequency (UHF, 300 MHz–3 GHz) partial-discharge telemetry, blocking unauthorized breaker switching during degraded gas-density states in **$< 120\,\text{ns}$**.
 

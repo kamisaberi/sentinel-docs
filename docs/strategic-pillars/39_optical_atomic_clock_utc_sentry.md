@@ -1,5 +1,8 @@
 # Pillar 39: Optical Atomic Clock & Coordinated Universal Time (UTC) Sentry (`aryo atomic-clock`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 39 secures the ultimate temporal anchor of modern sovereign civilization: **Optical Lattice Atomic Clocks (Strontium-87, Ytterbium-171)** maintaining fractional frequency uncertainties below $10^{-18}$ for national metrology institutes (e.g., VSL Netherlands, PTB Germany, NIST), financial clearinghouses, and GNSS master control stations. Tapping optical frequency comb synthesizers and laser phase-lock loops (PLL), `aryo atomic-clock` detects sub-picosecond phase walks and thermal cavity frequency drift, isolating corrupted laser controllers in **$< 10\,\mu\text{s}$** to eliminate stealth time-travel arbitrage attacks on financial exchanges and satellite ephemeris desynchronization.
 

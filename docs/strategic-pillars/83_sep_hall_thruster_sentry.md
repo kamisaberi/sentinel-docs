@@ -1,5 +1,8 @@
 # Pillar 83: High-Power Solar Electric Propulsion (SEP) Hall Thruster Sentry (`aryo hall-thruster`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 83 secures high-power **Solar Electric Propulsion (SEP) Hall-Effect Thrusters** (e.g., $12\text{–}50\,\text{kW}$ Advanced Electric Propulsion System / AEPS) providing continuous orbital transfer for lunar tugs and deep-space probes. Modeling **magnetized cross-field electron transport** and $10\text{–}30\,\text{kHz}$ plasma discharge "breathing-mode" oscillations, it clamps anode gas mass-flow and magnetic coil currents in **$< 50\,\mu\text{s}$** upon cathode starvation or arc-mode transitions, preserving thruster channels over multi-year burns.
 

@@ -1,5 +1,8 @@
 # Pillar 44: Autonomous Deep-Space Lander Hazard Detection & Descent Sentry (`aryo deep-space-lander`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 44 protects **autonomous planetary landers executing terminal powered descent** onto the Moon, Mars, or outer solar system moons (e.g., Artemis Human Landing System, Mars Sample Return, Titan Dragonfly). Operating across round-trip light delays exceeding 20 minutes to Earth, landers depend entirely on onboard Flash LiDAR Hazard Detection and Avoidance (HDA) to select boulder-free landing pads. `aryo deep-space-lander` validates terrain slope point-clouds and terminal descent gravity-turn trajectories in real time, overriding corrupted retargeting commands with an emergency vertical hover abort in **$< 15\,\text{ms}$** before fuel depletion or crater-rim tip-over occurs.
 

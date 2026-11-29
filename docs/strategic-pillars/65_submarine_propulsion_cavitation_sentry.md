@@ -1,5 +1,8 @@
 # Pillar 65: Nuclear Submarine Acoustic Quieting & Cavitation Sentry (`aryo quiet-propulsion`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 65 preserves the **acoustic stealth of nuclear-powered ballistic missile (SSBN) and attack (SSN) submarines** by continuously defending propulsion systems against blade and pump-jet cavitation inception. Fusing hull-mounted hydrophone arrays and blade-rate accelerometers with real-time **Bernoulli-Euler hydrodynamic cavitation numbers ($\sigma_c$)**, it prevents adversarial throttle transients or hydrofoil pitch overrides from generating $> 180\,\text{dB}$ collapsing vapor-bubble acoustic signatures in **$< 10\,\text{ms}$**.
 

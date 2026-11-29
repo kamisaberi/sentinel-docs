@@ -1,5 +1,8 @@
 # Pillar 59: High-Altitude Pseudo-Satellite (HAPS) Stratospheric Solar Flight Sentry (`aryo haps`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 59 secures ultra-lightweight **High-Altitude Pseudo-Satellites (HAPS)** (e.g., Airbus Zephyr, BAE PHASA-35) operating perpetually in the stratosphere ($60{,}000\text{–}70{,}000\,\text{ft}$) for sovereign border surveillance and emergency communications. Having extreme-aspect-ratio carbon-composite wings with ultra-low wing loading ($< 1\,\text{kg/m}^2$), these airframes are vulnerable to aeroelastic wingtip flutter and diurnal energy depletion. The engine enforces coupled **nonlinear aeroelastic beam ODEs** and **diurnal potential-energy trading barriers**, vetoing destructive flight commands in **$< 5\,\text{ms}$**.
 

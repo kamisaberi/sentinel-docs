@@ -1,5 +1,8 @@
 # Pillar 32: Spacecraft Nuclear Thermal Propulsion (NTP) Core Sentry (`aryo ntp`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 32 secures sovereign deep-space exploration and rapid cislunar military transit craft powered by **Nuclear Thermal Propulsion (NTP)** (e.g., DARPA/NASA DRACO). Heating cryogenic liquid hydrogen ($LH_2$) across a high-temperature enriched uranium graphite/cermet reactor core operating at $> 2{,}700\,\text{K}$, NTP delivers twice the specific impulse ($I_{\text{sp}} > 900\,\text{s}$) of chemical rockets. `aryo ntp` models continuous six-group prompt neutron point-kinetics coupled with cryogenic fluid dynamics, enforcing sub-10 millisecond reactivity insertion barriers to prevent core thermal-shock melting or cislunar radioactive dispersal.
 

@@ -1,5 +1,8 @@
 # Pillar 11: Sub-Millisecond Zero-Reboot Linux Kernel & Dissector Live-Patching (`aryo livepatch`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 11 eliminates the operational conflict between **statutory security patching** and **24/7/365 industrial uptime**. Leveraging modern Linux kernel eBPF program extension mechanisms (`BPF_PROG_TYPE_EXT` / `freplace`) and atomic Read-Copy-Update (RCU) pointer swapping, it patches vulnerable kernel functions, device drivers, and C++20 dissectors in live memory in **$< 2\,\text{ms}$** without restarting daemons, dropping network packets, or rebooting the host appliance.
 

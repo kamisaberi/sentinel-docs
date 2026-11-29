@@ -1,5 +1,8 @@
 # Pillar 74: Thorium Molten Salt Reactor (MSR / LFTR) Freeze-Valve Sentry (`aryo msr`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 74 protects Generation IV **Liquid Fluoride Thorium Reactors (LFTRs / Molten Salt Reactors)** that dissolve fissile uranium-233 and fertile thorium-232 directly inside molten fluoride salt coolants at $650^\circ\text{C}$ under ambient atmospheric pressure. Monitoring the **passive freeze-plug drain valve** at the base of the reactor vessel via continuous **Stefan phase-change heat conduction ODEs**, it ensures that adversarial cooling-blower overrides can never prevent passive salt-plug melting and gravity drainage into subcritical dump tanks in **$< 50\,\text{ms}$**.
 

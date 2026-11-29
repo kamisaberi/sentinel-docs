@@ -1,5 +1,8 @@
 # Pillar 99: Petawatt Laser Plasma Wakefield Accelerator Sentry (`aryo wakefield`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 99 protects compact **Terawatt/Petawatt Laser-Plasma Wakefield Accelerators (LPWAs)** (e.g., Extreme Light Infrastructure / ELI, DESY LUX) that focus ultra-intense femtosecond laser pulses ($10^{19}\,\text{W/cm}^2$) into supersonic gas jets to accelerate relativistic GeV electron bunches over mere centimeters. Monitoring wavefront centroid cameras and gas-jet interferometers in real time, it vetoes Chirped Pulse Amplification (CPA) seed laser triggers in **$< 10\,\text{ns}$** if gas-target density or focal-spot pointing violates relativistic bubble-regime bounds, preventing stray petawatt beams from puncturing radiation shielding walls.
 

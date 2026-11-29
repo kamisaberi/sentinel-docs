@@ -1,5 +1,8 @@
 # Pillar 97: Dilution Refrigerator Multi-Stage Helium Capillary Sentry (`aryo dilution-fridge`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 97 protects closed-cycle **$^3\text{He}/^4\text{He}$ dilution refrigerators** maintaining superconducting and spin quantum processors at millikelvin operating temperatures ($10\,\text{mK}$). Continuously modeling **osmotic phase-separation enthalpy balances** across the still, 1 K pot, and mixing chamber, it detects impedance capillary ice/air clogs or condensing-line bypass tampering, tripping automated gas-recovery dump manifolds into ambient ballast tanks in **$< 500\,\text{ms}$** to prevent catastrophic helium loss and thermal shock to quantum chips.
 

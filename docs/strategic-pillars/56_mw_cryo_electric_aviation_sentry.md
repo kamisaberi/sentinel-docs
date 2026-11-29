@@ -1,5 +1,8 @@
 # Pillar 56: Megawatt Cryogenic Electric Aviation Propulsion Sentry (`aryo aero-propulsion`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 56 secures next-generation **zero-emission commercial electric and liquid-hydrogen passenger airliners** (e.g., Airbus ZEROe, NASA Electrified Powertrain Flight Demonstration) operating multi-megawatt superconducting DC distribution buses ($1\text{–}3\,\text{kV DC}$, $5\text{–}10\,\text{MW}$). At cruising altitudes of $35{,}000\,\text{ft}$, reduced atmospheric pressure drastically lowers the air dielectric breakdown threshold (Paschen minimum). By fusing sub-microsecond optical arc-flash detection with an **Asymmetric Thrust Yaw-Moment Control Barrier Function**, the engine neutralizes high-altitude arc faults, superconducting cable quenches, and sudden single-wing thrust losses in **$< 5\,\text{ms}$**.
 

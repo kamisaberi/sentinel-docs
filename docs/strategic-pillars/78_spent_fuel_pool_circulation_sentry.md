@@ -1,5 +1,8 @@
 # Pillar 78: Nuclear Spent-Fuel Pool Passive Natural Circulation Sentry (`aryo spent-fuel`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 78 safeguards nuclear **Spent-Fuel Pools (SFPs)** and Independent Spent Fuel Storage Installations (ISFSIs) housing thousands of high-decay-heat irradiated reactor fuel assemblies submerged under protective water shielding. Evaluating **transient pool energy and boiling void-fraction ODEs** against ultrasonic water-level and hydrogen recombiner telemetry, it guarantees minimum water submergence ($h_{\text{water}} \ge 7.0\,\text{m}$) and actuates gravity-fed emergency make-up tanks in **$< 2\,\text{seconds}$**, eliminating Zircaloy cladding oxidation and hydrogen explosions.
 

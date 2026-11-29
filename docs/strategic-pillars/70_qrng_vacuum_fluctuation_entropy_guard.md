@@ -1,5 +1,8 @@
 # Pillar 70: Quantum Random Number Generator (QRNG) Vacuum Fluctuation Guard (`aryo qrng`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 70 ensures the **unconditional cryptographic entropy** of sovereign key generation by monitoring optical Quantum Random Number Generators (QRNGs) that sample vacuum quantum fluctuations via balanced homodyne detection. Running continuous **min-entropy ($H_\infty$) estimation** and **NIST SP 800-90B** health tests on raw digitized shot noise in real time, it detects laser bias injection or detector saturation attacks and isolates compromised entropy streams in **$< 100\,\text{ns}$**.
 

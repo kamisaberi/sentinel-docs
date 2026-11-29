@@ -1,5 +1,8 @@
 # Pillar 13: Space-Air-Ground Integrated Network (SAGIN) aBFT Consensus (`aryo consensus`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 13 addresses autonomous collective defense across distributed, intermittently connected formations operating in heavily contested electronic warfare environments (LEO satellite constellations, tactical UAV swarms, unmanned maritime surface groups). It implements a **zero-heap Asynchronous Byzantine Fault Tolerant (aBFT)** consensus protocol in C++20. Swarm nodes mathematically reach consensus on threat signatures, revoked cryptographic keys, and actuator air-gap states without depending on terrestrial cloud connectivity or centralized master nodes.
 

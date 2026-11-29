@@ -1,5 +1,8 @@
 # Pillar 41: Sovereign Bulk Power Black-Start & Islanded Grid Synchronization Sentry (`aryo blackstart`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 41 secures the most fragile operational maneuver in national power engineering: **post-blackout Bulk Power "Black-Start" restoration and islanded microgrid re-synchronization**. Following a wide-area electrical collapse, transmission system operators (TSOs) energize dead transmission lines using black-start hydro or diesel generators and sequentially close intertie circuit breakers to merge electrical islands. `aryo blackstart` evaluates IEEE C37.118 synchrophasor vectors at wire speed, enforcing a deterministic **synchrocheck relay barrier in $< 500\,\text{ns}$** to block out-of-phase breaker closures and Ferranti overvoltage energization events that would permanently shear turbine shafts and collapse restoration.
 

@@ -1,5 +1,8 @@
 # Pillar 96: Atomic Layer Deposition (ALD) Fast-Pulsed Precursor Sentry (`aryo ald`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 96 secures sub-nanometer semiconductor **Atomic Layer Deposition (ALD)** reactors depositing high-$\kappa$ gate dielectrics ($\text{HfO}_2$, $\text{Al}_2\text{O}_3$) one atomic monolayer at a time via alternating, self-terminating gas-phase chemical pulses ($10\text{–}50\,\text{ms}$). Monitoring high-speed pneumatic precursor valves at $10\,\text{kHz}$ over FPGA inputs, it enforces an immutable **non-overlap purge barrier** ($\Delta t_{\text{purge}} \ge 50\,\text{ms}$), isolating precursor cylinders in **$< 1\,\text{ms}$** to prevent parasitic Chemical Vapor Deposition (CVD) gas-phase reactions and pyrophoric chamber explosions.
 

@@ -1,5 +1,8 @@
 # Pillar 05: Blackbox Sentinel IPC-1000 Hardware BOM & Reference Architecture
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 05 formalizes the **sovereign, ruggedized, fanless industrial edge hardware appliance ("Blackbox Sentinel IPC-1000")**. While Blackbox Sentinel functions as a software-defined engine on any Linux host or hypervisor, critical infrastructure operators require turnkey, factory-certified hardware enclosures engineered for extreme industrial environments ($-40^\circ\text{C}$ to $+75^\circ\text{C}$ operating range, $15\,\text{g}$ shock tolerance, redundant $24\,\text{V}$ DC power, and physical chassis tamper protection).
 

@@ -1,5 +1,8 @@
 # Pillar 57: Gravitational-Wave Laser Interferometer Seismic Isolation Sentry (`aryo gw-interferometer`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 57 protects multi-kilometer subterranean vacuum **gravitational-wave laser interferometers** (such as the European Einstein Telescope in the Euregio Meuse-Rhine corridor, Virgo, and LIGO) engineered to measure astrophysical spacetime strain tensors on the order of $h \sim 10^{-21}$ (sub-attometer mirror displacements). By enforcing a **12-DOF coupled quadruple-pendulum state-space ODE barrier**, it prevents injected micro-seismic actuator noise or laser frequency spoofing from breaking $TEM_{00}$ optical cavity locks or fracturing delicate fused-silica suspension fibers.
 

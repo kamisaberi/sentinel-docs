@@ -1,5 +1,8 @@
 # Pillar 22: Directed Energy Weapon (DEW) Thermal & Laser Optic Guard (`aryo dew`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 22 provides real-time, hardware-speed optical and thermal interlocks for **military High-Energy Laser (HEL) and Directed Energy Weapon (DEW) counter-drone batteries** (50 kW to 300 kW optical output power). Channelling extreme photonic energy through deformable mirrors and zinc selenide / fused silica optical windows, an anomalous beam obstruction or cooling-loop degradation causes immediate explosive optic ablation. `aryo dew` monitors optical back-reflection and thermal wavefront distortion, asserting emergency laser dump gates in **$< 840\,\text{ns}$**.
 

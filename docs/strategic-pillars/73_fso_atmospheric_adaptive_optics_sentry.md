@@ -1,5 +1,8 @@
 # Pillar 73: Free-Space Optical (FSO) Atmospheric Turbulence Adaptive Optics Sentry (`aryo fso-ao`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 73 secures multi-gigabit terrestrial **Free-Space Optical (FSO) laser communication links** connecting separated sovereign campuses, financial exchanges, and tactical forward bases across turbulent atmospheric paths. Continuously evaluating **Kolmogorov atmospheric turbulence Fried parameters ($r_0$)** and Rytov scintillation indices ($\sigma_I^2$), it bounds deformable mirror (DM) Zernike actuator strokes in **$< 20\,\mu\text{s}$**, preventing adversarial feedback oscillations from clipping optical mirrors or collapsing link availability.
 

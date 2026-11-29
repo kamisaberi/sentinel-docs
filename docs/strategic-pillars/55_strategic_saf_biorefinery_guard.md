@@ -1,5 +1,8 @@
 # Pillar 55: Industrial Continuous Biorefinery & Strategic SAF Fermentation Guard (`aryo biorefinery`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 55 secures industrial **500,000-liter continuous aerobic fermentation vessels** producing national strategic reserves of **Sustainable Aviation Fuel (SAF)**, bio-polymers, and industrial chemical precursors. Integrating **Luedeking-Piret microbial kinetics** with thermodynamic jacket heat-transfer ODEs, it monitors off-gas mass spectrometry and agitation torque to block adversarial nutrient overdosing or cooling-loop throttling that could trigger catastrophic exothermic thermal runaway or bacteriophage batch loss.
 

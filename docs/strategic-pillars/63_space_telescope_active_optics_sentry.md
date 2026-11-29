@@ -1,5 +1,8 @@
 # Pillar 63: Space Telescope Segmented Mirror Active Wavefront Sentry (`aryo space-optics`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 63 protects **segmented-mirror orbital space telescopes** and sovereign high-altitude optical reconnaissance satellites (e.g., Habitable Worlds Observatory, JWST-class segmented observatories) whose primary apertures consist of dozens of hexagonal beryllium or ULE glass segments. Continuously evaluating **Zernike polynomial wavefront aberrations** and 6-DOF nanometer hexapod kinematics, it clamps piezoelectric actuator voltages in **$< 1\,\mu\text{s}$** if an adversarial command threatens inter-segment mirror clashing or optical de-phasing beyond $5\,\text{nm}\,\text{RMS}$.
 

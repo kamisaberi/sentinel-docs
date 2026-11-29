@@ -1,5 +1,8 @@
 # Pillar 48: Continuous Biopharmaceutical Perfusion Bioreactor Sentry (`aryo bioreactor`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 48 protects continuous **biopharmaceutical mammalian cell-culture perfusion bioreactors** operating uninterruptedly for 60–90 days to synthesize monoclonal antibodies, recombinant proteins, and immunotherapies. By coupling real-time **Monod cell-growth kinetics and metabolic mass-balance ODEs** directly to Modbus TCP / OPC-UA skid controllers, it prevents stealth adversarial micro-perturbations in dissolved oxygen ($dO_2$), pH, or nutrient feed rates from inducing cellular apoptosis or toxic lactate buildup.
 

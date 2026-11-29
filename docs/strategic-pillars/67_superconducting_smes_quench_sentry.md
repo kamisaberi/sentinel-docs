@@ -1,5 +1,8 @@
 # Pillar 67: Superconducting Magnetic Energy Storage (SMES) Quench Sentry (`aryo smes`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 67 protects gigajoule-class **Superconducting Magnetic Energy Storage (SMES)** coils operating at liquid-helium temperatures ($4.2\,\text{K}$) with zero electrical resistance to power high-energy railguns, directed-energy weapons, and grid frequency stabilizers. Monitoring balanced sub-millivolt quench voltage bridges and cryogenic helium boil-off rates at $100\,\text{kHz}$, it triggers pyrotechnic bypass switches into water-cooled resistive dump banks in **$< 500\,\mu\text{s}$**, preventing catastrophic $I^2 R$ thermal quench explosions.
 

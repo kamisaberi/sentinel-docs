@@ -1,5 +1,8 @@
 # Pillar 92: Maximum-Containment Biosafety Level 4 (BSL-4) Pressure Cascade Sentry (`aryo bsl4`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 92 safeguards maximum-containment **Biosafety Level 4 (BSL-4) virology and biodefense laboratories** cultivating high-consequence pathogens (e.g., Ebola, Marburg, Lassa). Continuously solving **coupled multi-zone HVAC differential airflow equations** across airlocks, corridors, and positive-pressure suit rooms, it enforces an immutable inward-only negative pressure gradient ($-15\,\text{Pa}$ to $-65\,\text{Pa}$), tripping hermetic gas-tight isolation dampers in **$< 20\,\text{ms}$** to prevent airborne pathogen escape during cyberattacks on building automation systems.
 

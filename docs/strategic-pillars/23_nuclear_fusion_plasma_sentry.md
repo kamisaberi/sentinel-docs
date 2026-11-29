@@ -1,5 +1,8 @@
 # Pillar 23: Magnetically Confined Nuclear Fusion Plasma Stability Sentry (`aryo fusion`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 23 safeguards magnetic confinement nuclear fusion power plants (Tokamaks and Stellarators, such as ITER, CFS SPARC, and UKAEA STEP). Confining a $100{,}000{,}000^\circ\text{C}$ deuterium-tritium plasma using superconducting poloidal and toroidal magnetic field coils, real-time magnetic control loops operate at microsecond cadences. Cyber manipulation of coil power supplies or diagnostic magnetic probes can induce **Vertical Displacement Events (VDEs)** and runaway electron beams that strike the beryllium/tungsten first wall, piercing the vacuum vessel and causing multi-month reactor shutdowns.
 

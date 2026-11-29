@@ -1,5 +1,8 @@
 # Pillar 07: Zero-Knowledge Telemetry Attestation (`zk-SLA` / Industrial zk-STARKs)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 07 resolves the foundational industrial trade-off between **statutory transparency** and **trade-secret confidentiality**. Using Zero-Knowledge Scalable Transparent Arguments of Knowledge (**zk-STARKs**), an edge appliance mathematically proves to regulatory authorities, national security agencies, and insurance underwriters that its operational SLA was strictly maintained ($< 120\text{ ns}$) and that safety barrier functions were never breached ($h(x) \ge 0$) across millions of cycles, **without revealing a single byte of raw industrial telemetry, chemical concentrations, or operational setpoints**.
 

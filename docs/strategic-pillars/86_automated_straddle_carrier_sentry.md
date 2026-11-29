@@ -1,5 +1,8 @@
 # Pillar 86: Automated Straddle Carrier Container Collision Sentry (`aryo agv-carrier`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 86 secures heavy **Automated Straddle Carriers (ASCs)** operating at speeds up to $30\,\text{km/h}$ across high-density maritime container mega-terminals while hoisting 30-ton, 40-foot ISO containers. Fusing 3D LiDAR point clouds with **4-Wheel Independent Steering (4WIS) Ackermann kinematics** and suspended-load Center-of-Gravity (CoG) rollover dynamics over `MOT1` shared memory, it activates regenerative and hydraulic braking in **$< 20\,\text{ms}$** to prevent lateral rollovers or multi-tier stack collisions.
 

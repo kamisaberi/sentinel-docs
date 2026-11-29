@@ -1,5 +1,8 @@
 # Pillar 64: High-Yield Biopharmaceutical Vacuum Lyophilization Sentry (`aryo lyo`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 64 secures sterile industrial **vacuum freeze-drying (lyophilization) chambers** stabilizing heat-sensitive vaccines, biologics, and injectable monoclonal antibodies over 72-hour sublimation cycles under deep vacuum ($10\,\text{Pa}$). Modeling the **Pikal-Roy sublimation mass-transfer equations** and Manometric Temperature Measurement (MTM) physics in real time, it enforces an immutable barrier beneath the formulation's glass transition temperature ($T_g'$), locking shelf thermal ramps in **$< 100\,\text{ms}$** to prevent catastrophic "cake collapse."
 

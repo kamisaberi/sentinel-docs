@@ -1,5 +1,8 @@
 # Pillar 25: High-Speed Rail Autonomous ETCS Level 3 / CBTC Sentry (`aryo rail`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 25 provides deterministic, fail-safe cyber-physical safety for **high-speed passenger rail (operating at 320+ km/h)** and automated metropolitan transit systems running European Train Control System (ETCS Level 3 / ERTMS) and Communication-Based Train Control (CBTC). Moving beyond physical track-side signals, ETCS L3 utilizes radio moving-blocks over GSM-R and Future Railway Mobile Communication System (FRMCS / 5G). `aryo rail` validates every Eurobalise telegram and Radio Block Centre (RBC) Movement Authority (MA), enforcing kinematic braking curves in **$< 10\,\text{ms}$** to prevent high-speed rear-end collisions.
 

@@ -1,5 +1,8 @@
 # Pillar 24: Hypersonic Scramjet Boundary-Layer Shock-Train & Unstart Guard (`aryo scramjet`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 24 protects hypersonic air-breathing propulsion systems (operating between Mach 5 and Mach 10) against catastrophic **supersonic inlet "unstart" events**. Inside scramjet isolator ducts, a delicate shock-wave boundary-layer interaction (SWBLI) maintains supersonic airflow into the combustor. Adversarial manipulation of fuel-to-air equivalence ratios ($\Phi$), variable-geometry cowl actuators, or Flush Air Data Sensing (FADS) ports forces the normal shock-train forward out of the inlet in $< 1\,\text{ms}$, precipitating instantaneous asymmetrical drag, violent vehicle yaw, and mid-air aerodynamic breakup.
 

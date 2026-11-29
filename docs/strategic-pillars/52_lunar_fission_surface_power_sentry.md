@@ -1,5 +1,8 @@
 # Pillar 52: Lunar Surface Nuclear Fission Power (Kilopower / FSP) Thermal-Stirling Sentry (`aryo lunar-fission`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 52 protects autonomous extraterrestrial **nuclear fission surface power reactors** (e.g., NASA/DoE Fission Surface Power, Kilopower KRUSTY, $40\,\text{kWe}$ continuous output) engineered to sustain lunar and Martian habitats through 14-day lunar nights ($-180^\circ\text{C}$ to $+120^\circ\text{C}$ ambient swings). It models capillary sodium-potassium (NaK) liquid-metal heat pipes and closed-loop Stirling engine thermodynamics, preventing adversarial control-drum jamming or alternator load-shedding from causing liquid-metal freeze-up or core thermal runaway.
 

@@ -1,5 +1,8 @@
 # Pillar 31: High-Voltage Direct Current (HVDC) Interconnector & VSC Valve Sentry (`aryo hvdc`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 31 protects the multi-gigawatt transmission backbones of modern continental supergrids: **High-Voltage Direct Current (HVDC) interconnectors and Voltage Source Converter (VSC / MMC) valve stations** operating at $\pm 525\,\text{kV}$ to $\pm 800\,\text{kV}$. Switching thousands of high-power Insulated Gate Bipolar Transistors (IGBTs) at microsecond intervals, an adversarial manipulation of commutation firing pulses or sub-synchronous resonance (SSR) damping loops can induce **Sub-Synchronous Torsional Interactions (SSTI)** that physically shear multi-ton turbine-generator drive shafts and collapse cross-border grid synchrony. `aryo hvdc` monitors optical valve firing telemetry at nanosecond resolution, asserting sub-5 microsecond fast-invariance gates.
 

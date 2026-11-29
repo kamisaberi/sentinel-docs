@@ -1,5 +1,8 @@
 # Pillar 29: Seawater Reverse Osmosis (SWRO) Membrane & Pressure Shield (`aryo swro`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 29 protects municipal and industrial **mega-scale Seawater Reverse Osmosis (SWRO) desalination facilities** producing hundreds of millions of liters of potable water daily for arid and coastal nations. Operating high-pressure pumps and isobaric Energy Recovery Devices (ERD) at pressures up to $85\,\text{bar}$ ($> 1{,}200\,\text{psi}$), delicate polyamide thin-film composite (TFC) spiral-wound membranes are vulnerable to pressure shockwaves and chemical oxidation. `aryo swro` models dynamic osmotic flux and membrane compaction, asserting sub-80 millisecond hydraulic relief interlocks to prevent physical membrane rupture or chemical biocide hydrolysis.
 

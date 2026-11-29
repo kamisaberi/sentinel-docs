@@ -1,5 +1,8 @@
 # Pillar 20: Autonomous eVTOL Fly-By-Wire & Flight Envelope Guard (`aryo evtol`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 20 provides deterministic, hard real-time safety gating for **autonomous Electric Vertical Takeoff and Landing (eVTOL) passenger aircraft and Urban Air Mobility (UAM)** platforms. Operating over redundant multi-lane avionics buses (AFDX / ARINC 664, CANaerospace, and deterministic Ethernet), it intercepts control inputs commanding distributed electric propulsion (DEP) motors and aerodynamic tilt-wings. The engine models continuous 6-DOF nonlinear aerodynamic equations of motion, overriding commands that would induce aerodynamic stall, vortex-ring-state (VRS), or excessive descent rates with a certified **Safe Autonomous Recovery Trajectory** in **$< 20\,\mu\text{s}$**.
 

@@ -1,5 +1,8 @@
 # Pillar 35: Planetary Defense Asteroid Deflection Sentry (`aryo planetary-defense`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 35 establishes an inviolable mathematical barrier for **deep-space planetary defense spacecraft executing autonomous kinetic impact or gravity-tractor deflection missions** against Near-Earth Objects (NEOs / asteroids, e.g., NASA DART, ESA Hera). Operating millions of kilometers from Earth with round-trip light communication delays measured in minutes, interceptors compute autonomous optical navigation (OpNav) burns. An adversarial electronic breach or poisoned software update commanding erroneous thrust vectors could inadvertently deflect a non-hazardous asteroid *into* an Earth-crossing orbital resonance. `aryo planetary-defense` enforces astrodynamic $B$-plane keep-out zones in **$< 10\,\mu\text{s}$**.
 

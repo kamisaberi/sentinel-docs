@@ -1,5 +1,8 @@
 # Pillar 85: Tunnel Boring Machine (TBM) Earth Pressure Balance Sentry (`aryo tbm`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 85 protects mega-diameter ($15\,\text{m}$) **Earth Pressure Balance (EPB) Tunnel Boring Machines** excavating subterranean rail and highway arteries directly beneath densely populated urban centers. Evaluating **Rankine active/passive earth pressure equilibrium** and screw-conveyor excavated-volume mass balance in real time, it locks cutterhead advance jacks and screw-conveyor extraction drives in **$< 100\,\text{ms}$** if adversarial PLC setpoints threaten tunnel-face collapse or surface sinkhole formation.
 

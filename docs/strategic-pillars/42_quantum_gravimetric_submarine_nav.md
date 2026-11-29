@@ -1,5 +1,8 @@
 # Pillar 42: Quantum Gravimetric Magnetometry & GPS-Denied Submarine Navigation Guard (`aryo quantum-nav`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 42 protects passive, unjammable inertial navigation aboard **strategic nuclear ballistic missile submarines (SSBNs) and autonomous undersea warfare vessels** operating submerged for months in GPS-denied ocean basins. Relying on **Quantum Diamond Nitrogen-Vacancy (NV-center) magnetometers** and cold-atom gravimeters to correlate Earth's crustal geomagnetic and gravitational anomaly maps (MAGNAV), `aryo quantum-nav` validates magnetic field vectors against Maxwell's curl-free physical laws and crustal continuity maps. It defeats stealth magnetic bias injection and Kalman filter spoofing in **$< 10\,\mu\text{s}$**, preventing covert navigational drift into undersea topography or hostile maritime choke-points.
 

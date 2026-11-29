@@ -1,5 +1,8 @@
 # Pillar 50: Sovereign Foundation AI Model Weight Invariant & Backdoor Guard (`aryo model-guard`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 50 protects sovereign multi-billion-parameter **Foundation AI Models and Defense LLMs** during distributed pre-training and continual fine-tuning (`xinfer-forge`). Adversaries infiltrating distributed GPU training workers can inject subtle gradient perturbations ("sleeper-agent backdoor poisoning") that leave standard validation loss untouched while implanting covert trigger-activated behaviors. By continuously auditing parameter **weight-matrix spectral norms ($\sigma_{\max}(W)$)** and Hessian curvature spectra across gradient updates, it isolates poisoned workers and restores certified checkpoints in **$< 20\,\text{ms}$**.
 

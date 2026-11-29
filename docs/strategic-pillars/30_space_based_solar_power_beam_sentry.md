@@ -1,5 +1,8 @@
 # Pillar 30: Space-Based Solar Power (SBSP) & Gigawatt Microwave Beam Sentry (`aryo sbsp`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 30 establishes a fail-safe, un-weaponizable safety barrier for **Space-Based Solar Power (SBSP) gigawatt wireless energy transmission** (e.g., ESA Solaris, JAXA SBSP, Caltech Space Solar Power Project). Collecting continuous solar flux in Geostationary Earth Orbit (GEO), satellites convert electricity into gigawatts of coherent $2.45\,\text{GHz}$ or $5.8\,\text{GHz}$ microwave radiation beamed down to terrestrial rectenna stations. If an adversary tampers with digital beamforming phase shifters or injects false pilot-signal phases, `aryo sbsp` detects beam centroid drift in **sub-nanosecond timescales**, asserting an in-silicon phase-scramble in **$< 200\,\text{ns}$** that diffuses the coherent beam into harmless ambient RF noise before surface destruction can occur.
 

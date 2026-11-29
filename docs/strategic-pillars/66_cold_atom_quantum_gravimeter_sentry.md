@@ -1,5 +1,8 @@
 # Pillar 66: Cold-Atom Quantum Inertial Gravimeter Fringe Sentry (`aryo cold-atom`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 66 safeguards sovereign **Cold-Atom Quantum Gravimeters and Atomic Accelerometers** that laser-cool Rubidium-87 or Cesium-133 atoms to nano-Kelvin temperatures inside Magneto-Optical Traps (MOTs) to measure gravitational acceleration ($g$) with $10^{-9}\,g$ sensitivity. Operating in GPS-denied subterranean bunkers and undersea corridors, it enforces real-time **Mach-Zehnder matter-wave phase-shift invariance**, isolating optical Raman laser synthesizers in **$< 5\,\mu\text{s}$** if phase-noise injection or magnetic gradient tampering corrupts interference fringes.
 

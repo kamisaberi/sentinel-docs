@@ -1,5 +1,8 @@
 # Pillar 09: Autonomous Reinforcement Fuzzing & Causal Exploit Discovery (`aryo redteam`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 09 converts the simulation and cyber-range engine (`sentinel-matrix`) into an **autonomous, generative offensive-defensive proving ground**. Rather than depending on human security researchers or static historical PCAP replays, an integrated Reinforcement Learning (RL) agent operating in `sentinel-lab` dynamically perturbs multi-bus inputs against the 50 digital twin scenarios. It systematically discovers unmapped physical resonance points, protocol desynchronizations, and causal exploit paths, automatically synthesizing preventative `.spkg` vaccines before adversaries discover the flaw.
 

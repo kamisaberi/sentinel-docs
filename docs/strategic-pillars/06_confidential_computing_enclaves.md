@@ -1,5 +1,8 @@
 # Pillar 06: Confidential Computing & Hardware Enclave Isolation (Intel TDX / AMD SEV-SNP)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 06 enforces zero-operator trust for proprietary plant ODE models, neural weights, and cryptographic key material by executing Tier-0 and Tier-1 inference cores inside **Hardware-Isolated Confidential Computing Enclaves** (Intel Trust Domain Extensions / TDX, AMD Secure Encrypted Virtualization-Secure Nested Paging / SEV-SNP). Even if an adversary achieves complete host operating system compromise (`UID 0`), possesses physical possession of the machine, or controls the underlying hypervisor, hardware-encrypted memory barriers prevent memory scraping, DMA dumps, or cold-boot physical RAM extraction.
 

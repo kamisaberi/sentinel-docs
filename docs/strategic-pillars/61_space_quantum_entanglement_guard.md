@@ -1,5 +1,8 @@
 # Pillar 61: Orbital Quantum Entanglement Distribution & Bell-Test Sentry (`aryo space-entanglement`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 61 secures space-based **quantum communication constellations** distributing entangled photon pairs (Bell states $|\Phi^+\rangle$) across thousands of kilometers between orbital laser terminals and optical ground stations (e.g., EuroQCI space segment, Micius). By continuously evaluating the **Clauser-Horne-Shimony-Holt (CHSH) Bell inequality** over rolling 100-millisecond coincidence windows, it detects Single-Photon Avalanche Diode (SPAD) blinding lasers or crystal phase-modulation attacks and closes the optical shutter in **$< 500\,\text{ns}$**.
 

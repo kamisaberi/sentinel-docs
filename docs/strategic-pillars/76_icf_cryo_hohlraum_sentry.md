@@ -1,5 +1,8 @@
 # Pillar 76: Inertial Confinement Fusion (ICF) Cryogenic Hohlraum Sentry (`aryo icf-fusion`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 76 secures multi-megajoule **Inertial Confinement Fusion (ICF)** laser facilities (e.g., National Ignition Facility / NIF, Laser Mégajoule / LMJ) that compress cryogenic deuterium-tritium (DT) fuel pellets inside gold hohlraums using 192+ synchronized ultraviolet laser beams. Verifying sub-picosecond **pulse-shaping delay generators** and multi-beam energy balance in real time, it vetoes the master-oscillator optical seed trigger in **$< 10\,\text{ns}$** if beam asymmetry exceeds $0.5\%$, preventing Rayleigh-Taylor implosion instabilities or back-scattered laser optics destruction.
 

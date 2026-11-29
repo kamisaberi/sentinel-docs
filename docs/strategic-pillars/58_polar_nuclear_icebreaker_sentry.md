@@ -1,5 +1,8 @@
 # Pillar 58: Nuclear-Powered Arctic Icebreaker Hydrodynamics & Ramming Sentry (`aryo icebreaker`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 58 defends **heavy nuclear-powered polar icebreakers** navigating the Arctic Northern Sea Route and Northwest Passage. Breaking multi-year pack ice up to $3.2\,\text{meters}$ thick requires driving reinforced bows onto ice sheets and rapidly pumping thousands of tons of ballast water between port and starboard heeling tanks to fracture ridges. By enforcing real-time **Metacentric Height ($GM$) hydrostatic stability** and hull-plate shear barriers, it blocks adversarial ballast-pump overrides or shaft torque surges in **$< 20\,\text{ms}$**.
 

@@ -1,5 +1,8 @@
 # Pillar 81: Autonomous Planetary Aerocapture Flight Corridor Sentry (`aryo aerocapture`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 81 secures interplanetary spacecraft executing **autonomous aerocapture**—decelerating into planetary orbit (e.g., Mars, Venus, Titan) via a single controlled atmospheric pass rather than expending massive chemical propellant loads. Evaluating real-time **Chapman atmospheric entry dynamics** and lift-to-drag ($L/D$) bank-angle modulation, it enforces strict capture-corridor boundaries in **$< 10\,\mu\text{s}$**, preventing adversarial roll-reversal commands from causing either atmospheric skip-out escape or lethal deep-atmosphere incineration.
 

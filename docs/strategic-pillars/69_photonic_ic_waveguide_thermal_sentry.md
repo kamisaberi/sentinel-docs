@@ -1,5 +1,8 @@
 # Pillar 69: Photonic Integrated Circuit (PIC) Optical Waveguide Thermal Sentry (`aryo pic-optical`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 69 secures silicon and silicon-nitride **Photonic Integrated Circuits (PICs)** powering optical AI matrix-multiplication accelerators and co-packaged optical transceivers. By continuously modeling **2D thermo-optic waveguide phase shifts** across dense Mach-Zehnder Interferometer (MZI) meshes, it clamps micro-heater DAC currents in **$< 1\,\mu\text{s}$** if an adversary injects thermal crosstalk attacks designed to corrupt optical weights or induce irreversible waveguide thermal runaway.
 

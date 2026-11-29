@@ -1,5 +1,8 @@
 # Pillar 89: Maglev Long-Stator Inductive Linear Synchronous Motor Sentry (`aryo maglev-stator`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 89 secures $600\,\text{km/h}$ **Maglev guideway Linear Synchronous Motors (LSM)** where track-embedded stator windings energize sequentially in synchronized kilometer-long blocks as vehicles pass overhead. Evaluating real-time **Park-Clarke $dq$-axis electromagnetic field transformations** across wayside power inverters, it disconnects section IGBT gates in **$< 10\,\mu\text{s}$** if phase-angle synchronization drifts beyond $2^\circ$, preventing destructive regenerative braking shocks and bogie structural shear.
 

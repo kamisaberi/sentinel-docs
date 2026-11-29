@@ -1,5 +1,8 @@
 # Pillar 26: Enhanced Geothermal Systems (EGS) Induced-Seismicity Hydraulic Barrier (`aryo seismics`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 26 establishes a continuous, physics-informed safety envelope for **Enhanced Geothermal Systems (EGS) and superhot rock drilling projects** operating at depths of $3\text{–}6\,\text{kilometers}$ under reservoir pressures exceeding $5{,}000\,\text{psi}$ ($> 35\,\text{MPa}$). Connecting directly to high-pressure triplex injection pump VFDs and borehole microseismic geophone arrays, `aryo seismics` computes real-time Coulomb failure stress changes. It mathematically prevents malicious or runaway hydraulic over-pressurization from lubricating dormant tectonic strike-slip faults, eliminating the risk of human-induced earthquakes ($M_L \ge 3.5$) that cause surface structural damage and regulatory shutdown.
 

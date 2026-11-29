@@ -1,5 +1,8 @@
 # Pillar 54: Hypersonic Aerothermal Thermal Protection System (TPS) Sentry (`aryo tps`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 54 governs **hypersonic glide vehicles (HGVs) and atmospheric re-entry capsules** traversing Mach 15 to Mach 25 inside ionized plasma sheaths where surface temperatures exceed $2{,}500\,\text{K}$. Evaluating the **Fay-Riddell stagnation-point aerothermal heat-flux equations** in real time against embedded pyrometer and fiber-optic strain telemetry, it enforces dynamic angle-of-attack ($\alpha$) and bank-angle flight-envelope barriers, clamping control surfaces in **$< 10\,\mu\text{s}$** to prevent catastrophic Carbon-Carbon (C/C) leading-edge sublimation.
 

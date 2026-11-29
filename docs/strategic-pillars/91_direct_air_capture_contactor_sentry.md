@@ -1,5 +1,8 @@
 # Pillar 91: Continuous Megaton Direct Air Capture (DAC) Contactor Sentry (`aryo dac`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 91 secures megaton-scale **Direct Air Capture (DAC)** atmospheric carbon-dioxide removal plants operating continuous chemical absorption contactors (solid amine sorbents or liquid potassium hydroxide / calcium carbonate loops) coupled to $900^\circ\text{C}$ regeneration calciners. Evaluating **gas-liquid reactive mass-transfer and calciner thermal kinetics** in real time, it bounds liquid-to-gas ($L/G$) contactor ratios and desorption temperatures, tripping calciner burners and sorbent valves in **$< 500\,\text{ms}$** to prevent refractory collapse, toxic amine degradation, or carbon-accounting fraud.
 

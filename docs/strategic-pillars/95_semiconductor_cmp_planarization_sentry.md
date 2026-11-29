@@ -1,5 +1,8 @@
 # Pillar 95: Semiconductor Chemical Mechanical Planarization (CMP) Sentry (`aryo cmp`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 95 protects sub-2nm semiconductor fabrication **Chemical Mechanical Planarization (CMP)** polishers that planarize copper interconnects and shallow-trench isolation (STI) oxide layers to atomic flatness. Coupling the **Preston material removal rate equation** with multi-wavelength optical interferometer and eddy-current endpoint thickness sensors, it lifts carrier polishing heads in **$< 5\,\text{ms}$** if adversarial SEMI SECS/GEM or EtherCAT commands induce downforce spikes or slurry starvation that would gouge wafers across multi-million-euro production lots.
 

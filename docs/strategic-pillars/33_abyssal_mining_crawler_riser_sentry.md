@@ -1,5 +1,8 @@
 # Pillar 33: Abyssal Deep-Sea Mining Crawler & Hydraulic Riser Sentry (`aryo nodule-crawler`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 33 protects seafloor extraction machinery operating in the abyssal zone ($4{,}000\text{–}6{,}000\,\text{meters}$ depth) under crushing hydrostatic pressures ($> 500\,\text{bar}$ / $50\,\text{MPa}$), specifically in strategic mineral zones such as the Clarion-Clipperton Zone. Heavy autonomous tracked crawlers harvest polymetallic nodules (nickel, cobalt, copper, rare earths) and pump dense slurry up a $4\,\text{km}$ vertical steel riser pipe to a surface production vessel. `aryo nodule-crawler` models coupled riser structural hydrodynamics and two-phase slurry momentum, asserting sub-40 millisecond interlocks to prevent hydraulic water-hammer riser buckling or catastrophic benthic turbidity spills.
 

@@ -1,5 +1,8 @@
 # Pillar 28: Space Situational Awareness & Debris Collision Shield (`aryo ssa`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 28 provides automated, physically validated threat verification for **orbital satellites and mega-constellations operating in congested Low Earth Orbit (LEO)**. Receiving Conjunction Data Messages (CDMs) from global space surveillance tracking networks (e.g., US Space Command, EU Space Surveillance and Tracking / EU SST), `aryo ssa` verifies conjunction trajectories using high-precision orbital numerical propagators. It prevents adversarial **"propellant exhaustion" attacks**—where malicious or spoofed collision warnings trick autonomous satellites into executing unnecessary delta-v burns, permanently depleting limited station-keeping fuel reserves and causing premature mission termination.
 

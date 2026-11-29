@@ -1,5 +1,8 @@
 # Pillar 60: Supercritical $\text{CO}_2$ ($s\text{CO}_2$) Closed-Loop Brayton Turbomachinery Sentry (`aryo sco2`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 60 secures **Supercritical Carbon Dioxide ($s\text{CO}_2$) closed-loop Brayton cycle power generation turbines** operating near the thermodynamic critical point ($T_c = 31.0^\circ\text{C}$, $P_c = 7.38\,\text{MPa}$). Achieving thermal conversion efficiencies exceeding $50\%$ in machinery one-tenth the size of steam turbines, $s\text{CO}_2$ compressors exhibit extreme fluid-density non-linearities near $P_c$. By evaluating the **Span-Wagner real-gas Equation of State (EoS)** in real time, the engine enforces compressor surge-margin invariants and trips rapid inventory bypass valves in **$< 2\,\text{ms}$** to protect $30{,}000\,\text{RPM}$ turbomachinery.
 

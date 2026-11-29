@@ -1,5 +1,8 @@
 # Pillar 68: Multi-Spectral Directed Infrared Countermeasure (DIRCM) Dazzler Sentry (`aryo opt-dazzler`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 68 governs airborne and naval **Directed Infrared Countermeasure (DIRCM) turrets** that track incoming heat-seeking missiles and fire multi-band optical jamming lasers into missile IR seeker domes. Evaluating real-time 3D spherical **No-Fire Zone (NFZ) exclusion cones** and internal optical back-reflection photodiodes, it cuts laser diode drive power in **$< 200\,\text{ns}$** to prevent friendly aircraft cockpit blinding or destructive resonator self-ablation.
 

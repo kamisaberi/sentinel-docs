@@ -1,5 +1,8 @@
 # Pillar 71: Cold-Atom Rydberg RF Quantum Electric Field Sentry (`aryo rydberg`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 71 defends **Rydberg-atom quantum radio-frequency (RF) electric-field receivers** that excite alkali vapor cells (Cesium-133 / Rubidium-87) to high principal quantum numbers ($n > 50$) to achieve self-calibrated, ultra-sensitive broadband RF sensing across $0\text{–}100\,\text{GHz}$ without metallic dipole antennas. By enforcing continuous **Electromagnetically Induced Transparency (EIT) and Autler-Townes splitting invariance**, it detects adversarial counter-laser detuning or vapor-cell thermal tampering in **$< 5\,\mu\text{s}$**, preserving sovereign electromagnetic spectrum intelligence.
 

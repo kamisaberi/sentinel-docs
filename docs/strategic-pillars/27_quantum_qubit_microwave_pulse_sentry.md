@@ -1,5 +1,8 @@
 # Pillar 27: Quantum Qubit Cryogenic Microwave Pulse Sentry (`aryo quantum-qubit`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 27 secures the physical control-plane of **superconducting quantum computing processors** (e.g., transmon qubits operating at $10\,\text{mK}$ inside dilution refrigerators). Arbitrary Waveform Generators (AWGs) synthesize calibrated sub-nanosecond microwave XY/Z drive pulses (4–8 GHz) to execute unitary quantum logic gates ($X_{\pi}, Y_{\pi/2}, \text{CZ}$). `aryo quantum-qubit` inspects high-speed SerDes digital pulse streams before digital-to-analog conversion, verifying that phase, amplitude, and pulse-width envelopes comply with Hamiltonian invariants. It eliminates stealthy adversarial pulse-injection attacks that corrupt surface-code quantum error correction or extract proprietary quantum algorithms.
 

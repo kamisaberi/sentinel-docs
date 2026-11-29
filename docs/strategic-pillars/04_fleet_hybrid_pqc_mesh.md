@@ -1,5 +1,8 @@
 # Pillar 04: Fleet-Wide Hybrid Post-Quantum Wire Mesh (`pqc-mesh`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 04 secures the entire command, telemetry, and control fabric linking edge appliances to `sentinel-nexus` hubs against "Harvest-Now-Decrypt-Later" quantum adversaries. It deprecates classical-only TLS, mandating a dual-layer hybrid protocol: **X25519 + ML-KEM-1024 (NIST FIPS 203)** for key encapsulation, combined with **Ed25519 + ML-DSA-65 (NIST FIPS 204)** for digital signature remote attestation.
 

@@ -1,5 +1,8 @@
 # Pillar 10: Hardware Quantum Key Distribution Optical Interface (ETSI GS QKD 014/004)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 10 bridges physical quantum physics directly into the Blackbox Sentinel network stack. In addition to mathematical Post-Quantum Cryptography algorithms (NIST FIPS 203 ML-KEM), `net-guard` implements the standardized **ETSI GS QKD 014 / 004 REST and gRPC interfaces**, directly ingesting photon-entangled cryptographic key streams from physical Quantum Key Distribution (QKD) fiber appliances (e.g., ID Quantique, Toshiba QKD). Keys are rotated in hardware registers every 10 seconds for inter-substation IEEE C37.118 synchrophasors and Layer-2 GOOSE streams, providing **unconditional information-theoretic physical security**.
 

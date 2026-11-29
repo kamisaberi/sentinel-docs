@@ -1,5 +1,8 @@
 # Pillar 75: High-Flux Spallation Neutron Target Cooling Sentry (`aryo spallation`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 75 protects multi-megawatt **high-flux neutron spallation research facilities** (such as the European Spallation Source / ESS in Lund and SNS Oak Ridge) where $2\,\text{GeV}$ proton linac pulses ($5\,\text{MW}$ average beam power) strike rotating liquid-mercury or helium-cooled tungsten target wheels. Synchronizing optical wheel-rotation encoders and coolant mass-flow transmitters with accelerator timing networks, it triggers fast magnetic beam-extraction kickers in **$< 500\,\text{ns}$** if target rotation slows or coolant flow drops, preventing instantaneous heavy-metal target vaporization.
 

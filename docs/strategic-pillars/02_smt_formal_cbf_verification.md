@@ -1,5 +1,8 @@
 # Pillar 02: SMT-Backed Formal CBF Verification (`aryo verify-proof`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 02 transitions cyber-physical defense from empirical heuristic testing into **mathematical certainty** by integrating Satisfiability Modulo Theories (SMT) formal theorem provers (Z3, dReal, Lean 4). Whenever a site blueprint (`.blueprint`) is generated, the pipeline extracts the plant's ordinary differential equations (ODEs) and Control Barrier Functions (CBFs), proving through mathematical induction that forward invariance holds across all reachable states:
 $$\forall x \in \mathcal{C}, \quad \sup_{u \in U} \left[ \dot{h}(x, u) + \alpha(h(x)) \right] \ge 0$$

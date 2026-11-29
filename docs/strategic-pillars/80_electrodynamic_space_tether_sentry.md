@@ -1,5 +1,8 @@
 # Pillar 80: Electrodynamic Space Tether Dynamics & Wave Sentry (`aryo space-tether`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 80 safeguards orbital **Electrodynamic Tethers (EDTs)**—20-kilometer conducting space cables generating propellantless orbital boost or de-orbit drag via geomagnetic Lorentz forces ($\mathbf{F} = I \mathbf{L} \times \mathbf{B}$). By continuously solving discretized **lumped-mass string vibration ODEs** against tether tension load cells and fluxgate magnetometers, it clamps hollow-cathode emitter current in **$< 2\,\text{ms}$** if adversarial current modulation excites destructive transverse skip-rope resonances.
 

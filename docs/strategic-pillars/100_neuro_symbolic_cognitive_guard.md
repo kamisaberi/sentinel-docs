@@ -1,5 +1,8 @@
 # Pillar 100: Unified Neuro-Symbolic Cognitive Safety & Invariant Constitutional Guard (`aryo cognitive-guard`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 100 represents the apex architectural synthesis of the entire Aryorithm ecosystem: a **Unified Neuro-Symbolic Constitutional Guard** arbitrating autonomous actions across all 100 strategic pillars. Combining real-time neural inference (`xinfer-essential` / AI TRiSM) with formal **First-Order and Deontic Modal Logic verification** (Lean 4 / Z3), it guarantees that no autonomous sub-microsecond defensive action can ever cascade into conflicting multi-domain hazards, violate human-rights mandates, or lock authorized human operators out of dual-custody physical overrides.
 

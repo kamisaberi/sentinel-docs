@@ -1,5 +1,8 @@
 # Pillar 18: Bio-Digital DNA Synthesis & Sequencing Sentry (`aryo biosec`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 18 establishes a deterministic, line-rate biosecurity firewall for **automated gene synthesis foundries and DNA/RNA printing equipment**. Connecting directly to the digital control interfaces of commercial oligonucleotide synthesizers and next-generation sequencing platforms, it screens incoming digital FASTA/FASTQ sequence orders in real time. It detects and intercepts regulated biological pathogens (e.g., Ebola, Marburg, Smallpox, or engineered chimeric toxins) that adversaries attempt to mask via split-oligo synthesis, codon permutation, or sequence obfuscation.
 

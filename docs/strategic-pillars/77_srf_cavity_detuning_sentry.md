@@ -1,5 +1,8 @@
 # Pillar 77: Superconducting RF (SRF) Cavity Lorentz Detuning Sentry (`aryo srf-cavity`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 77 defends bulk-niobium **Superconducting Radio-Frequency (SRF) accelerating cavities** operating in $2\,\text{K}$ liquid-helium cryomodules (e.g., European XFEL, CERN HL-LHC, LCLS-II) at accelerating gradients exceeding $30\,\text{MV/m}$. Modeling **electromechanical Lorentz-force radiation pressure detuning** and helium-bath microphonics in real time, it clamps fast piezoelectric tuner DAC voltages in **$< 5\,\mu\text{s}$** to prevent destructive klystron RF power reflections and superconducting cavity quenches.
 

@@ -1,5 +1,8 @@
 # Pillar 84: Megawatt Electric Marine Hydrofoil Active Flap Sentry (`aryo hydrofoil`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 84 secures high-speed **zero-emission electric passenger hydrofoils** (e.g., Candela P-12, Artemis eFoiler) that lift carbon-composite hulls clear of ocean waves on submerged active-flap hydrofoils at 30+ knots. Coupling real-time **6-DOF hydrodynamic lift/cavitation equations** with ultrasonic bow wave-height radar, it enforces ride-height and roll-stability barriers, commanding controlled hull touchdowns in **$< 15\,\text{ms}$** if adversarial flap commands threaten wing stall or high-speed wave broaching.
 

@@ -1,5 +1,8 @@
 # Pillar 49: Inter-Satellite Optical Mesh (ISLM) Autonomous Space Routing Sentry (`aryo islm-mesh`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 49 secures proliferated **Low Earth Orbit (LEO) satellite mega-constellations** that route multi-terabit commercial and defense traffic directly across space via thousands of dynamic optical laser Inter-Satellite Links (ISLs). By embedding zero-copy topology verification and **NIST FIPS 204 (`ML-DSA-65`) post-quantum cryptographic route attestation** directly into orbital packet processors, it prevents space-BGP route hijacking, impossible line-of-sight advertisements, and orbital data blackholing.
 

@@ -1,5 +1,8 @@
 # Pillar 34: Sovereign Biometric Border E-Gate & Document Enclave Sentry (`aryo egate`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 34 secures national immigration checkpoints, automated border control kiosks (e-Gates), and sovereign diplomatic passport enclaves operating under **ICAO Doc 9303 and European Entry/Exit System (EES)** mandates. Ingesting synchronous multi-spectral imagery (4K RGB, Near-Infrared NIR, Short-Wave Infrared SWIR, and 3D structural-light depth arrays), it executes real-time Presentation Attack Detection (PAD). The engine neutralizes generative AI facial morphing, hyper-realistic 3D silicone mask impersonations, and cloned RFID electronic chips while processing biometric telemetry exclusively inside **volatile zero-retention RAM (`VIS1`, 0 bytes to disk)**.
 

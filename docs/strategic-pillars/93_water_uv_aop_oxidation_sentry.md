@@ -1,5 +1,8 @@
 # Pillar 93: Municipal Drinking Water UV Photolytic Advanced Oxidation Sentry (`aryo uv-aop`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 93 protects municipal drinking-water **Ultraviolet Photolytic Advanced Oxidation Process (UV-AOP)** reactors combining high-intensity $254\,\text{nm}$ UV-C lamps with hydrogen peroxide ($\text{H}_2\text{O}_2$) dosing to destroy recalcitrant micro-pollutants, pesticides, and PFAS compounds. Modeling **UV fluence ($H_{\text{UV}}$) and hydroxyl radical ($\cdot\text{OH}$) photolysis kinetics** in real time, it enforces an immutable stoichiometric interlock between UV irradiance and peroxide pumps, cutting chemical dosing in **$< 50\,\text{ms}$** if lamp ballasts dim or water transmittance drops.
 

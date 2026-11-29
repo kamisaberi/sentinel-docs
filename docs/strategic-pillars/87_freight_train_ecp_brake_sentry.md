@@ -1,5 +1,8 @@
 # Pillar 87: Freight Train Electronically Controlled Pneumatic (ECP) Brake Sentry (`aryo ecp-train`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 87 defends heavy **bulk mineral and chemical freight trains** exceeding 3 kilometers in length and $20{,}000\,\text{tons}$ operating **Electronically Controlled Pneumatic (ECP)** trainline braking buses. Modeling distributed longitudinal pneumatic pipe propagation and coupler draft/buff forces across 180+ railcars in real time, it intercepts malicious brake-inhibit frames or asymmetric car braking commands, triggering uniform emergency full-service propagation in **$< 50\,\text{ms}$** to prevent coupler knuckle fractures and kinetic derailments.
 

@@ -1,5 +1,8 @@
 # Pillar 16: Actuarial Cyber-Insurance Risk Pricing Engine (`aryo insurance`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 16 constructs the economic and commercial bridge between real-time cyber-physical telecontrol defense and **global insurance syndicates** (Lloyd's of London, Munich Re, Swiss Re). Rather than relying on subjective annual compliance questionnaires, `aryo insurance` continuously calculates deterministic **Probable Maximum Loss (PML)** and **Operational Value-at-Risk (OpVaR)** metrics directly from running kernel drivers, eBPF drop ratios, and physical barrier proximity ($\min_t h(x(t))$). It emits cryptographically signed PKCS#7 underwriting certificates (`.p7b`) that allow operators to secure substantial premium discounts ($30\%\text{–}50\%$).
 

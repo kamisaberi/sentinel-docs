@@ -1,5 +1,8 @@
 # Pillar 45: Sovereign Cryptographic Data Sharding & Anti-Subpoena Vault (`aryo sovereign-vault`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 45 delivers **information-theoretic data sovereignty** for classified national security records, sovereign blueprints, and sensitive corporate intellectual property hosted across distributed multi-cloud or federated edge environments. Utilizing **Shamir's Secret Sharing (SSS)** over finite Galois fields $GF(2^8)$ combined with threshold Ed25519/ML-DSA authorization, `aryo sovereign-vault` splits encrypted datasets and master keys into $n$ mathematically unreadable shards distributed across distinct sovereign legal jurisdictions (e.g., Netherlands, Switzerland, Iceland, Sweden, Germany). Neither a single rogue cloud hyperscaler nor a foreign extraterritorial judicial subpoena (e.g., US CLOUD Act) can reconstruct a single bit of plaintext without achieving an authenticated $(k, n)$ sovereign quorum.
 

@@ -1,5 +1,8 @@
 # Pillar 17: Extreme Ultraviolet (EUV) Semiconductor Lithography Sentry (`aryo fab`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 17 safeguards the pinnacle of human advanced manufacturing: **High-Numerical-Aperture Extreme Ultraviolet (High-NA EUV) lithography systems** (such as ASML Twinscan EXE). Operating in deep vacuum ($10^{-7}\,\text{mbar}$), twin reticle and wafer stages accelerate at $10\,\text{g}$ with sub-nanometer laser interferometer precision ($< 0.5\,\text{nm}$ positioning tolerance). Cyber-physical sabotage targeting laser droplet plasma generators, vacuum gate valves, or stage positioning drives risks multi-million-euro optics reticle shattering and months of semiconductor fab downtime.
 

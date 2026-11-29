@@ -1,5 +1,8 @@
 # Pillar 79: Cislunar Lagrange Point (L1/L2) Halo Orbit Sentry (`aryo lagrange-nav`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 79 secures space stations and deep-space relay satellites (e.g., NASA Lunar Gateway) operating in **Near-Rectilinear Halo Orbits (NRHO)** around Earth-Moon Lagrange points ($L_1, L_2$). Because halo orbits lie near dynamically unstable three-body manifolds, tiny thrust errors can eject a station from cislunar space. Evaluating the **Circular Restricted Three-Body Problem (CR3BP)** equations of motion in real time, it vetoes anomalous station-keeping burns exceeding manifold boundaries in **$< 15\,\text{ms}$**.
 

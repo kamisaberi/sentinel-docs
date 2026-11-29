@@ -1,5 +1,8 @@
 # Pillar 98: High-Density HPC Exascale Direct-to-Chip Liquid Cooling Sentry (`aryo d2c-cooling`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 98 defends multi-megawatt **Exascale AI Supercomputing Clusters** operating high-density ($120+\,\text{kW/rack}$) Direct-to-Chip (D2C) warm-water liquid cooling loops. Evaluating **Navier-Stokes convective heat-transfer and Zuber Critical Heat Flux (CHF) boiling crisis equations** across Coolant Distribution Units (CDUs) and GPU cold plates in real time, it dynamically throttles accelerator clocks and trips rack power rails in **$< 2\,\text{ms}$** upon pump cavitation, micro-channel blockage, or optical leak detection.
 

@@ -1,5 +1,8 @@
 # Pillar 47: Low-Pressure Hyperloop Pneumatic Aerodynamics Sentry (`aryo hyperloop`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 47 governs ultra-high-speed **Hyperloop vacuum-tube ground transport systems** propelling magnetically levitated capsules at speeds exceeding $1{,}000\,\text{km/h}$ inside partially evacuated steel guideways ($100\,\text{Pa}$ / $0.001\,\text{atm}$). It models real-time compressible Fanno/Rayleigh tube aerodynamics and enforces the **Kantrowitz choking boundary**, preventing adversarial vacuum-valve venting or propulsion overspeed commands from triggering choked supersonic shock waves inside the tube.
 

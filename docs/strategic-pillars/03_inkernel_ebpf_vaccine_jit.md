@@ -1,5 +1,8 @@
 # Pillar 03: In-Kernel eBPF Vaccine Bytecode JIT (`aryo vaccine-jit`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 03 advances the autonomous honeynet immunization loop from userspace script execution into **direct in-kernel eBPF bytecode compilation and JIT loading**. When a novel zero-day exploit is harvested by `mock_plc`, the engine does not merely synthesize an interpreted Tier C LuaJIT rule; it emits raw eBPF assembly instructions (`struct bpf_insn`), verifies them via the in-kernel BPF verifier, and performs an atomic BPF tail-call table swap in **$< 0.84\,\mu\text{s}$**, establishing instant hardware-level immunization with zero userspace context switching.
 

@@ -1,5 +1,8 @@
 # Pillar 94: High-Throughput Robotic Cell Culture Automated Incubator Sentry (`aryo cell-screening`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 94 protects pharmaceutical **high-throughput robotic cell-culture screening vaults** incubating thousands of assay microplates under tightly regulated hypoxic or normoxic gas atmospheres ($5\%\,\text{CO}_2$, $5\%\,\text{O}_2$, $37.0^\circ\text{C}$). Coupling **multi-gas Fickian diffusion and thermal mass ODEs** with robotic plate-handler gantry interlocks, it ensures environmental tolerances within $\pm 0.1^\circ\text{C}$ and $\pm 0.1\%\,\text{CO}_2$, sealing unforgeable cryptographic compliance attestations in `CasStore` to prevent silent corruption of multi-million-euro oncology drug discovery campaigns.
 

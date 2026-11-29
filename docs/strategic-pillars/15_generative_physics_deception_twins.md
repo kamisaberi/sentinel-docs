@@ -1,5 +1,8 @@
 # Pillar 15: Generative Physics-Compliant Deception Twins (`aryo deceptive-mesh`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 15 transforms deception from static honeypots into **active, closed-loop physical counter-intelligence labyrinths**. Advanced Persistent Threats (APTs such as Sandworm, Volt Typhoon, and Dragonfly) immediately fingerprint dumb software honeypots because static register responses violate physical laws. `aryo deceptive-mesh` executes continuous, high-fidelity **RK4 ordinary differential equations** simulating exact thermal lag, fluid momentum, and electrical reactance in real time, trapping adversaries in a convincing industrial simulation while silently harvesting their zero-day weapons to feed `sentinel-artifact synthesize-vaccine`.
 

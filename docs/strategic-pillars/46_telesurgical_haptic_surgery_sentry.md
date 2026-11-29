@@ -1,5 +1,8 @@
 # Pillar 46: Telesurgical Bilateral Haptics & Tissue Puncture Sentry (`aryo haptic-surgery`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 46 secures long-distance **5G/TSN robotic telesurgery** linking specialist surgeons with remote operating rooms across continents or tactical military field hospitals. Operating at $1{,}000\,\text{Hz}$ bilateral haptic feedback rates, it enforces **Time-Domain Passivity Control (TDPA)** and continuous tissue-puncture Control Barrier Functions (CBFs), preventing network latency spikes, packet jitter, or malicious telecontrol injections from inducing destructive robotic arm oscillations or lethal vascular perforations.
 

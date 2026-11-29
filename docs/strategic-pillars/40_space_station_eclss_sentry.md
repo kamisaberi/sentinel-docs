@@ -1,5 +1,8 @@
 # Pillar 40: Space Station Life-Support (ECLSS) Atmospheric Sentry (`aryo eclss`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 40 safeguards astronaut habitats, orbital outposts, and commercial space stations (e.g., Axiom Station, Starlab, Orbital Reef) by providing autonomous physical protection for **Environmental Control and Life Support Systems (ECLSS)**. Regulating total atmospheric cabin pressure ($101.3\,\text{kPa}$), oxygen replenishment, and carbon dioxide scrubbers, the scenario defends against adversarial cyber manipulation of overboard vacuum dump valves, volatile trace contaminant heaters, or catalytic $CO_2$ reduction reactors that would induce rapid cabin decompression, hypoxia ($pO_2 < 16\,\text{kPa}$), or toxic hypercapnia ($pCO_2 > 0.5\,\text{kPa}$).
 

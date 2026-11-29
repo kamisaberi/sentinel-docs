@@ -1,5 +1,8 @@
 # Pillar 88: Subsea Hydrothermal Vent Mineral Robotic Sampler Sentry (`aryo vent-sampler`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 88 protects autonomous deep-submersible **7-DOF robotic manipulators** sampling polymetallic sulfide chimneys directly from active deep-sea hydrothermal vents ("black smokers") where superheated mineral plumes erupt at $400^\circ\text{C}$ under $300\,\text{bar}$ hydrostatic pressure. Coupling **Jacobian manipulator kinematics** with turbulent buoyant thermal-plume boundary-layer ODEs, it clamps joint velocities in **$< 5\,\text{ms}$** whenever an adversarial or erroneous motion command directs titanium links past $450^\circ\text{C}$ thermal tolerances.
 

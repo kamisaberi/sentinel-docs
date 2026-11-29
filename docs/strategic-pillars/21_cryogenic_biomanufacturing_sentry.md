@@ -1,5 +1,8 @@
 # Pillar 21: Cold-Chain Cryogenic & mRNA Biomanufacturing Sentry (`aryo cryo`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 21 enforces predictive thermodynamic physical safety across **deep-cryogenic biopharmaceutical manufacturing and mRNA vaccine storage vaults** (operating between $-80^\circ\text{C}$ and $-196^\circ\text{C}$). Rather than relying on simple static threshold alarms that trigger only after temperature excursions have already occurred, `aryo cryo` couples industrial refrigeration PLC telemetry with continuous **thermodynamic phase-change ODEs**. It detects covert micro-heating attacks, refrigerant bleed tampering, and thermal-inertia drift **hours before irreversible biological batch degradation (protein denaturation)** can occur.
 

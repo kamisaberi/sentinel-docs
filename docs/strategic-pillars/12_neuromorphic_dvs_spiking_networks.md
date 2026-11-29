@@ -1,5 +1,8 @@
 # Pillar 12: Neuromorphic DVS Ingress & Spiking Neural Networks (`aryo neuromorphic`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 12 introduces **asynchronous neuromorphic sensor processing** into Blackbox Sentinel. Moving beyond frame-based video cameras that impose a severe $5\text{–}16\text{ ms}$ latency bottleneck and consume gigabytes of bandwidth, the system ingests asynchronous address-event representation (AER) streams from Dynamic Vision Sensors (DVS, e.g., Prophesee Metavision, SynSense, Intel Loihi 2). Paired with an on-chip **Spiking Neural Network (SNN)** engine executing Leaky Integrate-and-Fire (LIF) neuron models, it achieves microsecond-level detection of electrical arc-flashes, laser counter-attacks, and hypersonic projectile trajectories at $< 10\,\text{mW}$ of power.
 

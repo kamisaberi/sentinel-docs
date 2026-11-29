@@ -1,5 +1,8 @@
 # Pillar 19: Inter-Constellation Optical Lasercom Sentry (`aryo lasercom`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 19 establishes a physical-layer and protocol-layer defense gate for **Free-Space Optical Communications (FSOC / Lasercom)** operating across Low Earth Orbit (LEO) constellations and deep-space relays. Delivering line rates from 10 Gbps to 100 Gbps, space laser communication relies on sub-microradian pointing accuracy using Fast Steering Mirrors (FSM). The scenario protects optical transceivers against ground-based anti-satellite (ASAT) blinding lasers, optical tracking desynchronization, and pointing-vector manipulation that damages delicate single-photon sensors.
 

@@ -1,5 +1,8 @@
 # Pillar 01: SmartNIC & DPU eBPF Hardware Offload (`XDP_FLAGS_HW_MODE`)
 
+!!! info "Roadmap Status: Planned Future Capability `[PLANNED]`"
+    This architectural pillar specifies a **planned future R&D capability** scheduled for subsequent implementation phases of the **Aryorithm / Blackbox Sentinel** ecosystem. For currently deployed and empirically verified production capabilities, refer to **Sections 2–5**.
+
 ## 1. Architectural Identity & Executive Overview
 Pillar 01 establishes hardware-speed packet interception at the physical network interface layer (PHY/MAC) by offloading compiled eBPF bytecode (`xdp_drop.o`) directly into Data Processing Unit (DPU) and SmartNIC silicon (e.g., NVIDIA BlueField-3, AMD Pensando, Intel IPU). Rather than waiting for frames to traverse the PCIe bus and trigger host CPU interrupts, malicious packets are evaluated and dropped inside the network controller ASIC in **sub-nanosecond wire speed (sub-100 picoseconds)**.
 

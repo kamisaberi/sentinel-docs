@@ -1,0 +1,1406 @@
+site_name: Aryorithm / Blackbox Sentinel — Master Ecosystem Documentation
+site_url: https://docs.aryorithm.com
+site_description: Unified Engineering, Architecture, Operations, and Investor Documentation across all 14 Repositories.
+site_author: Kamran Saberifard (Aryorithm Technologies B.V.)
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: cyan
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+  features:
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/accordion.js
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+
+nav:
+  - Home & Master Map: index.md
+  - 1. Executive & Fundraising:
+      - Vision & Competitive Moat: 01-executive-and-fundraising/01-executive-summary-and-moat.md
+      - Verified Benchmarks & DOI: 01-executive-and-fundraising/02-verified-benchmarks-and-doi.md
+      - 50-Product Portfolio Matrix: 01-executive-and-fundraising/03-portfolio-50-products.md
+      - Commercialization & Next Steps: 01-executive-and-fundraising/04-commercialization-and-next-steps.md
+  - 2. System Architecture:
+      - 5-Tier Dependency DAG (14 Repos): 02-architecture/01-five-tier-dependency-dag.md
+      - Sovereign Sentinel Filesystem (SSFS): 02-architecture/02-ssfs-storage-architecture.md
+      - Data Plane (eBPF/XDP & xInfer): 02-architecture/03-data-plane-ebpf-and-xinfer.md
+      - Multi-Bus Ingress & ModelRouter: 02-architecture/04-multi-bus-ingress-and-router.md
+      - Control Plane (Nexus, Forge, Lab): 02-architecture/05-control-plane-c2-and-forge.md
+  - 3. Developer & SDK:
+      - Master Build Order & Linkage: 03-developer-and-sdk/01-master-build-and-linkage-dag.md
+      - Cartridge & 3-Tier Plugin SDK: 03-developer-and-sdk/02-cartridge-and-plugin-sdk.md
+      - Binary Formats (.spkg/.slab/.aryopack): 03-developer-and-sdk/03-binary-formats-specification.md
+  - 4. Domain Cartridges:
+      - Overview & 50/50 Coverage: 04-domain-cartridges/00-cartridges-overview.md
+      - "Cartridge #1: ics-guard": 04-domain-cartridges/01-ics-guard.md
+      - "Cartridge #2: ccsds-guard": 04-domain-cartridges/02-ccsds-guard.md
+      - "Cartridge #3: net-guard": 04-domain-cartridges/03-net-guard.md
+      - "Cartridge #4: motion-guard": 04-domain-cartridges/04-motion-guard.md
+      - "Cartridge #5: vision-guard": 04-domain-cartridges/05-vision-guard.md
+  - 5. Operations & Scenarios:
+      - Master Guides & Architecture:
+          - "Master Installation Guide": "05-operations-and-cli/00-master-installation-guide.md"
+          - "Master CLI Architecture & Matrix": "05-operations-and-cli/01-cli-reference.md"
+          - "50-Recipe Scenario Catalog": "05-operations-and-cli/02-50-scenario-catalog.md"
+      - "Command Manuals (129 Commands)":
+          - "Cartridge #1: ics-guard (aryo-ics)":
+              - "aryo ics bench": "05-operations-and-cli/commands/cartridges/aryo-ics/01-bench.md"
+              - "aryo ics verify-modbus": "05-operations-and-cli/commands/cartridges/aryo-ics/02-verify-modbus.md"
+              - "aryo ics verify-s7": "05-operations-and-cli/commands/cartridges/aryo-ics/03-verify-s7.md"
+              - "aryo ics verify-iec104": "05-operations-and-cli/commands/cartridges/aryo-ics/04-verify-iec104.md"
+              - "aryo ics verify-cbf": "05-operations-and-cli/commands/cartridges/aryo-ics/05-verify-cbf.md"
+              - "aryo ics airgap-status": "05-operations-and-cli/commands/cartridges/aryo-ics/06-airgap-status.md"
+              - "aryo-ics --plugin-desc": "05-operations-and-cli/commands/cartridges/aryo-ics/07-plugin-desc.md"
+              - "aryo ics grid-status": "05-operations-and-cli/commands/cartridges/aryo-ics/08-grid-status.md"
+              - "aryo ics grid-up": "05-operations-and-cli/commands/cartridges/aryo-ics/09-grid-up.md"
+              - "aryo ics grid-down": "05-operations-and-cli/commands/cartridges/aryo-ics/10-grid-down.md"
+          - "Cartridge #2: ccsds-guard (aryo-aerospace)":
+              - "aryo aerospace bench": "05-operations-and-cli/commands/cartridges/aryo-aerospace/01-bench.md"
+              - "aryo aerospace verify-stanag": "05-operations-and-cli/commands/cartridges/aryo-aerospace/02-verify-stanag.md"
+              - "aryo aerospace verify-ccsds": "05-operations-and-cli/commands/cartridges/aryo-aerospace/03-verify-ccsds.md"
+              - "aryo aerospace airgap-status": "05-operations-and-cli/commands/cartridges/aryo-aerospace/04-airgap-status.md"
+              - "aryo-aerospace --plugin-desc": "05-operations-and-cli/commands/cartridges/aryo-aerospace/05-plugin-desc.md"
+              - "aryo aerospace sim-swarm-status": "05-operations-and-cli/commands/cartridges/aryo-aerospace/06-sim-swarm-status.md"
+              - "aryo aerospace sim-swarm": "05-operations-and-cli/commands/cartridges/aryo-aerospace/07-sim-swarm.md"
+              - "aryo aerospace sim-swarm-down": "05-operations-and-cli/commands/cartridges/aryo-aerospace/08-sim-swarm-down.md"
+          - "Cartridge #3: net-guard (aryo-net)":
+              - "aryo net bench": "05-operations-and-cli/commands/cartridges/aryo-net/01-bench.md"
+              - "aryo net verify-gtpu": "05-operations-and-cli/commands/cartridges/aryo-net/02-verify-gtpu.md"
+              - "aryo net verify-goose": "05-operations-and-cli/commands/cartridges/aryo-net/03-verify-goose.md"
+              - "aryo net verify-itch": "05-operations-and-cli/commands/cartridges/aryo-net/04-verify-itch.md"
+              - "aryo net verify-oran": "05-operations-and-cli/commands/cartridges/aryo-net/05-verify-oran.md"
+              - "aryo net verify-pqc": "05-operations-and-cli/commands/cartridges/aryo-net/06-verify-pqc.md"
+              - "aryo net airgap-status": "05-operations-and-cli/commands/cartridges/aryo-net/07-airgap-status.md"
+              - "aryo-net --plugin-desc": "05-operations-and-cli/commands/cartridges/aryo-net/08-plugin-desc.md"
+              - "aryo net telco-status": "05-operations-and-cli/commands/cartridges/aryo-net/09-telco-status.md"
+              - "aryo net telco-up": "05-operations-and-cli/commands/cartridges/aryo-net/10-telco-up.md"
+              - "aryo net telco-down": "05-operations-and-cli/commands/cartridges/aryo-net/11-telco-down.md"
+          - "Cartridge #4: motion-guard (aryo-motion)":
+              - "aryo motion bench": "05-operations-and-cli/commands/cartridges/aryo-motion/01-bench.md"
+              - "aryo motion verify-ethercat": "05-operations-and-cli/commands/cartridges/aryo-motion/02-verify-ethercat.md"
+              - "aryo motion verify-can": "05-operations-and-cli/commands/cartridges/aryo-motion/03-verify-can.md"
+              - "aryo motion verify-shm": "05-operations-and-cli/commands/cartridges/aryo-motion/04-verify-shm.md"
+              - "aryo motion verify-cbf": "05-operations-and-cli/commands/cartridges/aryo-motion/05-verify-cbf.md"
+              - "aryo motion airgap-status": "05-operations-and-cli/commands/cartridges/aryo-motion/06-airgap-status.md"
+              - "aryo-motion --plugin-desc": "05-operations-and-cli/commands/cartridges/aryo-motion/07-plugin-desc.md"
+              - "aryo motion cobot-status": "05-operations-and-cli/commands/cartridges/aryo-motion/08-cobot-status.md"
+              - "aryo motion cobot-up": "05-operations-and-cli/commands/cartridges/aryo-motion/09-cobot-up.md"
+              - "aryo motion cobot-down": "05-operations-and-cli/commands/cartridges/aryo-motion/10-cobot-down.md"
+          - "Cartridge #5: vision-guard (aryo-vision)":
+              - "aryo vision bench": "05-operations-and-cli/commands/cartridges/aryo-vision/01-bench.md"
+              - "aryo vision verify-shm": "05-operations-and-cli/commands/cartridges/aryo-vision/02-verify-shm.md"
+              - "aryo vision verify-rtsp": "05-operations-and-cli/commands/cartridges/aryo-vision/03-verify-rtsp.md"
+              - "aryo vision verify-gige": "05-operations-and-cli/commands/cartridges/aryo-vision/04-verify-gige.md"
+              - "aryo vision airgap-status": "05-operations-and-cli/commands/cartridges/aryo-vision/05-airgap-status.md"
+              - "aryo-vision --plugin-desc": "05-operations-and-cli/commands/cartridges/aryo-vision/06-plugin-desc.md"
+              - "aryo vision vision-status": "05-operations-and-cli/commands/cartridges/aryo-vision/07-vision-status.md"
+              - "aryo vision vision-up": "05-operations-and-cli/commands/cartridges/aryo-vision/08-vision-up.md"
+              - "aryo vision vision-down": "05-operations-and-cli/commands/cartridges/aryo-vision/09-vision-down.md"
+          - "Sentinel Artifact SDK (sentinel-artifact)":
+              - "sentinel-artifact keygen": "05-operations-and-cli/commands/sentinel-artifact/01-keygen.md"
+              - "sentinel-artifact new (lua)": "05-operations-and-cli/commands/sentinel-artifact/02-new-lua.md"
+              - "sentinel-artifact new (cpp)": "05-operations-and-cli/commands/sentinel-artifact/03-new-cpp.md"
+              - "sentinel-artifact new (rust)": "05-operations-and-cli/commands/sentinel-artifact/04-new-rust.md"
+              - "sentinel-artifact pack": "05-operations-and-cli/commands/sentinel-artifact/05-pack.md"
+              - "sentinel-artifact pack-raw": "05-operations-and-cli/commands/sentinel-artifact/06-pack-raw.md"
+              - "sentinel-artifact inspect": "05-operations-and-cli/commands/sentinel-artifact/07-inspect.md"
+              - "sentinel-artifact verify": "05-operations-and-cli/commands/sentinel-artifact/08-verify.md"
+              - "sentinel-artifact extract-source": "05-operations-and-cli/commands/sentinel-artifact/09-extract-source.md"
+              - "sentinel-artifact test": "05-operations-and-cli/commands/sentinel-artifact/10-test-preflight.md"
+              - "sentinel-artifact slab convert": "05-operations-and-cli/commands/sentinel-artifact/11-slab-convert.md"
+              - "sentinel-artifact slab verify": "05-operations-and-cli/commands/sentinel-artifact/12-slab-verify.md"
+              - "sentinel-artifact pcap pack": "05-operations-and-cli/commands/sentinel-artifact/13-pcap-pack.md"
+              - "sentinel-artifact synthesize-vaccine": "05-operations-and-cli/commands/sentinel-artifact/14-synthesize-vaccine.md"
+              - "sentinel-artifact publish": "05-operations-and-cli/commands/sentinel-artifact/15-publish.md"
+          - "Sentinel Matrix Cyber-Range (sentinel-matrix)":
+              - "scenario_engine.py load": "05-operations-and-cli/commands/sentinel-matrix/01-scenario-engine-load.md"
+              - "scenario_engine.py status": "05-operations-and-cli/commands/sentinel-matrix/02-scenario-engine-status.md"
+              - "scenario_engine.py down": "05-operations-and-cli/commands/sentinel-matrix/03-scenario-engine-down.md"
+              - "sensor_ctl.py list": "05-operations-and-cli/commands/sentinel-matrix/04-sensor-list.md"
+              - "sensor_ctl.py inspect": "05-operations-and-cli/commands/sentinel-matrix/05-sensor-inspect.md"
+              - "matrix_ctl.sh status": "05-operations-and-cli/commands/sentinel-matrix/06-matrix-ctl-status.md"
+              - "make -C sentinel-matrix scenario-status": "05-operations-and-cli/commands/sentinel-matrix/07-makefile-scenario-status.md"
+          - "Appliance Operator & Vault (sentinel-ctl)":
+              - "sentinel-ctl status": "05-operations-and-cli/commands/sentinel-ctl/01-status.md"
+              - "sentinel-ctl hardware status": "05-operations-and-cli/commands/sentinel-ctl/02-hardware-status.md"
+              - "sentinel-ctl license inspect": "05-operations-and-cli/commands/sentinel-ctl/03-license-inspect.md"
+              - "sentinel-ctl license apply": "05-operations-and-cli/commands/sentinel-ctl/04-license-apply.md"
+              - "sentinel-ctl 5g status": "05-operations-and-cli/commands/sentinel-ctl/05-5g-status.md"
+              - "sentinel-ctl 5g enable": "05-operations-and-cli/commands/sentinel-ctl/06-5g-enable.md"
+              - "sentinel-ctl sbom generate": "05-operations-and-cli/commands/sentinel-ctl/07-sbom-generate.md"
+              - "sentinel-ctl sbom enforce": "05-operations-and-cli/commands/sentinel-ctl/08-sbom-enforce.md"
+              - "sentinel-ctl sbom status": "05-operations-and-cli/commands/sentinel-ctl/09-sbom-status.md"
+              - "sentinel-ctl sbom test-drift": "05-operations-and-cli/commands/sentinel-ctl/10-sbom-test-drift.md"
+              - "sentinel-ctl trism status": "05-operations-and-cli/commands/sentinel-ctl/11-trism-status.md"
+              - "sentinel-ctl trism inspect (Safe)": "05-operations-and-cli/commands/sentinel-ctl/12-trism-inspect-safe.md"
+              - "sentinel-ctl trism inspect (Attack)": "05-operations-and-cli/commands/sentinel-ctl/13-trism-inspect-attack.md"
+              - "sentinel-ctl trism test-jailbreak": "05-operations-and-cli/commands/sentinel-ctl/14-trism-test-jailbreak.md"
+              - "sentinel-ctl trism policy": "05-operations-and-cli/commands/sentinel-ctl/15-trism-policy.md"
+              - "sentinel-ctl model pack": "05-operations-and-cli/commands/sentinel-ctl/16-model-pack.md"
+              - "sentinel-ctl model list": "05-operations-and-cli/commands/sentinel-ctl/17-model-list.md"
+              - "sentinel-ctl pcap pack": "05-operations-and-cli/commands/sentinel-ctl/18-pcap-pack.md"
+              - "sentinel-ctl pcap list": "05-operations-and-cli/commands/sentinel-ctl/19-pcap-list.md"
+              - "sentinel-ctl package list": "05-operations-and-cli/commands/sentinel-ctl/20-package-list.md"
+              - "sentinel-ctl dataset list": "05-operations-and-cli/commands/sentinel-ctl/21-dataset-list.md"
+              - "sentinel-ctl slab stream": "05-operations-and-cli/commands/sentinel-ctl/22-slab-stream.md"
+              - "sentinel-ctl cache list": "05-operations-and-cli/commands/sentinel-ctl/23-cache-list.md"
+              - "sentinel-ctl cache search": "05-operations-and-cli/commands/sentinel-ctl/24-cache-search.md"
+              - "sentinel-ctl cache export": "05-operations-and-cli/commands/sentinel-ctl/25-cache-export.md"
+              - "sentinel-ctl cache clean": "05-operations-and-cli/commands/sentinel-ctl/26-cache-clean.md"
+              - "sentinel-ctl cache import": "05-operations-and-cli/commands/sentinel-ctl/27-cache-import.md"
+              - "sentinel-ctl install": "05-operations-and-cli/commands/sentinel-ctl/28-install.md"
+              - "sentinel-ctl hub search": "05-operations-and-cli/commands/sentinel-ctl/29-hub-search.md"
+              - "sentinel-ctl hub info": "05-operations-and-cli/commands/sentinel-ctl/30-hub-info.md"
+              - "sentinel-ctl scenario new": "05-operations-and-cli/commands/sentinel-ctl/31-scenario-new.md"
+              - "sentinel-ctl scenario add": "05-operations-and-cli/commands/sentinel-ctl/32-scenario-add.md"
+              - "sentinel-ctl scenario pack": "05-operations-and-cli/commands/sentinel-ctl/33-scenario-pack.md"
+              - "sentinel-ctl scenario list": "05-operations-and-cli/commands/sentinel-ctl/34-scenario-list.md"
+              - "sentinel-ctl blueprint new": "05-operations-and-cli/commands/sentinel-ctl/35-blueprint-new.md"
+              - "sentinel-ctl blueprint add": "05-operations-and-cli/commands/sentinel-ctl/36-blueprint-add.md"
+              - "sentinel-ctl blueprint pack": "05-operations-and-cli/commands/sentinel-ctl/37-blueprint-pack.md"
+              - "sentinel-ctl blueprint inspect": "05-operations-and-cli/commands/sentinel-ctl/38-blueprint-inspect.md"
+              - "sentinel-ctl blueprint list": "05-operations-and-cli/commands/sentinel-ctl/39-blueprint-list.md"
+              - "sentinel-ctl blueprint from-scenario": "05-operations-and-cli/commands/sentinel-ctl/40-blueprint-from-scenario.md"
+              - "sentinel-ctl whoami": "05-operations-and-cli/commands/sentinel-ctl/41-whoami.md"
+              - "sentinel-ctl check": "05-operations-and-cli/commands/sentinel-ctl/42-check.md"
+          - "Master Umbrella CLI (aryo)":
+              - "aryo --version": "05-operations-and-cli/commands/aryo/01-version.md"
+              - "aryo --help": "05-operations-and-cli/commands/aryo/02-help.md"
+              - "aryo status": "05-operations-and-cli/commands/aryo/03-status.md"
+              - "aryo stack env": "05-operations-and-cli/commands/aryo/04-stack-env.md"
+              - "aryo scenario list-recipes": "05-operations-and-cli/commands/aryo/05-scenario-list-recipes.md"
+              - "aryo scenario up": "05-operations-and-cli/commands/aryo/06-scenario-up.md"
+              - "aryo scenario down": "05-operations-and-cli/commands/aryo/07-scenario-down.md"
+              - "aryo sensor list": "05-operations-and-cli/commands/aryo/08-sensor-list.md"
+              - "aryo lab --help": "05-operations-and-cli/commands/aryo/09-lab-help.md"
+              - "aryo space status": "05-operations-and-cli/commands/aryo/10-space-status.md"
+              - "aryo service status": "05-operations-and-cli/commands/aryo/11-service-status.md"
+              - "aryo matrix scenario status": "05-operations-and-cli/commands/aryo/12-matrix-scenario-status.md"
+          - "Complementary Diagnostics (sfs, nexus, forge)":
+              - "sfs status": "05-operations-and-cli/commands/complementary/01-sfs-status.md"
+              - "sfs resolve": "05-operations-and-cli/commands/complementary/02-sfs-resolve.md"
+              - "sfs cas-hash": "05-operations-and-cli/commands/complementary/03-sfs-cas-hash.md"
+              - "nexus-ctl report cmmc": "05-operations-and-cli/commands/complementary/04-nexus-ctl-report-cmmc.md"
+              - "forge-cli --help": "05-operations-and-cli/commands/complementary/05-forge-cli-help.md"
+      - "50 Turnkey Scenario Runbooks":
+          - "ICS, Energy & SCADA (01–11)":
+              - "01. Substation Busbar Trip": "05-operations-and-cli/scenarios/01_substation_busbar_trip.md"
+              - "02. Synchrophasor Grid Stability": "05-operations-and-cli/scenarios/02_synchrophasor_grid_stability.md"
+              - "03. BESS Thermal Runaway": "05-operations-and-cli/scenarios/03_bess_thermal_runaway.md"
+              - "04. Nuclear Control Rod Verifier": "05-operations-and-cli/scenarios/04_nuclear_control_rod_verifier.md"
+              - "05. Drinking Water Dosing Guard": "05-operations-and-cli/scenarios/05_drinking_water_dosing_guard.md"
+              - "06. HVAC Predictive Physics": "05-operations-and-cli/scenarios/06_hvac_predictive_physics.md"
+              - "07. Offshore BOP Hydraulic Sentinel": "05-operations-and-cli/scenarios/07_offshore_bop_hydraulic_sentinel.md"
+              - "08. Gas Pipeline Linebreak": "05-operations-and-cli/scenarios/08_gas_pipeline_linebreak.md"
+              - "09. Smart Factory Profinet Guard": "05-operations-and-cli/scenarios/09_smart_factory_profinet_guard.md"
+              - "10. Metallurgy Casting Breakout": "05-operations-and-cli/scenarios/10_metallurgy_casting_breakout.md"
+              - "11. PEM Electrolyzer H2 Crossover": "05-operations-and-cli/scenarios/11_pem_electrolyzer_h2_crossover.md"
+          - "Aerospace & Defense (12–20)":
+              - "12. C-UAS Drone Interceptor": "05-operations-and-cli/scenarios/12_cuas_drone_interceptor.md"
+              - "13. EW Tactical Waveform": "05-operations-and-cli/scenarios/13_ew_tactical_waveform.md"
+              - "14. LEO Satcom Downlink Guard": "05-operations-and-cli/scenarios/14_leo_satcom_downlink_guard.md"
+              - "15. Dismounted Soldier Multisensor": "05-operations-and-cli/scenarios/15_dismounted_soldier_multisensor.md"
+              - "16. NATO STANAG 4586 Filter": "05-operations-and-cli/scenarios/16_nato_stanag_4586_filter.md"
+              - "17. Maritime USV Navigation": "05-operations-and-cli/scenarios/17_maritime_usv_navigation.md"
+              - "18. Planetary Rover Slip Hazard": "05-operations-and-cli/scenarios/18_planetary_rover_slip_hazard.md"
+              - "19. Defense APS Radar Sentry": "05-operations-and-cli/scenarios/19_defense_aps_radar_sentry.md"
+              - "20. Subsea Wellhead Casing Monitor": "05-operations-and-cli/scenarios/20_subsea_wellhead_casing_monitor.md"
+          - "5G Core, Host & FinTech (21–27)":
+              - "21. 5G UPF Slicing Governor": "05-operations-and-cli/scenarios/21_5g_upf_slicing_governor.md"
+              - "22. O-RAN Near-RT RIC Governor": "05-operations-and-cli/scenarios/22_oran_near_rt_ric_governor.md"
+              - "23. Airgapped CWPP Host Integrity": "05-operations-and-cli/scenarios/23_airgapped_cwpp_host_integrity.md"
+              - "24. FinTech Pre-Trade Risk Firewall": "05-operations-and-cli/scenarios/24_fintech_pretrade_risk_firewall.md"
+              - "25. CME Orderbook Arbitrageur": "05-operations-and-cli/scenarios/25_cme_orderbook_arbitrageur.md"
+              - "26. PQC TLS Accelerator": "05-operations-and-cli/scenarios/26_pqc_tls_accelerator.md"
+              - "27. Satcom Cloud Downlink Filter": "05-operations-and-cli/scenarios/27_satcom_cloud_downlink_filter.md"
+          - "Robotics & Kinematics (28–35)":
+              - "28. Cobot ISO 13849 Governor": "05-operations-and-cli/scenarios/28_cobot_iso13849_governor.md"
+              - "29. AMR 3D Pallet Obstacle": "05-operations-and-cli/scenarios/29_amr_3d_pallet_obstacle.md"
+              - "30. Surgical Boundary Motion Clamp": "05-operations-and-cli/scenarios/30_surgical_boundary_motion_clamp.md"
+              - "31. Haul Truck Collision Preventer": "05-operations-and-cli/scenarios/31_haul_truck_collision_preventer.md"
+              - "32. Heavy Vehicle Brake Thermal": "05-operations-and-cli/scenarios/32_heavy_vehicle_brake_thermal.md"
+              - "33. Bridge Micro-Vibration Box": "05-operations-and-cli/scenarios/33_bridge_micro_vibration_box.md"
+              - "34. Mining CAN-FD Steering Governor": "05-operations-and-cli/scenarios/34_mining_canfd_steering_governor.md"
+              - "35. Maglev Gap Collapse Guard": "05-operations-and-cli/scenarios/35_maglev_gap_collapse_guard.md"
+          - "Edge Vision & Privacy (36–50)":
+              - "36. Airgapped Weapon Breach Guard": "05-operations-and-cli/scenarios/36_airgapped_weapon_breach_guard.md"
+              - "37. Conveyor Micro-Defect Sorter": "05-operations-and-cli/scenarios/37_conveyor_micro_defect_sorter.md"
+              - "38. HIPAA Patient Fall Eye": "05-operations-and-cli/scenarios/38_hipaa_patient_fall_eye.md"
+              - "39. Drone Insulator Fault Finder": "05-operations-and-cli/scenarios/39_drone_insulator_fault_finder.md"
+              - "40. Robotic Bin-Picking 3D": "05-operations-and-cli/scenarios/40_robotic_bin_picking_3d.md"
+              - "41. Construction PPE Compliance": "05-operations-and-cli/scenarios/41_construction_ppe_compliance.md"
+              - "42. In-Cabin DMS Drowsiness Gaze": "05-operations-and-cli/scenarios/42_incabin_dms_drowsiness_gaze.md"
+              - "43. Smart City Adaptive Traffic": "05-operations-and-cli/scenarios/43_smart_city_adaptive_traffic.md"
+              - "44. Retail Barcodeless Produce POS": "05-operations-and-cli/scenarios/44_retail_barcodeless_produce_pos.md"
+              - "45. Retail Grab-and-Go Kiosk": "05-operations-and-cli/scenarios/45_retail_grab_and_go_kiosk.md"
+              - "46. AgTech Precision Weed Sprayer": "05-operations-and-cli/scenarios/46_agtech_precision_weed_sprayer.md"
+              - "47. Livestock Fever Thermal Eye": "05-operations-and-cli/scenarios/47_livestock_fever_thermal_eye.md"
+              - "48. Recycling NIR Polymer Sorter": "05-operations-and-cli/scenarios/48_recycling_nir_polymer_sorter.md"
+              - "49. Wind Turbine Blade Crack": "05-operations-and-cli/scenarios/49_wind_turbine_blade_crack.md"
+              - "50. Subway Platform Crowd Eye": "05-operations-and-cli/scenarios/50_subway_platform_crowd_eye.md"
+  - 6. Compliance & Assurance:
+      - EU NIS2, IEC 62443, CMMC & TPM 2.0: 06-compliance-and-assurance/01-regulatory-and-hardware-assurance.md
+  - 7. Investor Live Demos:
+      - 5-Minute Digital Twin Playbooks: 07-investor-and-customer-demos/01-five-minute-demos.md
+  - 8. Component Docs (Consolidated):
+      - "Overview": "08-components/README.md"
+      - "Blackbox Essential":
+          - "Overview": "08-components/blackbox-essential/index.md"
+          - "Overview": "08-components/blackbox-essential/README.md"
+          - "Af Xdp Zero Copy":
+              - "Overview": "08-components/blackbox-essential/af-xdp-zero-copy/index.md"
+              - "10GbE Line-Rate Saturation: 1.25M+ Events per Second": "08-components/blackbox-essential/af-xdp-zero-copy/line-rate-saturation-10gbe.md"
+              - "Scaling Across Multi-Queue NICs via Receive Side Scaling (RSS)": "08-components/blackbox-essential/af-xdp-zero-copy/multi-core-rss-queues.md"
+              - "Coordinating Descriptor Exchanges: The 4 AF_XDP Rings": "08-components/blackbox-essential/af-xdp-zero-copy/rx-fill-rings.md"
+              - "UMEM Architecture & Memory Pool Allocation": "08-components/blackbox-essential/af-xdp-zero-copy/umem-architecture.md"
+              - "Zero-Copy DMA Transfers from NIC Directly to Inference Memory": "08-components/blackbox-essential/af-xdp-zero-copy/zero-copy-packet-transfer.md"
+          - "Api Reference":
+              - "Overview": "08-components/blackbox-essential/api-reference/index.md"
+              - "Core Data Structures & Configurations": "08-components/blackbox-essential/api-reference/data-structures.md"
+              - "Class `blackbox::BlackboxException` & Error Codes": "08-components/blackbox-essential/api-reference/error-codes.md"
+              - "Class `blackbox::EventRingBuffer`": "08-components/blackbox-essential/api-reference/event-ring-buffer.md"
+              - "Class `blackbox::HardwareIdentity`": "08-components/blackbox-essential/api-reference/hardware-identity.md"
+              - "Struct `blackbox::KernelTelemetry`": "08-components/blackbox-essential/api-reference/kernel-telemetry.md"
+              - "Class `blackbox::ModelConfig`": "08-components/blackbox-essential/api-reference/model-config.md"
+              - "Class `blackbox::XdpManager`": "08-components/blackbox-essential/api-reference/xdp-manager.md"
+          - "Architecture":
+              - "Overview": "08-components/blackbox-essential/architecture/index.md"
+              - "Decoupled Tier 2 Architecture & Execution Pipeline": "08-components/blackbox-essential/architecture/core-engine-design.md"
+              - "Data Plane vs. Control Plane Architecture": "08-components/blackbox-essential/architecture/data-plane-vs-control-plane.md"
+              - "Kernel-Userspace ABI Stability & Shared Data Layout": "08-components/blackbox-essential/architecture/kernel-userspace-abi.md"
+              - "The Physics of Sub-Microsecond Network Mitigation": "08-components/blackbox-essential/architecture/sub-microsecond-physics.md"
+              - "Zero-`sk_buff` Memory Allocation": "08-components/blackbox-essential/architecture/zero-skb-allocation.md"
+          - "Benchmarking":
+              - "Overview": "08-components/blackbox-essential/benchmarking/index.md"
+              - "CPU Cycle Profiling: Sub-120 Cycles per Packet Drop": "08-components/blackbox-essential/benchmarking/cpu-cycle-profiling.md"
+              - "Empirical Latency Distributions & Percentile Analysis": "08-components/blackbox-essential/benchmarking/latency-percentiles.md"
+              - "Memory Saturation Benchmarks: 1.25M+ EPS Ring Buffer Scaling": "08-components/blackbox-essential/benchmarking/memory-saturation-benchmarks.md"
+              - "Benchmarking Methodology & Hardware Testbed Standards": "08-components/blackbox-essential/benchmarking/methodology.md"
+              - "Comparative Analysis: eBPF/XDP vs. Linux Netfilter": "08-components/blackbox-essential/benchmarking/xdp-vs-iptables-nftables.md"
+              - "Comparative Analysis: Driver-Level XDP vs. Userspace NFQUEUE": "08-components/blackbox-essential/benchmarking/xdp-vs-suricata-nfqueue.md"
+          - "Compliance":
+              - "Overview": "08-components/blackbox-essential/compliance/index.md"
+              - "Cryptographic Tamper-Evident Audit Logging": "08-components/blackbox-essential/compliance/audit-log-tamper-evidence.md"
+              - "CMMC 2.0 & NIST SP 800-171 Compliance Mapping": "08-components/blackbox-essential/compliance/cmmc-level-2.md"
+              - "EU NIS 2 Directive: Article 21 Incident Handling & Risk Mitigation": "08-components/blackbox-essential/compliance/eu-nis2-compliance.md"
+              - "IEC 62443-3-3 Industrial Cyber-Physical Systems Certification": "08-components/blackbox-essential/compliance/iec-62443-industrial.md"
+          - "Ebpf Xdp Subsystem":
+              - "Overview": "08-components/blackbox-essential/ebpf-xdp-subsystem/index.md"
+              - "3GPP 5G/6G Standalone N3 GTP-U In-Kernel Slicing Guard": "08-components/blackbox-essential/ebpf-xdp-subsystem/3gpp-5g-gtp-u-slicing-guard.md"
+              - "BPF Map Management & Pinned Namespaces": "08-components/blackbox-essential/ebpf-xdp-subsystem/bpf-map-management.md"
+              - "BPF Verifier Guarantees & Memory Bounds Safety Proofs": "08-components/blackbox-essential/ebpf-xdp-subsystem/bpf-verifier-guarantees.md"
+              - "Compiling BPF Bytecode & Toolchain Pipeline": "08-components/blackbox-essential/ebpf-xdp-subsystem/compiling-bpf-bytecode.md"
+              - "Native Driver Mode vs. Generic SKB Mode": "08-components/blackbox-essential/ebpf-xdp-subsystem/driver-mode-vs-skb-mode.md"
+              - "Linux Kernel Lockdown Mode & Cryptographic Signing": "08-components/blackbox-essential/ebpf-xdp-subsystem/kernel-lockdown-and-signing.md"
+              - "Live-SBOM In-Kernel Memory Drift & $W\\oplus X$ Protection": "08-components/blackbox-essential/ebpf-xdp-subsystem/live-sbom-mprotect-wx.md"
+              - "Ephemeral Nanosecond TTL Expiration Engine": "08-components/blackbox-essential/ebpf-xdp-subsystem/ttl-ephemeral-expiry.md"
+              - "XDP Filter Architecture & Packet Lifecycle": "08-components/blackbox-essential/ebpf-xdp-subsystem/xdp-filter-architecture.md"
+          - "Getting Started":
+              - "Overview": "08-components/blackbox-essential/getting-started/index.md"
+              - "CMake Integration": "08-components/blackbox-essential/getting-started/cmake-integration.md"
+              - "Building & Installing `blackbox-essential`": "08-components/blackbox-essential/getting-started/installation.md"
+              - "Core Mission: Sub-Microsecond Active Defense": "08-components/blackbox-essential/getting-started/overview.md"
+              - "5-Minute Quickstart: In-Kernel Packet Drop Test": "08-components/blackbox-essential/getting-started/quickstart-drop-test.md"
+              - "System Requirements & Prerequisites": "08-components/blackbox-essential/getting-started/system-requirements.md"
+              - "Verifying Kernel Support: eBPF JIT, BTF & BPF Filesystem": "08-components/blackbox-essential/getting-started/verifying-kernel-support.md"
+          - "Hardware Identity Tpm":
+              - "Overview": "08-components/blackbox-essential/hardware-identity-tpm/index.md"
+              - "Anti-Cloning Defenses & Rogue Node Revocation": "08-components/blackbox-essential/hardware-identity-tpm/anti-cloning-protections.md"
+              - "Hardware Attestation Architecture: Why Software Identities Fail": "08-components/blackbox-essential/hardware-identity-tpm/attestation-architecture.md"
+              - "Attestation Identity Key (AIK) Signature Validation Protocol": "08-components/blackbox-essential/hardware-identity-tpm/quote-verification-flow.md"
+              - "Tier 1 Identity: Physical TPM 2.0 Interface (`/dev/tpmrm0`)": "08-components/blackbox-essential/hardware-identity-tpm/tier1-physical-tpm2.md"
+              - "Tier 2 Identity: Virtual TPM (vTPM / swtpm)": "08-components/blackbox-essential/hardware-identity-tpm/tier2-virtual-tpm.md"
+              - "Tier 3 Identity: DMI UUID & Machine-ID Fallback": "08-components/blackbox-essential/hardware-identity-tpm/tier3-dmi-fallback.md"
+              - "Generating Cryptographic Quotes over PCR 0 and PCR 4": "08-components/blackbox-essential/hardware-identity-tpm/tpm2-pcr-measurements.md"
+          - "Model Config":
+              - "Overview": "08-components/blackbox-essential/model-config/index.md"
+              - "Dynamic Tensor Binding: Decoupling C++ Engines from AI Models": "08-components/blackbox-essential/model-config/dynamic-tensor-binding.md"
+              - "Mapping Arbitrary Tensor Dimensions (32-dim, 42-dim, 80-dim)": "08-components/blackbox-essential/model-config/mapping-tensor-dimensions.md"
+              - "Declarative Model Configuration Schema (`model_config.yaml`)": "08-components/blackbox-essential/model-config/model-config-schema.md"
+              - "Mapping Model Probabilities to In-Kernel Drop Actions": "08-components/blackbox-essential/model-config/threshold-and-mitigation-rules.md"
+          - "Spmc Ring Buffer":
+              - "Overview": "08-components/blackbox-essential/spmc-ring-buffer/index.md"
+              - "Formalizing Atomic Memory Ordering (`acquire` & `release`)": "08-components/blackbox-essential/spmc-ring-buffer/atomic-memory-ordering.md"
+              - "Preventing False Sharing with Cache-Line Padding": "08-components/blackbox-essential/spmc-ring-buffer/cache-line-padding.md"
+              - "Lock-Free SPMC Architecture Overview": "08-components/blackbox-essential/spmc-ring-buffer/lock-free-architecture.md"
+              - "Multi-Consumer Scaling & Contention Arbitration": "08-components/blackbox-essential/spmc-ring-buffer/multi-consumer-scaling.md"
+              - "Saturation, Backpressure & Tail-Drop Mechanics": "08-components/blackbox-essential/spmc-ring-buffer/saturation-and-backpressure.md"
+              - "Zero-Mutex Producer: Non-Blocking Enqueue": "08-components/blackbox-essential/spmc-ring-buffer/zero-mutex-producer.md"
+          - "Troubleshooting":
+              - "Overview": "08-components/blackbox-essential/troubleshooting/index.md"
+              - "BPF Verifier Rejection Diagnostics & Remediation": "08-components/blackbox-essential/troubleshooting/bpf-verifier-rejection-guide.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/blackbox-essential/troubleshooting/faq.md"
+              - "Enterprise Support & Issue Reporting": "08-components/blackbox-essential/troubleshooting/support.md"
+              - "TPM 2.0 Permission & Device Fault Diagnostics": "08-components/blackbox-essential/troubleshooting/tpm-permission-and-device-errors.md"
+              - "VMware & Virtual Ethernet (`veth`) Edge Cases": "08-components/blackbox-essential/troubleshooting/vmware-veth-skb-issues.md"
+              - "XDP Driver Attachment Failures": "08-components/blackbox-essential/troubleshooting/xdp-attachment-failures.md"
+          - "Tutorials":
+              - "Overview": "08-components/blackbox-essential/tutorials/index.md"
+              - "Configuring eBPF/XDP on VMware `ens33` / `vmxnet3` Virtual Interfaces": "08-components/blackbox-essential/tutorials/attaching-xdp-to-vmware-vnic.md"
+              - "Building a Wire-Speed In-Kernel Firewall in 50 Lines of C++20": "08-components/blackbox-essential/tutorials/building-in-kernel-firewall.md"
+              - "Reading and Verifying Physical TPM 2.0 Silicon Quotes": "08-components/blackbox-essential/tutorials/extracting-tpm2-quotes.md"
+              - "Stress-Testing the SPMC Ring Buffer with 1M+ Packets/sec": "08-components/blackbox-essential/tutorials/high-rate-packet-blaster-testing.md"
+              - "Wiring In-Kernel XDP Packet Filtering Directly to xInfer Neural Scoring": "08-components/blackbox-essential/tutorials/wiring-xdp-to-xinfer.md"
+      - "Blackbox Sentinel":
+          - "Overview": "08-components/blackbox-sentinel/index.md"
+          - "Overview": "08-components/blackbox-sentinel/README.md"
+          - "Architecture":
+              - "Overview": "08-components/blackbox-sentinel/architecture/index.md"
+              - "Decoupled C++20 Appliance Engine Design & Orchestration": "08-components/blackbox-sentinel/architecture/appliance-architecture.md"
+              - "Dynamic Dissector Plugin Architecture & Symbol Isolation": "08-components/blackbox-sentinel/architecture/dynamic-plugin-loader.md"
+              - "Memory Safety Invariants & Zero Heap Fragmentation": "08-components/blackbox-sentinel/architecture/memory-safety-invariants.md"
+              - "Port Arbitration: Promiscuous Raw Sockets vs. Secondary VIPs": "08-components/blackbox-sentinel/architecture/port-arbitration-model.md"
+              - "In-Process Bindings to Tier 1 (`libxinfer`) & Tier 2 (`libblackbox`)": "08-components/blackbox-sentinel/architecture/under-the-hood-bindings.md"
+              - "The Unidirectional Processing Pipeline": "08-components/blackbox-sentinel/architecture/unidirectional-pipeline.md"
+          - "Compliance":
+              - "Overview": "08-components/blackbox-sentinel/compliance/index.md"
+              - "CMMC 2.0 Level 2 / NIST SP 800-171 Audit Readiness": "08-components/blackbox-sentinel/compliance/cmmc-2.0-level-2-audit.md"
+              - "EU NIS 2 Directive: Article 21 Compliance & $0.00 Cloud Egress": "08-components/blackbox-sentinel/compliance/eu-nis2-directive.md"
+              - "IEC 62443-3-3 Industrial Audit & Certification Guide": "08-components/blackbox-sentinel/compliance/iec-62443-industrial-audit.md"
+              - "Tamper-Evident PCAP Evidence Carving & Cryptographic Verification": "08-components/blackbox-sentinel/compliance/tamper-evident-evidence-logging.md"
+          - "Configuration Reference":
+              - "Overview": "08-components/blackbox-sentinel/configuration-reference/index.md"
+              - "Environment Variable Overrides": "08-components/blackbox-sentinel/configuration-reference/environment-variables.md"
+              - "Per-Module Tuning Parameters & Memory Budgets": "08-components/blackbox-sentinel/configuration-reference/module-tuning-parameters.md"
+              - "SCADA Physical Safety Thresholds & Invariant Rules": "08-components/blackbox-sentinel/configuration-reference/scada-safety-thresholds.md"
+              - "Exhaustive `sentinel.yaml` Configuration Specification": "08-components/blackbox-sentinel/configuration-reference/sentinel-yaml-specification.md"
+              - "Systemd Service Configuration & Real-Time Tuning": "08-components/blackbox-sentinel/configuration-reference/systemd-service-tuning.md"
+          - "Getting Started":
+              - "Overview": "08-components/blackbox-sentinel/getting-started/index.md"
+              - "Verifying Your First In-Kernel Threat Mitigation": "08-components/blackbox-sentinel/getting-started/first-threat-mitigation.md"
+              - "Hardware Sizing & Appliance Specifications": "08-components/blackbox-sentinel/getting-started/hardware-specifications.md"
+              - "Initial Configuration (`/etc/sentinel/sentinel.yaml`)": "08-components/blackbox-sentinel/getting-started/initial-configuration.md"
+              - "Installation & Deployment Guide": "08-components/blackbox-sentinel/getting-started/installation.md"
+              - "Autonomous Edge Active Defense & SIEM Appliance Introduction": "08-components/blackbox-sentinel/getting-started/overview.md"
+              - "14-Day Zero-Risk Passive SPAN Evaluation (`STAGE_SHADOW_MODE`)": "08-components/blackbox-sentinel/getting-started/shadow-mode-evaluation.md"
+              - "System Requirements & Prerequisites": "08-components/blackbox-sentinel/getting-started/system-requirements.md"
+              - "Verifying Appliance Health & Operational Telemetry": "08-components/blackbox-sentinel/getting-started/verifying-appliance-health.md"
+          - "Licensing And Entitlements":
+              - "Overview": "08-components/blackbox-sentinel/licensing-and-entitlements/index.md"
+              - "Applying License Envelopes (`license.lic`)": "08-components/blackbox-sentinel/licensing-and-entitlements/applying-license-envelopes.md"
+              - "Module Entitlement Matrix: Community Edition vs. Enterprise OT": "08-components/blackbox-sentinel/licensing-and-entitlements/community-vs-enterprise.md"
+              - "Generating Offline Hardware Tokens (`--generate-hardware-token`)": "08-components/blackbox-sentinel/licensing-and-entitlements/generating-hardware-tokens.md"
+              - "Binding Licenses to Physical TPM 2.0 PCR 0 Measurements": "08-components/blackbox-sentinel/licensing-and-entitlements/hardware-pcr-silicon-locking.md"
+              - "In-Process License Validation Engine (`LicenseManager.hpp`)": "08-components/blackbox-sentinel/licensing-and-entitlements/license-manager-engine.md"
+              - "Asymmetric Cryptographic Licensing Architecture": "08-components/blackbox-sentinel/licensing-and-entitlements/licensing-architecture.md"
+          - "Nexus Uplink":
+              - "Overview": "08-components/blackbox-sentinel/nexus-uplink/index.md"
+              - "Collective Defense Synchronization: Sub-50ms Rule Propagation": "08-components/blackbox-sentinel/nexus-uplink/collective-defense-sync.md"
+              - "Hardware Identity Enrollment & Handshake Flow": "08-components/blackbox-sentinel/nexus-uplink/hardware-enrollment-flow.md"
+              - "Instant 0ms Graceful Disconnect on Process Teardown": "08-components/blackbox-sentinel/nexus-uplink/instant-graceful-disconnect.md"
+              - "Kernel Drop Injector Architecture (`KernelDropInjector.cpp`)": "08-components/blackbox-sentinel/nexus-uplink/kernel-drop-injector.md"
+              - "Over-the-Air (OTA) Model Updates & Zero-Downtime Hot Reloads": "08-components/blackbox-sentinel/nexus-uplink/ota-model-updates.md"
+              - "Live Telemetry Ingestion & Heartbeat Synchronization": "08-components/blackbox-sentinel/nexus-uplink/telemetry-and-heartbeats.md"
+              - "Nexus Uplink Architecture & Thread Model": "08-components/blackbox-sentinel/nexus-uplink/uplink-architecture.md"
+          - "Plugins 30":
+              - "Overview": "08-components/blackbox-sentinel/plugins-30/index.md"
+              - "Protocol Dissector Plugin Architecture & Zero-Allocation ABI": "08-components/blackbox-sentinel/plugins-30/plugin-architecture.md"
+              - "Aviation Maritime Defense":
+                  - "ADS-B Avionics Surveillance Dissector (`libsentinel_plugin_adsb.so`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/ads-b-avionics.md"
+                  - "AIS Maritime Vessel Tracking Dissector (`libsentinel_plugin_ais.so`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/ais-maritime.md"
+                  - "CAN Bus & CAN-FD Automotive Dissector (`libsentinel_plugin_canbus.so`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/canbus-automotive.md"
+                  - "Native C++20 CCSDS Space Packet Protocol Guard (`ccsds-guard`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/ccsds-space-guard.md"
+                  - "MAVLink Autonomous UAV Protocol Dissector (`libsentinel_plugin_mavlink.so`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/mavlink-uav.md"
+                  - "MIL-STD-1553 Avionics Multiplex Data Bus Dissector (`libsentinel_plugin_1553.so`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/mil-std-1553.md"
+                  - "NMEA 0183/2000 GPS Navigation Dissector (`libsentinel_plugin_nmea.so`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/nmea-gps.md"
+                  - "NATO STANAG 4586 Military UAV Datalink Dissector (`libsentinel_plugin_stanag.so`)": "08-components/blackbox-sentinel/plugins-30/aviation-maritime-defense/stanag-4586.md"
+              - "Energy Utilities":
+                  - "BACnet/IP Smart Building Dissector (`libsentinel_plugin_bacnet.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/bacnet-ip.md"
+                  - "EtherNet/IP CIP Robotics & Motion Dissector (`libsentinel_plugin_cip_motion.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/enip-cip.md"
+                  - "FOUNDATION Fieldbus HSE & H1 Dissector (`libsentinel_plugin_fieldbus.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/foundation-fieldbus.md"
+                  - "IEC 60870-5-104 High-Voltage Telecontrol Dissector (`libsentinel_plugin_iec104.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/iec-60870-5-104.md"
+                  - "IEC 61850 GOOSE Substation Multicast Dissector (`libsentinel_plugin_goose.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/iec-61850-goose.md"
+                  - "IEC 61850 MMS Telecontrol Dissector (`libsentinel_plugin_mms.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/iec-61850-mms.md"
+                  - "Modbus RTU Serial-over-IP Dissector (`libsentinel_plugin_modbus_rtu.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/modbus-rtu-serial.md"
+                  - "OPC UA Binary Protocol Dissector (`libsentinel_plugin_opcua.so`)": "08-components/blackbox-sentinel/plugins-30/energy-utilities/opc-ua-binary.md"
+              - "Healthcare And Siem":
+                  - "Common Event Format (CEF) SIEM Forwarder (`libsentinel_plugin_cef.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/cef-forwarder.md"
+                  - "DICOM PACS Medical Imaging Dissector (`libsentinel_plugin_dicom.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/dicom-pacs.md"
+                  - "HL7 v2 Clinical Protocol Dissector (`libsentinel_plugin_hl7.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/hl7-v2.md"
+                  - "High-Throughput Apache Kafka Producer (`libsentinel_plugin_kafka.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/kafka-producer.md"
+                  - "Log Event Extended Format (LEEF) Forwarder (`libsentinel_plugin_leef.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/leef-forwarder.md"
+                  - "NetFlow v9 & IPFIX Flow Telemetry Exporter (`libsentinel_plugin_netflow.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/netflow-v9-ipfix.md"
+                  - "SNMPv3 Encrypted Operational Trap Forwarder (`libsentinel_plugin_snmp.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/snmp-v3-trap.md"
+                  - "Structured Cryptographic Syslog Forwarder (`libsentinel_plugin_syslog.so`)": "08-components/blackbox-sentinel/plugins-30/healthcare-and-siem/syslog-rfc5424.md"
+              - "Industrial Ot":
+                  - "DNP3 Electric Substation Dissector (`libsentinel_plugin_dnp3.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/dnp3-substation.md"
+                  - "EtherNet/IP & CIP Dissector (`libsentinel_plugin_enip.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/ethernet-ip-cip.md"
+                  - "HART-IP Industrial Wireless Dissector (`libsentinel_plugin_hart.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/hart-ip.md"
+                  - "Mitsubishi MELSEC Protocol Dissector (`libsentinel_plugin_melsec.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/mitsubishi-melsec.md"
+                  - "Modbus TCP Dissector Plugin (`libsentinel_plugin_modbus.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/modbus-tcp.md"
+                  - "Omron FINS Protocol Dissector (`libsentinel_plugin_fins.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/omron-fins.md"
+                  - "PROFINET Real-Time Dissector (`libsentinel_plugin_profinet.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/profinet-rt.md"
+                  - "Siemens S7Comm Dissector Plugin (`libsentinel_plugin_s7comm.so`)": "08-components/blackbox-sentinel/plugins-30/industrial-ot/siemens-s7comm.md"
+          - "Subsystems 26":
+              - "Overview": "08-components/blackbox-sentinel/subsystems-26/index.md"
+              - "Cyber Physical Ot":
+                  - "Subsystem 17: Medical IoT & PACS Protocol Security (`17_iot_sec`)": "08-components/blackbox-sentinel/subsystems-26/cyber-physical-ot/17-iot-sec.md"
+                  - "Subsystem 18: SCADA Physical Constraint Validator (`18_cps_sec`)": "08-components/blackbox-sentinel/subsystems-26/cyber-physical-ot/18-cps-sec.md"
+                  - "Subsystem 21: Hardware Power & Emission Anomaly Analyzer (`21_side_channel`)": "08-components/blackbox-sentinel/subsystems-26/cyber-physical-ot/21-side-channel.md"
+              - "Enterprise It":
+                  - "Subsystem 01: In-Memory SIEM Core (`01_siem_core`)": "08-components/blackbox-sentinel/subsystems-26/enterprise-it/01-siem-core.md"
+                  - "Subsystem 02: User & Entity Behavior Analytics (`02_ueba`)": "08-components/blackbox-sentinel/subsystems-26/enterprise-it/02-ueba.md"
+                  - "Subsystem 03: Network Detection & Response (`03_ndr`)": "08-components/blackbox-sentinel/subsystems-26/enterprise-it/03-ndr.md"
+                  - "Subsystem 04: Intrusion Detection & Prevention (`04_ids_ips`)": "08-components/blackbox-sentinel/subsystems-26/enterprise-it/04-ids-ips.md"
+                  - "Subsystem 15: Next-Generation Firewall (`15_ngfw`)": "08-components/blackbox-sentinel/subsystems-26/enterprise-it/15-ngfw.md"
+              - "Forensics Advanced":
+                  - "Subsystem 13: Line-Rate Flood Shaper & SYN Cookie Guard (`13_ddos`)": "08-components/blackbox-sentinel/subsystems-26/forensics-advanced/13-ddos.md"
+                  - "Subsystem 19: Sovereign Web Gateway & Egress Filter (`19_swg`)": "08-components/blackbox-sentinel/subsystems-26/forensics-advanced/19-swg.md"
+                  - "Subsystem 22: Circular PCAP Carver & Evidence Vault (`22_dfir`)": "08-components/blackbox-sentinel/subsystems-26/forensics-advanced/22-dfir.md"
+                  - "Subsystem 23: AI Safety Firewall & Prompt Barrier (`23_ai_trism`)": "08-components/blackbox-sentinel/subsystems-26/forensics-advanced/23-ai-trism.md"
+                  - "Subsystem 25: Financial Transaction Graph Anomaly Analyzer (`25_fdp`)": "08-components/blackbox-sentinel/subsystems-26/forensics-advanced/25-fdp.md"
+                  - "Subsystem 26: Distributed Deception Decoy PLCs (`26_ddp`)": "08-components/blackbox-sentinel/subsystems-26/forensics-advanced/26-ddp.md"
+              - "Host Endpoint":
+                  - "Subsystem 06: Endpoint Detection & Response (`06_edr`)": "08-components/blackbox-sentinel/subsystems-26/host-endpoint/06-edr.md"
+                  - "Subsystem 07: Next-Gen Antivirus & Entropy Blocker (`07_epp_ngav`)": "08-components/blackbox-sentinel/subsystems-26/host-endpoint/07-epp-ngav.md"
+                  - "Subsystem 09: Cloud Workload & Container Protection (`09_cwpp`)": "08-components/blackbox-sentinel/subsystems-26/host-endpoint/09-cwpp.md"
+                  - "Subsystem 16: Content Disarm & Reconstruction (`16_cdr`)": "08-components/blackbox-sentinel/subsystems-26/host-endpoint/16-cdr.md"
+                  - "Subsystem 20: Firmware Security Evaluation (`20_fse`)": "08-components/blackbox-sentinel/subsystems-26/host-endpoint/20-fse.md"
+              - "Identity Access":
+                  - "Subsystem 08: Network Access Control (`08_nac`)": "08-components/blackbox-sentinel/subsystems-26/identity-access/08-nac.md"
+                  - "Subsystem 12: Identity Threat Detection & Response (`12_itdr`)": "08-components/blackbox-sentinel/subsystems-26/identity-access/12-itdr.md"
+                  - "Subsystem 14: Account Takeover & Geo-Velocity Protection (`14_ato`)": "08-components/blackbox-sentinel/subsystems-26/identity-access/14-ato.md"
+                  - "Subsystem 24: Dynamic Zero Trust Session Risk Regressor (`24_ztna`)": "08-components/blackbox-sentinel/subsystems-26/identity-access/24-ztna.md"
+              - "Web Application":
+                  - "Subsystem 05: Web Application & API Protection (`05_waf`)": "08-components/blackbox-sentinel/subsystems-26/web-application/05-waf.md"
+                  - "Subsystem 10: Bot & Automated Abuse Defense (`10_bad`)": "08-components/blackbox-sentinel/subsystems-26/web-application/10-bad.md"
+                  - "Subsystem 11: Runtime Application Self-Protection (`11_rasp`)": "08-components/blackbox-sentinel/subsystems-26/web-application/11-rasp.md"
+          - "Troubleshooting":
+              - "Overview": "08-components/blackbox-sentinel/troubleshooting/index.md"
+              - "In-Kernel eBPF Driver Attachment Issues": "08-components/blackbox-sentinel/troubleshooting/ebpf-driver-attachment-issues.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/blackbox-sentinel/troubleshooting/faq.md"
+              - "Nexus Fleet Uplink Disconnection Diagnostics": "08-components/blackbox-sentinel/troubleshooting/nexus-uplink-disconnections.md"
+              - "Protocol Dissector & Plugin Loading Failures": "08-components/blackbox-sentinel/troubleshooting/plugin-loading-failures.md"
+              - "Startup Failures & Configuration Diagnostics": "08-components/blackbox-sentinel/troubleshooting/startup-and-config-errors.md"
+              - "Enterprise Support SLAs & Incident Escalation": "08-components/blackbox-sentinel/troubleshooting/support.md"
+          - "Tutorials":
+              - "Overview": "08-components/blackbox-sentinel/tutorials/index.md"
+              - "Preventing Container Breakouts with eBPF CWPP (`09_cwpp`)": "08-components/blackbox-sentinel/tutorials/container-breakout-prevention.md"
+              - "Deploying a 15-Minute Non-Intrusive SPAN Shadow Audit": "08-components/blackbox-sentinel/tutorials/deploying-shadow-mode-audit.md"
+              - "Deploying Deception Honeypot PLCs on Secondary VIPs (`26_ddp`)": "08-components/blackbox-sentinel/tutorials/deploying-synthetic-decoy-plcs.md"
+              - "Inline Active Protection for Industrial PLCs (Modbus & Siemens S7)": "08-components/blackbox-sentinel/tutorials/protecting-modbus-substation-plc.md"
+              - "Securing a Hospital PACS Radiology Enclave from Exfiltration": "08-components/blackbox-sentinel/tutorials/securing-hospital-pacs-enclave.md"
+          - "Web Command Center":
+              - "Overview": "08-components/blackbox-sentinel/web-command-center/index.md"
+              - "Real-Time Telemetry Streaming & Dashboard Architecture": "08-components/blackbox-sentinel/web-command-center/active-telemetry-monitoring.md"
+              - "On-Appliance Compliance Scorecards & Report Generation": "08-components/blackbox-sentinel/web-command-center/compliance-report-viewer.md"
+              - "In-Kernel eBPF Drop Table Management": "08-components/blackbox-sentinel/web-command-center/ebpf-drop-table-management.md"
+              - "Web Command Center Architecture (Port 8443 HTTPS)": "08-components/blackbox-sentinel/web-command-center/web-console-overview.md"
+              - "Real-Time Explainable AI (XAI) Feature Attribution Viewer": "08-components/blackbox-sentinel/web-command-center/xai-audit-proof-viewer.md"
+              - "The Zero-CDN Invariant: Absolute Network Isolation": "08-components/blackbox-sentinel/web-command-center/zero-cdn-guarantee.md"
+      - "Ccsds Guard":
+          - "Overview": "08-components/ccsds-guard/README.md"
+          - "Models": "08-components/ccsds-guard/models.md"
+      - "Ics Guard":
+          - "Overview": "08-components/ics-guard/README.md"
+      - "Motion Guard":
+          - "Overview": "08-components/motion-guard/README.md"
+      - "Net Guard":
+          - "Overview": "08-components/net-guard/README.md"
+      - "Sentinel Fs":
+          - "Overview": "08-components/sentinel-fs/README.md"
+      - "Sentinel Hub":
+          - "Overview": "08-components/sentinel-hub/README.md"
+      - "Sentinel Lab":
+          - "Overview": "08-components/sentinel-lab/index.md"
+          - "Overview": "08-components/sentinel-lab/README.md"
+          - "Architecture":
+              - "Overview": "08-components/sentinel-lab/architecture/index.md"
+              - "The Academic Reproducibility Crisis in Network Security": "08-components/sentinel-lab/architecture/academic-reproducibility-imperative.md"
+              - "Hardware-in-the-Loop (HIL) Testbed Design": "08-components/sentinel-lab/architecture/hardware-in-the-loop-design.md"
+              - "Microsecond Clock Precision & Latency Measurement Physics": "08-components/sentinel-lab/architecture/latency-measurement-physics.md"
+              - "Decoupled C++20 Research Engine Architecture & Polling Loop": "08-components/sentinel-lab/architecture/testbed-architecture.md"
+              - "Zero-Overhead Performance Instrumentation": "08-components/sentinel-lab/architecture/zero-overhead-instrumentation.md"
+          - "Comparative Benchmarks":
+              - "Overview": "08-components/sentinel-lab/comparative-benchmarks/index.md"
+              - "Bare-Metal Benchmark Testbed Specifications": "08-components/sentinel-lab/comparative-benchmarks/benchmark-methodology.md"
+              - "Empirical Latency Cumulative Distribution Functions (CDF)": "08-components/sentinel-lab/comparative-benchmarks/latency-cdf-percentiles.md"
+              - "Third-Party Reproducibility Audit & Verification Logs": "08-components/sentinel-lab/comparative-benchmarks/reproducibility-audit.md"
+              - "Comparative Analysis: Sentinel-Lab vs. Elastic SIEM": "08-components/sentinel-lab/comparative-benchmarks/sentinel-vs-elastic-siem.md"
+              - "Comparative Analysis: Sentinel-Lab vs. Snort 3": "08-components/sentinel-lab/comparative-benchmarks/sentinel-vs-snort-3.md"
+              - "Resource Utilization: Sentinel-Lab vs. Splunk Enterprise": "08-components/sentinel-lab/comparative-benchmarks/sentinel-vs-splunk-enterprise.md"
+              - "Comparative Analysis: Sentinel-Lab vs. Suricata 7.0": "08-components/sentinel-lab/comparative-benchmarks/sentinel-vs-suricata-7.md"
+          - "Dual Silicon Testbed":
+              - "Overview": "08-components/sentinel-lab/dual-silicon-testbed/index.md"
+              - "Cross-Silicon Normalization Standards & Benchmarking Rules": "08-components/sentinel-lab/dual-silicon-testbed/cross-silicon-benchmark-standards.md"
+              - "Dual-Target Comparative Methodology: 1-to-1 Stream Parity": "08-components/sentinel-lab/dual-silicon-testbed/dual-target-comparative-model.md"
+              - "Intel OpenVINO NPU & Xeon Evaluation Pipeline": "08-components/sentinel-lab/dual-silicon-testbed/intel-openvino-pipeline.md"
+              - "NVIDIA TensorRT CUDA Stream Evaluation Pipeline": "08-components/sentinel-lab/dual-silicon-testbed/nvidia-tensorrt-pipeline.md"
+              - "Thermal & Power Consumption Profiling (Joules per Classification)": "08-components/sentinel-lab/dual-silicon-testbed/thermal-and-power-profiling.md"
+          - "Evaluation Harness":
+              - "Overview": "08-components/sentinel-lab/evaluation-harness/index.md"
+              - "The 14 Scientific Research Benchmark Modules in `sentinel-lab`": "08-components/sentinel-lab/evaluation-harness/14-scientific-benchmark-modules.md"
+              - "Automated CIC-IDS-2017 PortScan Dataset Acquisition": "08-components/sentinel-lab/evaluation-harness/dataset-acquisition-cic-ids-2017.md"
+              - "Extreme Value Theory (EVT) & Worst-Case Execution Time (WCET)": "08-components/sentinel-lab/evaluation-harness/evt-wcet-latency-bound.md"
+              - "Flow Normalization Pipeline & Continuous Tensor Clamping": "08-components/sentinel-lab/evaluation-harness/flow-normalization-pipeline.md"
+              - "Autonomous Benchmark Harness Architecture (`run_full_evaluation.py`)": "08-components/sentinel-lab/evaluation-harness/harness-architecture.md"
+              - "Scientific Metrics Calculation & Confusion Matrix Derivation": "08-components/sentinel-lab/evaluation-harness/metrics-calculation.md"
+              - "Percentile Latency Profiler ($p50$ through $p99.9$)": "08-components/sentinel-lab/evaluation-harness/percentile-latency-profiler.md"
+              - "Wire-Speed Packet Injection via Linux Raw Sockets (`AF_PACKET`)": "08-components/sentinel-lab/evaluation-harness/wire-speed-raw-socket-injection.md"
+          - "Getting Started":
+              - "Overview": "08-components/sentinel-lab/getting-started/index.md"
+              - "Architecture at a Glance": "08-components/sentinel-lab/getting-started/architecture-at-a-glance.md"
+              - "Building the Research Engine & eBPF Drivers": "08-components/sentinel-lab/getting-started/installation-and-build.md"
+              - "Open Research Testbed: Sub-Microsecond Threat Mitigation": "08-components/sentinel-lab/getting-started/overview.md"
+              - "System Requirements & Academic Lab Prerequisites": "08-components/sentinel-lab/getting-started/system-requirements.md"
+              - "10-Minute Quickstart: From `git clone` to Empirical Metrics": "08-components/sentinel-lab/getting-started/ten-minute-quickstart.md"
+              - "Verifying Your Environment & Socket Capabilities": "08-components/sentinel-lab/getting-started/verifying-environment.md"
+          - "Preprint And Open Science":
+              - "Overview": "08-components/sentinel-lab/preprint-and-open-science/index.md"
+              - "CERN / Zenodo Permanent Citable Archive & DOI": "08-components/sentinel-lab/preprint-and-open-science/cern-zenodo-doi.md"
+              - "Citing Sentinel-Lab: Academic Attribution & BibTeX": "08-components/sentinel-lab/preprint-and-open-science/citing-sentinel-lab.md"
+              - "Compiling the IEEE LaTeX Preprint Locally (`paper.tex`)": "08-components/sentinel-lab/preprint-and-open-science/compiling-latex-paper.md"
+              - "Open-Access Licensing & Attribution Framework": "08-components/sentinel-lab/preprint-and-open-science/open-access-licensing.md"
+              - "Academic Preprint: Paper Abstract & Theoretical Formalization": "08-components/sentinel-lab/preprint-and-open-science/preprint-overview.md"
+          - "Slab Protocol":
+              - "Overview": "08-components/sentinel-lab/slab-protocol/index.md"
+              - "Formal Bytefield Wire Layout & C++20 Data Structure": "08-components/sentinel-lab/slab-protocol/bytefield-wire-layout.md"
+              - "Multi-Dataset Cross-Compatibility": "08-components/sentinel-lab/slab-protocol/multi-dataset-compatibility.md"
+              - "SLAB Universal Binary Wire Protocol Specification": "08-components/sentinel-lab/slab-protocol/protocol-specification.md"
+              - "Protocol Validation Checks & Fuzzing Resilience": "08-components/sentinel-lab/slab-protocol/protocol-validation-checks.md"
+              - "Python SLAB Dataset Serializer (`tools/csv_to_slab.py`)": "08-components/sentinel-lab/slab-protocol/python-slab-serializer.md"
+              - "Memory-Mapping & Zero-Copy Casting": "08-components/sentinel-lab/slab-protocol/zero-copy-casting.md"
+          - "Troubleshooting":
+              - "Overview": "08-components/sentinel-lab/troubleshooting/index.md"
+              - "Resolving Academic Dataset Acquisition & Archive Timeouts": "08-components/sentinel-lab/troubleshooting/dataset-download-errors.md"
+              - "Resolving In-Kernel eBPF & JIT Compilation Errors": "08-components/sentinel-lab/troubleshooting/ebpf-jit-compiler-errors.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/sentinel-lab/troubleshooting/faq.md"
+              - "Resolving OpenVINO & TensorRT Dynamic Library Collisions": "08-components/sentinel-lab/troubleshooting/openvino-tensorrt-linking-issues.md"
+              - "Raw Socket Capabilities & Execution Boundaries (`CAP_NET_RAW`)": "08-components/sentinel-lab/troubleshooting/raw-socket-permission-denied.md"
+              - "Academic Support, Contributing & Research Collaboration": "08-components/sentinel-lab/troubleshooting/support.md"
+          - "Tutorials":
+              - "Overview": "08-components/sentinel-lab/tutorials/index.md"
+              - "Benchmarking Inference Latency: Intel NPU vs. Xeon CPU": "08-components/sentinel-lab/tutorials/benchmarking-intel-npu-vs-cpu.md"
+              - "Converting & Evaluating a Custom University Campus PCAP": "08-components/sentinel-lab/tutorials/evaluating-custom-csv-datasets.md"
+              - "Formatting Benchmark Outputs for Publication-Ready LaTeX Tables": "08-components/sentinel-lab/tutorials/exporting-reproducible-csv-artifacts.md"
+              - "Measuring CPU Clock Cycles per Drop with Linux `perf`": "08-components/sentinel-lab/tutorials/measuring-xdp-drop-cycles.md"
+              - "Executing the Research Harness Inside VMware Virtual Machines": "08-components/sentinel-lab/tutorials/running-testbed-in-vmware.md"
+          - "University Curriculum":
+              - "Overview": "08-components/sentinel-lab/university-curriculum/index.md"
+              - "Research Collaboration Guide: Aalto University Secure Systems Group": "08-components/sentinel-lab/university-curriculum/aalto-collaboration-guide.md"
+              - "Course Module Integration: Advanced OS & Network Security": "08-components/sentinel-lab/university-curriculum/course-module-integration.md"
+              - "Supporting Academic Grant Applications (Horizon Europe, NSF, DARPA)": "08-components/sentinel-lab/university-curriculum/student-grant-support.md"
+              - "Research Collaboration Guide: TalTech Cyber Security Lab": "08-components/sentinel-lab/university-curriculum/taltech-collaboration-guide.md"
+              - "Graduate Thesis Proposals: Low-Latency Systems & Edge AI": "08-components/sentinel-lab/university-curriculum/thesis-topics-guide.md"
+      - "Sentinel Matrix":
+          - "Overview": "08-components/sentinel-matrix/index.md"
+          - "Overview": "08-components/sentinel-matrix/README.md"
+          - "Architecture":
+              - "Overview": "08-components/sentinel-matrix/architecture/index.md"
+              - "Container Topology Matrix & Resource Allocations": "08-components/sentinel-matrix/architecture/container-topology-matrix.md"
+              - "Decoupled Multi-Network Scenario Engine (`scenario_engine.py`)": "08-components/sentinel-matrix/architecture/decoupled-scenario-engine.md"
+              - "Shared Storage Architecture & Inter-Process File Exchange": "08-components/sentinel-matrix/architecture/shared-volumes-and-ipc.md"
+              - "Multi-Container Digital Twin Simulation Mesh Architecture": "08-components/sentinel-matrix/architecture/simulation-mesh-architecture.md"
+              - "The Infinite Closed-Loop Adaptation Flywheel": "08-components/sentinel-matrix/architecture/the-infinite-flywheel.md"
+              - "Universal Parameterized Device Container (`Dockerfile.device_runtime`)": "08-components/sentinel-matrix/architecture/universal-device-container.md"
+              - "VMware Hypervisor Optimization & Nested Virtualization": "08-components/sentinel-matrix/architecture/vmware-hypervisor-optimization.md"
+          - "Chaos And Resilience":
+              - "Overview": "08-components/sentinel-matrix/chaos-and-resilience/index.md"
+              - "Automated Recovery & Re-Enrollment Testing (`make recover`)": "08-components/sentinel-matrix/chaos-and-resilience/automated-recovery-testing.md"
+              - "Verifying Automated RollbackGuard Aborts": "08-components/sentinel-matrix/chaos-and-resilience/automated-rollback-verification.md"
+              - "Chaos Engineering & Resilience Testing in the Cyber-Range": "08-components/sentinel-matrix/chaos-and-resilience/chaos-engineering-overview.md"
+              - "Validating 0ms Instant Graceful Disconnection": "08-components/sentinel-matrix/chaos-and-resilience/instant-0ms-disconnect-validation.md"
+              - "Injecting $> 1{,}000\\,\\mu\\text{s}$ SLA Latency Breaches (`make chaos-latency`)": "08-components/sentinel-matrix/chaos-and-resilience/latency-spike-injection.md"
+              - "Node Sever Testing & Liveness Grace Expiration (`make chaos-sever`)": "08-components/sentinel-matrix/chaos-and-resilience/node-sever-testing.md"
+          - "Closed Loop Active Learning":
+              - "Overview": "08-components/sentinel-matrix/closed-loop-active-learning/index.md"
+              - "Maintaining $> 98\\%$ Accuracy Under Changing Simulated Drift": "08-components/sentinel-matrix/closed-loop-active-learning/continuous-drift-adaptation.md"
+              - "Closed-Loop Active Learning Flywheel Lifecycle": "08-components/sentinel-matrix/closed-loop-active-learning/flywheel-lifecycle.md"
+              - "Forge Dataset Watcher Daemon (`src/traffic/forge_watcher.py`)": "08-components/sentinel-matrix/closed-loop-active-learning/forge-watcher-daemon.md"
+              - "Validating Staged Model Evolution: Shadow to Fleet-Wide": "08-components/sentinel-matrix/closed-loop-active-learning/staged-rollout-progression.md"
+              - "Proving Zero-Downtime Hot-Reload Parity": "08-components/sentinel-matrix/closed-loop-active-learning/zero-downtime-hot-reload-validation.md"
+          - "Getting Started":
+              - "Overview": "08-components/sentinel-matrix/getting-started/index.md"
+              - "Architecture at a Glance": "08-components/sentinel-matrix/getting-started/architecture-at-a-glance.md"
+              - "Autonomous Multi-Tier Cyber-Physical Range Introduction": "08-components/sentinel-matrix/getting-started/overview.md"
+              - "3-Minute Quickstart: Launching the Simulation Mesh": "08-components/sentinel-matrix/getting-started/quickstart-one-command-launch.md"
+              - "System Requirements & Host Sizing": "08-components/sentinel-matrix/getting-started/system-requirements.md"
+              - "Verifying Container Health & Network Mappings": "08-components/sentinel-matrix/getting-started/verifying-container-grid.md"
+          - "Live Adversary Node":
+              - "Overview": "08-components/sentinel-matrix/live-adversary-node/index.md"
+              - "Live Red-Team Adversary Node Architecture (`10.240.0.99`)": "08-components/sentinel-matrix/live-adversary-node/adversary-node-architecture.md"
+              - "High-Velocity cURL API Abuse & SQL Injection Bursts": "08-components/sentinel-matrix/live-adversary-node/curl-api-abuse-bursts.md"
+              - "Adding Custom Red-Team Tooling to `Dockerfile.adversary`": "08-components/sentinel-matrix/live-adversary-node/custom-adversary-tooling.md"
+              - "Autonomous Adversary Daemon (`src/traffic/live_adversary_daemon.py`)": "08-components/sentinel-matrix/live-adversary-node/live-adversary-daemon.md"
+              - "Live Modbus Coil & Register Overrides via `mbpoll`": "08-components/sentinel-matrix/live-adversary-node/mbpoll-scada-overrides.md"
+              - "Live `nmap -sS` TCP SYN Sweeps (MITRE T1046)": "08-components/sentinel-matrix/live-adversary-node/nmap-tcp-syn-sweeps.md"
+              - "Real-Time Mitigation Verification: Open to Filtered Transition": "08-components/sentinel-matrix/live-adversary-node/observing-wire-ebpf-drops.md"
+          - "Observability And Tui":
+              - "Overview": "08-components/sentinel-matrix/observability-and-tui/index.md"
+              - "Live Microsecond Latency Aggregation & Percentiles": "08-components/sentinel-matrix/observability-and-tui/metrics-aggregation.md"
+              - "Dual-Console Observability: Terminal TUI vs. Web Command Center": "08-components/sentinel-matrix/observability-and-tui/observability-overview.md"
+              - "Live XAI Residual Attribution Panel": "08-components/sentinel-matrix/observability-and-tui/real-time-xai-panel.md"
+              - "TUI Split-Panel Screen Layout & Navigation": "08-components/sentinel-matrix/observability-and-tui/split-panel-layout.md"
+              - "Server-Sent Events (SSE) Multiplexing on Port 9444": "08-components/sentinel-matrix/observability-and-tui/streaming-sse-events.md"
+              - "High-Density Terminal Dashboard Architecture (`live_dashboard.py`)": "08-components/sentinel-matrix/observability-and-tui/terminal-dashboard-tui.md"
+              - "Accessing the Web Command Center from Host Browsers": "08-components/sentinel-matrix/observability-and-tui/web-command-center-integration.md"
+          - "Omniflow Traffic Engine":
+              - "Overview": "08-components/sentinel-matrix/omniflow-traffic-engine/index.md"
+              - "Channel 1: SCADA OT Modbus & DNP3 Telemetry Stream": "08-components/sentinel-matrix/omniflow-traffic-engine/channel-1-scada-ot.md"
+              - "Channel 2: Edge Vision 30 FPS Video & YOLO Intrusions": "08-components/sentinel-matrix/omniflow-traffic-engine/channel-2-edge-vision.md"
+              - "Channel 3: L7 REST API Abuse & Non-Human Bot Kinematics": "08-components/sentinel-matrix/omniflow-traffic-engine/channel-3-web-api-bot.md"
+              - "Channel 4: Identity Abuse & Impossible Travel Geo-Velocity": "08-components/sentinel-matrix/omniflow-traffic-engine/channel-4-identity-ato.md"
+              - "Channel 5: Container Breakouts & Ransomware Shannon Entropy": "08-components/sentinel-matrix/omniflow-traffic-engine/channel-5-host-syscalls.md"
+              - "Channel 6: Medical IoT DICOM PACS & MAVLink Drone Telemetry": "08-components/sentinel-matrix/omniflow-traffic-engine/channel-6-medical-iot.md"
+              - "Channel 7: High-Rate NetFlow Blaster ($[0.40 - 0.60]$ Uncertainty)": "08-components/sentinel-matrix/omniflow-traffic-engine/channel-7-netflow-blaster.md"
+              - "Declarative Traffic Tuning via `omniflow.yaml`": "08-components/sentinel-matrix/omniflow-traffic-engine/declarative-traffic-tuning.md"
+              - "OmniFlow Multi-Modal Traffic Engine Architecture (`omniflow_engine.py`)": "08-components/sentinel-matrix/omniflow-traffic-engine/omniflow-architecture.md"
+          - "Operations And Makefile":
+              - "Overview": "08-components/sentinel-matrix/operations-and-makefile/index.md"
+              - "Common Operational Workflows": "08-components/sentinel-matrix/operations-and-makefile/common-workflows.md"
+              - "Customizing the Grid Topology (`configs/matrix.yaml`)": "08-components/sentinel-matrix/operations-and-makefile/configuring-matrix-yaml.md"
+              - "Scaling the Mesh: Provisioning from 3 to 20 Nodes": "08-components/sentinel-matrix/operations-and-makefile/configuring-node-templates.md"
+              - "Authoring Attack Scenarios (`configs/scenarios/`)": "08-components/sentinel-matrix/operations-and-makefile/configuring-scenario-profiles.md"
+              - "Centralized Log Inspection & Debugging (`shared/logs/`)": "08-components/sentinel-matrix/operations-and-makefile/log-inspection-and-debugging.md"
+              - "Makefile Command Reference & Automation Targets": "08-components/sentinel-matrix/operations-and-makefile/makefile-reference.md"
+          - "Real Pcap Replay":
+              - "Overview": "08-components/sentinel-matrix/real-pcap-replay/index.md"
+              - "Git LFS Pointer Resolution (`tools/download_real_pcaps.py`)": "08-components/sentinel-matrix/real-pcap-replay/git-lfs-downloader.md"
+              - "Air-Gapped Binary Generator (`tools/generate_real_pcaps.py`)": "08-components/sentinel-matrix/real-pcap-replay/offline-binary-generator.md"
+              - "Attack Catalog: Industroyer (CrashOverride) IEC 60870-5-104": "08-components/sentinel-matrix/real-pcap-replay/pcap-catalog-industroyer-iec104.md"
+              - "Attack Catalog: Genuine Modbus SCADA Overrides (Univ. of Illinois)": "08-components/sentinel-matrix/real-pcap-replay/pcap-catalog-modbus-scada.md"
+              - "Attack Catalog: Stuxnet Siemens S7Comm Centrifuge Attack": "08-components/sentinel-matrix/real-pcap-replay/pcap-catalog-stuxnet-s7comm.md"
+              - "Attack Catalog: Triton (HatMan) Triconex TriStation": "08-components/sentinel-matrix/real-pcap-replay/pcap-catalog-triton-tristation.md"
+              - "Real Malware PCAP Replay vs. Synthetic Mocking": "08-components/sentinel-matrix/real-pcap-replay/pcap-replay-pipeline-overview.md"
+              - "Binary PCAP Streamer Engine (`src/traffic/pcap_streamer.py`)": "08-components/sentinel-matrix/real-pcap-replay/pcap-streamer-engine.md"
+              - "Microsecond Rate-Pacing & Packet Scheduling": "08-components/sentinel-matrix/real-pcap-replay/rate-pacing-and-wire-injection.md"
+          - "Troubleshooting":
+              - "Overview": "08-components/sentinel-matrix/troubleshooting/index.md"
+              - "Debugging Container Crash Loops & Exit Codes": "08-components/sentinel-matrix/troubleshooting/container-restarting-loops.md"
+              - "Resolving Docker Subnet Overlaps & VMware Routing Collisions": "08-components/sentinel-matrix/troubleshooting/docker-subnet-pool-overlaps.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/sentinel-matrix/troubleshooting/faq.md"
+              - "Resolving `GLIBC_2.43 not found` Dynamic Linker Errors": "08-components/sentinel-matrix/troubleshooting/glibc-version-not-found-errors.md"
+              - "Resolving Missing Host Libraries (`libabsl`, `libre2`, `libgrpc`)": "08-components/sentinel-matrix/troubleshooting/missing-host-libraries-absl-re2.md"
+              - "Resolving 130-Byte Git LFS Pointer File Corruption": "08-components/sentinel-matrix/troubleshooting/pcap-lfs-pointer-corruption.md"
+              - "Enterprise Support SLAs & Issue Escalation": "08-components/sentinel-matrix/troubleshooting/support.md"
+              - "Troubleshooting Empty TUI Appliance Lists": "08-components/sentinel-matrix/troubleshooting/tui-empty-appliances-debugging.md"
+          - "Tutorials":
+              - "Overview": "08-components/sentinel-matrix/tutorials/index.md"
+              - "Importing Custom Wireshark Captures into the Replay Streamer": "08-components/sentinel-matrix/tutorials/adding-custom-malware-pcap.md"
+              - "End-to-End Walkthrough: Attack $\\to$ Mitigation $\\to$ Retrain $\\to$ Hot-Reload": "08-components/sentinel-matrix/tutorials/full-closed-loop-walkthrough.md"
+              - "Headless Deployment on Enterprise VMware ESXi Clusters": "08-components/sentinel-matrix/tutorials/running-matrix-in-esxi-headless.md"
+              - "Simulating a Hospital Enclave Ransomware & DICOM Exfiltration Wave": "08-components/sentinel-matrix/tutorials/simulating-hospital-ransomware-wave.md"
+              - "Simulating an Electrical Substation Blackout Attack (Industroyer2)": "08-components/sentinel-matrix/tutorials/simulating-substation-blackout-attack.md"
+          - "Vmware And Networking":
+              - "Overview": "08-components/sentinel-matrix/vmware-and-networking/index.md"
+              - "Collision-Free Subnet Architecture: The `10.240.0.0/24` Design": "08-components/sentinel-matrix/vmware-and-networking/10-240-0-subnet-design.md"
+              - "GLIBC 2.43 Host-Container Toolchain Alignment": "08-components/sentinel-matrix/vmware-and-networking/glibc-alignment-ubuntu-devel.md"
+              - "Dynamic Library Harvesting & Bundling (`shared/lib/`)": "08-components/sentinel-matrix/vmware-and-networking/host-dynamic-library-bundling.md"
+              - "Internal Mesh mTLS PKI Generation (`scripts/gen_matrix_pki.sh`)": "08-components/sentinel-matrix/vmware-and-networking/internal-mtls-pki.md"
+              - "Hardware Identity Emulation: vTPM & DMI Serial Mapping": "08-components/sentinel-matrix/vmware-and-networking/vtpm-and-dmi-emulation.md"
+              - "Running eBPF/XDP Over Virtual Interfaces (Generic SKB Mode)": "08-components/sentinel-matrix/vmware-and-networking/xdp-generic-skb-mode.md"
+      - "Sentinel Nexus":
+          - "Overview": "08-components/sentinel-nexus/index.md"
+          - "Overview": "08-components/sentinel-nexus/README.md"
+          - "Active Learning Pipeline":
+              - "Overview": "08-components/sentinel-nexus/active-learning-pipeline/index.md"
+              - "Active Learning Architecture: Edge Vector Ingestion to Forge Staging": "08-components/sentinel-nexus/active-learning-pipeline/active-learning-architecture.md"
+              - "Closed-Loop Verification: Testing the Active Learning Flywheel": "08-components/sentinel-nexus/active-learning-pipeline/closed-loop-flywheel-testing.md"
+              - "Dataset Curator Engine (`DatasetCurator.cpp`)": "08-components/sentinel-nexus/active-learning-pipeline/dataset-curator-engine.md"
+              - "Forge Trigger Automation & Subprocess Handshake": "08-components/sentinel-nexus/active-learning-pipeline/forge-trigger-automation.md"
+              - "Active Learning: Uncertainty Sampling ($0.40 - 0.60$)": "08-components/sentinel-nexus/active-learning-pipeline/uncertainty-sampling-rules.md"
+              - "Concurrent Lock-Free Vector Ingest Queue (200k Capacity)": "08-components/sentinel-nexus/active-learning-pipeline/vector-ingest-queue.md"
+          - "Architecture":
+              - "Overview": "08-components/sentinel-nexus/architecture/index.md"
+              - "Air-Gapped Data Sovereignty & $0.00 Cloud Egress": "08-components/sentinel-nexus/architecture/air-gapped-sovereignty.md"
+              - "Multi-Threaded Core Engine & Thread Pool Architecture": "08-components/sentinel-nexus/architecture/command-plane-architecture.md"
+              - "Data Persistence Model: `StateDatabase` & `TimeSeriesEngine`": "08-components/sentinel-nexus/architecture/data-persistence-model.md"
+              - "High-Availability Clustering & Failover Topology": "08-components/sentinel-nexus/architecture/high-availability-clustering.md"
+              - "In-Memory State Engine: `NodeRegistry` & Synchronization": "08-components/sentinel-nexus/architecture/in-memory-state-engine.md"
+              - "The `NEXUS_ENV` Runtime Security Gate & Mode Isolation": "08-components/sentinel-nexus/architecture/nexus-env-runtime-gate.md"
+              - "Network Ports, Protocols & Transport Routing Matrix": "08-components/sentinel-nexus/architecture/ports-and-protocols-matrix.md"
+          - "Canary Ota Rollout":
+              - "Overview": "08-components/sentinel-nexus/canary-ota-rollout/index.md"
+              - "Canary Orchestrator Engine & Hash Cohort Selection": "08-components/sentinel-nexus/canary-ota-rollout/canary-orchestrator-engine.md"
+              - "False-Positive Surge Protection & Drop Burst Aborts": "08-components/sentinel-nexus/canary-ota-rollout/false-positive-surge-protection.md"
+              - "Local Model Repository & Cryptographic Hashing": "08-components/sentinel-nexus/canary-ota-rollout/model-repository-and-hashing.md"
+              - "`RollbackGuard`: Automated SLA Latency Watchdog": "08-components/sentinel-nexus/canary-ota-rollout/rollback-guard-sla-watchdog.md"
+              - "Staged Rollout Lifecycle: Shadow Mode to Fleet-Wide Promotion": "08-components/sentinel-nexus/canary-ota-rollout/staged-rollout-lifecycle.md"
+              - "Zero-Downtime Atomic Model Hot-Reload Flow": "08-components/sentinel-nexus/canary-ota-rollout/zero-downtime-hot-reload-flow.md"
+          - "Cloud Saas Uplink":
+              - "Overview": "08-components/sentinel-nexus/cloud-saas-uplink/index.md"
+              - "High-Frequency Fleet Synchronization (`POST /api/v1/fleet/sync`)": "08-components/sentinel-nexus/cloud-saas-uplink/cloud-fleet-sync.md"
+              - "Inbound Global Consortium Threat Feed": "08-components/sentinel-nexus/cloud-saas-uplink/inbound-global-threat-feed.md"
+              - "JWT Authentication, Session Caching & Token Renewal": "08-components/sentinel-nexus/cloud-saas-uplink/jwt-authentication-and-renewal.md"
+              - "Remote CISO Administrative Commands (`GET /api/v1/commands/pending`)": "08-components/sentinel-nexus/cloud-saas-uplink/remote-ciso-commands.md"
+              - "SaaS Connector Architecture (`SaaSConnector.cpp`)": "08-components/sentinel-nexus/cloud-saas-uplink/saas-connector-architecture.md"
+          - "Collective Defense":
+              - "Overview": "08-components/sentinel-nexus/collective-defense/index.md"
+              - "Collective Defense: The Sub-50ms Immunity Paradigm": "08-components/sentinel-nexus/collective-defense/collective-defense-overview.md"
+              - "Emergency Global False-Positive IP Purge": "08-components/sentinel-nexus/collective-defense/emergency-ip-purge.md"
+              - "Fleet Defense Rule Protobuf Specification & Ephemeral TTLs": "08-components/sentinel-nexus/collective-defense/fleet-defense-rule-schema.md"
+              - "Asynchronous Parallel gRPC Distribution Engine": "08-components/sentinel-nexus/collective-defense/ioc-broadcaster-mechanics.md"
+              - "Originator Loopback Suppression & Broadcast Deduplication": "08-components/sentinel-nexus/collective-defense/originator-loop-suppression.md"
+              - "Detailed Latency Budget: The Sub-50ms Fanout Timeline": "08-components/sentinel-nexus/collective-defense/sub-50ms-fanout-timeline.md"
+          - "Compliance Engines":
+              - "Overview": "08-components/sentinel-nexus/compliance-engines/index.md"
+              - "CMMC 2.0 & NIST SP 800-171 Fleet Audit Engine": "08-components/sentinel-nexus/compliance-engines/cmmc-2.0-audit-engine.md"
+              - "IEC 62443-3-3 Industrial Automation Compliance Engine": "08-components/sentinel-nexus/compliance-engines/iec-62443-audit-engine.md"
+              - "Mathematical Latency SLA Percentile Proofs ($p50 - p99.9$)": "08-components/sentinel-nexus/compliance-engines/latency-sla-percentile-proofs.md"
+              - "Cryptographic State Journaling in `data/nexus_state.json`": "08-components/sentinel-nexus/compliance-engines/tamper-evident-audit-logging.md"
+          - "Explainable Ai Xai":
+              - "Overview": "08-components/sentinel-nexus/explainable-ai-xai/index.md"
+              - "Global Threat Cache Indexing & MITRE ATT&CK Taxonomy": "08-components/sentinel-nexus/explainable-ai-xai/global-threat-cache-indexing.md"
+              - "Live XAI Visualization: Web Command Center & Terminal TUI": "08-components/sentinel-nexus/explainable-ai-xai/rendering-xai-in-web-and-tui.md"
+              - "Semantic Dictionary Mapping: Tensor Coordinates to Physical Units": "08-components/sentinel-nexus/explainable-ai-xai/semantic-dictionary-mapping.md"
+              - "Top-3 Feature Attribution Schema Specification": "08-components/sentinel-nexus/explainable-ai-xai/top-3-feature-attribution-schema.md"
+              - "Edge Explainable AI (XAI) Attribution Aggregator Overview": "08-components/sentinel-nexus/explainable-ai-xai/xai-aggregator-overview.md"
+              - "Auditor REST Endpoints: Querying Explainable Telemetry": "08-components/sentinel-nexus/explainable-ai-xai/xai-api-endpoints.md"
+          - "Getting Started":
+              - "Overview": "08-components/sentinel-nexus/getting-started/index.md"
+              - "Architecture at a Glance": "08-components/sentinel-nexus/getting-started/architecture-at-a-glance.md"
+              - "Containerized Deployment & Docker Compose": "08-components/sentinel-nexus/getting-started/docker-deployment.md"
+              - "Building & Installing Sentinel-Nexus": "08-components/sentinel-nexus/getting-started/installation-and-build.md"
+              - "Central Fleet Command Plane & Collective Defense Architecture": "08-components/sentinel-nexus/getting-started/overview.md"
+              - "System Requirements & Prerequisites": "08-components/sentinel-nexus/getting-started/system-requirements.md"
+              - "Hardened Systemd Service Deployment": "08-components/sentinel-nexus/getting-started/systemd-deployment.md"
+              - "10-Minute Quickstart: Booting Nexus & Connecting Your First Node": "08-components/sentinel-nexus/getting-started/ten-minute-quickstart.md"
+              - "Verifying Services & Port Status": "08-components/sentinel-nexus/getting-started/verifying-services.md"
+          - "Hierarchical Asset Topology":
+              - "Overview": "08-components/sentinel-nexus/hierarchical-asset-topology/index.md"
+              - "Cascading Health Engine & State Machine": "08-components/sentinel-nexus/hierarchical-asset-topology/cascading-health-engine.md"
+              - "Deterministic Sensor & Industrial Asset Identification": "08-components/sentinel-nexus/hierarchical-asset-topology/deterministic-sensor-identifiers.md"
+              - "Fleet Sync Payload Schema (`POST /api/v1/fleet/sync`)": "08-components/sentinel-nexus/hierarchical-asset-topology/fleet-sync-payload-schema.md"
+              - "The 4-Tier Hierarchical Enterprise Asset Model": "08-components/sentinel-nexus/hierarchical-asset-topology/four-tier-hierarchy-model.md"
+              - "Instant 0ms Graceful Disconnect Handling": "08-components/sentinel-nexus/hierarchical-asset-topology/instant-0ms-graceful-disconnect.md"
+              - "Liveness Heartbeat Tracking & Timeout Engine": "08-components/sentinel-nexus/hierarchical-asset-topology/liveness-heartbeat-tracking.md"
+          - "Operations Cli Nexus Ctl":
+              - "Overview": "08-components/sentinel-nexus/operations-cli-nexus-ctl/index.md"
+              - "Command: `nexus-ctl auth login`": "08-components/sentinel-nexus/operations-cli-nexus-ctl/command-auth-login.md"
+              - "Command: `nexus-ctl report`": "08-components/sentinel-nexus/operations-cli-nexus-ctl/command-compliance-reports.md"
+              - "Command: `nexus-ctl fleet list`": "08-components/sentinel-nexus/operations-cli-nexus-ctl/command-fleet-list.md"
+              - "Command: `nexus-ctl ota`": "08-components/sentinel-nexus/operations-cli-nexus-ctl/command-ota-management.md"
+              - "Command: `nexus-ctl threat drop`": "08-components/sentinel-nexus/operations-cli-nexus-ctl/command-threat-drop.md"
+              - "`nexus-ctl` Terminal Administration Tool Overview": "08-components/sentinel-nexus/operations-cli-nexus-ctl/nexus-ctl-overview.md"
+          - "Rest Api Reference":
+              - "Overview": "08-components/sentinel-nexus/rest-api-reference/index.md"
+              - "REST API Overview & Request Specifications": "08-components/sentinel-nexus/rest-api-reference/api-overview.md"
+              - "Compliance & Audit Endpoints (`/api/v1/reports/*`)": "08-components/sentinel-nexus/rest-api-reference/endpoints-compliance.md"
+              - "Fleet Management Endpoints (`/api/v1/fleet/*`)": "08-components/sentinel-nexus/rest-api-reference/endpoints-fleet.md"
+              - "OTA Model Management Endpoints (`/api/v1/ota/*` & `/api/v1/models/*`)": "08-components/sentinel-nexus/rest-api-reference/endpoints-ota-models.md"
+              - "Persistent Real-Time Telemetry Stream (`GET /api/v1/telemetry/stream`)": "08-components/sentinel-nexus/rest-api-reference/endpoints-sse-stream.md"
+              - "Threat Mitigation & XAI Endpoints (`/api/v1/threats/*`)": "08-components/sentinel-nexus/rest-api-reference/endpoints-threats.md"
+          - "Troubleshooting":
+              - "Overview": "08-components/sentinel-nexus/troubleshooting/index.md"
+              - "Debugging Appliance Registration & Enrollment Rejections": "08-components/sentinel-nexus/troubleshooting/appliance-registration-rejections.md"
+              - "Resolving YAML Parser Inline Comment Stripping Bugs": "08-components/sentinel-nexus/troubleshooting/config-file-parsing-errors.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/sentinel-nexus/troubleshooting/faq.md"
+              - "Resolving JWT Authentication & 401 Unauthorized Failures": "08-components/sentinel-nexus/troubleshooting/jwt-auth-401-failures.md"
+              - "Resolving Port Collisions & Socket Binding Failures": "08-components/sentinel-nexus/troubleshooting/port-binding-and-socket-errors.md"
+              - "Troubleshooting Real-Time SSE Stream Disconnects (Port 9444)": "08-components/sentinel-nexus/troubleshooting/sse-stream-disconnects.md"
+              - "Enterprise Support SLAs & Incident Escalation": "08-components/sentinel-nexus/troubleshooting/support.md"
+          - "Tutorials":
+              - "Overview": "08-components/sentinel-nexus/tutorials/index.md"
+              - "Air-Gapped Sneakernet Telemetry & Model Synchronization": "08-components/sentinel-nexus/tutorials/air-gapped-sneakernet-sync.md"
+              - "Walkthrough: Coordinated Multi-Site Zero-Day Attack Containment": "08-components/sentinel-nexus/tutorials/handling-zero-day-incident-in-seconds.md"
+              - "Connecting Sentinel-Nexus to the Cloud SaaS Backend (`app.aryorithm.com`)": "08-components/sentinel-nexus/tutorials/integrating-fastapi-cloud-backend.md"
+              - "Scaling to 5,000 Edge Appliances: Linux OS & gRPC Tuning": "08-components/sentinel-nexus/tutorials/scaling-to-5000-appliances.md"
+              - "Setting Up Mutual TLS (mTLS) PKI Infrastructure": "08-components/sentinel-nexus/tutorials/setting-up-mtls-pki.md"
+          - "Web Command Center":
+              - "Overview": "08-components/sentinel-nexus/web-command-center/index.md"
+              - "Executive KPI Telemetry Cards & Live Metrics": "08-components/sentinel-nexus/web-command-center/active-kpi-telemetry-cards.md"
+              - "Collective Defense Manual Injector UI": "08-components/sentinel-nexus/web-command-center/collective-defense-injector-ui.md"
+              - "Dynamic MITRE ATT&CK Matrix Heatmap (`threat_matrix.js`)": "08-components/sentinel-nexus/web-command-center/mitre-attack-heatmap.md"
+              - "Interactive OTA Canary Management & Staging UI": "08-components/sentinel-nexus/web-command-center/ota-canary-management-ui.md"
+              - "Real-Time Radial Topology Canvas (`fleet_topology.js`)": "08-components/sentinel-nexus/web-command-center/radial-topology-canvas.md"
+              - "Real-Time Telemetry Push Engine (Port 9444 SSE)": "08-components/sentinel-nexus/web-command-center/real-time-sse-stream.md"
+              - "Air-Gapped Web Console Architecture (Port 9443 HTTPS)": "08-components/sentinel-nexus/web-command-center/web-console-architecture.md"
+      - "Sentinel Stack":
+          - "Overview": "08-components/sentinel-stack/index.md"
+          - "Overview": "08-components/sentinel-stack/README.md"
+          - "E2E Test Handbook": "08-components/sentinel-stack/E2E_TEST_HANDBOOK.md"
+          - "Architecture":
+              - "Overview": "08-components/sentinel-stack/architecture/index.md"
+              - "Air-Gapped Installation & Offline Source Pre-Seeding": "08-components/sentinel-stack/architecture/air-gapped-installation-model.md"
+              - "Atomic Rollback Safeguards & Failure Containment": "08-components/sentinel-stack/architecture/atomic-rollback-safeguards.md"
+              - "Dependency Graph Formalization: Symbol Resolution": "08-components/sentinel-stack/architecture/dependency-graph-formalization.md"
+              - "Master Unified CLI (`aryo`) Modular Architecture": "08-components/sentinel-stack/architecture/master-cli-aryo-architecture.md"
+              - "Meta-Installer Architecture & Systems Design": "08-components/sentinel-stack/architecture/meta-installer-architecture.md"
+              - "System-Wide Filesystem Layout & Installation Paths": "08-components/sentinel-stack/architecture/system-layout-and-paths.md"
+              - "The Topological Compilation Directed Acyclic Graph (DAG)": "08-components/sentinel-stack/architecture/topological-compilation-dag.md"
+          - "Bridge To Sentinel Matrix":
+              - "Overview": "08-components/sentinel-stack/bridge-to-sentinel-matrix/index.md"
+              - "Dynamic Library Extraction via `ldd` (`shared/lib/`)": "08-components/sentinel-stack/bridge-to-sentinel-matrix/dynamic-library-extraction-ldd.md"
+              - "Harvesting Host-Compiled Executables (`shared/bin/`)": "08-components/sentinel-stack/bridge-to-sentinel-matrix/harvesting-host-binaries.md"
+              - "Bridge Architecture: Host Compilation to Cyber-Range Handover": "08-components/sentinel-stack/bridge-to-sentinel-matrix/matrix-bridge-architecture.md"
+              - "Protobuf Schemas & Web Asset Handover": "08-components/sentinel-stack/bridge-to-sentinel-matrix/proto-and-web-asset-handover.md"
+              - "One-Touch Handover: Host Compilation to Mesh Launch": "08-components/sentinel-stack/bridge-to-sentinel-matrix/vmware-docker-mesh-handshake.md"
+          - "Compilation Dag Tiers":
+              - "Overview": "08-components/sentinel-stack/compilation-dag-tiers/index.md"
+              - "Tier 1 Build Mechanics: `xinfer-essential` (`libxinfer.so`)": "08-components/sentinel-stack/compilation-dag-tiers/building-tier-1-xinfer.md"
+              - "Tier 2 Build Mechanics: `blackbox-essential` (`libblackbox.so`)": "08-components/sentinel-stack/compilation-dag-tiers/building-tier-2-blackbox.md"
+              - "Tier 3 Build Mechanics: `blackbox-sentinel` (`sentinel` daemon)": "08-components/sentinel-stack/compilation-dag-tiers/building-tier-3-sentinel.md"
+              - "Tier 4 Build Mechanics: `xinfer-forge` (`forge-cli`)": "08-components/sentinel-stack/compilation-dag-tiers/building-tier-4-forge.md"
+              - "Tier 5 Build Mechanics: `sentinel-lab` (`sentinel_lab`)": "08-components/sentinel-stack/compilation-dag-tiers/building-tier-5-lab.md"
+              - "Tier 6 Build Mechanics: `sentinel-nexus` (`sentinel-nexus` & `nexus-ctl`)": "08-components/sentinel-stack/compilation-dag-tiers/building-tier-6-nexus.md"
+              - "Dynamic Linker Cache Refreshes (`ldconfig`)": "08-components/sentinel-stack/compilation-dag-tiers/dynamic-linker-cache-ldconfig.md"
+              - "Parallel Compilation Scaling & RAM Sizing (`make -j`)": "08-components/sentinel-stack/compilation-dag-tiers/parallel-job-scaling-ram.md"
+          - "Configuration And Customization":
+              - "Overview": "08-components/sentinel-stack/configuration-and-customization/index.md"
+              - "Pinning Production Releases: Git Branches & Semantic Tags": "08-components/sentinel-stack/configuration-and-customization/configuring-git-branches-and-tags.md"
+              - "Customizing Compiler Optimization Flags (`-O3`, `-march=native`, `-flto`)": "08-components/sentinel-stack/configuration-and-customization/customizing-cmake-build-flags.md"
+              - "Customizing System Installation Prefixes (`/usr/local` vs. `/opt`)": "08-components/sentinel-stack/configuration-and-customization/customizing-install-paths.md"
+              - "Master Stack Configuration Manifest (`configs/stack.yaml`)": "08-components/sentinel-stack/configuration-and-customization/stack-yaml-specification.md"
+          - "Dependency Management":
+              - "Overview": "08-components/sentinel-stack/dependency-management/index.md"
+              - "eBPF Compiler Toolchains & Kernel Header Alignment": "08-components/sentinel-stack/dependency-management/ebpf-compiler-toolchains.md"
+              - "Non-Interactive Automation: Eliminating Prompts": "08-components/sentinel-stack/dependency-management/non-interactive-execution.md"
+              - "Hardware Acceleration Discovery: Intel OpenVINO & NVIDIA CUDA": "08-components/sentinel-stack/dependency-management/openvino-tensorrt-prerequisites.md"
+              - "PEP 668 Compliance: Isolated `/opt/sentinel-stack/venv`": "08-components/sentinel-stack/dependency-management/pep-668-python-virtual-env.md"
+              - "Managing Ubuntu 24.04/26.04 64-bit `time_t` (`t64`) Transitions": "08-components/sentinel-stack/dependency-management/t64-package-resolution.md"
+              - "Ubuntu Packaging Engine & Automated Dependency Resolution": "08-components/sentinel-stack/dependency-management/ubuntu-packaging-engine.md"
+          - "Getting Started":
+              - "Overview": "08-components/sentinel-stack/getting-started/index.md"
+              - "Architecture at a Glance": "08-components/sentinel-stack/getting-started/architecture-at-a-glance.md"
+              - "1-Click Quickstart: `sudo ./install.sh`": "08-components/sentinel-stack/getting-started/one-click-quickstart.md"
+              - "Meta-Builder Architecture: Automating the 5-Tier Ecosystem": "08-components/sentinel-stack/getting-started/overview.md"
+              - "Post-Installation Next Steps": "08-components/sentinel-stack/getting-started/post-install-next-steps.md"
+              - "System Requirements & Prerequisites": "08-components/sentinel-stack/getting-started/system-requirements.md"
+              - "Verifying the Installed Stack (`sudo make verify`)": "08-components/sentinel-stack/getting-started/verifying-installed-stack.md"
+          - "Installation Phases":
+              - "Overview": "08-components/sentinel-stack/installation-phases/index.md"
+              - "Phase 0: System & Hardware Validation (`00_check_system.sh`)": "08-components/sentinel-stack/installation-phases/phase-0-system-validation.md"
+              - "Phase 1: Dependency Resolution & Packaging (`01_install_dependencies.sh`)": "08-components/sentinel-stack/installation-phases/phase-1-dependency-resolution.md"
+              - "Phase 2: Repository Synchronization (`02_clone_repositories.sh`)": "08-components/sentinel-stack/installation-phases/phase-2-repository-synchronization.md"
+              - "Phase 3: Topological DAG Compilation (`03_build_all_tiers.sh`)": "08-components/sentinel-stack/installation-phases/phase-3-topological-compilation.md"
+              - "Phase 4: Systemd Service Daemonization (`04_setup_systemd.sh`)": "08-components/sentinel-stack/installation-phases/phase-4-systemd-daemonization.md"
+              - "Phase 5: Automated Smoke Testing (`05_verify_installation.sh`)": "08-components/sentinel-stack/installation-phases/phase-5-smoke-testing.md"
+              - "Chronological Pipeline Execution: Phase 0 to Phase 5": "08-components/sentinel-stack/installation-phases/pipeline-overview.md"
+          - "Operations And Makefile":
+              - "Overview": "08-components/sentinel-stack/operations-and-makefile/index.md"
+              - "Automated Configuration & State Backup": "08-components/sentinel-stack/operations-and-makefile/automated-backup-and-recovery.md"
+              - "Clean Uninstallation & System Purge Guide": "08-components/sentinel-stack/operations-and-makefile/clean-uninstallation-guide.md"
+              - "Makefile Target Reference & Operations Cheat Sheet": "08-components/sentinel-stack/operations-and-makefile/makefile-reference.md"
+              - "Monitoring Daemon Health & Socket Listeners (`sudo make status`)": "08-components/sentinel-stack/operations-and-makefile/monitoring-daemons-status.md"
+              - "Updating Installed Tiers & Incremental Recompilation": "08-components/sentinel-stack/operations-and-makefile/updating-installed-tiers.md"
+          - "Systemd Daemonization":
+              - "Overview": "08-components/sentinel-stack/systemd-daemonization/index.md"
+              - "Production Unit Configuration: `sentinel.service`": "08-components/sentinel-stack/systemd-daemonization/blackbox-sentinel-service.md"
+              - "Centralized Daemon Logging & `journalctl` Filtering": "08-components/sentinel-stack/systemd-daemonization/daemon-logging-and-journalctl.md"
+              - "Granular Linux Capabilities Management": "08-components/sentinel-stack/systemd-daemonization/linux-capabilities-management.md"
+              - "Real-Time Process Scheduling (`SCHED_RR` Priority 98)": "08-components/sentinel-stack/systemd-daemonization/real-time-process-scheduling.md"
+              - "Production Unit Configuration: `sentinel-nexus.service`": "08-components/sentinel-stack/systemd-daemonization/sentinel-nexus-service.md"
+              - "Linux Systemd Service Architecture & Lifecycle Management": "08-components/sentinel-stack/systemd-daemonization/systemd-architecture.md"
+          - "Troubleshooting":
+              - "Overview": "08-components/sentinel-stack/troubleshooting/index.md"
+              - "Resolving Dynamic Linker Errors: `cannot open shared object file`": "08-components/sentinel-stack/troubleshooting/dynamic-linker-library-not-found.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/sentinel-stack/troubleshooting/faq.md"
+              - "Resolving gRPC & Protocol Buffers Linking Errors": "08-components/sentinel-stack/troubleshooting/grpc-protobuf-linking-errors.md"
+              - "Debugging Missing Linux Kernel Headers during eBPF Compilation": "08-components/sentinel-stack/troubleshooting/missing-kernel-headers.md"
+              - "Resolving Compiler Out-of-Memory (OOM) Fatal Crashes": "08-components/sentinel-stack/troubleshooting/oom-compiler-crashes.md"
+              - "Resolving Python PEP 668 `externally-managed-environment` Errors": "08-components/sentinel-stack/troubleshooting/python-externally-managed-errors.md"
+              - "Enterprise Support SLAs, Issue Escalation & Bug Reporting": "08-components/sentinel-stack/troubleshooting/support.md"
+              - "Diagnosing Systemd Service Launch Failures (`status=203/EXEC`, `status=1`)": "08-components/sentinel-stack/troubleshooting/systemd-service-failed-starts.md"
+          - "Tutorials":
+              - "Master Integrated Tutorial: The Complete Aryorithm Ecosystem": "08-components/sentinel-stack/tutorials/master-integrated-tutorial.md"
+          - "Verification And Smoke Tests":
+              - "Overview": "08-components/sentinel-stack/verification-and-smoke-tests/index.md"
+              - "Automated Continuous Integration (CI/CD Pipeline)": "08-components/sentinel-stack/verification-and-smoke-tests/automated-ci-cd-integration.md"
+              - "Tier 1 Assertion Check: `libxinfer.so`": "08-components/sentinel-stack/verification-and-smoke-tests/tier-1-libxinfer-check.md"
+              - "Tier 2 Assertion Check: `libblackbox.so` & `xdp_filter.o`": "08-components/sentinel-stack/verification-and-smoke-tests/tier-2-libblackbox-check.md"
+              - "Tier 3 Assertion Check: `blackbox-sentinel` (`sentinel` daemon)": "08-components/sentinel-stack/verification-and-smoke-tests/tier-3-sentinel-check.md"
+              - "Tier 4 Assertion Check: `xinfer-forge` (`forge-cli`)": "08-components/sentinel-stack/verification-and-smoke-tests/tier-4-forge-cli-check.md"
+              - "Tier 5 Assertion Check: `sentinel-lab` (`sentinel_lab`)": "08-components/sentinel-stack/verification-and-smoke-tests/tier-5-sentinel-lab-check.md"
+              - "Tier 6 Assertion Check: `sentinel-nexus` & `nexus-ctl`": "08-components/sentinel-stack/verification-and-smoke-tests/tier-6-nexus-ctl-check.md"
+              - "Verification Suite Overview & Smoke-Testing Matrix": "08-components/sentinel-stack/verification-and-smoke-tests/verification-suite-overview.md"
+      - "Vision Guard":
+          - "Overview": "08-components/vision-guard/README.md"
+      - "Xinfer Essential":
+          - "Overview": "08-components/xinfer-essential/index.md"
+          - "Overview": "08-components/xinfer-essential/README.md"
+          - "Api Reference":
+              - "Overview": "08-components/xinfer-essential/api-reference/index.md"
+              - "Data Types, Precision & Enums": "08-components/xinfer-essential/api-reference/data-types.md"
+              - "Struct `xinfer::EngineConfig`": "08-components/xinfer-essential/api-reference/engine-config.md"
+              - "Class `xinfer::InferenceException` & Error Handling": "08-components/xinfer-essential/api-reference/error-handling.md"
+              - "Class `xinfer::InferenceEngine`": "08-components/xinfer-essential/api-reference/inference-engine.md"
+              - "Class `xinfer::ModelHub`": "08-components/xinfer-essential/api-reference/model-hub.md"
+              - "Class `xinfer::PluginManager`": "08-components/xinfer-essential/api-reference/plugin-manager.md"
+              - "Class `xinfer::Tensor`": "08-components/xinfer-essential/api-reference/tensor.md"
+          - "Architecture":
+              - "Core Engine Design & Execution Pipeline": "08-components/xinfer-essential/architecture/core-engine-design.md"
+              - "Memory Domains & Address Space Arbiter": "08-components/xinfer-essential/architecture/memory-domains.md"
+              - "Symbol Isolation & Dynamic Linker Boundaries": "08-components/xinfer-essential/architecture/symbol-isolation.md"
+              - "Thread Safety, Concurrency & Re-Entrancy": "08-components/xinfer-essential/architecture/thread-safety-concurrency.md"
+              - "Zero-Copy Memory Model": "08-components/xinfer-essential/architecture/zero-copy-model.md"
+          - "Benchmarking":
+              - "Empirical Bare-Metal Benchmark Results": "08-components/xinfer-essential/benchmarking/bare-metal-results.md"
+              - "Comparative Studies: xInfer vs. Industry Frameworks": "08-components/xinfer-essential/benchmarking/comparative-studies.md"
+              - "Memory Profiling & Heap Churn Diagnostics": "08-components/xinfer-essential/benchmarking/memory-profiling.md"
+              - "Benchmarking Methodology & Microsecond Profiling Standards": "08-components/xinfer-essential/benchmarking/methodology.md"
+              - "Power Efficiency & Performance-per-Watt Profiling": "08-components/xinfer-essential/benchmarking/power-efficiency-joules.md"
+          - "Getting Started":
+              - "CMake Integration": "08-components/xinfer-essential/getting-started/cmake-integration.md"
+              - "5-Minute \"Hello World\" Quickstart": "08-components/xinfer-essential/getting-started/hello-world.md"
+              - "Building & Installing `xinfer-essential`": "08-components/xinfer-essential/getting-started/installation.md"
+              - "High-Level Runtime Capabilities & Design Principles": "08-components/xinfer-essential/getting-started/overview.md"
+              - "System Requirements & Prerequisites": "08-components/xinfer-essential/getting-started/system-requirements.md"
+              - "Verifying Your Installation": "08-components/xinfer-essential/getting-started/verifying-installation.md"
+          - "Memory Management":
+              - "64-Byte Cache Alignment & TLB Optimization": "08-components/xinfer-essential/memory-management/alignment-and-cache.md"
+              - "Direct Mapping of Linux Kernel DMA-BUF Descriptors": "08-components/xinfer-essential/memory-management/dma-buf-integration.md"
+              - "Allocating Non-Pageable Memory (`mlock` & `cudaHostRegister`)": "08-components/xinfer-essential/memory-management/host-pinned-memory.md"
+              - "Tensor Backing Buffers & Persistent Allocation Pools": "08-components/xinfer-essential/memory-management/tensor-backing-buffers.md"
+              - "Unified Virtual Address Spaces on Heterogeneous SoCs": "08-components/xinfer-essential/memory-management/unified-memory.md"
+          - "Model Hub":
+              - "Air-Gapped & Offline Deployment Mode": "08-components/xinfer-essential/model-hub/air-gapped-offline-mode.md"
+              - "Pre-Execution Cryptographic Integrity Enforcement": "08-components/xinfer-essential/model-hub/cryptographic-verification.md"
+              - "HTTPS Remote Caching & Synchronization Rules": "08-components/xinfer-essential/model-hub/https-caching-rules.md"
+              - "ModelHub Architecture & Dynamic Resolution Pipeline": "08-components/xinfer-essential/model-hub/modelhub-architecture.md"
+              - "Supported Model Serialization Formats": "08-components/xinfer-essential/model-hub/supported-model-formats.md"
+          - "Plugin Development":
+              - "Writing, Compiling & Testing a Custom Plugin": "08-components/xinfer-essential/plugin-development/building-custom-plugins.md"
+              - "The C++20 `IInferencePlugin` ABI Contract": "08-components/xinfer-essential/plugin-development/iinference-plugin-interface.md"
+              - "Plugin Architecture & Dynamic Linker Mechanics": "08-components/xinfer-essential/plugin-development/plugin-architecture.md"
+              - "Plugin Lifecycle: Registration, Validation & Teardown": "08-components/xinfer-essential/plugin-development/plugin-lifecycle.md"
+              - "Standard Plugins":
+                  - "AES Weight Decryption Plugin (`libxinfer_plugin_crypto.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/aes-weight-decryption.md"
+                  - "DICOM PACS Normalizer Plugin (`libxinfer_plugin_dicom.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/dicom-pacs-normalizer.md"
+                  - "Mel-Spectrogram FFT Plugin (`libxinfer_plugin_melspec.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/mel-spectrogram-fft.md"
+                  - "Modbus APDU Vectorizer Plugin (`libxinfer_plugin_modbus.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/modbus-apdu-vectorizer.md"
+                  - "NetFlow Tensor Assembler Plugin (`libxinfer_plugin_netflow.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/netflow-tensor-assembler.md"
+                  - "NVDEC Video Unpacker Plugin (`libxinfer_plugin_nvdec.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/nvdec-video-unpacker.md"
+                  - "Thermal Matrix Normalizer Plugin (`libxinfer_plugin_thermal.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/thermal-matrix-normalizer.md"
+                  - "UltraFace Landmark Detector Plugin (`libxinfer_plugin_ultraface.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/ultraface-detector.md"
+                  - "YOLO NMS Decoder Plugin (`libxinfer_plugin_yolo_nms.so`)": "08-components/xinfer-essential/plugin-development/standard-plugins/yolo-nms-decoder.md"
+          - "Silicon Backends":
+              - "Overview": "08-components/xinfer-essential/silicon-backends/index.md"
+              - "Ambarella CVFlow Backend (`libxinfer_cvflow.so`)": "08-components/xinfer-essential/silicon-backends/ambarella-cvflow.md"
+              - "AMD Ryzen AI Backend (`libxinfer_ryzen_ai.so`)": "08-components/xinfer-essential/silicon-backends/amd-ryzen-ai.md"
+              - "AMD Vitis AI Backend (`libxinfer_vitis_ai.so`)": "08-components/xinfer-essential/silicon-backends/amd-vitis-ai.md"
+              - "Apple CoreML Backend (`libxinfer_coreml.so` / `libxinfer_coreml.dylib`)": "08-components/xinfer-essential/silicon-backends/apple-coreml.md"
+              - "Google Coral Edge TPU Backend (`libxinfer_coral.so`)": "08-components/xinfer-essential/silicon-backends/google-coral-edgetpu.md"
+              - "Hailo-8 HailoRT Backend (`libxinfer_hailo.so`)": "08-components/xinfer-essential/silicon-backends/hailo-hailort.md"
+              - "Intel FPGA AI Suite Backend (`libxinfer_intel_fpga.so`)": "08-components/xinfer-essential/silicon-backends/intel-fpga-ai-suite.md"
+              - "Intel OpenVINO Backend (`libxinfer_openvino.so`)": "08-components/xinfer-essential/silicon-backends/intel-openvino.md"
+              - "Lattice sensAI Backend (`libxinfer_sensai.so`)": "08-components/xinfer-essential/silicon-backends/lattice-sensai.md"
+              - "MediaTek NeuroPilot Backend (`libxinfer_neuropilot.so`)": "08-components/xinfer-essential/silicon-backends/mediatek-neuropilot.md"
+              - "Microchip VectorBlox Backend (`libxinfer_vectorblox.so`)": "08-components/xinfer-essential/silicon-backends/microchip-vectorblox.md"
+              - "NVIDIA TensorRT Backend (`libxinfer_tensorrt.so`)": "08-components/xinfer-essential/silicon-backends/nvidia-tensorrt.md"
+              - "Qualcomm QNN Backend (`libxinfer_qnn.so`)": "08-components/xinfer-essential/silicon-backends/qualcomm-qnn.md"
+              - "Rockchip RKNN Backend (`libxinfer_rknn.so`)": "08-components/xinfer-essential/silicon-backends/rockchip-rknn.md"
+              - "Samsung ENN Backend (`libxinfer_samsung_enn.so`)": "08-components/xinfer-essential/silicon-backends/samsung-enn.md"
+          - "Troubleshooting":
+              - "Hardware Backend Initialization Failures": "08-components/xinfer-essential/troubleshooting/backend-initialization-failures.md"
+              - "Common Build & Compilation Errors": "08-components/xinfer-essential/troubleshooting/common-build-errors.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/xinfer-essential/troubleshooting/faq.md"
+              - "Linker & Dynamic Symbol Conflict Diagnostics": "08-components/xinfer-essential/troubleshooting/linker-symbol-conflicts.md"
+              - "Out-of-Memory (OOM) & DMA Allocation Diagnostics": "08-components/xinfer-essential/troubleshooting/out-of-memory-diagnostics.md"
+              - "Enterprise Support & Issue Reporting": "08-components/xinfer-essential/troubleshooting/support.md"
+          - "Tutorials":
+              - "Running Production and Candidate Models in Parallel (Shadow Execution)": "08-components/xinfer-essential/tutorials/dual-model-shadow-execution.md"
+              - "NetFlow Anomaly Scoring in Under 12 Microseconds": "08-components/xinfer-essential/tutorials/netflow-threat-autoencoder.md"
+              - "Real-Time 30 FPS Camera Vision on Rockchip RK3588 & Jetson": "08-components/xinfer-essential/tutorials/realtime-yolo-edge-vision.md"
+              - "Inline Industrial Control SCADA Modbus Anomaly Inspection": "08-components/xinfer-essential/tutorials/scada-modbus-anomaly-detection.md"
+              - "Real-Time Industrial Equipment Thermal Overheating Monitoring": "08-components/xinfer-essential/tutorials/thermal-overheating-detector.md"
+      - "Xinfer Forge":
+          - "Overview": "08-components/xinfer-forge/index.md"
+          - "Overview": "08-components/xinfer-forge/README.md"
+          - "Architecture":
+              - "Overview": "08-components/xinfer-forge/architecture/index.md"
+              - "100% Air-Gapped On-Premises Execution Model": "08-components/xinfer-forge/architecture/air-gapped-execution-model.md"
+              - "The Closed-Loop Active Learning Flywheel": "08-components/xinfer-forge/architecture/closed-loop-flywheel-design.md"
+              - "Continual Learning Engine Architecture & Event Loop": "08-components/xinfer-forge/architecture/continual-learning-architecture.md"
+              - "Mathematical Modeling of Adversarial Data Poisoning": "08-components/xinfer-forge/architecture/the-adversarial-poisoning-problem.md"
+              - "The Concept Drift Problem in Cyber-Physical Networks": "08-components/xinfer-forge/architecture/the-concept-drift-problem.md"
+          - "Benchmarking":
+              - "Overview": "08-components/xinfer-forge/benchmarking/index.md"
+              - "Training Execution Speeds: Edge CPU vs. Enterprise GPU": "08-components/xinfer-forge/benchmarking/cpu-vs-gpu-training-speed.md"
+              - "6-Month Accuracy Comparison: Static Model vs. `xinfer-forge`": "08-components/xinfer-forge/benchmarking/drift-adaptation-curves.md"
+              - "Benchmarking Methodology & Continual Drift Protocols": "08-components/xinfer-forge/benchmarking/methodology.md"
+              - "Adversarial Poisoning Resilience Experiments": "08-components/xinfer-forge/benchmarking/poisoning-resilience-experiments.md"
+              - "Resource Footprint: Memory, Disk & Retention Auditing": "08-components/xinfer-forge/benchmarking/resource-footprint.md"
+          - "Cli Reference":
+              - "Overview": "08-components/xinfer-forge/cli-reference/index.md"
+              - "`forge-cli` Command Line Interface Overview": "08-components/xinfer-forge/cli-reference/cli-overview.md"
+              - "Command: `forge-cli auto-cycle`": "08-components/xinfer-forge/cli-reference/command-auto-cycle.md"
+              - "Command: `forge-cli export-onnx`": "08-components/xinfer-forge/cli-reference/command-export-onnx.md"
+              - "Command: `forge-cli stage`": "08-components/xinfer-forge/cli-reference/command-stage.md"
+              - "Command: `forge-cli train`": "08-components/xinfer-forge/cli-reference/command-train.md"
+              - "Command: `forge-cli validate-safety`": "08-components/xinfer-forge/cli-reference/command-validate-safety.md"
+              - "Master Configuration Manifest (`forge_config.yaml`)": "08-components/xinfer-forge/cli-reference/configuration-files.md"
+          - "Compilation And Staging":
+              - "Overview": "08-components/xinfer-forge/compilation-and-staging/index.md"
+              - "Cryptographic SHA-256 Hashing & Integrity Manifests": "08-components/xinfer-forge/compilation-and-staging/cryptographic-hashing-sha256.md"
+              - "Dynamic Batch Axes: Single-Frame to Saturation Ingestion": "08-components/xinfer-forge/compilation-and-staging/dynamic-batch-axes.md"
+              - "Automated INT8 Post-Training Quantization (PTQ) & QDQ Graph Compilation": "08-components/xinfer-forge/compilation-and-staging/int8-ptq-quantization.md"
+              - "Nexus Fleet REST Staging API (`POST /api/v1/ota/stage`)": "08-components/xinfer-forge/compilation-and-staging/nexus-rest-staging-api.md"
+              - "ONNX Opset 17 Export Pipeline (`forge/export/onnx_exporter.py`)": "08-components/xinfer-forge/compilation-and-staging/onnx-export-pipeline.md"
+              - "The Staged Rollout Lifecycle & RollbackGuard": "08-components/xinfer-forge/compilation-and-staging/staged-rollout-lifecycle.md"
+          - "Compliance":
+              - "Overview": "08-components/xinfer-forge/compliance/index.md"
+              - "Immutable Logging of Training Runs & Weight Lineage": "08-components/xinfer-forge/compliance/auditing-training-runs.md"
+              - "Data Privacy, Zero-Egress & GDPR Non-PII Guarantees": "08-components/xinfer-forge/compliance/data-privacy-zero-egress.md"
+              - "EU AI Act Article 15: Accuracy, Robustness & Anti-Poisoning Mandates": "08-components/xinfer-forge/compliance/eu-ai-act-article-15.md"
+              - "NIST SP 800-218 Secure Software Development Framework (SSDF)": "08-components/xinfer-forge/compliance/nist-sp-800-218-ssdf.md"
+          - "Getting Started":
+              - "Overview": "08-components/xinfer-forge/getting-started/index.md"
+              - "Architecture at a Glance": "08-components/xinfer-forge/getting-started/architecture-at-a-glance.md"
+              - "Package Installation & Virtual Environment Setup": "08-components/xinfer-forge/getting-started/installation.md"
+              - "Edge Continual Active Learning Without Cloud Connectivity": "08-components/xinfer-forge/getting-started/overview.md"
+              - "5-Minute Quickstart: Your First Model Adaptation Run": "08-components/xinfer-forge/getting-started/quickstart-first-adaptation.md"
+              - "System Requirements & Prerequisites": "08-components/xinfer-forge/getting-started/system-requirements.md"
+              - "Verifying Your Environment & Diagnostic Self-Test": "08-components/xinfer-forge/getting-started/verifying-setup.md"
+          - "Nexus Integration":
+              - "Overview": "08-components/xinfer-forge/nexus-integration/index.md"
+              - "Active Learning: The Uncertainty Entropy Gate ($0.40 - 0.60$)": "08-components/xinfer-forge/nexus-integration/active-learning-uncertainty-gate.md"
+              - "Automated Wrapper Script (`deploy/run_nexus_adaptation.sh`)": "08-components/xinfer-forge/nexus-integration/automated-wrapper-script.md"
+              - "Closed-Loop Verification: Model v2 Resolves v1 Edge Cases": "08-components/xinfer-forge/nexus-integration/closed-loop-validation-testing.md"
+              - "Dataset Discovery & Inotify Watcher Loop": "08-components/xinfer-forge/nexus-integration/dataset-discovery-watcher.md"
+              - "Nexus Bridge Architecture (`forge/nexus_bridge.py`)": "08-components/xinfer-forge/nexus-integration/nexus-bridge-architecture.md"
+              - "Parsing Curated CSV Batches & Manifest Descriptors": "08-components/xinfer-forge/nexus-integration/parsing-curated-csv-batches.md"
+          - "Safety Regression Gate":
+              - "Overview": "08-components/xinfer-forge/safety-regression-gate/index.md"
+              - "Alert Dispatch on Regression: CISO Escalation Protocol": "08-components/xinfer-forge/safety-regression-gate/alert-dispatch-on-regression.md"
+              - "The Automated Purge Circuit (`safety_gate.py`)": "08-components/xinfer-forge/safety-regression-gate/automated-purge-circuit.md"
+              - "Golden Attacks Corpus Structure (`golden_attacks.yaml`)": "08-components/xinfer-forge/safety-regression-gate/golden-attacks-corpus.md"
+              - "The Safety Gate Philosophy: Zero-Tolerance Regression Invariant": "08-components/xinfer-forge/safety-regression-gate/safety-gate-philosophy.md"
+              - "Threat Categories Covered in the Golden Attacks Suite": "08-components/xinfer-forge/safety-regression-gate/threat-categories-covered.md"
+              - "TPM 2.0 PCR Sealing of the Golden Attack Corpus": "08-components/xinfer-forge/safety-regression-gate/tpm-pcr-sealing.md"
+              - "Zero-Tolerance Regression Mathematics": "08-components/xinfer-forge/safety-regression-gate/zero-tolerance-math.md"
+          - "Self Supervised Engine":
+              - "Overview": "08-components/xinfer-forge/self-supervised-engine/index.md"
+              - "Hyperparameter Tuning & Training Baselines": "08-components/xinfer-forge/self-supervised-engine/hyperparameter-tuning.md"
+              - "InfoNCE Contrastive Representation Learning": "08-components/xinfer-forge/self-supervised-engine/infonce-contrastive-learning.md"
+              - "Latent Bottleneck Geometry ($z \\in \\mathbb{R}^8$) & Anomaly Separation": "08-components/xinfer-forge/self-supervised-engine/latent-embedding-space.md"
+              - "Composite Loss Optimization Formulation": "08-components/xinfer-forge/self-supervised-engine/loss-optimization-math.md"
+              - "32-Dimensional Tabular Masked Autoencoder (MAE) Topology": "08-components/xinfer-forge/self-supervised-engine/mae-architecture.md"
+              - "Neural Layer Specifications: Projections & Activations": "08-components/xinfer-forge/self-supervised-engine/neural-layer-specifications.md"
+              - "Stochastic Feature Masking Strategy for Tabular Flow Vectors": "08-components/xinfer-forge/self-supervised-engine/stochastic-masking-strategy.md"
+          - "Troubleshooting":
+              - "Overview": "08-components/xinfer-forge/troubleshooting/index.md"
+              - "Technical Frequently Asked Questions (FAQ)": "08-components/xinfer-forge/troubleshooting/faq.md"
+              - "Resolving Loss Divergence, Exploding Gradients & NaNs": "08-components/xinfer-forge/troubleshooting/loss-divergence-and-nans.md"
+              - "Nexus Staging Failures & REST API Troubleshooting": "08-components/xinfer-forge/troubleshooting/nexus-staging-failures.md"
+              - "Resolving Python PEP 668 Virtual Environment Issues": "08-components/xinfer-forge/troubleshooting/python-pep668-venv-issues.md"
+              - "Safety Gate Rejection Diagnostics & Remediation": "08-components/xinfer-forge/troubleshooting/safety-gate-rejection-guide.md"
+              - "Enterprise Support SLAs & Incident Escalation": "08-components/xinfer-forge/troubleshooting/support.md"
+          - "Tutorials":
+              - "Overview": "08-components/xinfer-forge/tutorials/index.md"
+              - "Embedding Proprietary Zero-Day Signatures into the Safety Gate": "08-components/xinfer-forge/tutorials/adding-custom-golden-attacks.md"
+              - "Deploying Forge Inside the `sentinel-matrix` VMware Mesh": "08-components/xinfer-forge/tutorials/deploying-forge-in-vmware.md"
+              - "Investigating & Recovering from Adversarial Poisoning Rejections": "08-components/xinfer-forge/tutorials/recovering-from-poisoning-alerts.md"
+              - "End-to-End Retraining on Raw Industrial Network Captures": "08-components/xinfer-forge/tutorials/training-on-ambient-netflow.md"
+              - "Tuning the Tabular MAE Masking Ratio for SCADA vs. IT Traffic": "08-components/xinfer-forge/tutorials/tuning-mae-masking-ratio.md"
+  - 9. Business & Research Archive:
+      - "Overview": "09-archive-business-and-research/README.md"
+      - "Academic Papers":
+          - "Sentinel-Lab: Academic Research Kit (ARK)": "09-archive-business-and-research/academic_papers/ACADEMIC_KIT.md"
+      - "Business Plans":
+          - "Blackbox Sentinel Technologies, Inc.": "09-archive-business-and-research/business_plans/01.md"
+          - "Blackbox Sentinel Technologies, Inc.": "09-archive-business-and-research/business_plans/02.md"
+          - "IGNITION AI & AEGIS SKY": "09-archive-business-and-research/business_plans/BUSINESS_PALN.md"
+          - "IGNITION AI: BUSINESS PLAN": "09-archive-business-and-research/business_plans/BUSINESS_PLAN.md"
+          - "IGNITION AI: BUSINESS PLAN": "09-archive-business-and-research/business_plans/BUSINESS_PLAN_NEW.md"
+          - "IGNITION AI: MASTER BUSINESS PLAN": "09-archive-business-and-research/business_plans/BUSINESS_PLAN_NEW_DETAILED.md"
+      - "Repo Notes":
+          - "Blackbox Essential":
+              - "1. Create build directory": "09-archive-business-and-research/repo_notes/blackbox-essential/compile.md"
+              - "Src":
+                  - "Mitigation":
+                      - "Xdp Drop Copile": "09-archive-business-and-research/repo_notes/blackbox-essential/src/mitigation/xdp_drop_copile.md"
+              - "Temp":
+                  - "Mine":
+                      - "File Structure": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/file_structure.md"
+                      - "Startup":
+                          - "Product Specification: Blackbox Sentinel™": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/blackbox_sentinel.md"
+                          - "Comercial Products": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/comercial_products.md"
+                          - "Commercial Products 02": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/commercial_products_02.md"
+                          - "Cybersecurity Titles For Ai": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/cybersecurity_titles_for_ai.md"
+                          - "Cybersecurity Titles For Ai Table": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/cybersecurity_titles_for_ai_table.md"
+                          - "Projects Structure": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/projects_structure.md"
+                          - "Qa":
+                              - "Does The Xinfer Essential Has Capability To Load And Use Onnx Right Now": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/qa/does the xinfer essential has capability to load and use ONNX right now.md"
+                              - "I Dont Think This Version Of Blackbox Can Be The Startup That You Explaned To Be Above": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/qa/i dont think this version of blackbox can be the startup that you explaned to be above.md"
+                              - "I Wonder How Blackbox Can Be As Revolutionary Startup": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/qa/i wonder how blackbox can be as revolutionary startup.md"
+                          - "Steps":
+                              - "01": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/steps/01.md"
+                              - "02": "09-archive-business-and-research/repo_notes/blackbox-essential/temp/mine/startup/steps/02.md"
+          - "Blackbox Sentinel":
+              - "1. Run the appliance installer": "09-archive-business-and-research/repo_notes/blackbox-sentinel/build.md"
+              - "Blackbox Sentinel: Commercial Cyber-Physical Defense Appliance": "09-archive-business-and-research/repo_notes/blackbox-sentinel/README copy.md"
+              - "Run": "09-archive-business-and-research/repo_notes/blackbox-sentinel/run.md"
+              - "Simulation":
+                  - "Run Smulation": "09-archive-business-and-research/repo_notes/blackbox-sentinel/simulation/run_smulation.md"
+              - "Temp":
+                  - "Blackbox Sentinel Ecosystem: Master Architecture & Project Handover Document": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/brief_for_next_session.md"
+                  - "Close Sentinel": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/close_sentinel.md"
+                  - "Datasets": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/datasets.md"
+                  - "Infinite Simulation": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/infinite_simulation.md"
+                  - "Interactive Stress Test": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/interactive_stress_test.md"
+                  - "Massive Stress Test": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/massive_stress_test.md"
+                  - "Simulation": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/simulation.md"
+                  - "To Page 04 Report": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/to_page_04_report.md"
+                  - "Topology": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/topology.md"
+                  - "Business Plan":
+                      - "Blackbox Sentinel Technologies, Inc.": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/business_plan/01.md"
+                      - "Blackbox Sentinel Technologies, Inc.": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/business_plan/02.md"
+                  - "Extensibility":
+                      - "Part 1: `blackbox-sentinel` Integration": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/extensibility/run.md"
+                  - "Mine":
+                      - "Benchmarks":
+                          - "Benchmark Report: Blackbox Sentinel™ vs. Global SIEM Platforms": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/benchmarks/01_stress_test_result_by_ai.md"
+                      - "Future":
+                          - "00 Modules And Plugins Conflicts": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/future/00_modules_and_plugins_conflicts.md"
+                          - "01 Modules File Strcture": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/future/01_modules_file_strcture.md"
+                          - "02 Modules File Strcture Extended": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/future/02_modules_file_strcture_extended.md"
+                          - "03 Modules File Strcture Final": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/future/03_modules_file_strcture_final.md"
+                          - "04 Sentinel Lab": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/future/04_sentinel_lab.md"
+                          - "05 Models Used By Modules": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/future/05_models_used_by_modules.md"
+                          - "06 Models Names With Link": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/future/06_models_names_with_link.md"
+                      - "Plugins":
+                          - "Big List": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/plugins/big_list.md"
+                          - "Big Table": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/plugins/big_table.md"
+                          - "List": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/plugins/list.md"
+                          - "New Big Table": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/plugins/new_big_table.md"
+                      - "Startup Data":
+                          - "01 First Thoughts": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/startup_data/01_first_thoughts.md"
+                          - "Master Startup Roadmap: Blackbox Sentinel™": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/startup_data/02_roadmap.md"
+                          - "Future Of Sentinel": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/startup_data/future_of_sentinel.md"
+                          - "Phases":
+                              - "01": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/startup_data/phases/01.md"
+                              - "03": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/startup_data/phases/03.md"
+                              - "03 Models": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/startup_data/phases/03_models.md"
+                      - "Web Application":
+                          - "01 Strucutre": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/mine/web_application/01_strucutre.md"
+                  - "Model Usability":
+                      - "Model Routes Designation": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/model_usability/model_routes_designation.md"
+                      - "Packages Using Models": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/model_usability/packages_using_models.md"
+                  - "Plugin Development":
+                      - "01": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/plugin_development/01.md"
+                  - "Sdk":
+                      - "Master Engineering Report: 3-Tier Extensibility Engine & Plugin SDK": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/sdk/master_engineering_report_3_tier_extensibility_engine__plugin_sdk.md"
+                  - "Sentinel Ctl":
+                      - "Method 1: Using `sentinel-ctl` (Appliance & Edge Client)": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/sentinel_ctl/download_resources.md"
+                  - "Sentinel Pkg":
+                      - "Build Tutorial": "09-archive-business-and-research/repo_notes/blackbox-sentinel/temp/sentinel_pkg/build_tutorial.md"
+              - "Tools":
+                  - "Docs":
+                      - "Hardware Enrollment Usage": "09-archive-business-and-research/repo_notes/blackbox-sentinel/tools/docs/hardware_enrollment_usage.md"
+                  - "Sdk":
+                      - "Docs":
+                          - "Recompile blackbox-sentinel binaries": "09-archive-business-and-research/repo_notes/blackbox-sentinel/tools/sdk/docs/sentinel_artifact_usage.md"
+              - "Web":
+                  - "Assets":
+                      - "Todo": "09-archive-business-and-research/repo_notes/blackbox-sentinel/web/assets/todo.md"
+          - "Sentinel Lab":
+              - "Sentinel-Lab: Academic Research Kit (ARK)": "09-archive-business-and-research/repo_notes/sentinel-lab/ACADEMIC_KIT.md"
+              - "1. Compile kernel eBPF bytecode": "09-archive-business-and-research/repo_notes/sentinel-lab/build.md"
+              - "Install": "09-archive-business-and-research/repo_notes/sentinel-lab/INSTALL.md"
+              - "Temp":
+                  - "Build System": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/build_system.md"
+                  - "Codes Launch": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/codes_launch.md"
+                  - "ARYORITHM TECHNOLOGIES / SENTINEL-LAB": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/features_report.md"
+                  - "File Structure": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/file_structure.md"
+                  - "Full Example": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/full_example.md"
+                  - "Independent Structure": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/independent_structure.md"
+                  - "Real Life Test": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/real_life_test.md"
+                  - "Academic":
+                      - "How To": "09-archive-business-and-research/repo_notes/sentinel-lab/temp/academic/how_to.md"
+          - "Sentinel Matrix":
+              - "1. Create or update /etc/docker/daemon.json with reliable DNS servers": "09-archive-business-and-research/repo_notes/sentinel-matrix/change_dns.md"
+              - "1. Kill the background host sentinel-nexus process holding port 9443": "09-archive-business-and-research/repo_notes/sentinel-matrix/force_kill_docker.md"
+              - "Sentinel Matrix: Autonomous Cyber-Range & Simulation Mesh": "09-archive-business-and-research/repo_notes/sentinel-matrix/install.md"
+              - "1. Reset AppArmor shims, restart docker, and clear stuck containers with 1 command": "09-archive-business-and-research/repo_notes/sentinel-matrix/launch.md"
+              - "Sentinel Matrix: Autonomous Cyber-Range & Simulation Mesh": "09-archive-business-and-research/repo_notes/sentinel-matrix/README copy.md"
+              - "Docker":
+                  - "Types": "09-archive-business-and-research/repo_notes/sentinel-matrix/docker/types.md"
+              - "Scenarios":
+                  - "Load and launch the 3 water treatment PLCs dynamically": "09-archive-business-and-research/repo_notes/sentinel-matrix/scenarios/usage.md"
+              - "Temp":
+                  - "Create Dynamic Scenario From Healty Static Model": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/create_dynamic_scenario_from_healty_static_model.md"
+                  - "Create Scenario Using 570 Sensors": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/create_scenario_using_570_sensors.md"
+                  - "Method 1: Using `sentinel-ctl` (Appliance & Edge Client)": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/download_resources.md"
+                  - "Next Steps": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/next_steps.md"
+                  - "Run": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/run.md"
+                  - "Sentinel-Matrix: Master Architecture, Operations & Field Troubleshooting Manual": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/troubelshooting.md"
+                  - "Usage": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/usage.md"
+                  - "Mine":
+                      - "01 Introduction": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/mine/01_introduction.md"
+                      - "02 File Structure": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/mine/02_file_structure.md"
+                  - "Scenarios To Create":
+                      - "Batch 1": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/scenarios_to_create/batch_1.md"
+                      - "Batch 2": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/scenarios_to_create/batch_2.md"
+                      - "Batch 3": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/scenarios_to_create/batch_3.md"
+                      - "The 10 Master Industrial Scenarios Portfolio": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/scenarios_to_create/list.md"
+                  - "Traffic":
+                      - "01 New Type Of Generator": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/traffic/01_new_type_of_generator.md"
+                      - "02 Pcap Generators": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/traffic/02_pcap_generators.md"
+                      - "03 Traffic Downloader": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/traffic/03_traffic_downloader.md"
+                      - "04 Live Advisory Traffic": "09-archive-business-and-research/repo_notes/sentinel-matrix/temp/traffic/04_live_advisory_traffic.md"
+          - "Sentinel Nexus":
+              - "Login": "09-archive-business-and-research/repo_notes/sentinel-nexus/login.md"
+              - "Temp":
+                  - "Communication": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/communication.md"
+                  - "File Structure": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/file_structure.md"
+                  - "Feature 1: The Official `.spkg` Starter Catalog for `hub.aryorithm.com`": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/first 8 spkg packages.md"
+                  - "Introduction": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/introduction.md"
+                  - "Master Catalog: 28 SaaS Offerings for the Aryorithm Ecosystem": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/saas_capabilities.md"
+                  - "Topology": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/topology.md"
+                  - "Documents File Structure":
+                      - "Project 2 of 8: `blackbox-essential` (`libblackbox.so`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/blackbox-essential.md"
+                      - "Project 3 of 8: `blackbox-sentinel` (`sentinel` daemon)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/blackbox-sentinel.md"
+                      - "Project 5 of 8: `sentinel-lab` (`sentinel_lab`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/sentinel-lab.md"
+                      - "Project 7 of 8: `sentinel-matrix` (`sentinel-matrix`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/sentinel-matrix.md"
+                      - "Project 6 of 8: `sentinel-nexus` (`sentinel-nexus`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/sentinel-nexus.md"
+                      - "Project 8 of 8: `sentinel-stack` (`sentinel-stack`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/sentinel-stack.md"
+                      - "Project 1 of 8: `xinfer-essential` (`libxinfer.so`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/xinfer-essential.md"
+                      - "Project 4 of 8: `xinfer-forge` (`forge-cli`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/documents_file_structure/xinfer-forge.md"
+                  - "For Website":
+                      - "Landing Pages":
+                          - "Project 2 of 8: `blackbox-essential` (`libblackbox.so`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/blackbox-essential.md"
+                          - "Project 3 of 8: `blackbox-sentinel` (`sentinel` daemon)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/blackbox-sentinel.md"
+                          - "Project 5 of 8: `sentinel-lab` (`sentinel_lab`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/sentinel-lab.md"
+                          - "Project 7 of 8: `sentinel-matrix` (`sentinel-matrix`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/sentinel-matrix.md"
+                          - "Project 6 of 8: `sentinel-nexus` (`sentinel-nexus`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/sentinel-nexus.md"
+                          - "Project 8 of 8: `sentinel-stack` (`sentinel-stack`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/sentinel-stack.md"
+                          - "Project 1 of 8: `xinfer-essential` (`libxinfer.so`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/xIifer-essential.md"
+                          - "Project 4 of 8: `xinfer-forge` (`forge-cli`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/for_website/landing_pages/xinfer-forge.md"
+                  - "Saas":
+                      - "Master Architecture: Aryorithm Cloud SaaS Capabilities (`app.aryorithm.com`)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/saas/capabilities.md"
+                  - "Startup":
+                      - "Academic Outreach Dossier & Institutional Endorsement Kit": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/startup/academic_lab_outreach_&_recommendation_package.md"
+                      - "DOCUMENT #2: Silicon Vendor Application Package": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/startup/document_#2_(the_silicon_vendor_application_package)_and_document_#3_(the_industrial_shadow_pilot_agreement_&_LOI_kit).md"
+                      - "Get Ready": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/startup/get_ready.md"
+                      - "Roadmap To Register": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/startup/roadmap_to_register.md"
+                  - "Subscription Plan":
+                      - "1. The Open-Core Architecture Map": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/subscription_plan/01.md"
+                      - "Master Entitlement Matrix: Free (Open-Core) vs. Paid (Subscription)": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/subscription_plan/02.md"
+                      - "Table": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/subscription_plan/table.md"
+                  - "Website":
+                      - "Aryorithm Corporate & Commercial Web Architecture: Expanded Pages Brief": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/website/aryorithm.md"
+                      - "Aryorithm (`aryorithm.com`): Master Corporate Blueprint, Product Portfolio & Website Architecture": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/website/final.md"
+                      - "Brand, Architecture & UI/UX Master Brief: Aryorithm.com": "09-archive-business-and-research/repo_notes/sentinel-nexus/temp/website/introduction.md"
+              - "Tools":
+                  - "Docs":
+                      - "Or for local development:": "09-archive-business-and-research/repo_notes/sentinel-nexus/tools/docs/nexus_ctl_usage.md"
+          - "Sentinel Stack":
+              - "Ops":
+                  - "Docker":
+                      - "1. Get ONLY the attack list for Substation": "09-archive-business-and-research/repo_notes/sentinel-stack/ops/docker/lists.md"
+              - "Temp":
+                  - "New Build System": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/new_build_system.md"
+                  - "ASSET 1: `PILOT_AGREEMENT.md`": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/pilot_agreement.md"
+                  - "1. Stop any stopped or hanging matrix simulation containers holding the network": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/prune_docker.md"
+                  - "Sentinel-Stack: Master Architecture, Operations & Troubleshooting Manual": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/troubleshooting.md"
+                  - "Usage": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/usage.md"
+                  - "Future Working":
+                      - "Attcks By Sensors Categories": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/attcks_by_sensors_categories.md"
+                      - "Extensions":
+                          - "5 New Masterpiece Options Part02": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part02.md"
+                          - "5 New Masterpiece Options Part03": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part03.md"
+                          - "5 New Masterpiece Options Part04": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part04.md"
+                          - "5 New Masterpiece Options Part05": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part05.md"
+                          - "5 New Masterpiece Options Part06": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part06.md"
+                          - "5 New Masterpiece Options Part07": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part07.md"
+                          - "5 New Masterpiece Options Part08": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part08.md"
+                          - "5 New Masterpiece Options Part09": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part09.md"
+                          - "5 New Masterpiece Options Part10": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part10.md"
+                          - "5 New Masterpiece Options Part11": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part11.md"
+                          - "5 New Masterpiece Options Part12": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part12.md"
+                          - "5 New Masterpiece Options Part13": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part13.md"
+                          - "5 New Masterpiece Options Part14": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/extensions/5_new_masterpiece_options_part14.md"
+                      - "New Systems":
+                          - "Part01": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part01.md"
+                          - "Part02": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part02.md"
+                          - "Part03": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part03.md"
+                          - "Part04": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part04.md"
+                          - "Part05": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part05.md"
+                          - "Part06": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part06.md"
+                          - "Part07": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part07.md"
+                          - "Part08": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part08.md"
+                          - "Part09": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part09.md"
+                          - "Part10": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/part10.md"
+                          - "Roadmap": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/roadmap.md"
+                          - "The Aryorithm 5-Year Master Expansion Horizon (50 Applications)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/The Aryorithm 5-Year Master Expansion Horizon (50 Applications).md"
+                          - "Docs":
+                              - "3 Remainings Projects": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/docs/3_remainings_projects.md"
+                              - "Bus Simulations Via Docker": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/docs/bus_simulations_via_docker.md"
+                              - "Possible Systems Can Be Created By Scenario Using 5 Cartridge": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/new_systems/docs/possible_systems_can_be_created_by_scenario_using_5_cartridge.md"
+                      - "Sensors List":
+                          - "The Master Sensor Catalog for Cyber-Physical Security (70 Sensors)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/01.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 2 (Sensors 71 to 120)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/02.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 3 (Sensors 121 to 170)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/03.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 4 (Sensors 171 to 220)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/04.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 5 (Sensors 221 to 270)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/05.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 6 (Sensors 271 to 320)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/06.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 7 (Sensors 321 to 370)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/07.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 8 (Sensors 371 to 420)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/08.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 9 (Sensors 421 to 470)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/09.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 10 (Sensors 471 to 520)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/10.md"
+                          - "Master Cyber-Physical Sensor Encyclopedia: Part 11 (Sensors 521 to 570)": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/11.md"
+                          - "Sentinel Lab Commnds Relations To Sensors": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/future_working/sensors_list/sentinel_lab_commnds_relations_to_sensors.md"
+                  - "Reports":
+                      - "18 10 2026": "09-archive-business-and-research/repo_notes/sentinel-stack/temp/reports/18-10-2026.md"
+              - "Tests":
+                  - "E2E":
+                      - "Document": "09-archive-business-and-research/repo_notes/sentinel-stack/tests/e2e/document.md"
+          - "Xinfer Essential":
+              - "Temp":
+                  - "Mine":
+                      - "01":
+                          - "Compare Vs Others": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/01/compare_vs_others.md"
+                          - "File Structure": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/01/file_structure.md"
+                          - "Projects Can Create By Xinfer": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/01/projects_can_create_by_xinfer.md"
+                          - "Run On Vmware": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/01/run_on_vmware.md"
+                          - "Siem Project": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/01/siem_project.md"
+                          - "Start": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/01/start.md"
+                          - "Use Xinfer In Applications": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/01/use_xinfer_in_applications.md"
+                      - "02":
+                          - "1. Create build directory": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/02/build.md"
+                          - "Install": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/02/install.md"
+                          - "Installation": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/02/installation.md"
+                          - "Plugins": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/02/plugins.md"
+                      - "03":
+                          - "Finetune":
+                              - "01 Finetune Instruction": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/03/finetune/01_finetune_instruction.md"
+                              - "02 Xinfer Forge File Structure": "09-archive-business-and-research/repo_notes/xinfer-essential/temp/mine/03/finetune/02_xinfer_forge_file_structure.md"
+          - "Xinfer Forge":
+              - "Temp":
+                  - "Examples 01": "09-archive-business-and-research/repo_notes/xinfer-forge/temp/examples_01.md"
+                  - "Examples 02": "09-archive-business-and-research/repo_notes/xinfer-forge/temp/examples_02.md"
+                  - "File Structure": "09-archive-business-and-research/repo_notes/xinfer-forge/temp/file_structure.md"
+                  - "Installation": "09-archive-business-and-research/repo_notes/xinfer-forge/temp/installation.md"
+      - "Startup Kits":
+          - "1. The Open-Core Architecture Map": "09-archive-business-and-research/startup_kits/01.md"
+          - "Master Entitlement Matrix: Free (Open-Core) vs. Paid (Subscription)": "09-archive-business-and-research/startup_kits/02.md"
+          - "Academic Outreach Dossier & Institutional Endorsement Kit": "09-archive-business-and-research/startup_kits/academic_lab_outreach_&_recommendation_package.md"
+          - "DOCUMENT #2: Silicon Vendor Application Package": "09-archive-business-and-research/startup_kits/document_#2_(the_silicon_vendor_application_package)_and_document_#3_(the_industrial_shadow_pilot_agreement_&_LOI_kit).md"
+          - "Get Ready": "09-archive-business-and-research/startup_kits/get_ready.md"
+          - "ASSET 1: `PILOT_AGREEMENT.md`": "09-archive-business-and-research/startup_kits/pilot_agreement.md"
+          - "Roadmap To Register": "09-archive-business-and-research/startup_kits/roadmap_to_register.md"
+          - "Table": "09-archive-business-and-research/startup_kits/table.md"
