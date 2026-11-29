@@ -98,7 +98,7 @@
 
   <a class="aryo-card" href="strategic-pillars/00-master-index/">
     <div>
-      <div class="aryo-card-tag">Section 10 • Strategic Roadmap [PLANNED]</div>
+      <div class="aryo-card-tag">Section 09 • Strategic Roadmap [PLANNED]</div>
       <div class="aryo-card-title">100 Strategic Expansion Pillars</div>
       <div class="aryo-card-desc">Forward-looking formal verification, neuromorphic silicon, post-quantum mesh, and autonomous regulatory standards specifications.</div>
     </div>

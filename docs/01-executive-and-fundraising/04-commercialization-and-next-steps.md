@@ -12,7 +12,7 @@
 ### Track A: Fundraising & Non-Dilutive Grants
 1. **Investor Data Room Assembly:** Package `01-executive-and-fundraising/`, the CERN/Zenodo preprint, and a 3-minute recorded video of `05_drinking_water_dosing_guard` + `tactical_uav_swarm_combat_grid` live mitigation.
 2. **EU & Dutch Deep-Tech Grants:** Leverage Amsterdam corporate entity + EU NIS2 / IEC 62443 compliance + PQC ML-KEM readiness for EIC Accelerator, Eurostars, or Dutch defense/energy innovation funds.
-3. **Silicon Vendor Co-Marketing:** Submit `xinfer-essential` multi-silicon benchmarks to Intel (OpenVINO), NVIDIA (TensorRT), and Hailo/Rockchip partner programs (drafts archived in `09-archive-business-and-research/startup_kits/`).
+3. **Silicon Vendor Co-Marketing:** Submit `xinfer-essential` multi-silicon benchmarks to Intel (OpenVINO), NVIDIA (TensorRT), and Hailo/Rockchip partner programs (drafts archived in `sentinel-docs/temp/09-archive-business-and-research/startup_kits/`).
 
 ### Track B: Design Partner Shadow Pilots (Zero-Risk Entry)
 1. **Deploy Passive Shadow Mode (`TAP` / `AF_PACKET`):** Install `sentinel` on a single mirrored switch port at a target utility, factory, or hospital PACS enclave using an air-gapped `.aryopack` installer.
