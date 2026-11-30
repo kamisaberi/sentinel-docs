@@ -52,8 +52,7 @@
       display: block !important;
       margin: 0 auto !important;
       width: auto !important;
-      max-width: min(100%, 920px) !important;
-      max-height: 480px !important;
+      max-width: 100% !important;
       height: auto !important;
       padding: 6px !important;
     }
@@ -156,8 +155,7 @@
       display: block !important;
       margin: 0 auto !important;
       width: auto !important;
-      max-width: min(100%, 920px) !important;
-      max-height: 480px !important;
+      max-width: 100% !important;
       height: auto !important;
       padding: 6px !important;
     }
@@ -234,22 +232,30 @@
   function autoscaleMermaidSvg(svg) {
     if (svg.dataset.aryoScaled === "1") return;
     const vb = svg.viewBox && svg.viewBox.baseVal;
+    const nodeCount = svg.querySelectorAll(".node").length;
     if (vb && vb.width > 0 && vb.height > 0) {
       const vw = vb.width;
       const vh = vb.height;
-      const aspect = vh / vw;
-      // Vertical / Tall diagram (e.g., flowchart TD)
-      if (aspect >= 0.95) {
-        const targetMaxW = Math.min(Math.round(vw * 0.88), 640);
+      // Case 1: Large / Multi-Component Architecture Diagrams (e.g. 15-Component 5-Tier Topology or >= 8 nodes or wide viewBox)
+      if (nodeCount >= 8 || vw >= 760) {
+        svg.style.width = "100%";
+        svg.style.maxWidth = "100%";
+        svg.style.maxHeight = "780px";
+        svg.style.height = "auto";
+      }
+      // Case 2: Narrow Single-Column Vertical Flowcharts (e.g. 3 to 7 stacked vertical boxes)
+      else if (vh > vw * 0.9) {
+        const targetMaxW = Math.min(Math.round(vw * 0.85), 540);
         svg.style.maxWidth = targetMaxW + "px";
-        svg.style.maxHeight = "460px";
+        svg.style.maxHeight = "500px";
         svg.style.width = "auto";
         svg.style.height = "auto";
-      } else {
-        // Horizontal / Wide diagram (e.g., flowchart LR)
-        const targetMaxW = Math.min(Math.round(vw * 0.92), 940);
+      }
+      // Case 3: Medium Horizontal Flowcharts
+      else {
+        const targetMaxW = Math.min(Math.round(vw * 0.95), 980);
         svg.style.maxWidth = targetMaxW + "px";
-        svg.style.maxHeight = "440px";
+        svg.style.maxHeight = "540px";
         svg.style.width = "auto";
         svg.style.height = "auto";
       }
@@ -322,7 +328,8 @@
         <button type="button" class="aryo-m-btn" data-act="out" title="Zoom Out">&minus;</button>
         <span class="aryo-m-zoom-lbl">100%</span>
         <button type="button" class="aryo-m-btn" data-act="in" title="Zoom In">&#43;</button>
-        <button type="button" class="aryo-m-btn" data-act="reset" title="Reset Zoom">Reset</button>
+        <button type="button" class="aryo-m-btn" data-act="fit" title="Fit Diagram to Full Page Width">&#x2194; Fit Page</button>
+        <button type="button" class="aryo-m-btn" data-act="reset" title="Reset Default Size">Reset</button>
         <button type="button" class="aryo-m-btn" data-act="expand" title="Toggle Fullscreen View">&#x26F6;</button>
       </div>
     `;
@@ -347,14 +354,39 @@
       const btn = e.target.closest(".aryo-m-btn");
       if (!btn) return;
       const act = btn.getAttribute("data-act");
+      const targetSvg = (el.__aryoShadowRoot || el.shadowRoot || el).querySelector("svg");
+      const fitBtn = toolbar.querySelector('[data-act="fit"]');
       if (act === "in") {
-        scale = Math.min(2.2, +(scale + 0.15).toFixed(2));
+        scale = Math.min(2.5, +(scale + 0.15).toFixed(2));
         applyZoom();
       } else if (act === "out") {
-        scale = Math.max(0.55, +(scale - 0.15).toFixed(2));
+        scale = Math.max(0.5, +(scale - 0.15).toFixed(2));
         applyZoom();
+      } else if (act === "fit") {
+        const isFit = wrapper.classList.toggle("aryo-mermaid-fit");
+        if (fitBtn) fitBtn.classList.toggle("aryo-m-btn-active", isFit);
+        if (targetSvg) {
+          if (isFit) {
+            scale = 1.0;
+            targetSvg.style.transform = "scale(1)";
+            targetSvg.style.width = "100%";
+            targetSvg.style.maxWidth = "100%";
+            targetSvg.style.maxHeight = "none";
+            lbl.textContent = "FIT";
+          } else {
+            targetSvg.dataset.aryoScaled = "0";
+            autoscaleMermaidSvg(targetSvg);
+            lbl.textContent = "100%";
+          }
+        }
       } else if (act === "reset") {
         scale = 1.0;
+        wrapper.classList.remove("aryo-mermaid-fit");
+        if (fitBtn) fitBtn.classList.remove("aryo-m-btn-active");
+        if (targetSvg) {
+          targetSvg.dataset.aryoScaled = "0";
+          autoscaleMermaidSvg(targetSvg);
+        }
         applyZoom();
       } else if (act === "expand") {
         wrapper.classList.toggle("aryo-mermaid-fullscreen");
