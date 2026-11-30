@@ -4486,10 +4486,10 @@ Verdict             : [PASS - OPTICAL COMPUTE MATRIX FIDELITY VERIFIED]
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart LR
-    PD["Tap Photodiodes &amp; On-Die Thermal Sensors"] --&gt; THERM["2D Thermo-Optic Diffusion &amp; Phase Solver"]
-    DRIVER["PCIe / Host MZI Heater DAC Commands"] --&gt; GATE["xinfer-essential Photonic Gate"]
+    PD["Tap Photodiodes &amp; On-Die Thermal Sensors'] --&gt; THERM['2D Thermo-Optic Diffusion &amp; Phase Solver"]
+    DRIVER["PCIe / Host MZI Heater DAC Commands'] --&gt; GATE['xinfer-essential Photonic Gate"]
 
-    THERM --&gt; CBF{"Optical Fidelity Safe?&lt;br/&gt;|"Delta_phi"| ≤ 0.02 rad?"}
+    THERM --&gt; CBF{"Optical Fidelity Safe?&lt;br/&gt;• Delta_phi • ≤ 0.02 rad?"}
     GATE --&gt; CBF
 
     CBF --&gt;|"Breach: Thermal Crosstalk Attack"| CLAMP["Clamp Micro-Heater DAC Currents (＜ 1 µs)"]

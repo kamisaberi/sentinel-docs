@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02 (10.240.141.102)<br/>PPE-YOLO-Classifier-02 + INT8 TensorRT"]
         E3["matrix-edge-03 (10.240.141.103)<br/>Hazard-Zone-Interlock-03"]
 
-        NEX["matrix-nexus (10.240.141.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.141.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"8-Stream RTSP + Teardown Hijack"| E1 & E2 & E3

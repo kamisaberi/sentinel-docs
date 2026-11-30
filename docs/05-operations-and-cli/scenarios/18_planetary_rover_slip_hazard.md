@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Regolith-Slip-Filter-02"]
         E3["matrix-edge-03<br/>Torque-Limiter-03"]
 
-        NEX["matrix-nexus (10.240.118.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.118.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Over-Torque & Steep Slope Override"| E1 & E2 & E3

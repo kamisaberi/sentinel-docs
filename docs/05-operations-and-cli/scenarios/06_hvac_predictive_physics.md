@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Damper-Guard-02 + Thermal CBF"]
         E3["matrix-edge-03<br/>BMS-API-Guard-03"]
 
-        NEX["matrix-nexus (10.240.106.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444<br/>pack://ics-guard/web"]
+        NEX["matrix-nexus (10.240.106.10)<br/>gRPC :50051 • REST :9443 • SSE :9444<br/>pack://ics-guard/web"]
     end
 
     APP -->|"Chiller Kill & Damper Override"| E1 & E2 & E3

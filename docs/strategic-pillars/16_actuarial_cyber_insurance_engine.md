@@ -86,7 +86,7 @@ Attestation Token     : PKCS#7 Sealed & Ed25519 Stamped (proof_id: 0x8f19c4...)
 
 ```mermaid
 flowchart TD
-    KERNEL["In-Kernel eBPF Driver (Drop Ratios)"] --> ENGINE["Actuarial Risk Pricing Engine (sentinel-nexus)"]
+    KERNEL["In-Kernel eBPF Driver (Drop Ratios)'] --> ENGINE['Actuarial Risk Pricing Engine (sentinel-nexus)"]
     CBF["Nagumo CBF Evaluator (Safety Margin h(x))"] --> ENGINE
     TPM["TPM 2.0 Silicon Root (PCR 0, 2, 10 Attestation)"] --> ENGINE
     SBOM["Live-SBOM Engine (Memory Drift Invariants)"] --> ENGINE

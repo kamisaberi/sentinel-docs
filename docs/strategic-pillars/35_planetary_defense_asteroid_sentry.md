@@ -98,7 +98,7 @@ aryo planetary-defense verify-b-plane-invariance --target-neo "Didymos-B" --max-
 
 ```mermaid
 flowchart TD
-    OPNAV["Autonomous Optical Navigation (OpNav Terminal Burn Vector)"] --> INGRESS["Deep-Space CCSDS Ingress (Bus A / AF_PACKET)"]
+    OPNAV["Autonomous Optical Navigation (OpNav Terminal Burn Vector)'] --> INGRESS['Deep-Space CCSDS Ingress (Bus A / AF_PACKET)"]
     INGRESS --> DEFENSE_SENTRY["Planetary Defense Sentry (aryo planetary-defense)"]
     
     ASTEROID_EPHEMERIS["High-Precision Target Asteroid Ephemeris (DE440 Solar System Model)"] --> DEFENSE_SENTRY

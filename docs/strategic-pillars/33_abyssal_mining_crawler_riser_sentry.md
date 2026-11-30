@@ -95,7 +95,7 @@ aryo nodule-crawler verify-riser-stability --depth-m 4800 --pressure-bar 510
 
 ```mermaid
 flowchart TD
-    SURFACE_SHIP["Surface Production Vessel (Slurry Lift Pumps)"] --> UMBILICAL["4,800 m Subsea Umbilical (MUX Fiber Optic)"]
+    SURFACE_SHIP["Surface Production Vessel (Slurry Lift Pumps)'] --> UMBILICAL['4,800 m Subsea Umbilical (MUX Fiber Optic)"]
     UMBILICAL --> RISER_PIPE["4,800 m Vertical Steel Slurry Riser Pipe (480 bar)"]
     RISER_PIPE --> SEAFLOOR_CRAWLER["Seafloor Tracked Crawler (4,820 m Abyssal Depth)"]
     

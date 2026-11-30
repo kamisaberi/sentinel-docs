@@ -4489,7 +4489,7 @@ Verdict             : [CERTIFIED CLEAN - ZERO SLEEPER BACKDOORS]
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart TD
-    WORKERS["64 Distributed GPU Training Workers"] --&gt;|"Submit Gradient Tensors Delta_W"| ALLREDUCE["xinfer-forge Zero-Copy ShmRing"]
+    WORKERS["64 Distributed GPU Training Workers'] --&gt;• Submit Gradient Tensors Delta_W • ALLREDUCE['xinfer-forge Zero-Copy ShmRing"]
     ALLREDUCE --&gt; SPECTRAL["Power-Iteration Spectral Norm &amp; Cosine Similarity Audit"]
 
     SPECTRAL --&gt;|"Outlier Spike: Backdoor Detected"| QUARANTINE["Quarantine Poisoned Worker &amp; Rollback (＜ 20 ms)"]

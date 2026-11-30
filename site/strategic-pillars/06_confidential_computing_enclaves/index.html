@@ -4495,7 +4495,7 @@ Zeroization Sentry    : ARMED (&lt; 100 ns hardware flush on boundary breach)
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart TD
-    HOST["Host OS / Untrusted Hypervisor (UID 0 / Compromised Root)"] -.-&gt;|"Attempts /dev/mem or DMA Probe"| ENC_WALL["Hardware Memory Controller Isolation Barrier"]
+    HOST["Host OS / Untrusted Hypervisor (UID 0 / Compromised Root)'] -.-&gt;• Attempts /dev/mem or DMA Probe • ENC_WALL['Hardware Memory Controller Isolation Barrier"]
 
     subgraph ENCLAVE["Hardware Confidential Enclave (Intel TDX / AMD SEV-SNP)"]
         CORE["xinfer::Engine Zero-Copy Execution"]
@@ -4508,7 +4508,7 @@ Zeroization Sentry    : ARMED (&lt; 100 ns hardware flush on boundary breach)
     ENCLAVE --&gt; HW_CRYPTO["Hardware AES-XTS-256 Memory Encryption Engine"]
     HW_CRYPTO --&gt; DRAM["Physical DDR5 System Memory (Encrypted Ciphertext Only)"]
 
-    TAMPER["Chassis Intrusion / PCR Drift"] --&gt; ZERO["Hardware explicit_bzero Scrubber (＜ 100 ns)"]</code></pre>
+    TAMPER["Chassis Intrusion / PCR Drift'] --&gt; ZERO['Hardware explicit_bzero Scrubber (＜ 100 ns)"]</code></pre>
 
 
 

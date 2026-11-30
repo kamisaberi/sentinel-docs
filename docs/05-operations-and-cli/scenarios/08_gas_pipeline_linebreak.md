@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Valve-Guard-02 + Joukowsky ODE"]
         E3["matrix-edge-03<br/>SCADA-RTU-Guard-03"]
 
-        NEX["matrix-nexus (10.240.108.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.108.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"DNP3 Direct-Operate Valve Slam"| E1 & E2 & E3

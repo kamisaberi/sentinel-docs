@@ -93,7 +93,7 @@ aryo ssa audit-cdm-file --cdm /etc/sentinel/cdm/conjunction_msg_884.xml
 
 ```mermaid
 flowchart TD
-    GROUND_C2["Ground Station / External Tracking Network (Uplinks CDM Message)"] --> INGRESS["CCSDS 508.0-B CDM Ingress (Bus A / AF_PACKET)"]
+    GROUND_C2["Ground Station / External Tracking Network (Uplinks CDM Message)'] --> INGRESS['CCSDS 508.0-B CDM Ingress (Bus A / AF_PACKET)"]
     INGRESS --> SSA_SHIELD["Space SSA Debris Shield (aryo ssa)"]
     
     EPHEMERIS["On-Board GNSS Receiver & Orbital Ephemeris"] --> SSA_SHIELD

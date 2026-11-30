@@ -95,7 +95,7 @@ aryo emsec audit-leakage --target cpu_pmu --duration 60
 
 ```mermaid
 flowchart TD
-    MALWARE["Host Process Attempts Covert Modulation (Modulating CPU/DRAM)"] --> PMU["CPU PMU Counters (IPC, LLC Miss, DRAM Clocks)"]
+    MALWARE["Host Process Attempts Covert Modulation (Modulating CPU/DRAM)'] --> PMU['CPU PMU Counters (IPC, LLC Miss, DRAM Clocks)"]
     PMU --> SENTRY["EMSEC Sentry Kernel Daemon (blackbox-essential)"]
     
     SENTRY --> ENTROPY["Real-Time Shannon Spectral Entropy Evaluation"]

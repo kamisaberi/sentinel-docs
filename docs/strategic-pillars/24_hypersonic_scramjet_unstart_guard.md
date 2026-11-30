@@ -89,7 +89,7 @@ aryo scramjet verify-shock-invariance --mach 7.2 --q-alpha dynamic
 
 ```mermaid
 flowchart LR
-    FADS_PORTS["FADS Dynamic Pressure Port Array (Sensor #419, 500 kHz)"] --> BUS_C["Bus C: Zero-Copy Shared Memory Ring"]
+    FADS_PORTS["FADS Dynamic Pressure Port Array (Sensor #419, 500 kHz)'] --> BUS_C['Bus C: Zero-Copy Shared Memory Ring"]
     FLIGHT_ECU["Hypersonic Flight ECU (Fuel Flow & Cowl Actuators)"] --> BUS_C
     
     BUS_C --> SCRAMJET_GUARD["Scramjet Unstart Sentry (aryo scramjet)"]

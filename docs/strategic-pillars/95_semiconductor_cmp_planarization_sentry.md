@@ -75,8 +75,8 @@ Verdict             : [PASS - ATOMIC WAFER TOPOGRAPHY INTEGRITY CERTIFIED]
 
 ```mermaid
 flowchart LR
-    OPT["Optical Interferometer & Eddy-Current Endpoint"] --> PRESTON["Preston MRR & Remaining Thickness Solver"]
-    ECAT["SECS/GEM & EtherCAT Downforce Commands"] --> GATE["motion-guard / ics-guard Fab Gate"]
+    OPT["Optical Interferometer & Eddy-Current Endpoint'] --> PRESTON['Preston MRR & Remaining Thickness Solver"]
+    ECAT["SECS/GEM & EtherCAT Downforce Commands'] --> GATE['motion-guard / ics-guard Fab Gate"]
     
     PRESTON --> CBF{"Wafer Safe?<br/>P_down ≤ 2.5 psi & d_film > Limit?"}
     GATE --> CBF

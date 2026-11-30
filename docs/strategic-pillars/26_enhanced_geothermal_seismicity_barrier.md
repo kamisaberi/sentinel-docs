@@ -97,7 +97,7 @@ aryo seismics audit-coulomb-stress --depth-meters 4500 --pore-psi 5200
 
 ```mermaid
 flowchart TD
-    SCADA_VFD["SCADA Choke & High-Pressure Injection Pump VFD"] --> INGRESS["Bus A: Industrial Telemetry (AF_XDP)"]
+    SCADA_VFD["SCADA Choke & High-Pressure Injection Pump VFD'] --> INGRESS['Bus A: Industrial Telemetry (AF_XDP)"]
     GEOPHONES["Downhole 3-Component Geophone Arrays (Sensor #144, 1 kHz)"] --> INGRESS
     
     INGRESS --> SEISMIC_GUARD["EGS Seismicity Sentry (aryo seismics)"]

@@ -78,7 +78,7 @@ Target Contact      : DETECTED at km 42.18
 
 ```mermaid
 flowchart LR
-    SUBSEA_CABLE["Subsea Fiber-Optic Telecommunication Cable (Seafloor)"] --> INTERROGATOR["DAS C-OTDR Optical Interrogator (Coastal Landing Station)"]
+    SUBSEA_CABLE["Subsea Fiber-Optic Telecommunication Cable (Seafloor)'] --> INTERROGATOR['DAS C-OTDR Optical Interrogator (Coastal Landing Station)"]
     
     VESSEL["Adversary Vessel / Anchor Drag / Sabotage Diver"] -.->|"Acoustic Shockwave Strain"| SUBSEA_CABLE
     

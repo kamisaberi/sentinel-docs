@@ -93,7 +93,7 @@ aryo smr audit-convective-loop --grashof-threshold 1e9 --decay-heat-mw 4.8
 
 ```mermaid
 flowchart TD
-    DCS["Distributed Control System (Cooling Valve & Damper Commands)"] --> INGRESS["Bus A: Industrial Telemetry (AF_XDP)"]
+    DCS["Distributed Control System (Cooling Valve & Damper Commands)'] --> INGRESS['Bus A: Industrial Telemetry (AF_XDP)"]
     CORE_THERMOCOUPLES["In-Core Thermocouple Strings (Sensor #532)"] --> INGRESS
     FLOW_SENSORS["Passive Convection Ultrasonic Flowmeters"] --> INGRESS
     

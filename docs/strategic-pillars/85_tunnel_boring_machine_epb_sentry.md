@@ -76,8 +76,8 @@ Verdict             : [PASS - SUBTERRANEAN FACE STABILITY INVARIANT VERIFIED]
 
 ```mermaid
 flowchart LR
-    CELLS["Chamber Earth-Pressure Cells & Belt Scales"] --> RANK["Rankine Earth Pressure & Mass-Balance Solver"]
-    PLC["Screw-Conveyor & Advance Jack Commands"] --> GATE["ics-guard / motion-guard TBM Gate"]
+    CELLS["Chamber Earth-Pressure Cells & Belt Scales'] --> RANK['Rankine Earth Pressure & Mass-Balance Solver"]
+    PLC["Screw-Conveyor & Advance Jack Commands'] --> GATE['ics-guard / motion-guard TBM Gate"]
     
     RANK --> CBF{"Face Stable?<br/>1.1*P_act ≤ P_ch ≤ 0.9*P_pass?"}
     GATE --> CBF

@@ -95,7 +95,7 @@ aryo biosec screen-stream --file candidate_order.fasta --db select_agents.kmer
 
 ```mermaid
 flowchart TD
-    ORDER["Digital Gene Synthesis Order (FASTA / FASTQ Byte Stream)"] --> INGRESS["Synthesizer Communication Ingress (USB / Ethernet)"]
+    ORDER["Digital Gene Synthesis Order (FASTA / FASTQ Byte Stream)'] --> INGRESS['Synthesizer Communication Ingress (USB / Ethernet)"]
     INGRESS --> BIOSEC["BioSec Sentry Engine (aryo biosec)"]
     
     BIOSEC --> KMER["k-mer Rolling Hash Decomposition (k=21)"]

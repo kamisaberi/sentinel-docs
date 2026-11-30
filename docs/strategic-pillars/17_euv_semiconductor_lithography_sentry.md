@@ -80,7 +80,7 @@ aryo fab verify-nanometer-gate --tolerance 0.5nm
 
 ```mermaid
 flowchart TD
-    INTERFEROMETER["Multi-Axis Heterodyne Laser Interferometer (Picometer Accuracy)"] --> INGRESS["Optical Ingress SerDes (Bus A / AF_XDP)"]
+    INTERFEROMETER["Multi-Axis Heterodyne Laser Interferometer (Picometer Accuracy)'] --> INGRESS['Optical Ingress SerDes (Bus A / AF_XDP)"]
     INGRESS --> FAB_SENTRY["EUV Lithography Sentry Engine (aryo fab)"]
     
     STAGE_DRIVE["Stage Linear Induction Motors (10g Acceleration)"] <--> FAB_SENTRY

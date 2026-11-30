@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Membrane-Guard-02 + Nernst CBF"]
         E3["matrix-edge-03<br/>LEL-Safety-Interlock-03"]
 
-        NEX["matrix-nexus (10.240.111.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.111.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Current Spike & Valve Shutdown"| E1 & E2 & E3

@@ -75,8 +75,8 @@ Verdict             : [PASS - TURBOMACHINERY SURGE INVARIANCE VERIFIED]
 
 ```mermaid
 flowchart LR
-    PCHE["Precooler RTDs & Dynamic Pressure Sensors"] --> EOS["Span-Wagner Real-Gas sCO2 EoS Solver"]
-    PLC["Precooler Valve & Shaft Speed Commands"] --> GATE["ics-guard Turbomachinery Gate"]
+    PCHE["Precooler RTDs & Dynamic Pressure Sensors'] --> EOS['Span-Wagner Real-Gas sCO2 EoS Solver"]
+    PLC["Precooler Valve & Shaft Speed Commands'] --> GATE['ics-guard Turbomachinery Gate"]
     
     EOS --> CBF{"Surge & Phase Barrier<br/>SM ≥ 15% & T_in ≥ 32 C?"}
     GATE --> CBF

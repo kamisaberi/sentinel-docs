@@ -97,7 +97,7 @@ aryo egate verify-liveness-gate --spectral-channels "rgb,nir,swir" --tolerance s
 
 ```mermaid
 flowchart TD
-    TRAVELER["Traveler at Border E-Gate Kiosk"] --> MULTI_CAM["Synchronized Multi-Spectral Sensors (RGB, NIR, SWIR, 3D Depth)"]
+    TRAVELER["Traveler at Border E-Gate Kiosk'] --> MULTI_CAM['Synchronized Multi-Spectral Sensors (RGB, NIR, SWIR, 3D Depth)"]
     MULTI_CAM --> INGRESS["Bus D: Multi-Device V4L2 Ingress (VIS1 RAM-Only)"]
     
     INGRESS --> EGATE_SENTRY["Biometric E-Gate Sentry (aryo egate)"]

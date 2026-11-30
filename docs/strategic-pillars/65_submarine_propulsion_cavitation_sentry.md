@@ -76,8 +76,8 @@ Verdict             : [PASS - ACOUSTIC STEALTH ENVELOPE VERIFIED]
 
 ```mermaid
 flowchart LR
-    HYDRO["Hull Hydrophones, Depth & Shaft RPM Sensors"] --> SIGMA["Cavitation Inception Number (sigma) Solver"]
-    IPMS["Shipboard IPMS Throttle & Pitch Commands"] --> GATE["motion-guard / ics-guard Stealth Gate"]
+    HYDRO["Hull Hydrophones, Depth & Shaft RPM Sensors'] --> SIGMA['Cavitation Inception Number (sigma) Solver"]
+    IPMS["Shipboard IPMS Throttle & Pitch Commands'] --> GATE['motion-guard / ics-guard Stealth Gate"]
     
     SIGMA --> CBF{"Acoustic Stealth Safe?<br/>sigma ≥ 1.15 * sigma_crit?"}
     GATE --> CBF

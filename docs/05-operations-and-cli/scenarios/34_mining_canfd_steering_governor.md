@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02 (10.240.134.102)<br/>Articulation-Clamp-02 + Velocity CBF"]
         E3["matrix-edge-03 (10.240.134.103)<br/>Hydraulic-Pressure-Sentry-03"]
 
-        NEX["matrix-nexus (10.240.134.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.134.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Injected 68° CAN-FD Steering Override"| E1 & E2 & E3

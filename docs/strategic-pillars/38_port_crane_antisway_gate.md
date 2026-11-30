@@ -94,7 +94,7 @@ aryo port-crane verify-sway-bounds --max-angle-deg 1.5 --container-mass-tons 32.
 
 ```mermaid
 flowchart TD
-    TOS["Terminal Operating System (TOS Autonomous Move Dispatch)"] --> CRANE_PAC["Crane Automation PAC (Trolley & Hoist VFD)"]
+    TOS["Terminal Operating System (TOS Autonomous Move Dispatch)'] --> CRANE_PAC['Crane Automation PAC (Trolley & Hoist VFD)"]
     CRANE_PAC --> INGRESS["Bus A: Industrial Ethernet Ingress (AF_XDP)"]
     
     SWAY_CAM["2D Optical Laser Sway Camera"] --> INGRESS

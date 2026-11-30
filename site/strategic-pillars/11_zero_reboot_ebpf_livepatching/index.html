@@ -4498,11 +4498,11 @@ Active Kernel Patches : 1 patch loaded in kernel memory
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart TD
-    VULN["Known Kernel / Driver Vulnerability Discovered (CVE)"] --&gt; COMPILER["Compile BPF freplace Extension (aryo livepatch)"]
+    VULN["Known Kernel / Driver Vulnerability Discovered (CVE)'] --&gt; COMPILER['Compile BPF freplace Extension (aryo livepatch)"]
     COMPILER --&gt; VERIFIER["Linux Kernel BPF Verifier (Proves Safe Termination)"]
 
     VERIFIER --&gt;|"Verification PASS"| RCU["Atomic RCU Function Pointer Swap (＜ 2 ms)"]
-    RCU --&gt; ACTIVE["Live Kernel Interception Enforced&lt;br/&gt;Zero Process Restarts | Zero Packets Dropped"]
+    RCU --&gt; ACTIVE["Live Kernel Interception Enforced&lt;br/&gt;Zero Process Restarts • Zero Packets Dropped"]
 
     ACTIVE -.-&gt;|"If Anomaly Detected"| ROLLBACK["Instant atomic_xchg Rollback (＜ 2 ms)"]</code></pre>
 

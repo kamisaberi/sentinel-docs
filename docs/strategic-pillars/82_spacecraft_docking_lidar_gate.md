@@ -75,8 +75,8 @@ Verdict             : [PASS - ORBITAL PROXIMITY CAPTURE ENVELOPE VERIFIED]
 
 ```mermaid
 flowchart LR
-    LIDAR["3D Flash LiDAR & Optical Camera Fusion"] --> CW["Clohessy-Wiltshire 6-DOF Relative Solver"]
-    RCS["Autonomous RCS Thruster Commands"] --> GATE["ccsds-guard / motion-guard Proximity Gate"]
+    LIDAR["3D Flash LiDAR & Optical Camera Fusion'] --> CW['Clohessy-Wiltshire 6-DOF Relative Solver"]
+    RCS["Autonomous RCS Thruster Commands'] --> GATE['ccsds-guard / motion-guard Proximity Gate"]
     
     CW --> CBF{"Approach Safe?<br/>v_rel ≤ 0.05 m/s & Cone ≤ 2 deg?"}
     GATE --> CBF

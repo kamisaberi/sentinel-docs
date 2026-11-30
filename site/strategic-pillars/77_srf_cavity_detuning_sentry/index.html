@@ -4487,10 +4487,10 @@ Verdict             : [PASS - SRF CAVITY RESONANCE &amp; QUENCH STABILITY SECURE
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart LR
-    PROBES["Cavity I/Q Pickup Probes &amp; Reflected Power"] --&gt; LORENTZ["Lorentz Detuning &amp; Microphonics ODE"]
-    LLRF["FPGA LLRF Piezo &amp; Klystron Commands"] --&gt; GATE["ics-guard / motion-guard RF Gate"]
+    PROBES["Cavity I/Q Pickup Probes &amp; Reflected Power'] --&gt; LORENTZ['Lorentz Detuning &amp; Microphonics ODE"]
+    LLRF["FPGA LLRF Piezo &amp; Klystron Commands'] --&gt; GATE['ics-guard / motion-guard RF Gate"]
 
-    LORENTZ --&gt; CBF{"Resonance Safe?&lt;br/&gt;|"Delta_f"| ≤ 50 Hz?"}
+    LORENTZ --&gt; CBF{"Resonance Safe?&lt;br/&gt;• Delta_f • ≤ 50 Hz?"}
     GATE --&gt; CBF
 
     CBF --&gt;|"Breach: Piezo Resonance or Quench"| CLAMP["Clamp Piezo DACs &amp; Trip RF PIN-Diode (＜ 5 µs)"]

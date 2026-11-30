@@ -47,7 +47,7 @@ flowchart LR
     Q1 -->|"Operate, audit, or secure<br/>a local edge appliance"| A2["sentinel-ctl<br/>(or aryo status / sbom / trism / blueprint)"]
     Q1 -->|"Launch a digital twin<br/>or inject sensor chaos"| A3["sentinel-matrix<br/>(or aryo scenario / aryo matrix / aryo sensor)"]
     Q1 -->|"Manage fleet C2, OTA,<br/>or compliance reports"| A4["aryo fleet / threat / ota / report<br/>(delegates to nexus-ctl)"]
-    Q1 -->|"Benchmark a domain<br/>cartridge or HIL physics"| A5["aryo ics|"aerospace"|net|"motion"|vision<br/>or aryo lab ＜ module>"]
+    Q1 -->|"Benchmark a domain<br/>cartridge or HIL physics"| A5["aryo ics• aerospace •net• motion •vision<br/>or aryo lab ＜ module>"]
 ```
 
 ---

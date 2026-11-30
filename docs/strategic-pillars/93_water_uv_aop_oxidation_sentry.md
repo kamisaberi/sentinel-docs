@@ -75,8 +75,8 @@ Verdict             : [PASS - PHOTOCHEMICAL OXIDATION & WATER SAFETY VERIFIED]
 
 ```mermaid
 flowchart LR
-    UV["UV-254 nm Photodiodes & UVT Spectrophotometers"] --> PHOTO["Photolytic Fluence & Radical ODE Solver"]
-    PLC["Peroxide Pump & UV Ballast Commands"] --> GATE["ics-guard Water Chemistry Gate"]
+    UV["UV-254 nm Photodiodes & UVT Spectrophotometers'] --> PHOTO['Photolytic Fluence & Radical ODE Solver"]
+    PLC["Peroxide Pump & UV Ballast Commands'] --> GATE['ics-guard Water Chemistry Gate"]
     
     PHOTO --> CBF{"Photolysis Safe?<br/>Fluence ≥ 400 & H2O2 Matched?"}
     GATE --> CBF

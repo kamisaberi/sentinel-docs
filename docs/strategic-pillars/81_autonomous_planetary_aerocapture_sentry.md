@@ -74,8 +74,8 @@ Verdict             : [PASS - PLANETARY ORBITAL CAPTURE CORRIDOR SECURED]
 
 ```mermaid
 flowchart LR
-    IMU["IMU Accelerometers & FADS Stagnation Ports"] --> CHAP["Chapman Atmospheric Entry ODE Solver"]
-    GNC["Autonomous Bank-Angle Roll Commands"] --> GATE["ccsds-guard Corridor Gate"]
+    IMU["IMU Accelerometers & FADS Stagnation Ports'] --> CHAP['Chapman Atmospheric Entry ODE Solver"]
+    GNC["Autonomous Bank-Angle Roll Commands'] --> GATE['ccsds-guard Corridor Gate"]
     
     CHAP --> CBF{"Corridor Safe?<br/>gamma_min ≤ gamma ≤ gamma_max?"}
     GATE --> CBF

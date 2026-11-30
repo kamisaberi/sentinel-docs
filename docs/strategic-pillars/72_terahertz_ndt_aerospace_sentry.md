@@ -75,8 +75,8 @@ Verdict             : [PASS - COMPOSITE AEROSPACE STRUCTURE VERIFIED]
 
 ```mermaid
 flowchart LR
-    PCA["THz Photoconductive Antenna Echoes"] --> KK["Kramers-Kronig Dispersion & Fresnel Solver"]
-    GANTRY["NDT Gantry Motion & Scan Archive"] --> GATE["vision-guard / ccsds-guard NDT Gate"]
+    PCA["THz Photoconductive Antenna Echoes'] --> KK['Kramers-Kronig Dispersion & Fresnel Solver"]
+    GANTRY["NDT Gantry Motion & Scan Archive'] --> GATE['vision-guard / ccsds-guard NDT Gate"]
     
     KK --> CBF{"Causal Physics Valid?<br/>KK Error ≤ 0.015?"}
     GATE --> CBF

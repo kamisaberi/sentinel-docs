@@ -86,7 +86,7 @@ aryo enclave seal --pcr 10 --model /etc/sentinel/models/nuclear_crdm_int8.onnx -
 
 ```mermaid
 flowchart TD
-    HOST["Host OS / Untrusted Hypervisor (UID 0 / Compromised Root)"] -.->|"Attempts /dev/mem or DMA Probe"| ENC_WALL["Hardware Memory Controller Isolation Barrier"]
+    HOST["Host OS / Untrusted Hypervisor (UID 0 / Compromised Root)'] -.->• Attempts /dev/mem or DMA Probe • ENC_WALL['Hardware Memory Controller Isolation Barrier"]
     
     subgraph ENCLAVE["Hardware Confidential Enclave (Intel TDX / AMD SEV-SNP)"]
         CORE["xinfer::Engine Zero-Copy Execution"]
@@ -99,5 +99,5 @@ flowchart TD
     ENCLAVE --> HW_CRYPTO["Hardware AES-XTS-256 Memory Encryption Engine"]
     HW_CRYPTO --> DRAM["Physical DDR5 System Memory (Encrypted Ciphertext Only)"]
     
-    TAMPER["Chassis Intrusion / PCR Drift"] --> ZERO["Hardware explicit_bzero Scrubber (＜ 100 ns)"]
+    TAMPER["Chassis Intrusion / PCR Drift'] --> ZERO['Hardware explicit_bzero Scrubber (＜ 100 ns)"]
 ```

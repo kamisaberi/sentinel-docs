@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>pH-Guard-02 + INT8 AE"]
         E3["matrix-edge-03<br/>Intake-Guard-03"]
 
-        NEX["matrix-nexus (10.240.105.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444<br/>pack://ics-guard/web"]
+        NEX["matrix-nexus (10.240.105.10)<br/>gRPC :50051 • REST :9443 • SSE :9444<br/>pack://ics-guard/web"]
     end
 
     APP -->|"Modbus FC03 Benign + FC05/06 Overdose"| E1 & E2 & E3

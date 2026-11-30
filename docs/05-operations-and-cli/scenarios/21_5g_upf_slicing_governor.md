@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02 (10.240.121.102)<br/>URLLC-FastPath-02 + xinfer INT8"]
         E3["matrix-edge-03 (10.240.121.103)<br/>eMBB-Rate-Limiter-03"]
 
-        NEX["matrix-nexus (10.240.121.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.121.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Nominal GTP-U + eMBB-to-URLLC Slice Hop"| E1 & E2 & E3

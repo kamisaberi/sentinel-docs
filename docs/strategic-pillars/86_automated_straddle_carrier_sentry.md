@@ -76,8 +76,8 @@ Verdict             : [PASS - AUTONOMOUS TERMINAL KINEMATICS VERIFIED]
 
 ```mermaid
 flowchart LR
-    LIDAR["3D LiDAR & Hoist Load Cells (MOT1)"] --> DYN["4WIS Kinematics & Rollover (LTR) Solver"]
-    FMS["FMS Dispatch & Steering Commands"] --> GATE["motion-guard / vision-guard Port Gate"]
+    LIDAR["3D LiDAR & Hoist Load Cells (MOT1)'] --> DYN['4WIS Kinematics & Rollover (LTR) Solver"]
+    FMS["FMS Dispatch & Steering Commands'] --> GATE['motion-guard / vision-guard Port Gate"]
     
     DYN --> CBF{"Kinematics Safe?<br/>LTR ≤ 0.75 & Clearance Safe?"}
     GATE --> CBF

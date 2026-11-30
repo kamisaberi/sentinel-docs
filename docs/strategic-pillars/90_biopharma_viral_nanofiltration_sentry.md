@@ -75,8 +75,8 @@ Verdict             : [PASS - VIRAL CLEARANCE & CLINICAL POTENCY CERTIFIED]
 
 ```mermaid
 flowchart LR
-    TRANSDUCERS["Sanitary Pressure, Coriolis & UV-280 Sensors"] --> DARCY["Darcy Flux & Polarization ODE Solver"]
-    PLC["Feed Pump VFD & Valve Commands"] --> GATE["ics-guard Bioprocess Gate"]
+    TRANSDUCERS["Sanitary Pressure, Coriolis & UV-280 Sensors'] --> DARCY['Darcy Flux & Polarization ODE Solver"]
+    PLC["Feed Pump VFD & Valve Commands'] --> GATE['ics-guard Bioprocess Gate"]
     
     DARCY --> CBF{"Clearance Safe?<br/>0.50 ≤ TMP ≤ 1.80 bar?"}
     GATE --> CBF

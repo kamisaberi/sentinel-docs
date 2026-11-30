@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Blade-Fatigue-Gate-02 + Nagumo CBF"]
         E3["matrix-edge-03<br/>Pitch-Safety-Interlock-03"]
 
-        NEX["matrix-nexus (10.240.149.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.149.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Acoustic Fracture Suppression & Malicious Feathering"| E1 & E2 & E3

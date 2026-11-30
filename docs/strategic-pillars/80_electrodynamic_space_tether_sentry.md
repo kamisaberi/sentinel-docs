@@ -74,8 +74,8 @@ Verdict             : [PASS - TETHER MODAL & TENSILE STABILITY VERIFIED]
 
 ```mermaid
 flowchart LR
-    MAG["3-Axis Magnetometers & Reel Load Cells"] --> WAVE["Lumped-Mass Lorentz String Vibration Solver"]
-    MOD["Hollow-Cathode Current Modulation Commands"] --> GATE["ccsds-guard / motion-guard Tether Gate"]
+    MAG["3-Axis Magnetometers & Reel Load Cells'] --> WAVE['Lumped-Mass Lorentz String Vibration Solver"]
+    MOD["Hollow-Cathode Current Modulation Commands'] --> GATE['ccsds-guard / motion-guard Tether Gate"]
     
     WAVE --> CBF{"Dynamics Safe?<br/>Skip-Rope ≤ 2% & Tension Safe?"}
     GATE --> CBF

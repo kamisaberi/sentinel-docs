@@ -93,7 +93,7 @@ aryo atomic-clock audit-allan-deviation --tau 1.0 --max-instability 1e-17
 
 ```mermaid
 flowchart TD
-    SR_LASER["Strontium 698 nm Ultra-Stable Clock Laser"] --> COMB["Femtosecond Optical Frequency Comb Synthesizer"]
+    SR_LASER["Strontium 698 nm Ultra-Stable Clock Laser'] --> COMB['Femtosecond Optical Frequency Comb Synthesizer"]
     COMB --> PHOTODIODE["Fast Beat-Note Photodiode Ingress (Bus C / 100 MHz)"]
     
     PHOTODIODE --> CLOCK_SENTRY["Atomic Clock Sentry Engine (aryo atomic-clock)"]

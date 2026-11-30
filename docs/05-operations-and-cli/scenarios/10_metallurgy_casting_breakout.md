@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Strand-Guard-02 + Nagumo CBF"]
         E3["matrix-edge-03<br/>Cooling-Guard-03"]
 
-        NEX["matrix-nexus (10.240.110.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.110.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Strand Overspeed & Spray Kill"| E1 & E2 & E3

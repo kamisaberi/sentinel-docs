@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Collision-Barrier-02 + LiDAR ODE"]
         E3["matrix-edge-03<br/>Brake-Thermal-Sentry-03"]
 
-        NEX["matrix-nexus (10.240.129.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.129.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Adversarial Navigation Vectors"| E1 & E2 & E3

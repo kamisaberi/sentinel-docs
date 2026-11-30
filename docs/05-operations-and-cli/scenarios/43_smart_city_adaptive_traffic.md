@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>NTCIP-Conflict-Interlock-02 + net_guard.so"]
         E3["matrix-edge-03<br/>Phase-Invariance-Gate-03"]
 
-        NEX["matrix-nexus (10.240.143.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.143.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Conflicting Green Phase & Tampered Optical Feeds"| E1 & E2 & E3

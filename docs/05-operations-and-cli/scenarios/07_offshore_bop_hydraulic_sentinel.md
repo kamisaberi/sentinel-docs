@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>APB-Guard-02 + Fluid ODE"]
         E3["matrix-edge-03<br/>ShearRam-Interlock-03"]
 
-        NEX["matrix-nexus (10.240.107.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.107.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Unauthorized Shear-Ram & APB Spoof"| E1 & E2 & E3

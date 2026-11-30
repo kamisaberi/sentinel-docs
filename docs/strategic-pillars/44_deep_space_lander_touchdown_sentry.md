@@ -93,7 +93,7 @@ aryo deep-space-lander verify-touchdown-envelope --max-slope-deg 8.0 --fuel-marg
 
 ```mermaid
 flowchart TD
-    LIDAR["3D Flash LiDAR Terrain Elevation Scanner (20 Hz)"] --> BUS_C["Bus C: Zero-Copy Point-Cloud Ring (/dev/shm)"]
+    LIDAR["3D Flash LiDAR Terrain Elevation Scanner (20 Hz)'] --> BUS_C['Bus C: Zero-Copy Point-Cloud Ring (/dev/shm)"]
     HDA_AI["Autonomous HDA Divert Planner (Target Pad Selection)"] --> BUS_C
     
     BUS_C --> LANDER_GUARD["Deep-Space Lander Sentry (aryo deep-space-lander)"]

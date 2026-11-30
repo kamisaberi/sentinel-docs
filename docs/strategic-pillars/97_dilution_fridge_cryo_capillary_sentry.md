@@ -75,8 +75,8 @@ Verdict             : [PASS - MILLIKELVIN QUANTUM CRYOGENICS SECURED]
 
 ```mermaid
 flowchart LR
-    CRYO["RuO2 mK Thermometers & Condensing Baratrons"] --> ENTH["3He/4He Enthalpy & Capillary Pressure Solver"]
-    GHS["Gas-Handling PLC Compressor & Valve Commands"] --> GATE["ics-guard Cryogenic Gate"]
+    CRYO["RuO2 mK Thermometers & Condensing Baratrons'] --> ENTH['3He/4He Enthalpy & Capillary Pressure Solver"]
+    GHS["Gas-Handling PLC Compressor & Valve Commands'] --> GATE['ics-guard Cryogenic Gate"]
     
     ENTH --> CBF{"Cryostat Safe?<br/>P_cond ≤ 2.8 bar & T_mc ≤ 20 mK?"}
     GATE --> CBF

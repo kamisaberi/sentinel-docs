@@ -87,7 +87,7 @@ aryo lasercom verify-pointing-gate --max-deflection-urad 50
 
 ```mermaid
 flowchart LR
-    LASER_IN["Incoming Optical Laser Beam (1550 nm Inter-Satellite Link)"] --> FSM["Fast-Steering Piezoelectric Mirror (FSM)"]
+    LASER_IN["Incoming Optical Laser Beam (1550 nm Inter-Satellite Link)'] --> FSM['Fast-Steering Piezoelectric Mirror (FSM)"]
     FSM --> SENSOR["Sensitive Optical Detector Array (APD / CMOS)"]
     
     SENSOR --> SENTRY["Lasercom Sentry Monitor (aryo lasercom)"]

@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Acoustic-Sonar-Guard-02"]
         E3["matrix-edge-03<br/>Casing-Integrity-Gate-03"]
 
-        NEX["matrix-nexus (10.240.120.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.120.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Spoofed Acoustic Sonar & Annular Pressure"| E1 & E2 & E3

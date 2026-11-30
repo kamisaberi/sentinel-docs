@@ -95,7 +95,7 @@ aryo bci verify-charge-invariance --max-charge-density 30uc_cm2 --biphasic-stric
 
 ```mermaid
 flowchart TD
-    NEURAL_HOST["Neural Stimulation Command Host (Transpiled Stimulation Pulses)"] --> INGRESS["Bus C: Real-Time Spike Ingress (/dev/shm)"]
+    NEURAL_HOST["Neural Stimulation Command Host (Transpiled Stimulation Pulses)'] --> INGRESS['Bus C: Real-Time Spike Ingress (/dev/shm)"]
     INGRESS --> BCI_GUARD["BCI Neural Sentry Engine (aryo bci)"]
     
     ELECTRODES["Intracortical Electrode Array (Motor Cortex Implants)"] <--> BCI_GUARD

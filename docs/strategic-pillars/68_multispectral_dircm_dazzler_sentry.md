@@ -76,8 +76,8 @@ Verdict             : [PASS - LASER SAFETY & COUNTERMEASURE ENVELOPE VERIFIED]
 
 ```mermaid
 flowchart LR
-    IFF["IFF Friendly Tracks & Back-Reflection PDs"] --> CONE["3D Spherical NFZ & Irradiance Solver"]
-    MWS["Missile Warning Gimbal Commands"] --> GATE["vision-guard / ccsds-guard Laser Gate"]
+    IFF["IFF Friendly Tracks & Back-Reflection PDs'] --> CONE['3D Spherical NFZ & Irradiance Solver"]
+    MWS["Missile Warning Gimbal Commands'] --> GATE['vision-guard / ccsds-guard Laser Gate"]
     
     CONE --> CBF{"Laser Safe?<br/>Sep ≥ 15 deg & No Back-Reflect?"}
     GATE --> CBF

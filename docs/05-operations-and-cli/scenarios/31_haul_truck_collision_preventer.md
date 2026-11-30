@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Brake-Safety-Gate-02 + CANopen Clamp"]
         E3["matrix-edge-03<br/>Traction-Governor-03"]
 
-        NEX["matrix-nexus (10.240.131.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.131.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Spoofed Clear Path & Brake Inhibit"| E1 & E2 & E3

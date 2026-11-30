@@ -4485,10 +4485,10 @@ Verdict             : [PASS - HIGH-SPEED LSM PROPULSION SYNC VERIFIED]
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart LR
-    POS["Optical Cross-Slot Position &amp; Stator CTs"] --&gt; PARK["Park-Clarke dq Electromagnetic Solver"]
-    INV["Wayside Converter Section Switch Commands"] --&gt; GATE["motion-guard / ics-guard Stator Gate"]
+    POS["Optical Cross-Slot Position &amp; Stator CTs'] --&gt; PARK['Park-Clarke dq Electromagnetic Solver"]
+    INV["Wayside Converter Section Switch Commands'] --&gt; GATE['motion-guard / ics-guard Stator Gate"]
 
-    PARK --&gt; CBF{"Phase Sync Safe?&lt;br/&gt;|"Delta_theta"| ≤ 1.5 deg?"}
+    PARK --&gt; CBF{"Phase Sync Safe?&lt;br/&gt;• Delta_theta • ≤ 1.5 deg?"}
     GATE --&gt; CBF
 
     CBF --&gt;|"Breach: Phase Inversion or Shock"| CUT["Disable Section IGBT Gates (＜ 10 µs)"]

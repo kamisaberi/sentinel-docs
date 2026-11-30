@@ -76,8 +76,8 @@ Verdict             : [PASS - ASTROPHYSICAL METROLOGY INTEGRITY SECURED]
 
 ```mermaid
 flowchart LR
-    SEIS["Vacuum Seismometers & Quadrant Photodiodes"] --> PEND["12-DOF Quadruple Pendulum ODE Solver"]
-    DSP["Active Seismic Control Loop Commands"] --> GATE["ics-guard / motion-guard Fast-Path"]
+    SEIS["Vacuum Seismometers & Quadrant Photodiodes'] --> PEND['12-DOF Quadruple Pendulum ODE Solver"]
+    DSP["Active Seismic Control Loop Commands'] --> GATE['ics-guard / motion-guard Fast-Path"]
     
     PEND --> CBF{"Pendulum Energy Barrier<br/>E_total ≤ E_fiber_safe?"}
     GATE --> CBF

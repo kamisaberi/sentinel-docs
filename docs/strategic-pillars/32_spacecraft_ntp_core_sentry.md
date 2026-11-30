@@ -95,7 +95,7 @@ aryo ntp audit-reactivity-bounds --max-temp-k 2750 --period-seconds 120
 
 ```mermaid
 flowchart TD
-    GNC["Autonomous Guidance & Navigation (Thrust Vector Commands)"] --> INGRESS["CCSDS Telecommand Ingress (Bus A / AF_PACKET)"]
+    GNC["Autonomous Guidance & Navigation (Thrust Vector Commands)'] --> INGRESS['CCSDS Telecommand Ingress (Bus A / AF_PACKET)"]
     INGRESS --> NTP_GUARD["NTP Core Sentry (aryo ntp)"]
     
     SPND["In-Core Self-Powered Neutron Detectors (SPND, 100 kHz)"] --> NTP_GUARD

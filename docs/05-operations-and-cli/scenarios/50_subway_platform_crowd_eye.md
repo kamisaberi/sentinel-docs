@@ -24,7 +24,7 @@ flowchart LR
         E2["matrix-edge-02<br/>Crush-Predictor-02 + xinfer INT8"]
         E3["matrix-edge-03<br/>Track-Safety-Interlock-03"]
 
-        NEX["matrix-nexus (10.240.150.10)<br/>gRPC :50051 |"REST :9443"| SSE :9444"]
+        NEX["matrix-nexus (10.240.150.10)<br/>gRPC :50051 • REST :9443 • SSE :9444"]
     end
 
     APP -->|"Frozen Frame Spoof & Malicious Track Clear"| E1 & E2 & E3

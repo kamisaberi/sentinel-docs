@@ -75,8 +75,8 @@ Verdict             : [PASS - ZERO PATHOGEN EXFILTRATION GRADIENT VERIFIED]
 
 ```mermaid
 flowchart LR
-    DP["Differential Pressure Transmitters (#055)"] --> HVAC["Multi-Zone Coupled Airflow ODE Solver"]
-    BMS["BACnet / Modbus Fan & Damper Commands"] --> GATE["ics-guard Biosafety Gate"]
+    DP["Differential Pressure Transmitters (#055)'] --> HVAC['Multi-Zone Coupled Airflow ODE Solver"]
+    BMS["BACnet / Modbus Fan & Damper Commands'] --> GATE['ics-guard Biosafety Gate"]
     
     HVAC --> CBF{"Inward Flow Safe?<br/>Delta_P ≤ -15 Pa Every Zone?"}
     GATE --> CBF

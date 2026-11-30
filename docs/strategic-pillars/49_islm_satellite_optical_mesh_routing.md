@@ -79,7 +79,7 @@ Flow Conservation   : 100% Loop-Free & Sovereign Ground-Exit Verified
 
 ```mermaid
 flowchart LR
-    LSA["Incoming Space-BGP / LSA Advertisement"] --> PQC{"ML-DSA-65 Signature<br/>Authentic?"}
+    LSA["Incoming Space-BGP / LSA Advertisement'] --> PQC{'ML-DSA-65 Signature<br/>Authentic?"}
     PQC -->|"Invalid Signature"| DROP["DROP ROUTE (＜ 50 µs)<br/>Isolate Rogue Node"]
     PQC -->|"Valid"| GEO{"Orbital Ephemeris Check<br/>Earth-Limb & Range Valid?"}
     

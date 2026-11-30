@@ -4506,10 +4506,10 @@ Host PCIe Traversal : 0 bytes (Host CPU Load: 0.00%)
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart TD
-    INGRESS["Physical 100GbE Fiber (Line Rate: 148.8 Mpps)"] --&gt; PHY["SmartNIC Physical Layer (PHY)"]
+    INGRESS["Physical 100GbE Fiber (Line Rate: 148.8 Mpps)'] --&gt; PHY['SmartNIC Physical Layer (PHY)"]
     PHY --&gt; ASIC["On-Chip NPU / BPF Hardware Engine (80 ps Lookup)"]
 
-    ASIC --&gt;|"Blacklisted IP / Rogue GOOSE"| HW_DROP["ASIC HARDWARE DROP (＜ 100 ps)&lt;br/&gt;Zero PCIe Load | Zero Host CPU Load"]
+    ASIC --&gt;|"Blacklisted IP / Rogue GOOSE"| HW_DROP["ASIC HARDWARE DROP (＜ 100 ps)&lt;br/&gt;Zero PCIe Load • Zero Host CPU Load"]
     ASIC --&gt;|"Sanctioned Telemetry Frame"| PCIE["PCIe 5.0 x16 Bus DMA"]
     PCIE --&gt; UMEM["AF_XDP Zero-Copy UMEM Ring Buffer"]
     UMEM --&gt; SENTINEL["Blackbox Sentinel Userspace Engine (＜ 120 ns)"]</code></pre>

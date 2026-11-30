@@ -89,11 +89,11 @@ Active Kernel Patches : 1 patch loaded in kernel memory
 
 ```mermaid
 flowchart TD
-    VULN["Known Kernel / Driver Vulnerability Discovered (CVE)"] --> COMPILER["Compile BPF freplace Extension (aryo livepatch)"]
+    VULN["Known Kernel / Driver Vulnerability Discovered (CVE)'] --> COMPILER['Compile BPF freplace Extension (aryo livepatch)"]
     COMPILER --> VERIFIER["Linux Kernel BPF Verifier (Proves Safe Termination)"]
     
     VERIFIER -->|"Verification PASS"| RCU["Atomic RCU Function Pointer Swap (＜ 2 ms)"]
-    RCU --> ACTIVE["Live Kernel Interception Enforced<br/>Zero Process Restarts | Zero Packets Dropped"]
+    RCU --> ACTIVE["Live Kernel Interception Enforced<br/>Zero Process Restarts • Zero Packets Dropped"]
     
     ACTIVE -.->|"If Anomaly Detected"| ROLLBACK["Instant atomic_xchg Rollback (＜ 2 ms)"]
 ```

@@ -92,7 +92,7 @@ aryo quantum-nav verify-geomagnetic-drift --max-error-meters 50.0
 
 ```mermaid
 flowchart LR
-    NV_DIAMOND["NV-Center Diamond Vector Magnetometer (ODMR Spectra)"] --> INGRESS["Bus C: Zero-Copy Navigation Ring (/dev/shm)"]
+    NV_DIAMOND["NV-Center Diamond Vector Magnetometer (ODMR Spectra)'] --> INGRESS['Bus C: Zero-Copy Navigation Ring (/dev/shm)"]
     GRAVIMETER["Cold-Atom Quantum Gravimeter (Gravity Gradient Tensor)"] --> INGRESS
     
     INGRESS --> QNAV_GUARD["Quantum Navigation Sentry (aryo quantum-nav)"]

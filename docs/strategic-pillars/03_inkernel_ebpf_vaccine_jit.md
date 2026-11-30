@@ -101,7 +101,7 @@ Dynamic Reload Downtime  : 0.00 ms (Atomic RCU Tail-Call Swap)
 
 ```mermaid
 flowchart TD
-    ATTACKER["Attacker Injects Zero-Day Exploit"] --> DECOY["mock_plc (Autonomous HoneyNet Decoy)"]
+    ATTACKER["Attacker Injects Zero-Day Exploit'] --> DECOY['mock_plc (Autonomous HoneyNet Decoy)"]
     DECOY --> SPOOL["Exploit JSON Capture (/var/run/sentinel/honeynet_spool/)"]
     
     SPOOL --> VACCINE_JIT["sentinel-artifact --jit-ebpf Engine"]

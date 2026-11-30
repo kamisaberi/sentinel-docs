@@ -4486,10 +4486,10 @@ Verdict             : [PASS - PRE-CLINICAL DISCOVERY INTEGRITY CERTIFIED]
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart LR
-    GAS["NDIR CO2, Zirconia O2 &amp; PT1000 Sensors"] --&gt; DIFF["Gas Diffusion &amp; Thermal Inertia Solver"]
-    GANTRY["Robotic Plate-Handler &amp; Gas Valve Commands"] --&gt; GATE["ics-guard / motion-guard Lab Gate"]
+    GAS["NDIR CO2, Zirconia O2 &amp; PT1000 Sensors'] --&gt; DIFF['Gas Diffusion &amp; Thermal Inertia Solver"]
+    GANTRY["Robotic Plate-Handler &amp; Gas Valve Commands'] --&gt; GATE['ics-guard / motion-guard Lab Gate"]
 
-    DIFF --&gt; CBF{"Vault Safe?&lt;br/&gt;|"dT"| ≤ 0.1 C &amp; |"dCO2"| ≤ 0.1%?"}
+    DIFF --&gt; CBF{"Vault Safe?&lt;br/&gt;• dT • ≤ 0.1 C &amp; • dCO2 • ≤ 0.1%?"}
     GATE --&gt; CBF
 
     CBF --&gt;|"Breach: Gas Drift or Door Held Open"| LOCK["Close Airlock &amp; Flag Affected Barcodes"]

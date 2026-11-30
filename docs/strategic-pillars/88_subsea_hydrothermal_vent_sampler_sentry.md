@@ -74,8 +74,8 @@ Verdict             : [PASS - ABYSSAL THERMAL & KINEMATIC ENVELOPE VERIFIED]
 
 ```mermaid
 flowchart LR
-    THERM["High-Temp Plume Thermocouples & Sonar"] --> JAC["7-DOF Jacobian & Plume Thermal ODE"]
-    ROV["Umbilical / Autonomous Path Commands"] --> GATE["motion-guard Subsea Robotic Gate"]
+    THERM["High-Temp Plume Thermocouples & Sonar'] --> JAC['7-DOF Jacobian & Plume Thermal ODE"]
+    ROV["Umbilical / Autonomous Path Commands'] --> GATE['motion-guard Subsea Robotic Gate"]
     
     JAC --> CBF{"Sampling Safe?<br/>T_probe ≤ 420 C & Torque Safe?"}
     GATE --> CBF

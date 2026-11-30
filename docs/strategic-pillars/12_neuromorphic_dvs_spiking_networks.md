@@ -75,7 +75,7 @@ Classification SLA  : 41.2 µs (Confirmed Arc-Flash Preemption Active)
 
 ```mermaid
 flowchart LR
-    SCENE["Physical Scene (Substation Arc / Projectile Strike)"] --> DVS["Neuromorphic DVS Sensor (Independent Photodiode Array)"]
+    SCENE["Physical Scene (Substation Arc / Projectile Strike)'] --> DVS['Neuromorphic DVS Sensor (Independent Photodiode Array)"]
     DVS -->|"Asynchronous Event Stream (x, y, t, p)"| BUS_E["Bus E: AER Packet Driver Ring"]
     
     BUS_E --> SNN["Leaky Integrate-and-Fire SNN Core (xinfer-essential)"]

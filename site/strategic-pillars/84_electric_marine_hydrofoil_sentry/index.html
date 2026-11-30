@@ -4485,10 +4485,10 @@ Verdict             : [PASS - HIGH-SPEED FOILING STABILITY CERTIFIED]
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart LR
-    WAVE["Bow Wave-Height Radar &amp; 6-DOF IMU"] --&gt; HYDRO["Hydrodynamic Lift &amp; Foil Stall ODE"]
-    CAN["CANopen / NMEA 2000 Flap Commands"] --&gt; GATE["motion-guard Marine Flight Gate"]
+    WAVE["Bow Wave-Height Radar &amp; 6-DOF IMU'] --&gt; HYDRO['Hydrodynamic Lift &amp; Foil Stall ODE"]
+    CAN["CANopen / NMEA 2000 Flap Commands'] --&gt; GATE['motion-guard Marine Flight Gate"]
 
-    HYDRO --&gt; CBF{"Foiling Safe?&lt;br/&gt;|"Roll"| ≤ 4 deg &amp; alpha ＜ alpha_stall?"}
+    HYDRO --&gt; CBF{"Foiling Safe?&lt;br/&gt;• Roll • ≤ 4 deg &amp; alpha ＜ alpha_stall?"}
     GATE --&gt; CBF
 
     CBF --&gt;|"Breach: Foil Stall or Broach"| LAND["Level Flaps &amp; Execute Controlled Touchdown (＜ 15 ms)"]
