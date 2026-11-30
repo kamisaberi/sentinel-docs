@@ -38,7 +38,7 @@
 \author[aryo,tud]{Maarten van den Berg}
 \ead{maarten@aryorithm.com}
 
-\cortext[cor1]{Corresponding author. Permanent Research DOI: \url{https://doi.org/10.5281/zenodo.23598779}.}
+\cortext[cor1]{Corresponding author. Research DOI: \url{https://doi.org/10.5281/zenodo.23598779}.}
 \affiliation[aryo]{organization={Aryorithm Technologies B.V., Research Division}, addressline={Science Park 402}, city={Amsterdam}, postcode={1098 XH}, country={The Netherlands}}
 \affiliation[uva]{organization={Faculty of Science, Master of Science in Cybersecurity}, city={Amsterdam}, country={The Netherlands}}
 \affiliation[tud]{organization={Faculty of Mechanical, Maritime and Materials Engineering, TU Delft}, city={Delft}, country={The Netherlands}}
@@ -146,7 +146,7 @@ Let $T^* \ge 0$ denote the latent time until boundary breach ($h(\mathbf{x}_{t+T
 \subsection{Systematic Literature Review (PRISMA 2020)}
 Following PRISMA~2020 \cite{page2021prisma}, we screened 412 records across IEEE Xplore, ScienceDirect, ACM DL, and arXiv. As detailed in \cref{tab:prisma_short}, existing literature bifurcates into reactive control barrier methods that lack survival look-ahead \cite{ames2017cbf}, post-hoc intrusion detectors lacking physical countdowns \cite{shin2020hai,falliere2011w32stuxnet}, and macro-scale reliability models lacking sub-second control loop integration \cite{katzman2018deepsurv,lee2018deephit,lee2022ress}.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Systematic literature review summary across primary related paradigms.}
 \label{tab:prisma_short}
@@ -176,7 +176,6 @@ Gu \& Dao \cite{gu2023mamba} & State-Space & Yes & No & Lacks conformal safety b
     crit/.style={rectangle, draw=red!75!black, fill=red!10, rounded corners=3pt, minimum width=3.3cm, minimum height=0.85cm, align=center, font=\footnotesize},
     arr/.style={-{Stealth[length=2.0mm]}, thick}
 ]
-    % Coordinates Grid (Zero Overlap Guaranteed)
     \node[box] (inp) at (0.0, 0.0) {Causal Window\\$\mathbf{X}_t \in \mathbb{R}^{W \times 24}$ ($W=12$)};
     \node[box] (tcn) at (4.0, 0.0) {Dilated Causal TCN\\($d \in \{1, 2\}$, 32 ch, GELU)};
     \node[box] (pool) at (8.0, 0.0) {Dual Temporal Pooling\\$0.5\mathbf{H}_W + 0.5\bar{\mathbf{H}}$ (+ MHA)};
@@ -304,7 +303,7 @@ Before examining individual scenario benchmarks, we clarify the mathematical mec
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    ybar, bar width=9pt, width=0.48\textwidth, height=5.0cm, ymin=0, ymax=300,
+    ybar, bar width=9pt, width=0.48\textwidth, height=4.8cm, ymin=0, ymax=300,
     ylabel={Uncensored $\text{TTB}$ MAE (ms $\downarrow$)},
     symbolic x coords={Scen60, Scen61, Scen62, Scen63, Scen59},
     xtick=data, xticklabels={Scen 60, Scen 61, Scen 62, Scen 63, Scen 59},
@@ -327,7 +326,7 @@ As reported in \cref{tab:meta_5scenarios,fig:meta_mae}, \texttt{Proposed\_Physic
 \label{sec:detailed_scenarios}
 
 \subsubsection{Scenario 60: Collaborative \& Surgical Robotics}
-In \texttt{Scenario 60} (\texttt{motion-guard} at $14.02\,\text{ns}$), the model protects a 6-axis manipulator approaching the ISO~13849 / Surgical Keep-Out-Zone boundary ($R_{\text{safe}} = 250.0\,\text{mm}$). Under \texttt{Haptic\_Resolver\_Lag\_Sabotage}, where optical encoder streams lag behind true joint displacement, Naive Linear Extrapolation incurs an error of $295.00\,\text{ms}$, whereas our proposed architecture maintains an error of $\mathbf{4.11\,\text{ms}}$ ($71.8\times$ lower error).
+In \texttt{Scenario 60} (\texttt{motion-guard} at $14.02\,\text{ns}$), the model protects a 6-axis manipulator approaching the ISO~13849 / Surgical Keep-Out-Zone boundary ($R_{\text{safe}} = 250.0\,\text{mm}$). Under \texttt{Haptic\_Resolver\_Lag\_Sabotage}, where optical encoder streams lag behind true joint displacement, Naive Linear Extrapolation incurs an error of $295.00\,\text{ms}$, whereas our proposed architecture maintains an error of $\mathbf{4.11\,\text{ms}}$ ($71.8\times$ lower error, \cref{tab:scen60_regimes}).
 
 \begin{table}[htbp]
 \centering
@@ -348,16 +347,88 @@ Surgical KOZ Creep & $257.27$ & $32.58$ & $\mathbf{12.79}$ & $15.70$ \\
 \end{table}
 
 \subsubsection{Scenario 61: High-Pressure SCADA Gas \& Water Pipelines}
-In \texttt{Scenario 61} (\texttt{ics-guard} at $12.05\,\text{ns}$), the network monitors a mainline valve approaching the overpressure boundary ($P_{\text{safe}} = 1250.0\,\text{PSI}$). Under Joukowsky water-hammer surges ($\Delta P = \rho c \Delta v$), our model achieves $\mathbf{3.88\,\text{ms}}$ aggregate MAE, reducing peak pressure surge from $1{,}662.5\,\text{PSI}$ (which bursts the $1{,}500\,\text{PSI}$ rated pipe under binary trip) down to $1{,}312.1\,\text{PSI}$.
+In \texttt{Scenario 61} (\texttt{ics-guard} at $12.05\,\text{ns}$), the network monitors a mainline valve approaching the overpressure boundary ($P_{\text{safe}} = 1250.0\,\text{PSI}$). Under Joukowsky water-hammer surges ($\Delta P = \rho c \Delta v$), our model achieves $\mathbf{3.88\,\text{ms}}$ aggregate MAE (\cref{tab:scen61_regimes}), reducing peak pressure surge from $1{,}662.5\,\text{PSI}$ (which bursts the $1{,}500\,\text{PSI}$ rated pipe under binary trip) down to $1{,}312.1\,\text{PSI}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-regime $\text{TTB}$ MAE (ms $\downarrow$) in Scenario 61 (Pipelines).}
+\label{tab:scen61_regimes}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Pipeline Fault Regime} & \textbf{Linear} & \textbf{DeepSurv} & \textbf{Causal-GRU} & \textbf{Proposed TCN} \\ \midrule
+Quadratic Compressor Creep & $215.01$ & $6.44$ & $\mathbf{2.87}$ & $3.14$ \\
+BlockValve Joukowsky Slam & $182.93$ & $4.99$ & $\mathbf{2.82}$ & $2.91$ \\
+DNP3 Gauge Phase-Lag & $242.51$ & $5.37$ & $\mathbf{3.01}$ & $3.08$ \\
+Subsea BOP Annular Surge & $193.40$ & $5.14$ & $\mathbf{3.19}$ & $\mathbf{3.19}$ \\
+Pulsed Surge-Valve Cycling & $197.74$ & $27.09$ & $8.98$ & $\mathbf{7.99}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
 \subsubsection{Scenario 62: Counter-UAS Interceptors \& Planetary Rovers}
-In \texttt{Scenario 62} (\texttt{ccsds-guard} at $26.73\,\text{ns}$), the model tracks attitude stability against the tipping boundary ($\theta_{\text{safe}} = 28.0^\circ$). Under Burckhardt regolith slip and RF control spoofing, the model achieves $\mathbf{5.57\,\text{ms}}$ MAE and $\text{C-Index} = \mathbf{0.9977}$, maintaining $100.0\%$ airframe survival.
+In \texttt{Scenario 62} (\texttt{ccsds-guard} at $26.73\,\text{ns}$), the model tracks attitude stability against the tipping boundary ($\theta_{\text{safe}} = 28.0^\circ$). Under Burckhardt regolith slip and RF control spoofing, the model achieves $\mathbf{5.57\,\text{ms}}$ MAE (\cref{tab:scen62_regimes}) and $\text{C-Index} = \mathbf{0.9977}$, maintaining $100.0\%$ airframe survival.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-regime $\text{TTB}$ MAE (ms $\downarrow$) in Scenario 62 (Aerospace/Rovers).}
+\label{tab:scen62_regimes}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Aerospace Fault Regime} & \textbf{Linear} & \textbf{DeepSurv} & \textbf{Causal-GRU} & \textbf{Proposed TCN} \\ \midrule
+Quadratic Thruster Creep & $236.09$ & $9.01$ & $\mathbf{4.37}$ & $5.42$ \\
+Burckhardt Regolith Tipping & $212.57$ & $\mathbf{5.06}$ & $\mathbf{4.08}$ & $5.88$ \\
+Stereo NavCam Phase-Lag & $270.80$ & $4.53$ & $\mathbf{3.37}$ & $5.33$ \\
+Reaction-Wheel Jam Surge & $224.90$ & $6.67$ & $5.59$ & $\mathbf{5.29}$ \\
+Pulsed Micro-Thruster Spoof & $230.95$ & $15.74$ & $7.65$ & $\mathbf{6.15}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
 \subsubsection{Scenario 63: Universal Multi-Domain Heavy Machinery}
-In \texttt{Scenario 63}, which unifies all five Sentinel cartridges, our model achieves $\mathbf{6.59\,\text{ms}}$ MAE. Crucially, Causal GRU networks lose stability across diverse multi-domain machinery (degrading to $34.54\,\text{ms}$ MAE), whereas our Physics-TCN remains rock-solid, delivering a $\mathbf{5.2\times}$ accuracy lead over standard recurrent deep learning.
+In \texttt{Scenario 63}, uniting all five cartridges, our model achieves $\mathbf{6.59\,\text{ms}}$ MAE (\cref{tab:scen63_regimes}). Crucially, Causal GRU networks lose stability across diverse multi-domain machinery (degrading to $34.54\,\text{ms}$ MAE), whereas our Physics-TCN remains robust, delivering a $\mathbf{5.2\times}$ accuracy lead over standard recurrent deep learning.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-regime $\text{TTB}$ MAE (ms $\downarrow$) in Scenario 63 (Heavy Machinery).}
+\label{tab:scen63_regimes}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Heavy-Machinery Regime} & \textbf{Linear} & \textbf{DeepSurv} & \textbf{Causal-GRU} & \textbf{Proposed TCN} \\ \midrule
+Surgical Artery KOZ & $265.28$ & $8.61$ & $38.89$ & $\mathbf{5.17}$ \\
+400T Haul-Truck Brake-Fade & $236.18$ & $9.13$ & $40.49$ & $\mathbf{6.20}$ \\
+Penstock Valve Water-Hammer & $284.47$ & $14.22$ & $16.71$ & $\mathbf{5.80}$ \\
+UAV / Rover Granular Slip & $246.34$ & $9.48$ & $36.28$ & $\mathbf{5.88}$ \\
+Cross-Bus TSN Jitter Creep & $253.20$ & $24.08$ & $36.98$ & $\mathbf{9.41}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
 \subsubsection{Scenario 59: Grid-Scale Lithium-Ion BESS}
-In \texttt{Scenario 59} (\texttt{ics-guard} at $12.37\,\text{ns}$), the model monitors cell core temperature against the SEI decomposition threshold ($T_{\text{safe}} = 65.0\,^\circ\text{C}$). Fusing internal impedance $R_{\text{int}}$ and Joule precursors allows the model to predict runaway onset in $\mathbf{9.94\,\text{ms}}$ MAE, extending DC switchgear life from $12$ trips to over $450$ trips ($37.5\times$ longevity gain).
+In \texttt{Scenario 59} (\texttt{ics-guard} at $12.37\,\text{ns}$), the model monitors cell core temperature against the SEI decomposition threshold ($T_{\text{safe}} = 65.0\,^\circ\text{C}$). Fusing internal impedance $R_{\text{int}}$ and Joule precursors allows the model to predict runaway onset in $\mathbf{9.94\,\text{ms}}$ MAE (\cref{tab:scen59_regimes}), extending DC switchgear life from $12$ trips to over $450$ trips ($37.5\times$ longevity gain).
+
+\begin{table}[htbp]
+\centering
+\caption{Per-regime $\text{TTB}$ MAE (ms $\downarrow$) in Scenario 59 (Li-Ion BESS).}
+\label{tab:scen59_regimes}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{BESS Fault Regime} & \textbf{Linear} & \textbf{DeepSurv} & \textbf{Causal-GRU} & \textbf{Proposed TCN} \\ \midrule
+Arrhenius SEI Creep & $134.01$ & $18.10$ & $17.42$ & $\mathbf{13.57}$ \\
+High-C Overcharge Surge & $99.42$ & $27.53$ & $11.68$ & $\mathbf{9.49}$ \\
+Cooling Sabotage + FLIR Lag & $151.56$ & $9.56$ & $8.14$ & $\mathbf{4.25}$ \\
+Dendrite Micro-Short & $158.75$ & $16.57$ & $18.88$ & $\mathbf{11.18}$ \\
+Pulsed Ramp-and-Hold & $110.12$ & $28.92$ & $\mathbf{10.64}$ & $11.11$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
 \subsection{Multi-Horizon Probabilistic Calibration and Brier Analysis}
 \Cref{fig:brier_meta} evaluates the time-dependent Brier score across forecast horizons $\tau \in [50, 250]\,\text{ms}$. While uncalibrated deep models suffer probability drift at extended horizons, our censoring-aware Pinball formulation maintains an Integrated Brier Score below $0.017$ across all five scenarios.
@@ -366,7 +437,7 @@ In \texttt{Scenario 59} (\texttt{ics-guard} at $12.37\,\text{ns}$), the model mo
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.48\textwidth, height=5.2cm,
+    width=0.48\textwidth, height=4.8cm,
     xlabel={Forecast Horizon $\tau$ (ms)}, ylabel={Brier Score ($\downarrow$)},
     xmin=50, xmax=250, ymin=0, ymax=0.35,
     legend pos=north east, legend style={font=\scriptsize},
@@ -409,7 +480,7 @@ Current Transducer Blinded & $12.62\text{--}243.73$ & $0.8300\text{--}0.9096$ & 
 \end{table}
 
 \subsection{Closed-Loop Catastrophe Mitigation and Jerk Reduction}
-\Cref{tab:closed_loop_meta} details the closed-loop intervention results across all $480$ stealthy physical attack episodes and $120$ right-censored safe recovery episodes.
+\Cref{tab:closed_loop_meta} and \cref{fig:jerk_meta} detail the closed-loop intervention results across all $480$ stealthy physical attack episodes and $120$ right-censored safe recovery episodes.
 
 \begin{table}[htbp]
 \centering
@@ -426,6 +497,27 @@ Policy B: Naive Linear-$TTB$ & $76.9\%$ ($369/480$) & $63.8\text{--}114.7\,\text
 \end{tabular}
 }
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, bar width=9pt, width=0.48\textwidth, height=4.8cm, ymin=0, ymax=280,
+    ylabel={Peak Actuator Jerk ($\text{m/s}^3$ $\downarrow$)},
+    symbolic x coords={Scen60, Scen61, Scen62, Scen63, Scen59},
+    xtick=data, xticklabels={Scen 60, Scen 61, Scen 62, Scen 63, Scen 59},
+    legend style={at={(0.5,1.18)}, anchor=south, legend columns=2, font=\scriptsize},
+    nodes near coords, every node near coord/.append style={font=\tiny},
+    ymajorgrids=true, grid style=dashed
+]
+\addplot[fill=red!75!black] coordinates {(Scen60,245.0) (Scen61,245.0) (Scen62,245.0) (Scen63,245.0) (Scen59,245.0)};
+\addplot[fill=teal!85!black] coordinates {(Scen60,69.9) (Scen61,37.4) (Scen62,37.4) (Scen63,46.1) (Scen59,37.4)};
+\legend{Policy A: Binary Trip, \textbf{Policy C: Conformal CBF}}
+\end{axis}
+\end{tikzpicture}
+\caption{Closed-loop peak actuator jerk reduction across Scenarios 59--63.}
+\label{fig:jerk_meta}
+\end{figure}
 
 Under conventional Policy~A (Reactive Binary Slam), the plant crosses the physical safety boundary in $100\%$ of cases before the brake or valve can close, while generating severe mechanical shock ($245.0\,\text{m/s}^3$). Policy~B (Naive Linear-$TTB$) achieves only $76.9\%$ catastrophe prevention and incurs up to $16.7\%$ false trips on safe operational fluctuations. By contrast, our conformalized Policy~C achieves $\mathbf{100.0\%}$ pre-breach interception ($480/480$ attacks), provides a mean warning lead time of $93.4\text{--}131.8\,\text{ms}$, reduces peak structural jerk by $\mathbf{-84.8\%}$, and eliminates false trips entirely ($0.0\%$).
 
@@ -455,7 +547,7 @@ NASA Ames PCoE 18650 \cite{saha2007nasa} & Run-to-Failure Li-Ion Cells & $16{,}9
 
 On the real NASA 18650 battery dataset, Naive Linear Extrapolation collapses to $\text{C-Index} = 0.4630$ (worse than random guessing) with an error of $1{,}857.99\,\text{s}$, whereas deep sequence survival models achieve a C-Index of $\mathbf{0.9918\text{--}0.9962}$ ($31.83\text{--}76.04\,\text{s}$ MAE, a $\mathbf{58\times}$ error reduction). On genuine DNP3 and Modbus/TCP wire traffic, our pure-Python dissector and model sustain over $\mathbf{85{,}000\,\text{pps}}$, verifying real-time edge applicability.
 
-\section{Industrial Safety Case and Societal Impact}
+\section{Industrial Safety Case, Edge Sizing, and Societal Impact}
 \label{sec:impact}
 
 \subsection{Goal Structuring Notation (GSN) Safety Case}
@@ -491,6 +583,25 @@ To satisfy industrial certification standards (IEC~61508, ISO~13849, UL~9540A), 
 \caption{Goal Structuring Notation (GSN) formal safety case.}
 \label{fig:gsn_tree}
 \end{figure}
+
+\subsection{Edge Hardware Sizing Across Heterogeneous Accelerators}
+\Cref{tab:edge_sizing} profiles the deterministic resource envelope of \texttt{PhysicsGuidedTCNQuantile} across three representative edge platforms.
+
+\begin{table}[htbp]
+\centering
+\caption{Edge hardware footprint across industrial deployment platforms.}
+\label{tab:edge_sizing}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Hardware Platform} & \textbf{Runtime Engine} & \textbf{RAM} & \textbf{Latency} & \textbf{Cycle Load ($10\,\text{ms}$)} \\ \midrule
+Intel Core i7-12700E & OpenVINO / C++20 & $<2\,\text{MB}$ & $13.47\,\mu\text{s}$ & $0.13\%$ \\
+NVIDIA Jetson Orin NX & TensorRT INT8 & $<4\,\text{MB}$ & $8.50\,\mu\text{s}$ & $0.09\%$ \\
+Rockchip RK3588 & RKNN NPU & $<2\,\text{MB}$ & $24.80\,\mu\text{s}$ & $0.25\%$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
 \subsection{Quantified Physical Safety Outcomes}
 \Cref{tab:world_impact} translates our statistical findings into tangible societal, environmental, and infrastructure-protection outcomes.
