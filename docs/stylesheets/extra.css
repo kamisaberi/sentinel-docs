@@ -865,3 +865,148 @@ html, body {
   margin: 1.5rem 0 !important;
   box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.10) !important;
 }
+
+
+/* ==============================================================================
+   15. INTERACTIVE MERMAID CYBER-BLUEPRINT WRAPPER & HUD ZOOM TOOLBAR
+   ============================================================================== */
+.aryo-mermaid-wrapper {
+  position: relative !important;
+  margin: 1.75rem 0 !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--aryo-border) !important;
+  border-top: 2px solid #00E5FF !important;
+  background-color: #090D16 !important;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.11), transparent 65%),
+    radial-gradient(rgba(0, 229, 255, 0.12) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 22px 22px !important;
+  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.70), 0 0 25px -6px rgba(0, 229, 255, 0.15) !important;
+  overflow: hidden !important;
+}
+
+[data-md-color-scheme="default"] .aryo-mermaid-wrapper {
+  background-color: #FFFFFF !important;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.08), transparent 65%),
+    radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 22px 22px !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-top: 2px solid #0284C7 !important;
+  box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.10) !important;
+}
+
+.aryo-mermaid-wrapper .mermaid {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 1.5rem 1.25rem 1.75rem 1.25rem !important;
+  overflow: auto !important;
+}
+
+.aryo-mermaid-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.55rem 1.1rem !important;
+  background: rgba(7, 9, 14, 0.86) !important;
+  border-bottom: 1px solid rgba(26, 34, 50, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+[data-md-color-scheme="default"] .aryo-mermaid-toolbar {
+  background: rgba(241, 245, 249, 0.92) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.10) !important;
+}
+
+.aryo-mermaid-badge {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  color: #00E5FF !important;
+}
+
+[data-md-color-scheme="default"] .aryo-mermaid-badge {
+  color: #0284C7 !important;
+}
+
+.aryo-mermaid-dot {
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background-color: #00FFA3 !important;
+  box-shadow: 0 0 8px #00FFA3 !important;
+  display: inline-block !important;
+}
+
+.aryo-mermaid-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.35rem !important;
+}
+
+.aryo-m-zoom-lbl {
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #8A99AD !important;
+  min-width: 44px !important;
+  text-align: center !important;
+}
+
+.aryo-m-btn {
+  background: rgba(13, 17, 26, 0.9) !important;
+  color: #F0F4F8 !important;
+  border: 1px solid #1A2232 !important;
+  border-radius: 6px !important;
+  padding: 0.18rem 0.55rem !important;
+  font-family: "JetBrains Mono", monospace !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.aryo-m-btn:hover {
+  border-color: #00E5FF !important;
+  color: #00E5FF !important;
+  background: rgba(0, 229, 255, 0.12) !important;
+}
+
+[data-md-color-scheme="default"] .aryo-m-btn {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+}
+
+[data-md-color-scheme="default"] .aryo-m-btn:hover {
+  border-color: #0284C7 !important;
+  color: #0284C7 !important;
+  background: rgba(2, 132, 199, 0.08) !important;
+}
+
+/* Fullscreen Showcase Modal Mode */
+.aryo-mermaid-fullscreen {
+  position: fixed !important;
+  inset: 1.5rem !important;
+  z-index: 9999 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background-color: #07090E !important;
+  border: 2px solid #00E5FF !important;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.82), 0 25px 60px rgba(0, 0, 0, 0.9) !important;
+}
+
+.aryo-mermaid-fullscreen .mermaid {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: auto !important;
+}
