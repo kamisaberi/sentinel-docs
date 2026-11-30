@@ -49,9 +49,13 @@
     }
     svg {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      max-width: 100% !important;
+      display: block !important;
+      margin: 0 auto !important;
+      width: auto !important;
+      max-width: min(100%, 920px) !important;
+      max-height: 480px !important;
       height: auto !important;
-      padding: 8px !important;
+      padding: 6px !important;
     }
     /* Subgraph / Cluster Boxes */
     .cluster rect {
@@ -149,9 +153,13 @@
     }
     svg {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-      max-width: 100% !important;
+      display: block !important;
+      margin: 0 auto !important;
+      width: auto !important;
+      max-width: min(100%, 920px) !important;
+      max-height: 480px !important;
       height: auto !important;
-      padding: 8px !important;
+      padding: 6px !important;
     }
     .cluster rect {
       fill: rgba(241, 245, 249, 0.92) !important;
@@ -222,6 +230,32 @@
       font-weight: 600 !important;
     }
   `;
+
+  function autoscaleMermaidSvg(svg) {
+    if (svg.dataset.aryoScaled === "1") return;
+    const vb = svg.viewBox && svg.viewBox.baseVal;
+    if (vb && vb.width > 0 && vb.height > 0) {
+      const vw = vb.width;
+      const vh = vb.height;
+      const aspect = vh / vw;
+      // Vertical / Tall diagram (e.g., flowchart TD)
+      if (aspect >= 0.95) {
+        const targetMaxW = Math.min(Math.round(vw * 0.88), 640);
+        svg.style.maxWidth = targetMaxW + "px";
+        svg.style.maxHeight = "460px";
+        svg.style.width = "auto";
+        svg.style.height = "auto";
+      } else {
+        // Horizontal / Wide diagram (e.g., flowchart LR)
+        const targetMaxW = Math.min(Math.round(vw * 0.92), 940);
+        svg.style.maxWidth = targetMaxW + "px";
+        svg.style.maxHeight = "440px";
+        svg.style.width = "auto";
+        svg.style.height = "auto";
+      }
+      svg.dataset.aryoScaled = "1";
+    }
+  }
 
   function injectSvgGradients(svg) {
     if (svg.querySelector("#aryoGradCyan")) return;
@@ -337,6 +371,7 @@
       const svg = root.querySelector("svg");
       if (!svg) return;
 
+      autoscaleMermaidSvg(svg);
       injectSvgGradients(svg);
       classifySemanticNodes(svg);
 
