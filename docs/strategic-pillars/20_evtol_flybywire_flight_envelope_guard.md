@@ -93,7 +93,7 @@ aryo evtol verify-flight-envelope --bounds transition_corridor.yaml
 
 ```mermaid
 flowchart TD
-    FMS["Autonomous Flight Management System (FMS Telecommands)'] --> VOTER['Multi-Lane Asynchronous Voter (AFDX / ARINC 664)"]
+    FMS["Autonomous Flight Management System (FMS Telecommands)"] --> VOTER["Multi-Lane Asynchronous Voter (AFDX / ARINC 664)"]
     VOTER --> GUARD["eVTOL Flight Envelope Sentry (aryo evtol)"]
     
     AERO_SENSORS["Air Data Probes (Alpha, Beta, Dynamic Pressure)"] --> GUARD

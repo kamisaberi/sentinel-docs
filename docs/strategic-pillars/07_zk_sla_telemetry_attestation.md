@@ -83,7 +83,7 @@ Verdict             : [VALID - MATHEMATICALLY CERTIFIED NON-BREACH]
 
 ```mermaid
 flowchart TD
-    RAW["Raw Industrial Plant Telemetry (Sensors, Temperatures, Flows)'] --> CIRCUIT['AIR Polynomial Arithmetic Circuit"]
+    RAW["Raw Industrial Plant Telemetry (Sensors, Temperatures, Flows)"] --> CIRCUIT["AIR Polynomial Arithmetic Circuit"]
     CIRCUIT --> PROVER["zk-STARK Prover Engine (sentinel-lab)"]
     
     PROVER --> PROOF["Succinct zk-STARK Proof Certificate (proof.zk, ~84 kB)"]

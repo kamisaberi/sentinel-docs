@@ -76,7 +76,7 @@ Verdict             : [PASS - UNCONDITIONAL QUANTUM ENTROPY CERTIFIED]
 
 ```mermaid
 flowchart LR
-    VAC["Balanced Homodyne Vacuum Shot-Noise ADC'] --> HEALTH['Real-Time Min-Entropy & NIST 800-90B Engine"]
+    VAC["Balanced Homodyne Vacuum Shot-Noise ADC"] --> HEALTH["Real-Time Min-Entropy & NIST 800-90B Engine"]
     ELEC["Electronic Noise Floor & Laser Power Monitor"] --> HEALTH
     
     HEALTH --> CHECK{"Entropy Valid?<br/>H_inf ≥ 0.998 & QNR ≥ 10 dB?"}

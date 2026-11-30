@@ -75,8 +75,8 @@ Verdict             : [PASS - DIFFRACTION-LIMITED OPTICS INTEGRITY VERIFIED]
 
 ```mermaid
 flowchart LR
-    EDGE["Capacitive Edge Sensors & Shack-Hartmann WFS'] --> ZERN['Zernike Wavefront & Gap Geometry Solver"]
-    WFSC["Autonomous WFSC Hexapod Commands'] --> GATE['ccsds-guard / motion-guard Optics Gate"]
+    EDGE["Capacitive Edge Sensors & Shack-Hartmann WFS"] --> ZERN["Zernike Wavefront & Gap Geometry Solver"]
+    WFSC["Autonomous WFSC Hexapod Commands"] --> GATE["ccsds-guard / motion-guard Optics Gate"]
     
     ZERN --> CBF{"Clearance & Phase Safe?<br/>Gap ≥ g_min & WFE ≤ 5 nm?"}
     GATE --> CBF

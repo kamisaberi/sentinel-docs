@@ -75,8 +75,8 @@ Verdict             : [PASS - DEEP-SPACE ELECTRIC PROPULSION CERTIFIED]
 
 ```mermaid
 flowchart LR
-    SHUNT["Anode Current Shunts & Xenon Flow Sensors'] --> PLASMA['Breathing-Mode & Hall Parameter Solver"]
-    PPU["PPU Voltage & Flow Valve Commands'] --> GATE['ccsds-guard / ics-guard SEP Gate"]
+    SHUNT["Anode Current Shunts & Xenon Flow Sensors"] --> PLASMA["Breathing-Mode & Hall Parameter Solver"]
+    PPU["PPU Voltage & Flow Valve Commands"] --> GATE["ccsds-guard / ics-guard SEP Gate"]
     
     PLASMA --> CBF{"Discharge Stable?<br/>I_d ＜ I_arc & Flow ≥ min?"}
     GATE --> CBF

@@ -76,8 +76,8 @@ Verdict             : [PASS - QUANTUM NON-LOCALITY CERTIFIED SECURE]
 
 ```mermaid
 flowchart LR
-    SPAD["SPAD / SNSPD Time-Tagger Coincidence Streams'] --> CHSH['Real-Time CHSH Bell Value Solver (S)"]
-    BLIND["Photocurrent & Dark-Count Monitors'] --> GATE['ccsds-guard / net-guard Quantum Gate"]
+    SPAD["SPAD / SNSPD Time-Tagger Coincidence Streams"] --> CHSH["Real-Time CHSH Bell Value Solver (S)"]
+    BLIND["Photocurrent & Dark-Count Monitors"] --> GATE["ccsds-guard / net-guard Quantum Gate"]
     
     CHSH --> CHECK{"Non-Locality Valid?<br/>S ≥ 2.45 & No Blinding?"}
     GATE --> CHECK

@@ -94,7 +94,7 @@ aryo eclss verify-atmospheric-invariance --min-po2-kpa 19.5 --max-pco2-kpa 0.4
 
 ```mermaid
 flowchart TD
-    ECLSS_PLC["ECLSS Life-Support PAC (Vent Valves & O2 Generators)'] --> INGRESS['Space Station Bus A Ingress (Mil-Std-1553B / AF_XDP)"]
+    ECLSS_PLC["ECLSS Life-Support PAC (Vent Valves & O2 Generators)"] --> INGRESS["Space Station Bus A Ingress (Mil-Std-1553B / AF_XDP)"]
     O2_SENSORS["Zirconia pO2 Galvanic Cells"] --> INGRESS
     CO2_NDIR["NDIR pCO2 Optical Gas Analyzers"] --> INGRESS
     PRESSURE_CELLS["Dual-Bridge Static Pressure Transmitters"] --> INGRESS

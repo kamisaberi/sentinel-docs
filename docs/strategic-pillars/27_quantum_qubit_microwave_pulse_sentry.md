@@ -92,7 +92,7 @@ aryo quantum-qubit verify-pulse-envelope --qubit-lane q0_q1_cnot
 
 ```mermaid
 flowchart LR
-    Q_HOST["Quantum Classical Host (Transpiled Circuit Instructions)'] --> FPGA['High-Speed FPGA Controller (AWG Pulse Synthesis)"]
+    Q_HOST["Quantum Classical Host (Transpiled Circuit Instructions)"] --> FPGA["High-Speed FPGA Controller (AWG Pulse Synthesis)"]
     FPGA --> SENTRY["Qubit Pulse Sentry (aryo quantum-qubit / Bus C)"]
     
     SENTRY --> EVAL{"Bloch-Sphere Hamiltonian Invariant h(Omega, Delta_phi) ≥ 0"}

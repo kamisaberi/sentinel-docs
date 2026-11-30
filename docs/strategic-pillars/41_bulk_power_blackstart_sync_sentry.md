@@ -91,7 +91,7 @@ aryo blackstart verify-synchrocheck --max-delta-deg 5.0 --max-slip-hz 0.05
 
 ```mermaid
 flowchart TD
-    EMS["Transmission EMS / SCADA (Remote Breaker CLOSE Command)'] --> INGRESS['Bus A: IEC-104 / GOOSE L2 Ingress (AF_PACKET)"]
+    EMS["Transmission EMS / SCADA (Remote Breaker CLOSE Command)"] --> INGRESS["Bus A: IEC-104 / GOOSE L2 Ingress (AF_PACKET)"]
     PMU_BUS["Bus-Side IEEE C37.118 PMU (PTP Synchronized)"] --> INGRESS
     PMU_GEN["Generator-Side IEEE C37.118 PMU (PTP Synchronized)"] --> INGRESS
     

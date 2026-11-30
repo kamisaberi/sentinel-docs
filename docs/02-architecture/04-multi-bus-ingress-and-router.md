@@ -8,7 +8,7 @@
 
 ```mermaid
 graph TD
-    BA["Bus A: AF_PACKET Raw L2 / IP'] --> IM['IngressManager"]
+    BA["Bus A: AF_PACKET Raw L2 / IP"] --> IM["IngressManager"]
     BB["Bus B: SocketCAN / CAN-FD"] --> IM
     BC["Bus C: POSIX ShmRing /dev/shm"] --> IM
     BD["Bus D: V4L2 Video / MIPI-CSI2"] --> IM

@@ -82,7 +82,7 @@ Fleet Readiness      : IMMUNIZED BEFORE ADVERSARY WEAPONIZATION
 
 ```mermaid
 flowchart LR
-    RL["Autonomous RL Agent (sentinel-lab)'] -->• Perturbs Multi-Bus Inputs • TWIN['Digital Twin Scenario (sentinel-matrix)"]
+    RL["Autonomous RL Agent (sentinel-lab)"] -->|"Perturbs Multi-Bus Inputs"| TWIN["Digital Twin Scenario (sentinel-matrix)"]
     TWIN --> ODE["Continuous RK4 Plant ODE Simulation"]
     
     ODE --> EVAL{"Safety Barrier State h(x)"}

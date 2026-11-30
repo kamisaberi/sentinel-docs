@@ -81,7 +81,7 @@ Proof Digest       : SHA256:8f4c2e19a0... (Anchored to TPM PCR10)
 
 ```mermaid
 flowchart TD
-    BP["Production Blueprint (model_routes.yaml + Plant ODE)'] --> PARSER['CBF & Dynamics Extraction Engine"]
+    BP["Production Blueprint (model_routes.yaml + Plant ODE)"] --> PARSER["CBF & Dynamics Extraction Engine"]
     PARSER --> SMT_GEN["First-Order Logic SMT-LIB2 Generator"]
     SMT_GEN --> Z3["Z3 / dReal Non-Linear SMT Solver"]
     

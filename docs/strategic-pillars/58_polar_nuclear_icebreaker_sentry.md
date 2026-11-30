@@ -76,8 +76,8 @@ Verdict             : [PASS - POLAR HYDROSTATIC & HULL INTEGRITY VERIFIED]
 
 ```mermaid
 flowchart LR
-    STRAIN["Bow Strain Matrix (#449) & Inclinometers'] --> HYDRO['Hydrostatic GM & Ice Impact ODE"]
-    BRIDGE["Ballast Pump & Shaft Throttle Commands'] --> GATE['ics-guard / motion-guard Marine Gate"]
+    STRAIN["Bow Strain Matrix (#449) & Inclinometers"] --> HYDRO["Hydrostatic GM & Ice Impact ODE"]
+    BRIDGE["Ballast Pump & Shaft Throttle Commands"] --> GATE["ics-guard / motion-guard Marine Gate"]
     
     HYDRO --> CBF{"Stability Safe?<br/>• Heel • ≤ 5 deg & Stress ＜ Yield"}
     GATE --> CBF

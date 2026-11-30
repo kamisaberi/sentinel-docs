@@ -91,7 +91,7 @@ aryo cryo audit-thermal-mass --hours 24 --physics rk4_cryo
 
 ```mermaid
 flowchart TD
-    CHILLER_PLC["Industrial Chiller PLC (Modbus / BACnet)'] --> INGRESS['Bus A: Industrial Telemetry Ingress"]
+    CHILLER_PLC["Industrial Chiller PLC (Modbus / BACnet)"] --> INGRESS["Bus A: Industrial Telemetry Ingress"]
     PT100_SENSORS["Precision 4-Wire PT100 RTD Sensors"] --> INGRESS
     
     INGRESS --> CRYO_ENGINE["Cryo Sentry Engine (aryo cryo)"]

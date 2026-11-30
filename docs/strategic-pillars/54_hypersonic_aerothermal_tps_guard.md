@@ -75,8 +75,8 @@ Verdict             : [PASS - AEROTHERMAL STRUCTURAL INTEGRITY VERIFIED]
 
 ```mermaid
 flowchart LR
-    FADS["FADS Pressure Ports & Sapphire Pyrometers'] --> FAY['Fay-Riddell Stagnation Heat-Flux Solver"]
-    GUIDANCE["Autonomous Guidance Elevon Commands'] --> GATE['ccsds-guard Flight-Envelope Gate"]
+    FADS["FADS Pressure Ports & Sapphire Pyrometers"] --> FAY["Fay-Riddell Stagnation Heat-Flux Solver"]
+    GUIDANCE["Autonomous Guidance Elevon Commands"] --> GATE["ccsds-guard Flight-Envelope Gate"]
     
     FAY --> CBF{"Thermal Barrier<br/>q_s ≤ q_max & T ≤ T_sublimate?"}
     GATE --> CBF

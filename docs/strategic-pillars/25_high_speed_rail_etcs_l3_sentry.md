@@ -91,7 +91,7 @@ aryo rail verify-braking-curve --velocity-kmh 320 --headway-meters 1200
 
 ```mermaid
 flowchart LR
-    RBC["Radio Block Centre (RBC Movement Authority via 5G FRMCS)'] --> INGRESS['Euroradio Packet Ingress (Bus A / AF_PACKET)"]
+    RBC["Radio Block Centre (RBC Movement Authority via 5G FRMCS)"] --> INGRESS["Euroradio Packet Ingress (Bus A / AF_PACKET)"]
     BALISE["Eurobalise Trackside Antenna (BTM)"] --> INGRESS
     
     INGRESS --> RAIL_GUARD["ETCS L3 Rail Sentry (aryo rail)"]

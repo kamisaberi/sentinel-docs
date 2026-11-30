@@ -77,8 +77,8 @@ Actuator Interlock  : ARMED (Mass-Flow & Peristaltic Pump Guard Active)
 
 ```mermaid
 flowchart LR
-    PROBES["Optical dO2, pH & Capacitance VCD Probes'] --> MONOD['Monod & Lactate Flux ODE Solver"]
-    SCADA["SCADA / Historian Pump & Sparger Commands'] --> GATE['ics-guard Metabolic Interlock"]
+    PROBES["Optical dO2, pH & Capacitance VCD Probes"] --> MONOD["Monod & Lactate Flux ODE Solver"]
+    SCADA["SCADA / Historian Pump & Sparger Commands"] --> GATE["ics-guard Metabolic Interlock"]
     
     MONOD --> CBF{"Metabolic Barrier<br/>dO2 ≥ 40% & L ≤ L_max?"}
     GATE --> CBF

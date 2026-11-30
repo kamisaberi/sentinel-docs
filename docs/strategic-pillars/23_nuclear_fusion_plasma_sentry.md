@@ -88,7 +88,7 @@ aryo fusion verify-mhd-barrier --parameter q95_safety_factor
 
 ```mermaid
 flowchart TD
-    PCS["Plasma Control System (PCS Telecommands)'] --> GATING['Fusion Plasma Sentry Engine (aryo fusion)"]
+    PCS["Plasma Control System (PCS Telecommands)"] --> GATING["Fusion Plasma Sentry Engine (aryo fusion)"]
     MIRNOV["1 MHz Mirnov Magnetic Pickup Coils"] --> GATING
     INTERFEROMETER["Electron Density Laser Interferometer"] --> GATING
     

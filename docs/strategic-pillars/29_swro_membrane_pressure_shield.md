@@ -93,10 +93,10 @@ aryo swro verify-membrane-invariance --max-pressure-bar 82.0
 
 ```mermaid
 flowchart LR
-    HIGH_PRESSURE_PUMP["High-Pressure Pump & ERD Booster (85 bar)'] --> MEMBRANE_VESSELS['Polyamide TFC Spiral-Wound Membrane Vessels"]
+    HIGH_PRESSURE_PUMP["High-Pressure Pump & ERD Booster (85 bar)"] --> MEMBRANE_VESSELS["Polyamide TFC Spiral-Wound Membrane Vessels"]
     MEMBRANE_VESSELS --> POTABLE["Permeate Clean Drinking Water (Municipal Grid)"]
     
-    SCADA_VFD["SCADA Choke & VFD Commands'] --> SWRO_SENTRY['SWRO Membrane Shield (aryo swro)"]
+    SCADA_VFD["SCADA Choke & VFD Commands"] --> SWRO_SENTRY["SWRO Membrane Shield (aryo swro)"]
     PRESSURE_SENSORS["Piezoresistive Dynamic Pressure Array (#052)"] --> SWRO_SENTRY
     ORP_PROBES["Oxidation-Reduction Potential (ORP) Chlorine Probes"] --> SWRO_SENTRY
     

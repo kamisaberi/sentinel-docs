@@ -99,12 +99,12 @@ Harvest-Now Risk    : ZERO (Cryptographically Immune to CRQC Decryption)
 
 ```mermaid
 flowchart LR
-    EDGE["Sentinel Edge Node (Plant Site)'] --> HYBRID_KEM['Hybrid Key Exchange: X25519 + ML-KEM-1024"]
+    EDGE["Sentinel Edge Node (Plant Site)"] --> HYBRID_KEM["Hybrid Key Exchange: X25519 + ML-KEM-1024"]
     NEXUS["Sentinel-Nexus Hub (Operations Center)"] --> HYBRID_KEM
     
     HYBRID_KEM --> SS["Joint Key Derivation: HKDF(ss_classical •• ss_quantum)"]
     SS --> TUNNEL["Post-Quantum Encrypted Tunnel (gRPC :50051 / SSE :9444)"]
     
-    ADVERSARY["Quantum Adversary (Harvest-Now-Decrypt-Later)'] -.->• Intercepts Ciphertext • ARCHIVE[('Adversary Storage Archive")]
+    ADVERSARY["Quantum Adversary (Harvest-Now-Decrypt-Later)"] -.->|"Intercepts Ciphertext"| ARCHIVE[("Adversary Storage Archive")]
     ARCHIVE -.->|"CRQC Quantum Attack (Shor's Algorithm)"| FAIL["DECRYPTION FAILED<br/>M-LWE Lattice Remains Mathematically Unbroken"]
 ```

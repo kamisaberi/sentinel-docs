@@ -75,8 +75,8 @@ Verdict             : [PASS - LUNAR NIGHT LIFE-SUPPORT POWER SECURED]
 
 ```mermaid
 flowchart LR
-    TC["CCSDS 133 Uplink Telecommands'] --> AUTH['ccsds-guard SDLS & Anti-Replay Gate"]
-    HEAT["NaK Heat-Pipe & Core Thermocouples'] --> ODE['Capillary Heat-Pipe & Stirling PV Solver"]
+    TC["CCSDS 133 Uplink Telecommands"] --> AUTH["ccsds-guard SDLS & Anti-Replay Gate"]
+    HEAT["NaK Heat-Pipe & Core Thermocouples"] --> ODE["Capillary Heat-Pipe & Stirling PV Solver"]
     
     AUTH --> CBF{"Thermal Barrier<br/>T_freeze ＜ T_core ＜ T_max?"}
     ODE --> CBF

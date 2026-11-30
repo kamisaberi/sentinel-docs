@@ -75,7 +75,7 @@ Emergency Braking   : ARMED (LIM Regenerative + Eddy-Current < 15 ms)
 
 ```mermaid
 flowchart LR
-    TUBE["Tube Vacuum Gauges (100 Pa)'] --> GATE['Hyperloop Aerodynamics Engine"]
+    TUBE["Tube Vacuum Gauges (100 Pa)"] --> GATE["Hyperloop Aerodynamics Engine"]
     LIM["Wayside LIM Propulsion Setpoint"] --> GATE
     
     GATE --> KANT["Solve 1D Kantrowitz Choking Limit M_crit"]

@@ -4507,13 +4507,13 @@ Harvest-Now Risk    : ZERO (Cryptographically Immune to CRQC Decryption)
 <hr />
 <h2 id="7-architectural-schematic">7. Architectural Schematic</h2>
 <pre class="mermaid"><code>flowchart LR
-    EDGE["Sentinel Edge Node (Plant Site)'] --&gt; HYBRID_KEM['Hybrid Key Exchange: X25519 + ML-KEM-1024"]
+    EDGE["Sentinel Edge Node (Plant Site)"] --&gt; HYBRID_KEM["Hybrid Key Exchange: X25519 + ML-KEM-1024"]
     NEXUS["Sentinel-Nexus Hub (Operations Center)"] --&gt; HYBRID_KEM
 
     HYBRID_KEM --&gt; SS["Joint Key Derivation: HKDF(ss_classical •• ss_quantum)"]
     SS --&gt; TUNNEL["Post-Quantum Encrypted Tunnel (gRPC :50051 / SSE :9444)"]
 
-    ADVERSARY["Quantum Adversary (Harvest-Now-Decrypt-Later)'] -.-&gt;• Intercepts Ciphertext • ARCHIVE[('Adversary Storage Archive")]
+    ADVERSARY["Quantum Adversary (Harvest-Now-Decrypt-Later)"] -.-&gt;|"Intercepts Ciphertext"| ARCHIVE[("Adversary Storage Archive")]
     ARCHIVE -.-&gt;|"CRQC Quantum Attack (Shor's Algorithm)"| FAIL["DECRYPTION FAILED&lt;br/&gt;M-LWE Lattice Remains Mathematically Unbroken"]</code></pre>
 
 

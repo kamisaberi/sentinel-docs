@@ -81,7 +81,7 @@ Vaccine Synthesis   : COMPLETED (Auto-compiled in-kernel eBPF vaccine ready)
 
 ```mermaid
 flowchart LR
-    ATTACKER["Adversary / APT Group (Volt Typhoon / Sandworm)'] -->• Probes Modbus :502 / S7Comm :102 • DECOY['mock_plc Deceptive Decoy Gateway"]
+    ATTACKER["Adversary / APT Group (Volt Typhoon / Sandworm)"] -->|"Probes Modbus :502 / S7Comm :102"| DECOY["mock_plc Deceptive Decoy Gateway"]
     
     DECOY --> ODE["Real-Time RK4 Plant ODE Simulator"]
     ODE -->|"Computes Realistic Thermal Lag & Pressure Slopes"| RESP["Physics-Compliant SCADA Responses Returned to Attacker"]

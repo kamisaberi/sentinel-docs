@@ -93,7 +93,7 @@ aryo hvdc verify-commutation-invariance --valve-hall mmc_525kv
 
 ```mermaid
 flowchart LR
-    VBE["Valve Base Electronics (Fiber Firing Signals)'] --> INGRESS['Optical Ingress Interface (Bus A / AF_XDP)"]
+    VBE["Valve Base Electronics (Fiber Firing Signals)"] --> INGRESS["Optical Ingress Interface (Bus A / AF_XDP)"]
     INGRESS --> HVDC_SENTRY["HVDC Converter Sentry (aryo hvdc)"]
     
     TURBINE_SENSORS["Turbine-Generator Shaft Torsional Gauges"] --> HVDC_SENTRY

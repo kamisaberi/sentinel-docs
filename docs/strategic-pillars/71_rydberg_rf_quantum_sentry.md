@@ -76,8 +76,8 @@ Verdict             : [PASS - SI-TRACEABLE QUANTUM RF SENSING CERTIFIED]
 
 ```mermaid
 flowchart LR
-    PD["Balanced Photodiode EIT Transmission Spectrum'] --> AT['Autler-Townes Splitting & Detuning Solver"]
-    LASER["ECDL Probe / Coupling Laser Controllers'] --> GATE['ccsds-guard Quantum EW Gate"]
+    PD["Balanced Photodiode EIT Transmission Spectrum"] --> AT["Autler-Townes Splitting & Detuning Solver"]
+    LASER["ECDL Probe / Coupling Laser Controllers"] --> GATE["ccsds-guard Quantum EW Gate"]
     
     AT --> CBF{"EIT Lock Safe?<br/>• Delta_omega • ≤ Limit & T_cell Stable?"}
     GATE --> CBF

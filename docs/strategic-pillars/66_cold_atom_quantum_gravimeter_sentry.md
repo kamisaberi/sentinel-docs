@@ -76,8 +76,8 @@ Verdict             : [PASS - QUANTUM MATTER-WAVE COHERENCE CERTIFIED]
 
 ```mermaid
 flowchart LR
-    MOT["Rb-87 MOT Fluorescence & Raman PLL Sensors'] --> PHASE['Mach-Zehnder Phase-Shift Solver (k_eff * g * T^2)"]
-    CTRL["RF Synthesizer & Quadrupole Coil Commands'] --> GATE['ccsds-guard Quantum Metrology Gate"]
+    MOT["Rb-87 MOT Fluorescence & Raman PLL Sensors"] --> PHASE["Mach-Zehnder Phase-Shift Solver (k_eff * g * T^2)"]
+    CTRL["RF Synthesizer & Quadrupole Coil Commands"] --> GATE["ccsds-guard Quantum Metrology Gate"]
     
     PHASE --> CBF{"Coherence Safe?<br/>sigma_phi ≤ 2 mrad?"}
     GATE --> CBF

@@ -75,8 +75,8 @@ Verdict             : [PASS - OPTICAL COMPUTE MATRIX FIDELITY VERIFIED]
 
 ```mermaid
 flowchart LR
-    PD["Tap Photodiodes & On-Die Thermal Sensors'] --> THERM['2D Thermo-Optic Diffusion & Phase Solver"]
-    DRIVER["PCIe / Host MZI Heater DAC Commands'] --> GATE['xinfer-essential Photonic Gate"]
+    PD["Tap Photodiodes & On-Die Thermal Sensors"] --> THERM["2D Thermo-Optic Diffusion & Phase Solver"]
+    DRIVER["PCIe / Host MZI Heater DAC Commands"] --> GATE["xinfer-essential Photonic Gate"]
     
     THERM --> CBF{"Optical Fidelity Safe?<br/>• Delta_phi • ≤ 0.02 rad?"}
     GATE --> CBF

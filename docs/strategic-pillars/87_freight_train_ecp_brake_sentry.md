@@ -75,8 +75,8 @@ Verdict             : [PASS - LONGITUDINAL TRAINLINE INVARIANCE VERIFIED]
 
 ```mermaid
 flowchart LR
-    CCD["180x Car Control Devices (Pressure & Force)'] --> LONG['Longitudinal Multi-Body Coupler ODE"]
-    LOCO["Head-End Locomotive Brake Commands'] --> GATE['motion-guard / ics-guard Rail Gate"]
+    CCD["180x Car Control Devices (Pressure & Force)"] --> LONG["Longitudinal Multi-Body Coupler ODE"]
+    LOCO["Head-End Locomotive Brake Commands"] --> GATE["motion-guard / ics-guard Rail Gate"]
     
     LONG --> CBF{"Trainline Safe?<br/>F_coupler ＜ Yield & Uniform?"}
     GATE --> CBF

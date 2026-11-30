@@ -75,8 +75,8 @@ Verdict             : [PASS - PASSIVE GRAVITY DRAIN INVARIANT VERIFIED]
 
 ```mermaid
 flowchart LR
-    THERMO["Salt Thermocouples & Ultrasonic Level Sensors'] --> STEFAN['Stefan Phase-Change Melt-Time Solver"]
-    PLC["Blower VFD & Auxiliary Cooling Commands'] --> GATE['ics-guard Nuclear Passive Gate"]
+    THERMO["Salt Thermocouples & Ultrasonic Level Sensors"] --> STEFAN["Stefan Phase-Change Melt-Time Solver"]
+    PLC["Blower VFD & Auxiliary Cooling Commands"] --> GATE["ics-guard Nuclear Passive Gate"]
     
     STEFAN --> CBF{"Core Excursion?<br/>T_core > T_scram & Blower ON?"}
     GATE --> CBF

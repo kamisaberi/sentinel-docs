@@ -79,10 +79,10 @@ sudo sentinel-ctl hardware enroll
 ```mermaid
 flowchart TD
     subgraph IPC1000["Blackbox Sentinel IPC-1000 (DIN-Rail Ruggedized Enclosure)"]
-        TPM["Infineon OPTIGA TPM 2.0 (SPI Bus)'] --> BOOT['Measured Boot (PCRs 0, 2, 10)"]
-        CHASSIS["Chassis Tamper Microswitches'] -->• Tamper Trigger • ZERO['Zeroize Key Storage"]
+        TPM["Infineon OPTIGA TPM 2.0 (SPI Bus)"] --> BOOT["Measured Boot (PCRs 0, 2, 10)"]
+        CHASSIS["Chassis Tamper Microswitches"] -->|"Tamper Trigger"| ZERO["Zeroize Key Storage"]
         
-        SFP["Dual SFP28 (Intel E810)<br/>Bus A: 10GbE Raw L2 / AF_XDP'] --> CPU['Intel Core Ultra / NXP i.MX95"]
+        SFP["Dual SFP28 (Intel E810)<br/>Bus A: 10GbE Raw L2 / AF_XDP"] --> CPU["Intel Core Ultra / NXP i.MX95"]
         CAN["Dual Optoisolated CAN-FD<br/>Bus B: SocketCAN"] --> CPU
         CSI["MIPI-CSI2 / USB 3.2 Locking<br/>Bus D: V4L2 Video"] --> CPU
         

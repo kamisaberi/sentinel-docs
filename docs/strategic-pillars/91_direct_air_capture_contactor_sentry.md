@@ -75,8 +75,8 @@ Verdict             : [PASS - DAC THERMAL & CARBON ACCOUNTING VERIFIED]
 
 ```mermaid
 flowchart LR
-    NDIR["NDIR CO2 Analyzers, Pyrometers & Coriolis Meters'] --> MASS['Mass-Balance & Calciner Thermal ODE"]
-    PLC["Kiln Burner & Desorption Valve Commands'] --> GATE['ics-guard Chemical Process Gate"]
+    NDIR["NDIR CO2 Analyzers, Pyrometers & Coriolis Meters"] --> MASS["Mass-Balance & Calciner Thermal ODE"]
+    PLC["Kiln Burner & Desorption Valve Commands"] --> GATE["ics-guard Chemical Process Gate"]
     
     MASS --> CBF{"Desorption Safe?<br/>T ≤ 890 C & Mass Balanced?"}
     GATE --> CBF

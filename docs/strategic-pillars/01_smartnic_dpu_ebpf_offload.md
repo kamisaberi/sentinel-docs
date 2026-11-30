@@ -97,7 +97,7 @@ Host PCIe Traversal : 0 bytes (Host CPU Load: 0.00%)
 
 ```mermaid
 flowchart TD
-    INGRESS["Physical 100GbE Fiber (Line Rate: 148.8 Mpps)'] --> PHY['SmartNIC Physical Layer (PHY)"]
+    INGRESS["Physical 100GbE Fiber (Line Rate: 148.8 Mpps)"] --> PHY["SmartNIC Physical Layer (PHY)"]
     PHY --> ASIC["On-Chip NPU / BPF Hardware Engine (80 ps Lookup)"]
     
     ASIC -->|"Blacklisted IP / Rogue GOOSE"| HW_DROP["ASIC HARDWARE DROP (＜ 100 ps)<br/>Zero PCIe Load • Zero Host CPU Load"]

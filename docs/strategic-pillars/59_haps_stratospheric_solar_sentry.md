@@ -75,8 +75,8 @@ Verdict             : [PASS - PERPETUAL STRATOSPHERIC FLIGHT SECURED]
 
 ```mermaid
 flowchart LR
-    FBG["Optical FBG Wing Strain & MPPT Solar Telemetry'] --> AERO['Nonlinear Aeroelastic & Energy ODE Solver"]
-    UPLINK["SATCOM STANAG 4586 Waypoints'] --> GATE['ccsds-guard Flight-Envelope Gate"]
+    FBG["Optical FBG Wing Strain & MPPT Solar Telemetry"] --> AERO["Nonlinear Aeroelastic & Energy ODE Solver"]
+    UPLINK["SATCOM STANAG 4586 Waypoints"] --> GATE["ccsds-guard Flight-Envelope Gate"]
     
     AERO --> CBF{"HAPS Safe?<br/>• Tip • ≤ 2.4m & E_dawn ≥ 20%"}
     GATE --> CBF

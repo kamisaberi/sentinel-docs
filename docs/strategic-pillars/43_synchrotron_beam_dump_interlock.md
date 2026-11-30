@@ -92,7 +92,7 @@ aryo synchrotron verify-blm-interlock --max-loss-joules 10.0 --reaction-sla-ns 8
 
 ```mermaid
 flowchart LR
-    BLM_SENSORS["40 MHz Diamond Beam Loss Monitors (BLMs)'] --> INGRESS['White Rabbit PTP Optical Ingress (Bus A / AF_XDP)"]
+    BLM_SENSORS["40 MHz Diamond Beam Loss Monitors (BLMs)"] --> INGRESS["White Rabbit PTP Optical Ingress (Bus A / AF_XDP)"]
     BPM_SENSORS["Beam Position Monitors (Transverse Orbit x, y)"] --> INGRESS
     
     INGRESS --> SYNC_GUARD["Synchrotron Beam Sentry (aryo synchrotron)"]

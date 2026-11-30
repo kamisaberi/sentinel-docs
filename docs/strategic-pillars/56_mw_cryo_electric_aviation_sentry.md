@@ -75,8 +75,8 @@ Verdict             : [PASS - TRANSPORT CATEGORY AIRWORTHINESS VERIFIED]
 
 ```mermaid
 flowchart LR
-    ARC["Optical Arc Photodiodes & HTS Quench Taps'] --> PASCHEN['Altitude Paschen & Quench Solver"]
-    FADEC["AFDX / CANaerospace Thrust Commands'] --> GATE['ccsds-guard / motion-guard Gate"]
+    ARC["Optical Arc Photodiodes & HTS Quench Taps"] --> PASCHEN["Altitude Paschen & Quench Solver"]
+    FADEC["AFDX / CANaerospace Thrust Commands"] --> GATE["ccsds-guard / motion-guard Gate"]
     
     PASCHEN --> CBF{"Yaw & Dielectric Safe?<br/>h(T_port, T_stbd) ≥ 0"}
     GATE --> CBF

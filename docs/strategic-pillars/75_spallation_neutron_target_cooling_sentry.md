@@ -74,8 +74,8 @@ Verdict             : [PASS - TARGET THERMAL & MECHANICAL ENVELOPE SECURED]
 
 ```mermaid
 flowchart LR
-    ENC["Optical Wheel Encoders & Helium Flowmeters'] --> THERMAL['Sector Energy & Convective Cooling Solver"]
-    TIMING["White Rabbit Linac Beam Pulse Trigger'] --> GATE['ics-guard / motion-guard MPS Gate"]
+    ENC["Optical Wheel Encoders & Helium Flowmeters"] --> THERMAL["Sector Energy & Convective Cooling Solver"]
+    TIMING["White Rabbit Linac Beam Pulse Trigger"] --> GATE["ics-guard / motion-guard MPS Gate"]
     
     THERMAL --> CBF{"Target Safe?<br/>RPM ≥ 25 & Flow_He ≥ min?"}
     GATE --> CBF

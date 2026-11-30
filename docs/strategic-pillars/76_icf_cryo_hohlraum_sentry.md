@@ -75,8 +75,8 @@ Verdict             : [PASS - SPHERICAL IMPLOSION SYMMETRY CERTIFIED]
 
 ```mermaid
 flowchart LR
-    CAL["Beamline Calorimeters & Cryo DT Sensors'] --> SYM['Legendre Mode & Energy Balance Solver"]
-    MOR["Master Oscillator Firing Sequence'] --> GATE['ics-guard Optical Timing Gate"]
+    CAL["Beamline Calorimeters & Cryo DT Sensors"] --> SYM["Legendre Mode & Energy Balance Solver"]
+    MOR["Master Oscillator Firing Sequence"] --> GATE["ics-guard Optical Timing Gate"]
     
     SYM --> CBF{"Implosion Safe?<br/>Imbalance ≤ 0.5% & Cryo Locked?"}
     GATE --> CBF

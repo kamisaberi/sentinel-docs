@@ -75,8 +75,8 @@ Verdict             : [PASS - ZERO CAKE COLLAPSE & POTENCY PRESERVED]
 
 ```mermaid
 flowchart LR
-    GAUGES["Pirani / Baratron Manometers & Vial Thermistors'] --> PIKAL['Pikal-Roy Sublimation & MTM ODE Solver"]
-    SCADA["SCADA Shelf Heater & Vacuum Valve Commands'] --> GATE['ics-guard Lyophilizer Gate"]
+    GAUGES["Pirani / Baratron Manometers & Vial Thermistors"] --> PIKAL["Pikal-Roy Sublimation & MTM ODE Solver"]
+    SCADA["SCADA Shelf Heater & Vacuum Valve Commands"] --> GATE["ics-guard Lyophilizer Gate"]
     
     PIKAL --> CBF{"Sublimation Safe?<br/>T_product ＜ T_g' & P ≤ 10 Pa?"}
     GATE --> CBF

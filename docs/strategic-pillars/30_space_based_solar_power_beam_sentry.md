@@ -87,7 +87,7 @@ aryo sbsp verify-beam-invariance --max-flux-density 250mw_cm2 --boundary-km 5.0
 
 ```mermaid
 flowchart TD
-    RECTENNA["Terrestrial Rectenna Station (Ground Target)'] -->• Encrypted Pilot Signal • GEO_SATELLITE['Orbital Solar Satellite (1.2 GW Solar Array in GEO)"]
+    RECTENNA["Terrestrial Rectenna Station (Ground Target)"] -->|"Encrypted Pilot Signal"| GEO_SATELLITE["Orbital Solar Satellite (1.2 GW Solar Array in GEO)"]
     GEO_SATELLITE --> PHASE_SHIFTERS["100,000-Element Transmit Phased Array"]
     
     PHASE_SHIFTERS --> SBSP_SENTRY["SBSP Beam Sentry Engine (aryo sbsp)"]

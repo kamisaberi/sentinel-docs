@@ -76,8 +76,8 @@ Verdict             : [PASS - SRF CAVITY RESONANCE & QUENCH STABILITY SECURED]
 
 ```mermaid
 flowchart LR
-    PROBES["Cavity I/Q Pickup Probes & Reflected Power'] --> LORENTZ['Lorentz Detuning & Microphonics ODE"]
-    LLRF["FPGA LLRF Piezo & Klystron Commands'] --> GATE['ics-guard / motion-guard RF Gate"]
+    PROBES["Cavity I/Q Pickup Probes & Reflected Power"] --> LORENTZ["Lorentz Detuning & Microphonics ODE"]
+    LLRF["FPGA LLRF Piezo & Klystron Commands"] --> GATE["ics-guard / motion-guard RF Gate"]
     
     LORENTZ --> CBF{"Resonance Safe?<br/>• Delta_f • ≤ 50 Hz?"}
     GATE --> CBF

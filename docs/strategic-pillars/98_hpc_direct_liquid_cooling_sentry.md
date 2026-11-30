@@ -75,8 +75,8 @@ Verdict             : [PASS - EXASCALE LIQUID COOLING & SILICON SECURED]
 
 ```mermaid
 flowchart LR
-    FLOW["Ultrasonic Flowmeters, Dew-Point & Leak Fibers'] --> ZUBER['Zuber Critical Heat Flux & Dew-Point Solver"]
-    CDU["CDU Pump VFD & BMC Power Commands'] --> GATE['ics-guard Data-Center Gate"]
+    FLOW["Ultrasonic Flowmeters, Dew-Point & Leak Fibers"] --> ZUBER["Zuber Critical Heat Flux & Dew-Point Solver"]
+    CDU["CDU Pump VFD & BMC Power Commands"] --> GATE["ics-guard Data-Center Gate"]
     
     ZUBER --> CBF{"Thermal Safe?<br/>Flow ≥ CHF_min & Dry?"}
     GATE --> CBF

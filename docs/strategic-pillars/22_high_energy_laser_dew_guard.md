@@ -88,7 +88,7 @@ aryo dew verify-ablation-interlock --threshold thermal_gradient
 
 ```mermaid
 flowchart LR
-    PUMP_DIODES["Solid-State Laser Pump Diodes (300 kW Optical Energy)'] --> RESONATOR['Resonator Cavity & Deformable Mirror"]
+    PUMP_DIODES["Solid-State Laser Pump Diodes (300 kW Optical Energy)"] --> RESONATOR["Resonator Cavity & Deformable Mirror"]
     RESONATOR --> WINDOW["Output Zinc Selenide (ZnSe) Window"]
     
     WINDOW -.->|"Optical Back-Scatter Reflection"| PHOTODIODE["InGaAs Fast Back-Reflection Sensor (＜ 1 ns)"]

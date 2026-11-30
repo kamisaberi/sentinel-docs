@@ -75,8 +75,8 @@ Verdict             : [PASS - EXTRATERRESTRIAL PROPELLANT PLANT SECURED]
 
 ```mermaid
 flowchart LR
-    GCMS["Gas Chromatograph & SOEC Impedance Sensors'] --> ODE['Sabatier Stoichiometry & Thermal Gradient ODE"]
-    UPLINK["CCSDS / Autonomous Propellant Setpoints'] --> GATE['ccsds-guard / ics-guard Gate"]
+    GCMS["Gas Chromatograph & SOEC Impedance Sensors"] --> ODE["Sabatier Stoichiometry & Thermal Gradient ODE"]
+    UPLINK["CCSDS / Autonomous Propellant Setpoints"] --> GATE["ccsds-guard / ics-guard Gate"]
     
     ODE --> CBF{"ISRU Barrier<br/>• dT/dt • ≤ 3 K/min & Ratio ~ 4:1?"}
     GATE --> CBF

@@ -75,8 +75,8 @@ Verdict             : [PASS - CISLUNAR STATION-KEEPING STABILITY CERTIFIED]
 
 ```mermaid
 flowchart LR
-    RAD["Star Trackers & DSN Doppler Radiometrics'] --> CR3BP['CR3BP 3-Body & Floquet Manifold Solver"]
-    BURN["CCSDS 133 Station-Keeping Burn Commands'] --> GATE['ccsds-guard Astrodynamics Gate"]
+    RAD["Star Trackers & DSN Doppler Radiometrics"] --> CR3BP["CR3BP 3-Body & Floquet Manifold Solver"]
+    BURN["CCSDS 133 Station-Keeping Burn Commands"] --> GATE["ccsds-guard Astrodynamics Gate"]
     
     CR3BP --> CBF{"Manifold Safe?<br/>Unstable Projection ≤ R_tube?"}
     GATE --> CBF

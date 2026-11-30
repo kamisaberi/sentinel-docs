@@ -76,7 +76,7 @@ Verdict             : [PASS - 100-PILLAR CONSTITUTIONAL EQUILIBRIUM CERTIFIED]
 
 ```mermaid
 flowchart TB
-    PILLARS["100 Strategic Cyber-Physical Pillars (Tiers 0 - 4)'] --> ARB['Neuro-Symbolic Constitutional Arbitrator"]
+    PILLARS["100 Strategic Cyber-Physical Pillars (Tiers 0 - 4)"] --> ARB["Neuro-Symbolic Constitutional Arbitrator"]
     TRISM["AI TRiSM Token & Tool-Calling Governor"] --> ARB
     
     ARB --> TYPE{"Action Classification"}

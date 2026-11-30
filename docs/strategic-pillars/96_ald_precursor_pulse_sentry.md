@@ -75,8 +75,8 @@ Verdict             : [PASS - ATOMIC MONOLAYER & PYROPHORIC SAFETY VERIFIED]
 
 ```mermaid
 flowchart LR
-    VALVE["Optical Valve Position & Baratron Vacuum'] --> LANG['Langmuir Adsorption & Purge Decay Solver"]
-    RECIPE["SECS/GEM & EtherCAT Valve Pulse Commands'] --> GATE['ics-guard / motion-guard Fab Gate"]
+    VALVE["Optical Valve Position & Baratron Vacuum"] --> LANG["Langmuir Adsorption & Purge Decay Solver"]
+    RECIPE["SECS/GEM & EtherCAT Valve Pulse Commands"] --> GATE["ics-guard / motion-guard Fab Gate"]
     
     LANG --> CBF{"Pulse Safe?<br/>u_A * u_B == 0 & Purge ≥ 50 ms?"}
     GATE --> CBF
