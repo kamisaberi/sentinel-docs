@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3199,7 +3199,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3990,7 +3990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4017,7 +4017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4757,7 +4757,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8068,32 +8068,14 @@
 <p><code>sentinel-lab</code> is engineered as an empirical testbed daemon (<code>sentinel_lab</code>) written in ISO C++20. It decouples high-speed raw socket packet reception from neural network evaluation and metric recording, ensuring that hardware benchmarks reflect real-world pipeline throughput.</p>
 <hr />
 <h2 id="1-internal-engine-subsystems">1. Internal Engine Subsystems</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Raw Network Ingress: Linux AF_PACKET / AF_XDP Driver Hook   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Zero-Copy Buffer Descriptor
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Ingestion Worker Loop (Non-Blocking Epoll / Busy-Poll)   │
- │   - Validates SLAB Magic Header: 0x534C4142                 │
- │   - Memory-maps raw payload pointer directly to Tensor view │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Passes std::span&lt;const float&gt;
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 2. Silicon Evaluation Engine (libxinfer.so Integration)     │
- │   - Dispatches forward pass to Intel NPU or NVIDIA GPU      │
- │   - Captures exact hardware execution cycle counts          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Ground Truth Parity Check                     ▼ Hardware Timestamping
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ 3. Scientific Metric Engine │         │ 4. Latency Distribution Bin │
- │  - Increments Confusion Mat │         │  - High-Resolution Latency  │
- │  - Real-Time F1 / Accuracy  │         │    Histogram (Nanosecond)   │
- └─────────────────────────────┘         └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Raw Network Ingress: Linux AF_PACKET / AF_XDP Driver Hook • Zero-Copy Buffer Descriptor"]
+    S2["1. Ingestion Worker Loop (Non-Blocking Epoll / Busy-Poll) • Validates SLAB Magic Header: 0x534C4142 • Memory-maps raw payload pointer dir..."]
+    S3["2. Silicon Evaluation Engine (libxinfer.so Integration) • Dispatches forward pass to Intel NPU or NVIDIA GPU • Captures exact hardware ex..."]
+    S4["3. Scientific Metric Engine / 4. Latency Distribution Bin • Increments Confusion Mat / High-Resolution Latency • Real-Time F1 / Accuracy ..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-low-latency-socket-polling-loop-srcenginepolling_loopcpp">2. Low-Latency Socket Polling Loop (<code>src/engine/polling_loop.cpp</code>)</h2>
 <p>To avoid OS scheduler latency, <code>sentinel_lab</code> operates a dedicated busy-polling thread pinned to an isolated CPU core:</p>

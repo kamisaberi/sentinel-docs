@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7099,7 +7099,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8090,22 +8090,24 @@
 <p>This study evaluates the real-world operational decay of a static intrusion detection model versus an autonomous, continually adapting model running <code>xinfer-forge</code> over a 180-day simulated timeline.</p>
 <hr />
 <h2 id="1-longitudinal-detection-accuracy-curves">1. Longitudinal Detection Accuracy Curves</h2>
-<div class="highlight"><pre><span></span><code> DETECTION ACCURACY OVER 180 DAYS UNDER CONTINUOUS OPERATIONAL DRIFT:
-
- Detection Accuracy (%)
-  100% ──┐
-         │  Day 0: Both Models = 98.4%
-   90% ──┼────────────────────────────────────── xinfer-forge Continual Adaptation (98.0%)
-         │                                       ┌───────────────────────────────────────
-   80% ──┼────────────── Day 60: 88.2%           │
-         │               ┌───────────────────────┘
-   70% ──┼───────────────┼────────────────────── Day 120: 74.5%
-         │               │                       ┌───────────────────────────────────────
-   60% ──┼───────────────┼───────────────────────┼────────────────────── Static Baseline
-         │               │                       │                       Day 180: 64.2%
-    0% ──┴───────────────┴───────────────────────┴───────────────────────────────────────► Time
-         Day 0         Day 60                  Day 120                 Day 180
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["DETECTION ACCURACY OVER 180 DAYS UNDER CONTINUOUS OPERATIONAL DRIFT:"]
+    S2["Detection Accuracy (%)"]
+    S3["100%"]
+    S4["90% xinfer-forge Continual Adaptation (98.0%)"]
+    S5["70% Day 120: 74.5%"]
+    S6["60% Static Baseline"]
+    S7["0% Time"]
+    S8["Day 0 Day 60 Day 120 Day 180"]
+    S9["Day 0: Both Models = 98.4% • 80% Day 60: 88.2% • Day 180: 64.2%"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9</code></pre>
 <hr />
 <h2 id="2-tabular-performance-breakdown">2. Tabular Performance Breakdown</h2>
 <table>

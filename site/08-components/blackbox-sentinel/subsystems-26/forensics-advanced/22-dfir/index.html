@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3124,7 +3124,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3243,7 +3243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3335,7 +3335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3427,7 +3427,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3519,7 +3519,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3611,7 +3611,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3730,7 +3730,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4389,7 +4389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5156,7 +5156,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6031,7 +6031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6798,7 +6798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6917,7 +6917,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7576,7 +7576,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8473,25 +8473,16 @@
 <p><code>22_dfir</code> maintains a circular in-memory buffer that captures raw packet frames. When an attack is mitigated by any of the 26 subsystems, <code>22_dfir</code> dumps a pre-attack and post-attack packet window directly to NVMe storage, cryptographically sealing the carved <code>.pcap</code> evidence with SHA-256 for judicial admissibility.</p>
 <hr />
 <h2 id="1-trigger-on-drop-carving-architecture">1. Trigger-on-Drop Carving Architecture</h2>
-<div class="highlight"><pre><span></span><code> Ingress Packets ──► [ Circular RAM Ring Buffer (256 MB Static Pool) ]
-                                      │
-                                      ▼
-                        Continuously holds last 30 seconds of raw wire traffic
-                                      │
-                                      ▼ eBPF Trigger: XDP_DROP Executed
- ┌─────────────────────────────────────────────────────────────┐
- │ 22_dfir Carve Routine (Non-Blocking Disk Flush)             │
- │   - Flushes T-10 seconds to T+5 seconds packet window       │
- │   - Encapsulates into standard libpcap format               │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ SHA-256 Digest Calculation
- ┌─────────────────────────────────────────────────────────────┐
- │ Cryptographic Evidence Packaging                            │
- │   - File: /var/log/sentinel/forensics/incident_&lt;id&gt;.pcap    │
- │   - Signed with Hardware TPM 2.0 AIK Private Key            │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Circular RAM Ring Buffer (256 MB Static Pool)"]
+    S2["Continuously holds last 30 seconds of raw wire traffic"]
+    S3["eBPF Trigger: XDP_DROP Executed"]
+    S4["22_dfir Carve Routine (Non-Blocking Disk Flush) • Flushes T-10 seconds to T+5 seconds packet window • Encapsulates into standard libpcap ..."]
+    S5["Cryptographic Evidence Packaging • File: /var/log/sentinel/forensics/incident_＜ id＞ .pcap • Signed with Hardware TPM 2.0 AIK Private Key"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-carving-implementation-pcapcarvercpp">2. Carving Implementation (<code>PcapCarver.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fstream&gt;</span>

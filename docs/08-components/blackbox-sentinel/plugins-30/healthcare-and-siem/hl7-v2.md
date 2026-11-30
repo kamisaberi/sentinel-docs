@@ -6,34 +6,13 @@ The HL7 v2 dissector inspects electronic health record (EHR) and clinical messag
 
 ## 1. MLLP Framing & HL7 Structure
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ MLLP Framing: [ Start Block 0x0B: 1B ]                      │
- │               [ HL7 Text Payload: N Bytes ]                 │
- │               [ End Block: 0x1C 0x0D: 2B ]                  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ HL7 Segment Hierarchy                                       │
- │  • MSH: Message Header (Field separator '|', Encoding chars)│
- │  • PID: Patient Identification (MRN, Name, DOB)             │
- │  • PV1: Patient Visit Information (Assigned location, Ward) │
- │  • ORC/RXE: Pharmacy Orders (Drug Code, Dosage, Route)      │
- │  • OBX: Observation / Laboratory Results                    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ In-Memory Delimiter Integrity                 ▼ Semantic Sanity Validation
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Traps Buffer Overflow / Long│         │ Traps Dosage Multipliers &  │
- │ Strings in PID/OBX Segments │         │ Unsigned Drug Injections    │
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │                                       │
-                └───────────────────┬───────────────────┘
-                                    │ Violation Detected
-                                    ▼
-       [ In-Kernel XDP Block: Clinical Injection Dropped in < 0.84 µs ]
+```mermaid
+flowchart TD
+    S1["MLLP Framing: [ Start Block 0x0B: 1B ] • [ HL7 Text Payload: N Bytes ] • [ End Block: 0x1C 0x0D: 2B ]"]
+    S2["HL7 Segment Hierarchy • • MSH: Message Header (Field separator '•', Encoding chars) • • PID: Patient Identification (MRN, Name, DOB) • • ..."]
+    S3["Traps Buffer Overflow / Long / Traps Dosage Multipliers & • Strings in PID/OBX Segments / Unsigned Drug Injections • Violation Detected •..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

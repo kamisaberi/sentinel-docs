@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4074,7 +4074,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6480,7 +6480,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8123,22 +8123,10 @@
 <p>This node acts as a hostile machine directly on the wire, generating live interactive TCP handshakes, Modbus coil overrides, port sweeps, and web application fuzzing bursts.</p>
 <hr />
 <h2 id="1-network-routing-attacker-topology">1. Network Routing &amp; Attacker Topology</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ RED-TEAM ATTACK WORKSTATION: sentinel-adversary             │
- │ Static IP: 10.240.0.99 | MAC: 02:42:0a:f0:00:63            │
- ├─────────────────────────────────────────────────────────────┤
- │ • Tooling: nmap, mbpoll, curl, hping3, scapy, hydra         │
- │ • Autonomous Daemon: live_adversary_daemon.py               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Ingress on matrix_net (10.240.0.0/24)
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Target 1:    │        │ Target 2:    │        │ Target 3:    │
- │ Substation   │        │ Hospital     │        │ Refinery     │
- │ 10.240.0.101 │        │ 10.240.0.102 │        │ 10.240.0.103 │
- └──────────────┘        └──────────────┘        └──────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["RED-TEAM ATTACK WORKSTATION: sentinel-adversary • Static IP: 10.240.0.99 • MAC: 02:42:0a:f0:00:63 • • Tooling: nmap, mbpoll, curl, hping3..."]
+    S2["Target 1: / Target 2: / Target 3: • Substation / Hospital / Refinery • 10.240.0.101 / 10.240.0.102 / 10.240.0.103"]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-realistic-adversarial-feedback-loop">2. Realistic Adversarial Feedback Loop</h2>
 <p>Because the adversary executes against real network sockets:
@@ -8184,7 +8172,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8194,7 +8182,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

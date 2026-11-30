@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1248,7 +1248,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2067,7 +2067,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2094,7 +2094,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2780,7 +2780,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2899,7 +2899,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2991,7 +2991,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3083,7 +3083,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3175,7 +3175,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3267,7 +3267,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3359,7 +3359,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3386,7 +3386,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4018,7 +4018,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4045,7 +4045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4785,7 +4785,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4812,7 +4812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5660,7 +5660,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5687,7 +5687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6454,7 +6454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6546,7 +6546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6573,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7205,7 +7205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7232,7 +7232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8125,57 +8125,25 @@
 <hr />
 <h2 id="1-subsystem-architecture">1. Subsystem Architecture</h2>
 <p>The library is decoupled into four isolated architectural layers:</p>
-<div class="highlight"><pre><span></span><code>+─────────────────────────────────────────────────────────────────────────────+
-|               Layer 4: C++20 Control Plane &amp; Orchestrator                   |
-|    - blackbox::XdpManager             - blackbox::HardwareIdentity          |
-|    - blackbox::ModelConfig            - Ephemeral TTL Eviction Scanner      |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                    ┌──────────────────┴──────────────────┐
-                    ▼                                     ▼
-+───────────────────────────────────────+ +───────────────────────────────────+
-| Layer 3: Lock-Free Concurrency Core   | | Layer 2: Silicon Root of Trust    |
-| - SPMC EventRingBuffer (1.25M EPS)    | | - Physical TPM 2.0 PCR Quotes     |
-| - Cache-Aligned Atomic Head/Tail      | | - VMware vTPM Attestation         |
-| - Non-Blocking Driver Enqueue         | | - Motherboard DMI SHA-256 Binding |
-+───────────────────────────────────────+ +───────────────────────────────────+
-                    │                                     │
-                    └──────────────────┬──────────────────┘
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-|               Layer 1: In-Kernel Fast-Path Filter (xdp_filter.o)            |
-|    - Driver-Space XDP Hook            - BPF Map: blocked_ip_map             |
-|    - Nanosecond In-Kernel Drop Gate   - Per-CPU Packet/Byte Telemetry Maps  |
-+─────────────────────────────────────────────────────────────────────────────+
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    L4["Layer 4: C++20 Control Plane &amp; Orchestrator&lt;br/&gt;(blackbox::XdpManager • HardwareIdentity • ModelConfig • Ephemeral TTL Scanner)"]
+    L3["Layer 3: Lock-Free Concurrency Core&lt;br/&gt;(SPMC EventRingBuffer • Cache-Aligned Atomic Head/Tail • Non-Blocking Enqueue)"]
+    L2["Layer 2: Silicon Root of Trust&lt;br/&gt;(Physical TPM 2.0 PCR Quotes • VMware vTPM • Motherboard DMI SHA-256)"]
+    L1["Layer 1: In-Kernel Fast-Path Filter (xdp_filter.o)&lt;br/&gt;(Driver-Space XDP Hook • blocked_ip_map • Sub-0.84 µs Drop Gate)"]
+
+    L4 --&gt; L3
+    L4 --&gt; L2
+    L3 --&gt; L1
+    L2 --&gt; L1</code></pre>
 <hr />
 <h2 id="2-engine-lifecycle-state-machine">2. Engine Lifecycle State Machine</h2>
 <p>The lifecycle of <code>libblackbox.so</code> transitions through five formal states to guarantee that network driver rings are never left in an unhandled condition:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────┐
- │   UNINITIALIZED │
- └────────┬────────┘
-          │ configure(XdpConfig)
-          ▼
- ┌─────────────────┐
- │   CONFIGURED    │
- └────────┬────────┘
-          │ attach() -&gt; Validates BTF, loads xdp_filter.o, binds driver ring
-          ▼
- ┌─────────────────┐
- │     ARMED       │◄─────────────────────────────┐
- └────────┬────────┘                              │
-          │ block_ip() / Traffic Ingress          │ Passive filtering (XDP_PASS)
-          ▼                                       │
- ┌─────────────────┐                              │
- │  ACTIVE_DROP    │──────────────────────────────┘
- └────────┬────────┘
-          │ detach() / Process Termination (SIGTERM / RAII)
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │
- └─────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    U["UNINITIALIZED&lt;br/&gt;(0 Kernel Hooks • 0 Pinned Maps)"] --&gt;|"configure(XdpConfig)"| C["CONFIGURED&lt;br/&gt;(Interface &amp; MTU Bounds Verified)"]
+    C --&gt;|"attach() -&gt; BTF &amp; xdp_filter.o Loaded"| A["ARMED&lt;br/&gt;(Default Action: XDP_PASS)"]
+    A --&gt;|"block_ip() / Hostile Traffic Hit"| D["ACTIVE_DROP&lt;br/&gt;(Sub-0.84 µs Driver XDP_DROP)"]
+    D --&gt;|"Passive Filtering / TTL Expiry"| A
+    D --&gt;|"detach() / SIGTERM / RAII"| T["TERMINATED&lt;br/&gt;(XDP Unhooked &amp; Rings Drained)"]</code></pre>
 <h3 id="state-transitions-safety-invariants">State Transitions &amp; Safety Invariants</h3>
 <table>
 <thead>
@@ -8264,7 +8232,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8274,7 +8242,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

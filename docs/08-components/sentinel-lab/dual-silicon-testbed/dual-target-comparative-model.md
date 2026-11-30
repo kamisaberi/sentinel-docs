@@ -8,28 +8,13 @@ In academic literature, comparing artificial intelligence accelerators (such as 
 
 ## 1. Experimental Parity Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ REPRODUCIBLE TRAFFIC SOURCE: 10GbE SLAB STREAM (N=1)        │
- │  - Replays 50,000 packets of CIC-IDS-2017 PortScan          │
- │  - Transmitted over physical fiber to both targets          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Target Silicon A                              ▼ Target Silicon B
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Intel Core Ultra 7 165H     │         │ NVIDIA Jetson AGX Orin      │
- │  - Intel Level Zero Driver  │         │  - CUDA 12.2 Driver         │
- │  - OpenVINO 2024.1 Runtime  │         │  - TensorRT 10.0 Runtime    │
- │  - Backend: ov::Tensor wrap │         │  - Backend: cudaStream_t    │
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │                                       │
-                ▼ Identical Metrics Evaluated           ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Fast-Path Latency (Nanosecond TSC Cycles: p50 to p99.9)  │
- │ 2. Classification Accuracy, Precision, Recall, and F1       │
- │ 3. Physical Power Dissipation (Joules per Classification)   │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["REPRODUCIBLE TRAFFIC SOURCE: 10GbE SLAB STREAM (N=1) • Replays 50,000 packets of CIC-IDS-2017 PortScan • Transmitted over physical fiber ..."]
+    S2["Intel Core Ultra 7 165H / NVIDIA Jetson AGX Orin • Intel Level Zero Driver / CUDA 12.2 Driver • OpenVINO 2024.1 Runtime / TensorRT 10.0 R..."]
+    S3["1. Fast-Path Latency (Nanosecond TSC Cycles: p50 to p99.9) • 2. Classification Accuracy, Precision, Recall, and F1 • 3. Physical Power Di..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

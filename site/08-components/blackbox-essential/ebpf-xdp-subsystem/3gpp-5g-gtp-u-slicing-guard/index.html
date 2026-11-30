@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1410,7 +1410,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2158,7 +2158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2185,7 +2185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2871,7 +2871,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2990,7 +2990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3082,7 +3082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3174,7 +3174,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3266,7 +3266,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3358,7 +3358,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3450,7 +3450,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3477,7 +3477,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4109,7 +4109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4136,7 +4136,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4876,7 +4876,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4903,7 +4903,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5751,7 +5751,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5778,7 +5778,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6637,7 +6637,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6664,7 +6664,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7296,7 +7296,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7323,7 +7323,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8199,26 +8199,28 @@
 <p><code>blackbox-essential</code> implements a <strong>Dual-Header eBPF In-Kernel Parser</strong> (<code>xdp_drop.c</code>) that inspects outer and inner headers simultaneously to enforce <strong>S-NSSAI (Single Network Slice Selection Assistance Information)</strong> TEID boundaries.</p>
 <hr />
 <h2 id="1-dual-header-encapsulation-architecture">1. Dual-Header Encapsulation Architecture</h2>
-<div class="highlight"><pre><span></span><code> [ Outer Ethernet Header ] -&gt; [ Outer IP (gNodeB / UPF) ] -&gt; [ UDP Port 2152 ]
-                                                                     │
- ┌───────────────────────────────────────────────────────────────────┘
- ▼
- [ 3GPP GTP-U Header (8 Bytes) ]
-   ├── Flags (Version=1, PT=1)
-   ├── Message Type (0xFF = T-PDU)
-   ├── Length
-   └── TEID (32-Bit Tunnel Endpoint Identifier)
-           │
-           ▼ Optional QFI Extension Header
- ┌───────────────────────────────────────────────┐
- │ Inner IPv4 Header (Industrial Device IP)     │
- └───────────────────────┬───────────────────────┘
-                         │
-                         ▼
- ┌───────────────────────────────────────────────┐
- │ Inner TCP Payload (Modbus :502 / S7Comm :102) │
- └───────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Outer Ethernet Header"]
+    S2["Outer IP (gNodeB / UPF)"]
+    S3["UDP Port 2152"]
+    S4["[ 3GPP GTP-U Header (8 Bytes) ]"]
+    S5["Flags (Version=1, PT=1)"]
+    S6["Message Type (0xFF = T-PDU)"]
+    S7["Length"]
+    S8["TEID (32-Bit Tunnel Endpoint Identifier)"]
+    S9["Optional QFI Extension Header"]
+    S10["Inner IPv4 Header (Industrial Device IP)"]
+    S11["Inner TCP Payload (Modbus :502 / S7Comm :102)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11</code></pre>
 <hr />
 <h2 id="2-in-kernel-ebpf-dual-header-parser-xdp_dropc">2. In-Kernel eBPF Dual-Header Parser (<code>xdp_drop.c</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;linux/bpf.h&gt;</span>
@@ -8323,7 +8325,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8333,7 +8335,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

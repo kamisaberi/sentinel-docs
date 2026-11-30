@@ -6,26 +6,13 @@
 
 ## 1. Architectural Interaction Pipeline
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-nexus Central Command (Tier 6 Hub - Port 50051)    │
- └──────────────────────────────▲──────────────────────────────┘
-                                │ Bi-Directional mTLS 1.3 Stream
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox-sentinel: NexusUplink Background Client Thread     │
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Registration Handler: TPM 2.0 PCR Quotes (/dev/tpmrm0)   │
- │ 2. Heartbeat Streamer : Ingests CPU, NPU Temp, Ring Drops   │
- │ 3. Collective Defense : Ingests FleetDefenseRule (< 50ms)   │
- │ 4. OTA Model Sync     : Polls Canary Weights & Triggers Hot │
- │                         Reload (POST /reload-model)         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Direct BPF In-Process Call
- ┌─────────────────────────────────────────────────────────────┐
- │ KernelDropInjector: Writes directly to blocked_ip_map        │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["sentinel-nexus Central Command (Tier 6 Hub - Port 50051) • Bi-Directional mTLS 1.3 Stream"]
+    S2["blackbox-sentinel: NexusUplink Background Client Thread • 1. Registration Handler: TPM 2.0 PCR Quotes (/dev/tpmrm0) • 2. Heartbeat Stream..."]
+    S3["KernelDropInjector: Writes directly to blocked_ip_map"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

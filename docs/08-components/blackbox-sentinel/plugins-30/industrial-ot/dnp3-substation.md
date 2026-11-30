@@ -6,29 +6,17 @@ The DNP3 (Distributed Network Protocol) dissector inspects electric utility tele
 
 ## 1. Protocol Layer Deconstruction
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Data Link Layer: [ Start 0x0564: 2B ] [ Len: 1B ] [ Ctrl: 1B]│
- │                  [ Destination: 2B ] [ Source: 2B ] [ CRC: 2B]│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Application Layer: [ App Control: 1B ] [ Function Code: 1B ]│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Polling Operations    ▼ Direct Operate        ▼ Select-Before-Operate
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ FC 01: Read  │        │ FC 05: Direct│        │ FC 03: Select│
- │ Classes 0/1/2│        │ Operate (Risk│        │ FC 04: Operate│
- │ (Telemetry)  │        │ High)        │        │ (Substation) │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Check Outstation Whitelist
-                                            ▼
-               [ Detects Unauthorized Breaker Opening Commands ]
+```mermaid
+flowchart TD
+    S1["Data Link Layer: [ Start 0x0564: 2B ] [ Len: 1B ] [ Ctrl: 1B] • [ Destination: 2B ] [ Source: 2B ] [ CRC: 2B]"]
+    S2["Application Layer: [ App Control: 1B ] [ Function Code: 1B ] • Polling Operations Direct Operate Select-Before-Operate"]
+    S3["FC 01: Read / FC 05: Direct / FC 03: Select • Classes 0/1/2 / Operate (Risk / FC 04: Operate • (Telemetry) / High) / (Substation)"]
+    S4["[ Detects Unauthorized Breaker Opening Commands ]"]
+    S5["Check Outstation Whitelist"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

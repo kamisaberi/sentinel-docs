@@ -6,24 +6,13 @@ To prevent adversaries with local root access from modifying `configs/safety/gol
 
 ## 1. Hardware Sealing Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ golden_attacks.yaml (52 Vectors)                            │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Calculate SHA-256 Digest
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Physical TPM 2.0 Silicon (/dev/tpmrm0)                      │
- │  - Sealed under PCR 7 (Secure Boot Policy) & PCR 14         │
- │  - Unseals validation key ONLY if firmware state is untampered
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Firmware Authentic                            ▼ Host Modified
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ TPM Releases Validation Key │         │ TPM Blocks Unsealing        │
- │ Safety Gate Arming Succeeded│         │ Forge Refuses to Execute    │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["golden_attacks.yaml (52 Vectors) • Calculate SHA-256 Digest"]
+    S2["Physical TPM 2.0 Silicon (/dev/tpmrm0) • Sealed under PCR 7 (Secure Boot Policy) & PCR 14 • Unseals validation key ONLY if firmware state..."]
+    S3["TPM Releases Validation Key / TPM Blocks Unsealing • Safety Gate Arming Succeeded / Forge Refuses to Execute"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

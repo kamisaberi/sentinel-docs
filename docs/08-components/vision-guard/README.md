@@ -20,37 +20,13 @@ Enterprise vision systems deployed in high-security facilities, hospital inpatie
 
 `vision-guard` is the edge vision and privacy vertical for the **Aryorithm Sentinel Ecosystem**. Designed for deployment on low-power industrial edge silicon (Rockchip RK3588, Intel NPU/Arc, Hailo-8, NVIDIA Jetson), it enforces **deterministic sub-120 ns protocol and safety-barrier verification** coupled with **$0.00 cloud egress**:
 
-```text
- ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
- │                          PHYSICAL CAMERA & HIGH-SPEED OPTICAL INGRESS                                  │
- ├──────────────────────────────────────────┬─────────────────────────────┬───────────────────────────────┤
- │ CONDUIT A: RTSP / ONVIF Stream           │ CONDUIT B: GigE Vision GVCP │ CONDUIT C: POSIX Shared Ring  │
- │ • H.264 / H.265 4K Video (:8554)         │ • Machine Vision UDP (:3956)│ • Lock-Free /dev/shm Ring     │
- │ • ONVIF Discovery & Control (:3702)      │ • AIA GVCP / GVSP Framing   │ • 0-Byte Persistent Disk I/O  │
- │ • Zero Cloud Egress Gateway              │ • Micro-Defect Trigger Line │ • Ephemeral RAM Purge (VIS1)  │
- └──────────────────────────────────────────┴──────────────┬──────────────┴───────────────────────────────┘
-                                                           │
-                                                           ▼
- ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗
- ║ TIER 1: vision_guard_dissector_plugin.so (< 120 ns Deterministic Safety Gate)                          ║
- ║                                                                                                        ║
- ║ • HIPAA RAM-Only Interlock : Enforces ram_only_ephemeral=1; drops any unencrypted disk retention path ║
- ║ • Optical Blinding Guard  : Detects laser dazzle saturation (> 85%) and scene entropy collapse (< 0.35)║
- ║ • Frame-Freeze Tripwire   : Validates strict frame_seq forward progression (rejects video replay loops)║
- ║ • GigE GVCP Register Lock : Intercepts unauthorized WRITEREG_CMD (0x0082) & WRITEMEM_CMD (0x0086)     ║
- ║ • RTSP Stream Guard       : Drops hostile TEARDOWN, SET_PARAMETER, and ONVIF factory resets           ║
- ║ • PrivacyAirGap Latch     : Sub-15 ns lock-free atomic isolation of compromised video conduits         ║
- ╚═════════════════════════════════════════════════════════┬══════════════════════════════════════════════╝
-                                                           │
-                   ┌───────────────────────────────────────┴───────────────────────────────────────┐
-                   │ PASS (Frame Verified Clean)                                                   │ KERNEL_DROP / AIR-GAP
-                   ▼                                                                               ▼
- ┌───────────────────────────────────────────────────┐                           ┌─────────────────────────────────┐
- │ TIER 2: xinfer::Engine (Local Hardware NPU)       │                           │ PHYSICAL PRIVACY AIR-GAP LATCH  │
- │ • 100% On-Premises Volatile RAM Inference         │                           │ Instant Hardware Stream Cut     │
- │ • Zero-Copy Host Tensors (DMA-BUF / ShmRing)      │                           │ Protects Patient/Facility Data  │
- │ • Automated Ephemeral Memory Zeroization          │                           └─────────────────────────────────┘
- └───────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["PHYSICAL CAMERA & HIGH-SPEED OPTICAL INGRESS • CONDUIT A: RTSP / ONVIF Stream CONDUIT B: GigE Vision GVCP CONDUIT C: POSIX Shared Ring • ..."]
+    S2["TIER 1: vision_guard_dissector_plugin.so (＜ 120 ns Deterministic Safety Gate) • • HIPAA RAM-Only Interlock : Enforces ram_only_ephemeral=..."]
+    S3["TIER 2: xinfer::Engine (Local Hardware NPU) / PHYSICAL PRIVACY AIR-GAP LATCH • • 100% On-Premises Volatile RAM Inference / Instant Hardwa..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

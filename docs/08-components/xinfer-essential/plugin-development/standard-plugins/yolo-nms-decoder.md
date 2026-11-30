@@ -6,26 +6,19 @@ The YOLO NMS Decoder plugin performs accelerated Non-Maximum Suppression (NMS) a
 
 ## 1. Algorithmic Overview
 
-```text
-Raw Model Output Tensor [1, 84, 8400]
- (4 Box Coordinates + 80 Class Probabilities)
-                     │
-                     ▼
-+─────────────────────────────────────────────────────────────+
-| Box Coordinate Decoding & Confidence Filtering Threshold     |
-|   - Filters out predictions where max(class_conf) < conf_th |
-|   - Converts (cx, cy, w, h) to (x1, y1, x2, y2)             |
-+─────────────────────────────────────────────────────────────+
-                     │
-                     ▼ Vectorized Candidates
-+─────────────────────────────────────────────────────────────+
-| Fast SIMD IoU Calculation & Class-Wise Suppression          |
-|   - Intersection-over-Union (IoU) > iou_threshold           |
-|   - Generates top-K detections with zero heap allocations   |
-+─────────────────────────────────────────────────────────────+
-                     │
-                     ▼
-Output Structure: std::vector<xinfer::DetectionBox>
+```mermaid
+flowchart TD
+    S1["Raw Model Output Tensor [1, 84, 8400]"]
+    S2["(4 Box Coordinates + 80 Class Probabilities)"]
+    S3["Box Coordinate Decoding & Confidence Filtering Threshold • Filters out predictions where max(class_conf) ＜ conf_th • Converts (cx, cy, w,..."]
+    S4["Vectorized Candidates"]
+    S5["Fast SIMD IoU Calculation & Class-Wise Suppression • Intersection-over-Union (IoU) ＞ iou_threshold • Generates top-K detections with zero..."]
+    S6["Output Structure: std::vector＜ xinfer::DetectionBox＞"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

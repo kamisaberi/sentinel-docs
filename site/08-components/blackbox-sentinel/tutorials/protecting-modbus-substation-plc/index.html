@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2393,7 +2393,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2791,7 +2791,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2910,7 +2910,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3002,7 +3002,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3094,7 +3094,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3186,7 +3186,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3278,7 +3278,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3370,7 +3370,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3397,7 +3397,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4029,7 +4029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4056,7 +4056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4796,7 +4796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4823,7 +4823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5671,7 +5671,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5698,7 +5698,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6465,7 +6465,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6557,7 +6557,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6584,7 +6584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7216,7 +7216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7243,7 +7243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8146,19 +8146,12 @@
 <p>This tutorial guides you through placing <code>blackbox-sentinel</code> inline as a transparent active defense bridge between an engineering workstation and a Schneider Modicon M340 / Siemens S7 PLC, enforcing sub-microsecond in-kernel drops against unauthorized register mutations.</p>
 <hr />
 <h2 id="1-inline-physical-bridge-architecture">1. Inline Physical Bridge Architecture</h2>
-<div class="highlight"><pre><span></span><code> [ SCADA Engineering Workstation ]
-                │
-                ▼ Ingress Cable
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Hardware Appliance (Inline Bridge)        │
- │  - Ingress: eth1 | Egress: eth2                             │
- │  - 18_cps_sec monitors register setpoints                   │
- │  - Drops out-of-bounds commands in kernel space (&lt; 0.84 µs) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Egress Cable
-                                ▼
- [ Critical Field Controller: Schneider Electric Modicon M340 ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ SCADA Engineering Workstation ]"]
+    S2["Ingress Cable"]
+    S3["Blackbox-Sentinel Hardware Appliance (Inline Bridge) • Ingress: eth1 • Egress: eth2 • 18_cps_sec monitors register setpoints • Drops out-..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-invariant-rules-configuration">2. Invariant Rules Configuration</h2>
 <p>Edit <code>/etc/sentinel/sentinel.yaml</code> to enforce strict boundaries on critical centrifuge registers:</p>

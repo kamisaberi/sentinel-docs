@@ -6,26 +6,13 @@
 
 ## 1. Meta-Builder Architectural Pipeline
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ sudo ./install.sh (Master Orchestrator Entrypoint)          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Linear Sequential Phase Dispatch
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Phase 0:     │        │ Phase 1:     │        │ Phase 2:     │
- │ System Probe │───────►│ Dependencies │───────►│ Repositories │
- │ (00_check)   │        │ (01_deps)    │        │ (02_clone)   │
- └──────────────┘        └──────────────┘        └──────────────┘
-                                                        │
-        ┌───────────────────────────────────────────────┘
-        ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Phase 3:     │        │ Phase 4:     │        │ Phase 5:     │
- │ Topological  │───────►│ Systemd Units│───────►│ Smoke Tests  │
- │ DAG Build    │        │ (04_systemd) │        │ (05_verify)  │
- └──────────────┘        └──────────────┘        └──────────────┘
+```mermaid
+flowchart TD
+    S1["sudo ./install.sh (Master Orchestrator Entrypoint) • Linear Sequential Phase Dispatch"]
+    S2["Phase 0: / Phase 1: / Phase 2: • System Probe Dependencies Repositories • (00_check) / (01_deps) / (02_clone)"]
+    S3["Phase 3: / Phase 4: / Phase 5: • Topological Systemd Units Smoke Tests • DAG Build / (04_systemd) / (05_verify)"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

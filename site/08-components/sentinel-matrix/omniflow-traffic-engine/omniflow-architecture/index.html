@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4182,7 +4182,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4865,7 +4865,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4892,7 +4892,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5740,7 +5740,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5767,7 +5767,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6534,7 +6534,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6626,7 +6626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6653,7 +6653,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7285,7 +7285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7312,7 +7312,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8177,37 +8177,14 @@
 <p>Instead of generating basic synthetic ping floods, OmniFlow runs <strong>seven concurrent worker threads</strong>, each generating protocol-conforming frames targeted at specific edge nodes (<code>.101</code>, <code>.102</code>, <code>.103</code>).</p>
 <hr />
 <h2 id="1-multi-threaded-engine-architecture">1. Multi-Threaded Engine Architecture</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-traffic Container (IP: 10.240.0.50)                │
- │ Master Controller: omniflow_engine.py                       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Spawns 7 Independent Worker Threads
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Channel 1:   │        │ Channel 2:   │        │ Channel 3:   │
- │ SCADA OT     │        │ Edge Vision  │        │ L7 Web &amp; Bot │
- │ Modbus/DNP3  │        │ YOLO Tensors │        │ SQLi/API     │
- └──────┬───────┘        └──────┬───────┘        └──────┬───────┘
-        │                       │                       │
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Channel 4:   │        │ Channel 5:   │        │ Channel 6:   │
- │ Identity/ATO │        │ Host Syscalls│        │ Medical IoT  │
- │ Kerberos/Geo │        │ CWPP / Wipers│        │ DICOM/MAVLink│
- └──────┬───────┘        └──────┬───────┘        └──────┬───────┘
-        │                       │                       │
-        └───────────────────────┼───────────────────────┘
-                                ▼
-                         ┌──────────────┐
-                         │ Channel 7:   │
-                         │ NetFlow Blast│
-                         │ Active Learn │
-                         └──────┬───────┘
-                                │ Real Wire Ingress over matrix_net (10.240.0.0/24)
-                                ▼
- [ TARGET APPLIANCES: sentinel-node-01 (.101), node-02 (.102), node-03 (.103) ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["sentinel-traffic Container (IP: 10.240.0.50) • Master Controller: omniflow_engine.py • Spawns 7 Independent Worker Threads"]
+    S2["Channel 1: / Channel 2: / Channel 3: • SCADA OT / Edge Vision / L7 Web &amp; Bot • Modbus/DNP3 / YOLO Tensors / SQLi/API"]
+    S3["Channel 4: / Channel 5: / Channel 6: • Identity/ATO / Host Syscalls / Medical IoT • Kerberos/Geo / CWPP / Wipers / DICOM/MAVLink"]
+    S4["Channel 7: • NetFlow Blast • Active Learn • Real Wire Ingress over matrix_net (10.240.0.0/24) • [ TARGET APPLIANCES: sentinel-node-01 (.1..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-master-engine-implementation-omniflow_enginepy">2. Master Engine Implementation (<code>omniflow_engine.py</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
@@ -8320,13 +8297,13 @@
         
         
           
-          <a href="../../operations-and-makefile/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../operations-and-makefile/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

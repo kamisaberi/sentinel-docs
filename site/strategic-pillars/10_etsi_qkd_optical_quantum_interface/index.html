@@ -4445,21 +4445,14 @@
 <hr />
 <h2 id="3-mathematical-kernel-implementation">3. Mathematical &amp; Kernel Implementation</h2>
 <p>The QKD hardware interface connects to physical QKD key management systems (KMS) over dedicated optical service links. Keys are generated via the BB84 or Decoy-State protocol:</p>
-<div class="highlight"><pre><span></span><code>Alice (Substation Alpha)                              Bob (Substation Beta)
-       |                                                      |
-       |  Quantum Optical Fiber: Single-Photon Polarizations  |
-       |-----------------------------------------------------&gt;|
-       |                                                      |
-       |  Public Discussion: Basis Reconciliation &amp; Sifting   |
-       |&lt;----------------------------------------------------&gt;|
-       |                                                      |
-       |  Error Correction &amp; Privacy Amplification           |
-       |&lt;----------------------------------------------------&gt;|
-       v                                                      v
-[Physical Key Generated]                              [Physical Key Generated]
-       |                                                      |
-       +-----&gt; Ingested by net-guard via ETSI GS QKD 014 &lt;----+
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Alice (Substation Alpha) Bob (Substation Beta)"]
+    S2["[Physical Key Generated] [Physical Key Generated]"]
+    S3["+-----＞ Ingested by net-guard via ETSI GS QKD 014 ＜ ----+"]
+    S4["Quantum Optical Fiber: Single-Photon Polarizations • Public Discussion: Basis Reconciliation &amp; Sifting • ＜ ------------------------------..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <p>The protocol continuously tracks the Quantum Bit Error Rate (QBER):
 $<span class="arithmatex">\(\text{QBER} = \frac{N_{\text{error}}}{N_{\text{total}}} &lt; \text{QBER}_{\text{threshold}} \approx 11\%\)</span>$
 If an eavesdropper attempts to measure passing photons, quantum decoherence immediately causes <span class="arithmatex">\(\text{QBER} \ge 11\%\)</span>, causing the physical layer to automatically abort key distribution:</p>

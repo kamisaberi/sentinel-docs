@@ -14,23 +14,11 @@ Passing `--break-system-packages` to global `pip` overrides OS safety guards, ov
 
 ## 2. Virtual Environment Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ HOST OPERATING SYSTEM (/usr/lib/python3.12/)                │
- │  - System APT packages untouched and protected              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Complete Isolation Boundary
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ ISOLATED RUNTIME: /opt/sentinel-stack/venv/                 │
- │  - Python 3.12 Standalone Virtual Environment               │
- │  - torch (CPU / CUDA optimized wheels)                      │
- │  - onnx (Opset 17 compiler) & onnxruntime                   │
- │  - numpy, pyyaml, requests                                  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ System Symlink
-                                ▼
- [ /usr/local/bin/forge-cli ] ──► Executes via /opt/sentinel-stack/venv/bin/python3
+```mermaid
+flowchart TD
+    S1["HOST OPERATING SYSTEM (/usr/lib/python3.12/) • System APT packages untouched and protected • Complete Isolation Boundary"]
+    S2["ISOLATED RUNTIME: /opt/sentinel-stack/venv/ • Python 3.12 Standalone Virtual Environment • torch (CPU / CUDA optimized wheels) • onnx (Op..."]
+    S1 --> S2
 ```
 
 ---

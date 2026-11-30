@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4733,7 +4733,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8096,34 +8096,14 @@
 <p><code>sentinel-nexus</code> manages model deployments through a <strong>three-stage rollout lifecycle</strong> guarded by automated safety checks.</p>
 <hr />
 <h2 id="1-rollout-state-machine">1. Rollout State Machine</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 0: CANDIDATE STAGED (POST /api/v1/ota/stage)          │
- │  - Validates SHA-256 manifest and ONNX Opset 17 schema       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Promote to Shadow
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: SHADOW EVALUATION MODE (48-Hour Evaluation Window) │
- │  - Deployed in parallel with production baseline on fleet   │
- │  - Evaluates live traffic; zero active kernel drop authority│
- │  - Pass Requirement: Prediction Divergence &lt;= 2.5%          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Promote to Canary
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: CANARY FLEET ENFORCEMENT (5% Cohort Active)        │
- │  - Hash-selected non-critical appliances enforce drops      │
- │  - Monitored continuously by RollbackGuard SLA watchdog     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ SLA Breach (&gt; 1000µs) or FP Surge             ▼ Passes Canary (24 Hours)
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ STAGE: ROLLED_BACK          │         │ STAGE 3: FLEET-WIDE PROMOTION│
- │ • Instant downgrade to v1   │         │ • 100% of Fleet Promoted    │
- │ • Invalidate Canary cohort  │         │ • Zero-downtime hot reload  │
- └─────────────────────────────┘         └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["STAGE 0: CANDIDATE STAGED (POST /api/v1/ota/stage) • Validates SHA-256 manifest and ONNX Opset 17 schema • Promote to Shadow"]
+    S2["STAGE 1: SHADOW EVALUATION MODE (48-Hour Evaluation Window) • Deployed in parallel with production baseline on fleet • Evaluates live tra..."]
+    S3["STAGE 2: CANARY FLEET ENFORCEMENT (5% Cohort Active) • Hash-selected non-critical appliances enforce drops • Monitored continuously by Ro..."]
+    S4["STAGE: ROLLED_BACK / STAGE 3: FLEET-WIDE PROMOTION • • Instant downgrade to v1 / • 100% of Fleet Promoted • • Invalidate Canary cohort / ..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-transition-gate-criteria">2. Transition Gate Criteria</h2>
 <table>

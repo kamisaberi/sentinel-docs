@@ -8,24 +8,15 @@ In high-throughput cybersecurity environments ($> 1{,}250{,}000\text{ EPS}$), tr
 
 ## 1. Uncertainty Gating Mechanics
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Edge Appliance AI Prediction Distribution f(x)             │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- 0.00 <= f(x) < 0.40     0.40 <= f(x) <= 0.60    0.60 < f(x) <= 1.00
- ┌───────────────┐       ┌───────────────────┐   ┌───────────────────┐
- │ CONFIDENT     │       │ HIGH UNCERTAINTY  │   │ CONFIDENT         │
- │ BENIGN        │       │ "EDGE CASES"      │   │ THREAT            │
- ├───────────────┤       ├───────────────────┤   ├───────────────────┤
- │ Discard from  │       │ Curated into CSV  │   │ In-Kernel Drop    │
- │ Retraining    │       │ for Forge Loop    │   │ Discard from Train│
- └───────────────┘       └─────────┬─────────┘   └───────────────────┘
-                                   │
-                                   ▼ Emitted to Forge
-           [ Training focused on high-entropy boundary data ]
+```mermaid
+flowchart TD
+    S1["Edge Appliance AI Prediction Distribution f(x) • 0.00 ≤ f(x) ＜ 0.40 0.40 ≤ f(x) ≤ 0.60 0.60 ＜ f(x) ≤ 1.00"]
+    S2["CONFIDENT / HIGH UNCERTAINTY / CONFIDENT • BENIGN / 'EDGE CASES' / THREAT • Discard from / Curated into CSV / In-Kernel Drop • Retraining..."]
+    S3["Emitted to Forge"]
+    S4["[ Training focused on high-entropy boundary data ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

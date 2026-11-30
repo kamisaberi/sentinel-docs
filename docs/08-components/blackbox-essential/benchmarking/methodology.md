@@ -8,24 +8,11 @@ Evaluating sub-microsecond in-kernel networking requires dedicated bare-metal ha
 
 All empirical performance benchmarks documented for `blackbox-essential` were conducted on an isolated hardware testbed adhering to the following baseline:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │                DUT (Device Under Test)                      │
- │  - System: Supermicro SYS-121H-TNR                          │
- │  - CPU: Dual Intel Xeon Platinum 8480+ (112 Cores, 2.0 GHz) │
- │  - RAM: 256 GB DDR5-4800 ECC Registered                    │
- │  - NIC: Intel E810-XXVDA2 (Dual-Port 25GbE SFP28)           │
- │  - OS: Ubuntu 24.04 LTS (Linux Kernel 6.8.0-31-generic)     │
- └──────────────────────────────▲──────────────────────────────┘
-                                │ Direct Attach Copper (DAC) SFP28
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │             Hardware Traffic Generator (MoonGen / TRex)     │
- │  - System: Dell PowerEdge R750                              │
- │  - NIC: Intel E810-XXVDA2 (Dual-Port 25GbE SFP28)           │
- │  - Generator Engine: TRex v3.04 (Stateful & Stateless Mode) │
- │  - Timestamping: Hardware PTP IEEE 1588 Nanosecond Timers   │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["DUT (Device Under Test) • System: Supermicro SYS-121H-TNR • CPU: Dual Intel Xeon Platinum 8480+ (112 Cores, 2.0 GHz) • RAM: 256 GB DDR5-4..."]
+    S2["Hardware Traffic Generator (MoonGen / TRex) • System: Dell PowerEdge R750 • NIC: Intel E810-XXVDA2 (Dual-Port 25GbE SFP28) • Generator En..."]
+    S1 --> S2
 ```
 
 ---

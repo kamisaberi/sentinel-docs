@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5057,7 +5057,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8095,25 +8095,14 @@
 <p><code>sentinel-nexus</code> maintains active operational health states for all entities across the 4-tier asset tree. Health state transitions propagate hierarchically to reflect operational disruptions accurately.</p>
 <hr />
 <h2 id="1-the-four-health-states">1. The Four Health States</h2>
-<div class="highlight"><pre><span></span><code> ┌───────────────┐
- │    ONLINE     │ Node and connected sensors operating within nominal bounds.
- └───────┬───────┘
-         │ eBPF drop rate surge (&gt; 20%) OR Subsystem enters DEGRADED mode
-         ▼
- ┌───────────────┐
- │   DEGRADED    │ Traffic passes; mitigation active; potential anomaly under review.
- └───────┬───────┘
-         │ Node heartbeats cease for &gt; 15 seconds
-         ▼
- ┌───────────────┐
- │  UNREACHABLE  │ Appliance stopped communicating; network link suspected down.
- └───────┬───────┘
-         │ Operator clean shutdown received (DeregisterAppliance RPC)
-         ▼
- ┌───────────────┐
- │    OFFLINE    │ Graceful shutdown confirmed; phantom alerts suppressed.
- └───────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["ONLINE Node and connected sensors operating within nominal bounds. • eBPF drop rate surge (＞ 20%) OR Subsystem enters DEGRADED mode"]
+    S2["DEGRADED Traffic passes; mitigation active; potential anomaly under review. • Node heartbeats cease for ＞ 15 seconds"]
+    S3["UNREACHABLE Appliance stopped communicating; network link suspected down. • Operator clean shutdown received (DeregisterAppliance RPC)"]
+    S4["OFFLINE Graceful shutdown confirmed; phantom alerts suppressed."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-cascading-tree-propagation-rules">2. Cascading Tree Propagation Rules</h2>
 <ul>
@@ -8160,7 +8149,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8170,7 +8159,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

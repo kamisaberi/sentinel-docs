@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7045,7 +7045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8068,45 +8068,20 @@
 <p><code>xinfer-forge</code> operates as the central adaptation engine in an autonomous active learning flywheel. It connects edge inference appliances (<code>blackbox-sentinel</code>) and fleet orchestration hubs (<code>sentinel-nexus</code>) in a continuous improvement loop.</p>
 <hr />
 <h2 id="1-flywheel-data-flow">1. Flywheel Data Flow</h2>
-<div class="highlight"><pre><span></span><code>                     [ INDUSTRIAL NETWORK TRAFFIC ]
-                                   │
-                                   ▼ Ingress Slices (&lt; 0.84 µs Mitigation)
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 1: Edge Inference Execution (Tier 3: blackbox-sentinel)                │
- │  - Model network_threat_v1.onnx scores 32-dim flow vectors                  │
- │  - Unambiguous threats (Score &gt; 0.85) dropped in driver space               │
- │  - Unambiguous benign (Score &lt; 0.10) passed to host stack                   │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Uncertainty Selection: Score ∈ [0.40, 0.60]
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 2: Telemetry Batch Curation (Tier 6: sentinel-nexus)                   │
- │  - DatasetCurator.cpp isolates ambiguous flows (Edge Cases)                 │
- │  - Emits: /var/lib/sentinel-nexus/forge_datasets/forge_dataset_&lt;uuid&gt;.csv   │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Inotify Watcher Trigger
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 3: Continual Self-Supervised Adaptation (Tier 4: xinfer-forge)         │
- │  - 30% Stochastic Feature Masking (Tabular MAE)                             │
- │  - InfoNCE Contrastive Regularization                                       │
- │  - Produces candidate checkpoint: candidate_weights.pt                      │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Golden Attacks Safety Gate Pass (100% Score)
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 4: ONNX Opset 17 Compilation &amp; Cryptographic Staging                   │
- │  - Compiles candidate weights to network_threat_v2.onnx                     │
- │  - Dispatches POST /api/v1/ota/stage payload to sentinel-nexus              │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Staged Canary Deployment (&lt; 50ms Sync)
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 5: Zero-Downtime Hot Reload across Edge Fleet                          │
- │  - Edge nodes reload weights via POST /api/v1/control/reload-model          │
- │  - Newly adapted model resolves previously ambiguous edge cases             │
- └─────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ INDUSTRIAL NETWORK TRAFFIC ]"]
+    S2["Ingress Slices (＜ 0.84 µs Mitigation)"]
+    S3["Step 1: Edge Inference Execution (Tier 3: blackbox-sentinel) • Model network_threat_v1.onnx scores 32-dim flow vectors • Unambiguous thre..."]
+    S4["Step 2: Telemetry Batch Curation (Tier 6: sentinel-nexus) • DatasetCurator.cpp isolates ambiguous flows (Edge Cases) • Emits: /var/lib/se..."]
+    S5["Step 3: Continual Self-Supervised Adaptation (Tier 4: xinfer-forge) • 30% Stochastic Feature Masking (Tabular MAE) • InfoNCE Contrastive ..."]
+    S6["Step 4: ONNX Opset 17 Compilation &amp; Cryptographic Staging • Compiles candidate weights to network_threat_v2.onnx • Dispatches POST /api/v..."]
+    S7["Step 5: Zero-Downtime Hot Reload across Edge Fleet • Edge nodes reload weights via POST /api/v1/control/reload-model • Newly adapted mode..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7</code></pre>
 <hr />
 <h2 id="2-active-learning-uncertainty-boundary">2. Active Learning Uncertainty Boundary</h2>
 <p>Instead of retraining on millions of redundant, obvious flows, the flywheel isolates ambiguous traffic:</p>

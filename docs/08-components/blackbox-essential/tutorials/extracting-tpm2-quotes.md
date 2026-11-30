@@ -6,20 +6,21 @@ This tutorial guides you through extracting a non-spoofable hardware attestation
 
 ## 1. Attestation Sequence
 
-```text
- 1. Generate 32-byte cryptographic random nonce (Anti-replay token)
-                            │
-                            ▼
- 2. Initialize blackbox::HardwareIdentity::instance()
-                            │
-                            ▼
- 3. Invoke generate_claims(nonce)
-    ├── Reads Platform Configuration Registers (PCR 0, PCR 4)
-    ├── Derives Attestation Identity Key (AIK) from Endorsement Key
-    └── Hardware signs (PCR_Digest + Nonce) via RSASSA-PSS
-                            │
-                            ▼
- 4. Verify IdentityClaims against nonce and golden firmware baselines
+```mermaid
+flowchart TD
+    S1["1. Generate 32-byte cryptographic random nonce (Anti-replay token)"]
+    S2["2. Initialize blackbox::HardwareIdentity::instance()"]
+    S3["3. Invoke generate_claims(nonce)"]
+    S4["Reads Platform Configuration Registers (PCR 0, PCR 4)"]
+    S5["Derives Attestation Identity Key (AIK) from Endorsement Key"]
+    S6["Hardware signs (PCR_Digest + Nonce) via RSASSA-PSS"]
+    S7["4. Verify IdentityClaims against nonce and golden firmware baselines"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
 ```
 
 ---

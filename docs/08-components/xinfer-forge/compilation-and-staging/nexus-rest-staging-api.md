@@ -6,29 +6,15 @@ Once compiled and verified, candidate model artifacts are staged to the central 
 
 ## 1. REST Staging Sequence
 
-```text
- xinfer-forge CLI / Background Stager
-                   │
-                   ▼ HTTP POST /api/v1/ota/stage (Multipart Form-Data)
- ┌─────────────────────────────────────────────────────────────┐
- │ Sentinel-Nexus Hub (Tier 6 Command Plane - Port 9443)       │
- ├─────────────────────────────────────────────────────────────┤
- │ Headers:                                                    │
- │   Authorization: Bearer <ADMIN_ORCHESTRATOR_JWT>            │
- │   X-Model-Version: 2.4.0                                    │
- │   X-Model-SHA256 : e9a2c31e847b2c94b13a7b41e2...            │
- │ Body:                                                       │
- │   part1: network_threat_v2.onnx (Binary Stream)             │
- │   part2: network_threat_v2.manifest.json                    │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼ Validation & Staging
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Recalculates SHA-256; verifies manifest signature        │
- │ 2. Stores model into fleet repository:                      │
- │    /var/lib/sentinel-nexus/models/network_threat_v2.onnx    │
- │ 3. Initializes Canary Rollout Pipeline                      │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["xinfer-forge CLI / Background Stager"]
+    S2["HTTP POST /api/v1/ota/stage (Multipart Form-Data)"]
+    S3["Sentinel-Nexus Hub (Tier 6 Command Plane - Port 9443) • Headers: • Authorization: Bearer ＜ ADMIN_ORCHESTRATOR_JWT＞ • X-Model-Version: 2.4..."]
+    S4["1. Recalculates SHA-256; verifies manifest signature • 2. Stores model into fleet repository: • /var/lib/sentinel-nexus/models/network_th..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

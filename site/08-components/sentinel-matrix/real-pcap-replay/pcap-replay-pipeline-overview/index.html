@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4290,7 +4290,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4865,7 +4865,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4892,7 +4892,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5740,7 +5740,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5767,7 +5767,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6534,7 +6534,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6626,7 +6626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6653,7 +6653,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7285,7 +7285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7312,7 +7312,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8189,25 +8189,12 @@
 </code></pre></div>
 <hr />
 <h2 id="2-ingress-replay-architecture">2. Ingress Replay Architecture</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Authentic PCAP Archive (/opt/sentinel-matrix/shared/pcaps/) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Binary Frame Stream
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ pcap_streamer.py (sentinel-traffic Container - 10.240.0.50)  │
- │  - Rewrites Destination IP to Target Node (e.g. 10.240.0.101)│
- │  - Recalculates IPv4 and TCP Checksums on-the-fly           │
- │  - Enforces Timestamp Rate Pacing                           │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Live Wire Transmission (matrix_net)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Target Appliance: sentinel-node-01 (In-Kernel XDP Filter)   │
- │  - Evaluates live packet bytes                              │
- │  - Drops exploit in driver ring in &lt; 0.84 µs                │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Authentic PCAP Archive (/opt/sentinel-matrix/shared/pcaps/) • Binary Frame Stream"]
+    S2["pcap_streamer.py (sentinel-traffic Container - 10.240.0.50) • Rewrites Destination IP to Target Node (e.g. 10.240.0.101) • Recalculates I..."]
+    S3["Target Appliance: sentinel-node-01 (In-Kernel XDP Filter) • Evaluates live packet bytes • Drops exploit in driver ring in ＜ 0.84 µs"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 
 
 

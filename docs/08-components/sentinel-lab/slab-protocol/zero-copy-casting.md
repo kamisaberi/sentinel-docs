@@ -8,23 +8,15 @@ Conventional network parsers deserialize incoming byte arrays by allocating new 
 
 ## 1. Zero-Copy Ingestion Flow
 
-```text
- [ Linux Raw Socket Ingress Buffer: packet_buffer ]
-                     │
-                     ▼ Direct In-Place Memory Map
- ┌─────────────────────────────────────────────────────────────┐
- │ const auto* slab = reinterpret_cast<const SlabHeader*>(buf) │
- └───────────────────┬─────────────────────────────────────────┘
-                     │ (Validate magic == 0x534C4142)
-                     ▼ Pointer Offset (+24 Bytes)
- ┌─────────────────────────────────────────────────────────────┐
- │ const float* raw_tensor = reinterpret_cast<const float*>(   │
- │                                   buf + sizeof(SlabHeader)) │
- │ std::span<const float> tensor_view(raw_tensor, slab->dim)   │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Passed Directly to AI Silicon
- [ Hardware Memory Pointer: No intermediate allocations ]
+```mermaid
+flowchart TD
+    S1["[ Linux Raw Socket Ingress Buffer: packet_buffer ]"]
+    S2["Direct In-Place Memory Map"]
+    S3["const auto* slab = reinterpret_cast＜ const SlabHeader*＞ (buf) • (Validate magic == 0x534C4142) • Pointer Offset (+24 Bytes)"]
+    S4["const float* raw_tensor = reinterpret_cast＜ const float*＞ ( • buf + sizeof(SlabHeader)) • std::span＜ const float＞ tensor_view(raw_tensor,..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

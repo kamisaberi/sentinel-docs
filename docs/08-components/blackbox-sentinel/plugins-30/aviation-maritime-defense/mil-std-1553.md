@@ -8,29 +8,15 @@ The MIL-STD-1553 dissector inspects military avionics telemetry encapsulated ove
 
 MIL-STD-1553 communicates across dual-redundant channels (Bus A / Bus B) using 20-bit Manchester II encoded words:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Encapsulated MIL-STD-1553 Packet (IRIG-106 Chapter 10)      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 20-Bit Word Classification (3-bit Sync, 16-bit Data, 1-bit P)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Command Word          ▼ Data Word             ▼ Status Word
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Remote Term  │        │ 16-Bit Flight│        │ Message Error│
- │ Address: 5B  │        │ Control Data │        │ Busy Flag    │
- │ Subaddress:5B│        │ Payload      │        │ Subsystem    │
- └──────┬───────┘        └──────────────┘        └──────────────┘
-        │
-        ▼ Traps Reserved Addresses
- ┌─────────────────────────────────────────────────────────────┐
- │ Address 31 (Broadcast Mode) used for Denial-of-Service      │
- │ Illegal Subaddress accessing Weapons Store Management (SMS) │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Encapsulated MIL-STD-1553 Packet (IRIG-106 Chapter 10)"]
+    S2["20-Bit Word Classification (3-bit Sync, 16-bit Data, 1-bit P) • Command Word Data Word Status Word"]
+    S3["Remote Term / 16-Bit Flight / Message Error • Address: 5B / Control Data / Busy Flag • Subaddress:5B / Payload / Subsystem • Traps Reserv..."]
+    S4["Address 31 (Broadcast Mode) used for Denial-of-Service • Illegal Subaddress accessing Weapons Store Management (SMS)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

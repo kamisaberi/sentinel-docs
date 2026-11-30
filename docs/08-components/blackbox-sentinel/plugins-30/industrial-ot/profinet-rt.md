@@ -6,23 +6,17 @@ The PROFINET RT dissector analyzes high-speed industrial Ethernet automation fra
 
 ## 1. PROFINET Frame Categorization
 
-```text
- [ Ethernet Frame (EtherType 0x8892) ]
-                  │
-                  ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Frame ID Classification                                     │
- └────────────────┬────────────────────────────┬───────────────┘
-                  │                            │
-                  ▼ (0x8000 - 0xBFFF)          ▼ (0xFEFD - 0xFEFF)
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ PROFINET Cyclic Real-Time   │ │ PROFINET DCP (Discovery)    │
- │  - Cycle Counter Drift      │ │  - Set IP / Reset to Factory│
- │  - DataStatus / IOXCS State │ │  - Station Name Spoofing    │
- └─────────────────────────────┘ └─────────────┬───────────────┘
-                                               │ Malicious Reset Trapped
-                                               ▼
-                         [ Dropped in Kernel Driver before PLC ]
+```mermaid
+flowchart TD
+    S1["[ Ethernet Frame (EtherType 0x8892) ]"]
+    S2["Frame ID Classification • (0x8000 - 0xBFFF) (0xFEFD - 0xFEFF)"]
+    S3["PROFINET Cyclic Real-Time / PROFINET DCP (Discovery) • Cycle Counter Drift / Set IP / Reset to Factory • DataStatus / IOXCS State / Stati..."]
+    S4["[ Dropped in Kernel Driver before PLC ]"]
+    S5["Malicious Reset Trapped"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

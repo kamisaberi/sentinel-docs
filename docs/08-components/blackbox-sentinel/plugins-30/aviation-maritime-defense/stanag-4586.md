@@ -6,30 +6,15 @@ The STANAG 4586 dissector inspects interoperable military unmanned aerial vehicl
 
 ## 1. STANAG 4586 Packet Deconstruction
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Message Header: [ Sync: 2B ] [ Msg ID: 2B ] [ Length: 2B ]  │
- │                 [ Sequence: 4B ] [ Subsystem ID: 1B ]       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Message Type Parsing
- ┌─────────────────────────────────────────────────────────────┐
- │ Critical Military UAV Messages:                             │
- │  • Msg 2000: Vehicle Identification                         │
- │  • Msg 2002: Flight Termination Command (CRITICAL)          │
- │  • Msg 2004: Engine Arm / Disarm Command                    │
- │  • Msg 2010: Payload Steering & Target Designation          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Authorized Station (LOI 4/5)                  ▼ Unauthorized Command
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Cryptographically Signed    │         │ Flight Termination Command  │
- │ Waypoint Update             │         │ Sent from Unverified Station│
- └─────────────────────────────┘         └──────────────┬──────────────┘
-                                                        │
-                                                        ▼
-                        [ Flight Termination Signal Trapped & Purged ]
+```mermaid
+flowchart TD
+    S1["Message Header: [ Sync: 2B ] [ Msg ID: 2B ] [ Length: 2B ] • [ Sequence: 4B ] [ Subsystem ID: 1B ] • Message Type Parsing"]
+    S2["Critical Military UAV Messages: • • Msg 2000: Vehicle Identification • • Msg 2002: Flight Termination Command (CRITICAL) • • Msg 2004: En..."]
+    S3["Cryptographically Signed / Flight Termination Command • Waypoint Update / Sent from Unverified Station"]
+    S4["[ Flight Termination Signal Trapped & Purged ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

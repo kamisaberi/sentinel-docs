@@ -6,20 +6,25 @@ This tutorial demonstrates how graduate students and researchers can capture raw
 
 ## 1. Experimental Pipeline
 
-```text
- [ Campus Network Tap / Switch SPAN ]
-                 │
-                 ▼ tcpdump -i eth0 -w campus_traffic.pcap
- [ Raw Network PCAP (e.g. 500 MB) ]
-                 │
-                 ▼ python3 tools/pcap_extractor.py
- [ campus_flows.csv (32 Continuous Feature Columns) ]
-                 │
-                 ▼ python3 tools/csv_to_slab.py
- [ campus_traffic.slab (0x534C4142 Wire Frames) ]
-                 │
-                 ▼ Raw Socket Injection / sentinel_lab
- [ Hardware Evaluation: Confusion Matrix & Latency Distributions ]
+```mermaid
+flowchart TD
+    S1["[ Campus Network Tap / Switch SPAN ]"]
+    S2["tcpdump -i eth0 -w campus_traffic.pcap"]
+    S3["[ Raw Network PCAP (e.g. 500 MB) ]"]
+    S4["python3 tools/pcap_extractor.py"]
+    S5["[ campus_flows.csv (32 Continuous Feature Columns) ]"]
+    S6["python3 tools/csv_to_slab.py"]
+    S7["[ campus_traffic.slab (0x534C4142 Wire Frames) ]"]
+    S8["Raw Socket Injection / sentinel_lab"]
+    S9["[ Hardware Evaluation: Confusion Matrix & Latency Distributions ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
 ```
 
 ---

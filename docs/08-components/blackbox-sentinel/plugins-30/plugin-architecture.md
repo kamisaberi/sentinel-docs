@@ -6,30 +6,15 @@ The 30 industrial and enterprise protocol dissectors in `blackbox-sentinel` are 
 
 ## 1. Dissector Execution Sequence
 
-```text
- [ Ingress L4 Packet Payload (TCP Stream or UDP Datagram) ]
-                           │
-                           ▼ std::span<const uint8_t> (Zero-Copy)
- ┌─────────────────────────────────────────────────────────────┐
- │ Protocol Dissector Plugin (e.g. libsentinel_plugin_modbus.so│
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Magic Bytes / Port Verification                         │
- │ 2. In-Place Header Unpacking (#pragma pack structs)         │
- │ 3. Command & Function Code Legality Check                   │
- │ 4. Address Range & Setpoint Boundary Evaluation             │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ DissectionResult (Passed by Value)
- ┌─────────────────────────────────────────────────────────────┐
- │ Struct DissectionResult                                     │
- │  • is_protocol_match : true                                 │
- │  • is_anomaly_detected: true (e.g. Illegal PLC Write)       │
- │  • rule_id            : 1801                                │
- │  • extracted_features : std::span<const float, 16>          │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ Anomaly Confirmed
- [ In-Kernel eBPF Drop Gate Triggered in < 0.84 µs ]
+```mermaid
+flowchart TD
+    S1["[ Ingress L4 Packet Payload (TCP Stream or UDP Datagram) ]"]
+    S2["std::span＜ const uint8_t＞ (Zero-Copy)"]
+    S3["Protocol Dissector Plugin (e.g. libsentinel_plugin_modbus.so • 1. Magic Bytes / Port Verification • 2. In-Place Header Unpacking (#pragma..."]
+    S4["Struct DissectionResult • • is_protocol_match : true • • is_anomaly_detected: true (e.g. Illegal PLC Write) • • rule_id : 1801 • • extrac..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

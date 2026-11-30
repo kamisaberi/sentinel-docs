@@ -6,29 +6,21 @@ This tutorial walks through building a zero-copy video inference pipeline that c
 
 ## 1. Hardware Pipeline Architecture
 
-```text
-[ V4L2 Camera / RTSP Video Stream ]
-                 │
-                 ▼ Direct DMA-BUF Descriptor (int dma_fd)
-+─────────────────────────────────────────────────────────────+
-| xinfer::Tensor::create_from_dmabuf()                        |
-|   - Zero CPU memcpy from capture driver to NPU/GPU          |
-+─────────────────────────────────────────────────────────────+
-                 │
-                 ▼
-+─────────────────────────────────────────────────────────────+
-| xinfer::InferenceEngine (YOLOv8s Model Execution)           |
-|   - RKNN Tri-Core NPU or Jetson Orin TensorRT Engine        |
-+─────────────────────────────────────────────────────────────+
-                 │
-                 ▼ Raw Output Tensor [1, 84, 8400]
-+─────────────────────────────────────────────────────────────+
-| libxinfer_plugin_yolo_nms.so (Vectorized NMS Decoder)       |
-|   - Filters confidence scores & applies IoU suppression     |
-+─────────────────────────────────────────────────────────────+
-                 │
-                 ▼
-[ std::vector<xinfer::plugins::DetectionBox> Final Bounding Boxes ]
+```mermaid
+flowchart TD
+    S1["[ V4L2 Camera / RTSP Video Stream ]"]
+    S2["Direct DMA-BUF Descriptor (int dma_fd)"]
+    S3["xinfer::Tensor::create_from_dmabuf() • Zero CPU memcpy from capture driver to NPU/GPU"]
+    S4["xinfer::InferenceEngine (YOLOv8s Model Execution) • RKNN Tri-Core NPU or Jetson Orin TensorRT Engine"]
+    S5["Raw Output Tensor [1, 84, 8400]"]
+    S6["libxinfer_plugin_yolo_nms.so (Vectorized NMS Decoder) • Filters confidence scores & applies IoU suppression"]
+    S7["[ std::vector＜ xinfer::plugins::DetectionBox＞ Final Bounding Boxes ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
 ```
 
 ---

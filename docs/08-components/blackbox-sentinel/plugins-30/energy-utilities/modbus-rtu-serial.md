@@ -8,22 +8,11 @@ The Modbus RTU Serial dissector inspects legacy serial fieldbus traffic encapsul
 
 Unlike Modbus TCP, Modbus RTU does not feature an MBAP header; frames rely on a trailing **CRC-16** check and silent inter-character gaps:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Modbus RTU Frame Encapsulated over TCP/UDP Stream           │
- │  [ Slave Address: 1B ] [ Function Code: 1B ]                │
- │  [ Data Payload: N Bytes ] [ CRC-16 Checksum: 2B (Little-End)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ AVX2 Vectorized CRC-16 Engine                               │
- │   - Polynomial: 0xA001 (CRC-16-IBM)                         │
- │   - Validates Frame Integrity in < 80 nanoseconds           │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ CRC Verified
- [ Function Code & Coil Bounds Evaluated Against SCADA Policy ]
+```mermaid
+flowchart TD
+    S1["Modbus RTU Frame Encapsulated over TCP/UDP Stream • [ Slave Address: 1B ] [ Function Code: 1B ] • [ Data Payload: N Bytes ] [ CRC-16 Chec..."]
+    S2["AVX2 Vectorized CRC-16 Engine • Polynomial: 0xA001 (CRC-16-IBM) • Validates Frame Integrity in ＜ 80 nanoseconds • CRC Verified • [ Functi..."]
+    S1 --> S2
 ```
 
 ---

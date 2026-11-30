@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7477,7 +7477,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8122,8 +8122,10 @@
 <p>The core bottleneck of <code>TabularMAE</code> compresses the 32-dimensional input vector down to an <strong>8-dimensional latent space</strong> (<span class="arithmatex">\(z \in \mathbb{R}^8\)</span>). This bottleneck forces the network to retain only the essential physical and protocol invariants of normal operations.</p>
 <hr />
 <h2 id="1-latent-bottleneck-dimensionality-32-to-8">1. Latent Bottleneck Dimensionality (<span class="arithmatex">\(32 \to 8\)</span>)</h2>
-<div class="highlight"><pre><span></span><code> Ingress Features (ℝ³²) ──► [ Encoder ] ──► Bottleneck Space (ℝ⁸) ──► [ Decoder ] ──► Reconstruction (ℝ³²)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Encoder"]
+    S2["Decoder"]
+    S1 --&gt; S2</code></pre>
 <ul>
 <li><strong>High-Dimensional Redundancy (<span class="arithmatex">\(D=32\)</span>):</strong> Raw flows contain collinear protocol artifacts (e.g., byte count correlated with packet count; header size correlated with protocol).</li>
 <li><strong>Manifold Regularization (<span class="arithmatex">\(d=8\)</span>):</strong> An 8-dimensional space provides sufficient capacity to encode operational states (e.g., normal industrial cycles, idle states, scheduled polling) while preventing the network from memorizing anomalous noise.</li>

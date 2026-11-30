@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3032,7 +3032,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3151,7 +3151,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3243,7 +3243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3335,7 +3335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3427,7 +3427,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3519,7 +3519,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3611,7 +3611,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3638,7 +3638,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4270,7 +4270,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4297,7 +4297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5037,7 +5037,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5064,7 +5064,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5912,7 +5912,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5939,7 +5939,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6706,7 +6706,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6798,7 +6798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6825,7 +6825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7457,7 +7457,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7484,7 +7484,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8371,19 +8371,12 @@
 <hr />
 <h2 id="1-zero-copy-http-stream-vectorization">1. Zero-Copy HTTP Stream Vectorization</h2>
 <p><code>05_waf</code> tokenizes URI paths, headers, and request bodies using an internal parser that avoids copying strings onto the heap:</p>
-<div class="highlight"><pre><span></span><code> [ HTTP POST /api/v1/telemetry?query=SELECT%20* HTTP/1.1 ]
-                           │
-                           ▼ In-Place Tokenizer
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Decodes Percent-Encoding in-place                        │
- │ 2. Strips Whitespace &amp; Comment Injection                    │
- │ 3. Computes Character Entropy (Shannon)                     │
- │ 4. Evaluates SQL Grammar AST (Abstract Syntax Tree) Nodes   │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ Malicious SQL Pattern Confirmed
- [ In-Kernel XDP Block Triggered: Source IP Dropped (&lt; 0.84 µs) ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ HTTP POST /api/v1/telemetry?query=SELECT%20* HTTP/1.1 ]"]
+    S2["In-Place Tokenizer"]
+    S3["1. Decodes Percent-Encoding in-place • 2. Strips Whitespace &amp; Comment Injection • 3. Computes Character Entropy (Shannon) • 4. Evaluates ..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-broken-object-level-authorization-bolaidor-engine">2. Broken Object Level Authorization (BOLA/IDOR) Engine</h2>
 <p><code>05_waf</code> tracks authorization contexts across API invocations:

@@ -6,23 +6,29 @@ This tutorial demonstrates how to extract continuous 32-dimensional telemetry ve
 
 ## 1. Pipeline Overview
 
-```text
- [ Industrial Subnet (Modbus / S7 / DNP3) ]
-                     │
-                     ▼ Raw PCAP Capture (tcpdump / mirror port)
- [ traffic.pcap (10,000 Flows) ]
-                     │
-                     ▼ Feature Extraction via Subsystem ModelConfig
- [ ambient_flows.csv (10,000 Rows x 32 Float Columns) ]
-                     │
-                     ▼ forge-cli train
- [ candidate_weights.pt (PyTorch Checkpoint) ]
-                     │
-                     ▼ forge-cli validate-safety
- [ Verified against configs/safety/golden_attacks.yaml ]
-                     │
-                     ▼ forge-cli export-onnx
- [ network_threat_v2.onnx (Opset 17) Ready for Staging ]
+```mermaid
+flowchart TD
+    S1["[ Industrial Subnet (Modbus / S7 / DNP3) ]"]
+    S2["Raw PCAP Capture (tcpdump / mirror port)"]
+    S3["[ traffic.pcap (10,000 Flows) ]"]
+    S4["Feature Extraction via Subsystem ModelConfig"]
+    S5["[ ambient_flows.csv (10,000 Rows x 32 Float Columns) ]"]
+    S6["forge-cli train"]
+    S7["[ candidate_weights.pt (PyTorch Checkpoint) ]"]
+    S8["forge-cli validate-safety"]
+    S9["[ Verified against configs/safety/golden_attacks.yaml ]"]
+    S10["forge-cli export-onnx"]
+    S11["[ network_threat_v2.onnx (Opset 17) Ready for Staging ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

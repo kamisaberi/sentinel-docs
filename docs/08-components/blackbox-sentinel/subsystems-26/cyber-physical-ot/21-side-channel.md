@@ -6,24 +6,13 @@
 
 ## 1. Power Waveform FFT Pipeline
 
-```text
- [ Hardware Current Shunt / ADC Input (e.g. 100 kHz Sampling) ]
-                             │
-                             ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Circular Waveform Ring Buffer (1024 Samples)                │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ Fast Fourier Transform (KissFFT / AVX2)
- ┌─────────────────────────────────────────────────────────────┐
- │ Frequency Spectrum Distribution:                            │
- │  • Baseline Steady State: Constant harmonic at 50/60 Hz     │
- │  • Trojan / Injection: High-frequency spectral spikes       │
- │    induced by unauthorized CPU micro-loops (10-25 kHz)      │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ Compute Spectral Distance
- [ Anomaly Detected: Power Signature Diverges -> Alert SIEM ]
+```mermaid
+flowchart TD
+    S1["[ Hardware Current Shunt / ADC Input (e.g. 100 kHz Sampling) ]"]
+    S2["Circular Waveform Ring Buffer (1024 Samples) • Fast Fourier Transform (KissFFT / AVX2)"]
+    S3["Frequency Spectrum Distribution: • • Baseline Steady State: Constant harmonic at 50/60 Hz • • Trojan / Injection: High-frequency spectral..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

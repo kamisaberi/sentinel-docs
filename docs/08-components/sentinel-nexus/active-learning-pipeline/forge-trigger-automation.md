@@ -6,23 +6,11 @@ Once `DatasetCurator` writes a completed batch to `/var/lib/sentinel-nexus/forge
 
 ## 1. Trigger Coordination Mechanisms
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ DatasetCurator.cpp finishes writing batch                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Primary Trigger                               ▼ Fallback Trigger
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Inotify Kernel Event        │         │ Local IPC Socket / REST Hook│
- │ forge-cli auto-cycle traps  │         │ Calls: POST /api/v1/trigger │
- │ IN_CLOSE_WRITE event        │         │ on http://127.0.0.1:9445    │
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │                                       │
-                └───────────────────┬───────────────────┘
-                                    │
-                                    ▼
- [ xinfer-forge launches TabularMAE Training & Safety Audit Loop ]
+```mermaid
+flowchart TD
+    S1["DatasetCurator.cpp finishes writing batch • Primary Trigger Fallback Trigger"]
+    S2["Inotify Kernel Event / Local IPC Socket / REST Hook • forge-cli auto-cycle traps / Calls: POST /api/v1/trigger • IN_CLOSE_WRITE event / o..."]
+    S1 --> S2
 ```
 
 ---

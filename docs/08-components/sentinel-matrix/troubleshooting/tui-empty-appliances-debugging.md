@@ -6,17 +6,23 @@ When launching `make tui`, the dashboard may initialize properly but display **`
 
 ## 1. Diagnosis Sequence
 
-```text
- TUI Displays: "Connected Appliances: 0"
-                      │
-                      ▼ Check 1: Is sentinel-nexus healthy on port 50051?
- [ nc -zv 10.240.0.10 50051 ] ────────── FAILED ──► Restart Nexus container
-                      │ SUCCESS
-                      ▼ Check 2: Are edge nodes connecting to Nexus?
- [ docker logs sentinel-node-01 ] ────── ERROR ───► Check NEXUS_HOST routing
-                      │ NO ERRORS
-                      ▼ Check 3: Is sentinel-monitor polling port 9444?
- [ curl -N http://10.240.0.10:9444/stream ] ──────► Verify SSE event stream
+```mermaid
+flowchart TD
+    S1["TUI Displays: 'Connected Appliances: 0'"]
+    S2["Check 1: Is sentinel-nexus healthy on port 50051?"]
+    S3["nc -zv 10.240.0.10 50051"]
+    S4["Check 2: Are edge nodes connecting to Nexus?"]
+    S5["docker logs sentinel-node-01"]
+    S6["Check 3: Is sentinel-monitor polling port 9444?"]
+    S7["curl -N http://10.240.0.10:9444/stream"]
+    S8["SUCCESS • NO ERRORS"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ---

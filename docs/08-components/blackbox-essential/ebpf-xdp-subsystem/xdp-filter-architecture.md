@@ -6,45 +6,25 @@ The in-kernel data plane of `blackbox-essential` is implemented in `bpf/xdp_filt
 
 ## 1. Frame Ingress Lifecycle
 
-```text
- [ Physical Wire / Fiber Optic Transceiver ]
-                     │
-                     ▼ Direct NIC DMA write to host RAM page
- [ Driver Rx Ring Buffer Descriptor ]
-                     │
-                     ▼ Driver triggers xdp_threat_filter(struct xdp_md *ctx)
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Boundary Initialization: data, data_end pointers         │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 2. Ethernet Parsing: Check protocol (0x0800 IPv4, 0x8100 VLAN)
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 3. IPv4 Bounds & Header Verification (IHL >= 5, Total Length)│
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 4. In-Kernel BPF Map Lookup: bpf_map_lookup_elem(blocked_ip) │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │                              │
-                │ MATCH FOUND                  │ NO MATCH / EXPIRED
-                ▼                              ▼
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ 5. Evaluate Nanosecond TTL  │ │ 7. Increment Clean Telemetry│
- │    now = bpf_ktime_get_ns() │ │    Counter                  │
- └──────────────┬──────────────┘ └─────────────┬───────────────┘
-                │                              │
-        ┌───────┴───────┐                      │
-        │ EXPIRED       │ ACTIVE               │
-        ▼               ▼                      ▼
-  [ XDP_PASS ]    [ XDP_DROP ]           [ XDP_PASS ]
-  (Forward to     (Recycle RX            (Forward to
-   Linux Stack)    Descriptor)            Linux Stack)
+```mermaid
+flowchart TD
+    S1["[ Physical Wire / Fiber Optic Transceiver ]"]
+    S2["Direct NIC DMA write to host RAM page"]
+    S3["[ Driver Rx Ring Buffer Descriptor ]"]
+    S4["Driver triggers xdp_threat_filter(struct xdp_md *ctx)"]
+    S5["1. Boundary Initialization: data, data_end pointers"]
+    S6["2. Ethernet Parsing: Check protocol (0x0800 IPv4, 0x8100 VLAN)"]
+    S7["3. IPv4 Bounds & Header Verification (IHL ≥ 5, Total Length)"]
+    S8["4. In-Kernel BPF Map Lookup: bpf_map_lookup_elem(blocked_ip) • MATCH FOUND NO MATCH / EXPIRED"]
+    S9["5. Evaluate Nanosecond TTL / 7. Increment Clean Telemetry • now = bpf_ktime_get_ns() / Counter • EXPIRED ACTIVE • [ XDP_PASS ] [ XDP_DROP..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
 ```
 
 ---

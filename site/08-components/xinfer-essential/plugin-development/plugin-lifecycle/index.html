@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6277,7 +6277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6304,7 +6304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8090,40 +8090,20 @@
 <p><code>xinfer-essential</code> enforces an explicit state machine for dynamic plugins to prevent resource leaks, unmapped physical memory descriptors, and segmentation faults during host shutdown.</p>
 <hr />
 <h2 id="1-lifecycle-state-machine">1. Lifecycle State Machine</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────┐
- │   UNLOADED      │
- └────────┬────────┘
-          │ dlopen() + Version Handshake (get_plugin_abi_version)
-          ▼
- ┌─────────────────┐
- │   INSTANTIATED  │
- └────────┬────────┘
-          │ initialize(PluginConfig) -&gt; Verify hardware nodes
-          ▼
- ┌─────────────────┐
- │   INITIALIZED   │
- └────────┬────────┘
-          │ load_model() -&gt; Compile execution engine &amp; graph
-          ▼
- ┌─────────────────┐
- │   MODEL_BOUND   │◄───────────────────────────┐
- └────────┬────────┘                            │
-          │ allocate_execution_context()        │ Execution complete
-          ▼                                     │
- ┌─────────────────┐                            │
- │   EXECUTING     │────────────────────────────┘
- └────────┬────────┘
-          │ teardown() -&gt; Release memory &amp; contexts
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │
- └────────┬────────┘
-          │ destroy_xinfer_plugin() + dlclose()
-          ▼
- ┌─────────────────┐
- │   UNLOADED      │
- └─────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["UNLOADED • dlopen() + Version Handshake (get_plugin_abi_version)"]
+    S2["INSTANTIATED • initialize(PluginConfig) -＞ Verify hardware nodes"]
+    S3["INITIALIZED • load_model() -＞ Compile execution engine &amp; graph"]
+    S4["MODEL_BOUND • allocate_execution_context() Execution complete"]
+    S5["EXECUTING • teardown() -＞ Release memory &amp; contexts"]
+    S6["TERMINATED • destroy_xinfer_plugin() + dlclose()"]
+    S7["UNLOADED"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7</code></pre>
 <hr />
 <h2 id="2-lifecycle-phase-descriptions">2. Lifecycle Phase Descriptions</h2>
 <table>

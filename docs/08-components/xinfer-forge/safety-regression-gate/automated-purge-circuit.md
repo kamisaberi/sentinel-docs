@@ -6,26 +6,13 @@ If candidate weights fail the safety gate ($S(\theta^*) < 1.000$), `xinfer-forge
 
 ## 1. Purge Circuit Sequence
 
-```text
- Safety Gate Evaluation: S(θ*) < 1.000 (Regression Detected)
-                            │
-                            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Trigger Automated Purge Circuit                          │
- └──────────────────────────┬──────────────────────────────────┘
-                            │
-        ┌───────────────────┼───────────────────┐
-        ▼                   ▼                   ▼
- ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
- │ Unlink .pt   │    │ Revert Active│    │ Emit SOC     │
- │ Checkpoints  │    │ Model Link   │    │ Critical     │
- │ from Disk    │    │ to θ_base    │    │ Alarm        │
- └──────┬───────┘    └──────┬───────┘    └──────┬───────┘
-        │                   │                   │
-        └───────────────────┼───────────────────┘
-                            │
-                            ▼
- [ Quarantine Training Batch for Forensic Inspection ]
+```mermaid
+flowchart TD
+    S1["Safety Gate Evaluation: S(θ*) ＜ 1.000 (Regression Detected)"]
+    S2["1. Trigger Automated Purge Circuit"]
+    S3["Unlink .pt / Revert Active / Emit SOC • Checkpoints / Model Link / Critical • from Disk / to θ_base / Alarm • [ Quarantine Training Batch..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

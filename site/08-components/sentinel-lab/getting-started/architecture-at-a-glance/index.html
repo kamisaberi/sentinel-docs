@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3415,7 +3415,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3958,7 +3958,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3985,7 +3985,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4725,7 +4725,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4752,7 +4752,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5600,7 +5600,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5627,7 +5627,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6394,7 +6394,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6486,7 +6486,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6513,7 +6513,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7145,7 +7145,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7172,7 +7172,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8000,45 +8000,20 @@
 <h1 id="architecture-at-a-glance">Architecture at a Glance</h1>
 <p>The diagram below illustrates the flow of benchmark data through the <code>sentinel-lab</code> research harness: from binary dataset serialization through raw socket injection, in-kernel eBPF mitigation, and empirical metrics extraction.</p>
 <hr />
-<div class="highlight"><pre><span></span><code>                                [ BENCHMARK DATASET CORPUS ]
-                                (CIC-IDS-2017 / UNSW-NB15)
-                                             │
-                                             ▼ tools/csv_to_slab.py
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ SLAB BINARY WIRE FRAMES (Magic: 0x534C4142 | Ground Truth | 32-dim Tensor)               │
- └───────────────────────────────────────────┬──────────────────────────────────────────────┘
-                                             │
-                                             ▼ Raw Socket Injection (AF_PACKET / eth0)
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ Linux Driver Ingress Hook (eBPF / XDP Data Plane)                                        │
- │  - Inspects incoming SLAB Ethernet frame                                                 │
- │  - Matches IP in blocked_ip_map: If attack detected previously -&gt; XDP_DROP (&lt; 0.84 µs)   │
- │  - Clean / Un-evaluated frames pass to research harness                                  │
- └───────────────────────────────────────────┬──────────────────────────────────────────────┘
-                                             │
-                                             ▼ Zero-Copy Pointer Casting
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ sentinel_lab Research Harness (C++20 Engine)                                             │
- │                                                                                          │
- │  ┌────────────────────────────────────────────────────────────────────────────────────┐  │
- │  │ Heterogeneous Silicon Acceleration (libxinfer.so)                                  │  │
- │  │  • Intel Core Ultra NPU / Xeon AVX-512                                             │  │
- │  │  • NVIDIA Jetson Orin Nano / RTX A4000 (CUDA Streams)                              │  │
- │  └────────────────────────────────────────┬───────────────────────────────────────────┘  │
- │                                           │ Model Classification Output                  │
- │                                           ▼                                              │
- │  ┌────────────────────────────────────────────────────────────────────────────────────┐  │
- │  │ Scientific Parity &amp; Latency Profiler                                               │  │
- │  │  • Ground Truth vs. Predicted Class ──► Updates Confusion Matrix (TP, FP, FN, TN)  │  │
- │  │  • Hardware Cycle Timer (__rdtsc)   ──► Records Exact Nanosecond Latency           │  │
- │  └────────────────────────────────────────────────────────────────────────────────────┘  │
- └───────────────────────────────────────────┬──────────────────────────────────────────────┘
-                                             │
-                                             ▼ Automated Artifact Generation
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ IEEE Preprint Manuscript Tables (paper/tables/results.tex) &amp; CERN/Zenodo DOI Archive     │
- └──────────────────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ BENCHMARK DATASET CORPUS ]"]
+    S2["(CIC-IDS-2017 / UNSW-NB15)"]
+    S3["tools/csv_to_slab.py"]
+    S4["SLAB BINARY WIRE FRAMES (Magic: 0x534C4142 • Ground Truth • 32-dim Tensor) • Raw Socket Injection (AF_PACKET / eth0)"]
+    S5["Linux Driver Ingress Hook (eBPF / XDP Data Plane) • Inspects incoming SLAB Ethernet frame • Matches IP in blocked_ip_map: If attack detec..."]
+    S6["sentinel_lab Research Harness (C++20 Engine) • Heterogeneous Silicon Acceleration (libxinfer.so) • • Intel Core Ultra NPU / Xeon AVX-512 ..."]
+    S7["IEEE Preprint Manuscript Tables (paper/tables/results.tex) &amp; CERN/Zenodo DOI Archive"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7</code></pre>
 
 
 
@@ -8078,7 +8053,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8088,7 +8063,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

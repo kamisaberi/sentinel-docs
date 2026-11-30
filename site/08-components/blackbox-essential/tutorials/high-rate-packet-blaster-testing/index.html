@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1734,7 +1734,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2067,7 +2067,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2094,7 +2094,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2780,7 +2780,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2899,7 +2899,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2991,7 +2991,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3083,7 +3083,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3175,7 +3175,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3267,7 +3267,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3359,7 +3359,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3386,7 +3386,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4018,7 +4018,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4045,7 +4045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4785,7 +4785,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4812,7 +4812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5660,7 +5660,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5687,7 +5687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6454,7 +6454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6546,7 +6546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6573,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7205,7 +7205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7232,7 +7232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8124,16 +8124,12 @@
 <p>This tutorial demonstrates how to benchmark and stress-test the <code>blackbox::EventRingBuffer</code> under heavy workloads exceeding <strong>1,250,000 events per second</strong>, measuring consumer lock-free contention, tail drops, and CPU cycle consumption.</p>
 <hr />
 <h2 id="1-benchmarking-architecture">1. Benchmarking Architecture</h2>
-<div class="highlight"><pre><span></span><code> [ Thread 0: Dedicated High-Rate Producer ]
-                    │
-                    ▼ try_enqueue() at maximum CPU frequency
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox::EventRingBuffer (Capacity: 131,072 Slots)         │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │ try_dequeue()                │ try_dequeue()
-                ▼                              ▼
- [ Consumer Thread 1 (Core 2) ]  [ Consumer Thread 2 (Core 3) ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Thread 0: Dedicated High-Rate Producer ]"]
+    S2["try_enqueue() at maximum CPU frequency"]
+    S3["blackbox::EventRingBuffer (Capacity: 131,072 Slots) • try_dequeue() try_dequeue() • [ Consumer Thread 1 (Core 2) ] [ Consumer Thread 2 (C..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-complete-c20-benchmark-harness-ring_stresscpp">2. Complete C++20 Benchmark Harness (<code>ring_stress.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;blackbox/event_ring_buffer.hpp&gt;</span>

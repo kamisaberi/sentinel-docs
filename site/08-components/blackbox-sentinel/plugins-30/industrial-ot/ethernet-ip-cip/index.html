@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,28 +8424,16 @@
 <p>The EtherNet/IP dissector inspects Rockwell Automation (Allen-Bradley) control networks operating on TCP/UDP port <strong>44818</strong>. It parses encapsulation headers and internal Common Industrial Protocol (CIP) commands, validating tag reads, tag writes, and assembly data integrity.</p>
 <hr />
 <h2 id="1-common-industrial-protocol-cip-inspection">1. Common Industrial Protocol (CIP) Inspection</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ EtherNet/IP Encapsulation Header (24 Bytes)                 │
- │  [ Command: 2B ] [ Length: 2B ] [ Session Handle: 4B ]      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Command: SendRRData / SendUnitData
- ┌─────────────────────────────────────────────────────────────┐
- │ Common Industrial Protocol (CIP) Packet                     │
- │  [ Service: 1B ] [ Path Size: 1B ] [ Request Path: N Bytes ]│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Service 0x4C │        │ Service 0x4E │        │ Service 0x0E │
- │ Read Tag     │        │ Write Tag    │        │ Get Attribute│
- │ (Authorized) │        │ (Inspected)  │        │ (Telemetry)  │
- └──────────────┘        └──────┬───────┘        └──────────────┘
-                                │ Tag: "ESTOP_BYPASS" == 1
-                                ▼
-         [ Safety Invariant Breach -&gt; Trigger eBPF Drop ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["EtherNet/IP Encapsulation Header (24 Bytes) • [ Command: 2B ] [ Length: 2B ] [ Session Handle: 4B ] • Command: SendRRData / SendUnitData"]
+    S2["Common Industrial Protocol (CIP) Packet • [ Service: 1B ] [ Path Size: 1B ] [ Request Path: N Bytes ]"]
+    S3["Service 0x4C / Service 0x4E / Service 0x0E • Read Tag / Write Tag / Get Attribute • (Authorized) / (Inspected) / (Telemetry)"]
+    S4["Safety Invariant Breach -＞ Trigger eBPF Drop"]
+    S5["Tag: 'ESTOP_BYPASS' == 1"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-threat-vector-unauthorized-cip-tag-writes">2. Threat Vector: Unauthorized CIP Tag Writes</h2>
 <p>Attackers exploit CIP by submitting unauthenticated <code>Write Tag</code> (Service <code>0x4D</code> / <code>0x4E</code>) requests to manipulate safety logic tags (e.g., <code>EMERGENCY_STOP_BYPASS</code> or <code>PRESSURE_RELIEF_OVERRIDE</code>). </p>

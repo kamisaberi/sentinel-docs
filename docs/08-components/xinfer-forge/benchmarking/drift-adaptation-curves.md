@@ -6,22 +6,25 @@ This study evaluates the real-world operational decay of a static intrusion dete
 
 ## 1. Longitudinal Detection Accuracy Curves
 
-```text
- DETECTION ACCURACY OVER 180 DAYS UNDER CONTINUOUS OPERATIONAL DRIFT:
-
- Detection Accuracy (%)
-  100% ──┐
-         │  Day 0: Both Models = 98.4%
-   90% ──┼────────────────────────────────────── xinfer-forge Continual Adaptation (98.0%)
-         │                                       ┌───────────────────────────────────────
-   80% ──┼────────────── Day 60: 88.2%           │
-         │               ┌───────────────────────┘
-   70% ──┼───────────────┼────────────────────── Day 120: 74.5%
-         │               │                       ┌───────────────────────────────────────
-   60% ──┼───────────────┼───────────────────────┼────────────────────── Static Baseline
-         │               │                       │                       Day 180: 64.2%
-    0% ──┴───────────────┴───────────────────────┴───────────────────────────────────────► Time
-         Day 0         Day 60                  Day 120                 Day 180
+```mermaid
+flowchart TD
+    S1["DETECTION ACCURACY OVER 180 DAYS UNDER CONTINUOUS OPERATIONAL DRIFT:"]
+    S2["Detection Accuracy (%)"]
+    S3["100%"]
+    S4["90% xinfer-forge Continual Adaptation (98.0%)"]
+    S5["70% Day 120: 74.5%"]
+    S6["60% Static Baseline"]
+    S7["0% Time"]
+    S8["Day 0 Day 60 Day 120 Day 180"]
+    S9["Day 0: Both Models = 98.4% • 80% Day 60: 88.2% • Day 180: 64.2%"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
 ```
 
 ---

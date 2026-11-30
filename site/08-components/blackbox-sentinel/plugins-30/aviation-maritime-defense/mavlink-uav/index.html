@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,29 +8424,16 @@
 <p>The MAVLink dissector inspects micro air vehicle telemetry and autonomous drone datalinks operating over UDP/TCP ports <strong>14550, 14551, and 5760</strong>. It validates <strong>MAVLink v1 (<code>0xFE</code>) and v2 (<code>0xFD</code>)</strong> framing, detecting GPS spoofing, unauthorized flight mode overrides, and waypoint injection attacks.</p>
 <hr />
 <h2 id="1-frame-structure-dissection-pipeline">1. Frame Structure &amp; Dissection Pipeline</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ MAVLink v2 Frame (Header: 10 Bytes, Magic Byte 0xFD)        │
- │  [ Length: 1B ] [ Incompat/Compat Flags: 2B ] [ Seq: 1B ]   │
- │  [ System ID: 1B ] [ Component ID: 1B ] [ Message ID: 3B ] │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Message ID Demultiplexing                                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Msg 0: HEARTBEAT      ▼ Msg 33: GLOBAL_POS    ▼ Msg 76: COMMAND_LONG
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Autopilot    │        │ Lat/Lon/Alt  │        │ Flight Mode  │
- │ Type &amp; Status│        │ Kinematics   │        │ Override     │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                ▼ Kinematic Check       ▼ Command Authorization
- ┌──────────────────────────────────────────────┐┌──────────────────────────────┐
- │ Traps Impossible Acceleration &amp; GPS Jumps    ││ Traps Unauthorized RTL/Disarm│
- └──────────────────────────────────────────────┘└──────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["MAVLink v2 Frame (Header: 10 Bytes, Magic Byte 0xFD) • [ Length: 1B ] [ Incompat/Compat Flags: 2B ] [ Seq: 1B ] • [ System ID: 1B ] [ Com..."]
+    S2["Message ID Demultiplexing • Msg 0: HEARTBEAT Msg 33: GLOBAL_POS Msg 76: COMMAND_LONG"]
+    S3["Autopilot / Lat/Lon/Alt / Flight Mode • Type &amp; Status / Kinematics / Override"]
+    S4["Kinematic Check Command Authorization"]
+    S5["Traps Impossible Acceleration &amp; GPS Jumps Traps Unauthorized RTL/Disarm"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-in-memory-gps-spoofing-detection">2. In-Memory GPS Spoofing Detection</h2>
 <p><code>libsentinel_plugin_mavlink.so</code> calculates physical delta velocity between successive <code>GLOBAL_POSITION_INT</code> messages:</p>

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,30 +8424,12 @@
 <p>The OPC UA (Open Platform Communications Unified Architecture) dissector inspects Industry 4.0 machine-to-machine communications on TCP port <strong>4840</strong>. It validates TCP transport framing (<code>HEL</code>, <code>ACK</code>, <code>OPN</code>, <code>MSG</code>), SecureChannel asymmetric handshakes, and node management services.</p>
 <hr />
 <h2 id="1-transport-layer-deconstruction">1. Transport Layer Deconstruction</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ OPC UA TCP Message Header (8 Bytes)                         │
- │  [ MessageType: 3B ('HEL', 'ACK', 'OPN', 'MSG', 'CLO') ]    │
- │  [ ChunkType  : 1B ('F' = Final, 'C' = Intermediate) ]      │
- │  [ MessageSize: 4B (Total frame byte count) ]               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ MessageType == 'MSG'
- ┌─────────────────────────────────────────────────────────────┐
- │ SecureChannel &amp; Security Header                             │
- │  [ SecureChannelId: 4B ] [ SecurityTokenId: 4B ]            │
- │  [ SecurityPolicyURI: Length + String ]                     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Insecure Configuration                        ▼ Secure Handshake
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Policy: "http://opcfound... │         │ Policy: "Basic256Sha256"    │
- │ .../SecurityPolicy#None"    │         │ Policy: "Aes128_Sha256_Rsa" │
- └──────────────┬──────────────┘         └─────────────────────────────┘
-                │
-                ▼ INSECURE CONNECTION TRAPPED
- [ Downgrade Attack Identified -&gt; Enforces Kernel Drop / Reset ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["OPC UA TCP Message Header (8 Bytes) • [ MessageType: 3B ('HEL', 'ACK', 'OPN', 'MSG', 'CLO') ] • [ ChunkType : 1B ('F' = Final, 'C' = Inte..."]
+    S2["SecureChannel &amp; Security Header • [ SecureChannelId: 4B ] [ SecurityTokenId: 4B ] • [ SecurityPolicyURI: Length + String ] • Insecure Con..."]
+    S3["Policy: 'http://opcfound... / Policy: 'Basic256Sha256' • .../SecurityPolicy#None' / Policy: 'Aes128_Sha256_Rsa' • INSECURE CONNECTION TRA..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-trapping-cryptographic-downgrade-attacks">2. Trapping Cryptographic Downgrade Attacks</h2>
 <p>Industrial adversaries force OPC UA servers into insecure states by requesting <code>SecurityPolicy#None</code>. 

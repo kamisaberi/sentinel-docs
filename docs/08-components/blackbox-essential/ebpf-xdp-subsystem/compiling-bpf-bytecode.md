@@ -6,23 +6,29 @@ Compiling eBPF bytecode requires targeting the Clang/LLVM BPF virtual machine ar
 
 ## 1. The Compilation Toolchain Pipeline
 
-```text
- [ C Source Code: bpf/xdp_filter.c ]
-                    │
-                    ▼ clang-16 -target bpf -O2 -g
- [ LLVM Intermediate Representation (IR) ]
-                    │
-                    ▼ llvm-strip -g (Strip non-BTF debug sections)
- [ BPF ELF Object: xdp_filter.o ]
-   ├── Section .text: Native BPF bytecode instructions
-   ├── Section .maps: Map definitions (blocked_ip_map)
-   └── Section .BTF : BPF Type Format metadata
-                    │
-                    ▼ libbpf / blackbox::XdpManager
- [ Kernel Verifier & JIT Compiler ]
-                    │
-                    ▼
- [ Native x86-64 / ARM64 Machine Instructions in Driver Ring ]
+```mermaid
+flowchart TD
+    S1["[ C Source Code: bpf/xdp_filter.c ]"]
+    S2["clang-16 -target bpf -O2 -g"]
+    S3["[ LLVM Intermediate Representation (IR) ]"]
+    S4["llvm-strip -g (Strip non-BTF debug sections)"]
+    S5["[ BPF ELF Object: xdp_filter.o ]"]
+    S6["Section .text: Native BPF bytecode instructions"]
+    S7["Section .maps: Map definitions (blocked_ip_map)"]
+    S8["Section .BTF : BPF Type Format metadata"]
+    S9["libbpf / blackbox::XdpManager"]
+    S10["[ Kernel Verifier & JIT Compiler ]"]
+    S11["[ Native x86-64 / ARM64 Machine Instructions in Driver Ring ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

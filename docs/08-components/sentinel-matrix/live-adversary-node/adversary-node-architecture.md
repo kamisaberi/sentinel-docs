@@ -8,22 +8,11 @@ This node acts as a hostile machine directly on the wire, generating live intera
 
 ## 1. Network Routing & Attacker Topology
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ RED-TEAM ATTACK WORKSTATION: sentinel-adversary             │
- │ Static IP: 10.240.0.99 | MAC: 02:42:0a:f0:00:63            │
- ├─────────────────────────────────────────────────────────────┤
- │ • Tooling: nmap, mbpoll, curl, hping3, scapy, hydra         │
- │ • Autonomous Daemon: live_adversary_daemon.py               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Ingress on matrix_net (10.240.0.0/24)
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Target 1:    │        │ Target 2:    │        │ Target 3:    │
- │ Substation   │        │ Hospital     │        │ Refinery     │
- │ 10.240.0.101 │        │ 10.240.0.102 │        │ 10.240.0.103 │
- └──────────────┘        └──────────────┘        └──────────────┘
+```mermaid
+flowchart TD
+    S1["RED-TEAM ATTACK WORKSTATION: sentinel-adversary • Static IP: 10.240.0.99 • MAC: 02:42:0a:f0:00:63 • • Tooling: nmap, mbpoll, curl, hping3..."]
+    S2["Target 1: / Target 2: / Target 3: • Substation / Hospital / Refinery • 10.240.0.101 / 10.240.0.102 / 10.240.0.103"]
+    S1 --> S2
 ```
 
 ---

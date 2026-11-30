@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,31 +8424,12 @@
 <p>The CAN Bus dissector inspects connected-vehicle, heavy equipment, and autonomous automotive networks communicated over SocketCAN interfaces (<code>can0</code>, <code>vcan0</code>) or Ethernet-to-CAN gateways on UDP port <strong>20001</strong>. It parses standard CAN 2.0B (11/29-bit IDs) and CAN-FD frames (up to 64-byte payloads), identifying bus-off injection attacks and unauthorized braking/steering overrides.</p>
 <hr />
 <h2 id="1-frame-architecture-dissection-pipeline">1. Frame Architecture &amp; Dissection Pipeline</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Linux SocketCAN Frame (struct can_frame / canfd_frame)      │
- │  [ can_id: 4B (11/29-Bit Arbitration ID) ]                  │
- │  [ can_dlc: 1B (Payload Length 0-8 or 0-64) ]               │
- │  [ data: Up to 64 Bytes ]                                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Arbitration ID Classification (J1939 / UDS / Proprietary)   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Diagnostic (UDS)      ▼ Critical Motion (ADAS)▼ Telemetry
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ ID 0x7DF:    │        │ Steering /   │        │ Tire Pressure│
- │ Service 0x27 │        │ Braking Torq │        │ Climate Ctrl │
- │ SecurityAccess│       │ (Tampering)  │        │ (Passive)    │
- └──────┬───────┘        └──────┬───────┘        └──────────────┘
-        │                       │
-        └───────────┬───────────┘
-                    │ Threat Confirmed
-                    ▼
- [ Injected Frame Blocked -&gt; Vehicle Control Loop Protected ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Linux SocketCAN Frame (struct can_frame / canfd_frame) • [ can_id: 4B (11/29-Bit Arbitration ID) ] • [ can_dlc: 1B (Payload Length 0-8 or..."]
+    S2["Arbitration ID Classification (J1939 / UDS / Proprietary) • Diagnostic (UDS) Critical Motion (ADAS) Telemetry"]
+    S3["ID 0x7DF: / Steering / / Tire Pressure • Service 0x27 / Braking Torq / Climate Ctrl • SecurityAccess / (Tampering) / (Passive) • Threat C..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-in-memory-attack-signatures-trapped">2. In-Memory Attack Signatures Trapped</h2>
 <ul>

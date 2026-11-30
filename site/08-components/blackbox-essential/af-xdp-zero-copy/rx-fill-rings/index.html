@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1140,7 +1140,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2050,7 +2050,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2763,7 +2763,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2882,7 +2882,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2974,7 +2974,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3066,7 +3066,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3158,7 +3158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3250,7 +3250,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3342,7 +3342,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4001,7 +4001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4768,7 +4768,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5643,7 +5643,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6437,7 +6437,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6529,7 +6529,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8088,28 +8088,16 @@
 
 <h1 id="coordinating-descriptor-exchanges-the-4-af_xdp-rings">Coordinating Descriptor Exchanges: The 4 AF_XDP Rings</h1>
 <p>AF_XDP coordinates memory handoffs between the kernel driver and user space using <strong>four lock-free circular ring buffers</strong>:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐
- │                               USER SPACE                                    │
- └──────────────────────┬──────────────────────────────▲───────────────────────┘
-                        │                              │
-         (1) FILL RING: │               (2) RX RING:   │
-         Passes empty   │               Delivers full  │
-         UMEM chunk     │               packet frames  │
-         addresses to   │               to user space  │
-         the driver     ▼                              │
- ┌─────────────────────────────────────────────────────┴───────────────────────┐
- │                            KERNEL DRIVER SPACE                              │
- └──────────────────────┬──────────────────────────────▲───────────────────────┘
-                        │                              │
-         (3) TX RING:   │         (4) COMPLETION RING: │
-         Submits packet │             Signals sent     │
-         addresses for  │             packets can be   │
-         hardware       │             reused in user   │
-         transmission   ▼             space            │
- ┌─────────────────────────────────────────────────────┴───────────────────────┐
- │                            NIC HARDWARE ASIC                                │
- └─────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    USER["USER SPACE (blackbox::XskSocket &amp; UmemPool)"]
+    KERNEL["KERNEL DRIVER SPACE (AF_XDP Zero-Copy Driver Hook)"]
+    NIC["NIC HARDWARE ASIC (DMA Engine)"]
+
+    USER --&gt;|"1. FILL RING: Empty UMEM chunk addresses"| KERNEL
+    KERNEL --&gt;|"2. RX RING: Full received packet descriptors"| USER
+    USER --&gt;|"3. TX RING: Egress frame descriptors"| KERNEL
+    KERNEL --&gt;|"4. COMPLETION RING: Transmitted chunks ready for reuse"| USER
+    KERNEL &lt;--&gt;|"Direct Hardware DMA Descriptor Sync"| NIC</code></pre>
 <hr />
 <h2 id="1-ring-descriptions">1. Ring Descriptions</h2>
 <table>

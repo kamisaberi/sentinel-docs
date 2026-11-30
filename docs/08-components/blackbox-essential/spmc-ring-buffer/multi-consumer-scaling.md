@@ -8,17 +8,11 @@ Consumers arbitrate slot access using an atomic Compare-And-Swap (CAS) loop on `
 
 ## 1. Consumer CAS Arbitration Loop
 
-```text
- Consumer Thread A                                Consumer Thread B
- ┌───────────────────────────────────────┐        ┌───────────────────────────────────────┐
- │ 1. Read current head:                 │        │ 1. Read current head:                 │
- │    head = read_index_.load(relaxed)   │        │    head = read_index_.load(relaxed)   │
- │ 2. Check if data available (head < w) │        │ 2. Check if data available (head < w) │
- │ 3. Attempt CAS:                       │        │ 3. Attempt CAS:                       │
- │    CAS(read_index_, head, head + 1)   │        │    CAS(read_index_, head, head + 1)   │
- └──────────────────┬────────────────────┘        └──────────────────┬────────────────────┘
-                    │                                                │
-         SUCCESS ───┴───► [ Claims Slot N ]               FAILS ─────┴──► [ Retries Loop ]
+```mermaid
+flowchart TD
+    S1["Consumer Thread A Consumer Thread B"]
+    S2["1. Read current head: / 1. Read current head: • head = read_index_.load(relaxed) / head = read_index_.load(relaxed) • 2. Check if data av..."]
+    S1 --> S2
 ```
 
 ---

@@ -6,40 +6,21 @@
 
 ## 1. Lifecycle State Machine
 
-```text
- ┌─────────────────┐
- │   UNLOADED      │
- └────────┬────────┘
-          │ dlopen() + Version Handshake (get_plugin_abi_version)
-          ▼
- ┌─────────────────┐
- │   INSTANTIATED  │
- └────────┬────────┘
-          │ initialize(PluginConfig) -> Verify hardware nodes
-          ▼
- ┌─────────────────┐
- │   INITIALIZED   │
- └────────┬────────┘
-          │ load_model() -> Compile execution engine & graph
-          ▼
- ┌─────────────────┐
- │   MODEL_BOUND   │◄───────────────────────────┐
- └────────┬────────┘                            │
-          │ allocate_execution_context()        │ Execution complete
-          ▼                                     │
- ┌─────────────────┐                            │
- │   EXECUTING     │────────────────────────────┘
- └────────┬────────┘
-          │ teardown() -> Release memory & contexts
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │
- └────────┬────────┘
-          │ destroy_xinfer_plugin() + dlclose()
-          ▼
- ┌─────────────────┐
- │   UNLOADED      │
- └─────────────────┘
+```mermaid
+flowchart TD
+    S1["UNLOADED • dlopen() + Version Handshake (get_plugin_abi_version)"]
+    S2["INSTANTIATED • initialize(PluginConfig) -＞ Verify hardware nodes"]
+    S3["INITIALIZED • load_model() -＞ Compile execution engine & graph"]
+    S4["MODEL_BOUND • allocate_execution_context() Execution complete"]
+    S5["EXECUTING • teardown() -＞ Release memory & contexts"]
+    S6["TERMINATED • destroy_xinfer_plugin() + dlclose()"]
+    S7["UNLOADED"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,32 +8424,22 @@
 <p>The IEC 61850 MMS (Manufacturing Message Specification) dissector monitors client-server SCADA and Human-Machine Interface (HMI) traffic communicated over TCP port <strong>102</strong>. It parses ISO-COTP and Abstract Syntax Notation One (ASN.1) BER streams to validate remote telemetry reads, setting changes, and logical node writes.</p>
 <hr />
 <h2 id="1-protocol-encapsulation-hierarchy">1. Protocol Encapsulation Hierarchy</h2>
-<div class="highlight"><pre><span></span><code> [ TCP Port 102 Stream ] ──► [ TPKT (RFC 1006) ] ──► [ ISO-COTP (ISO 8073) ]
-                                                            │
-                                                            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ OSI Presentation &amp; Session Layer Layering                    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ MMS PDU (Manufacturing Message Specification - ISO 9506)    │
- │  [ confirmed-RequestPDU ] [ confirmed-ResponsePDU ]         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Read Request          ▼ Write Request         ▼ File Services
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ getNameList  │        │ writeVariable│        │ fileOpen /   │
- │ readVariable │        │ (Relay Trips │        │ fileDelete   │
- │ (Authorized) │        │  &amp; Setpoints)│        │ (Tampering)  │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Violation Logged
-                                            ▼
-               [ Out-of-Spec Substation Changes Blocked ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["TCP Port 102 Stream"]
+    S2["TPKT (RFC 1006)"]
+    S3["ISO-COTP (ISO 8073)"]
+    S4["OSI Presentation &amp; Session Layer Layering"]
+    S5["MMS PDU (Manufacturing Message Specification - ISO 9506) • [ confirmed-RequestPDU ] [ confirmed-ResponsePDU ] • Read Request Write Reques..."]
+    S6["getNameList / writeVariable / fileOpen / • readVariable / (Relay Trips / fileDelete • (Authorized) / &amp; Setpoints) / (Tampering)"]
+    S7["[ Out-of-Spec Substation Changes Blocked ]"]
+    S8["Violation Logged"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8</code></pre>
 <hr />
 <h2 id="2-invariants-speed">2. Invariants &amp; Speed</h2>
 <ul>

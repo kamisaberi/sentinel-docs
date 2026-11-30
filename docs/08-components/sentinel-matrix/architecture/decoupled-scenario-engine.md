@@ -8,24 +8,13 @@ The scenario engine parses declarative YAML manifests to synthesize multi-networ
 
 ## 1. Multi-Network Purdue Model Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Level 3: IT/OT DMZ Subnet (192.168.10.0/24 - External)     │
- │  - Edge Appliance Gateways, Web Management Consoles        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Firewall Bridge
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Level 1/2: SCADA Control Network (10.240.1.0/24 - Internal) │
- │  - Supervisory PLCs, HMIs, Master Outstations               │
- │  - Configured with internal: true (Air-gapped from WAN)     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Fieldbus Bridge
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Level 0: Fieldbus Process Subnet (172.16.50.0/24 - Air-Gap) │
- │  - Smart Sensors, Actuator Relays, Safety SIS Controllers   │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Level 3: IT/OT DMZ Subnet (192.168.10.0/24 - External) • Edge Appliance Gateways, Web Management Consoles • Firewall Bridge"]
+    S2["Level 1/2: SCADA Control Network (10.240.1.0/24 - Internal) • Supervisory PLCs, HMIs, Master Outstations • Configured with internal: true..."]
+    S3["Level 0: Fieldbus Process Subnet (172.16.50.0/24 - Air-Gap) • Smart Sensors, Actuator Relays, Safety SIS Controllers"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

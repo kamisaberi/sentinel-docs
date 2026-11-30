@@ -8,13 +8,15 @@ While the Masked Autoencoder forces the model to reconstruct intra-flow feature 
 
 ## 1. Temporal Positive Pair Construction
 
-```text
- Network Wire Stream (Time Ordering)
- ───► Flow A (t = 0.00s) ──► Flow B (t = 0.15s) ──────────────► Flow K (t = 120.0s)
-      └──────────────┬────────────────────────┘                  └─────────┬────────┘
-                     ▼                                                     ▼
-         POSITIVE PAIR (z_i, z_j⁺)                               NEGATIVE PAIR (z_i, z_k⁻)
-      Same source subnet, adjacent window                        Unrelated background flow
+```mermaid
+flowchart TD
+    S1["Network Wire Stream (Time Ordering)"]
+    S2["Flow A (t = 0.00s) Flow B (t = 0.15s) Flow K (t = 120.0s)"]
+    S3["POSITIVE PAIR (z_i, z_j⁺) NEGATIVE PAIR (z_i, z_k⁻)"]
+    S4["Same source subnet, adjacent window Unrelated background flow"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 Two flows $x_i$ and $x_j$ form a **positive pair** if:

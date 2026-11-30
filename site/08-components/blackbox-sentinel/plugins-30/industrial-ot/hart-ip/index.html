@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3108,7 +3108,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3227,7 +3227,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3319,7 +3319,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3411,7 +3411,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3503,7 +3503,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3595,7 +3595,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3687,7 +3687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3714,7 +3714,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4346,7 +4346,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4373,7 +4373,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5113,7 +5113,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5140,7 +5140,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5988,7 +5988,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6015,7 +6015,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6782,7 +6782,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6874,7 +6874,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6901,7 +6901,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7533,7 +7533,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7560,7 +7560,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8468,26 +8468,14 @@
 <p>The HART-IP dissector monitors process automation networks, chemical refineries, and smart wireless instrumentation communicating over TCP/UDP port <strong>5094</strong>. It decodes HART-IP protocol framing, token-passing PDU structures, and commands to detect transmitter calibration tampering.</p>
 <hr />
 <h2 id="1-frame-structure-dissection">1. Frame Structure &amp; Dissection</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ HART-IP Header (Version 1, Message Type, Message ID, Status)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ HART Token-Passing Protocol Data Unit (PDU)                 │
- │  [ Delimiter: 1B ] [ Address: 5B ] [ Command: 1B ]          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Operational Polling                           ▼ Calibration Overwrite
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Command 01: Read Primary Var│         │ Command 42: Perform Reset   │
- │ Command 03: Read All Vars   │         │ Command 45: Trim DAC Zero   │
- └─────────────────────────────┘         └──────────────┬──────────────┘
-                                                        │
-                                                        ▼
-                            [ Malicious Sensor Desensitization Blocked ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["HART-IP Header (Version 1, Message Type, Message ID, Status)"]
+    S2["HART Token-Passing Protocol Data Unit (PDU) • [ Delimiter: 1B ] [ Address: 5B ] [ Command: 1B ] • Operational Polling Calibration Overwrite"]
+    S3["Command 01: Read Primary Var / Command 42: Perform Reset • Command 03: Read All Vars / Command 45: Trim DAC Zero"]
+    S4["[ Malicious Sensor Desensitization Blocked ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-detecting-physical-sensor-spoofing">2. Detecting Physical Sensor Spoofing</h2>
 <p>Adversaries targeting chemical plants often issue <strong>HART Command 45 (Trim DAC Zero)</strong> or <strong>Command 46 (Trim DAC Gain)</strong> to alter pressure and temperature sensor calibrations, making dangerous pressure buildups appear normal to plant operators. The dissector traps and drops unauthorized Command 45/46 requests at the perimeter.
@@ -8504,29 +8492,17 @@ The Mitsubishi MELSEC dissector inspects communications targeting **Mitsubishi E
 
 ## 1. MC Protocol Frame Inspection
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ MC Protocol 3E Subheader (0x5000: Request / 0xD000: Response)│
- │ [ Network No: 1B ] [ PC No: 1B ] [ Module I/O: 2B ]         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Command &amp; Subcommand Parsing                                │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Batch Read (0x0401)   ▼ Batch Write (0x1401)  ▼ Remote CPU Control
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Inspect D/M  │        │ Word Write:  │        │ Command 0x1001│
- │ Device Read  │        │ Target: D1000│        │ Remote STOP  │
- │ (Passive)    │        │ (Tampering)  │        │ (CRITICAL)   │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Threat Trapped
-                                            ▼
-           [ Attacker IP Dropped in Kernel Space in &lt; 0.84 µs ]
+```mermaid
+flowchart TD
+    S1["MC Protocol 3E Subheader (0x5000: Request / 0xD000: Response) • [ Network No: 1B ] [ PC No: 1B ] [ Module I/O: 2B ]"]
+    S2["Command &amp; Subcommand Parsing • Batch Read (0x0401) Batch Write (0x1401) Remote CPU Control"]
+    S3["Inspect D/M / Word Write: / Command 0x1001 • Device Read / Target: D1000 / Remote STOP • (Passive) / (Tampering) / (CRITICAL)"]
+    S4["[ Attacker IP Dropped in Kernel Space in ＜ 0.84 µs ]"]
+    S5["Threat Trapped"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
 </code></pre></div></p>
 <hr />
 <h2 id="2-invariants-speed">2. Invariants &amp; Speed</h2>
@@ -8546,28 +8522,17 @@ The Omron FINS (Factory Interface Network Service) dissector inspects communicat
 
 ## 1. FINS Packet Topology &amp; Dissection
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ FINS Header (ICF, RSV, GCT, Destination &amp; Source Nodes)     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Command Code: [ Main Code: 1B ] [ Sub Code: 1B ]            │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Memory Read (01 01)   ▼ Memory Write (01 02)  ▼ Control Commands
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Area: DM/CIO │        │ Overwrites   │        │ 04 01: Forced│
- │ Register Read│        │ Holding Bits │        │ Set/Reset    │
- │ (Authorized) │        │ (Inspected)  │        │ 04 02: Clear │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Violation Logged
-                                            ▼
-               [ Forced State Overrides Purged at Wire Speed ]
+```mermaid
+flowchart TD
+    S1["FINS Header (ICF, RSV, GCT, Destination &amp; Source Nodes)"]
+    S2["Command Code: [ Main Code: 1B ] [ Sub Code: 1B ] • Memory Read (01 01) Memory Write (01 02) Control Commands"]
+    S3["Area: DM/CIO / Overwrites / 04 01: Forced • Register Read / Holding Bits / Set/Reset • (Authorized) / (Inspected) / 04 02: Clear"]
+    S4["[ Forced State Overrides Purged at Wire Speed ]"]
+    S5["Violation Logged"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
 </code></pre></div></li>
 </ul>
 <hr />

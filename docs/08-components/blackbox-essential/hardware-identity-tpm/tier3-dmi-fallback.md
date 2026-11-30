@@ -8,31 +8,11 @@ For legacy industrial edge gateways, DIN-rail automation PCs (e.g., legacy Advan
 
 Tier 3 identity derives a persistent 256-bit identifier by combining multiple independent platform serials from the Linux kernel sysfs interface:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ /sys/class/dmi/id/product_uuid                              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
- ┌──────────────────────────────┼──────────────────────────────┐
- │ /sys/class/dmi/id/board_serial                              │
- └──────────────────────────────┼──────────────────────────────┘
-                                │
- ┌──────────────────────────────┼──────────────────────────────┐
- │ /etc/machine-id (OS Install Unique Identifier)              │
- └──────────────────────────────┼──────────────────────────────┘
-                                │
- ┌──────────────────────────────┼──────────────────────────────┐
- │ /sys/class/net/eth0/address (Primary NIC MAC Address)       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Concatenate & Inject Secret Salt
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Cryptographic Hash Engine: SHA-256 Digest                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- [ Tier 3 Pseudo-Hardware UUID: e9a2c31e-847b-42c9-94b1-3a7b41e20000 ]
- (Marked with TIER3_UNATTESTED_FLAG in all telemetry claims)
+```mermaid
+flowchart TD
+    S1["sys/class/dmi/id/product_uuid • /sys/class/dmi/id/board_serial • /etc/machine-id (OS Install Unique Identifier) • /sys/class/net/eth0/add..."]
+    S2["Cryptographic Hash Engine: SHA-256 Digest • [ Tier 3 Pseudo-Hardware UUID: e9a2c31e-847b-42c9-94b1-3a7b41e20000 ] • (Marked with TIER3_UN..."]
+    S1 --> S2
 ```
 
 ---

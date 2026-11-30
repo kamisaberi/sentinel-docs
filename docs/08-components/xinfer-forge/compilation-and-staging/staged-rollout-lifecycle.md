@@ -6,26 +6,13 @@ Deploying newly trained weights directly to thousands of edge defense appliances
 
 ## 1. Rollout Progression Stages
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: SHADOW EVALUATION MODE (100% Passive)              │
- │  - Deployed in parallel with production model on edge nodes │
- │  - AI evaluates real traffic; zero active kernel drop power │
- │  - Gate Requirement: Divergence delta <= 2.5% for 48 hours  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Passes Shadow Verification
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: CANARY FLEET ENFORCEMENT (5% of Fleet)             │
- │  - Active mitigation enabled on 5% of non-critical gateways │
- │  - Protected by RollbackGuard telemetry monitor             │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Passes Canary Testing (0 Breaches)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 3: FLEET-WIDE PROMOTION (100% of Fleet)               │
- │  - Promoted across all 5,000 edge nodes via Collective Bus  │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["STAGE 1: SHADOW EVALUATION MODE (100% Passive) • Deployed in parallel with production model on edge nodes • AI evaluates real traffic; ze..."]
+    S2["STAGE 2: CANARY FLEET ENFORCEMENT (5% of Fleet) • Active mitigation enabled on 5% of non-critical gateways • Protected by RollbackGuard t..."]
+    S3["STAGE 3: FLEET-WIDE PROMOTION (100% of Fleet) • Promoted across all 5,000 edge nodes via Collective Bus"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

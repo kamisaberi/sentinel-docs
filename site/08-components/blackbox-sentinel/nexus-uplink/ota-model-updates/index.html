@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2177,7 +2177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2806,7 +2806,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2925,7 +2925,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3017,7 +3017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3109,7 +3109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3201,7 +3201,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3293,7 +3293,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3385,7 +3385,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3412,7 +3412,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4044,7 +4044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4071,7 +4071,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6480,7 +6480,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8122,29 +8122,16 @@
 <p><code>blackbox-sentinel</code> supports remote neural network weight updates staged by the <code>xinfer-forge</code> training pipeline and distributed by <code>sentinel-nexus</code>.</p>
 <hr />
 <h2 id="1-staged-ota-rollout-stages">1. Staged OTA Rollout Stages</h2>
-<div class="highlight"><pre><span></span><code> Sentinel-Nexus Model Repository (app.aryorithm.com)
-                        │
-                        ▼ Staged Canary Deployment
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: SHADOW EVALUATION                                  │
- │   - Download candidate model (network_threat_v2.onnx)       │
- │   - Evaluate predictions in parallel with production model  │
- │   - Zero active kernel drop authority                       │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Pass Criteria: Accuracy &gt;= 99.8%
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: CANARY FLEET ENFORCEMENT                           │
- │   - 5% of fleet appliances activated in live mitigation     │
- │   - Monitored by RollbackGuard (&gt; 1000µs SLA breaches abort)│
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Pass Criteria: Zero False Positive Drops
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 3: FLEET-WIDE PROMOTION                               │
- │   - Complete rollout across all edge nodes                  │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Sentinel-Nexus Model Repository (app.aryorithm.com)"]
+    S2["Staged Canary Deployment"]
+    S3["STAGE 1: SHADOW EVALUATION • Download candidate model (network_threat_v2.onnx) • Evaluate predictions in parallel with production model •..."]
+    S4["STAGE 2: CANARY FLEET ENFORCEMENT • 5% of fleet appliances activated in live mitigation • Monitored by RollbackGuard (＞ 1000µs SLA breach..."]
+    S5["STAGE 3: FLEET-WIDE PROMOTION • Complete rollout across all edge nodes"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-in-process-model-hot-reload-api">2. In-Process Model Hot Reload API</h2>
 <p>When a validated model payload finishes downloading:

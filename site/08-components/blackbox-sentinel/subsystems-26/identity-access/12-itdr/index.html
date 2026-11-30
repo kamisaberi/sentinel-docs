@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3059,7 +3059,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3178,7 +3178,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3270,7 +3270,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3362,7 +3362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3454,7 +3454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3546,7 +3546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3638,7 +3638,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4297,7 +4297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5064,7 +5064,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5939,7 +5939,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6733,7 +6733,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6825,7 +6825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7484,7 +7484,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8397,25 +8397,12 @@
 <p><code>12_itdr</code> inspects active Active Directory and Kerberos/LDAP authentication traffic over the wire. It detects credential attacks—including <strong>Kerberoasting, AS-REP Roasting, DCSync, and Golden Ticket forgeries</strong>—without requiring domain controller agent installation.</p>
 <hr />
 <h2 id="1-kerberos-wire-inspection-mechanics">1. Kerberos Wire Inspection Mechanics</h2>
-<div class="highlight"><pre><span></span><code> [ Ingress Kerberos TCP/UDP Port 88 Traffic ]
-                       │
-                       ▼ Zero-Copy ASN.1 DER Parser
- ┌─────────────────────────────────────────────────────────────┐
- │ Inspects Kerberos TGS-REQ / AS-REQ APDUs                    │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-        ┌──────────────┴──────────────┐
-        ▼                             ▼
- [ High-Volume SPN Requests ]   [ Legacy RC4-HMAC Cipher ]
- (Service Principal Names)      (Weak encryption requested)
-        │                             │
-        └──────────────┬──────────────┘
-                       ▼
-       [ Kerberoasting Attack Confirmed ]
-                       │
-                       ▼ Triggers Kernel Drop
- [ Attacker Workstation IP Blocked via eBPF (&lt; 0.84 µs) ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ingress Kerberos TCP/UDP Port 88 Traffic ]"]
+    S2["Zero-Copy ASN.1 DER Parser"]
+    S3["Inspects Kerberos TGS-REQ / AS-REQ APDUs • [ High-Volume SPN Requests ] [ Legacy RC4-HMAC Cipher ] • (Service Principal Names) (Weak encr..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-attack-vectors-detected">2. Attack Vectors Detected</h2>
 <table>

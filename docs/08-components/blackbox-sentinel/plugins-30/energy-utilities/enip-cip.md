@@ -6,26 +6,13 @@ This dissector provides specialized inspection of **CIP Motion, CIP Safety, and 
 
 ## 1. CIP Safety & Motion Deconstruction
 
-```text
- [ Ingress UDP Port 2222: I/O Real-Time Data Connection ]
-                           │
-                           ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Common Industrial Protocol (CIP) I/O Packet                 │
- │  [ Sequence Number: 2B ] [ 32-Bit Multiplex Header ]        │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ CIP Safety PDU                                              │
- │  • Safety Network Number (SNN)                              │
- │  • Time Correction Value (Timestamp Tracking)               │
- │  • Safety CRC-S1 / CRC-S2 Dual Redundant Checks             │
- │  • Estop and Light Curtain Interlock State Bits             │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ Violation Detection
- [ Traps Unauthorized Motion Overrides & Safety Interlock Bypasses ]
+```mermaid
+flowchart TD
+    S1["[ Ingress UDP Port 2222: I/O Real-Time Data Connection ]"]
+    S2["Common Industrial Protocol (CIP) I/O Packet • [ Sequence Number: 2B ] [ 32-Bit Multiplex Header ]"]
+    S3["CIP Safety PDU • • Safety Network Number (SNN) • • Time Correction Value (Timestamp Tracking) • • Safety CRC-S1 / CRC-S2 Dual Redundant C..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

@@ -27,57 +27,15 @@
 
 By default, the master range operates across the `sentinel-grid-net` bridge network (`10.240.0.0/24`), interconnecting 13 distinct containers:
 
-```text
-                               ┌─────────────────────────────────────────────────────────────┐
-                               │                    HOST BROWSER / OPERATOR                  │
-                               │  • Web C2: http://localhost:9443                            │
-                               │  • Live WebRTC Video: http://localhost:8889/thermal_feed    │
-                               │  • Real-Time SSE Event Stream: http://localhost:9444        │
-                               └──────────────┬───────────────────────────────▲──────────────┘
-                                              │                               │
-                                              ▼                               │
-═══════════════════════════════════════════ WIRE BOUNDARY (sentinel-grid-net: 10.240.0.0/24) ═════════════════════════════════════════════
-                                              │                               │
-         ┌────────────────────────────────────┼───────────────────────────────┴────────────────────────────────────┐
-         │                                    │                                                                    │
-         ▼                                    ▼                                                                    ▼
- ┌──────────────────────┐             ┌──────────────────────┐                                             ┌──────────────────────┐
- │ matrix-nexus         │◄──(Models)──┤ matrix-forge         │                                             │ matrix-monitor       │
- │ 10.240.0.10          │             │ 10.240.0.20          │                                             │ 10.240.0.60          │
- │ [C2 Fleet Commander] │──(Dataset)─►│ [Continual AI Forge] │                                             │ [Terminal UI - TUI]  │
- └──────────▲───────────┘             └──────────────────────┘                                             └──────────▲───────────┘
-            │                                                                                                         │
-            │ gRPC 50051 Telemetry & Rules                                                                            │
-            ├─────────────────────────────────────────┬────────────────────────────────────────┐                      │
-            │                                         │                                        │                      │
-            ▼                                         ▼                                        ▼                      │
- ┌──────────────────────┐             ┌──────────────────────┐             ┌──────────────────────┐                   │
- │ matrix-edge-         │             │ matrix-edge-         │             │ matrix-edge-         │                   │
- │ substation-01        │             │ hospital-02          │             │ refinery-03          │                   │
- │ 10.240.0.101         │             │ 10.240.0.102         │             │ 10.240.0.103         │                   │
- │ Backend: OpenVINO    │             │ Backend: TensorRT    │             │ Backend: RKNN        │                   │
- │ Cap: eBPF/NET_ADMIN  │             │ Cap: eBPF/NET_ADMIN  │             │ Cap: eBPF/NET_ADMIN  │                   │
- └──────────▲───────────┘             └──────────▲───────────┘             └──────────▲───────────┘                   │
-            │                                    │                                    │                               │
-            └────────────────────────────────────┼────────────────────────────────────┴───────────────────────────────┘
-                                                 │
-                                                 │ Protected Industrial Network & Direct Sensor Interfaces
-            ┌────────────────────────────────────┴────────────────────────────────────┐
-            ▼                                                                         ▼
- ┌────────────────────────────────────────────────────────┐         ┌─────────────────────────────────────────────────┐
- │ SENSOR & I/O ARRAY (Data Generation)                   │         │ INJECTION & ADVERSARY PLANE (Active Red Team)   │
- ├────────────────────────────────────────────────────────┤         ├─────────────────────────────────────────────────┤
- │ • matrix-sensor-camera (10.240.0.75):                  │         │ • matrix-adversary (10.240.0.99):               │
- │   FLIR Thermal Camera (RTSP :8554, WebRTC :8889)       │         │   Live attack generator (nmap, mbpoll, exploit) │
- │ • matrix-sensor-vibration (10.240.0.76):               │         │                                                 │
- │   IFM Vibration & Temp Probe (Modbus :502 -> :15502)   │         │ • matrix-traffic-gen (10.240.0.50):             │
- │ • matrix-sensor-lidar (10.240.0.77):                   │         │   Deterministic replay of certified PCAPs       │
- │   SICK LiDAR Spatial Scanner (UDP :2368)               │         │   (Industroyer2, TRITON, Stuxnet)               │
- │ • matrix-sensor-power (10.240.0.78):                   │         └─────────────────────────────────────────────────┘
- │   PAC3200 Power Quality Meter (Modbus :502 -> :15501)  │
- │ • matrix-mock-plc (10.240.0.150):                      │
- │   Continuous RK4 ODE Plant Physics Twin (:502,102,2404)│
- └────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["HOST BROWSER / OPERATOR • • Web C2: http://localhost:9443 • • Live WebRTC Video: http://localhost:8889/thermal_feed • • Real-Time SSE Eve..."]
+    S2["matrix-nexus (Models) matrix-forge / matrix-monitor • 10.240.0.10 / 10.240.0.20 / 10.240.0.60 • [C2 Fleet Commander] (Dataset) [Continual..."]
+    S3["matrix-edge / matrix-edge / matrix-edge • substation-01 / hospital-02 / refinery-03 • 10.240.0.101 / 10.240.0.102 / 10.240.0.103 • Backen..."]
+    S4["SENSOR & I/O ARRAY (Data Generation) / INJECTION & ADVERSARY PLANE (Active Red Team) • • matrix-sensor-camera (10.240.0.75): / • matrix-a..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

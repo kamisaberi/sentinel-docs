@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3097,7 +3097,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3216,7 +3216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3308,7 +3308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3400,7 +3400,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3492,7 +3492,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3584,7 +3584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3676,7 +3676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4335,7 +4335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5102,7 +5102,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5977,7 +5977,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6771,7 +6771,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6863,7 +6863,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7522,7 +7522,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8446,22 +8446,10 @@
 <p><code>09_cwpp</code> protects containers, Kubernetes pods, and microVMs by attaching eBPF probes directly to kernel syscall tracepoints (<code>tracepoint:raw_syscalls:sys_enter</code>). It intercepts container escape attempts and namespace privilege escalation in real time.</p>
 <hr />
 <h2 id="1-container-breakout-vectors-blocked">1. Container Breakout Vectors Blocked</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Container Isolation Boundary (cgroups &amp; namespaces)         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ unshare() /   │       │ mount() Host  │       │ release_agent │
- │ setns() Escape│       │ Root Filesyst │       │ cgroup Escape │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         └───────────────────────┼───────────────────────┘
-                                 │ Intercepted at sys_enter
-                                 ▼
-   [ eBPF Returns -EPERM to Syscall &amp; Alerts Host Controller ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Container Isolation Boundary (cgroups &amp; namespaces)"]
+    S2["unshare() / / mount() Host / release_agent • setns() Escape / Root Filesyst / cgroup Escape • Intercepted at sys_enter • [ eBPF Returns -..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-in-kernel-syscall-guard-cwpp_guardbpfc">2. In-Kernel Syscall Guard (<code>cwpp_guard.bpf.c</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;linux/bpf.h&gt;</span>

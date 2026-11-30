@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1518,7 +1518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2143,7 +2143,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2170,7 +2170,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2856,7 +2856,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2975,7 +2975,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3067,7 +3067,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3159,7 +3159,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3251,7 +3251,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3343,7 +3343,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3435,7 +3435,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3462,7 +3462,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4094,7 +4094,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4121,7 +4121,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4861,7 +4861,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4888,7 +4888,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5736,7 +5736,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5763,7 +5763,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6530,7 +6530,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6622,7 +6622,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6649,7 +6649,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7281,7 +7281,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7308,7 +7308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8223,10 +8223,14 @@
 <p><code>blackbox-essential</code> implements automated <strong>Anti-Cloning Protections</strong>.</p>
 <hr />
 <h2 id="1-the-appliance-cloning-threat">1. The Appliance Cloning Threat</h2>
-<div class="highlight"><pre><span></span><code> [ Production Appliance A (Valid) ] ──── Clone Image ────► [ Rogue Cloned Appliance B ]
-  IP: 10.240.0.101                                           IP: 10.240.0.199
-  Identical Certs, Disk Secrets, and Model Configurations
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Production Appliance A (Valid)"]
+    S2["Rogue Cloned Appliance B"]
+    S3["IP: 10.240.0.101 IP: 10.240.0.199"]
+    S4["Identical Certs, Disk Secrets, and Model Configurations"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <p>If an appliance relies solely on disk-stored certificates, the central orchestrator cannot distinguish Appliance A from Rogue Clone B.</p>
 <hr />
 <h2 id="2-multi-factor-anti-cloning-detection-vectors">2. Multi-Factor Anti-Cloning Detection Vectors</h2>
@@ -8241,21 +8245,18 @@ If Nexus observes non-monotonic counter regressions (e.g., Appliance B reports a
 <p>On VMware and KVM, the engine verifies the hypervisor's runtime UUID against cached bios measurements. If a VM clone is generated, ESXi generates a new virtual BIOS UUID (<code>uuid.bios</code>), causing an immediate mismatch against the TPM's measured PCR 0.</p>
 <hr />
 <h2 id="3-automated-revocation-protocol">3. Automated Revocation Protocol</h2>
-<div class="highlight"><pre><span></span><code> [ Nexus Fleet Hub Detects Clone / Nonce Collision ]
-                         │
-                         ▼ Emits Signed Revocation Command (gRPC 50051)
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox::HardwareIdentity::handle_revocation()             │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-        ┌────────────────┴────────────────┐
-        ▼                                 ▼
- ┌───────────────┐                 ┌───────────────┐
- │ PURGE SECRETS │                 │ KERNEL LOCKOUT│
- └───────────────┘                 └───────────────┘
- Clears in-memory keys;            Commands xdp_filter.o to drop
- zeroizes model weights.           ALL network frames (Fail-Secure).
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Nexus Fleet Hub Detects Clone / Nonce Collision ]"]
+    S2["Emits Signed Revocation Command (gRPC 50051)"]
+    S3["blackbox::HardwareIdentity::handle_revocation()"]
+    S4["PURGE SECRETS / KERNEL LOCKOUT"]
+    S5["Clears in-memory keys; Commands xdp_filter.o to drop"]
+    S6["zeroizes model weights. ALL network frames (Fail-Secure)."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6</code></pre>
 
 
 
@@ -8295,7 +8296,7 @@ If Nexus observes non-monotonic counter regressions (e.g., Appliance B reports a
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8305,7 +8306,7 @@ If Nexus observes non-monotonic counter regressions (e.g., Appliance B reports a
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3097,7 +3097,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3216,7 +3216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3308,7 +3308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3400,7 +3400,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3492,7 +3492,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3584,7 +3584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3676,7 +3676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4335,7 +4335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5102,7 +5102,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5977,7 +5977,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6771,7 +6771,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6863,7 +6863,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7522,7 +7522,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8446,26 +8446,12 @@
 <p>The CCSDS Space Packet Guard is a process-native C++20 dissector and standalone CLI tool (<code>ccsds-guard</code>) that parses <strong>CCSDS 133.0-B-2 Space Packet Protocol</strong> frames and <strong>NATO STANAG 4586 DLI</strong> telemetry streams in <strong><span class="arithmatex">\(&lt; 120\,\text{nanoseconds}\)</span></strong>. It defends satellite ground stations, Low Earth Orbit (LEO) transceivers, and military UAV datalinks from telemetry replay attacks, APID sequence hijacking, and unauthorized Attitude and Orbit Control System (AOCS) thruster commands.</p>
 <hr />
 <h2 id="1-ccsds-1330-b-2-primary-header-deconstruction">1. CCSDS 133.0-B-2 Primary Header Deconstruction</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ CCSDS Primary Header (6 Bytes / 48 Bits)                    │
- │  [ Version: 3b ] [ Type: 1b ] [ SecHdrFlag: 1b ] [ APID: 11b]│
- │  [ SeqFlags: 2b ] [ Sequence Counter: 14b ] [ Length: 16b ]  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Sliding-Window Monotonicity &amp; APID Verification             │
- │  - APID Range: 11-Bit Application Process Identifier        │
- │  - Monotonicity Check: SeqNum_{N+1} == (SeqNum_N + 1) mod 16384 │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Valid Telemetry Stream                        ▼ Out-of-Sequence / Replay
- ┌─────────────────────────────┐                 ┌─────────────────────────────┐
- │ Permitted to Satellite      │                 │ Trigger eBPF Driver Drop    │
- │ Flight Operations Computer  │                 │ AOCS Thruster Interlock Lock│
- └─────────────────────────────┘                 └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["CCSDS Primary Header (6 Bytes / 48 Bits) • [ Version: 3b ] [ Type: 1b ] [ SecHdrFlag: 1b ] [ APID: 11b] • [ SeqFlags: 2b ] [ Sequence Cou..."]
+    S2["Sliding-Window Monotonicity &amp; APID Verification • APID Range: 11-Bit Application Process Identifier • Monotonicity Check: SeqNum_{N+1} ==..."]
+    S3["Permitted to Satellite / Trigger eBPF Driver Drop • Flight Operations Computer / AOCS Thruster Interlock Lock"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-standalone-c-implementation-ccsds_guardcpp">2. Standalone C++ Implementation (<code>ccsds_guard.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>

@@ -10,21 +10,11 @@ Edge security appliances deployed in mission-critical environments must run cont
 
 During steady-state packet evaluation, no subsystem is permitted to invoke `malloc()`, `calloc()`, `new`, or standard dynamic resizing operations (e.g., `std::vector::push_back` beyond capacity):
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Appliance Initialization Phase:                             │
- │  - Pre-allocates all 26 subsystem state matrices            │
- │  - Pins memory pools via mlock()                            │
- │  - Reserves ring buffer slots and scratchpads               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ TRANSITION TO ACTIVE STEADY-STATE
- ┌─────────────────────────────────────────────────────────────┐
- │ Operational Packet Mitigation Phase:                        │
- │  - Zero heap allocations                                    │
- │  - Fixed-size circular slot reuse                           │
- │  - RAII-scoped stack variables only                         │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Appliance Initialization Phase: • Pre-allocates all 26 subsystem state matrices • Pins memory pools via mlock() • Reserves ring buffer sl..."]
+    S2["Operational Packet Mitigation Phase: • Zero heap allocations • Fixed-size circular slot reuse • RAII-scoped stack variables only"]
+    S1 --> S2
 ```
 
 ---

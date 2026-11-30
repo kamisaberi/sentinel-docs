@@ -6,26 +6,13 @@ The CCSDS Space Packet Guard is a process-native C++20 dissector and standalone 
 
 ## 1. CCSDS 133.0-B-2 Primary Header Deconstruction
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ CCSDS Primary Header (6 Bytes / 48 Bits)                    │
- │  [ Version: 3b ] [ Type: 1b ] [ SecHdrFlag: 1b ] [ APID: 11b]│
- │  [ SeqFlags: 2b ] [ Sequence Counter: 14b ] [ Length: 16b ]  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Sliding-Window Monotonicity & APID Verification             │
- │  - APID Range: 11-Bit Application Process Identifier        │
- │  - Monotonicity Check: SeqNum_{N+1} == (SeqNum_N + 1) mod 16384 │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Valid Telemetry Stream                        ▼ Out-of-Sequence / Replay
- ┌─────────────────────────────┐                 ┌─────────────────────────────┐
- │ Permitted to Satellite      │                 │ Trigger eBPF Driver Drop    │
- │ Flight Operations Computer  │                 │ AOCS Thruster Interlock Lock│
- └─────────────────────────────┘                 └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["CCSDS Primary Header (6 Bytes / 48 Bits) • [ Version: 3b ] [ Type: 1b ] [ SecHdrFlag: 1b ] [ APID: 11b] • [ SeqFlags: 2b ] [ Sequence Cou..."]
+    S2["Sliding-Window Monotonicity & APID Verification • APID Range: 11-Bit Application Process Identifier • Monotonicity Check: SeqNum_{N+1} ==..."]
+    S3["Permitted to Satellite / Trigger eBPF Driver Drop • Flight Operations Computer / AOCS Thruster Interlock Lock"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

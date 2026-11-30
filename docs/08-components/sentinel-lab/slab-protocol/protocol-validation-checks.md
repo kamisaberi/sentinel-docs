@@ -6,23 +6,29 @@ When streaming binary packets over raw network sockets, the parser must handle t
 
 ## 1. Automated Validation Checklist
 
-```text
- Incoming Buffer: packet_buffer (Size: S bytes)
-                      │
-                      ▼ Check 1: Minimum Size
- [ S >= 24 Bytes (sizeof(SlabHeader))? ] ──── NO ──► Drop Packet (Truncated)
-                      │ YES
-                      ▼ Check 2: Magic Synchronization Token
- [ header->magic == 0x534C4142? ] ─────────── NO ──► Drop Packet (Invalid Protocol)
-                      │ YES
-                      ▼ Check 3: Dimension Boundary Sanity
- [ header->dimensions <= 1024? ] ──────────── NO ──► Drop Packet (Dimension Overflow)
-                      │ YES
-                      ▼ Check 4: Payload Completeness
- [ S >= 24 + (dimensions * 4)? ] ──────────── NO ──► Drop Packet (Incomplete Payload)
-                      │ YES
-                      ▼
- [ PROCEED TO ZERO-COPY INFERENCE EVALUATION ]
+```mermaid
+flowchart TD
+    S1["Incoming Buffer: packet_buffer (Size: S bytes)"]
+    S2["Check 1: Minimum Size"]
+    S3["S ≥ 24 Bytes (sizeof(SlabHeader))?"]
+    S4["Check 2: Magic Synchronization Token"]
+    S5["header-＞ magic == 0x534C4142?"]
+    S6["Check 3: Dimension Boundary Sanity"]
+    S7["header-＞ dimensions ≤ 1024?"]
+    S8["Check 4: Payload Completeness"]
+    S9["S ≥ 24 + (dimensions * 4)?"]
+    S10["[ PROCEED TO ZERO-COPY INFERENCE EVALUATION ]"]
+    S11["YES • YES • YES • YES"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

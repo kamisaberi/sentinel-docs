@@ -8,25 +8,13 @@ Continual machine learning systems frequently suffer from **catastrophic forgett
 
 ## 1. Safety Gate Decision Boundary
 
-```text
- Candidate Model Weights: θ* (Trained on Ambient Telemetry Batch)
-                            │
-                            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ IMMUTABLE GOLDEN ATTACKS REGRESSION GATE                    │
- │ (configs/safety/golden_attacks.yaml - Cryptographically Sealed)
- ├─────────────────────────────────────────────────────────────┤
- │ Evaluates Reconstruction Residual MSE: e(a_i) = ||a_i - â_i||²
- │ Against Threshold τ = 0.082 across M Historical Exploits    │
- └──────────────────────────┬──────────────────────────────────┘
-                            │
-       ┌────────────────────┴────────────────────┐
-       ▼ ALL M Attacks Detected                  ▼ >= 1 Attack Missed
- ┌──────────────────────────┐              ┌──────────────────────────┐
- │ PASSED: S(θ*) == 1.000   │              │ REJECTED: S(θ*) < 1.000  │
- │ Proceed to ONNX Export   │              │ Execute Purge Circuit    │
- │ and Nexus Staging        │              │ Alert Enterprise SOC     │
- └──────────────────────────┘              └──────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Candidate Model Weights: θ* (Trained on Ambient Telemetry Batch)"]
+    S2["IMMUTABLE GOLDEN ATTACKS REGRESSION GATE • (configs/safety/golden_attacks.yaml - Cryptographically Sealed) • Evaluates Reconstruction Res..."]
+    S3["PASSED: S(θ*) == 1.000 / REJECTED: S(θ*) ＜ 1.000 • Proceed to ONNX Export / Execute Purge Circuit • and Nexus Staging / Alert Enterprise SOC"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

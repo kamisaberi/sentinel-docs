@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2123,7 +2123,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2779,7 +2779,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2898,7 +2898,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2990,7 +2990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3082,7 +3082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3174,7 +3174,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3266,7 +3266,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3358,7 +3358,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3385,7 +3385,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4017,7 +4017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4044,7 +4044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8095,16 +8095,14 @@
 <p>To prevent enterprise license files from being cloned across unbilled virtual machines or duplicated edge appliances, <code>blackbox-sentinel</code> binds licenses directly to the host's <strong>physical TPM 2.0 Platform Configuration Register 0 (PCR 0)</strong>.</p>
 <hr />
 <h2 id="1-silicon-binding-architecture">1. Silicon Binding Architecture</h2>
-<div class="highlight"><pre><span></span><code> [ Production Appliance A (Valid) ]           [ Cloned Appliance B (Unauthorized) ]
-  • Physical TPM Chip ID: 0x8A2F...           • Virtual / Cloned TPM ID: 0x1111...
-  • Measured PCR 0: 0xE9A2...                 • Measured PCR 0: 0x9999... (Mismatch)
-              │                                           │
-              ▼                                           ▼
- ┌─────────────────────────────┐             ┌─────────────────────────────┐
- │ License Verification: OK    │             │ License Verification: FAILS │
- │ Unlocks Enterprise Modules  │             │ Drops to Community Edition  │
- └─────────────────────────────┘             └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Production Appliance A (Valid) ] [ Cloned Appliance B (Unauthorized) ]"]
+    S2["Physical TPM Chip ID: 0x8A2F... • Virtual / Cloned TPM ID: 0x1111..."]
+    S3["Measured PCR 0: 0xE9A2... • Measured PCR 0: 0x9999... (Mismatch)"]
+    S4["License Verification: OK / License Verification: FAILS • Unlocks Enterprise Modules / Drops to Community Edition"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-cryptographic-validation-mechanics">2. Cryptographic Validation Mechanics</h2>
 <p>When <code>LicenseManager</code> evaluates <code>locked_hardware_digest</code>:

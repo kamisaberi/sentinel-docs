@@ -6,31 +6,13 @@ The CAN Bus dissector inspects connected-vehicle, heavy equipment, and autonomou
 
 ## 1. Frame Architecture & Dissection Pipeline
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Linux SocketCAN Frame (struct can_frame / canfd_frame)      │
- │  [ can_id: 4B (11/29-Bit Arbitration ID) ]                  │
- │  [ can_dlc: 1B (Payload Length 0-8 or 0-64) ]               │
- │  [ data: Up to 64 Bytes ]                                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Arbitration ID Classification (J1939 / UDS / Proprietary)   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Diagnostic (UDS)      ▼ Critical Motion (ADAS)▼ Telemetry
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ ID 0x7DF:    │        │ Steering /   │        │ Tire Pressure│
- │ Service 0x27 │        │ Braking Torq │        │ Climate Ctrl │
- │ SecurityAccess│       │ (Tampering)  │        │ (Passive)    │
- └──────┬───────┘        └──────┬───────┘        └──────────────┘
-        │                       │
-        └───────────┬───────────┘
-                    │ Threat Confirmed
-                    ▼
- [ Injected Frame Blocked -> Vehicle Control Loop Protected ]
+```mermaid
+flowchart TD
+    S1["Linux SocketCAN Frame (struct can_frame / canfd_frame) • [ can_id: 4B (11/29-Bit Arbitration ID) ] • [ can_dlc: 1B (Payload Length 0-8 or..."]
+    S2["Arbitration ID Classification (J1939 / UDS / Proprietary) • Diagnostic (UDS) Critical Motion (ADAS) Telemetry"]
+    S3["ID 0x7DF: / Steering / / Tire Pressure • Service 0x27 / Braking Torq / Climate Ctrl • SecurityAccess / (Tampering) / (Passive) • Threat C..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

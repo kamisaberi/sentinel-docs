@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3059,7 +3059,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3178,7 +3178,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3270,7 +3270,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3362,7 +3362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3454,7 +3454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3546,7 +3546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3638,7 +3638,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4297,7 +4297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5064,7 +5064,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5939,7 +5939,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6733,7 +6733,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6825,7 +6825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7484,7 +7484,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8397,21 +8397,12 @@
 <p><code>08_nac</code> controls device admission and dynamic VLAN isolation on local industrial switches. It functions as an inline <strong>802.1X / RADIUS Change of Authorization (CoA)</strong> controller, dynamically quarantining rogue devices or infected PLCs.</p>
 <hr />
 <h2 id="1-dynamic-quarantine-architecture">1. Dynamic Quarantine Architecture</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ 08_nac Dynamic Controller                                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Threat Detected (Subsystems 01-26)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ RADIUS Change of Authorization (RFC 5176 CoA-Request)       │
- │   - Dispatched to Managed Switch (Cisco, Hirschmann, Moxa)  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Switch Reassigns Port
- ┌─────────────────────────────────────────────────────────────┐
- │ Port Switched: VLAN 10 (Production) ──► VLAN 999 (Quarantine)│
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["08_nac Dynamic Controller • Threat Detected (Subsystems 01-26)"]
+    S2["RADIUS Change of Authorization (RFC 5176 CoA-Request) • Dispatched to Managed Switch (Cisco, Hirschmann, Moxa) • Switch Reassigns Port"]
+    S3["Port Switched: VLAN 10 (Production) VLAN 999 (Quarantine)"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-linux-bridge-interface-vlan-steering">2. Linux Bridge Interface VLAN Steering</h2>
 <p>On multi-homed appliances configured as an inline bridge (<code>br0</code>), <code>08_nac</code> controls the Linux kernel bridge forwarding table (<code>fdb</code>) directly via Netlink:</p>

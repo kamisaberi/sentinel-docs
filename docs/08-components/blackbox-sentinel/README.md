@@ -47,44 +47,17 @@ Evaluated on industrial bare-metal chassis: Intel Core i9-14900K (24 cores / 32 
 
 Sentinel eliminates compute bottlenecks by evaluating multi-modal data in stages of increasing complexity:
 
-```text
-                        PACKET / SENSOR FRAME ARRIVES (AF_XDP / RTSP)
-                                              │
-                                              ▼
- ┌──────────────────────────────────────────────────────────────────────────────────┐
- │ STAGE 1: SPKG REFLEX GATE (CPU Registers / L1 Cache)                            │
- │ • Evaluates line-rate .spkg pre-filters (Modbus Guard, HTTP/2 Rapid Reset)       │
- │ • Latency: 88 ns (Native) / 350 ns (Lua)                                         │
- └──────────────────────────────────────┬───────────────────────────────────────────┘
-                                        │
-                            Verdict == KERNEL_DROP?
-                             ├── YES ──► [IN-KERNEL eBPF DROP < 0.84 µs]
-                             │           └── Terminate pipeline immediately!
-                             └── NO (PASS)
-                                        │
-                                        ▼
- ┌──────────────────────────────────────────────────────────────────────────────────┐
- │ STAGE 2: SENSORY PROTOCOL DISSECTOR (Built-in Plugins)                           │
- │ • 30 Factory Plugins (Modbus, S7, DNP3, DICOM, JA4, MAVLink)                    │
- │ • Normalizes wire bytes into structured 16D/32D/64D feature tensors              │
- └──────────────────────────────────────┬───────────────────────────────────────────┘
-                                        │
-                                        ▼
- ┌──────────────────────────────────────────────────────────────────────────────────┐
- │ STAGE 3: SUBSYSTEM & SILICON MODEL CHAIN (libxinfer.so / NPU / GPU)              │
- │ • Owned by 26 Subsystems (03_ndr, 18_cps_sec, 13_ddos)                           │
- │ • Evaluates ONNX models (INT8/FP16) on Intel NPU or TensorRT GPU                 │
- │ • Cascade Short-Circuit: Model 1 runs first; if anomalous -> abort Model 2       │
- │ • Computes Microsecond Residual Decomposition (MRD XAI in < 80 ns)               │
- └──────────────────────────────────────┬───────────────────────────────────────────┘
-                                        │
-                                        ▼
- ┌──────────────────────────────────────────────────────────────────────────────────┐
- │ STAGE 4: CROSS-MODAL SENSOR FUSION (ThreatCorrelator)                            │
- │ • Correlates cyber SCADA packets against physical thermal / optical sensors      │
- │ • Detects Stuxnet-style HMI blinding: if Cyber = NORMAL but Thermal > 120°C      │
- │ • VERDICT: Commands eBPF drop + trips physical hardware GPIO safety relay!       │
- └──────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["PACKET / SENSOR FRAME ARRIVES (AF_XDP / RTSP)"]
+    S2["STAGE 1: SPKG REFLEX GATE (CPU Registers / L1 Cache) • • Evaluates line-rate .spkg pre-filters (Modbus Guard, HTTP/2 Rapid Reset) • • Lat..."]
+    S3["STAGE 2: SENSORY PROTOCOL DISSECTOR (Built-in Plugins) • • 30 Factory Plugins (Modbus, S7, DNP3, DICOM, JA4, MAVLink) • • Normalizes wire..."]
+    S4["STAGE 3: SUBSYSTEM & SILICON MODEL CHAIN (libxinfer.so / NPU / GPU) • • Owned by 26 Subsystems (03_ndr, 18_cps_sec, 13_ddos) • • Evaluate..."]
+    S5["STAGE 4: CROSS-MODAL SENSOR FUSION (ThreatCorrelator) • • Correlates cyber SCADA packets against physical thermal / optical sensors • • D..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

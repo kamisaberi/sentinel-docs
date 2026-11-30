@@ -8,26 +8,19 @@ In distributed cyber-physical environments, adversaries automate multi-site atta
 
 ## 1. The Collective Immunity Cycle
 
-```text
- [ SITE 1: Electrical Substation Alpha ]
-  • Adversary executes zero-day Modbus register injection.
-  • In-kernel eBPF filter enforces drop in < 0.84 µs.
-  • Emits ThreatIoC to Sentinel-Nexus over gRPC.
-                     │
-                     ▼ gRPC Transit (~14 ms)
- ┌─────────────────────────────────────────────────────────────┐
- │ SENTINEL-NEXUS COLLECTIVE DEFENSE BUS                       │
- │  - Deduplicates IoC against active rule cache               │
- │  - Applies Originator Loop Suppression (Skips Substation A) │
- │  - Dispatches FleetDefenseRule to 4,999 streaming channels  │
- └───────────────────┬─────────────────────────────────────────┘
-                     │ Parallel Fanout (~18 ms)
-                     ▼
- [ SITES 2 THROUGH 5,000: Water Plants, Hospitals, Substations ]
-  • KernelDropInjector writes Attacker IP directly to BPF map.
-  • Attacker is neutralized fleet-wide before probing Site 2.
- ---------------------------------------------------------------
- TOTAL FLEET PROPAGATION: ~32 ms (Guaranteed < 50 ms SLA Bound)
+```mermaid
+flowchart TD
+    S1["[ SITE 1: Electrical Substation Alpha ]"]
+    S2["Adversary executes zero-day Modbus register injection."]
+    S3["In-kernel eBPF filter enforces drop in ＜ 0.84 µs."]
+    S4["Emits ThreatIoC to Sentinel-Nexus over gRPC."]
+    S5["gRPC Transit (~14 ms)"]
+    S6["SENTINEL-NEXUS COLLECTIVE DEFENSE BUS • Deduplicates IoC against active rule cache • Applies Originator Loop Suppression (Skips Substatio..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

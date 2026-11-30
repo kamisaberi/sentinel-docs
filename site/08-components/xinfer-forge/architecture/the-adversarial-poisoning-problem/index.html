@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7045,7 +7045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8073,31 +8073,22 @@
 <div class="arithmatex">\[\theta_t = \theta_{t-1} - \eta \nabla_\theta \mathcal{L}\left(\mathcal{D}_{\text{ambient}} \cup \{\tilde{x}_t\}\right)\]</div>
 <p>Where <span class="arithmatex">\(\tilde{x}_t\)</span> represents a perturbed vector introduced by the adversary at time step <span class="arithmatex">\(t\)</span>:</p>
 <div class="arithmatex">\[\tilde{x}_t = x_{\text{benign}} + \epsilon_t \cdot (x_{\text{attack}} - x_{\text{benign}}), \quad \epsilon_t \ll 1\]</div>
-<div class="highlight"><pre><span></span><code> ADVERSARIAL DRIFT MANIFOLD:
- Baseline Normal (t=0) ──► Perturbation (t=1) ──► Perturbation (t=2) ──► Exploit Accepted (t=N)
-        [ 0.10 ]                 [ 0.25 ]               [ 0.50 ]               [ ATTACK NORMALIZED ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["ADVERSARIAL DRIFT MANIFOLD:"]
+    S2["Baseline Normal (t=0) Perturbation (t=1) Perturbation (t=2) Exploit Accepted (t=N)"]
+    S3["[ 0.10 ] [ 0.25 ] [ 0.50 ] [ ATTACK NORMALIZED ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <p>Over <span class="arithmatex">\(N\)</span> retraining cycles, the decision boundary shifts until the full exploit <span class="arithmatex">\(x_{\text{attack}}\)</span> no longer triggers an anomaly threshold.</p>
 <hr />
 <h2 id="2-the-solution-strict-logical-conjunction-gate">2. The Solution: Strict Logical Conjunction Gate</h2>
 <p><code>xinfer-forge</code> prevents data poisoning through its <strong>immutable golden attack safety gate</strong>:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Candidate Model Parameters: θ*                              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Evaluated against Golden Attacks (configs/safety/)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Zero-Tolerance Safety Verification Invariant:               │
- │                 S(θ*) = ⋀_{i=1}^{M} [ Loss(a_i; θ*) &gt; τ ]   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ S(θ*) == 1 (100% Pass)                        ▼ S(θ*) == 0 (Any Miss)
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Candidate Approved          │         │ POISONING ATTEMPT DETECTED  │
- │ Compile &amp; Stage to Fleet    │         │ Immediate Deletion of θ*    │
- └─────────────────────────────┘         └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Candidate Model Parameters: θ* • Evaluated against Golden Attacks (configs/safety/)"]
+    S2["Zero-Tolerance Safety Verification Invariant: • S(θ*) = ⋀_{i=1}^{M} [ Loss(a_i; θ*) ＞ τ ] • S(θ*) == 1 (100% Pass) S(θ*) == 0 (Any Miss)"]
+    S3["Candidate Approved / POISONING ATTEMPT DETECTED • Compile &amp; Stage to Fleet / Immediate Deletion of θ*"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <p>Even if an attacker injects subtle perturbations into the ambient training batches, the safety gate enforces that the model must maintain detection of historical exploits. If candidate weights exhibit performance regression on any historical attack, the model is rejected.</p>
 
 

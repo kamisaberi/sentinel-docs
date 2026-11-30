@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3523,7 +3523,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4017,7 +4017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4044,7 +4044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8096,23 +8096,14 @@
 <p><code>sentinel-lab</code> eliminates copies through <strong>Direct Pointer Casting via <code>std::span</code></strong>.</p>
 <hr />
 <h2 id="1-zero-copy-ingestion-flow">1. Zero-Copy Ingestion Flow</h2>
-<div class="highlight"><pre><span></span><code> [ Linux Raw Socket Ingress Buffer: packet_buffer ]
-                     │
-                     ▼ Direct In-Place Memory Map
- ┌─────────────────────────────────────────────────────────────┐
- │ const auto* slab = reinterpret_cast&lt;const SlabHeader*&gt;(buf) │
- └───────────────────┬─────────────────────────────────────────┘
-                     │ (Validate magic == 0x534C4142)
-                     ▼ Pointer Offset (+24 Bytes)
- ┌─────────────────────────────────────────────────────────────┐
- │ const float* raw_tensor = reinterpret_cast&lt;const float*&gt;(   │
- │                                   buf + sizeof(SlabHeader)) │
- │ std::span&lt;const float&gt; tensor_view(raw_tensor, slab-&gt;dim)   │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Passed Directly to AI Silicon
- [ Hardware Memory Pointer: No intermediate allocations ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Linux Raw Socket Ingress Buffer: packet_buffer ]"]
+    S2["Direct In-Place Memory Map"]
+    S3["const auto* slab = reinterpret_cast＜ const SlabHeader*＞ (buf) • (Validate magic == 0x534C4142) • Pointer Offset (+24 Bytes)"]
+    S4["const float* raw_tensor = reinterpret_cast＜ const float*＞ ( • buf + sizeof(SlabHeader)) • std::span＜ const float＞ tensor_view(raw_tensor,..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-in-engine-implementation-srcenginepacket_consumercpp">2. In-Engine Implementation (<code>src/engine/packet_consumer.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sentinel_lab/slab_protocol.hpp&gt;</span>
@@ -8213,13 +8204,13 @@
         
         
           
-          <a href="../../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

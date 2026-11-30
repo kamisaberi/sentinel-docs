@@ -2,28 +2,17 @@
 
 AF_XDP coordinates memory handoffs between the kernel driver and user space using **four lock-free circular ring buffers**:
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                               USER SPACE                                    │
- └──────────────────────┬──────────────────────────────▲───────────────────────┘
-                        │                              │
-         (1) FILL RING: │               (2) RX RING:   │
-         Passes empty   │               Delivers full  │
-         UMEM chunk     │               packet frames  │
-         addresses to   │               to user space  │
-         the driver     ▼                              │
- ┌─────────────────────────────────────────────────────┴───────────────────────┐
- │                            KERNEL DRIVER SPACE                              │
- └──────────────────────┬──────────────────────────────▲───────────────────────┘
-                        │                              │
-         (3) TX RING:   │         (4) COMPLETION RING: │
-         Submits packet │             Signals sent     │
-         addresses for  │             packets can be   │
-         hardware       │             reused in user   │
-         transmission   ▼             space            │
- ┌─────────────────────────────────────────────────────┴───────────────────────┐
- │                            NIC HARDWARE ASIC                                │
- └─────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    USER["USER SPACE (blackbox::XskSocket & UmemPool)"]
+    KERNEL["KERNEL DRIVER SPACE (AF_XDP Zero-Copy Driver Hook)"]
+    NIC["NIC HARDWARE ASIC (DMA Engine)"]
+
+    USER -->|"1. FILL RING: Empty UMEM chunk addresses"| KERNEL
+    KERNEL -->|"2. RX RING: Full received packet descriptors"| USER
+    USER -->|"3. TX RING: Egress frame descriptors"| KERNEL
+    KERNEL -->|"4. COMPLETION RING: Transmitted chunks ready for reuse"| USER
+    KERNEL <-->|"Direct Hardware DMA Descriptor Sync"| NIC
 ```
 
 ---

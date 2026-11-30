@@ -24,24 +24,12 @@ Most cybersecurity testbeds rely on synthetic mock generators that assemble supe
 
 ## 2. Ingress Replay Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Authentic PCAP Archive (/opt/sentinel-matrix/shared/pcaps/) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Binary Frame Stream
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ pcap_streamer.py (sentinel-traffic Container - 10.240.0.50)  │
- │  - Rewrites Destination IP to Target Node (e.g. 10.240.0.101)│
- │  - Recalculates IPv4 and TCP Checksums on-the-fly           │
- │  - Enforces Timestamp Rate Pacing                           │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Live Wire Transmission (matrix_net)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Target Appliance: sentinel-node-01 (In-Kernel XDP Filter)   │
- │  - Evaluates live packet bytes                              │
- │  - Drops exploit in driver ring in < 0.84 µs                │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Authentic PCAP Archive (/opt/sentinel-matrix/shared/pcaps/) • Binary Frame Stream"]
+    S2["pcap_streamer.py (sentinel-traffic Container - 10.240.0.50) • Rewrites Destination IP to Target Node (e.g. 10.240.0.101) • Recalculates I..."]
+    S3["Target Appliance: sentinel-node-01 (In-Kernel XDP Filter) • Evaluates live packet bytes • Drops exploit in driver ring in ＜ 0.84 µs"]
+    S1 --> S2
+    S2 --> S3
 ```
 

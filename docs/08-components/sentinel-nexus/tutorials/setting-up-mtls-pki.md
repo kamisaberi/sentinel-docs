@@ -6,18 +6,11 @@ Every edge appliance authenticates to `sentinel-nexus` using **Mutual TLS 1.3**.
 
 ## 1. Public Key Infrastructure (PKI) Layout
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Nexus Root Certificate Authority (ca.crt & ca.key)          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Signs Server Cert                             ▼ Signs Client Certs
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Nexus Hub Certificate       │         │ Edge Appliance Certificates │
- │ (server.crt & server.key)   │         │ (appliance.crt / key)       │
- │ SAN: DNS:nexus.internal     │         │ CN: edge-substation-alpha   │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Nexus Root Certificate Authority (ca.crt & ca.key) • Signs Server Cert Signs Client Certs"]
+    S2["Nexus Hub Certificate / Edge Appliance Certificates • (server.crt & server.key) / (appliance.crt / key) • SAN: DNS:nexus.internal / CN: e..."]
+    S1 --> S2
 ```
 
 ---

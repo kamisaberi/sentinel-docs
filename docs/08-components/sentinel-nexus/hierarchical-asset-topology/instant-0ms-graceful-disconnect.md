@@ -8,22 +8,13 @@ When an edge appliance shuts down normally (via `systemctl stop sentinel`, syste
 
 ## 1. RPC Deregistration Flow
 
-```text
- Edge Appliance (SIGINT Intercepted)                   Sentinel-Nexus Hub
-       │                                                         │
-       │ DeregisterAppliance(appliance_uuid, GRACEFUL_SHUTDOWN)  │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │                                            ┌────────────┴────────────┐
-       │                                            │ 1. Mark node OFFLINE    │
-       │                                            │ 2. Suppress SOC alerts  │
-       │                                            │ 3. Close gRPC stream    │
-       │                                            └────────────┬────────────┘
-       │                                                         │
-       │ 200 OK Response (Deregistration Acknowledged)           │
-       │◄────────────────────────────────────────────────────────┤
-       │
- [ Process Exits Cleanly ]
+```mermaid
+flowchart TD
+    S1["Edge Appliance (SIGINT Intercepted) Sentinel-Nexus Hub"]
+    S2["[ Process Exits Cleanly ]"]
+    S3["DeregisterAppliance(appliance_uuid, GRACEFUL_SHUTDOWN) • 1. Mark node OFFLINE • 2. Suppress SOC alerts • 3. Close gRPC stream • 200 OK Re..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

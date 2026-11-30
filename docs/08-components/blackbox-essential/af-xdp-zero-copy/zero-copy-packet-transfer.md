@@ -8,19 +8,17 @@ With **AF_XDP Zero-Copy Mode (`XDP_ZEROCOPY`)**, the NIC hardware DMA controller
 
 ## 1. Copy Mode vs. Zero-Copy Mode
 
-```text
-STANDARD AF_XDP (Copy Mode):
-[ NIC DMA ] ──► [ Driver Memory Page ] ──(memcpy)──► [ User Space UMEM Chunk ]
-                                                           │
-                                                           ▼ CPU Overhead
+```mermaid
+flowchart TD
+    subgraph COPY["Standard AF_XDP (Copy Mode — High CPU Overhead)"]
+        DMA1["NIC DMA"] --> DRV["Driver Memory Page"]
+        DRV -->|"Kernel memcpy() Overhead"| UMEM1["User-Space UMEM Chunk"]
+    end
 
---------------------------------------------------------------------------------
-
-NATIVE AF_XDP ZERO-COPY (XDP_ZEROCOPY):
-[ NIC DMA ] ═════════════════════════════════════════► [ User Space UMEM Chunk ]
-                                                           │
-                                                           ▼ Direct Pointer Hand-off
-                                                   [ xinfer::Tensor Input View ]
+    subgraph ZC["Native AF_XDP Zero-Copy (XDP_ZEROCOPY — 0 Bytes Copied)"]
+        DMA2["NIC Hardware DMA"] ==>|"Direct DMA Deposit"| UMEM2["User-Space UMEM Chunk"]
+        UMEM2 ==>|"Zero-Copy Pointer Aliasing"| TENSOR["xinfer::Tensor Input View (FP32 / INT8)"]
+    end
 ```
 
 ---

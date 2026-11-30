@@ -8,23 +8,11 @@ The European Union **NIS 2 Directive (Directive (EU) 2022/2555)** establishes st
 
 ## 1. Traceability to Article 21 Risk-Management Measures
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ NIS 2 Directive: Article 21 Technical Alignment             │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ Art 21(2)(b)  │       │ Art 21(2)(c)  │       │ Art 21(2)(d)  │
- │ Incident      │       │ Business      │       │ Supply Chain  │
- │ Handling      │       │ Continuity    │       │ Security      │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         ▼                       ▼                       ▼
- Sub-Microsecond Edge    Zero-SKB Allocation     TPM 2.0 Hardware
- Mitigation (< 0.84 µs)  resists volumetric      Root verifies boot
- Traps zero-day threats. network floods.         firmware integrity.
+```mermaid
+flowchart TD
+    S1["NIS 2 Directive: Article 21 Technical Alignment"]
+    S2["Art 21(2)(b) / Art 21(2)(c) / Art 21(2)(d) • Incident / Business / Supply Chain • Handling / Continuity / Security • Sub-Microsecond Edge..."]
+    S1 --> S2
 ```
 
 ---

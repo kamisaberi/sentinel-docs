@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1907,7 +1907,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8117,32 +8117,14 @@
 <p><code>blackbox-sentinel</code> is designed as a modular, low-overhead appliance daemon (<code>sentinel</code>) that coordinates 26 native security subsystems and 30 industrial protocol dissectors without monolithic lock contention or inter-service IPC serialization.</p>
 <hr />
 <h2 id="1-high-level-subsystem-layout">1. High-Level Subsystem Layout</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐
- │                      ApplianceCore Orchestrator                             │
- │   - Signal Handlers (SIGINT/SIGTERM 0ms Disconnect)                         │
- │   - ConfigManager (/etc/sentinel/sentinel.yaml Parser)                      │
- │   - LicenseManager (TPM 2.0 PCR-Sealed Entitlements)                        │
- └──────────────────────────────────────┬──────────────────────────────────────┘
-                                        │
-        ┌───────────────────────────────┼───────────────────────────────┐
-        ▼                               ▼                               ▼
- ┌──────────────────────────┐    ┌──────────────────────────┐    ┌──────────────────────────┐
- │ Enterprise IT &amp; Web Sec  │    │ Host, Workload &amp; Binary  │    │ Cyber-Physical OT &amp; Foren│
- │ • 01 SIEM Core           │    │ • 06 EDR Process Tree    │    │ • 17 IoT (DICOM/HL7)     │
- │ • 02 UEBA Analytics      │    │ • 07 EPP/NGAV Entropy    │    │ • 18 CPS SCADA Validator │
- │ • 03 NDR TLS Fingerprint │    │ • 09 CWPP Syscall BPF    │    │ • 21 Side-Channel Power  │
- │ • 04 IDS/IPS Engine      │    │ • 16 CDR Macro Stripper  │    │ • 22 DFIR PCAP Carver    │
- │ • 05 WAF / 10 BAD / 11 RASP│  │ • 20 FSE Firmware Check  │    │ • 26 DDP Deception Decoys│
- └──────────────────────────┘    └──────────────────────────┘    └──────────────────────────┘
-        │                               │                               │
-        └───────────────────────────────┼───────────────────────────────┘
-                                        │ Non-blocking In-Memory Event Bus
-                                        ▼
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                     Foundational Shared Runtimes                            │
- │  [Tier 2 libblackbox.so: eBPF/XDP Drop]  [Tier 1 libxinfer.so: Zero-Copy AI]│
- └─────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["ApplianceCore Orchestrator • Signal Handlers (SIGINT/SIGTERM 0ms Disconnect) • ConfigManager (/etc/sentinel/sentinel.yaml Parser) • Licen..."]
+    S2["Enterprise IT &amp; Web Sec / Host, Workload &amp; Binary / Cyber-Physical OT &amp; Foren • • 01 SIEM Core / • 06 EDR Process Tree / • 17 IoT (DICOM/..."]
+    S3["Non-blocking In-Memory Event Bus"]
+    S4["Foundational Shared Runtimes • [Tier 2 libblackbox.so: eBPF/XDP Drop] [Tier 1 libxinfer.so: Zero-Copy AI]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-decoupled-subsystem-lifecycle-isubsystem">2. Decoupled Subsystem Lifecycle (<code>ISubsystem</code>)</h2>
 <p>Every subsystem implements a standardized C++20 interface enforcing strict isolation:</p>
@@ -8223,7 +8205,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8233,7 +8215,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

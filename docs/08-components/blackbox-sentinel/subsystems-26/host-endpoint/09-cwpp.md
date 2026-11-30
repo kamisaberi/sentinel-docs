@@ -6,22 +6,11 @@
 
 ## 1. Container Breakout Vectors Blocked
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Container Isolation Boundary (cgroups & namespaces)         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ unshare() /   │       │ mount() Host  │       │ release_agent │
- │ setns() Escape│       │ Root Filesyst │       │ cgroup Escape │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         └───────────────────────┼───────────────────────┘
-                                 │ Intercepted at sys_enter
-                                 ▼
-   [ eBPF Returns -EPERM to Syscall & Alerts Host Controller ]
+```mermaid
+flowchart TD
+    S1["Container Isolation Boundary (cgroups & namespaces)"]
+    S2["unshare() / / mount() Host / release_agent • setns() Escape / Root Filesyst / cgroup Escape • Intercepted at sys_enter • [ eBPF Returns -..."]
+    S1 --> S2
 ```
 
 ---

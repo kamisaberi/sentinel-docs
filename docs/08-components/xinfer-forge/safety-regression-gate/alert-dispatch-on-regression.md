@@ -6,23 +6,17 @@ A failure at the safety gate is treated as a suspected **Adversarial Data Poison
 
 ## 1. Incident Escalation Sequence
 
-```text
- [ Purge Circuit Fired in xinfer-forge ]
-                    │
-                    ▼ Dispatches HTTP POST /api/v1/alerts/poisoning
- ┌─────────────────────────────────────────────────────────────┐
- │ Sentinel-Nexus Fleet Command (Port 50051 / 9443)            │
- └──────────────────┬──────────────────────────────────────────┘
-                    │
-        ┌───────────┴───────────┐
-        ▼                       ▼
- ┌──────────────┐        ┌──────────────┐
- │ Web Console  │        │ SIEM Forward │
- │ Red Banner   │        │ (CEF / LEEF) │
- └──────────────┘        └──────┬───────┘
-                                │
-                                ▼
- [ Enterprise Security Operations Center (CISO Escalation) ]
+```mermaid
+flowchart TD
+    S1["[ Purge Circuit Fired in xinfer-forge ]"]
+    S2["Dispatches HTTP POST /api/v1/alerts/poisoning"]
+    S3["Sentinel-Nexus Fleet Command (Port 50051 / 9443)"]
+    S4["Web Console / SIEM Forward • Red Banner / (CEF / LEEF)"]
+    S5["[ Enterprise Security Operations Center (CISO Escalation) ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

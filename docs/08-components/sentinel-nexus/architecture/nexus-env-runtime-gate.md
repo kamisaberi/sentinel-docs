@@ -8,19 +8,11 @@ In operational technology (OT) and defense environments, live command-and-contro
 
 ## 1. Operating Mode Comparison
 
-```text
-                                 ┌─────────────────────────────┐
-                                 │   NEXUS_ENV Runtime Gate    │
-                                 └──────────────┬──────────────┘
-                                                │
-         ┌──────────────────────────────────────┴──────────────────────────────────────┐
-         ▼ MODE: "production" (Default)                                                 ▼ MODE: "simulation"
- ┌─────────────────────────────────────────────┐                               ┌─────────────────────────────────────────────┐
- │ • Attack Simulation Endpoints: DISABLED     │                               │ • Attack Simulation Endpoints: ENABLED      │
- │ • Triggering /api/v1/range/attack -> 403   │                               │ • Red-Team Simulation Buttons Rendered      │
- │ • DOM UI: Strips All Red-Team Attack Buttons│                               │ • Target: sentinel-matrix Subnet (10.240.0) │
- │ • Frame 4: Displays In-Kernel SLA Audits    │                               │ • Range Orchestrator (scenario_engine.py)  │
- └─────────────────────────────────────────────┘                               └─────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["NEXUS_ENV Runtime Gate • MODE: 'production' (Default) MODE: 'simulation'"]
+    S2["Attack Simulation Endpoints: DISABLED / • Attack Simulation Endpoints: ENABLED • • Triggering /api/v1/range/attack -＞ 403 / • Red-Team Si..."]
+    S1 --> S2
 ```
 
 ---

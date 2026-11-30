@@ -8,18 +8,23 @@ This document details the empirical packet mitigation latency of `blackbox-essen
 
 Under sustained line-rate traffic on an Intel E810 25GbE adapter:
 
-```text
-IN-KERNEL PACKET MITIGATION LATENCY (Cumulative Distribution):
-
-Latency (µs)
- 1.0 µs ──┐
-          │                                                    p99.9: 0.91 µs
- 0.8 µs ──┼─────────────────────────────────────── p99: 0.84 µs ───┐
-          │                        p95: 0.81 µs ───┘
- 0.6 µs ──┼─────── p50: 0.72 µs ───┘
-          │
- 0.0 µs ──┴───────┴───────────────┴───────────────┴───────────────┴────► Percentile
-                 p50             p90             p95             p99
+```mermaid
+flowchart TD
+    S1["IN-KERNEL PACKET MITIGATION LATENCY (Cumulative Distribution):"]
+    S2["Latency (µs)"]
+    S3["1.0 µs"]
+    S4["0.8 µs p99: 0.84 µs"]
+    S5["0.6 µs p50: 0.72 µs"]
+    S6["0.0 µs Percentile"]
+    S7["p50 p90 p95 p99"]
+    S8["p99.9: 0.91 µs • p95: 0.81 µs"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ### Percentile Breakdown Table

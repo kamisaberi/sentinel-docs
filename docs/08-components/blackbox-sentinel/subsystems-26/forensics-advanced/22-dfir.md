@@ -6,25 +6,17 @@
 
 ## 1. Trigger-on-Drop Carving Architecture
 
-```text
- Ingress Packets ──► [ Circular RAM Ring Buffer (256 MB Static Pool) ]
-                                      │
-                                      ▼
-                        Continuously holds last 30 seconds of raw wire traffic
-                                      │
-                                      ▼ eBPF Trigger: XDP_DROP Executed
- ┌─────────────────────────────────────────────────────────────┐
- │ 22_dfir Carve Routine (Non-Blocking Disk Flush)             │
- │   - Flushes T-10 seconds to T+5 seconds packet window       │
- │   - Encapsulates into standard libpcap format               │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ SHA-256 Digest Calculation
- ┌─────────────────────────────────────────────────────────────┐
- │ Cryptographic Evidence Packaging                            │
- │   - File: /var/log/sentinel/forensics/incident_<id>.pcap    │
- │   - Signed with Hardware TPM 2.0 AIK Private Key            │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Circular RAM Ring Buffer (256 MB Static Pool)"]
+    S2["Continuously holds last 30 seconds of raw wire traffic"]
+    S3["eBPF Trigger: XDP_DROP Executed"]
+    S4["22_dfir Carve Routine (Non-Blocking Disk Flush) • Flushes T-10 seconds to T+5 seconds packet window • Encapsulates into standard libpcap ..."]
+    S5["Cryptographic Evidence Packaging • File: /var/log/sentinel/forensics/incident_＜ id＞ .pcap • Signed with Hardware TPM 2.0 AIK Private Key"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

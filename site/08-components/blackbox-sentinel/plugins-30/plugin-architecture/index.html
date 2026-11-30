@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2871,7 +2871,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2990,7 +2990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3082,7 +3082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3174,7 +3174,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3266,7 +3266,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3358,7 +3358,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3450,7 +3450,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3477,7 +3477,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4109,7 +4109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4136,7 +4136,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4876,7 +4876,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4903,7 +4903,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5751,7 +5751,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5778,7 +5778,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6637,7 +6637,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6664,7 +6664,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7296,7 +7296,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7323,7 +7323,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8198,30 +8198,14 @@
 <p>The 30 industrial and enterprise protocol dissectors in <code>blackbox-sentinel</code> are implemented as modular, dynamically loaded shared objects (<code>libsentinel_plugin_*.so</code>). They parse protocol Application Protocol Data Units (APDUs), extract semantic metrics, and identify command anomalies at wire speed.</p>
 <hr />
 <h2 id="1-dissector-execution-sequence">1. Dissector Execution Sequence</h2>
-<div class="highlight"><pre><span></span><code> [ Ingress L4 Packet Payload (TCP Stream or UDP Datagram) ]
-                           │
-                           ▼ std::span&lt;const uint8_t&gt; (Zero-Copy)
- ┌─────────────────────────────────────────────────────────────┐
- │ Protocol Dissector Plugin (e.g. libsentinel_plugin_modbus.so│
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Magic Bytes / Port Verification                         │
- │ 2. In-Place Header Unpacking (#pragma pack structs)         │
- │ 3. Command &amp; Function Code Legality Check                   │
- │ 4. Address Range &amp; Setpoint Boundary Evaluation             │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ DissectionResult (Passed by Value)
- ┌─────────────────────────────────────────────────────────────┐
- │ Struct DissectionResult                                     │
- │  • is_protocol_match : true                                 │
- │  • is_anomaly_detected: true (e.g. Illegal PLC Write)       │
- │  • rule_id            : 1801                                │
- │  • extracted_features : std::span&lt;const float, 16&gt;          │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ Anomaly Confirmed
- [ In-Kernel eBPF Drop Gate Triggered in &lt; 0.84 µs ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ingress L4 Packet Payload (TCP Stream or UDP Datagram) ]"]
+    S2["std::span＜ const uint8_t＞ (Zero-Copy)"]
+    S3["Protocol Dissector Plugin (e.g. libsentinel_plugin_modbus.so • 1. Magic Bytes / Port Verification • 2. In-Place Header Unpacking (#pragma..."]
+    S4["Struct DissectionResult • • is_protocol_match : true • • is_anomaly_detected: true (e.g. Illegal PLC Write) • • rule_id : 1801 • • extrac..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-the-c20-pure-virtual-abi-contract-idissectorpluginhpp">2. The C++20 Pure Virtual ABI Contract (<code>IDissectorPlugin.hpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#pragma once</span>
@@ -8315,7 +8299,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8325,7 +8309,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

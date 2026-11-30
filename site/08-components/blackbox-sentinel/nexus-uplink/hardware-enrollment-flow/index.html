@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2177,7 +2177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2817,7 +2817,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2936,7 +2936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3028,7 +3028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3120,7 +3120,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3212,7 +3212,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3304,7 +3304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3423,7 +3423,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4082,7 +4082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4849,7 +4849,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5724,7 +5724,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6491,7 +6491,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6610,7 +6610,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7269,7 +7269,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8144,33 +8144,10 @@
 <p>When an edge appliance connects to <code>sentinel-nexus</code>, it undergoes a cryptographic enrollment handshake rooted in its physical TPM 2.0 silicon.</p>
 <hr />
 <h2 id="1-handshake-protocol-sequence">1. Handshake Protocol Sequence</h2>
-<div class="highlight"><pre><span></span><code>Edge Appliance (NexusUplink)                         Fleet Command (Nexus Hub)
-       │                                                         │
-       │ 1. InitiateEnrollmentRequest(appliance_uuid)            │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │ 2. InitiateEnrollmentResponse(challenge_nonce_32b)      │
-       │◄────────────────────────────────────────────────────────┤
-       │                                                         │
- ┌─────┴────────────────────────────────┐                        │
- │ - Invokes HardwareIdentity::instance()│                        │
- │ - Generates TPM Quote over PCR 0 &amp; 4 │                        │
- │ - Hardware signs nonce using AIK     │                        │
- └─────┬────────────────────────────────┘                        │
-       │                                                         │
-       │ 3. CompleteEnrollmentRequest(TPM_Quote + Public AIK)    │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │                                            ┌────────────┴────────────┐
-       │                                            │ Validates:              │
-       │                                            │ • TPM Quote signature   │
-       │                                            │ • Golden PCR 0 baseline │
-       │                                            │ • Nonce match           │
-       │                                            └────────────┬────────────┘
-       │                                                         │
-       │ 4. EnrollmentSuccess(ApplianceJWTToken, Lease=24h)      │
-       │◄────────────────────────────────────────────────────────┤
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Edge Appliance (NexusUplink) Fleet Command (Nexus Hub)"]
+    S2["1. InitiateEnrollmentRequest(appliance_uuid) • 2. InitiateEnrollmentResponse(challenge_nonce_32b) • Invokes HardwareIdentity::instance() ..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-protobuf-specification-sentinel_nexusproto">2. Protobuf Specification (<code>sentinel_nexus.proto</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="k">syntax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"proto3"</span><span class="p">;</span>

@@ -8,21 +8,17 @@ To eliminate operational risk, `blackbox-sentinel` supports **`STAGE_SHADOW_MODE
 
 ## 1. SPAN Port / Network TAP Topology
 
-```text
- [ Industrial Ethernet Switch ]
-        │
-        ├── Port 1: Engineering Workstation ──► [ PLC / Field Device ]
-        │
-        └── Port 8 (SPAN / Mirror Port): Copies 100% of packets
-               │
-               ▼ Passive Ingress (No Inline Risk)
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Appliance (STAGE_SHADOW_MODE)             │
- │  - Protocol Dissectors decode Modbus / S7 / DNP3            │
- │  - AI Autoencoder scores anomalies in RAM                   │
- │  - Zero Inline Disruption: XDP Filter returns XDP_PASS ONLY │
- │  - Emits XAI Feature Attributions & Compliance Scorecard    │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Industrial Ethernet Switch ]"]
+    S2["PLC / Field Device"]
+    S3["Port 8 (SPAN / Mirror Port): Copies 100% of packets"]
+    S4["Passive Ingress (No Inline Risk)"]
+    S5["Blackbox-Sentinel Appliance (STAGE_SHADOW_MODE) • Protocol Dissectors decode Modbus / S7 / DNP3 • AI Autoencoder scores anomalies in RAM ..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

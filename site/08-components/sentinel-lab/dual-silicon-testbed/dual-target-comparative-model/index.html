@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3307,7 +3307,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3990,7 +3990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4017,7 +4017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4757,7 +4757,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8069,28 +8069,12 @@
 <p><code>sentinel-lab</code> eliminates benchmarking bias through <strong>1-to-1 Stream Parity</strong>.</p>
 <hr />
 <h2 id="1-experimental-parity-architecture">1. Experimental Parity Architecture</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ REPRODUCIBLE TRAFFIC SOURCE: 10GbE SLAB STREAM (N=1)        │
- │  - Replays 50,000 packets of CIC-IDS-2017 PortScan          │
- │  - Transmitted over physical fiber to both targets          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Target Silicon A                              ▼ Target Silicon B
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Intel Core Ultra 7 165H     │         │ NVIDIA Jetson AGX Orin      │
- │  - Intel Level Zero Driver  │         │  - CUDA 12.2 Driver         │
- │  - OpenVINO 2024.1 Runtime  │         │  - TensorRT 10.0 Runtime    │
- │  - Backend: ov::Tensor wrap │         │  - Backend: cudaStream_t    │
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │                                       │
-                ▼ Identical Metrics Evaluated           ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Fast-Path Latency (Nanosecond TSC Cycles: p50 to p99.9)  │
- │ 2. Classification Accuracy, Precision, Recall, and F1       │
- │ 3. Physical Power Dissipation (Joules per Classification)   │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["REPRODUCIBLE TRAFFIC SOURCE: 10GbE SLAB STREAM (N=1) • Replays 50,000 packets of CIC-IDS-2017 PortScan • Transmitted over physical fiber ..."]
+    S2["Intel Core Ultra 7 165H / NVIDIA Jetson AGX Orin • Intel Level Zero Driver / CUDA 12.2 Driver • OpenVINO 2024.1 Runtime / TensorRT 10.0 R..."]
+    S3["1. Fast-Path Latency (Nanosecond TSC Cycles: p50 to p99.9) • 2. Classification Accuracy, Precision, Recall, and F1 • 3. Physical Power Di..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-controlled-invariants">2. Controlled Invariants</h2>
 <ol>

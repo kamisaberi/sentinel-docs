@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3124,7 +3124,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3243,7 +3243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3335,7 +3335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3427,7 +3427,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3519,7 +3519,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3611,7 +3611,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3730,7 +3730,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4389,7 +4389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5156,7 +5156,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6031,7 +6031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6798,7 +6798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6917,7 +6917,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7576,7 +7576,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8473,26 +8473,14 @@
 <p><code>13_ddos</code> defends edge appliances from line-rate volumetric floods (SYN, UDP, ICMP, and amplification reflection attacks) by generating cryptographic <strong>eBPF SYN Cookies</strong> directly within the driver ring, maintaining wire availability without allocating TCP socket structures in host RAM.</p>
 <hr />
 <h2 id="1-in-kernel-ebpf-syn-cookie-generation">1. In-Kernel eBPF SYN Cookie Generation</h2>
-<div class="highlight"><pre><span></span><code> [ Inbound TCP SYN Packet Flood (14.88 Mpps) ]
-                     │
-                     ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ xdp_filter.o (Subsystem 13 Hook)                            │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Evaluates SynFlood Threshold
- ┌─────────────────────────────────────────────────────────────┐
- │ bpf_tcp_gen_syncookie(ctx, ...)                             │
- │   - Generates 32-bit Cryptographic ISN using SHA-256        │
- │   - ISN encodes MSS, timestamp, and client secret           │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Reflects SYN-ACK directly out the same interface
- ┌─────────────────────────────────────────────────────────────┐
- │ Action: XDP_TX (Bypasses Host Linux Network Stack Entirely) │
- │  - Zero socket memory allocated in kernel RAM               │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Inbound TCP SYN Packet Flood (14.88 Mpps) ]"]
+    S2["xdp_filter.o (Subsystem 13 Hook) • Evaluates SynFlood Threshold"]
+    S3["bpf_tcp_gen_syncookie(ctx, ...) • Generates 32-bit Cryptographic ISN using SHA-256 • ISN encodes MSS, timestamp, and client secret • Refl..."]
+    S4["Action: XDP_TX (Bypasses Host Linux Network Stack Entirely) • Zero socket memory allocated in kernel RAM"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-high-frequency-rate-limiting-via-token-buckets">2. High-Frequency Rate Limiting via Token Buckets</h2>
 <p><code>13_ddos</code> maintains an in-kernel per-IP token bucket map:</p>

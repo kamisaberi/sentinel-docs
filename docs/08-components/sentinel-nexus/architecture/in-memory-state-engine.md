@@ -10,15 +10,13 @@ In fleet orchestration, state reads (telemetry lookups, web dashboard requests, 
 
 `NodeRegistry` uses **Reader-Writer Locks** (`std::shared_mutex`):
 
-```text
- Concurrent Read Requests (Web UI, SSE Stream, Rule Fanout)
-        │                   │                   │
-        ▼ shared_lock       ▼ shared_lock       ▼ shared_lock
- ┌─────────────────────────────────────────────────────────────┐
- │ NodeRegistry::nodes_ (std::unordered_map<UUID, NodeState>)  │
- └──────────────────────────────▲──────────────────────────────┘
-                                │ unique_lock (Exclusive Access)
-                  Node Heartbeat Mutation / Register
+```mermaid
+flowchart TD
+    S1["Concurrent Read Requests (Web UI, SSE Stream, Rule Fanout)"]
+    S2["shared_lock shared_lock shared_lock"]
+    S3["NodeRegistry::nodes_ (std::unordered_map＜ UUID, NodeState＞ ) • unique_lock (Exclusive Access) • Node Heartbeat Mutation / Register"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

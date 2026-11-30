@@ -8,30 +8,17 @@
 
 The library is decoupled into four isolated architectural layers:
 
-```text
-+─────────────────────────────────────────────────────────────────────────────+
-|               Layer 4: C++20 Control Plane & Orchestrator                   |
-|    - blackbox::XdpManager             - blackbox::HardwareIdentity          |
-|    - blackbox::ModelConfig            - Ephemeral TTL Eviction Scanner      |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                    ┌──────────────────┴──────────────────┐
-                    ▼                                     ▼
-+───────────────────────────────────────+ +───────────────────────────────────+
-| Layer 3: Lock-Free Concurrency Core   | | Layer 2: Silicon Root of Trust    |
-| - SPMC EventRingBuffer (1.25M EPS)    | | - Physical TPM 2.0 PCR Quotes     |
-| - Cache-Aligned Atomic Head/Tail      | | - VMware vTPM Attestation         |
-| - Non-Blocking Driver Enqueue         | | - Motherboard DMI SHA-256 Binding |
-+───────────────────────────────────────+ +───────────────────────────────────+
-                    │                                     │
-                    └──────────────────┬──────────────────┘
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-|               Layer 1: In-Kernel Fast-Path Filter (xdp_filter.o)            |
-|    - Driver-Space XDP Hook            - BPF Map: blocked_ip_map             |
-|    - Nanosecond In-Kernel Drop Gate   - Per-CPU Packet/Byte Telemetry Maps  |
-+─────────────────────────────────────────────────────────────────────────────+
+```mermaid
+flowchart TD
+    L4["Layer 4: C++20 Control Plane & Orchestrator<br/>(blackbox::XdpManager • HardwareIdentity • ModelConfig • Ephemeral TTL Scanner)"]
+    L3["Layer 3: Lock-Free Concurrency Core<br/>(SPMC EventRingBuffer • Cache-Aligned Atomic Head/Tail • Non-Blocking Enqueue)"]
+    L2["Layer 2: Silicon Root of Trust<br/>(Physical TPM 2.0 PCR Quotes • VMware vTPM • Motherboard DMI SHA-256)"]
+    L1["Layer 1: In-Kernel Fast-Path Filter (xdp_filter.o)<br/>(Driver-Space XDP Hook • blocked_ip_map • Sub-0.84 µs Drop Gate)"]
+
+    L4 --> L3
+    L4 --> L2
+    L3 --> L1
+    L2 --> L1
 ```
 
 ---
@@ -40,30 +27,13 @@ The library is decoupled into four isolated architectural layers:
 
 The lifecycle of `libblackbox.so` transitions through five formal states to guarantee that network driver rings are never left in an unhandled condition:
 
-```text
- ┌─────────────────┐
- │   UNINITIALIZED │
- └────────┬────────┘
-          │ configure(XdpConfig)
-          ▼
- ┌─────────────────┐
- │   CONFIGURED    │
- └────────┬────────┘
-          │ attach() -> Validates BTF, loads xdp_filter.o, binds driver ring
-          ▼
- ┌─────────────────┐
- │     ARMED       │◄─────────────────────────────┐
- └────────┬────────┘                              │
-          │ block_ip() / Traffic Ingress          │ Passive filtering (XDP_PASS)
-          ▼                                       │
- ┌─────────────────┐                              │
- │  ACTIVE_DROP    │──────────────────────────────┘
- └────────┬────────┘
-          │ detach() / Process Termination (SIGTERM / RAII)
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │
- └─────────────────┘
+```mermaid
+flowchart TD
+    U["UNINITIALIZED<br/>(0 Kernel Hooks • 0 Pinned Maps)"] -->|"configure(XdpConfig)"| C["CONFIGURED<br/>(Interface & MTU Bounds Verified)"]
+    C -->|"attach() -> BTF & xdp_filter.o Loaded"| A["ARMED<br/>(Default Action: XDP_PASS)"]
+    A -->|"block_ip() / Hostile Traffic Hit"| D["ACTIVE_DROP<br/>(Sub-0.84 µs Driver XDP_DROP)"]
+    D -->|"Passive Filtering / TTL Expiry"| A
+    D -->|"detach() / SIGTERM / RAII"| T["TERMINATED<br/>(XDP Unhooked & Rings Drained)"]
 ```
 
 ### State Transitions & Safety Invariants

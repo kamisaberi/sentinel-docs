@@ -6,26 +6,15 @@ The HART-IP dissector monitors process automation networks, chemical refineries,
 
 ## 1. Frame Structure & Dissection
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ HART-IP Header (Version 1, Message Type, Message ID, Status)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ HART Token-Passing Protocol Data Unit (PDU)                 │
- │  [ Delimiter: 1B ] [ Address: 5B ] [ Command: 1B ]          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Operational Polling                           ▼ Calibration Overwrite
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Command 01: Read Primary Var│         │ Command 42: Perform Reset   │
- │ Command 03: Read All Vars   │         │ Command 45: Trim DAC Zero   │
- └─────────────────────────────┘         └──────────────┬──────────────┘
-                                                        │
-                                                        ▼
-                            [ Malicious Sensor Desensitization Blocked ]
+```mermaid
+flowchart TD
+    S1["HART-IP Header (Version 1, Message Type, Message ID, Status)"]
+    S2["HART Token-Passing Protocol Data Unit (PDU) • [ Delimiter: 1B ] [ Address: 5B ] [ Command: 1B ] • Operational Polling Calibration Overwrite"]
+    S3["Command 01: Read Primary Var / Command 42: Perform Reset • Command 03: Read All Vars / Command 45: Trim DAC Zero"]
+    S4["[ Malicious Sensor Desensitization Blocked ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---
@@ -48,29 +37,17 @@ The Mitsubishi MELSEC dissector inspects communications targeting **Mitsubishi E
 
 ## 1. MC Protocol Frame Inspection
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ MC Protocol 3E Subheader (0x5000: Request / 0xD000: Response)│
- │ [ Network No: 1B ] [ PC No: 1B ] [ Module I/O: 2B ]         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Command & Subcommand Parsing                                │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Batch Read (0x0401)   ▼ Batch Write (0x1401)  ▼ Remote CPU Control
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Inspect D/M  │        │ Word Write:  │        │ Command 0x1001│
- │ Device Read  │        │ Target: D1000│        │ Remote STOP  │
- │ (Passive)    │        │ (Tampering)  │        │ (CRITICAL)   │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Threat Trapped
-                                            ▼
-           [ Attacker IP Dropped in Kernel Space in < 0.84 µs ]
+```mermaid
+flowchart TD
+    S1["MC Protocol 3E Subheader (0x5000: Request / 0xD000: Response) • [ Network No: 1B ] [ PC No: 1B ] [ Module I/O: 2B ]"]
+    S2["Command & Subcommand Parsing • Batch Read (0x0401) Batch Write (0x1401) Remote CPU Control"]
+    S3["Inspect D/M / Word Write: / Command 0x1001 • Device Read / Target: D1000 / Remote STOP • (Passive) / (Tampering) / (CRITICAL)"]
+    S4["[ Attacker IP Dropped in Kernel Space in ＜ 0.84 µs ]"]
+    S5["Threat Trapped"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---
@@ -94,28 +71,17 @@ The Omron FINS (Factory Interface Network Service) dissector inspects communicat
 
 ## 1. FINS Packet Topology & Dissection
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ FINS Header (ICF, RSV, GCT, Destination & Source Nodes)     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Command Code: [ Main Code: 1B ] [ Sub Code: 1B ]            │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Memory Read (01 01)   ▼ Memory Write (01 02)  ▼ Control Commands
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Area: DM/CIO │        │ Overwrites   │        │ 04 01: Forced│
- │ Register Read│        │ Holding Bits │        │ Set/Reset    │
- │ (Authorized) │        │ (Inspected)  │        │ 04 02: Clear │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Violation Logged
-                                            ▼
-               [ Forced State Overrides Purged at Wire Speed ]
+```mermaid
+flowchart TD
+    S1["FINS Header (ICF, RSV, GCT, Destination & Source Nodes)"]
+    S2["Command Code: [ Main Code: 1B ] [ Sub Code: 1B ] • Memory Read (01 01) Memory Write (01 02) Control Commands"]
+    S3["Area: DM/CIO / Overwrites / 04 01: Forced • Register Read / Holding Bits / Set/Reset • (Authorized) / (Inspected) / 04 02: Clear"]
+    S4["[ Forced State Overrides Purged at Wire Speed ]"]
+    S5["Violation Logged"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

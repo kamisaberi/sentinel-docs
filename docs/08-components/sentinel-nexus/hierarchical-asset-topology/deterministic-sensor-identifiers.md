@@ -10,20 +10,31 @@ Industrial automation networks often feature unmanaged legacy devices lacking ho
 
 $$\text{SensorID} = \text{Protocol} \parallel \text{"-"} \parallel \text{IPv4} \parallel \text{"-"} \parallel \text{Port} \parallel \text{"-"} \parallel \text{UnitAddress}$$
 
-```text
- Modbus TCP Example:
-  • Protocol: "modbus"
-  • Ingress IP: "10.240.0.101"
-  • Port: "502"
-  • Unit ID: "u1"
-  ──► Resulting Sensor ID: "modbus-10.240.0.101-502-u1"
-
- Siemens S7Comm Example:
-  • Protocol: "s7"
-  • Ingress IP: "10.240.0.102"
-  • Port: "102"
-  • Rack/Slot: "r0-s2"
-  ──► Resulting Sensor ID: "s7-10.240.0.102-102-r0-s2"
+```mermaid
+flowchart TD
+    S1["Modbus TCP Example:"]
+    S2["Protocol: 'modbus'"]
+    S3["Ingress IP: '10.240.0.101'"]
+    S4["Port: '502'"]
+    S5["Unit ID: 'u1'"]
+    S6["Resulting Sensor ID: 'modbus-10.240.0.101-502-u1'"]
+    S7["Siemens S7Comm Example:"]
+    S8["Protocol: 's7'"]
+    S9["Ingress IP: '10.240.0.102'"]
+    S10["Port: '102'"]
+    S11["Rack/Slot: 'r0-s2'"]
+    S12["Resulting Sensor ID: 's7-10.240.0.102-102-r0-s2'"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
+    S11 --> S12
 ```
 
 ---

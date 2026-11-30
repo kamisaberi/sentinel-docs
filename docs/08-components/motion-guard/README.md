@@ -20,36 +20,13 @@ Industrial articulated robots, collaborative workcells (cobots), autonomous mobi
 
 `motion-guard` is the robotics and motion safety vertical for the **Aryorithm Sentinel Ecosystem**. Designed to comply with **ISO 13849-1 Performance Level e (PL-e)** and **ISO/TS 15066**, it combines a **zero-allocation C++20 Tier-1 deterministic protocol dissector** with **formal Nagumo Control Barrier Functions (CBFs)** and **three multi-bus ingress adapters**:
 
-```text
- ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
- │                              MULTI-BUS PHYSICAL INGRESS ARCHITECTURE                                    │
- ├──────────────────────────────────────────┬─────────────────────────────┬───────────────────────────────┤
- │ BUS A: Non-IP Layer-2 Ethernet           │ BUS B: Fieldbus CAN-FD      │ BUS C: Direct Memory Ring     │
- │ • AF_PACKET (SOCK_RAW, ETH_P_ALL)        │ • SocketCAN (AF_CAN) /      │ • POSIX /dev/shm Shared Ring  │
- │ • Raw IEEE 802.3 MAC Frames              │   Portable AF_UNIX Bridge   │ • Zero-Copy Host Tensors      │
- │ • EtherCAT Servo Protocol (0x88A4)       │ • CAN-FD / CANopen CiA 402  │ • AMR Obstacle & Brake (MOT1) │
- └──────────────────────────────────────────┴──────────────┬──────────────┴───────────────────────────────┘
-                                                           │
-                                                           ▼
- ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗
- ║ TIER 1: motion_guard_dissector_plugin.so (< 120 ns Deterministic Safety Gate)                          ║
- ║                                                                                                        ║
- ║ • EtherCAT L2 Interlock   : Validates PDU lengths, WKC counters, and clamps joint accel (≤ 15.0 m/s²)  ║
- ║ • CAN-FD Actuator Guard   : Filters arbitration IDs (0x100–0x5FF); clamps steering angle (≤ 35.0°)     ║
- ║ • ShmRing Collision Gate  : Enforces safe obstacle margins (≥ 0.50 m) and brake temperatures (≤ 320°C) ║
- ║ • Nagumo Invariant Engine : Enforces formal velocity barrier h_v(x) = v_max - |v| ≥ 0                  ║
- ║ • MotionAirGap Tripwire   : Sub-15 ns lock-free atomic physical actuator latch                         ║
- ╚═════════════════════════════════════════════════════════┬══════════════════════════════════════════════╝
-                                                           │
-                   ┌───────────────────────────────────────┴───────────────────────────────────────┐
-                   │ PASS (with normalized risk score)                                             │ KERNEL_DROP / E-STOP
-                   ▼                                                                               ▼
- ┌───────────────────────────────────────────────────┐                           ┌─────────────────────────────────┐
- │ TIER 2: xinfer::Engine (INT8 / FP32 ONNX Models)  │                           │ HARDWARE ACTUATOR AIR-GAP LATCH │
- │ • vibration_spectral_ae.onnx (Bearing Resonance)  │                           │ Sub-15 ns Immediate E-Stop      │
- │ • lidar_spatial_detector.onnx (Spatial Clearance) │                           │ Prevents Physical Runaway       │
- │ • OpenVINO / TensorRT NPU Execution               │                           └─────────────────────────────────┘
- └───────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["MULTI-BUS PHYSICAL INGRESS ARCHITECTURE • BUS A: Non-IP Layer-2 Ethernet BUS B: Fieldbus CAN-FD BUS C: Direct Memory Ring • • AF_PACKET (..."]
+    S2["TIER 1: motion_guard_dissector_plugin.so (＜ 120 ns Deterministic Safety Gate) • • EtherCAT L2 Interlock : Validates PDU lengths, WKC coun..."]
+    S3["TIER 2: xinfer::Engine (INT8 / FP32 ONNX Models) / HARDWARE ACTUATOR AIR-GAP LATCH • • vibration_spectral_ae.onnx (Bearing Resonance) / S..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

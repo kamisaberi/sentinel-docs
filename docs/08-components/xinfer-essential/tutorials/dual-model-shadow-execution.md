@@ -8,15 +8,15 @@ This tutorial demonstrates how to run a primary production model and a secondary
 
 ## 1. Dual-Model Architecture
 
-```text
-[ Ingress Network Telemetry ]
-              │
-              ├───► [ Primary Engine (v1) ] ──► Fast-Path Mitigation (<12 µs)
-              │
-              └───► [ Asynchronous Shadow Queue ]
-                            │
-                            ▼
-                    [ Shadow Engine (v2) ] ──► Metric Divergence Logging (0 ms Impact)
+```mermaid
+flowchart TD
+    S1["[ Ingress Network Telemetry ]"]
+    S2["Primary Engine (v1)"]
+    S3["Asynchronous Shadow Queue"]
+    S4["Shadow Engine (v2)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

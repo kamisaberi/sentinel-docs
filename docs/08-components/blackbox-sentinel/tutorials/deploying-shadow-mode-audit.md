@@ -6,22 +6,11 @@ This tutorial demonstrates how to deploy `blackbox-sentinel` in a completely pas
 
 ## 1. Network Topology: Passive Mirroring
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Industrial Managed Switch (e.g. Hirschmann / Cisco IE3400)  │
- ├─────────────────────────────────────────────────────────────┤
- │ Port 1: SCADA HMI Host      ──► Port 2: Siemens S7-1500 PLC │
- │ Port 8 (SPAN / Mirror Port) : Copies 100% of Port 1 & 2 Rx/Tx│
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Patch Cable
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Appliance (Interface: eth1)               │
- │  - Deployment Stage: STAGE_SHADOW_MODE                      │
- │  - Evaluates traffic through all 26 subsystems in RAM       │
- │  - eBPF Filter returns XDP_PASS ONLY (Zero Packet Drops)    │
- │  - Real-Time Web Console active on eth0 (Port 8443 HTTPS)   │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Industrial Managed Switch (e.g. Hirschmann / Cisco IE3400) • Port 1: SCADA HMI Host Port 2: Siemens S7-1500 PLC • Port 8 (SPAN / Mirror P..."]
+    S2["Blackbox-Sentinel Appliance (Interface: eth1) • Deployment Stage: STAGE_SHADOW_MODE • Evaluates traffic through all 26 subsystems in RAM ..."]
+    S1 --> S2
 ```
 
 ---

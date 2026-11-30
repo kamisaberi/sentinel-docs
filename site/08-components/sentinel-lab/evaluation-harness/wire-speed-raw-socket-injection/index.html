@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3361,7 +3361,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4071,7 +4071,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4098,7 +4098,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4865,7 +4865,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5740,7 +5740,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6507,7 +6507,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6626,7 +6626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7285,7 +7285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8149,21 +8149,14 @@
 <p>To evaluate driver-level mitigation realistically, <code>sentinel-lab</code> transmits SLAB binary frames over native Linux raw packet sockets (<strong><code>AF_PACKET</code> / <code>SOCK_RAW</code></strong>), sustaining transmission rates exceeding <strong><span class="arithmatex">\(60{,}000\text{ packets/second}\)</span></strong> from user space.</p>
 <hr />
 <h2 id="1-raw-socket-transmission-architecture">1. Raw Socket Transmission Architecture</h2>
-<div class="highlight"><pre><span></span><code> [ Python Dataset Ingestion Loop (socket_injector.py) ]
-                          │
-                          ▼ struct.pack(SLAB_HEADER + FLOAT_TENSOR)
- ┌─────────────────────────────────────────────────────────────┐
- │ Raw Packet Socket: socket(AF_PACKET, SOCK_RAW)              │
- │  - Bypasses TCP/UDP protocol layers                         │
- │  - Transmits raw Ethernet frames directly to NIC driver ring │
- └────────────────────────┬────────────────────────────────────┘
-                          │
-                          ▼ Direct Device Injection (eth0 / lo)
- ┌─────────────────────────────────────────────────────────────┐
- │ Linux Kernel Ingress: Native XDP Hook (xdp_filter.o)        │
- │  - Packets evaluated by driver before socket allocations    │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Python Dataset Ingestion Loop (socket_injector.py) ]"]
+    S2["struct.pack(SLAB_HEADER + FLOAT_TENSOR)"]
+    S3["Raw Packet Socket: socket(AF_PACKET, SOCK_RAW) • Bypasses TCP/UDP protocol layers • Transmits raw Ethernet frames directly to NIC driver ..."]
+    S4["Linux Kernel Ingress: Native XDP Hook (xdp_filter.o) • Packets evaluated by driver before socket allocations"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-raw-socket-blaster-implementation-harnesssocket_injectorpy">2. Raw Socket Blaster Implementation (<code>harness/socket_injector.py</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">socket</span>
@@ -8269,13 +8262,13 @@
         
         
           
-          <a href="../../getting-started/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../getting-started/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

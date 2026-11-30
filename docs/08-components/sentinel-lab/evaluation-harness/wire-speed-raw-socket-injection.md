@@ -6,21 +6,15 @@ To evaluate driver-level mitigation realistically, `sentinel-lab` transmits SLAB
 
 ## 1. Raw Socket Transmission Architecture
 
-```text
- [ Python Dataset Ingestion Loop (socket_injector.py) ]
-                          │
-                          ▼ struct.pack(SLAB_HEADER + FLOAT_TENSOR)
- ┌─────────────────────────────────────────────────────────────┐
- │ Raw Packet Socket: socket(AF_PACKET, SOCK_RAW)              │
- │  - Bypasses TCP/UDP protocol layers                         │
- │  - Transmits raw Ethernet frames directly to NIC driver ring │
- └────────────────────────┬────────────────────────────────────┘
-                          │
-                          ▼ Direct Device Injection (eth0 / lo)
- ┌─────────────────────────────────────────────────────────────┐
- │ Linux Kernel Ingress: Native XDP Hook (xdp_filter.o)        │
- │  - Packets evaluated by driver before socket allocations    │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Python Dataset Ingestion Loop (socket_injector.py) ]"]
+    S2["struct.pack(SLAB_HEADER + FLOAT_TENSOR)"]
+    S3["Raw Packet Socket: socket(AF_PACKET, SOCK_RAW) • Bypasses TCP/UDP protocol layers • Transmits raw Ethernet frames directly to NIC driver ..."]
+    S4["Linux Kernel Ingress: Native XDP Hook (xdp_filter.o) • Packets evaluated by driver before socket allocations"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

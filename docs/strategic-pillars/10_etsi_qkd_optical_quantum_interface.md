@@ -23,21 +23,15 @@ Pillar 10 bridges physical quantum physics directly into the Blackbox Sentinel n
 ## 3. Mathematical & Kernel Implementation
 The QKD hardware interface connects to physical QKD key management systems (KMS) over dedicated optical service links. Keys are generated via the BB84 or Decoy-State protocol:
 
-```text
-Alice (Substation Alpha)                              Bob (Substation Beta)
-       |                                                      |
-       |  Quantum Optical Fiber: Single-Photon Polarizations  |
-       |----------------------------------------------------->|
-       |                                                      |
-       |  Public Discussion: Basis Reconciliation & Sifting   |
-       |<---------------------------------------------------->|
-       |                                                      |
-       |  Error Correction & Privacy Amplification           |
-       |<---------------------------------------------------->|
-       v                                                      v
-[Physical Key Generated]                              [Physical Key Generated]
-       |                                                      |
-       +-----> Ingested by net-guard via ETSI GS QKD 014 <----+
+```mermaid
+flowchart TD
+    S1["Alice (Substation Alpha) Bob (Substation Beta)"]
+    S2["[Physical Key Generated] [Physical Key Generated]"]
+    S3["+-----＞ Ingested by net-guard via ETSI GS QKD 014 ＜ ----+"]
+    S4["Quantum Optical Fiber: Single-Photon Polarizations • Public Discussion: Basis Reconciliation & Sifting • ＜ ------------------------------..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 The protocol continuously tracks the Quantum Bit Error Rate (QBER):

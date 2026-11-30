@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3059,7 +3059,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3178,7 +3178,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3270,7 +3270,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3362,7 +3362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3454,7 +3454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3546,7 +3546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3638,7 +3638,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4297,7 +4297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5064,7 +5064,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5939,7 +5939,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6733,7 +6733,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6825,7 +6825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7484,7 +7484,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8400,12 +8400,16 @@
 <p>When an account authenticates from Location <span class="arithmatex">\(A\)</span> at time <span class="arithmatex">\(t_1\)</span>, and subsequently from Location <span class="arithmatex">\(B\)</span> at time <span class="arithmatex">\(t_2\)</span>, <code>14_ato</code> calculates the minimum travel velocity using the Haversine great-circle distance formula:</p>
 <div class="arithmatex">\[d = 2R \cdot \arcsin\left(\sqrt{\sin^2\left(\frac{\Delta \phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta \lambda}{2}\right)}\right)\]</div>
 <div class="arithmatex">\[\text{Velocity} = \frac{d(A, B)}{t_2 - t_1}\]</div>
-<div class="highlight"><pre><span></span><code> 12:00:00 UTC: Login from Berlin, Germany (52.5200° N, 13.4050° E)
- 12:15:00 UTC: Login from Tokyo, Japan   (35.6762° N, 139.6503° E)
- Distance    : 8,918 km
- Elapsed Time: 15 Minutes (0.25 Hours)
- Calculated Velocity: 35,672 km/h  ──► IMPOSSIBLE TRAVEL CONFIRMED!
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["12:00:00 UTC: Login from Berlin, Germany (52.5200° N, 13.4050° E)"]
+    S2["12:15:00 UTC: Login from Tokyo, Japan (35.6762° N, 139.6503° E)"]
+    S3["Distance : 8,918 km"]
+    S4["Elapsed Time: 15 Minutes (0.25 Hours)"]
+    S5["Calculated Velocity: 35,672 km/h IMPOSSIBLE TRAVEL CONFIRMED!"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-action-trigger">2. Action Trigger</h2>
 <p>If calculated velocity exceeds <span class="arithmatex">\(900\,\text{km/h}\)</span> (commercial jet speed), <code>14_ato</code>:

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1626,7 +1626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2066,7 +2066,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2093,7 +2093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2779,7 +2779,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2898,7 +2898,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2990,7 +2990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3082,7 +3082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3174,7 +3174,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3266,7 +3266,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3358,7 +3358,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3385,7 +3385,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4017,7 +4017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4044,7 +4044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8096,24 +8096,12 @@
 <hr />
 <h2 id="1-concurrency-model-1-producer-to-n-consumers">1. Concurrency Model: 1 Producer <span class="arithmatex">\(\to\)</span> N Consumers</h2>
 <p>In edge appliances, network frames are ingested sequentially by a single core servicing the NIC driver's interrupt queue (or an AF_XDP polling thread). However, threat scoring using neural networks (<code>xinfer-essential</code>) requires parallel processing across multiple CPU/NPU cores:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Single Producer: Network Driver Ingress Thread (Core 0)      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ try_enqueue() (Wait-Free, No Mutex)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │       blackbox::EventRingBuffer (Fixed 65,536 Slots)        │
- │  - Monotonic 64-bit Sequence Counters (write_idx, read_idx) │
- │  - Power-of-Two Bitmask Wrap: (idx &amp; (CAPACITY - 1))        │
- │  - 64-Byte Cache-Line Isolated Heads and Tails              │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │ try_dequeue() (CAS Loop)     │ try_dequeue() (CAS Loop)
-                ▼                              ▼
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ Inference Worker (Core 1)   │ │ Inference Worker (Core N)   │
- │ xinfer::InferenceEngine     │ │ xinfer::InferenceEngine     │
- └─────────────────────────────┘ └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Single Producer: Network Driver Ingress Thread (Core 0) • try_enqueue() (Wait-Free, No Mutex)"]
+    S2["blackbox::EventRingBuffer (Fixed 65,536 Slots) • Monotonic 64-bit Sequence Counters (write_idx, read_idx) • Power-of-Two Bitmask Wrap: (i..."]
+    S3["Inference Worker (Core 1) / Inference Worker (Core N) • xinfer::InferenceEngine / xinfer::InferenceEngine"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-invariants-for-125m-eps-throughput">2. Invariants for 1.25M+ EPS Throughput</h2>
 <ol>

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5391,7 +5391,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5418,7 +5418,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5527,7 +5527,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6491,7 +6491,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6610,7 +6610,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7269,7 +7269,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8144,26 +8144,12 @@
 <p><code>sentinel-stack</code> operates as a non-interactive, topological meta-installer designed to provision the entire Aryorithm 6-tier runtime ecosystem on bare-metal systems, virtual appliances, or edge gateways.</p>
 <hr />
 <h2 id="1-meta-builder-architectural-pipeline">1. Meta-Builder Architectural Pipeline</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ sudo ./install.sh (Master Orchestrator Entrypoint)          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Linear Sequential Phase Dispatch
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Phase 0:     │        │ Phase 1:     │        │ Phase 2:     │
- │ System Probe │───────►│ Dependencies │───────►│ Repositories │
- │ (00_check)   │        │ (01_deps)    │        │ (02_clone)   │
- └──────────────┘        └──────────────┘        └──────────────┘
-                                                        │
-        ┌───────────────────────────────────────────────┘
-        ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Phase 3:     │        │ Phase 4:     │        │ Phase 5:     │
- │ Topological  │───────►│ Systemd Units│───────►│ Smoke Tests  │
- │ DAG Build    │        │ (04_systemd) │        │ (05_verify)  │
- └──────────────┘        └──────────────┘        └──────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["sudo ./install.sh (Master Orchestrator Entrypoint) • Linear Sequential Phase Dispatch"]
+    S2["Phase 0: / Phase 1: / Phase 2: • System Probe Dependencies Repositories • (00_check) / (01_deps) / (02_clone)"]
+    S3["Phase 3: / Phase 4: / Phase 5: • Topological Systemd Units Smoke Tests • DAG Build / (04_systemd) / (05_verify)"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-decoupled-modular-scripts">2. Decoupled Modular Scripts</h2>
 <p>Rather than maintaining a monolithic, fragile thousand-line shell script, <code>sentinel-stack</code> partitions installation logic into modular, independently runnable phase scripts within <code>scripts/</code>:</p>

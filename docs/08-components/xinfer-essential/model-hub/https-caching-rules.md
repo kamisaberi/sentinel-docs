@@ -8,17 +8,11 @@ When connected to a central command plane (such as `sentinel-nexus`), `xinfer::M
 
 `ModelHub` uses standard conditional HTTP headers to minimize edge network bandwidth and cellular telemetry costs:
 
-```text
-Edge Appliance (xInfer)                              Fleet Server (Nexus Hub)
-       │                                                         │
-       │ GET /api/v1/models/network_threat_v2.onnx               │
-       │ If-None-Match: "e9a2c31e847b2c9"                        │
-       │ If-Modified-Since: Tue, 04 Oct 2026 12:00:00 GMT        │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │◄────────────────────────────────────────────────────────┤
-       │ 304 Not Modified (Payload: 0 bytes)                     │
-       │ (Cached local model remains active)                     │
+```mermaid
+flowchart TD
+    S1["Edge Appliance (xInfer) Fleet Server (Nexus Hub)"]
+    S2["GET /api/v1/models/network_threat_v2.onnx • If-None-Match: 'e9a2c31e847b2c9' • If-Modified-Since: Tue, 04 Oct 2026 12:00:00 GMT • 304 Not..."]
+    S1 --> S2
 ```
 
 If an upstream update is staged:

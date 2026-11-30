@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1140,7 +1140,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2050,7 +2050,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2763,7 +2763,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2882,7 +2882,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2974,7 +2974,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3066,7 +3066,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3158,7 +3158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3250,7 +3250,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3342,7 +3342,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4001,7 +4001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4768,7 +4768,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5643,7 +5643,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6437,7 +6437,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6529,7 +6529,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8091,23 +8091,19 @@
 <hr />
 <h2 id="1-umem-memory-topology">1. UMEM Memory Topology</h2>
 <p>A UMEM is allocated as a contiguous memory block in user-space RAM, divided into fixed-size regions called <strong>chunks</strong> (typically 2048 or 4096 bytes, matching standard page or jumbo frame boundaries):</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐
- │                     blackbox::UmemArea (Host RAM)                           │
- │   - Size: 128 MB (32,768 Chunks x 4096 Bytes)                               │
- │   - Aligned to 4096-Byte Page Boundaries (posix_memalign / mmap)            │
- └─────────────────────────────────────────────────────────────────────────────┘
-      │ Chunk 0          │ Chunk 1          │ Chunk 2          │ Chunk 32767
-      ▼ (4096 Bytes)     ▼ (4096 Bytes)     ▼ (4096 Bytes)     ▼ (4096 Bytes)
- ┌──────────────────┬──────────────────┬──────────────────┬─────── ... ────────┐
- │ Packet Header    │ Packet Header    │ Packet Header    │ Packet Header      │
- │ &amp; Frame Payload  │ &amp; Frame Payload  │ &amp; Frame Payload  │ &amp; Frame Payload    │
- └──────────────────┴──────────────────┴──────────────────┴────────────────────┘
-      ▲                  ▲                  ▲                  ▲
-      │ Direct DMA Write │ Direct DMA Write │ Direct DMA Write │ Direct DMA Write
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │              Network Interface Card (NIC) Hardware DMA Controller           │
- └─────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    subgraph UMEM["blackbox::UmemArea (Host RAM • 128 MB • 32,768 Chunks x 4096 Bytes • Page-Aligned)"]
+        C0["Chunk 0 (4096 B)&lt;br/&gt;Packet Header &amp; Frame Payload"]
+        C1["Chunk 1 (4096 B)&lt;br/&gt;Packet Header &amp; Frame Payload"]
+        C2["Chunk 2 (4096 B)&lt;br/&gt;Packet Header &amp; Frame Payload"]
+        CN["Chunk 32767 (4096 B)&lt;br/&gt;Packet Header &amp; Frame Payload"]
+    end
+
+    DMA["Network Interface Card (NIC) Hardware DMA Controller"]
+    DMA --&gt;|"Direct Zero-Copy DMA Write"| C0
+    DMA --&gt;|"Direct Zero-Copy DMA Write"| C1
+    DMA --&gt;|"Direct Zero-Copy DMA Write"| C2
+    DMA --&gt;|"Direct Zero-Copy DMA Write"| CN</code></pre>
 <hr />
 <h2 id="2-chunk-addressing-aligned-vs-unaligned-mode">2. Chunk Addressing: Aligned vs. Unaligned Mode</h2>
 <p><code>blackbox-essential</code> supports both UMEM addressing modes:</p>

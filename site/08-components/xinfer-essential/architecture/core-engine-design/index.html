@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6277,7 +6277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6304,7 +6304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7189,7 +7189,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7216,7 +7216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8120,30 +8120,16 @@
 <hr />
 <h2 id="1-engine-state-machine">1. Engine State Machine</h2>
 <p>The runtime transitions through explicit lifecycle states to ensure thread safety, complete buffer allocation, and secure weight validation before any forward pass can occur.</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────┐
- │  UNINITIALIZED  │
- └────────┬────────┘
-          │ configure(EngineConfig)
-          ▼
- ┌─────────────────┐
- │   CONFIGURED    │
- └────────┬────────┘
-          │ initialize() -&gt; Load plugin, verify SHA-256, pin memory
-          ▼
- ┌─────────────────┐
- │      READY      │◄─────────────────────────────┐
- └────────┬────────┘                              │
-          │ forward() / forward_async()           │ Inference complete
-          ▼                                       │
- ┌─────────────────┐                              │
- │   EXECUTING     │──────────────────────────────┘
- └────────┬────────┘
-          │ shutdown() / Error caught
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │
- └─────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["UNINITIALIZED • configure(EngineConfig)"]
+    S2["CONFIGURED • initialize() -＞ Load plugin, verify SHA-256, pin memory"]
+    S3["READY • forward() / forward_async() Inference complete"]
+    S4["EXECUTING • shutdown() / Error caught"]
+    S5["TERMINATED"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <h3 id="state-definitions">State Definitions</h3>
 <table>
 <thead>
@@ -8184,30 +8170,16 @@
 <hr />
 <h2 id="2-decoupled-pipeline-architecture">2. Decoupled Pipeline Architecture</h2>
 <p>The engine is structured into five isolated layers:</p>
-<div class="highlight"><pre><span></span><code>+-----------------------------------------------------------------------------+
-| 1. High-Level Client API (C++20 std::span, xinfer::Tensor, Concepts)         |
-+-----------------------------------------------------------------------------+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 2. Memory Domain Arbiter (Host, Pinned, DMA-BUF, Unified Memory Mapping)    |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 3. Model Verification &amp; Artifact Cache (xinfer::ModelHub &amp; SHA-256 Engine)   |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 4. Hardware Abstraction Layer (IInferencePlugin Interface Contract)         |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 5. Target Execution Drivers (OpenVINO NPU, TensorRT CUDA, RKNN DRM IOCTL)   |
-+─────────────────────────────────────────────────────────────────────────────+
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["1. High-Level Client API (C++20 std::span, xinfer::Tensor, Concepts)"]
+    S2["2. Memory Domain Arbiter (Host, Pinned, DMA-BUF, Unified Memory Mapping)"]
+    S3["3. Model Verification &amp; Artifact Cache (xinfer::ModelHub &amp; SHA-256 Engine)"]
+    S4["4. Hardware Abstraction Layer (IInferencePlugin Interface Contract)"]
+    S5["5. Target Execution Drivers (OpenVINO NPU, TensorRT CUDA, RKNN DRM IOCTL)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="3-fast-path-forward-execution-sequence">3. Fast-Path Forward Execution Sequence</h2>
 <p>During steady-state operation (<code>READY</code> <span class="arithmatex">\(\to\)</span> <code>EXECUTING</code> <span class="arithmatex">\(\to\)</span> <code>READY</code>), dynamic memory allocations are strictly prohibited. The forward execution follows a fixed microsecond call path:</p>

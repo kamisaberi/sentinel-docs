@@ -6,31 +6,17 @@ The Modbus TCP dissector inspects industrial Modbus Application Protocol Data Un
 
 ## 1. Frame Structure & Dissection Pipeline
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ MBAP Header (Modbus Application Protocol - 7 Bytes)         │
- │  [ Transaction ID: 2B ] [ Protocol ID: 2B ] [ Length: 2B ]  │
- │  [ Unit Identifier: 1B ]                                    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Modbus PDU (Protocol Data Unit)                             │
- │  [ Function Code: 1B ] [ Data / Sub-function: N Bytes ]     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Read Operations       ▼ Diagnostic Operations ▼ Write Operations
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ FC 01: Coils │        │ FC 08: Diags │        │ FC 05: Single│
- │ FC 03: H-Regs│        │ FC 43: Encaps│        │ FC 15: M-Coil│
- │ FC 04: In-Reg│        │ (Suspicious) │        │ FC 16: M-Regs│
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Policy Violation Checked
-                                            ▼
-           [ Command Blocked & Attacker Blocked in Kernel (< 0.84 µs) ]
+```mermaid
+flowchart TD
+    S1["MBAP Header (Modbus Application Protocol - 7 Bytes) • [ Transaction ID: 2B ] [ Protocol ID: 2B ] [ Length: 2B ] • [ Unit Identifier: 1B ]"]
+    S2["Modbus PDU (Protocol Data Unit) • [ Function Code: 1B ] [ Data / Sub-function: N Bytes ] • Read Operations Diagnostic Operations Write Op..."]
+    S3["FC 01: Coils / FC 08: Diags / FC 05: Single • FC 03: H-Regs / FC 43: Encaps / FC 15: M-Coil • FC 04: In-Reg / (Suspicious) / FC 16: M-Regs"]
+    S4["[ Command Blocked & Attacker Blocked in Kernel (＜ 0.84 µs) ]"]
+    S5["Policy Violation Checked"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

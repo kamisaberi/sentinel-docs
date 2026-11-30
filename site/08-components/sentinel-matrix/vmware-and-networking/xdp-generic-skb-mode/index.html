@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4452,7 +4452,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8118,23 +8118,28 @@
 <p>However, inside containerized bridges (<code>veth</code> pairs) and nested virtual machine environments, network devices do not have hardware DMA rings. <code>sentinel-matrix</code> runs eBPF filters using <strong>Generic SKB Mode (<code>XDP_FLAGS_SKB_MODE</code>)</strong>.</p>
 <hr />
 <h2 id="1-driver-mode-vs-generic-mode-in-virtualization">1. Driver Mode vs. Generic Mode in Virtualization</h2>
-<div class="highlight"><pre><span></span><code> PHYSICAL BARE-METAL (Native Driver Mode):
- [ Physical NIC DMA ] ──► [ Driver Rx Ring ] ──► [ xdp_filter.o ] ──► XDP_DROP (&lt; 0.84 µs)
-                                                        │
-                                                        ▼ XDP_PASS
-                                              [ alloc_skb() ] ──► OS Stack
-
- -------------------------------------------------------------------------------
-
- VIRTUAL DIGITAL TWIN MESH (Generic SKB Mode):
- [ Docker veth Pair ] ──► [ alloc_skb() ] ──► [ netif_receive_skb() ]
-                                                      │
-                                                      ▼
-                                             [ xdp_filter.o ] ──► XDP_DROP (~2.5 µs)
-                                                      │
-                                                      ▼ XDP_PASS
-                                             [ Container TCP/IP Stack ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["PHYSICAL BARE-METAL (Native Driver Mode):"]
+    S2["Physical NIC DMA"]
+    S3["Driver Rx Ring"]
+    S4["xdp_filter.o"]
+    S5["XDP_PASS"]
+    S6["alloc_skb()"]
+    S7["VIRTUAL DIGITAL TWIN MESH (Generic SKB Mode):"]
+    S8["Docker veth Pair"]
+    S9["netif_receive_skb()"]
+    S10["XDP_PASS"]
+    S11["[ Container TCP/IP Stack ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11</code></pre>
 <hr />
 <h2 id="2-dynamic-mode-detection-in-node-containers">2. Dynamic Mode Detection in Node Containers</h2>
 <p>Edge node containers (<code>sentinel-node-XX</code>) automatically select Generic SKB mode when bound to container interfaces (<code>eth0</code> on <code>veth</code>):</p>
@@ -8214,13 +8219,13 @@
         
         
           
-          <a href="../../../sentinel-nexus/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../../sentinel-nexus/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

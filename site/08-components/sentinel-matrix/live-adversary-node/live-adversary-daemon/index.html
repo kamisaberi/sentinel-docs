@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4074,7 +4074,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6480,7 +6480,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8122,25 +8122,12 @@
 <p>The <code>live_adversary_daemon.py</code> script runs continuously inside <code>sentinel-adversary</code>. It cycles through automated attack phases—interleaving reconnaissance sweeps, SCADA overrides, and API bursts—to continuously test edge defenses.</p>
 <hr />
 <h2 id="1-automated-execution-loop">1. Automated Execution Loop</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 1: RECONNAISSANCE SWEEP                               │
- │  - Executes nmap -sS port discovery against all edge nodes  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Wait 10 Seconds
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 2: SCADA COIL OVERRIDE BURST                          │
- │  - Executes mbpoll FC05 write against Substation (.101:502) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Wait 15 Seconds
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 3: L7 WEB API EXPLOITATION                            │
- │  - Executes cURL SQL injection bursts against Web UI (8443) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                └──► Repeats Cycle Continuously
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["PHASE 1: RECONNAISSANCE SWEEP • Executes nmap -sS port discovery against all edge nodes • Wait 10 Seconds"]
+    S2["PHASE 2: SCADA COIL OVERRIDE BURST • Executes mbpoll FC05 write against Substation (.101:502) • Wait 15 Seconds"]
+    S3["PHASE 3: L7 WEB API EXPLOITATION • Executes cURL SQL injection bursts against Web UI (8443) • Repeats Cycle Continuously"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-daemon-source-code-live_adversary_daemonpy">2. Daemon Source Code (<code>live_adversary_daemon.py</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>

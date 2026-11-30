@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1907,7 +1907,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8119,21 +8119,10 @@
 <hr />
 <h2 id="1-zero-dynamic-allocation-on-the-fast-path">1. Zero Dynamic Allocation on the Fast Path</h2>
 <p>During steady-state packet evaluation, no subsystem is permitted to invoke <code>malloc()</code>, <code>calloc()</code>, <code>new</code>, or standard dynamic resizing operations (e.g., <code>std::vector::push_back</code> beyond capacity):</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Appliance Initialization Phase:                             │
- │  - Pre-allocates all 26 subsystem state matrices            │
- │  - Pins memory pools via mlock()                            │
- │  - Reserves ring buffer slots and scratchpads               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ TRANSITION TO ACTIVE STEADY-STATE
- ┌─────────────────────────────────────────────────────────────┐
- │ Operational Packet Mitigation Phase:                        │
- │  - Zero heap allocations                                    │
- │  - Fixed-size circular slot reuse                           │
- │  - RAII-scoped stack variables only                         │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Appliance Initialization Phase: • Pre-allocates all 26 subsystem state matrices • Pins memory pools via mlock() • Reserves ring buffer sl..."]
+    S2["Operational Packet Mitigation Phase: • Zero heap allocations • Fixed-size circular slot reuse • RAII-scoped stack variables only"]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-fixed-capacity-state-matrices">2. Fixed-Capacity State Matrices</h2>
 <p>Subsystems that track state over time (such as User and Entity Behavior Analytics, <code>02_ueba</code>, and Network Detection, <code>03_ndr</code>) maintain fixed-capacity circular maps:</p>

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3043,7 +3043,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3162,7 +3162,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3254,7 +3254,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3346,7 +3346,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3438,7 +3438,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3530,7 +3530,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3622,7 +3622,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3649,7 +3649,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4281,7 +4281,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4308,7 +4308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5048,7 +5048,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5075,7 +5075,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5923,7 +5923,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5950,7 +5950,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6717,7 +6717,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6809,7 +6809,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6836,7 +6836,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7468,7 +7468,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7495,7 +7495,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8392,28 +8392,12 @@
 <p><code>17_iot_sec</code> secures clinical healthcare networks, radiological picture archiving systems (DICOM PACS), and telemetry medical devices. It operates inline, parsing <strong>DICOM C-STORE, C-FIND, and HL7 v2/v3</strong> clinical protocol messages over the wire to detect unauthorized patient data exfiltration, ransomware encryption of radiological archives, and medical sensor manipulation.</p>
 <hr />
 <h2 id="1-dicom-medical-imaging-validation-pipeline">1. DICOM Medical Imaging Validation Pipeline</h2>
-<div class="highlight"><pre><span></span><code> [ PACS Ingress Traffic: TCP Port 104 / 11112 ]
-                        │
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Zero-Copy DICOM Upper Layer Protocol (DULP) Dissector       │
- │  - Verifies Application Entity Titles (Calling/Called AET)  │
- │  - Inspects P-DATA-TF presentation data value streams       │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-        ┌───────────────┴───────────────┐
-        ▼ C-STORE Operation             ▼ C-FIND / C-MOVE Operation
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ 16-Bit Pixel Array Audit    │ │ Bulk Record Query Audit     │
- │  - Detects Steganography    │ │  - Evaluates Query Velocity │
- │  - Flags Inverted HU Bounds │ │  - Traps Mass Exfiltration  │
- └──────────────┬──────────────┘ └──────────────┬──────────────┘
-                │                               │
-                └───────────────┬───────────────┘
-                                │ Threat Detected
-                                ▼
- [ Block Rogue Modality IP in Kernel (&lt; 0.84 µs) &amp; Sever Session ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ PACS Ingress Traffic: TCP Port 104 / 11112 ]"]
+    S2["Zero-Copy DICOM Upper Layer Protocol (DULP) Dissector • Verifies Application Entity Titles (Calling/Called AET) • Inspects P-DATA-TF pres..."]
+    S3["16-Bit Pixel Array Audit / Bulk Record Query Audit • Detects Steganography / Evaluates Query Velocity • Flags Inverted HU Bounds / Traps ..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-in-memory-hl7-clinical-parser-iotsecenginecpp">2. In-Memory HL7 Clinical Parser (<code>IotSecEngine.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string_view&gt;</span>
@@ -8497,7 +8481,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8507,7 +8491,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

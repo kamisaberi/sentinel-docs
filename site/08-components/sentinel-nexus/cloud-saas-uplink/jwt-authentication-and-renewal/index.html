@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4787,7 +4787,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8068,25 +8068,18 @@
 <p><code>SaaSConnector</code> authenticates with the cloud control plane using scoped JSON Web Tokens (JWT). It caches session state locally in <code>data/cloud_session.json</code> and implements automatic renewal upon token expiration or HTTP <code>401 Unauthorized</code> responses.</p>
 <hr />
 <h2 id="1-authentication-lifecycle-sequence">1. Authentication Lifecycle Sequence</h2>
-<div class="highlight"><pre><span></span><code> SaaSConnector Startup
-          │
-          ▼ Check data/cloud_session.json
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Does a valid cached JWT exist with &gt; 5 minutes lease?    │
- └────────┬───────────────────────────────────────────┬────────┘
-          │ YES                                       │ NO / Expired
-          ▼                                           ▼
- ┌─────────────────────────────┐             ┌─────────────────────────────┐
- │ Load active token from disk │             │ POST /api/v1/auth/login     │
- │ and proceed to fleet sync   │             │ Authenticate API key/secret │
- └─────────────────────────────┘             └──────────────┬──────────────┘
-                                                            │
-                                                            ▼ Save Session
-                                             ┌─────────────────────────────┐
-                                             │ Cache JWT &amp; expiry timestamp│
-                                             │ to data/cloud_session.json  │
-                                             └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["SaaSConnector Startup"]
+    S2["Check data/cloud_session.json"]
+    S3["1. Does a valid cached JWT exist with ＞ 5 minutes lease? • YES NO / Expired"]
+    S4["Load active token from disk / POST /api/v1/auth/login • and proceed to fleet sync / Authenticate API key/secret"]
+    S5["Save Session"]
+    S6["Cache JWT &amp; expiry timestamp • to data/cloud_session.json"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6</code></pre>
 <hr />
 <h2 id="2-in-engine-authentication-implementation-saasconnectorcpp">2. In-Engine Authentication Implementation (<code>SaaSConnector.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sentinel_nexus/SaaSConnector.hpp&gt;</span>

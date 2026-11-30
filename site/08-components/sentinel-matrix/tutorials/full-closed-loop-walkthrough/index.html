@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4398,7 +4398,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4796,7 +4796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4823,7 +4823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5671,7 +5671,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5698,7 +5698,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6465,7 +6465,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6557,7 +6557,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6584,7 +6584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7216,7 +7216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7243,7 +7243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8146,36 +8146,44 @@
 <p>This tutorial demonstrates the complete closed-loop lifecycle of the Aryorithm ecosystem inside <code>sentinel-matrix</code>. Within <strong>60 seconds</strong>, an adversary launches a novel exploit, an edge appliance mitigates the attack in kernel space, Nexus curates training data, Forge retrains weights, and the edge fleet hot-reloads the updated model without packet loss.</p>
 <hr />
 <h2 id="1-test-execution-sequence">1. Test Execution Sequence</h2>
-<div class="highlight"><pre><span></span><code> [ Step 1: Launch Grid &amp; Open Terminal TUI ]
-    $ make up &amp;&amp; make tui
-                       │
-                       ▼
- [ Step 2: Trigger Zero-Day Attack from Adversary (.99) ]
-    $ make attack-modbus
-    -&gt; In-Kernel XDP Filter drops attack on Node 01 in 0.81 µs.
-    -&gt; Threat score lies in uncertainty boundary (0.52).
-                       │
-                       ▼
- [ Step 3: Nexus Dataset Curator Packages Batch ]
-    -&gt; Ingests boundary flow into forge_dataset_*.csv.
-    -&gt; Writes to /shared/datasets/.
-                       │
-                       ▼
- [ Step 4: Forge Executes Continual Adaptation Loop ]
-    -&gt; forge_watcher.py detects batch via inotify.
-    -&gt; Trains TabularMAE across 5 epochs (MAE + InfoNCE).
-    -&gt; Passes Golden Attacks Safety Gate (100% Score: 52/52).
-    -&gt; Compiles PyTorch -&gt; network_threat_v2.onnx.
-                       │
-                       ▼
- [ Step 5: Nexus Promotes Model to Canary ]
-    -&gt; Stages model via POST /api/v1/ota/stage.
-    -&gt; Node 01 executes in-memory atomic pointer swap (&lt; 50ms).
-                       │
-                       ▼
- [ Step 6: Parity Confirmation ]
-    -&gt; Re-launching the attack yields confidence score &gt; 0.95!
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Step 1: Launch Grid &amp; Open Terminal TUI ]"]
+    S2["$ make up &amp;&amp; make tui"]
+    S3["[ Step 2: Trigger Zero-Day Attack from Adversary (.99) ]"]
+    S4["$ make attack-modbus"]
+    S5["＞ In-Kernel XDP Filter drops attack on Node 01 in 0.81 µs."]
+    S6["＞ Threat score lies in uncertainty boundary (0.52)."]
+    S7["[ Step 3: Nexus Dataset Curator Packages Batch ]"]
+    S8["＞ Ingests boundary flow into forge_dataset_*.csv."]
+    S9["＞ Writes to /shared/datasets/."]
+    S10["[ Step 4: Forge Executes Continual Adaptation Loop ]"]
+    S11["＞ forge_watcher.py detects batch via inotify."]
+    S12["＞ Trains TabularMAE across 5 epochs (MAE + InfoNCE)."]
+    S13["＞ Passes Golden Attacks Safety Gate (100% Score: 52/52)."]
+    S14["＞ Compiles PyTorch -＞ network_threat_v2.onnx."]
+    S15["[ Step 5: Nexus Promotes Model to Canary ]"]
+    S16["＞ Stages model via POST /api/v1/ota/stage."]
+    S17["＞ Node 01 executes in-memory atomic pointer swap (＜ 50ms)."]
+    S18["[ Step 6: Parity Confirmation ]"]
+    S19["＞ Re-launching the attack yields confidence score ＞ 0.95!"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11
+    S11 --&gt; S12
+    S12 --&gt; S13
+    S13 --&gt; S14
+    S14 --&gt; S15
+    S15 --&gt; S16
+    S16 --&gt; S17
+    S17 --&gt; S18
+    S18 --&gt; S19</code></pre>
 <hr />
 <h2 id="2-step-by-step-command-walkthrough">2. Step-by-Step Command Walkthrough</h2>
 <h3 id="terminal-1-launch-matrix-open-dashboard">Terminal 1: Launch Matrix &amp; Open Dashboard</h3>

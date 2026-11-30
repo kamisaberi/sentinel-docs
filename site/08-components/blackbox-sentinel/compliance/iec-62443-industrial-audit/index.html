@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1961,7 +1961,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2792,7 +2792,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2911,7 +2911,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3003,7 +3003,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3095,7 +3095,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3187,7 +3187,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3279,7 +3279,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3371,7 +3371,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3398,7 +3398,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4030,7 +4030,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4057,7 +4057,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4797,7 +4797,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4824,7 +4824,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5672,7 +5672,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5699,7 +5699,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6466,7 +6466,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6558,7 +6558,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6585,7 +6585,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7217,7 +7217,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7244,7 +7244,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8175,22 +8175,10 @@
 <p>The <strong>IEC 62443</strong> standard defines cybersecurity requirements for Industrial Automation and Control Systems (IACS). <code>blackbox-sentinel</code> operates as an inline active security appliance designed to satisfy <strong>Security Level 3 (SL 3)</strong> and <strong>Security Level 4 (SL 4)</strong> requirements under <strong>IEC 62443-3-3</strong>.</p>
 <hr />
 <h2 id="1-foundational-requirements-fr-traceability">1. Foundational Requirements (FR) Traceability</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ IEC 62443-3-3 System Security Compliance Architecture       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ FR 3: SYSTEM  │       │ FR 5: ZONE    │       │ FR 7: RESOURCE│
- │   INTEGRITY   │       │ SEGMENTATION  │       │  AVAILABILITY │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         ▼                       ▼                       ▼
- SR 3.1 Comm Integrity   SR 5.1 Conduit Segment  SR 7.1 DoS Protection
- SR 3.5 Input Validation SR 5.2 Boundary Filter  SR 7.2 Zero-SKB Alloc
- (Modbus / S7 / DNP3)    (In-Kernel eBPF Drops)  (Line-Rate Resilience)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["IEC 62443-3-3 System Security Compliance Architecture"]
+    S2["FR 3: SYSTEM / FR 5: ZONE / FR 7: RESOURCE • INTEGRITY / SEGMENTATION / AVAILABILITY • SR 3.1 Comm Integrity SR 5.1 Conduit Segment SR 7...."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-technical-system-requirements-sr-mappings">2. Technical System Requirements (SR) Mappings</h2>
 <h3 id="fr-3-system-integrity">FR 3: System Integrity</h3>

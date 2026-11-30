@@ -8,26 +8,13 @@ Hardware accelerators operate across distinct address spaces: discrete host RAM,
 
 ## 1. Supported Memory Domains
 
-```text
-                   +──────────────────────────────────+
-                   │    xinfer::MemoryDomainArbiter   │
-                   +──────────────────────────────────+
-                                     │
-         ┌───────────────────────────┼───────────────────────────┐
-         ▼                           ▼                           ▼
- ┌───────────────┐           ┌───────────────┐           ┌───────────────┐
- │  HOST_PAGEABLE│           │  HOST_PINNED  │           │    DEVICE     │
- │  Standard RAM │           │ Non-swappable │           │ Discrete VRAM │
- └───────────────┘           └───────────────┘           └───────────────┘
-         │                           │                           │
-         └───────────────────────────┼───────────────────────────┘
-                                     │
-         ┌───────────────────────────┴───────────────────────────┐
-         ▼                                                       ▼
- ┌───────────────┐                                       ┌───────────────┐
- │    DMA_BUF    │                                       │    UNIFIED    │
- │ Linux Kernel  │                                       │ Single Address│
- └───────────────┘                                       └───────────────┘
+```mermaid
+flowchart TD
+    S1["xinfer::MemoryDomainArbiter"]
+    S2["HOST_PAGEABLE / HOST_PINNED / DEVICE • Standard RAM / Non-swappable / Discrete VRAM"]
+    S3["DMA_BUF / UNIFIED • Linux Kernel / Single Address"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2393,7 +2393,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2774,7 +2774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2893,7 +2893,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2985,7 +2985,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3077,7 +3077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3169,7 +3169,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3261,7 +3261,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3353,7 +3353,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3380,7 +3380,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4012,7 +4012,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4039,7 +4039,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4779,7 +4779,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4806,7 +4806,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5654,7 +5654,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5681,7 +5681,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6448,7 +6448,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6540,7 +6540,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6567,7 +6567,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7199,7 +7199,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7226,7 +7226,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8112,22 +8112,10 @@
 <p>This tutorial demonstrates how to deploy <code>blackbox-sentinel</code> in a completely passive, zero-risk evaluation mode using an industrial network switch mirror port (SPAN). In this configuration, the appliance observes and scores live traffic without modifying network packets or dropping flows.</p>
 <hr />
 <h2 id="1-network-topology-passive-mirroring">1. Network Topology: Passive Mirroring</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Industrial Managed Switch (e.g. Hirschmann / Cisco IE3400)  │
- ├─────────────────────────────────────────────────────────────┤
- │ Port 1: SCADA HMI Host      ──► Port 2: Siemens S7-1500 PLC │
- │ Port 8 (SPAN / Mirror Port) : Copies 100% of Port 1 &amp; 2 Rx/Tx│
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Patch Cable
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Appliance (Interface: eth1)               │
- │  - Deployment Stage: STAGE_SHADOW_MODE                      │
- │  - Evaluates traffic through all 26 subsystems in RAM       │
- │  - eBPF Filter returns XDP_PASS ONLY (Zero Packet Drops)    │
- │  - Real-Time Web Console active on eth0 (Port 8443 HTTPS)   │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Industrial Managed Switch (e.g. Hirschmann / Cisco IE3400) • Port 1: SCADA HMI Host Port 2: Siemens S7-1500 PLC • Port 8 (SPAN / Mirror P..."]
+    S2["Blackbox-Sentinel Appliance (Interface: eth1) • Deployment Stage: STAGE_SHADOW_MODE • Evaluates traffic through all 26 subsystems in RAM ..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-appliance-configuration-etcsentinelsentinelyaml">2. Appliance Configuration (<code>/etc/sentinel/sentinel.yaml</code>)</h2>
 <p>Configure <code>eth1</code> as the passive sniffing interface and set the operational stage to <code>STAGE_SHADOW_MODE</code>:</p>

@@ -8,34 +8,15 @@ The IEC 61850 GOOSE (Generic Object Oriented Substation Events) dissector analyz
 
 GOOSE runs directly over Ethernet multicast without IP or TCP/UDP headers to achieve trip propagation latencies of under $4\,\text{milliseconds}$:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Ethernet Header: [ Multicast Dest: 01:0C:CD:01:00:xx ]      │
- │                  [ EtherType: 0x88B8 ]                      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ GOOSE APDU Header                                           │
- │  [ APPID: 2B ] [ Length: 2B ] [ Reserved: 4B ]              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ ASN.1 BER Encoded Payload
- ┌─────────────────────────────────────────────────────────────┐
- │ GOOSE PDU Structure:                                        │
- │  • gocbRef   : Control Block Reference (e.g., "Relay1/LLN0$GO$gcb01")
- │  • timeAllowedtoLive : Retransmission decay window          │
- │  • stNum     : Monotonic State Counter                      │
- │  • sqNum     : Heartbeat Sequence Counter                   │
- │  • allData   : Protection status bit array                  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Anomaly Validation
- ┌─────────────────────────────────────────────────────────────┐
- │ Traps:                                                      │
- │  • stNum Regression or Out-of-Order Replay Attacks          │
- │  • Unannounced Trip State Shift from Non-Authorized MAC     │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Ethernet Header: [ Multicast Dest: 01:0C:CD:01:00:xx ] • [ EtherType: 0x88B8 ]"]
+    S2["GOOSE APDU Header • [ APPID: 2B ] [ Length: 2B ] [ Reserved: 4B ] • ASN.1 BER Encoded Payload"]
+    S3["GOOSE PDU Structure: • • gocbRef : Control Block Reference (e.g., 'Relay1/LLN0$GO$gcb01') • • timeAllowedtoLive : Retransmission decay wi..."]
+    S4["Traps: • • stNum Regression or Out-of-Order Replay Attacks • • Unannounced Trip State Shift from Non-Authorized MAC"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

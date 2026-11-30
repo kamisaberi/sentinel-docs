@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1140,7 +1140,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2050,7 +2050,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2763,7 +2763,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2882,7 +2882,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2974,7 +2974,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3066,7 +3066,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3158,7 +3158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3250,7 +3250,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3342,7 +3342,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4001,7 +4001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4768,7 +4768,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5643,7 +5643,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6437,7 +6437,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6529,7 +6529,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8091,19 +8091,16 @@
 <p>With <strong>AF_XDP Zero-Copy Mode (<code>XDP_ZEROCOPY</code>)</strong>, the NIC hardware DMA controller deposits frames directly into user-space allocated UMEM chunks.</p>
 <hr />
 <h2 id="1-copy-mode-vs-zero-copy-mode">1. Copy Mode vs. Zero-Copy Mode</h2>
-<div class="highlight"><pre><span></span><code>STANDARD AF_XDP (Copy Mode):
-[ NIC DMA ] ──► [ Driver Memory Page ] ──(memcpy)──► [ User Space UMEM Chunk ]
-                                                           │
-                                                           ▼ CPU Overhead
+<pre class="mermaid"><code>flowchart TD
+    subgraph COPY["Standard AF_XDP (Copy Mode — High CPU Overhead)"]
+        DMA1["NIC DMA"] --&gt; DRV["Driver Memory Page"]
+        DRV --&gt;|"Kernel memcpy() Overhead"| UMEM1["User-Space UMEM Chunk"]
+    end
 
---------------------------------------------------------------------------------
-
-NATIVE AF_XDP ZERO-COPY (XDP_ZEROCOPY):
-[ NIC DMA ] ═════════════════════════════════════════► [ User Space UMEM Chunk ]
-                                                           │
-                                                           ▼ Direct Pointer Hand-off
-                                                   [ xinfer::Tensor Input View ]
-</code></pre></div>
+    subgraph ZC["Native AF_XDP Zero-Copy (XDP_ZEROCOPY — 0 Bytes Copied)"]
+        DMA2["NIC Hardware DMA"] ==&gt;|"Direct DMA Deposit"| UMEM2["User-Space UMEM Chunk"]
+        UMEM2 ==&gt;|"Zero-Copy Pointer Aliasing"| TENSOR["xinfer::Tensor Input View (FP32 / INT8)"]
+    end</code></pre>
 <hr />
 <h2 id="2-in-kernel-redirect-ebpf-program">2. In-Kernel Redirect eBPF Program</h2>
 <p>To route packets into an AF_XDP socket without traversing the kernel stack, an eBPF program uses <code>bpf_redirect_map()</code>:</p>
@@ -8211,13 +8208,13 @@ NATIVE AF_XDP ZERO-COPY (XDP_ZEROCOPY):
         
         
           
-          <a href="../../api-reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../api-reference/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

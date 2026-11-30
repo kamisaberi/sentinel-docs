@@ -6,39 +6,11 @@ This document details the complete cryptographic verification handshake executed
 
 ## 1. Cryptographic Handshake Protocol
 
-```text
-Edge Appliance (Blackbox)                            Fleet Command (Nexus Hub)
-       │                                                         │
-       │ 1. Request Identity Registration Handshake              │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │ 2. Issue 32-Byte Cryptographic Nonce                    │
-       │◄────────────────────────────────────────────────────────┤
-       │                                                         │
- ┌─────┴────────────────────────────────┐                        │
- │ - Invokes Esys_Quote() with Nonce    │                        │
- │ - Measures PCR 0 (BIOS) & PCR 4 (OS) │                        │
- │ - Signs digest using private AIK     │                        │
- └─────┬────────────────────────────────┘                        │
-       │                                                         │
-       │ 3. Transmit IdentityPayload:                            │
-       │    - TPMS_ATTEST Binary Data                            │
-       │    - TPMT_SIGNATURE (RSA-2048 / ECC P-256)              │
-       │    - Public AIK Certificate                             │
-       │    - Public EK Certificate (Signed by Manufacturer)     │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │                                            ┌────────────┴────────────┐
-       │                                            │ Cryptographic Checks:   │
-       │                                            │ 1. EK cert signed by CA │
-       │                                            │ 2. AIK generated from EK│
-       │                                            │ 3. Signature matches AIK│
-       │                                            │ 4. Nonce matches issued │
-       │                                            │ 5. PCRs match baseline  │
-       │                                            └────────────┬────────────┘
-       │                                                         │
-       │ 4. Enrollment Success (Issues 24-Hour Fleet Access JWT) │
-       │◄────────────────────────────────────────────────────────┤
+```mermaid
+flowchart TD
+    S1["Edge Appliance (Blackbox) Fleet Command (Nexus Hub)"]
+    S2["1. Request Identity Registration Handshake • 2. Issue 32-Byte Cryptographic Nonce • Invokes Esys_Quote() with Nonce • Measures PCR 0 (BIO..."]
+    S1 --> S2
 ```
 
 ---

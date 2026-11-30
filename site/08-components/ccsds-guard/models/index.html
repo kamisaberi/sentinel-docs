@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2511,7 +2511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2638,7 +2638,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2730,7 +2730,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2822,7 +2822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2914,7 +2914,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3006,7 +3006,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3098,7 +3098,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3125,7 +3125,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3757,7 +3757,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3784,7 +3784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4524,7 +4524,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4551,7 +4551,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5399,7 +5399,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5426,7 +5426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6193,7 +6193,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6285,7 +6285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6312,7 +6312,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6944,7 +6944,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6971,7 +6971,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7772,53 +7772,12 @@
 
   <h1>Models</h1>
 
-<div class="highlight"><pre><span></span><code>Incoming Packet / Sensor Telemetry
-       │
-       ▼
-┌────────────────────────────────────────────────────────────────────────────────┐
-│ TIER 1: DETERMINISTIC C++20 REFLEX GATE (&lt; 120 ns — Zero AI Overhead)          │
-│                                                                                │
-│ Executed by:                                                                   │
-│ • `ccsds-guard/src/pipeline/guard_engine.cpp`                                  │
-│ • `ccsds-guard/src/defense/sliding_window.cpp`                                 │
-│ • `ccsds-guard/src/defense/gps_spoof_detector.cpp`                             │
-│                                                                                │
-│ What it catches:                                                               │
-│ • Blatant protocol &amp; physics violations that do NOT need a neural network:     │
-│   1. Replayed Sequence IDs (128-bit bitmask check in ~20 ns)                   │
-│   2. Clock Desynchronization (&gt; 500 ms timestamp drift)                        │
-│   3. Impossible Physics Jumps (ΔV &gt; 80 m/s teleportation)                      │
-│                                                                                │
-│ Why it exists:                                                                 │
-│ If an attacker blasts 1,000,000 duplicate replay packets/sec, you drop them    │
-│ in 23.77 ns on the CPU before wasting NPU/GPU silicon on AI inference.         │
-└───────────────────────────────────────┬────────────────────────────────────────┘
-                                        │
-                          Passes if packet is syntactically
-                          &amp; kinematically plausible (ΔV &lt;= 80 m/s)
-                                        │
-                                        ▼
-┌────────────────────────────────────────────────────────────────────────────────┐
-│ TIER 2: NEURAL ONNX INFERENCE ENGINE (~15 µs to 95 µs — Deep AI Detection)     │
-│                                                                                │
-│ Executed by:                                                                   │
-│ • `xinfer-essential/src/core/engine.cpp`       (Loads &amp; runs .onnx on OpenVINO)│
-│ • `blackbox-essential/src/ai/ai_manager.cpp`   (Feature tensor evaluation)     │
-│ • `blackbox-sentinel/src/ai/ModelRouter.cpp`   (Routes sensor vectors to ONNX) │
-│ • `blackbox-sentinel/src/ai/ThreatCorrelator.cpp` (Cross-modal sensor fusion)  │
-│                                                                                │
-│ What it catches:                                                               │
-│ • Stealthy, multi-dimensional anomalies that bypass simple `if/else` rules:    │
-│   Example: Attacker spoofs GPS slowly at 25 m/s (passes Tier 1's 80 m/s limit),│
-│   OR injects a fault into the Pitot tube (118 knots) while the MEMS IMU gyro   │
-│   and GNSS C/N0 (-85 dBm) report a different aerodynamic state.                │
-│                                                                                │
-│ How it works:                                                                  │
-│ Feeds the normalized feature vector [X, Y, Z, GNSS_dBm, IMU_deg_s, Pitot_kts]  │
-│ into an `.onnx` Autoencoder / Anomaly model (`network_threat_int8.onnx`).      │
-│ If Reconstruction Loss / Score &gt; threshold (0.85) ──&gt; KERNEL DROP + ALERT!     │
-└────────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Incoming Packet / Sensor Telemetry"]
+    S2["TIER 1: DETERMINISTIC C++20 REFLEX GATE (＜ 120 ns — Zero AI Overhead) • Executed by: • • `ccsds-guard/src/pipeline/guard_engine.cpp` • • ..."]
+    S3["TIER 2: NEURAL ONNX INFERENCE ENGINE (~15 µs to 95 µs — Deep AI Detection) • Executed by: • • `xinfer-essential/src/core/engine.cpp` (Loa..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 
 
 
@@ -7858,7 +7817,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Repository Manual &amp; Quickstart">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -7868,20 +7827,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Repository Manual & Quickstart
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../ics-guard/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../ics-guard/" class="md-footer__link md-footer__link--next" aria-label="Next: Repository Manual &amp; Quickstart">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Repository Manual & Quickstart
               </div>
             </div>
             <div class="md-footer__button md-icon">

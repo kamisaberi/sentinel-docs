@@ -8,31 +8,13 @@ In critical infrastructure and sovereign defense installations, security applian
 
 ## 1. Network Boundary Isolation
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ SECURE ON-PREMISES PERIMETER                                                │
- │                                                                             │
- │  ┌─────────────────────────┐          ┌─────────────────────────┐           │
- │  │ blackbox-sentinel (OT)  │          │ sentinel-nexus (Hub)    │           │
- │  │ IP: 10.240.0.101        │          │ IP: 10.240.0.10         │           │
- │  └────────────┬────────────┘          └────────────┬────────────┘           │
- │               │                                    │                        │
- │               │ Internal Subnet: 10.240.0.0/24     │                        │
- │               └─────────────────┬──────────────────┘                        │
- │                                 │                                           │
- │                                 ▼                                           │
- │               ┌───────────────────────────────────┐                         │
- │               │ xinfer-forge Continual AI Daemon  │                         │
- │               │ IP: 10.240.0.20                   │                         │
- │               │ • Zero Internet Connectivity      │                         │
- │               │ • Local Pre-Seeded Dependencies   │                         │
- │               │ • Local NVMe Checkpoint Storage   │                         │
- │               └───────────────────────────────────┘                         │
- └─────────────────────────────────────────────────────────────────────────────┘
-                                  ║
-                                  ╫ PHYSICAL AIR-GAP (NO ROUTE TO WAN)
-                                  ║
-                          [ PUBLIC CLOUD ]
+```mermaid
+flowchart TD
+    S1["SECURE ON-PREMISES PERIMETER • blackbox-sentinel (OT) / sentinel-nexus (Hub) • IP: 10.240.0.101 / IP: 10.240.0.10 • Internal Subnet: 10.2..."]
+    S2["╫ PHYSICAL AIR-GAP (NO ROUTE TO WAN)"]
+    S3["[ PUBLIC CLOUD ]"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

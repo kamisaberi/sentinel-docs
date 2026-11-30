@@ -6,25 +6,15 @@
 
 ## 1. Graph Analysis Pipeline
 
-```text
- [ Ingress Transaction Stream: ISO 20022 / FIX 4.4 ]
-                        │
-                        ▼ Zero-Copy XML/Tag-Value Parser
- ┌─────────────────────────────────────────────────────────────┐
- │ Entity Transaction Directed Graph                           │
- │  - Nodes: Accounts, Routing Numbers, Originating Terminals  │
- │  - Edges: Transaction Amounts, Currencies, Latency Deltas   │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-                        ▼ Cycle & Velocity Anomaly Traps
- ┌─────────────────────────────────────────────────────────────┐
- │ Heuristic Rules:                                            │
- │  • Rapid Multi-Hop Smurfing (< 50ms account hops)           │
- │  • Sudden High-Volume Egress Outside Operational Baselines  │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-                        ▼ Anomaly Confirmed
- [ Invalidate Transaction Session & Push Source IP to eBPF Map ]
+```mermaid
+flowchart TD
+    S1["[ Ingress Transaction Stream: ISO 20022 / FIX 4.4 ]"]
+    S2["Zero-Copy XML/Tag-Value Parser"]
+    S3["Entity Transaction Directed Graph • Nodes: Accounts, Routing Numbers, Originating Terminals • Edges: Transaction Amounts, Currencies, Lat..."]
+    S4["Heuristic Rules: • • Rapid Multi-Hop Smurfing (＜ 50ms account hops) • • Sudden High-Volume Egress Outside Operational Baselines • Anomaly..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

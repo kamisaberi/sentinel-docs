@@ -14,30 +14,15 @@ Once candidate model weights pass the zero-tolerance Golden Attacks Safety Gate,
 
 ## 2. Export Pipeline Sequence
 
-```text
- Validated PyTorch Candidate Weights (θ*)
-                     │
-                     ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ torch.onnx.export() Execution                               │
- │  - Opset: 17                        - Constant Folding: ON  │
- │  - Input Name: "flow_features"      - Shape: [batch, 32]    │
- │  - Output Name: "reconstruction"    - Shape: [batch, 32]    │
- └───────────────────┬─────────────────────────────────────────┘
-                     │ Emits: network_threat_v2.onnx
-                     ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ ONNX Graph Structural Verification                          │
- │  - onnx.checker.check_model()                               │
- │  - Verifies DAG acyclicity and operator type consistency     │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Numerical Parity Verification
- ┌─────────────────────────────────────────────────────────────┐
- │ PyTorch vs. ONNX Runtime Output Comparison                  │
- │  - Max Absolute Tolerance (atol): 1e-5                      │
- │  - Verifies exact numerical parity before fleet staging     │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Validated PyTorch Candidate Weights (θ*)"]
+    S2["torch.onnx.export() Execution • Opset: 17 - Constant Folding: ON • Input Name: 'flow_features' - Shape: [batch, 32] • Output Name: 'recon..."]
+    S3["ONNX Graph Structural Verification • onnx.checker.check_model() • Verifies DAG acyclicity and operator type consistency • Numerical Parit..."]
+    S4["PyTorch vs. ONNX Runtime Output Comparison • Max Absolute Tolerance (atol): 1e-5 • Verifies exact numerical parity before fleet staging"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

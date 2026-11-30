@@ -33,7 +33,7 @@
     
     
       
-        <title>Overview - Aryorithm / Blackbox Sentinel — Master Ecosystem Portal</title>
+        <title>Repository Manual & Quickstart - Aryorithm / Blackbox Sentinel — Master Ecosystem Portal</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Repository Manual & Quickstart
             
           </span>
         </div>
@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2823,7 +2823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2840,7 +2840,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3180,7 +3180,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3272,7 +3272,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3364,7 +3364,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3391,7 +3391,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4023,7 +4023,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4050,7 +4050,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4790,7 +4790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4817,7 +4817,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5665,7 +5665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5692,7 +5692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6459,7 +6459,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6551,7 +6551,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6578,7 +6578,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7210,7 +7210,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7237,7 +7237,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8298,46 +8298,14 @@
 <li><strong>Post-Quantum Cryptography (PQC) Transition:</strong> Critical conduits must detect and block "Harvest-Now, Decrypt-Later" downgrades to classical cipher suites by enforcing <strong>NIST ML-KEM</strong> key encapsulation in raw TLS 1.3 handshakes.</li>
 </ol>
 <p><code>net-guard</code> is the high-speed wire vertical for the <strong>Aryorithm Sentinel Ecosystem</strong>. Compiled as a zero-allocation, lock-free C++20 engine linked to <code>blackbox-sentinel</code> and <code>xinfer-essential</code>, it leverages <strong>Linux <code>AF_PACKET</code> raw sockets, <code>AF_XDP</code> kernel bypass, and hardware cycle-accurate TSC timers</strong> to enforce deterministic inspection at <strong><span class="arithmatex">\(&lt; 120\,\text{ns}\)</span> latency</strong>.</p>
-<div class="highlight"><pre><span></span><code>  PHYSICAL FIBER / HIGH-SPEED WIRE INGRESS (10GbE / 25GbE / 100GbE NIC)
-                                │
-                                ▼
-  ┌───────────────────────────────────────────────────────────────────────────┐
-  │ INGRESS BUS A: AF_PACKET (SOCK_RAW, ETH_P_ALL) / AF_XDP UMEM Zero-Copy    │
-  │ • Kernel-bypass L2 ingress: Ingests raw IEEE 802.3 MAC frames directly    │
-  │ • Filters PACKET_OUTGOING to guarantee zero reflection / loopback storms  │
-  └─────────────────────────────┬─────────────────────────────────────────────┘
-                                │
-         ┌──────────────────────┴──────────────────────┐
-         ▼                                             ▼
-  [ NON-IP LAYER-2 BUS ]                       [ IPV4 / L4 PROTOCOL BUS ]
-  • IEC 61850 GOOSE (0x88B8)                   • 3GPP 5G GTP-U (UDP :2152)
-  • IEC 61850 SV (0x88BA)                      • O-RAN Near-RT RIC E2AP (SCTP :36422)
-  • EtherCAT Automation (0x88A4)               • NASDAQ ITCH 5.0 / OUCH (TCP :9001)
-         │                                     • TLS 1.3 ClientHello (TCP :443)
-         │                                             │
-         └──────────────────────┬──────────────────────┘
-                                │
-                                ▼
-  ╔═══════════════════════════════════════════════════════════════════════════╗
-  ║ TIER-1: net_guard_dissector_plugin.so (&lt; 120 ns Monotonic Gate)           ║
-  ║ • 5G UPF Slice Governor : Blocks eMBB TEID hopping into URLLC OT conduits ║
-  ║ • L2 GOOSE Bus Sentinel : Enforces stNum monotonicity &amp; APPID bounds      ║
-  ║ • Pre-Trade Risk Collar : Clamps algorithmic fat-finger orders (&lt; 15 ns)  ║
-  ║ • O-RAN xApp Sandbox    : Intercepts unauthorized E2AP RICcontrol PDUs    ║
-  ║ • Quantum TLS Inspector : Drops classical-only downgrade attempts         ║
-  ║ • SliceAirGap Tripwire  : Lock-free atomic air-gap latch (&lt; 15 ns)        ║
-  ╚═════════════════════════════┬═════════════════════════════════════════════╝
-                                │
-          ┌─────────────────────┴─────────────────────┐
-          │ PASS (with normalized risk score)         │ KERNEL_DROP (&lt; 0.84 µs)
-          ▼                                           ▼
-  ┌───────────────────────────────┐          ┌────────────────────────────────┐
-  │ TIER-2: xinfer::Engine (ONNX) │          │ IN-KERNEL eBPF XDP_DROP MAP    │
-  │ • network_threat_int8.onnx    │          │ Hardware Line-Rate Drop Queue  │
-  │ • power_quality_anomaly.onnx  │          │ Attacker IP / Interface Bound  │
-  │ • OpenVINO / TensorRT NPU     │          └────────────────────────────────┘
-  └───────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["PHYSICAL FIBER / HIGH-SPEED WIRE INGRESS (10GbE / 25GbE / 100GbE NIC)"]
+    S2["INGRESS BUS A: AF_PACKET (SOCK_RAW, ETH_P_ALL) / AF_XDP UMEM Zero-Copy • • Kernel-bypass L2 ingress: Ingests raw IEEE 802.3 MAC frames di..."]
+    S3["TIER-1: net_guard_dissector_plugin.so (＜ 120 ns Monotonic Gate) • • 5G UPF Slice Governor : Blocks eMBB TEID hopping into URLLC OT condui..."]
+    S4["TIER-2: xinfer::Engine (ONNX) / IN-KERNEL eBPF XDP_DROP MAP • • network_threat_int8.onnx / Hardware Line-Rate Drop Queue • • power_qualit..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-verified-deterministic-latency-benchmarks">2. Verified Deterministic Latency Benchmarks</h2>
 <p><code>net-guard</code> measures hardware execution time using cycle-accurate x86-64 <code>RDTSC</code> assembly instructions calibrated against system crystal clocks. All hot-path data structures are statically allocated with zero dynamic allocations on packet ingress.</p>
@@ -8731,7 +8699,7 @@ make<span class="w"> </span>telco-down
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../motion-guard/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../motion-guard/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Repository Manual &amp; Quickstart">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8741,20 +8709,20 @@ make<span class="w"> </span>telco-down
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Repository Manual & Quickstart
               </div>
             </div>
           </a>
         
         
           
-          <a href="../sentinel-fs/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../sentinel-fs/" class="md-footer__link md-footer__link--next" aria-label="Next: Repository Manual &amp; Quickstart">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Repository Manual & Quickstart
               </div>
             </div>
             <div class="md-footer__button md-icon">

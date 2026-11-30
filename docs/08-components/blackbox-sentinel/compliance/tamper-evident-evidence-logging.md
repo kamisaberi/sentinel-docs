@@ -8,31 +8,19 @@ In legal and regulatory forensics, captured network evidence is inadmissible if 
 
 ## 1. Evidentiary Carving & Signing Sequence
 
-```text
- Threat Mitigation Event Triggered (Subsystems 01-26)
-                        │
-                        ▼ Invokes 22_dfir Circular Buffer Carve
- ┌─────────────────────────────────────────────────────────────┐
- │ Extracts T-10s to T+5s Packet Window (Raw Wire Payload)     │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-                        ▼ Calculates In-Memory SHA-256 Digest
- ┌─────────────────────────────────────────────────────────────┐
- │ Payload Digest: e9a2c31e847b2c94b13a7b41e2... (64 Hex Chars)│
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-                        ▼ Hardware Signature via TPM 2.0 AIK
- ┌─────────────────────────────────────────────────────────────┐
- │ TPM2_Sign(Primary AIK, SHA256_Digest)                       │
- │  - Generated directly inside discrete physical silicon      │
- │  - Sealed with active PCR 0 (Firmware) and PCR 4 (Kernel)   │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-                        ▼ Cryptographic Evidence Package Written
- ┌─────────────────────────────────────────────────────────────┐
- │ File: /var/log/sentinel/forensics/incident_1802.pcap        │
- │ File: /var/log/sentinel/forensics/incident_1802.pcap.sig    │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Threat Mitigation Event Triggered (Subsystems 01-26)"]
+    S2["Invokes 22_dfir Circular Buffer Carve"]
+    S3["Extracts T-10s to T+5s Packet Window (Raw Wire Payload) • Calculates In-Memory SHA-256 Digest"]
+    S4["Payload Digest: e9a2c31e847b2c94b13a7b41e2... (64 Hex Chars) • Hardware Signature via TPM 2.0 AIK"]
+    S5["TPM2_Sign(Primary AIK, SHA256_Digest) • Generated directly inside discrete physical silicon • Sealed with active PCR 0 (Firmware) and PCR..."]
+    S6["File: /var/log/sentinel/forensics/incident_1802.pcap • File: /var/log/sentinel/forensics/incident_1802.pcap.sig"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

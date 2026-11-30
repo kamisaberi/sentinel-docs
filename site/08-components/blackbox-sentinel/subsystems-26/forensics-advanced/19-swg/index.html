@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3113,7 +3113,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3232,7 +3232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3324,7 +3324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3416,7 +3416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3508,7 +3508,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3600,7 +3600,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3719,7 +3719,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4378,7 +4378,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5145,7 +5145,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6020,7 +6020,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6787,7 +6787,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6906,7 +6906,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7565,7 +7565,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8451,26 +8451,14 @@
 <p><code>19_swg</code> enforces sovereign outbound data sovereignty policies. It monitors and restricts outbound connections from local edge devices to the internet, enforcing DNS-over-HTTPS sinkholing, TLS certificate validation, and zero cloud data egress invariants.</p>
 <hr />
 <h2 id="1-outbound-egress-enforcement-architecture">1. Outbound Egress Enforcement Architecture</h2>
-<div class="highlight"><pre><span></span><code> [ Protected Subnet Device (PLC / Medical Modality / Gateway) ]
-                            │
-                            ▼ Outbound Request (e.g. TCP 443 / UDP 53)
- ┌─────────────────────────────────────────────────────────────┐
- │ 19_swg Sovereign Proxy Engine                               │
- └──────────────────────────┬──────────────────────────────────┘
-                            │
-        ┌───────────────────┼───────────────────┐
-        ▼                   ▼                   ▼
- ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
- │ DNS Filtering│    │ TLS Cert Pin │    │ Zero Egress  │
- │ Blocks DGA &amp; │    │ Traps Rogue  │    │ Blocks Cloud │
- │ C2 Domains   │    │ MITM Proxies │    │ Data Exfil   │
- └──────┬───────┘    └──────┬───────┘    └──────┬───────┘
-        │                   │                   │
-        └───────────────────┼───────────────────┘
-                            │ Violation Detected
-                            ▼
- [ In-Kernel XDP_DROP on Egress: Zero Bytes Leave the Plant ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Protected Subnet Device (PLC / Medical Modality / Gateway) ]"]
+    S2["Outbound Request (e.g. TCP 443 / UDP 53)"]
+    S3["19_swg Sovereign Proxy Engine"]
+    S4["DNS Filtering / TLS Cert Pin / Zero Egress • Blocks DGA &amp; / Traps Rogue / Blocks Cloud • C2 Domains / MITM Proxies / Data Exfil • Violati..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-invariants">2. Invariants</h2>
 <ul>

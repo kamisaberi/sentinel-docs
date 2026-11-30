@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,26 +8424,12 @@
 <p>This dissector provides specialized inspection of <strong>CIP Motion, CIP Safety, and CIP Sync</strong> extensions running on top of EtherNet/IP (TCP/UDP <strong>44818</strong> and UDP <strong>2222</strong>), protecting industrial robotics, automated workcells, and high-speed packaging conveyors.</p>
 <hr />
 <h2 id="1-cip-safety-motion-deconstruction">1. CIP Safety &amp; Motion Deconstruction</h2>
-<div class="highlight"><pre><span></span><code> [ Ingress UDP Port 2222: I/O Real-Time Data Connection ]
-                           │
-                           ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Common Industrial Protocol (CIP) I/O Packet                 │
- │  [ Sequence Number: 2B ] [ 32-Bit Multiplex Header ]        │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ CIP Safety PDU                                              │
- │  • Safety Network Number (SNN)                              │
- │  • Time Correction Value (Timestamp Tracking)               │
- │  • Safety CRC-S1 / CRC-S2 Dual Redundant Checks             │
- │  • Estop and Light Curtain Interlock State Bits             │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ Violation Detection
- [ Traps Unauthorized Motion Overrides &amp; Safety Interlock Bypasses ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ingress UDP Port 2222: I/O Real-Time Data Connection ]"]
+    S2["Common Industrial Protocol (CIP) I/O Packet • [ Sequence Number: 2B ] [ 32-Bit Multiplex Header ]"]
+    S3["CIP Safety PDU • • Safety Network Number (SNN) • • Time Correction Value (Timestamp Tracking) • • Safety CRC-S1 / CRC-S2 Dual Redundant C..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-robotic-axis-protection">2. Robotic Axis Protection</h2>
 <ul>

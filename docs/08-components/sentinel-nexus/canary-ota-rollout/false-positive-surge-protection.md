@@ -14,14 +14,17 @@ $$\mu_{\text{baseline}}(t) = \alpha \cdot \text{Drops}_{\text{current}} + (1 - \
 
 $$\text{Surge Ratio} = \frac{\text{Drops}_{\text{Canary Cohort}}}{\mu_{\text{baseline}}}$$
 
-```text
- Drop Rate (Drops/Sec)
-  1000 ──┐                                                     ┌── FALSE POSITIVE SURGE!
-         │                                                     │   Surge Ratio > 5.0x
-   500 ──┼─────────────────────────────────────────────────────┼──────────────────────
-         │                                                     │   Auto-Rollback Triggered
-   100 ──┼─── Baseline EWMA μ = 85 drops/sec ──────────────────┘
-     0 ──┴────────────────────────────────────────────────────────────────────────────► Time
+```mermaid
+flowchart TD
+    S1["Drop Rate (Drops/Sec)"]
+    S2["1000 FALSE POSITIVE SURGE!"]
+    S3["100 Baseline EWMA μ = 85 drops/sec"]
+    S4["0 Time"]
+    S5["Surge Ratio ＞ 5.0x • Auto-Rollback Triggered"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

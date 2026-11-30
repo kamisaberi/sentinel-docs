@@ -23,23 +23,15 @@ The Web Command Center provides administrators with direct visibility into the a
 
 When an administrator clicks **`[UNBLOCK]`**:
 
-```text
- Operator Clicks [UNBLOCK] in Web Dashboard
-                   │
-                   ▼ HTTP POST /api/v1/drops/unblock
- ┌─────────────────────────────────────────────────────────────┐
- │ Web API Handler validates JWT Bearer Authorization Token    │
- └─────────────────┬───────────────────────────────────────────┘
-                   │ Invokes blackbox::XdpManager::unblock_ip()
-                   ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Linux Kernel: BPF_MAP_DELETE_ELEM Syscall                   │
- │   - Map: /sys/fs/bpf/blackbox/blocked_ip_map                │
- │   - Execution Latency: ~140 nanoseconds                     │
- └─────────────────┬───────────────────────────────────────────┘
-                   │
-                   ▼
- [ Source IP unblocked immediately; subsequent packets pass ]
+```mermaid
+flowchart TD
+    S1["Operator Clicks [UNBLOCK] in Web Dashboard"]
+    S2["HTTP POST /api/v1/drops/unblock"]
+    S3["Web API Handler validates JWT Bearer Authorization Token • Invokes blackbox::XdpManager::unblock_ip()"]
+    S4["Linux Kernel: BPF_MAP_DELETE_ELEM Syscall • Map: /sys/fs/bpf/blackbox/blocked_ip_map • Execution Latency: ~140 nanoseconds • [ Source IP ..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3253,7 +3253,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4044,7 +4044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4071,7 +4071,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6480,7 +6480,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8122,20 +8122,24 @@
 <p>This document provides empirical Cumulative Distribution Function (CDF) data plotting packet mitigation latencies across <span class="arithmatex">\(N = 50{,}000\)</span> consecutive CIC-IDS-2017 PortScan evaluation frames.</p>
 <hr />
 <h2 id="1-latency-cumulative-distribution-graph">1. Latency Cumulative Distribution Graph</h2>
-<div class="highlight"><pre><span></span><code> CUMULATIVE DISTRIBUTION FUNCTION (CDF): LATENCY vs. PERCENTILE
-
- Probability P(Latency &lt;= X)
- 1.00 ──┐                                                      XDP Native: 99.9% &lt;= 0.91 µs
-        │                                                     ┌──────────────────────
- 0.90 ──┼────────────────────────────────────── XDP: 90% &lt;= 0.78 µs
-        │                        XDP: 50% &lt;= 0.72 µs
- 0.50 ──┼───────┌────────────────┘
-        │       │
- 0.10 ──┼───────┘
-        │
- 0.00 ──┴───────┴───────────────┴───────────────┴───────────────┴──────────────► Latency (µs)
-               0.5 µs          0.7 µs          0.9 µs          1.1 µs
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["CUMULATIVE DISTRIBUTION FUNCTION (CDF): LATENCY vs. PERCENTILE"]
+    S2["Probability P(Latency ≤ X)"]
+    S3["1.00 XDP Native: 99.9% ≤ 0.91 µs"]
+    S4["0.90 XDP: 90% ≤ 0.78 µs"]
+    S5["0.50"]
+    S6["0.10"]
+    S7["0.00 Latency (µs)"]
+    S8["0.5 µs 0.7 µs 0.9 µs 1.1 µs"]
+    S9["XDP: 50% ≤ 0.72 µs"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9</code></pre>
 <hr />
 <h2 id="2-exact-tabular-distribution-values">2. Exact Tabular Distribution Values</h2>
 <table>

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1302,7 +1302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2104,7 +2104,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8117,14 +8117,22 @@
 <p>Intrusion Prevention Systems (such as <strong>Suricata</strong> and <strong>Snort 3</strong>) running in inline mode use the Linux <code>NFQUEUE</code> subsystem to transfer packet payloads into user space for inspection and policy enforcement.</p>
 <hr />
 <h2 id="1-latency-architecture-comparison">1. Latency &amp; Architecture Comparison</h2>
-<div class="highlight"><pre><span></span><code>SURICATA INLINE NFQUEUE (~15,000 µs to 50,000 µs Reaction Time):
-[ Kernel Stack ] ──(Netlink Socket Copy)──► [ Userspace Daemon ] ──(Verdict)──► [ Kernel Netfilter ]
-
---------------------------------------------------------------------------------
-
-BLACKBOX-ESSENTIAL IN-KERNEL XDP (&lt; 0.84 µs Reaction Time):
-[ Driver Hook ] ──► [ In-Kernel BPF Map Lookup ] ──► [ XDP_DROP ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["SURICATA INLINE NFQUEUE (~15,000 µs to 50,000 µs Reaction Time):"]
+    S2["Kernel Stack"]
+    S3["Userspace Daemon"]
+    S4["Kernel Netfilter"]
+    S5["BLACKBOX-ESSENTIAL IN-KERNEL XDP (＜ 0.84 µs Reaction Time):"]
+    S6["Driver Hook"]
+    S7["In-Kernel BPF Map Lookup"]
+    S8["XDP_DROP"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8</code></pre>
 <hr />
 <h2 id="2-empirical-performance-comparison">2. Empirical Performance Comparison</h2>
 <p>Testing against a continuous <span class="arithmatex">\(10\text{ Gbps}\)</span> mixed-traffic stream:</p>
@@ -8228,13 +8236,13 @@ BLACKBOX-ESSENTIAL IN-KERNEL XDP (&lt; 0.84 µs Reaction Time):
         
         
           
-          <a href="../../compliance/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../compliance/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

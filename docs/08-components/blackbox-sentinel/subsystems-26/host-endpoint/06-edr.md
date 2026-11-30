@@ -6,31 +6,17 @@
 
 ## 1. Process Lineage & Memory Injection Mechanics
 
-```text
- [ Linux Kernel: fork / exec / exit / ptrace ]
-                       │
-                       ▼ Linux Netlink Connector (NETLINK_CONNECTOR)
- ┌─────────────────────────────────────────────────────────────┐
- │ 06_edr Netlink Receiver Thread                              │
- │   - Zero Polling: Event-driven notification on process life │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Update In-Memory Process Tree DAG
- ┌─────────────────────────────────────────────────────────────┐
- │ Process Lineage DAG (Statically Pre-Allocated)              │
- │   - Systemd (PID 1) ──► Nginx (PID 1024) ──► /bin/bash (PID 4096)
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Behavioral Anomaly Rules
- ┌─────────────────────────────────────────────────────────────┐
- │ Threat Traps:                                               │
- │  • Shell spawned from Web Server or SCADA Runtime           │
- │  • Process Hollowing (Memory map delta vs. Disk binary)     │
- │  • ptrace injection against critical sentinel worker threads │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Action
- [ SIGKILL Attacker Process & Alert SIEM in < 2.5 µs ]
+```mermaid
+flowchart TD
+    S1["[ Linux Kernel: fork / exec / exit / ptrace ]"]
+    S2["Linux Netlink Connector (NETLINK_CONNECTOR)"]
+    S3["06_edr Netlink Receiver Thread • Zero Polling: Event-driven notification on process life • Update In-Memory Process Tree DAG"]
+    S4["Process Lineage DAG (Statically Pre-Allocated) • Systemd (PID 1) Nginx (PID 1024) /bin/bash (PID 4096) • Behavioral Anomaly Rules"]
+    S5["Threat Traps: • • Shell spawned from Web Server or SCADA Runtime • • Process Hollowing (Memory map delta vs. Disk binary) • • ptrace inje..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

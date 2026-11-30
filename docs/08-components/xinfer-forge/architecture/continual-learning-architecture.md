@@ -6,42 +6,17 @@
 
 ## 1. The Autonomous Adaptation Loop
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: DATASET DISCOVERY & VALIDATION                     │
- │  - Watches: /var/lib/sentinel-nexus/forge_datasets/         │
- │  - Validates CSV integrity and metadata schema against SHA256│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: SELF-SUPERVISED TRAINING RUN (MAE + InfoNCE)       │
- │  - Ingests 32-dim continuous flow vectors                   │
- │  - Applies 30% stochastic feature masking                   │
- │  - Optimizes reconstruction loss and temporal contrastive   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Produces Candidate Weights: θ*
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 3: IMMUTABLE GOLDEN ATTACKS REGRESSION GATE           │
- │  - Evaluates θ* against configs/safety/golden_attacks.yaml  │
- │  - Enforces zero-tolerance invariant: S(θ*) == 1.000        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ S(θ*) < 1.000 (Regression Detected)           ▼ S(θ*) == 1.000 (100% Detection)
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ PURGE CIRCUIT TRIGGERED     │         │ STAGE 4: ONNX COMPILATION   │
- │ • Delete candidate θ*       │         │ • PyTorch -> ONNX Opset 17  │
- │ • Raise critical alert      │         │ • Set dynamic batch axes    │
- └─────────────────────────────┘         └──────────────┬──────────────┘
-                                                        │
-                                                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 5: NEXUS REST STAGING & FLEET CANARY PROMOTION        │
- │  - Dispatches POST /api/v1/ota/stage to sentinel-nexus      │
- │  - Deploys: Shadow Mode -> 5% Canary -> Fleet-Wide (<50ms)  │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["STAGE 1: DATASET DISCOVERY & VALIDATION • Watches: /var/lib/sentinel-nexus/forge_datasets/ • Validates CSV integrity and metadata schema ..."]
+    S2["STAGE 2: SELF-SUPERVISED TRAINING RUN (MAE + InfoNCE) • Ingests 32-dim continuous flow vectors • Applies 30% stochastic feature masking •..."]
+    S3["STAGE 3: IMMUTABLE GOLDEN ATTACKS REGRESSION GATE • Evaluates θ* against configs/safety/golden_attacks.yaml • Enforces zero-tolerance inv..."]
+    S4["PURGE CIRCUIT TRIGGERED / STAGE 4: ONNX COMPILATION • • Delete candidate θ* / • PyTorch -＞ ONNX Opset 17 • • Raise critical alert / • Set..."]
+    S5["STAGE 5: NEXUS REST STAGING & FLEET CANARY PROMOTION • Dispatches POST /api/v1/ota/stage to sentinel-nexus • Deploys: Shadow Mode -＞ 5% C..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

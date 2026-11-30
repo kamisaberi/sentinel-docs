@@ -10,18 +10,23 @@ Regulatory auditors require empirical mathematical proof that the edge defense f
 
 Under active line-rate traffic across 5,000 managed appliances:
 
-```text
- FLEET-WIDE MITIGATION LATENCY PERCENTILES:
-
- Latency (µs)
-  1.20 µs ──┐
-            │                                                      p99.9: 1.04 µs
-  1.00 µs ──┼───────────────────────────────────────────────────────┐
-            │                                         p99: 0.84 µs ─┘
-  0.80 µs ──┼─────────────────────── p90: 0.79 µs ────┘
-            │          p50: 0.72 µs ─┘
-  0.00 µs ──┴──────────┴───────────────┴───────────────┴───────────────┴────► Percentile
-                      p50             p90             p99             p99.9
+```mermaid
+flowchart TD
+    S1["FLEET-WIDE MITIGATION LATENCY PERCENTILES:"]
+    S2["Latency (µs)"]
+    S3["1.20 µs"]
+    S4["1.00 µs"]
+    S5["0.80 µs p90: 0.79 µs"]
+    S6["0.00 µs Percentile"]
+    S7["p50 p90 p99 p99.9"]
+    S8["p99.9: 1.04 µs • p99: 0.84 µs • p50: 0.72 µs"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ### Empirical Percentile Verification Table

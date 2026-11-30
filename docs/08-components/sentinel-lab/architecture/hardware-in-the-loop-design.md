@@ -6,28 +6,11 @@
 
 ## 1. HIL Testbed Configuration
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ TRAFFIC GENERATOR / PACKET INJECTOR (Node A)                │
- │  - MoonGen / Python SLAB Raw Socket Blaster                 │
- │  - Replays CIC-IDS-2017 PortScan traffic at 60k+ EPS        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical 10GbE Fiber (DAC) SFP+
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ DEVICE UNDER TEST: SENTINEL-LAB (Node B)                    │
- │                                                             │
- │  ┌───────────────────────────────────────────────────────┐  │
- │  │ Linux Kernel Driver: Native eBPF/XDP Hook             │  │
- │  │ -> Drops malicious IPs before socket allocation       │  │
- │  └───────────────────────────┬───────────────────────────┘  │
- │                              │ Raw SLAB Frame Transfer      │
- │                              ▼                              │
- │  ┌───────────────────────────────────────────────────────┐  │
- │  │ Edge AI Silicon: Intel Core Ultra NPU / NVIDIA GPU    │  │
- │  │ -> Evaluates 32-dim flow vector in microsecond SLA    │  │
- │  └───────────────────────────────────────────────────────┘  │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["TRAFFIC GENERATOR / PACKET INJECTOR (Node A) • MoonGen / Python SLAB Raw Socket Blaster • Replays CIC-IDS-2017 PortScan traffic at 60k+ E..."]
+    S2["DEVICE UNDER TEST: SENTINEL-LAB (Node B) • Linux Kernel Driver: Native eBPF/XDP Hook • ＞ Drops malicious IPs before socket allocation • R..."]
+    S1 --> S2
 ```
 
 ---

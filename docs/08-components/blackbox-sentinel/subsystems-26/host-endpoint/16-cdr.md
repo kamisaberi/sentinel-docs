@@ -6,30 +6,15 @@
 
 ## 1. Disarm & Rebuild Pipeline
 
-```text
- [ Ingress Inbound Document (e.g. Invoice.pdf / Specs.docx) ]
-                              │
-                              ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Zero-Copy File Structure Parser                             │
- │   - Deconstructs DOM / OLE2 streams / PDF XREF tables       │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Recursive Macro & Script Stripper
- ┌─────────────────────────────────────────────────────────────┐
- │ Component Removal:                                          │
- │  • Strips VBA Macros, ActiveX Controls, and DDE formulas    │
- │  • Neutralizes PDF /JavaScript, /Launch, and /EmbeddedFiles │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ In-Memory Reconstruction Engine                             │
- │   - Emits pure visual representation (Sanitized Document)   │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼
- [ Safe Stream Forwarded to Recipient (Zero Exploit Payload) ]
+```mermaid
+flowchart TD
+    S1["[ Ingress Inbound Document (e.g. Invoice.pdf / Specs.docx) ]"]
+    S2["Zero-Copy File Structure Parser • Deconstructs DOM / OLE2 streams / PDF XREF tables • Recursive Macro & Script Stripper"]
+    S3["Component Removal: • • Strips VBA Macros, ActiveX Controls, and DDE formulas • • Neutralizes PDF /JavaScript, /Launch, and /EmbeddedFiles"]
+    S4["In-Memory Reconstruction Engine • Emits pure visual representation (Sanitized Document) • [ Safe Stream Forwarded to Recipient (Zero Expl..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

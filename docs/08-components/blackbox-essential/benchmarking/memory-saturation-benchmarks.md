@@ -8,18 +8,23 @@ This document evaluates the multi-threaded throughput and memory stability of `b
 
 Throughput was evaluated by pushing $10{,}000{,}000$ events from a single producer thread into the ring buffer, with varying numbers of concurrent consumer threads:
 
-```text
-RING BUFFER CONSUMER SCALING (Throughput vs. Worker Threads):
-
-Throughput (Events/Sec)
-  2.0M EPS ──┐
-             │                                            4 Consumers: 1.58M EPS
-  1.5M EPS ──┼──────────────────────── 2 Consumers: 1.46M ───┐
-             │                         ┌──────────────────────┘
-  1.0M EPS ──┼── 1 Consumer: 1.12M ────┘
-             │
-  0.0M EPS ──┴───┴─────────────────────┴──────────────────────┴────► Worker Threads
-               1 Core                2 Cores                4 Cores
+```mermaid
+flowchart TD
+    S1["RING BUFFER CONSUMER SCALING (Throughput vs. Worker Threads):"]
+    S2["Throughput (Events/Sec)"]
+    S3["2.0M EPS"]
+    S4["1.5M EPS 2 Consumers: 1.46M"]
+    S5["1.0M EPS 1 Consumer: 1.12M"]
+    S6["0.0M EPS Worker Threads"]
+    S7["1 Core 2 Cores 4 Cores"]
+    S8["4 Consumers: 1.58M EPS"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ### Scaling Results Matrix

@@ -8,24 +8,13 @@ The `blackbox::EventRingBuffer` is an in-memory Single-Producer Multi-Consumer (
 
 In edge appliances, network frames are ingested sequentially by a single core servicing the NIC driver's interrupt queue (or an AF_XDP polling thread). However, threat scoring using neural networks (`xinfer-essential`) requires parallel processing across multiple CPU/NPU cores:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Single Producer: Network Driver Ingress Thread (Core 0)      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ try_enqueue() (Wait-Free, No Mutex)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │       blackbox::EventRingBuffer (Fixed 65,536 Slots)        │
- │  - Monotonic 64-bit Sequence Counters (write_idx, read_idx) │
- │  - Power-of-Two Bitmask Wrap: (idx & (CAPACITY - 1))        │
- │  - 64-Byte Cache-Line Isolated Heads and Tails              │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │ try_dequeue() (CAS Loop)     │ try_dequeue() (CAS Loop)
-                ▼                              ▼
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ Inference Worker (Core 1)   │ │ Inference Worker (Core N)   │
- │ xinfer::InferenceEngine     │ │ xinfer::InferenceEngine     │
- └─────────────────────────────┘ └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Single Producer: Network Driver Ingress Thread (Core 0) • try_enqueue() (Wait-Free, No Mutex)"]
+    S2["blackbox::EventRingBuffer (Fixed 65,536 Slots) • Monotonic 64-bit Sequence Counters (write_idx, read_idx) • Power-of-Two Bitmask Wrap: (i..."]
+    S3["Inference Worker (Core 1) / Inference Worker (Core N) • xinfer::InferenceEngine / xinfer::InferenceEngine"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

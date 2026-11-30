@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5273,7 +5273,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5660,7 +5660,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5687,7 +5687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6454,7 +6454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6546,7 +6546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6573,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7205,7 +7205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7232,7 +7232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8125,25 +8125,12 @@
 <p><code>sentinel-nexus</code> supports <strong>Sneakernet Operations</strong>: exporting telemetry and importing signed models using removable physical storage media.</p>
 <hr />
 <h2 id="1-sneakernet-workflow-overview">1. Sneakernet Workflow Overview</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ AIR-GAPPED ON-PREMISES ENCLAVE                              │
- │  - sentinel-nexus exports signed telemetry bundle to USB    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Media Transfer
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ INTERNET-CONNECTED ANALYSIS WORKSTATION                     │
- │  - Uploads telemetry to app.aryorithm.com                   │
- │  - Retrains weights via Cloud Forge farm                    │
- │  - Downloads cryptographically signed network_threat_v3.onnx│
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Media Return
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ AIR-GAPPED ON-PREMISES ENCLAVE                              │
- │  - sentinel-nexus verifies signature and deploys to fleet   │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["AIR-GAPPED ON-PREMISES ENCLAVE • sentinel-nexus exports signed telemetry bundle to USB • Physical Media Transfer"]
+    S2["INTERNET-CONNECTED ANALYSIS WORKSTATION • Uploads telemetry to app.aryorithm.com • Retrains weights via Cloud Forge farm • Downloads cryp..."]
+    S3["AIR-GAPPED ON-PREMISES ENCLAVE • sentinel-nexus verifies signature and deploys to fleet"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-step-1-exporting-telemetry-bundles">2. Step 1: Exporting Telemetry Bundles</h2>
 <p>On the air-gapped Nexus server, run <code>export_telemetry_bundle.py</code> to extract audit logs, performance traces, and curated active-learning CSVs onto an encrypted USB drive:</p>
@@ -8207,7 +8194,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8217,7 +8204,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

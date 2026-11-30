@@ -8,28 +8,11 @@ Building, linking, and configuring a 6-tier cyber-physical security ecosystem fr
 
 ## 1. Why a Topological Meta-Installer?
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ THE MANUAL COMPILATION LABYRINTH:                           │
- │ 1. Developer builds Tier 3 (sentinel)                       │
- │    -> FAILS: Undefined reference to xinfer::InferenceEngine │
- │ 2. Developer builds Tier 1 (xinfer)                         │
- │    -> FAILS: Missing OpenVINO / Level Zero headers          │
- │ 3. Developer installs Python packages globally              │
- │    -> FAILS: PEP 668 externally-managed-environment         │
- │ 4. Developer starts daemon via systemd                      │
- │    -> FAILS: Missing CAP_NET_ADMIN; eBPF attach denied      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ AUTOMATED BY SENTINEL-STACK
- ┌─────────────────────────────────────────────────────────────┐
- │ THE SENTINEL-STACK 1-COMMAND PARADIGM:                      │
- │ • Probes kernel, RAM, and mounts bpffs automatically        │
- │ • Resolves all OS dependencies non-interactively            │
- │ • Compiles Tiers 1 through 6 in mathematical DAG order      │
- │ • Deploys hardened systemd units with SCHED_RR real-time    │
- │ • Executes automated smoke tests across all 6 tiers         │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["THE MANUAL COMPILATION LABYRINTH: • 1. Developer builds Tier 3 (sentinel) • ＞ FAILS: Undefined reference to xinfer::InferenceEngine • 2. ..."]
+    S2["THE SENTINEL-STACK 1-COMMAND PARADIGM: • • Probes kernel, RAM, and mounts bpffs automatically • • Resolves all OS dependencies non-intera..."]
+    S1 --> S2
 ```
 
 ---

@@ -6,21 +6,11 @@ The NetFlow v9 and IPFIX (IETF RFC 7011) exporter aggregates continuous packet f
 
 ## 1. IPFIX Template Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ IPFIX Message Header (Version 0x000A, Length, Sequence No)   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Template Record (Set ID 2)                    ▼ Data Record (Set ID 256)
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Declares Information Element│         │ Flow Values:                │
- │ Types:                      │         │  • sourceIPv4Address        │
- │  • IE 8: sourceIPv4Address  │         │  • destinationIPv4Address   │
- │  • IE 12: destinationIPv4   │         │  • octetDeltaCount          │
- │  • IE 1: octetDeltaCount    │         │  • packetDeltaCount         │
- │  • IE 2: packetDeltaCount   │         │  • flowStartNanoseconds     │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["IPFIX Message Header (Version 0x000A, Length, Sequence No) • Template Record (Set ID 2) Data Record (Set ID 256)"]
+    S2["Declares Information Element / Flow Values: • Types: / • sourceIPv4Address • • IE 8: sourceIPv4Address / • destinationIPv4Address • • IE ..."]
+    S1 --> S2
 ```
 
 ---

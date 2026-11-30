@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,31 +8424,12 @@
 <p>The ADS-B dissector analyzes air traffic surveillance data feeds (1090 MHz Mode S Extended Squitter framed over Ethernet via <strong>Eurocontrol ASTERIX Category 021</strong> or SBS-1/BaseStation TCP port <strong>30003</strong>). It validates ICAO 24-bit aircraft transponder addresses, squawk codes, barometric altitudes, and flight paths.</p>
 <hr />
 <h2 id="1-asterix-cat-021-message-parsing">1. ASTERIX Cat 021 Message Parsing</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ ASTERIX Cat 021 Header: [ Category: 0x15 (21) ] [ Len: 2B ] │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Field Specification (FSPEC)
- ┌─────────────────────────────────────────────────────────────┐
- │ Decoded Flight Trajectory:                                  │
- │  • ICAO 24-bit Aircraft Address (e.g., 0x3C65B4)            │
- │  • Mode 3/A Squawk Code (e.g., 7700 Emergency, 7500 Hijack) │
- │  • Airspeed &amp; Mach Vector                                   │
- │  • Geometric vs. Barometric Altitude Delta                  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Transponder Spoofing                          ▼ Ghost Aircraft Injection
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Flags Unknown ICAO Hex      │         │ Flags Aircraft Appearing at │
- │ Codes Not in Civil Registry │         │ Mach 3 without Flight Plan  │
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │                                       │
-                └───────────────────┬───────────────────┘
-                                    │ Violation Logged
-                                    ▼
-       [ Injected Aircraft Discarded before Air Traffic Console ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["ASTERIX Cat 021 Header: [ Category: 0x15 (21) ] [ Len: 2B ] • Field Specification (FSPEC)"]
+    S2["Decoded Flight Trajectory: • • ICAO 24-bit Aircraft Address (e.g., 0x3C65B4) • • Mode 3/A Squawk Code (e.g., 7700 Emergency, 7500 Hijack)..."]
+    S3["Flags Unknown ICAO Hex / Flags Aircraft Appearing at • Codes Not in Civil Registry / Mach 3 without Flight Plan • Violation Logged • [ In..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-trapping-tcas-false-alarm-injections">2. Trapping TCAS False Alarm Injections</h2>
 <p>Adversaries inject synthetic ADS-B messages near real commercial flight paths to induce false Traffic Collision Avoidance System (TCAS) <strong>Resolution Advisories (RA)</strong>, forcing aircraft into emergency dives. </p>

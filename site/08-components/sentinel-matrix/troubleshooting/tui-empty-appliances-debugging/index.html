@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4344,7 +4344,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4865,7 +4865,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5740,7 +5740,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6507,7 +6507,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6626,7 +6626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7285,7 +7285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8149,17 +8149,22 @@
 <p>When launching <code>make tui</code>, the dashboard may initialize properly but display <strong><code>Connected Appliances: 0</code></strong> despite containers running in <code>docker ps</code>.</p>
 <hr />
 <h2 id="1-diagnosis-sequence">1. Diagnosis Sequence</h2>
-<div class="highlight"><pre><span></span><code> TUI Displays: "Connected Appliances: 0"
-                      │
-                      ▼ Check 1: Is sentinel-nexus healthy on port 50051?
- [ nc -zv 10.240.0.10 50051 ] ────────── FAILED ──► Restart Nexus container
-                      │ SUCCESS
-                      ▼ Check 2: Are edge nodes connecting to Nexus?
- [ docker logs sentinel-node-01 ] ────── ERROR ───► Check NEXUS_HOST routing
-                      │ NO ERRORS
-                      ▼ Check 3: Is sentinel-monitor polling port 9444?
- [ curl -N http://10.240.0.10:9444/stream ] ──────► Verify SSE event stream
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["TUI Displays: 'Connected Appliances: 0'"]
+    S2["Check 1: Is sentinel-nexus healthy on port 50051?"]
+    S3["nc -zv 10.240.0.10 50051"]
+    S4["Check 2: Are edge nodes connecting to Nexus?"]
+    S5["docker logs sentinel-node-01"]
+    S6["Check 3: Is sentinel-monitor polling port 9444?"]
+    S7["curl -N http://10.240.0.10:9444/stream"]
+    S8["SUCCESS • NO ERRORS"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8</code></pre>
 <hr />
 <h2 id="2-verifying-edge-appliance-environment-variables">2. Verifying Edge Appliance Environment Variables</h2>
 <p>Ensure that <code>sentinel-node-01</code> through <code>node-03</code> are configured with the static IP of <code>sentinel-nexus</code>:</p>
@@ -8227,13 +8232,13 @@
         
         
           
-          <a href="../../tutorials/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../tutorials/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

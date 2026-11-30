@@ -6,25 +6,15 @@
 
 ## 1. Indexing Taxonomy Pipeline
 
-```text
- Ingress XAI Record: Top Attribution = "MODBUS_REGISTER_SETPOINT_40001"
-                           │
-                           ▼ Rule Mapping Table
- ┌─────────────────────────────────────────────────────────────┐
- │ MITRE ATT&CK for ICS Taxonomy Alignment                     │
- ├─────────────────────────────────────────────────────────────┤
- │ Tactic    : TA0108 (Impair Process Control)                 │
- │ Technique : T0855 (Unauthorized Command Message)            │
- │ Severity  : CRITICAL (Level 4)                              │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ Update In-Memory Index
- ┌─────────────────────────────────────────────────────────────┐
- │ Global Threat Cache (Thread-Safe Bitmap Postings)           │
- │  • Index by MITRE ID   : "T0855" -> [Inc-1802, Inc-1805]    │
- │  • Index by Attacker IP: 198.51.100.42 -> [Inc-1802]        │
- │  • Index by Asset ID   : "plc-m340" -> [Inc-1802]           │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Ingress XAI Record: Top Attribution = 'MODBUS_REGISTER_SETPOINT_40001'"]
+    S2["Rule Mapping Table"]
+    S3["MITRE ATT&CK for ICS Taxonomy Alignment • Tactic : TA0108 (Impair Process Control) • Technique : T0855 (Unauthorized Command Message) • S..."]
+    S4["Global Threat Cache (Thread-Safe Bitmap Postings) • • Index by MITRE ID : 'T0855' -＞ [Inc-1802, Inc-1805] • • Index by Attacker IP: 198.5..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

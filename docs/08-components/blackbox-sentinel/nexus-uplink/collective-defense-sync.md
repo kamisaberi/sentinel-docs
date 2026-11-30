@@ -8,30 +8,21 @@ When an adversary targets any appliance in the global fleet, the attack signatur
 
 ## 1. Fleet Rule Ingestion Pipeline
 
-```text
- [ Attack Detected on Appliance #1 (e.g. Frankfurt) ]
-                        │
-                        ▼ Triggers Local eBPF Drop (< 0.84 µs)
- ┌─────────────────────────────────────────────────────────────┐
- │ Appliance #1 Emits ThreatIoC to Sentinel-Nexus              │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Transit to Fleet Hub: ~18 ms
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Sentinel-Nexus Collective Defense Bus                       │
- │  - Broadcasts FleetDefenseRule over gRPC Streaming Channels │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Fan-out Stream Transit: ~12 ms
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Appliance #2 (e.g. Munich): NexusUplink Rule Listener       │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Invokes KernelDropInjector in-process: ~2 ms
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Kernel BPF Map updated: blocked_ip_map[Attacker IP] = TTL   │
- └─────────────────────────────────────────────────────────────┘
-  TOTAL PROPAGATION LATENCY: 32 ms (< 50 ms SLA Bound)
+```mermaid
+flowchart TD
+    S1["[ Attack Detected on Appliance #1 (e.g. Frankfurt) ]"]
+    S2["Triggers Local eBPF Drop (＜ 0.84 µs)"]
+    S3["Appliance #1 Emits ThreatIoC to Sentinel-Nexus • Transit to Fleet Hub: ~18 ms"]
+    S4["Sentinel-Nexus Collective Defense Bus • Broadcasts FleetDefenseRule over gRPC Streaming Channels • Fan-out Stream Transit: ~12 ms"]
+    S5["Appliance #2 (e.g. Munich): NexusUplink Rule Listener • Invokes KernelDropInjector in-process: ~2 ms"]
+    S6["Kernel BPF Map updated: blocked_ip_map[Attacker IP] = TTL"]
+    S7["TOTAL PROPAGATION LATENCY: 32 ms (＜ 50 ms SLA Bound)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
 ```
 
 ---

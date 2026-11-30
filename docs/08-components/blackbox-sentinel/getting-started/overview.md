@@ -12,20 +12,13 @@ Traditional Security Information and Event Management (SIEM) and Extended Detect
 
 `blackbox-sentinel` is deployed as an on-premises physical appliance (or localized virtual machine) positioned directly on the operational network boundary:
 
-```text
- [ INDUSTRIAL OT / HEALTHCARE ENCLAVE ]
-                  │
-                  ▼ Ingress Packets (SPAN / TAP / Inline)
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Edge Appliance                            │
- │  - In-Memory Protocol Dissection (< 5 µs)                   │
- │  - Local Microsecond AI Scoring (OpenVINO / TensorRT NPU)   │
- │  - Direct In-Kernel eBPF Drops (< 0.84 µs)                  │
- │  - Embedded On-Appliance SIEM Storage                       │
- └────────────────┬────────────────────────────┬───────────────┘
-                  │                            │
-                  ▼ Clean Traffic              ▼ Filtered Telemetry Only
-          [ Protected PLCs ]           [ Nexus Central Hub ]
+```mermaid
+flowchart TD
+    S1["[ INDUSTRIAL OT / HEALTHCARE ENCLAVE ]"]
+    S2["Ingress Packets (SPAN / TAP / Inline)"]
+    S3["Blackbox-Sentinel Edge Appliance • In-Memory Protocol Dissection (＜ 5 µs) • Local Microsecond AI Scoring (OpenVINO / TensorRT NPU) • Dire..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

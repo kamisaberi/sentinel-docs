@@ -6,33 +6,13 @@ The AIS (Automatic Identification System) dissector inspects maritime navigation
 
 ## 1. AIS Sentence Deconstruction
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Encapsulated AIS Sentence: !AIVDM,1,1,,A,13u?etPv2;0n:O2qE...│
- └──────────────────────────────┬──────────────────────────────┘
-                                │ 6-Bit ASCII to Binary Bitstream
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Decoded AIS Message (e.g. Type 1/2/3: Position Report)      │
- │  • Message Type: 6 bits                                     │
- │  • Repeat Indicator: 2 bits                                 │
- │  • MMSI (Vessel ID): 30 bits                                │
- │  • Navigation Status: 4 bits (Under way, At anchor, etc.)   │
- │  • Rate of Turn (ROT) & Speed Over Ground (SOG): 10 bits    │
- │  • Longitude: 28 bits | Latitude: 27 bits                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ MMSI Whitelist Check                          ▼ Kinematic Plausibility
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Identifies Spoofed MID /    │         │ Traps Impossible Velocity   │
- │ Out-of-Range Country Codes  │         │ (> 40 Knots for Bulk Cargo) │
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │                                       │
-                └───────────────────┬───────────────────┘
-                                    │ Threat Confirmed
-                                    ▼
-       [ Drops Injected Ghost Ship Frames before Port ECDIS Display ]
+```mermaid
+flowchart TD
+    S1["Encapsulated AIS Sentence: !AIVDM,1,1,,A,13u?etPv2;0n:O2qE... • 6-Bit ASCII to Binary Bitstream"]
+    S2["Decoded AIS Message (e.g. Type 1/2/3: Position Report) • • Message Type: 6 bits • • Repeat Indicator: 2 bits • • MMSI (Vessel ID): 30 bit..."]
+    S3["Identifies Spoofed MID / / Traps Impossible Velocity • Out-of-Range Country Codes / (＞ 40 Knots for Bulk Cargo) • Threat Confirmed • [ Dr..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

@@ -6,14 +6,23 @@ Intrusion Prevention Systems (such as **Suricata** and **Snort 3**) running in i
 
 ## 1. Latency & Architecture Comparison
 
-```text
-SURICATA INLINE NFQUEUE (~15,000 µs to 50,000 µs Reaction Time):
-[ Kernel Stack ] ──(Netlink Socket Copy)──► [ Userspace Daemon ] ──(Verdict)──► [ Kernel Netfilter ]
-
---------------------------------------------------------------------------------
-
-BLACKBOX-ESSENTIAL IN-KERNEL XDP (< 0.84 µs Reaction Time):
-[ Driver Hook ] ──► [ In-Kernel BPF Map Lookup ] ──► [ XDP_DROP ]
+```mermaid
+flowchart TD
+    S1["SURICATA INLINE NFQUEUE (~15,000 µs to 50,000 µs Reaction Time):"]
+    S2["Kernel Stack"]
+    S3["Userspace Daemon"]
+    S4["Kernel Netfilter"]
+    S5["BLACKBOX-ESSENTIAL IN-KERNEL XDP (＜ 0.84 µs Reaction Time):"]
+    S6["Driver Hook"]
+    S7["In-Kernel BPF Map Lookup"]
+    S8["XDP_DROP"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ---

@@ -6,27 +6,13 @@
 
 ## 1. Threat Vectors Mitigated
 
-```text
- [ Ingress User / API Prompt Stream ]
-                 │
-                 ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 23_ai_trism Deep Semantic Inspector                         │
- └───────────────┬─────────────────────────────────────────────┘
-                 │
-        ┌────────┼────────────────────────┬────────────────────┐
-        ▼        ▼                        ▼                    ▼
- ┌─────────────┐ ┌──────────────────────┐ ┌──────────────────┐ ┌────────────────┐
- │ Jailbreak / │ │ Adversarial          │ │ Training Data    │ │ Sensitive PII /│
- │ Injection   │ │ Perturbation         │ │ Extraction       │ │ Vault Token    │
- │ "Ignore all │ │ High-frequency noise │ │ System prompt    │ │ Exfiltration   │
- │ instructions│ │ in input images      │ │ probing attacks  │ │ Leakage        │
- └──────┬──────┘ └──────────┬───────────┘ └────────┬─────────┘ └───────┬────────┘
-        │                   │                      │                   │
-        └───────────────────┼──────────────────────┴───────────────────┘
-                            │ Violation Detected
-                            ▼
- [ Prompt Sanitized / Request Blocked with HTTP 403 Forbidden ]
+```mermaid
+flowchart TD
+    S1["[ Ingress User / API Prompt Stream ]"]
+    S2["23_ai_trism Deep Semantic Inspector"]
+    S3["Jailbreak / / Adversarial / Training Data / Sensitive PII / • Injection / Perturbation / Extraction / Vault Token • 'Ignore all / High-fr..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

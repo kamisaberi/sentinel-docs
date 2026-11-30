@@ -6,16 +6,13 @@ This tutorial demonstrates how to benchmark and stress-test the `blackbox::Event
 
 ## 1. Benchmarking Architecture
 
-```text
- [ Thread 0: Dedicated High-Rate Producer ]
-                    │
-                    ▼ try_enqueue() at maximum CPU frequency
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox::EventRingBuffer (Capacity: 131,072 Slots)         │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │ try_dequeue()                │ try_dequeue()
-                ▼                              ▼
- [ Consumer Thread 1 (Core 2) ]  [ Consumer Thread 2 (Core 3) ]
+```mermaid
+flowchart TD
+    S1["[ Thread 0: Dedicated High-Rate Producer ]"]
+    S2["try_enqueue() at maximum CPU frequency"]
+    S3["blackbox::EventRingBuffer (Capacity: 131,072 Slots) • try_dequeue() try_dequeue() • [ Consumer Thread 1 (Core 2) ] [ Consumer Thread 2 (C..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

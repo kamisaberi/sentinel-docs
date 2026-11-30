@@ -6,21 +6,11 @@ When an edge appliance (`blackbox-sentinel`) fails to register with `sentinel-ne
 
 ## 1. Handshake Failure Modes & Root Causes
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Error Trace: gRPC UNAUTHENTICATED (16)                      │
- ├─────────────────────────────────────────────────────────────┤
- │ • Cause 1: Client certificate not signed by trusted Nexus CA│
- │ • Cause 2: Appliance system clock skewed > 300 seconds      │
- │ • Cause 3: Appliance revoked in data/nexus_state.json        │
- └─────────────────────────────────────────────────────────────┘
- ┌─────────────────────────────────────────────────────────────┐
- │ Error Trace: CompleteEnrollment Failed (TPM_REJECTED)       │
- ├─────────────────────────────────────────────────────────────┤
- │ • Cause 1: PCR 0 firmware digest does not match golden image│
- │ • Cause 2: Replay attack detected (Challenge nonce mismatch)│
- │ • Cause 3: Non-monotonic TPM hardware counter regression    │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Error Trace: gRPC UNAUTHENTICATED (16) • • Cause 1: Client certificate not signed by trusted Nexus CA • • Cause 2: Appliance system clock..."]
+    S2["Error Trace: CompleteEnrollment Failed (TPM_REJECTED) • • Cause 1: PCR 0 firmware digest does not match golden image • • Cause 2: Replay ..."]
+    S1 --> S2
 ```
 
 ---

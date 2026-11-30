@@ -6,21 +6,13 @@
 
 ## 1. Dynamic Quarantine Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ 08_nac Dynamic Controller                                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Threat Detected (Subsystems 01-26)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ RADIUS Change of Authorization (RFC 5176 CoA-Request)       │
- │   - Dispatched to Managed Switch (Cisco, Hirschmann, Moxa)  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Switch Reassigns Port
- ┌─────────────────────────────────────────────────────────────┐
- │ Port Switched: VLAN 10 (Production) ──► VLAN 999 (Quarantine)│
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["08_nac Dynamic Controller • Threat Detected (Subsystems 01-26)"]
+    S2["RADIUS Change of Authorization (RFC 5176 CoA-Request) • Dispatched to Managed Switch (Cisco, Hirschmann, Moxa) • Switch Reassigns Port"]
+    S3["Port Switched: VLAN 10 (Production) VLAN 999 (Quarantine)"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

@@ -6,26 +6,27 @@
 
 ## 1. Architectural Comparison
 
-```text
-NATIVE DRIVER MODE (XDP_FLAGS_DRV_MODE):
-[ NIC Hardware DMA ] ──► [ Driver Rx Ring ] ──► [ xdp_filter.o ] ──► XDP_DROP (< 0.84 µs)
-                                                       │
-                                                       ▼ XDP_PASS
-                                             [ alloc_skb() ] ──► Linux Network Stack
-
---------------------------------------------------------------------------------
-
-GENERIC SKB MODE (XDP_FLAGS_SKB_MODE):
-[ NIC Hardware DMA ] ──► [ Driver Rx Ring ] ──► [ alloc_skb() ]
-                                                       │
-                                                       ▼
-                                            [ netif_receive_skb() ]
-                                                       │
-                                                       ▼
-                                              [ xdp_filter.o ] ──► XDP_DROP (~2.5 - 5.0 µs)
-                                                       │
-                                                       ▼ XDP_PASS
-                                             [ TCP/IP Stack ]
+```mermaid
+flowchart TD
+    S1["NATIVE DRIVER MODE (XDP_FLAGS_DRV_MODE):"]
+    S2["NIC Hardware DMA"]
+    S3["Driver Rx Ring"]
+    S4["xdp_filter.o"]
+    S5["XDP_PASS"]
+    S6["alloc_skb()"]
+    S7["GENERIC SKB MODE (XDP_FLAGS_SKB_MODE):"]
+    S8["[ netif_receive_skb() ]"]
+    S9["XDP_PASS"]
+    S10["[ TCP/IP Stack ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
 ```
 
 ---

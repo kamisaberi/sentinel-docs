@@ -8,23 +8,11 @@ The **NIST Special Publication 800-218** establishes the Secure Software Develop
 
 ## 1. Traceability to NIST SSDF Practice PW.8
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ NIST SP 800-218 Practice PW.8 (Protect Software & AI Models)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ Task PW.8.1   │       │ Task PW.8.2   │       │ Task PW.8.3   │
- │ Model Source  │       │ Cryptographic │       │ Secure Weight │
- │ Integrity     │       │ Manifests     │       │ Deployment    │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         ▼                       ▼                       ▼
- Safety gate verifies    SHA-256 checksum        Staged rollout  │
- weights against known   manifest generated      (Canary 5%) with│
- golden attack corpus.   for all ONNX models.    RollbackGuard.  │
+```mermaid
+flowchart TD
+    S1["NIST SP 800-218 Practice PW.8 (Protect Software & AI Models)"]
+    S2["Task PW.8.1 / Task PW.8.2 / Task PW.8.3 • Model Source / Cryptographic / Secure Weight • Integrity / Manifests / Deployment • Safety gate..."]
+    S1 --> S2
 ```
 
 ---

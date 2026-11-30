@@ -14,39 +14,17 @@ $$V = \{ \text{xinfer}, \text{blackbox}, \text{sentinel}, \text{forge}, \text{la
 
 The dependency edges $E$ denote compile-time and link-time requirements:
 
-```text
-               ┌────────────────────────────────────────────────────────┐
-               │              TIER 1: xinfer-essential                  │
-               │              Outputs: libxinfer.so                     │
-               └──────────┬──────────────────┬──────────────────┬───────┘
-                          │                  │                  │
-                          ▼                  │                  │
- ┌─────────────────────────────────┐         │                  │
- │   TIER 2: blackbox-essential    │         │                  │
- │   Outputs: libblackbox.so       │         │                  │
- │            xdp_filter.o         │         │                  │
- └────────────────┬────────────────┘         │                  │
-                  │                          │                  │
-                  ▼                          ▼                  │
- ┌──────────────────────────────────────────────────┐           │
- │            TIER 3: blackbox-sentinel             │           │
- │            Outputs: sentinel daemon              │           │
- └────────────────────────┬─────────────────────────┘           │
-                          │                                     │
-                          ├──────────────────┐                  │
-                          ▼                  ▼                  ▼
- ┌─────────────────────────────────┐   ┌─────────────────────────────────┐
- │       TIER 4: xinfer-forge      │   │       TIER 5: sentinel-lab      │
- │       Outputs: forge-cli        │   │       Outputs: sentinel_lab     │
- └────────────────┬────────────────┘   └────────────────┬────────────────┘
-                  │                                     │
-                  └──────────────────┬──────────────────┘
-                                     │
-                                     ▼
- ┌──────────────────────────────────────────────────────────────────────┐
- │                      TIER 6: sentinel-nexus                          │
- │                      Outputs: sentinel-nexus daemon, nexus-ctl CLI   │
- └──────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["TIER 1: xinfer-essential • Outputs: libxinfer.so"]
+    S2["TIER 2: blackbox-essential • Outputs: libblackbox.so • xdp_filter.o"]
+    S3["TIER 3: blackbox-sentinel • Outputs: sentinel daemon"]
+    S4["TIER 4: xinfer-forge / TIER 5: sentinel-lab • Outputs: forge-cli / Outputs: sentinel_lab"]
+    S5["TIER 6: sentinel-nexus • Outputs: sentinel-nexus daemon, nexus-ctl CLI"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

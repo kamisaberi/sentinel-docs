@@ -6,21 +6,11 @@
 
 ## 1. Accelerator Discovery Matrix
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Hardware Accelerator Discovery Prober                       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Probes for Intel Hardware                     ▼ Probes for NVIDIA Hardware
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Level Zero / NPU Character  │         │ CUDA Driver & Toolkits      │
- │ /dev/accel/accel0 exists?   │         │ nvidia-smi / /usr/local/cuda│
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │ FOUND                                 │ FOUND
-                ▼                                       ▼
-  -DXINFER_ENABLE_OPENVINO=ON             -DXINFER_ENABLE_TENSORRT=ON
-  -DENABLE_OPENVINO=ON                    -DXINFER_ENABLE_CUDA=ON
+```mermaid
+flowchart TD
+    S1["Hardware Accelerator Discovery Prober • Probes for Intel Hardware Probes for NVIDIA Hardware"]
+    S2["Level Zero / NPU Character / CUDA Driver & Toolkits • /dev/accel/accel0 exists? / nvidia-smi / /usr/local/cuda • FOUND FOUND • DXINFER_EN..."]
+    S1 --> S2
 ```
 
 ---

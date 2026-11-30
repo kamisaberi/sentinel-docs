@@ -12,12 +12,17 @@ $$d = 2R \cdot \arcsin\left(\sqrt{\sin^2\left(\frac{\Delta \phi}{2}\right) + \co
 
 $$\text{Velocity} = \frac{d(A, B)}{t_2 - t_1}$$
 
-```text
- 12:00:00 UTC: Login from Berlin, Germany (52.5200° N, 13.4050° E)
- 12:15:00 UTC: Login from Tokyo, Japan   (35.6762° N, 139.6503° E)
- Distance    : 8,918 km
- Elapsed Time: 15 Minutes (0.25 Hours)
- Calculated Velocity: 35,672 km/h  ──► IMPOSSIBLE TRAVEL CONFIRMED!
+```mermaid
+flowchart TD
+    S1["12:00:00 UTC: Login from Berlin, Germany (52.5200° N, 13.4050° E)"]
+    S2["12:15:00 UTC: Login from Tokyo, Japan (35.6762° N, 139.6503° E)"]
+    S3["Distance : 8,918 km"]
+    S4["Elapsed Time: 15 Minutes (0.25 Hours)"]
+    S5["Calculated Velocity: 35,672 km/h IMPOSSIBLE TRAVEL CONFIRMED!"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

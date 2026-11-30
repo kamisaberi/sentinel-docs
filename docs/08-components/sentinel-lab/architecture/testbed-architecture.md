@@ -6,32 +6,15 @@
 
 ## 1. Internal Engine Subsystems
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Raw Network Ingress: Linux AF_PACKET / AF_XDP Driver Hook   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Zero-Copy Buffer Descriptor
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Ingestion Worker Loop (Non-Blocking Epoll / Busy-Poll)   │
- │   - Validates SLAB Magic Header: 0x534C4142                 │
- │   - Memory-maps raw payload pointer directly to Tensor view │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Passes std::span<const float>
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 2. Silicon Evaluation Engine (libxinfer.so Integration)     │
- │   - Dispatches forward pass to Intel NPU or NVIDIA GPU      │
- │   - Captures exact hardware execution cycle counts          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Ground Truth Parity Check                     ▼ Hardware Timestamping
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ 3. Scientific Metric Engine │         │ 4. Latency Distribution Bin │
- │  - Increments Confusion Mat │         │  - High-Resolution Latency  │
- │  - Real-Time F1 / Accuracy  │         │    Histogram (Nanosecond)   │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Raw Network Ingress: Linux AF_PACKET / AF_XDP Driver Hook • Zero-Copy Buffer Descriptor"]
+    S2["1. Ingestion Worker Loop (Non-Blocking Epoll / Busy-Poll) • Validates SLAB Magic Header: 0x534C4142 • Memory-maps raw payload pointer dir..."]
+    S3["2. Silicon Evaluation Engine (libxinfer.so Integration) • Dispatches forward pass to Intel NPU or NVIDIA GPU • Captures exact hardware ex..."]
+    S4["3. Scientific Metric Engine / 4. Latency Distribution Bin • Increments Confusion Mat / High-Resolution Latency • Real-Time F1 / Accuracy ..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

@@ -6,23 +6,11 @@ The **IEC 62443** standard establishes cybersecurity requirements for Industrial
 
 ## 1. Foundational Requirements (FR) Fleet Traceability
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ IEC 62443-3-3 Fleet Governance Engine                       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ FR 3: SYSTEM  │       │ FR 5: ZONE    │       │ FR 7: RESOURCE│
- │   INTEGRITY   │       │ SEGMENTATION  │       │  AVAILABILITY │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         ▼                       ▼                       ▼
- Central audit of        Validates eBPF conduit  Verifies zero packet
- Modbus, S7, DNP3, and   isolation between Purdue loss across line-rate
- IEC 104 dissectors      Level 3 and Field PLCs. 10GbE edge adapters.
- active across fleet.
+```mermaid
+flowchart TD
+    S1["IEC 62443-3-3 Fleet Governance Engine"]
+    S2["FR 3: SYSTEM / FR 5: ZONE / FR 7: RESOURCE • INTEGRITY / SEGMENTATION / AVAILABILITY • Central audit of Validates eBPF conduit Verifies z..."]
+    S1 --> S2
 ```
 
 ---

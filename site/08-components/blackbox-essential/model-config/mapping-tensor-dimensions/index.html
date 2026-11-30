@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1572,7 +1572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2062,7 +2062,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2089,7 +2089,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2775,7 +2775,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2894,7 +2894,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2986,7 +2986,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3078,7 +3078,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3170,7 +3170,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3262,7 +3262,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3354,7 +3354,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3381,7 +3381,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4013,7 +4013,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4040,7 +4040,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4780,7 +4780,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4807,7 +4807,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5655,7 +5655,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5682,7 +5682,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6449,7 +6449,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6541,7 +6541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6568,7 +6568,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7200,7 +7200,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7227,7 +7227,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8141,29 +8141,12 @@
 <p><code>blackbox-essential</code> supports diverse neural network topologies by providing pre-built mapping dictionaries for common security benchmarks and industrial telemetry profiles.</p>
 <hr />
 <h2 id="1-supported-dimension-profiles">1. Supported Dimension Profiles</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ 32-Dimensional Default NetFlow Vector (Default Autoencoder) │
- │  - Features: Flow duration, bytes/packets in/out, flag      │
- │    counts (SYN, RST, PSH, ACK), min/max/mean packet lengths,│
- │    TCP window statistics, and protocol encodings.           │
- └─────────────────────────────────────────────────────────────┘
-                               ▲
-                               │
- ┌─────────────────────────────┴───────────────────────────────┐
- │ 42-Dimensional Extended Cyber-Physical SCADA Profile        │
- │  - Features: The standard 32 NetFlow features PLUS 10 Modbus│
- │    and DNP3 application layer metrics (Function Code, Coil  │
- │    Quantity, Register Write Spikes, APDU Entropy).          │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 80-Dimensional Academic Benchmark Profile (CIC-IDS-2017)     │
- │  - Features: Comprehensive statistical telemetry including  │
- │    bidirectional inter-arrival time standard deviations,    │
- │    sub-flow forward/backward metrics, and active/idle means.│
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["32-Dimensional Default NetFlow Vector (Default Autoencoder) • Features: Flow duration, bytes/packets in/out, flag • counts (SYN, RST, PSH..."]
+    S2["42-Dimensional Extended Cyber-Physical SCADA Profile • Features: The standard 32 NetFlow features PLUS 10 Modbus • and DNP3 application l..."]
+    S3["80-Dimensional Academic Benchmark Profile (CIC-IDS-2017) • Features: Comprehensive statistical telemetry including • bidirectional inter-..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-normalization-mathematics">2. Normalization Mathematics</h2>
 <p>To keep model weights stable, feature values are normalized into bounded ranges using three mathematical strategies:</p>

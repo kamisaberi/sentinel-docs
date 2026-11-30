@@ -6,36 +6,45 @@ This tutorial demonstrates the complete closed-loop lifecycle of the Aryorithm e
 
 ## 1. Test Execution Sequence
 
-```text
- [ Step 1: Launch Grid & Open Terminal TUI ]
-    $ make up && make tui
-                       │
-                       ▼
- [ Step 2: Trigger Zero-Day Attack from Adversary (.99) ]
-    $ make attack-modbus
-    -> In-Kernel XDP Filter drops attack on Node 01 in 0.81 µs.
-    -> Threat score lies in uncertainty boundary (0.52).
-                       │
-                       ▼
- [ Step 3: Nexus Dataset Curator Packages Batch ]
-    -> Ingests boundary flow into forge_dataset_*.csv.
-    -> Writes to /shared/datasets/.
-                       │
-                       ▼
- [ Step 4: Forge Executes Continual Adaptation Loop ]
-    -> forge_watcher.py detects batch via inotify.
-    -> Trains TabularMAE across 5 epochs (MAE + InfoNCE).
-    -> Passes Golden Attacks Safety Gate (100% Score: 52/52).
-    -> Compiles PyTorch -> network_threat_v2.onnx.
-                       │
-                       ▼
- [ Step 5: Nexus Promotes Model to Canary ]
-    -> Stages model via POST /api/v1/ota/stage.
-    -> Node 01 executes in-memory atomic pointer swap (< 50ms).
-                       │
-                       ▼
- [ Step 6: Parity Confirmation ]
-    -> Re-launching the attack yields confidence score > 0.95!
+```mermaid
+flowchart TD
+    S1["[ Step 1: Launch Grid & Open Terminal TUI ]"]
+    S2["$ make up && make tui"]
+    S3["[ Step 2: Trigger Zero-Day Attack from Adversary (.99) ]"]
+    S4["$ make attack-modbus"]
+    S5["＞ In-Kernel XDP Filter drops attack on Node 01 in 0.81 µs."]
+    S6["＞ Threat score lies in uncertainty boundary (0.52)."]
+    S7["[ Step 3: Nexus Dataset Curator Packages Batch ]"]
+    S8["＞ Ingests boundary flow into forge_dataset_*.csv."]
+    S9["＞ Writes to /shared/datasets/."]
+    S10["[ Step 4: Forge Executes Continual Adaptation Loop ]"]
+    S11["＞ forge_watcher.py detects batch via inotify."]
+    S12["＞ Trains TabularMAE across 5 epochs (MAE + InfoNCE)."]
+    S13["＞ Passes Golden Attacks Safety Gate (100% Score: 52/52)."]
+    S14["＞ Compiles PyTorch -＞ network_threat_v2.onnx."]
+    S15["[ Step 5: Nexus Promotes Model to Canary ]"]
+    S16["＞ Stages model via POST /api/v1/ota/stage."]
+    S17["＞ Node 01 executes in-memory atomic pointer swap (＜ 50ms)."]
+    S18["[ Step 6: Parity Confirmation ]"]
+    S19["＞ Re-launching the attack yields confidence score ＞ 0.95!"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
+    S11 --> S12
+    S12 --> S13
+    S13 --> S14
+    S14 --> S15
+    S15 --> S16
+    S16 --> S17
+    S17 --> S18
+    S18 --> S19
 ```
 
 ---

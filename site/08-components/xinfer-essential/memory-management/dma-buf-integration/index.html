@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6277,7 +6277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6304,7 +6304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7172,7 +7172,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7199,7 +7199,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8085,25 +8085,18 @@
 <p>In high-frequency cyber-physical systems, transferring network packets or camera sensor data across PCIe and system memory buses using standard <code>read()</code>, <code>write()</code>, or <code>memcpy()</code> primitives degrades performance. <code>xinfer-essential</code> integrates with the Linux kernel <strong>DMA-BUF</strong> and <strong>DMA-Heap</strong> subsystems to map physical memory directly into accelerator hardware MMUs.</p>
 <hr />
 <h2 id="1-linux-dma-buf-architecture">1. Linux DMA-BUF Architecture</h2>
-<div class="highlight"><pre><span></span><code>[ Linux Kernel Subsystem: AF_XDP / V4L2 / DRM ]
-                         │
-                         ▼ Allocates contiguous physical memory pages
-+─────────────────────────────────────────────────────────────+
-| Kernel DMA-BUF Exporter (/dev/dma_heap/system)              |
-|   - Exposes buffer handle as standard file descriptor (int fd)|
-|   - Eliminates kernel-to-user memory transitions            |
-+─────────────────────────────────────────────────────────────+
-                         │
-                         ▼ Transfers raw file descriptor
-+─────────────────────────────────────────────────────────────+
-| xinfer::Tensor (DMA-BUF Direct Importer)                    |
-|   - Imports descriptor into accelerator page tables         |
-|   - Maintains zero-copy view of physical RAM                |
-+─────────────────────────────────────────────────────────────+
-         │                                       │
-         ▼ (Hardware MMU Direct Access)          ▼ (Hardware MMU Direct Access)
-[ Rockchip RKNN NPU Core ]              [ Intel Level Zero / DRM i915 ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Linux Kernel Subsystem: AF_XDP / V4L2 / DRM ]"]
+    S2["Allocates contiguous physical memory pages"]
+    S3["Kernel DMA-BUF Exporter (/dev/dma_heap/system) • Exposes buffer handle as standard file descriptor (int fd) • Eliminates kernel-to-user m..."]
+    S4["Transfers raw file descriptor"]
+    S5["xinfer::Tensor (DMA-BUF Direct Importer) • Imports descriptor into accelerator page tables • Maintains zero-copy view of physical RAM"]
+    S6["(Hardware MMU Direct Access) (Hardware MMU Direct Access) • [ Rockchip RKNN NPU Core ] [ Intel Level Zero / DRM i915 ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6</code></pre>
 <hr />
 <h2 id="2-kernel-interface-synchronization-ioctls">2. Kernel Interface &amp; Synchronization IOCTLs</h2>
 <p>Because CPU caches and accelerator memory buses can become desynchronized, <code>xinfer-essential</code> executes cache management commands directly against the file descriptor using <code>linux/dma-buf.h</code> primitives:</p>

@@ -6,25 +6,13 @@ The `live_adversary_daemon.py` script runs continuously inside `sentinel-adversa
 
 ## 1. Automated Execution Loop
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 1: RECONNAISSANCE SWEEP                               │
- │  - Executes nmap -sS port discovery against all edge nodes  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Wait 10 Seconds
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 2: SCADA COIL OVERRIDE BURST                          │
- │  - Executes mbpoll FC05 write against Substation (.101:502) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Wait 15 Seconds
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 3: L7 WEB API EXPLOITATION                            │
- │  - Executes cURL SQL injection bursts against Web UI (8443) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                └──► Repeats Cycle Continuously
+```mermaid
+flowchart TD
+    S1["PHASE 1: RECONNAISSANCE SWEEP • Executes nmap -sS port discovery against all edge nodes • Wait 10 Seconds"]
+    S2["PHASE 2: SCADA COIL OVERRIDE BURST • Executes mbpoll FC05 write against Substation (.101:502) • Wait 15 Seconds"]
+    S3["PHASE 3: L7 WEB API EXPLOITATION • Executes cURL SQL injection bursts against Web UI (8443) • Repeats Cycle Continuously"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

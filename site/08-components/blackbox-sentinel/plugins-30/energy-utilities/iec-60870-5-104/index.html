@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3097,7 +3097,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3216,7 +3216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3308,7 +3308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3400,7 +3400,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3492,7 +3492,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3584,7 +3584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3676,7 +3676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4335,7 +4335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5102,7 +5102,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5977,7 +5977,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6771,7 +6771,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6863,7 +6863,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7522,7 +7522,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8446,34 +8446,16 @@
 <p>The IEC 60870-5-104 (IEC 104) dissector inspects electric transmission and distribution telecontrol traffic communicating over TCP port <strong>2404</strong>. It parses Application Protocol Control Information (APCI) frames and Application Service Data Units (ASDU), intercepting unauthorized switchgear commands and grid sabotage attempts (e.g., <strong>Industroyer / CrashOverride</strong>).</p>
 <hr />
 <h2 id="1-frame-structure-dissection-pipeline">1. Frame Structure &amp; Dissection Pipeline</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ APCI Header (6 Bytes: Start Byte 0x68, APDU Length, Control)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ I-Format (Information)▼ S-Format (Supervisory)▼ U-Format (Unnumbered)
- ┌──────────────────────┐┌──────────────┐        ┌──────────────┐
- │ Carries ASDU Payload ││ Flow Control │        │ STARTDT /    │
- │ (Telecontrol Frames) ││ &amp; Sequence   │        │ STOPDT / TEST│
- └──────────┬───────────┘└──────────────┘        └──────────────┘
-            │
-            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ ASDU (Application Service Data Unit)                        │
- │  [ Type ID: 1B ] [ Cause of Transmission: 2B ]              │
- │  [ Common Address: 2B ] [ Information Object Address: 3B ]   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Telemetry Monitoring                          ▼ Telecontrol Commands
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Type 30: Measured Float     │         │ Type 45: Single Command     │
- │ Type 13: Measured Short     │         │ Type 46: Double Command     │
- └─────────────────────────────┘         └──────────────┬──────────────┘
-                                                        │
-                                                        ▼
-                        [ Detects Unauthorized Breaker Trip IOAs ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["APCI Header (6 Bytes: Start Byte 0x68, APDU Length, Control) • I-Format (Information) S-Format (Supervisory) U-Format (Unnumbered)"]
+    S2["Carries ASDU Payload Flow Control / STARTDT / • (Telecontrol Frames) &amp; Sequence / STOPDT / TEST"]
+    S3["ASDU (Application Service Data Unit) • [ Type ID: 1B ] [ Cause of Transmission: 2B ] • [ Common Address: 2B ] [ Information Object Addres..."]
+    S4["Type 30: Measured Float / Type 45: Single Command • Type 13: Measured Short / Type 46: Double Command"]
+    S5["[ Detects Unauthorized Breaker Trip IOAs ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-in-memory-attack-signature-trapping-iec104dissectorcpp">2. In-Memory Attack Signature Trapping (<code>Iec104Dissector.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sentinel/dissector_interface.hpp&gt;</span>

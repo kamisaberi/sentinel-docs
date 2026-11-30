@@ -6,24 +6,15 @@ Subscribers to the Aryorithm Global Defense Consortium opt-in to receive anonymi
 
 ## 1. Global Feed Ingestion & eBPF Verification
 
-```text
- Aryorithm Global Threat Cloud (app.aryorithm.com)
-                       │
-                       ▼ GET /api/v1/threats/global-feed (Polled every 60s)
- ┌─────────────────────────────────────────────────────────────┐
- │ SaaSConnector::poll_global_threat_feed()                    │
- ├─────────────────────────────────────────────────────────────┤
- │ Ingests verified zero-day IoC records:                      │
- │  • Target IPv4 / Subnet CIDR                                │
- │  • Verified Attestation: Discovered on TIER 1 Hardware      │
- │  • MITRE ATT&CK Technique ID & Threat Signature             │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Direct Local In-Kernel Injection
- ┌─────────────────────────────────────────────────────────────┐
- │ Injected into local Nexus Collective Defense Bus (< 50ms)   │
- │ -> Programmed into all 5,000 edge eBPF blocked_ip_map tables│
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Aryorithm Global Threat Cloud (app.aryorithm.com)"]
+    S2["GET /api/v1/threats/global-feed (Polled every 60s)"]
+    S3["SaaSConnector::poll_global_threat_feed() • Ingests verified zero-day IoC records: • • Target IPv4 / Subnet CIDR • • Verified Attestation:..."]
+    S4["Injected into local Nexus Collective Defense Bus (＜ 50ms) • ＞ Programmed into all 5,000 edge eBPF blocked_ip_map tables"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

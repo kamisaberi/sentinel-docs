@@ -6,36 +6,17 @@ The Siemens S7Comm dissector inspects industrial communications targeting **Siem
 
 ## 1. Frame Encapsulation Architecture
 
-```text
- [ TCP Port 102 Stream ]
-           │
-           ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ TPKT Header (RFC 1006 - 4 Bytes: Version 3, Reserved, Length)│
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ COTP Header (ISO 8073 - Connection-Oriented Transport Prot)  │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ S7Comm Header (Protocol ID 0x32, ROSCTR: Job, Ack, UserData) │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-        ┌──────────────────────┼──────────────────────┐
-        ▼ PLC Control Commands ▼ Data Block Mutations ▼ Diagnostics
- ┌──────────────┐       ┌──────────────┐       ┌──────────────┐
- │ Stop PLC     │       │ Write Var:   │       │ Read SZL /   │
- │ (0x29)       │       │ DB1.DBB0     │       │ Request Diag │
- │ (CRITICAL)   │       │ (Tampering)  │       │ (Recon)      │
- └──────┬───────┘       └──────┬───────┘       └──────────────┘
-        │                      │
-        └──────────┬───────────┘
-                   │ Attack Identified
-                   ▼
- [ Source IP Blocked in Kernel (< 0.84 µs) -> PLC Shielded ]
+```mermaid
+flowchart TD
+    S1["[ TCP Port 102 Stream ]"]
+    S2["TPKT Header (RFC 1006 - 4 Bytes: Version 3, Reserved, Length)"]
+    S3["COTP Header (ISO 8073 - Connection-Oriented Transport Prot)"]
+    S4["S7Comm Header (Protocol ID 0x32, ROSCTR: Job, Ack, UserData) • PLC Control Commands Data Block Mutations Diagnostics"]
+    S5["Stop PLC / Write Var: / Read SZL / • (0x29) / DB1.DBB0 / Request Diag • (CRITICAL) / (Tampering) / (Recon) • Attack Identified • [ Source..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

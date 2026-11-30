@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,23 +8424,16 @@
 <p>The PROFINET RT dissector analyzes high-speed industrial Ethernet automation frames operating over <strong>EtherType <code>0x8892</code></strong>. It inspects Real-Time (RT) cyclic process data and Acyclic Discovery and Configuration Protocol (DCP) transactions without adding propagation delay to manufacturing motion-control loops.</p>
 <hr />
 <h2 id="1-profinet-frame-categorization">1. PROFINET Frame Categorization</h2>
-<div class="highlight"><pre><span></span><code> [ Ethernet Frame (EtherType 0x8892) ]
-                  │
-                  ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Frame ID Classification                                     │
- └────────────────┬────────────────────────────┬───────────────┘
-                  │                            │
-                  ▼ (0x8000 - 0xBFFF)          ▼ (0xFEFD - 0xFEFF)
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ PROFINET Cyclic Real-Time   │ │ PROFINET DCP (Discovery)    │
- │  - Cycle Counter Drift      │ │  - Set IP / Reset to Factory│
- │  - DataStatus / IOXCS State │ │  - Station Name Spoofing    │
- └─────────────────────────────┘ └─────────────┬───────────────┘
-                                               │ Malicious Reset Trapped
-                                               ▼
-                         [ Dropped in Kernel Driver before PLC ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ethernet Frame (EtherType 0x8892) ]"]
+    S2["Frame ID Classification • (0x8000 - 0xBFFF) (0xFEFD - 0xFEFF)"]
+    S3["PROFINET Cyclic Real-Time / PROFINET DCP (Discovery) • Cycle Counter Drift / Set IP / Reset to Factory • DataStatus / IOXCS State / Stati..."]
+    S4["[ Dropped in Kernel Driver before PLC ]"]
+    S5["Malicious Reset Trapped"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-detecting-rogue-dcp-factory-resets">2. Detecting Rogue DCP Factory Resets</h2>
 <p>Adversaries often weaponize PROFINET Discovery and Basic Configuration Protocol (DCP) to execute unauthenticated denial-of-service attacks:

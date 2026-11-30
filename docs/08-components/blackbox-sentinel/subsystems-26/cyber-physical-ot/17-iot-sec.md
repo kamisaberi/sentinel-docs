@@ -6,28 +6,13 @@
 
 ## 1. DICOM Medical Imaging Validation Pipeline
 
-```text
- [ PACS Ingress Traffic: TCP Port 104 / 11112 ]
-                        │
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Zero-Copy DICOM Upper Layer Protocol (DULP) Dissector       │
- │  - Verifies Application Entity Titles (Calling/Called AET)  │
- │  - Inspects P-DATA-TF presentation data value streams       │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-        ┌───────────────┴───────────────┐
-        ▼ C-STORE Operation             ▼ C-FIND / C-MOVE Operation
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ 16-Bit Pixel Array Audit    │ │ Bulk Record Query Audit     │
- │  - Detects Steganography    │ │  - Evaluates Query Velocity │
- │  - Flags Inverted HU Bounds │ │  - Traps Mass Exfiltration  │
- └──────────────┬──────────────┘ └──────────────┬──────────────┘
-                │                               │
-                └───────────────┬───────────────┘
-                                │ Threat Detected
-                                ▼
- [ Block Rogue Modality IP in Kernel (< 0.84 µs) & Sever Session ]
+```mermaid
+flowchart TD
+    S1["[ PACS Ingress Traffic: TCP Port 104 / 11112 ]"]
+    S2["Zero-Copy DICOM Upper Layer Protocol (DULP) Dissector • Verifies Application Entity Titles (Calling/Called AET) • Inspects P-DATA-TF pres..."]
+    S3["16-Bit Pixel Array Audit / Bulk Record Query Audit • Detects Steganography / Evaluates Query Velocity • Flags Inverted HU Bounds / Traps ..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

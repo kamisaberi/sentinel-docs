@@ -6,19 +6,15 @@ The AES Weight Decryption plugin unbundles encrypted neural network weight files
 
 ## 1. Security Architecture
 
-```text
-[ Encrypted Model on Disk (.onnx.enc) ]
-                   │
-                   ▼ Read encrypted payload into memory
-+─────────────────────────────────────────────────────────────+
-| xinfer_plugin_crypto: AES-256-GCM Unbundler                 |
-|   - Derives AES Key from Physical TPM 2.0 PCR Quote         |
-|   - Authenticates 128-bit GCM Integrity Tag                 |
-|   - Decrypts ciphertext directly into locked RAM (mlock)     |
-+─────────────────────────────────────────────────────────────+
-                   │
-                   ▼ Plaintext memory pointer passed via std::span
-[ xinfer::InferenceEngine::load_model(decrypted_span) ]
+```mermaid
+flowchart TD
+    S1["[ Encrypted Model on Disk (.onnx.enc) ]"]
+    S2["Read encrypted payload into memory"]
+    S3["xinfer_plugin_crypto: AES-256-GCM Unbundler • Derives AES Key from Physical TPM 2.0 PCR Quote • Authenticates 128-bit GCM Integrity Tag •..."]
+    S4["Plaintext memory pointer passed via std::span • [ xinfer::InferenceEngine::load_model(decrypted_span) ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

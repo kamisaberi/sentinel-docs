@@ -6,25 +6,15 @@ For enterprise CISOs managing hundreds of remote facilities, the cloud portal (`
 
 ## 1. Command Execution Flow
 
-```text
- Corporate CISO executes Emergency Canary Rollback on Web Dashboard
-                              │
-                              ▼ Queued in Cloud Backend: /commands/pending
- ┌─────────────────────────────────────────────────────────────┐
- │ Local SaaSConnector polls /commands/pending every 2 seconds │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Command Decrypted & Signature Verified
- ┌─────────────────────────────────────────────────────────────┐
- │ SaaSConnector::execute_remote_command()                     │
- ├─────────────────────────────────────────────────────────────┤
- │ • EMERGENCY_MODEL_ROLLBACK: Aborts active Canary fleet-wide │
- │ • GLOBAL_IP_PURGE         : Clears false-positive block rule│
- │ • FORENSIC_DUMP_TRIGGER   : Gathers signed PCAP bundle      │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Executed Locally in < 50ms
- [ Fleet state updated; completion receipt returned to Cloud ]
+```mermaid
+flowchart TD
+    S1["Corporate CISO executes Emergency Canary Rollback on Web Dashboard"]
+    S2["Queued in Cloud Backend: /commands/pending"]
+    S3["Local SaaSConnector polls /commands/pending every 2 seconds • Command Decrypted & Signature Verified"]
+    S4["SaaSConnector::execute_remote_command() • • EMERGENCY_MODEL_ROLLBACK: Aborts active Canary fleet-wide • • GLOBAL_IP_PURGE : Clears false-..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

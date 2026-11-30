@@ -10,26 +10,13 @@ Attackers (such as the authors of Stuxnet, Industroyer, or Triton) craft syntact
 
 $$\Delta V = \frac{V_{\text{target}} - V_{\text{current}}}{t - t_{\text{last}}} \le \text{MaxAllowableRateOfChange}$$
 
-```text
- [ Ingress Modbus TCP Packet: Function Code 16 (Write Registers) ]
-                             │
-                             ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Protocol APDU Dissection                                    │
- │   - Target Register: 40001 (Main High-Pressure Gas Valve)   │
- │   - Requested Value: 9,850 PSI                              │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ Physical Invariant Check
- ┌─────────────────────────────────────────────────────────────┐
- │ State Validator (18_cps_sec)                                │
- │   - Current Pressure   : 2,100 PSI                          │
- │   - Max Physical Bound : 4,500 PSI                          │
- │   - Calculated Gradient: +7,750 PSI / 100ms (Illegal Slope) │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ VIOLATION DETECTED
- [ In-Kernel XDP Drop Triggered: Dropped before PLC (< 0.84 µs) ]
+```mermaid
+flowchart TD
+    S1["[ Ingress Modbus TCP Packet: Function Code 16 (Write Registers) ]"]
+    S2["Protocol APDU Dissection • Target Register: 40001 (Main High-Pressure Gas Valve) • Requested Value: 9,850 PSI • Physical Invariant Check"]
+    S3["State Validator (18_cps_sec) • Current Pressure : 2,100 PSI • Max Physical Bound : 4,500 PSI • Calculated Gradient: +7,750 PSI / 100ms (I..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

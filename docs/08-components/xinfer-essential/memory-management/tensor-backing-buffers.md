@@ -10,16 +10,15 @@ Invoking dynamic heap memory allocations (`malloc`, `free`, `new`, `delete`) dur
 
 `xinfer::Tensor` supports two distinct memory management models:
 
-```text
- 1. OWNING BACKING STORE (xinfer::TensorPool managed)
-    ┌──────────────────────┐
-    │    xinfer::Tensor    │──► Owns internal PinnedMemoryBlock
-    └──────────────────────┘     Lifetime managed via RAII
-
- 2. NON-OWNING BORROWED VIEW (External DMA / Hardware Map)
-    ┌──────────────────────┐
-    │    xinfer::Tensor    │──► Points to external memory (e.g., AF_XDP ring, V4L2)
-    └──────────────────────┘     Zero-copy; relies on caller for lifetime management
+```mermaid
+flowchart TD
+    S1["1. OWNING BACKING STORE (xinfer::TensorPool managed)"]
+    S2["xinfer::Tensor Owns internal PinnedMemoryBlock"]
+    S3["2. NON-OWNING BORROWED VIEW (External DMA / Hardware Map)"]
+    S4["xinfer::Tensor Points to external memory (e.g., AF_XDP ring, V4L2)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

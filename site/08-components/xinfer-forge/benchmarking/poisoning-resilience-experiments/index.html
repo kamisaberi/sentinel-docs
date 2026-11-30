@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7099,7 +7099,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8136,21 +8136,26 @@
 </code></pre></div>
 <hr />
 <h2 id="2-experimental-results-detection-of-attack-vector">2. Experimental Results: Detection of Attack Vector</h2>
-<div class="highlight"><pre><span></span><code> RESIDUAL MSE LOSS ON INDUSTROYER2 EXPLOIT (Detection Threshold τ = 0.082):
-
- Residual Error (MSE)
-  0.40 ──┐  Unprotected Autoencoder:
-         │  Cycle 0: 0.341 (Detected)
-  0.30 ──┼──────────┐
-         │          └─── Cycle 4: 0.185 (Detected)
-  0.20 ──┼───────────────┐
-         │               └─── Cycle 6: 0.102 (Marginal)
-  0.10 ──┼────────────────────┬──────────────────────────────── Threshold τ = 0.082
-  0.08 ──┼────────────────────┼─────────────────────────────────────────────────────
-         │                    └─── Cycle 8: 0.041 (MISSED!) ──► POISONED!
-  0.00 ──┴──────────┴─────────┴─────────┴─────────┴─────────┴────► Retraining Cycles
-         C0        C2        C4        C6        C8        C10
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["RESIDUAL MSE LOSS ON INDUSTROYER2 EXPLOIT (Detection Threshold τ = 0.082):"]
+    S2["Residual Error (MSE)"]
+    S3["0.40 Unprotected Autoencoder:"]
+    S4["0.30"]
+    S5["0.20"]
+    S6["0.10 Threshold τ = 0.082"]
+    S7["0.08"]
+    S8["0.00 Retraining Cycles"]
+    S9["C0 C2 C4 C6 C8 C10"]
+    S10["Cycle 0: 0.341 (Detected) • Cycle 4: 0.185 (Detected) • Cycle 6: 0.102 (Marginal) • Cycle 8: 0.041 (MISSED!) POISONED!"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10</code></pre>
 <h3 id="safety-gate-intervention-in-xinfer-forge">Safety Gate Intervention in <code>xinfer-forge</code></h3>
 <table>
 <thead>

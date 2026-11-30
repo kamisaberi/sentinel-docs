@@ -6,24 +6,13 @@
 
 ## 1. Architectural Mechanics
 
-```text
- [ Ingress Telemetry from Subsystems 02-26 ]
-                     │
-                     ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Circular In-Memory Ring Store (Pre-Allocated 1,000,000 Slots)│
- │  - Zero Heap Growth                 - Fixed 512 MB Budget   │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Multi-Field Inverted Index
- ┌─────────────────────────────────────────────────────────────┐
- │ Inverted Index Tables (Bitmap Postings)                     │
- │  - By Source IP                     - By MITRE Technique ID │
- │  - By Protocol Port                 - By Severity Class     │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Microsecond Correlation Rule Engine
- [ Trigger Multi-Stage Alert / Update In-Kernel BPF Drop Gate ]
+```mermaid
+flowchart TD
+    S1["[ Ingress Telemetry from Subsystems 02-26 ]"]
+    S2["Circular In-Memory Ring Store (Pre-Allocated 1,000,000 Slots) • Zero Heap Growth - Fixed 512 MB Budget • Multi-Field Inverted Index"]
+    S3["Inverted Index Tables (Bitmap Postings) • By Source IP - By MITRE Technique ID • By Protocol Port - By Severity Class • Microsecond Corre..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

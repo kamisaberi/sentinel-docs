@@ -8,28 +8,11 @@ Threat patterns in modern networks (such as scanning bursts or volumetric SYN fl
 
 ## 1. Two-Tier Eviction Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: IN-KERNEL FAST PATH EVALUATION (Zero-Latency)      │
- │                                                             │
- │  Incoming Packet Ingress                                    │
- │            │                                                │
- │            ▼ Lookup key in blocked_ip_map                   │
- │  [ now = bpf_ktime_get_ns() ]                               │
- │            │                                                │
- │            ├── (now <= expire_timestamp_ns) ──► XDP_DROP    │
- │            │                                                │
- │            └── (now >  expire_timestamp_ns) ──► XDP_PASS    │
- └─────────────────────────────────────────────────────────────┘
-
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: USERSPACE ASYNCHRONOUS SWEEPER (Lazy Cleanup)      │
- │                                                             │
- │  Runs every 5.0 seconds in background worker thread:        │
- │  - Traverses map via bpf_map_get_next_key()                 │
- │  - Unlinks stale expired elements via bpf_map_delete_elem() │
- │  - Reclaims hash table buckets without kernel locks         │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["STAGE 1: IN-KERNEL FAST PATH EVALUATION (Zero-Latency) • Incoming Packet Ingress • Lookup key in blocked_ip_map • [ now = bpf_ktime_get_n..."]
+    S2["STAGE 2: USERSPACE ASYNCHRONOUS SWEEPER (Lazy Cleanup) • Runs every 5.0 seconds in background worker thread: • Traverses map via bpf_map_..."]
+    S1 --> S2
 ```
 
 ---

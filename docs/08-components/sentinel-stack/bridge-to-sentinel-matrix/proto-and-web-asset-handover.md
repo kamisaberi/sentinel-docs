@@ -6,13 +6,19 @@ In addition to compiled binaries, `sentinel-matrix` requires access to the lates
 
 ## 1. Synchronized Asset Inventory
 
-```text
- Source Repository: sentinel-nexus/
- ├── proto/sentinel_nexus.proto   ──► sentinel-matrix/shared/proto/
- └── static/                       ──► sentinel-matrix/shared/web/
-     ├── index.html
-     ├── app.js
-     └── fleet_topology.js
+```mermaid
+flowchart TD
+    S1["Source Repository: sentinel-nexus"]
+    S2["proto/sentinel_nexus.proto sentinel-matrix/shared/proto"]
+    S3["static/ sentinel-matrix/shared/web"]
+    S4["index.html"]
+    S5["app.js"]
+    S6["fleet_topology.js"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

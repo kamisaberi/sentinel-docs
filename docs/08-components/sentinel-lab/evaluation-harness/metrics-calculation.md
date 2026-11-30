@@ -6,16 +6,13 @@
 
 ## 1. Confusion Matrix Definitions
 
-```text
-                              PREDICTED CLASS
-                       Benign (0)         Attack (1)
-                   ┌──────────────────┬──────────────────┐
-        Benign (0) │  True Negative   │  False Positive  │
-                   │       (TN)       │       (FP)       │
- TRUE              ├──────────────────┼──────────────────┤
- CLASS  Attack (1) │  False Negative  │  True Positive   │
-                   │       (FN)       │       (TP)       │
-                   └──────────────────┴──────────────────┘
+```mermaid
+flowchart TD
+    S1["PREDICTED CLASS"]
+    S2["Benign (0) Attack (1)"]
+    S3["Benign (0) True Negative False Positive • (TN) (FP) • TRUE • CLASS Attack (1) False Negative True Positive • (FN) (TP)"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 * **True Positive (TP):** Malicious flow correctly identified and dropped by in-kernel eBPF filter.

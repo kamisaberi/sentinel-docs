@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6277,7 +6277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6304,7 +6304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7178,7 +7178,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7205,7 +7205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8097,29 +8097,20 @@
 <p>This tutorial walks through building a zero-copy video inference pipeline that captures frames from a camera or RTSP stream, feeds them to a hardware accelerator (Rockchip RKNN or NVIDIA TensorRT), and parses detections using the built-in YOLO NMS decoder plugin.</p>
 <hr />
 <h2 id="1-hardware-pipeline-architecture">1. Hardware Pipeline Architecture</h2>
-<div class="highlight"><pre><span></span><code>[ V4L2 Camera / RTSP Video Stream ]
-                 │
-                 ▼ Direct DMA-BUF Descriptor (int dma_fd)
-+─────────────────────────────────────────────────────────────+
-| xinfer::Tensor::create_from_dmabuf()                        |
-|   - Zero CPU memcpy from capture driver to NPU/GPU          |
-+─────────────────────────────────────────────────────────────+
-                 │
-                 ▼
-+─────────────────────────────────────────────────────────────+
-| xinfer::InferenceEngine (YOLOv8s Model Execution)           |
-|   - RKNN Tri-Core NPU or Jetson Orin TensorRT Engine        |
-+─────────────────────────────────────────────────────────────+
-                 │
-                 ▼ Raw Output Tensor [1, 84, 8400]
-+─────────────────────────────────────────────────────────────+
-| libxinfer_plugin_yolo_nms.so (Vectorized NMS Decoder)       |
-|   - Filters confidence scores &amp; applies IoU suppression     |
-+─────────────────────────────────────────────────────────────+
-                 │
-                 ▼
-[ std::vector&lt;xinfer::plugins::DetectionBox&gt; Final Bounding Boxes ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ V4L2 Camera / RTSP Video Stream ]"]
+    S2["Direct DMA-BUF Descriptor (int dma_fd)"]
+    S3["xinfer::Tensor::create_from_dmabuf() • Zero CPU memcpy from capture driver to NPU/GPU"]
+    S4["xinfer::InferenceEngine (YOLOv8s Model Execution) • RKNN Tri-Core NPU or Jetson Orin TensorRT Engine"]
+    S5["Raw Output Tensor [1, 84, 8400]"]
+    S6["libxinfer_plugin_yolo_nms.so (Vectorized NMS Decoder) • Filters confidence scores &amp; applies IoU suppression"]
+    S7["[ std::vector＜ xinfer::plugins::DetectionBox＞ Final Bounding Boxes ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7</code></pre>
 <hr />
 <h2 id="2-complete-c20-implementation-camera_yolocpp">2. Complete C++20 Implementation (<code>camera_yolo.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xinfer/xinfer.hpp&gt;</span>

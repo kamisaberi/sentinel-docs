@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7369,7 +7369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8096,21 +8096,26 @@
 <p>This test proves that newly adapted candidate weights (<span class="arithmatex">\(\theta_{\text{v2}}\)</span>) successfully resolve emerging zero-day anomalies while maintaining <span class="arithmatex">\(100\%\)</span> detection of historical golden attacks.</p>
 <hr />
 <h2 id="1-closed-loop-validation-protocol">1. Closed-Loop Validation Protocol</h2>
-<div class="highlight"><pre><span></span><code> 1. Synthetic Ambiguous Exploit (e.g., Modbus Register Drift) evaluated against v1:
-    Model v1 Score: 0.48 (UNCERTAIN - Within [0.40 - 0.60] Window)
-                         │
-                         ▼ Curated by Nexus into forge_dataset_*.csv
- 2. xinfer-forge runs training cycle:
-    - Self-Supervised Reconstruction &amp; Contrastive Loss optimized
-    - Golden Attacks Safety Gate: Evaluates 52 historical vectors -&gt; 100% Pass
-                         │
-                         ▼ ONNX Export -&gt; network_threat_v2.onnx
- 3. Synthetic Ambiguous Exploit evaluated against candidate v2:
-    Model v2 Score: 0.94 (CONFIDENT ANOMALY -&gt; Triggers eBPF Drop)
-                         │
-                         ▼
- [ VERIFICATION SUCCESS: Drift adapted autonomously without regression ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["1. Synthetic Ambiguous Exploit (e.g., Modbus Register Drift) evaluated against v1:"]
+    S2["Model v1 Score: 0.48 (UNCERTAIN - Within [0.40 - 0.60] Window)"]
+    S3["Curated by Nexus into forge_dataset_*.csv"]
+    S4["2. xinfer-forge runs training cycle:"]
+    S5["Self-Supervised Reconstruction &amp; Contrastive Loss optimized"]
+    S6["Golden Attacks Safety Gate: Evaluates 52 historical vectors -＞ 100% Pass"]
+    S7["ONNX Export -＞ network_threat_v2.onnx"]
+    S8["3. Synthetic Ambiguous Exploit evaluated against candidate v2:"]
+    S9["Model v2 Score: 0.94 (CONFIDENT ANOMALY -＞ Triggers eBPF Drop)"]
+    S10["[ VERIFICATION SUCCESS: Drift adapted autonomously without regression ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10</code></pre>
 <hr />
 <h2 id="2-automated-test-script-teststest_closed_looppy">2. Automated Test Script (<code>tests/test_closed_loop.py</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>

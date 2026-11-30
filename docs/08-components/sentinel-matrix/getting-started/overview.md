@@ -8,23 +8,11 @@ Security operations centers (SOCs) and industrial control engineers face a commo
 
 ## 1. Why a Multi-Tier Digital Twin?
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ LIMITATION OF MOCK TESTING:                                 │
- │ Mock scripts pass JSON payloads over loopback sockets.      │
- │ • No real eBPF driver hooks                                 │
- │ • No hardware packet dropping                               │
- │ • No kernel-to-userspace memory bus contention              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ TRANSITION TO DIGITAL TWIN MESH
- ┌─────────────────────────────────────────────────────────────┐
- │ SENTINEL-MATRIX REAL-WORLD FIDELITY:                        │
- │ • Real in-kernel eBPF filters (xdp_filter.o) drop packets   │
- │ • Real TCP/IP handshakes, SYN floods, and Modbus APDUs      │
- │ • Real malware packet captures replayed at line rate        │
- │ • Real continual AI retraining on uncertainty batches       │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["LIMITATION OF MOCK TESTING: • Mock scripts pass JSON payloads over loopback sockets. • • No real eBPF driver hooks • • No hardware packet..."]
+    S2["SENTINEL-MATRIX REAL-WORLD FIDELITY: • • Real in-kernel eBPF filters (xdp_filter.o) drop packets • • Real TCP/IP handshakes, SYN floods, ..."]
+    S1 --> S2
 ```
 
 ---

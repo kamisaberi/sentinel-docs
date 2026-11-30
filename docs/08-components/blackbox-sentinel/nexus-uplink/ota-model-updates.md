@@ -6,29 +6,17 @@
 
 ## 1. Staged OTA Rollout Stages
 
-```text
- Sentinel-Nexus Model Repository (app.aryorithm.com)
-                        │
-                        ▼ Staged Canary Deployment
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: SHADOW EVALUATION                                  │
- │   - Download candidate model (network_threat_v2.onnx)       │
- │   - Evaluate predictions in parallel with production model  │
- │   - Zero active kernel drop authority                       │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Pass Criteria: Accuracy >= 99.8%
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: CANARY FLEET ENFORCEMENT                           │
- │   - 5% of fleet appliances activated in live mitigation     │
- │   - Monitored by RollbackGuard (> 1000µs SLA breaches abort)│
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Pass Criteria: Zero False Positive Drops
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 3: FLEET-WIDE PROMOTION                               │
- │   - Complete rollout across all edge nodes                  │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Sentinel-Nexus Model Repository (app.aryorithm.com)"]
+    S2["Staged Canary Deployment"]
+    S3["STAGE 1: SHADOW EVALUATION • Download candidate model (network_threat_v2.onnx) • Evaluate predictions in parallel with production model •..."]
+    S4["STAGE 2: CANARY FLEET ENFORCEMENT • 5% of fleet appliances activated in live mitigation • Monitored by RollbackGuard (＞ 1000µs SLA breach..."]
+    S5["STAGE 3: FLEET-WIDE PROMOTION • Complete rollout across all edge nodes"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

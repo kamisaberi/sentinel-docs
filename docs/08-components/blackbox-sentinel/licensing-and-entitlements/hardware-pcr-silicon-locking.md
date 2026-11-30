@@ -6,16 +6,15 @@ To prevent enterprise license files from being cloned across unbilled virtual ma
 
 ## 1. Silicon Binding Architecture
 
-```text
- [ Production Appliance A (Valid) ]           [ Cloned Appliance B (Unauthorized) ]
-  • Physical TPM Chip ID: 0x8A2F...           • Virtual / Cloned TPM ID: 0x1111...
-  • Measured PCR 0: 0xE9A2...                 • Measured PCR 0: 0x9999... (Mismatch)
-              │                                           │
-              ▼                                           ▼
- ┌─────────────────────────────┐             ┌─────────────────────────────┐
- │ License Verification: OK    │             │ License Verification: FAILS │
- │ Unlocks Enterprise Modules  │             │ Drops to Community Edition  │
- └─────────────────────────────┘             └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Production Appliance A (Valid) ] [ Cloned Appliance B (Unauthorized) ]"]
+    S2["Physical TPM Chip ID: 0x8A2F... • Virtual / Cloned TPM ID: 0x1111..."]
+    S3["Measured PCR 0: 0xE9A2... • Measured PCR 0: 0x9999... (Mismatch)"]
+    S4["License Verification: OK / License Verification: FAILS • Unlocks Enterprise Modules / Drops to Community Edition"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

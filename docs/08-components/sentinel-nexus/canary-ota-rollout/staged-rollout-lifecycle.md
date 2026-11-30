@@ -8,34 +8,15 @@ Deploying deep neural network weights directly to 5,000 active edge defense appl
 
 ## 1. Rollout State Machine
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 0: CANDIDATE STAGED (POST /api/v1/ota/stage)          │
- │  - Validates SHA-256 manifest and ONNX Opset 17 schema       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Promote to Shadow
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: SHADOW EVALUATION MODE (48-Hour Evaluation Window) │
- │  - Deployed in parallel with production baseline on fleet   │
- │  - Evaluates live traffic; zero active kernel drop authority│
- │  - Pass Requirement: Prediction Divergence <= 2.5%          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Promote to Canary
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: CANARY FLEET ENFORCEMENT (5% Cohort Active)        │
- │  - Hash-selected non-critical appliances enforce drops      │
- │  - Monitored continuously by RollbackGuard SLA watchdog     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ SLA Breach (> 1000µs) or FP Surge             ▼ Passes Canary (24 Hours)
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ STAGE: ROLLED_BACK          │         │ STAGE 3: FLEET-WIDE PROMOTION│
- │ • Instant downgrade to v1   │         │ • 100% of Fleet Promoted    │
- │ • Invalidate Canary cohort  │         │ • Zero-downtime hot reload  │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["STAGE 0: CANDIDATE STAGED (POST /api/v1/ota/stage) • Validates SHA-256 manifest and ONNX Opset 17 schema • Promote to Shadow"]
+    S2["STAGE 1: SHADOW EVALUATION MODE (48-Hour Evaluation Window) • Deployed in parallel with production baseline on fleet • Evaluates live tra..."]
+    S3["STAGE 2: CANARY FLEET ENFORCEMENT (5% Cohort Active) • Hash-selected non-critical appliances enforce drops • Monitored continuously by Ro..."]
+    S4["STAGE: ROLLED_BACK / STAGE 3: FLEET-WIDE PROMOTION • • Instant downgrade to v1 / • 100% of Fleet Promoted • • Invalidate Canary cohort / ..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

@@ -8,30 +8,17 @@ The core execution pipeline of `xinfer-essential` isolates client orchestration 
 
 The runtime transitions through explicit lifecycle states to ensure thread safety, complete buffer allocation, and secure weight validation before any forward pass can occur.
 
-```text
- ┌─────────────────┐
- │  UNINITIALIZED  │
- └────────┬────────┘
-          │ configure(EngineConfig)
-          ▼
- ┌─────────────────┐
- │   CONFIGURED    │
- └────────┬────────┘
-          │ initialize() -> Load plugin, verify SHA-256, pin memory
-          ▼
- ┌─────────────────┐
- │      READY      │◄─────────────────────────────┐
- └────────┬────────┘                              │
-          │ forward() / forward_async()           │ Inference complete
-          ▼                                       │
- ┌─────────────────┐                              │
- │   EXECUTING     │──────────────────────────────┘
- └────────┬────────┘
-          │ shutdown() / Error caught
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │
- └─────────────────┘
+```mermaid
+flowchart TD
+    S1["UNINITIALIZED • configure(EngineConfig)"]
+    S2["CONFIGURED • initialize() -＞ Load plugin, verify SHA-256, pin memory"]
+    S3["READY • forward() / forward_async() Inference complete"]
+    S4["EXECUTING • shutdown() / Error caught"]
+    S5["TERMINATED"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ### State Definitions
@@ -50,30 +37,17 @@ The runtime transitions through explicit lifecycle states to ensure thread safet
 
 The engine is structured into five isolated layers:
 
-```text
-+-----------------------------------------------------------------------------+
-| 1. High-Level Client API (C++20 std::span, xinfer::Tensor, Concepts)         |
-+-----------------------------------------------------------------------------+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 2. Memory Domain Arbiter (Host, Pinned, DMA-BUF, Unified Memory Mapping)    |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 3. Model Verification & Artifact Cache (xinfer::ModelHub & SHA-256 Engine)   |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 4. Hardware Abstraction Layer (IInferencePlugin Interface Contract)         |
-+─────────────────────────────────────────────────────────────────────────────+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| 5. Target Execution Drivers (OpenVINO NPU, TensorRT CUDA, RKNN DRM IOCTL)   |
-+─────────────────────────────────────────────────────────────────────────────+
+```mermaid
+flowchart TD
+    S1["1. High-Level Client API (C++20 std::span, xinfer::Tensor, Concepts)"]
+    S2["2. Memory Domain Arbiter (Host, Pinned, DMA-BUF, Unified Memory Mapping)"]
+    S3["3. Model Verification & Artifact Cache (xinfer::ModelHub & SHA-256 Engine)"]
+    S4["4. Hardware Abstraction Layer (IInferencePlugin Interface Contract)"]
+    S5["5. Target Execution Drivers (OpenVINO NPU, TensorRT CUDA, RKNN DRM IOCTL)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

@@ -8,23 +8,13 @@
 
 Neural network weights and execution plans are strictly read-only and shared across all threads. Dynamic state (such as intermediate activations, output buffers, and scratchpads) is kept in thread-local execution contexts:
 
-```text
-                          +──────────────────────────+
-                          │ xinfer::InferenceEngine  │
-                          │   (Immutable Weights)    │
-                          +──────────────────────────+
-                                       │
-         ┌─────────────────────────────┼─────────────────────────────┐
-         ▼                             ▼                             ▼
-+─────────────────+           +─────────────────+           +─────────────────+
-| ExecutionContext|           | ExecutionContext|           | ExecutionContext|
-|    (Thread 1)   |           |    (Thread 2)   |           |    (Thread N)   |
-| Scratchpad A    |           | Scratchpad B    |           | Scratchpad C    |
-| Stream Handle 1 |           | Stream Handle 2 |           | Stream Handle N |
-+─────────────────+           +─────────────────+           +─────────────────+
-         │                             │                             │
-         ▼                             ▼                             ▼
-[CUDA Stream / Q1]            [CUDA Stream / Q2]            [CUDA Stream / QN]
+```mermaid
+flowchart TD
+    S1["xinfer::InferenceEngine • (Immutable Weights)"]
+    S2["ExecutionContext / ExecutionContext / ExecutionContext • (Thread 1) / (Thread 2) / (Thread N) • Scratchpad A / Scratchpad B / Scratchpad ..."]
+    S3["[CUDA Stream / Q1] [CUDA Stream / Q2] [CUDA Stream / QN]"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

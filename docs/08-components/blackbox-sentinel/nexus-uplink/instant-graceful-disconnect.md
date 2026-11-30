@@ -8,29 +8,17 @@ In distributed fleet management, when an edge node is halted (via `SIGINT`, `Ctr
 
 ## 1. Signal Interception & Synchronous Deregistration
 
-```text
- Operator initiates SIGINT / SIGTERM
-                   │
-                   ▼ Linux Signal Handler Trap
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox-sentinel Signal Trap                               │
- └─────────────────┬───────────────────────────────────────────┘
-                   │ Invokes NexusUplink::execute_instant_disconnect()
-                   ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Synchronous gRPC Call: DeregisterAppliance()                │
- │  - Reason: REASON_OPERATOR_SHUTDOWN                         │
- │  - Max Timeout: 500 ms                                      │
- └─────────────────┬───────────────────────────────────────────┘
-                   │
-                   ▼ Dispatched over Wire
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-nexus Command Hub updates node status to OFFLINE   │
- │ in < 5 ms (Zero Polling Wait Time)                          │
- └─────────────────┬───────────────────────────────────────────┘
-                   │
-                   ▼ Signal Handler Completes
- [ Clean Process Exit (Return Code 0) ]
+```mermaid
+flowchart TD
+    S1["Operator initiates SIGINT / SIGTERM"]
+    S2["Linux Signal Handler Trap"]
+    S3["blackbox-sentinel Signal Trap • Invokes NexusUplink::execute_instant_disconnect()"]
+    S4["Synchronous gRPC Call: DeregisterAppliance() • Reason: REASON_OPERATOR_SHUTDOWN • Max Timeout: 500 ms • Dispatched over Wire"]
+    S5["sentinel-nexus Command Hub updates node status to OFFLINE • in ＜ 5 ms (Zero Polling Wait Time) • Signal Handler Completes • [ Clean Proce..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

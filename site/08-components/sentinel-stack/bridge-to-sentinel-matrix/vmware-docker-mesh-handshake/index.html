@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5391,7 +5391,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5418,7 +5418,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5581,7 +5581,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6443,7 +6443,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6535,7 +6535,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6562,7 +6562,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7194,7 +7194,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7221,7 +7221,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8102,23 +8102,28 @@
 <p>The ultimate goal of <code>sentinel-stack</code> is to enable immediate testing inside the <code>sentinel-matrix</code> digital twin mesh with a <strong>one-touch handover</strong>.</p>
 <hr />
 <h2 id="1-handshake-flow">1. Handshake Flow</h2>
-<div class="highlight"><pre><span></span><code> 1. Developer runs: sudo ./install.sh
-    [ Compiles all 6 tiers -&gt; Installs to host -&gt; Harvests into matrix/shared/ ]
-                           │
-                           ▼ Installation completes in &lt; 8 minutes
- 2. Developer enters simulation directory:
-    $ cd /opt/sentinel-matrix
-                           │
-                           ▼
- 3. Developer launches mesh:
-    $ make up
-    [ Containers boot instantly using pre-staged binaries and libraries ]
-                           │
-                           ▼
- 4. Developer opens live dashboard:
-    $ make tui
-    [ Full cyber-range digital twin is live and interactive! ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["1. Developer runs: sudo ./install.sh"]
+    S2["Compiles all 6 tiers -＞ Installs to host -＞ Harvests into matrix/shared"]
+    S3["Installation completes in ＜ 8 minutes"]
+    S4["2. Developer enters simulation directory:"]
+    S5["$ cd /opt/sentinel-matrix"]
+    S6["3. Developer launches mesh:"]
+    S7["$ make up"]
+    S8["[ Containers boot instantly using pre-staged binaries and libraries ]"]
+    S9["4. Developer opens live dashboard:"]
+    S10["$ make tui"]
+    S11["[ Full cyber-range digital twin is live and interactive! ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11</code></pre>
 <hr />
 <h2 id="2-end-to-end-handshake-verification">2. End-to-End Handshake Verification</h2>
 <p>Verify that the staged matrix directory is ready for launch:</p>
@@ -8194,13 +8199,13 @@ shared/lib:
         
         
           
-          <a href="../../compilation-dag-tiers/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../compilation-dag-tiers/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

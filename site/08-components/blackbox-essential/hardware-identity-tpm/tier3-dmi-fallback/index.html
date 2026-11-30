@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1518,7 +1518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2104,7 +2104,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2131,7 +2131,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2817,7 +2817,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2936,7 +2936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3028,7 +3028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3120,7 +3120,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3212,7 +3212,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3304,7 +3304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3423,7 +3423,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4082,7 +4082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4849,7 +4849,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5724,7 +5724,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6491,7 +6491,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6610,7 +6610,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7269,7 +7269,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8145,31 +8145,10 @@
 <hr />
 <h2 id="1-entropy-harvesting-sources">1. Entropy Harvesting Sources</h2>
 <p>Tier 3 identity derives a persistent 256-bit identifier by combining multiple independent platform serials from the Linux kernel sysfs interface:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ /sys/class/dmi/id/product_uuid                              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
- ┌──────────────────────────────┼──────────────────────────────┐
- │ /sys/class/dmi/id/board_serial                              │
- └──────────────────────────────┼──────────────────────────────┘
-                                │
- ┌──────────────────────────────┼──────────────────────────────┐
- │ /etc/machine-id (OS Install Unique Identifier)              │
- └──────────────────────────────┼──────────────────────────────┘
-                                │
- ┌──────────────────────────────┼──────────────────────────────┐
- │ /sys/class/net/eth0/address (Primary NIC MAC Address)       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Concatenate &amp; Inject Secret Salt
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Cryptographic Hash Engine: SHA-256 Digest                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- [ Tier 3 Pseudo-Hardware UUID: e9a2c31e-847b-42c9-94b1-3a7b41e20000 ]
- (Marked with TIER3_UNATTESTED_FLAG in all telemetry claims)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["sys/class/dmi/id/product_uuid • /sys/class/dmi/id/board_serial • /etc/machine-id (OS Install Unique Identifier) • /sys/class/net/eth0/add..."]
+    S2["Cryptographic Hash Engine: SHA-256 Digest • [ Tier 3 Pseudo-Hardware UUID: e9a2c31e-847b-42c9-94b1-3a7b41e20000 ] • (Marked with TIER3_UN..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-implementation-generate_tier3_identity">2. Implementation: <code>generate_tier3_identity()</code></h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;blackbox/hardware_identity.hpp&gt;</span>

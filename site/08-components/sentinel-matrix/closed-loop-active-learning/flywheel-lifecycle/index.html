@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3966,7 +3966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4757,7 +4757,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8068,36 +8068,14 @@
 <p>In <code>sentinel-matrix</code>, the entire continual learning lifecycle—from edge packet evaluation to active learning dataset curation, self-supervised retraining, safety validation, and canary hot-reloads—executes as an automated loop across the <code>10.240.0.0/24</code> mesh.</p>
 <hr />
 <h2 id="1-flywheel-phase-interaction">1. Flywheel Phase Interaction</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 1: UNCERTAINTY INGESTION (Edge Nodes .101 - .103)     │
- │  - Real traffic evaluated by network_threat_v1.onnx         │
- │  - Boundary vectors (Score ∈ [0.40, 0.60]) streamed to Nexus │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ gRPC Port 50051 Stream
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 2: BATCH CURATION (sentinel-nexus .10)                │
- │  - DatasetCurator.cpp packages 5,000 ambiguous flows        │
- │  - Writes forge_dataset_&lt;uuid&gt;.csv to /shared/datasets/     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Inotify Event (IN_CLOSE_WRITE)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 3: SELF-SUPERVISED ADAPTATION (sentinel-forge .20)    │
- │  - Trains TabularMAE across 5 epochs (30% Masking + InfoNCE)│
- │  - Evaluates Golden Attacks Safety Gate (Requires 100% Pass)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Compiles to network_threat_v2.onnx
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ PHASE 4: CANARY STAGING &amp; HOT-RELOAD (sentinel-nexus .10)   │
- │  - Stages model via POST /api/v1/ota/stage                  │
- │  - Promotes: SHADOW_MODE -&gt; CANARY_5_PCT -&gt; FLEET_WIDE      │
- │  - Edge nodes hot-reload weights via atomic pointer swap    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                └──► Newly adapted model resolves edge cases!
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["PHASE 1: UNCERTAINTY INGESTION (Edge Nodes .101 - .103) • Real traffic evaluated by network_threat_v1.onnx • Boundary vectors (Score ∈ [0..."]
+    S2["PHASE 2: BATCH CURATION (sentinel-nexus .10) • DatasetCurator.cpp packages 5,000 ambiguous flows • Writes forge_dataset_＜ uuid＞ .csv to /..."]
+    S3["PHASE 3: SELF-SUPERVISED ADAPTATION (sentinel-forge .20) • Trains TabularMAE across 5 epochs (30% Masking + InfoNCE) • Evaluates Golden A..."]
+    S4["PHASE 4: CANARY STAGING &amp; HOT-RELOAD (sentinel-nexus .10) • Stages model via POST /api/v1/ota/stage • Promotes: SHADOW_MODE -＞ CANARY_5_P..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-invariant-proofs">2. Invariant Proofs</h2>
 <ul>

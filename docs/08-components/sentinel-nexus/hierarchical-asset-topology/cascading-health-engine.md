@@ -6,25 +6,15 @@
 
 ## 1. The Four Health States
 
-```text
- ┌───────────────┐
- │    ONLINE     │ Node and connected sensors operating within nominal bounds.
- └───────┬───────┘
-         │ eBPF drop rate surge (> 20%) OR Subsystem enters DEGRADED mode
-         ▼
- ┌───────────────┐
- │   DEGRADED    │ Traffic passes; mitigation active; potential anomaly under review.
- └───────┬───────┘
-         │ Node heartbeats cease for > 15 seconds
-         ▼
- ┌───────────────┐
- │  UNREACHABLE  │ Appliance stopped communicating; network link suspected down.
- └───────┬───────┘
-         │ Operator clean shutdown received (DeregisterAppliance RPC)
-         ▼
- ┌───────────────┐
- │    OFFLINE    │ Graceful shutdown confirmed; phantom alerts suppressed.
- └───────────────┘
+```mermaid
+flowchart TD
+    S1["ONLINE Node and connected sensors operating within nominal bounds. • eBPF drop rate surge (＞ 20%) OR Subsystem enters DEGRADED mode"]
+    S2["DEGRADED Traffic passes; mitigation active; potential anomaly under review. • Node heartbeats cease for ＞ 15 seconds"]
+    S3["UNREACHABLE Appliance stopped communicating; network link suspected down. • Operator clean shutdown received (DeregisterAppliance RPC)"]
+    S4["OFFLINE Graceful shutdown confirmed; phantom alerts suppressed."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

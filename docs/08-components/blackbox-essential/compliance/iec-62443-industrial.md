@@ -6,22 +6,11 @@ The **IEC 62443** standard governs security for Industrial Automation and Contro
 
 ## 1. Foundational Requirements (FR) Traceability
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ IEC 62443-3-3 Foundational Requirements Architecture        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-         ┌──────────────────────┼──────────────────────┐
-         ▼                      ▼                      ▼
- ┌───────────────┐      ┌───────────────┐      ┌───────────────┐
- │ FR 3: SYSTEM  │      │ FR 5: SEGMENT-│      │ FR 7: RESOURCE│
- │   INTEGRITY   │      │ ATION & FLOWS │      │  AVAILABILITY │
- └───────┬───────┘      └───────┬───────┘      └───────┬───────┘
-         │                      │                      │
-         ▼                      ▼                      ▼
- SR 3.1 Comm Integrity;  SR 5.1 Conduit Segment; SR 7.1 DoS Protection;
- SR 3.5 Modbus/DNP3 APDU SR 5.2 Zone Boundary    SR 7.2 Non-blocking
- Validation in-kernel.   Protection (XDP filter) Ingestion (>1.25M EPS)
+```mermaid
+flowchart TD
+    S1["IEC 62443-3-3 Foundational Requirements Architecture"]
+    S2["FR 3: SYSTEM / FR 5: SEGMENT / FR 7: RESOURCE • INTEGRITY / ATION & FLOWS / AVAILABILITY • SR 3.1 Comm Integrity; SR 5.1 Conduit Segment;..."]
+    S1 --> S2
 ```
 
 ---

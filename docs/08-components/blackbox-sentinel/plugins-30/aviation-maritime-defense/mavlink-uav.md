@@ -6,29 +6,17 @@ The MAVLink dissector inspects micro air vehicle telemetry and autonomous drone 
 
 ## 1. Frame Structure & Dissection Pipeline
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ MAVLink v2 Frame (Header: 10 Bytes, Magic Byte 0xFD)        │
- │  [ Length: 1B ] [ Incompat/Compat Flags: 2B ] [ Seq: 1B ]   │
- │  [ System ID: 1B ] [ Component ID: 1B ] [ Message ID: 3B ] │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Message ID Demultiplexing                                   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Msg 0: HEARTBEAT      ▼ Msg 33: GLOBAL_POS    ▼ Msg 76: COMMAND_LONG
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Autopilot    │        │ Lat/Lon/Alt  │        │ Flight Mode  │
- │ Type & Status│        │ Kinematics   │        │ Override     │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                ▼ Kinematic Check       ▼ Command Authorization
- ┌──────────────────────────────────────────────┐┌──────────────────────────────┐
- │ Traps Impossible Acceleration & GPS Jumps    ││ Traps Unauthorized RTL/Disarm│
- └──────────────────────────────────────────────┘└──────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["MAVLink v2 Frame (Header: 10 Bytes, Magic Byte 0xFD) • [ Length: 1B ] [ Incompat/Compat Flags: 2B ] [ Seq: 1B ] • [ System ID: 1B ] [ Com..."]
+    S2["Message ID Demultiplexing • Msg 0: HEARTBEAT Msg 33: GLOBAL_POS Msg 76: COMMAND_LONG"]
+    S3["Autopilot / Lat/Lon/Alt / Flight Mode • Type & Status / Kinematics / Override"]
+    S4["Kinematic Check Command Authorization"]
+    S5["Traps Impossible Acceleration & GPS Jumps Traps Unauthorized RTL/Disarm"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

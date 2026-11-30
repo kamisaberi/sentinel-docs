@@ -10,21 +10,11 @@ Encrypted files (ransomware ciphertext) and packed binaries display near-uniform
 
 $$H(X) = -\sum_{i=0}^{255} P(x_i) \log_2 P(x_i)$$
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Byte Frequency Histogram (256-Element Integer Array)        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Vectorized AVX2 / ARM Neon
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Shannon Entropy Classification:                             │
- │  • Plaintext / Source Code:     1.5 to 4.2 bits/byte        │
- │  • Compiled Native Binaries:    5.0 to 6.4 bits/byte        │
- │  • Ransomware Ciphertext:       7.85 to 8.00 bits/byte      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Rapid Shift (> 7.85 on > 10 files/sec)
- [ Ransomware Killswitch: Suspend Process & Freeze Write Queue ]
+```mermaid
+flowchart TD
+    S1["Byte Frequency Histogram (256-Element Integer Array) • Vectorized AVX2 / ARM Neon"]
+    S2["Shannon Entropy Classification: • • Plaintext / Source Code: 1.5 to 4.2 bits/byte • • Compiled Native Binaries: 5.0 to 6.4 bits/byte • • ..."]
+    S1 --> S2
 ```
 
 ---

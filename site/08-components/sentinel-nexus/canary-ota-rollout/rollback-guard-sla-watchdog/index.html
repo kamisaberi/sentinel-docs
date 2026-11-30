@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4733,7 +4733,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8096,23 +8096,16 @@
 <p><code>RollbackGuard</code> (<code>src/nexus/RollbackGuard.cpp</code>) continuously monitors heartbeat telemetry from Canary appliances, triggering an <strong>instant, automated rollback</strong> upon SLA violations.</p>
 <hr />
 <h2 id="1-watchdog-enforcement-loop">1. Watchdog Enforcement Loop</h2>
-<div class="highlight"><pre><span></span><code> [ Canary Edge Appliances (5% Cohort) ]
-                   │
-                   ▼ Telemetry Heartbeat Stream (Every 5 seconds)
- ┌─────────────────────────────────────────────────────────────┐
- │ RollbackGuard::evaluate_heartbeat()                         │
- │  - Reads: current_drop_latency_us                           │
- └─────────────────┬───────────────────────────────────────────┘
-                   │
-        ┌──────────┴──────────┐
-        ▼ Latency &lt;= 1000 µs  ▼ Latency &gt; 1000 µs (SLA Breach!)
- ┌───────────────┐     ┌───────────────────────────────────────┐
- │ Nominal State │     │ EMERGENCY ROLLBACK TRIGGERED          │
- │ Canary Retained     │ • Dispatches AbortRollout command     │
- └───────────────┘     │ • Pushes network_threat_v1.onnx to 5% │
-                       │ • Restores Sub-Microsecond Mitigation │
-                       └───────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Canary Edge Appliances (5% Cohort) ]"]
+    S2["Telemetry Heartbeat Stream (Every 5 seconds)"]
+    S3["RollbackGuard::evaluate_heartbeat() • Reads: current_drop_latency_us • Latency ≤ 1000 µs Latency ＞ 1000 µs (SLA Breach!)"]
+    S4["Nominal State / EMERGENCY ROLLBACK TRIGGERED • Canary Retained • Dispatches AbortRollout command"]
+    S5["Restores Sub-Microsecond Mitigation"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-in-engine-watchdog-implementation-rollbackguardcpp">2. In-Engine Watchdog Implementation (<code>RollbackGuard.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sentinel_nexus/RollbackGuard.hpp&gt;</span>

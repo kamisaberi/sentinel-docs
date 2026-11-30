@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6277,7 +6277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6304,7 +6304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7161,7 +7161,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8064,28 +8064,16 @@
 <p><code>xinfer-essential</code> guarantees that no model is loaded into memory or executed on silicon without passing <strong>strict pre-execution SHA-256 verification</strong>.</p>
 <hr />
 <h2 id="1-cryptographic-validation-pipeline">1. Cryptographic Validation Pipeline</h2>
-<div class="highlight"><pre><span></span><code> Candidate Model Binary (Disk or Memory Stream)
-                     │
-                     ▼
-+─────────────────────────────────────────────────────────────+
-| Streaming SHA-256 Checksum Calculation (OpenSSL EVP)        |
-|   - 64 KB block streaming (Memory friendly)                 |
-|   - Hardware acceleration via Intel SHA Extensions / ARMv8 CE|
-+─────────────────────────────────────────────────────────────+
-                     │
-                     ▼ Computed Hex Digest
-+─────────────────────────────────────────────────────────────+
-| Constant-Time String Comparison                             |
-|   - Evaluates: CRYPTO_memcmp(computed, expected, 32)        |
-|   - Eliminates timing side-channel analysis                 |
-+─────────────────────────────────────────────────────────────+
-        │                                             │
-        ▼ (Match Verified)                            ▼ (Mismatch Detected)
-[ Load Into Silicon Driver ]               [ Immediate Abort &amp; Raise Alert ]
-                                            - Purge candidate file
-                                            - Throw ERR_INTEGRITY_CHECK_FAILED
-                                            - Emit Security Warning Log
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Candidate Model Binary (Disk or Memory Stream)"]
+    S2["Streaming SHA-256 Checksum Calculation (OpenSSL EVP) • 64 KB block streaming (Memory friendly) • Hardware acceleration via Intel SHA Exte..."]
+    S3["Computed Hex Digest"]
+    S4["Constant-Time String Comparison • Evaluates: CRYPTO_memcmp(computed, expected, 32) • Eliminates timing side-channel analysis"]
+    S5["(Match Verified) (Mismatch Detected) • [ Load Into Silicon Driver ] [ Immediate Abort &amp; Raise Alert ] • Purge candidate file • Throw ERR_..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-in-engine-verification-implementation">2. In-Engine Verification Implementation</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;openssl/evp.h&gt;</span>

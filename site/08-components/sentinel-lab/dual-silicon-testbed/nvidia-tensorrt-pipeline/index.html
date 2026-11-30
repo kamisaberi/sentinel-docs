@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3307,7 +3307,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4001,7 +4001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4768,7 +4768,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5643,7 +5643,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6437,7 +6437,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6529,7 +6529,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8090,20 +8090,12 @@
 <p>This pipeline measures inference execution across NVIDIA edge and datacenter silicon—including the <strong>Jetson Orin Nano, AGX Orin, RTX A4000, and NVIDIA L4</strong>—using TensorRT 10.x and asynchronous CUDA streams.</p>
 <hr />
 <h2 id="1-cuda-stream-graph-enqueue-architecture">1. CUDA Stream &amp; Graph Enqueue Architecture</h2>
-<div class="highlight"><pre><span></span><code> Ingress SLAB Packet Buffer (Host Pinned Memory: cudaHostAlloc)
-                             │
-                             ▼ Direct PCIe DMA Bus Transfer
- ┌─────────────────────────────────────────────────────────────┐
- │ Asynchronous CUDA Stream Execution (cudaStream_t stream_)   │
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Enqueue Input Bindings via IExecutionContext::enqueueV3   │
- │ 2. Captured CUDA Graph Replay (Eliminates CPU Driver Jitter)│
- │ 3. GPU Tensor Cores evaluate FP16/INT8 Matrix Multiplication │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ cudaEventSynchronize()
- [ Prediction Emitted to Output Memory in Host RAM ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Ingress SLAB Packet Buffer (Host Pinned Memory: cudaHostAlloc)"]
+    S2["Direct PCIe DMA Bus Transfer"]
+    S3["Asynchronous CUDA Stream Execution (cudaStream_t stream_) • 1. Enqueue Input Bindings via IExecutionContext::enqueueV3 • 2. Captured CUDA..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-c20-tensorrt-execution-harness">2. C++20 TensorRT Execution Harness</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;NvInfer.h&gt;</span>

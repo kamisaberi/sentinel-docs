@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2069,7 +2069,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2833,7 +2833,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2952,7 +2952,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3044,7 +3044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3136,7 +3136,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3228,7 +3228,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3320,7 +3320,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3412,7 +3412,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3439,7 +3439,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4071,7 +4071,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4098,7 +4098,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4865,7 +4865,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5740,7 +5740,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6507,7 +6507,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6626,7 +6626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7285,7 +7285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8155,20 +8155,12 @@
 <hr />
 <h2 id="1-the-edge-appliance-paradigm">1. The Edge Appliance Paradigm</h2>
 <p><code>blackbox-sentinel</code> is deployed as an on-premises physical appliance (or localized virtual machine) positioned directly on the operational network boundary:</p>
-<div class="highlight"><pre><span></span><code> [ INDUSTRIAL OT / HEALTHCARE ENCLAVE ]
-                  │
-                  ▼ Ingress Packets (SPAN / TAP / Inline)
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Edge Appliance                            │
- │  - In-Memory Protocol Dissection (&lt; 5 µs)                   │
- │  - Local Microsecond AI Scoring (OpenVINO / TensorRT NPU)   │
- │  - Direct In-Kernel eBPF Drops (&lt; 0.84 µs)                  │
- │  - Embedded On-Appliance SIEM Storage                       │
- └────────────────┬────────────────────────────┬───────────────┘
-                  │                            │
-                  ▼ Clean Traffic              ▼ Filtered Telemetry Only
-          [ Protected PLCs ]           [ Nexus Central Hub ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ INDUSTRIAL OT / HEALTHCARE ENCLAVE ]"]
+    S2["Ingress Packets (SPAN / TAP / Inline)"]
+    S3["Blackbox-Sentinel Edge Appliance • In-Memory Protocol Dissection (＜ 5 µs) • Local Microsecond AI Scoring (OpenVINO / TensorRT NPU) • Dire..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-the-5-core-operational-stages">2. The 5 Core Operational Stages</h2>
 <p>The daemon transitions through five execution stages to ensure risk-free onboarding:</p>

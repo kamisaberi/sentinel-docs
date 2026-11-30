@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1734,7 +1734,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2067,7 +2067,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2094,7 +2094,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2780,7 +2780,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2899,7 +2899,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2991,7 +2991,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3083,7 +3083,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3175,7 +3175,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3267,7 +3267,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3359,7 +3359,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3386,7 +3386,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4018,7 +4018,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4045,7 +4045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4785,7 +4785,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4812,7 +4812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5660,7 +5660,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5687,7 +5687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6454,7 +6454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6546,7 +6546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6573,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7205,7 +7205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7232,7 +7232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8124,20 +8124,20 @@
 <p>This tutorial guides you through extracting a non-spoofable hardware attestation quote from a physical TPM 2.0 chip using <code>blackbox::HardwareIdentity</code>, measuring PCR 0 and PCR 4, and verifying the quote against an external cryptographic nonce.</p>
 <hr />
 <h2 id="1-attestation-sequence">1. Attestation Sequence</h2>
-<div class="highlight"><pre><span></span><code> 1. Generate 32-byte cryptographic random nonce (Anti-replay token)
-                            │
-                            ▼
- 2. Initialize blackbox::HardwareIdentity::instance()
-                            │
-                            ▼
- 3. Invoke generate_claims(nonce)
-    ├── Reads Platform Configuration Registers (PCR 0, PCR 4)
-    ├── Derives Attestation Identity Key (AIK) from Endorsement Key
-    └── Hardware signs (PCR_Digest + Nonce) via RSASSA-PSS
-                            │
-                            ▼
- 4. Verify IdentityClaims against nonce and golden firmware baselines
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["1. Generate 32-byte cryptographic random nonce (Anti-replay token)"]
+    S2["2. Initialize blackbox::HardwareIdentity::instance()"]
+    S3["3. Invoke generate_claims(nonce)"]
+    S4["Reads Platform Configuration Registers (PCR 0, PCR 4)"]
+    S5["Derives Attestation Identity Key (AIK) from Endorsement Key"]
+    S6["Hardware signs (PCR_Digest + Nonce) via RSASSA-PSS"]
+    S7["4. Verify IdentityClaims against nonce and golden firmware baselines"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7</code></pre>
 <hr />
 <h2 id="2-complete-c20-implementation-tpm_attestationcpp">2. Complete C++20 Implementation (<code>tpm_attestation.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;blackbox/hardware_identity.hpp&gt;</span>

@@ -8,19 +8,11 @@ When Appliance $A$ detects and mitigates an attack locally, sending the resultin
 
 ## 1. Suppression Mechanics
 
-```text
- [ Appliance A (UUID: edge-alpha) ] ──► Emits ThreatIoC (Originator: "edge-alpha")
-                                                 │
-                                                 ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Sentinel-Nexus Collective Defense Broadcaster               │
- ├─────────────────────────────────────────────────────────────┤
- │ For each active appliance in NodeRegistry:                  │
- │   IF target_uuid == rule.originator_uuid:                   │
- │       SKIP (Originator already has active drop in kernel!)  │
- │   ELSE:                                                     │
- │       DISPATCH FleetDefenseRule over gRPC Stream            │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Appliance A (UUID: edge-alpha)"]
+    S2["Sentinel-Nexus Collective Defense Broadcaster • For each active appliance in NodeRegistry: • IF target_uuid == rule.originator_uuid: • SK..."]
+    S1 --> S2
 ```
 
 ---

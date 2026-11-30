@@ -6,20 +6,25 @@ The Mel-Spectrogram FFT plugin converts continuous 1D acoustic sensor signals (m
 
 ## 1. Feature Extraction Pipeline
 
-```text
-[ Raw Audio Waveform (e.g. 16 kHz PCM) ]
-                   │
-                   ▼ Pre-Emphasis Filter: y[t] = x[t] - α x[t-1]
-[ High-Frequency Boosted Signal ]
-                   │
-                   ▼ Windowing: Periodic Hann Window w[n] = 0.5 - 0.5*cos(2πn/N)
-[ STFT Frame Segments ]
-                   │
-                   ▼ Real-to-Complex FFT (Cooley-Tukey / KissFFT)
-[ Linear Power Spectrum (|X(f)|²) ]
-                   │
-                   ▼ Triangular Mel Filterbank Dot-Product (e.g. 64 Mel Bins)
-[ 2D Mel-Spectrogram Tensor [1, 1, 64, T] ]
+```mermaid
+flowchart TD
+    S1["[ Raw Audio Waveform (e.g. 16 kHz PCM) ]"]
+    S2["Pre-Emphasis Filter: y[t] = x[t] - α x[t-1]"]
+    S3["[ High-Frequency Boosted Signal ]"]
+    S4["Windowing: Periodic Hann Window w[n] = 0.5 - 0.5*cos(2πn/N)"]
+    S5["[ STFT Frame Segments ]"]
+    S6["Real-to-Complex FFT (Cooley-Tukey / KissFFT)"]
+    S7["[ Linear Power Spectrum (•X(f)•²) ]"]
+    S8["Triangular Mel Filterbank Dot-Product (e.g. 64 Mel Bins)"]
+    S9["[ 2D Mel-Spectrogram Tensor [1, 1, 64, T] ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
 ```
 
 ---

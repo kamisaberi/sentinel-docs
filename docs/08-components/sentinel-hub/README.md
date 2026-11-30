@@ -102,28 +102,19 @@ Packaged scenario bundles (`.scenario.tar.gz`) for `sentinel-matrix`. They deplo
 
 Every `.spkg` is a deterministic binary container with the following layout:
 
-```text
-+----------------------------------------------------------------------------------------------------+
-| 1. CONTAINER HEADER (96 Bytes)                                                                     |
-|    • Magic: "ARYOSPKG" (0x474B50534F595241) | Version: 1 | Tier: 0=Native, 1=Wasm, 2=Lua           |
-|    • Section Length Table: Manifest Length | Binary Length | Source Length | Test Frame Length     |
-+----------------------------------------------------------------------------------------------------+
-| 2. ASYMMETRIC ED25519 MERKLE SIGNATURE (64 Bytes)                                                  |
-|    • Sig = Ed25519_Sign( SHA256(Manifest) || SHA256(Binary) || SHA256(Source) || SHA256(Test) )    |
-+----------------------------------------------------------------------------------------------------+
-| 3. SECTION 1: MANIFEST METADATA (manifest.json)                                                    |
-|    • Package ID, Version, Target Protocol, Port, Latency SLA, Sector, Compliance Mappings         |
-+----------------------------------------------------------------------------------------------------+
-| 4. SECTION 2: EXECUTABLE BINARY PAYLOAD                                                            |
-|    • Runnable binary: `.so` (Native C++20), `.wasm` (Rust), or `.lua` (LuaJIT)                     |
-+----------------------------------------------------------------------------------------------------+
-| 5. SECTION 3: AUDITABLE PLAIN-TEXT SOURCE CODE                                                     |
-|    • Raw `src/lib.rs`, `src/plugin.cpp`, or `rule.lua` stored directly inside the container        |
-|    • Allows air-gapped industrial regulators (IEC 62443 / CMMC) to audit logic without Git        |
-+----------------------------------------------------------------------------------------------------+
-| 6. SECTION 4: PRE-FLIGHT SANDBOX TEST VECTOR                                                       |
-|    • Raw packet frame embedded in package. Engine validates KERNEL_DROP before live deployment    |
-+----------------------------------------------------------------------------------------------------+
+```mermaid
+flowchart TD
+    S1["1. CONTAINER HEADER (96 Bytes) • • Magic: 'ARYOSPKG' (0x474B50534F595241) • Version: 1 • Tier: 0=Native, 1=Wasm, 2=Lua • • Section Length..."]
+    S2["2. ASYMMETRIC ED25519 MERKLE SIGNATURE (64 Bytes) • • Sig = Ed25519_Sign( SHA256(Manifest) •• SHA256(Binary) •• SHA256(Source) •• SHA256(..."]
+    S3["3. SECTION 1: MANIFEST METADATA (manifest.json) • • Package ID, Version, Target Protocol, Port, Latency SLA, Sector, Compliance Mappings"]
+    S4["4. SECTION 2: EXECUTABLE BINARY PAYLOAD • • Runnable binary: `.so` (Native C++20), `.wasm` (Rust), or `.lua` (LuaJIT)"]
+    S5["5. SECTION 3: AUDITABLE PLAIN-TEXT SOURCE CODE • • Raw `src/lib.rs`, `src/plugin.cpp`, or `rule.lua` stored directly inside the container..."]
+    S6["6. SECTION 4: PRE-FLIGHT SANDBOX TEST VECTOR • • Raw packet frame embedded in package. Engine validates KERNEL_DROP before live deployment"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

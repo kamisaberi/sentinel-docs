@@ -45,16 +45,12 @@ sudo sysctl -w net.core.busy_poll=50
 
 Under a sustained $14.88\text{ Mpps}$ packet flood (64-byte frame UDP storm):
 
-```text
-THROUGHPUT SATURATION PROFILE (10GbE Wire Speed):
-
-Packets/Sec (Mpps)
-  14.88 Mpps ──┐
-               │  Active Mitigation Engaged
-               │  ┌─────────────────────────────────────────────────────────────┐
-               │  │ Sustained Wire-Speed Drop in Kernel Driver (< 0.84 µs)      │
-               │  │ Zero Dropped Descriptors; Host CPU Utilization < 8%         │
-   0.00 Mpps ──┴──┴─────────────────────────────────────────────────────────────┴────► Time
+```mermaid
+flowchart LR
+    FLOOD["10GbE Wire-Speed Flood<br/>(14.88 Mpps • 64-Byte UDP Storm)"] --> NIC["NIC Hardware Descriptor Ring<br/>(ixgbe / ice / mlx5_core)"]
+    NIC -->|"XDP_ZEROCOPY"| XDP["In-Kernel eBPF/XDP Driver Hook<br/>(Sustained Drop ＜ 0.84 µs)"]
+    XDP -->|"Hostile Frames Dropped (0 sk_buff Alloc)"| DROP["Wire-Speed Mitigation Engaged<br/>(0 Dropped Descriptors • CPU ＜ 8%)"]
+    XDP -->|"Verified Clean Frames"| UMEM["AF_XDP Zero-Copy UMEM Ring"]
 ```
 
 * **CPU Core Usage:** $< 8\%$ on a single isolated Intel Xeon core running the XDP driver loop.

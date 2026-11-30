@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1734,7 +1734,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2078,7 +2078,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2105,7 +2105,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2791,7 +2791,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2910,7 +2910,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3002,7 +3002,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3094,7 +3094,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3186,7 +3186,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3278,7 +3278,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3370,7 +3370,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3397,7 +3397,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4029,7 +4029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4056,7 +4056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4796,7 +4796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4823,7 +4823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5671,7 +5671,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5698,7 +5698,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6465,7 +6465,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6557,7 +6557,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6584,7 +6584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7216,7 +7216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7243,7 +7243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8147,21 +8147,10 @@
 <hr />
 <h2 id="1-vmware-vmxnet3-driver-realities">1. VMware <code>vmxnet3</code> Driver Realities</h2>
 <p>The default virtual network adapter in enterprise VMware environments is <strong><code>vmxnet3</code></strong>. Linux kernel 5.15+ contains native XDP support for <code>vmxnet3</code>, but the driver defaults to enabling Large Receive Offload (LRO) and Generic Receive Offload (GRO), which conflicts with native XDP packet processing:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ PROBLEM: Hardware Offloads (LRO / GRO) Enabled              │
- │  - Merges multiple incoming Ethernet frames into one large   │
- │    64 KB jumbo buffer inside the driver                     │
- │  - Breaks XDP invariant: 1 Descriptor == 1 Frame            │
- │  - Results in: "Operation not supported" (-EOPNOTSUPP)      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ EXECUTE OFF-LOAD STRIPPING
- ┌─────────────────────────────────────────────────────────────┐
- │ SOLUTION: Disable LRO, GRO, and RX-VLAN Offloads via ethtool│
- │  - Restores strict single-frame descriptor boundaries        │
- │  - Enables sub-microsecond Native Driver XDP (XDP_DRV)      │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["PROBLEM: Hardware Offloads (LRO / GRO) Enabled • Merges multiple incoming Ethernet frames into one large • 64 KB jumbo buffer inside the ..."]
+    S2["SOLUTION: Disable LRO, GRO, and RX-VLAN Offloads via ethtool • Restores strict single-frame descriptor boundaries • Enables sub-microseco..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-step-by-step-preparation-commands">2. Step-by-Step Preparation Commands</h2>
 <p>Run these configuration commands on the VMware guest Linux OS prior to launching <code>blackbox-essential</code>:</p>
@@ -8251,7 +8240,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </spa
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8261,7 +8250,7 @@ sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </spa
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

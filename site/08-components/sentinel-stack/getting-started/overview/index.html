@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5391,7 +5391,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5418,7 +5418,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5797,7 +5797,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8096,28 +8096,10 @@
 <p><code>sentinel-stack</code> acts as an <strong>orchestrating meta-installer</strong>, automating the entire multi-project lifecycle into a single pipeline.</p>
 <hr />
 <h2 id="1-why-a-topological-meta-installer">1. Why a Topological Meta-Installer?</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ THE MANUAL COMPILATION LABYRINTH:                           │
- │ 1. Developer builds Tier 3 (sentinel)                       │
- │    -&gt; FAILS: Undefined reference to xinfer::InferenceEngine │
- │ 2. Developer builds Tier 1 (xinfer)                         │
- │    -&gt; FAILS: Missing OpenVINO / Level Zero headers          │
- │ 3. Developer installs Python packages globally              │
- │    -&gt; FAILS: PEP 668 externally-managed-environment         │
- │ 4. Developer starts daemon via systemd                      │
- │    -&gt; FAILS: Missing CAP_NET_ADMIN; eBPF attach denied      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ AUTOMATED BY SENTINEL-STACK
- ┌─────────────────────────────────────────────────────────────┐
- │ THE SENTINEL-STACK 1-COMMAND PARADIGM:                      │
- │ • Probes kernel, RAM, and mounts bpffs automatically        │
- │ • Resolves all OS dependencies non-interactively            │
- │ • Compiles Tiers 1 through 6 in mathematical DAG order      │
- │ • Deploys hardened systemd units with SCHED_RR real-time    │
- │ • Executes automated smoke tests across all 6 tiers         │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["THE MANUAL COMPILATION LABYRINTH: • 1. Developer builds Tier 3 (sentinel) • ＞ FAILS: Undefined reference to xinfer::InferenceEngine • 2. ..."]
+    S2["THE SENTINEL-STACK 1-COMMAND PARADIGM: • • Probes kernel, RAM, and mounts bpffs automatically • • Resolves all OS dependencies non-intera..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-key-orchestration-responsibilities">2. Key Orchestration Responsibilities</h2>
 <ul>

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8425,34 +8425,14 @@
 <hr />
 <h2 id="1-goose-layer-2-frame-architecture">1. GOOSE Layer 2 Frame Architecture</h2>
 <p>GOOSE runs directly over Ethernet multicast without IP or TCP/UDP headers to achieve trip propagation latencies of under <span class="arithmatex">\(4\,\text{milliseconds}\)</span>:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Ethernet Header: [ Multicast Dest: 01:0C:CD:01:00:xx ]      │
- │                  [ EtherType: 0x88B8 ]                      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ GOOSE APDU Header                                           │
- │  [ APPID: 2B ] [ Length: 2B ] [ Reserved: 4B ]              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ ASN.1 BER Encoded Payload
- ┌─────────────────────────────────────────────────────────────┐
- │ GOOSE PDU Structure:                                        │
- │  • gocbRef   : Control Block Reference (e.g., "Relay1/LLN0$GO$gcb01")
- │  • timeAllowedtoLive : Retransmission decay window          │
- │  • stNum     : Monotonic State Counter                      │
- │  • sqNum     : Heartbeat Sequence Counter                   │
- │  • allData   : Protection status bit array                  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Anomaly Validation
- ┌─────────────────────────────────────────────────────────────┐
- │ Traps:                                                      │
- │  • stNum Regression or Out-of-Order Replay Attacks          │
- │  • Unannounced Trip State Shift from Non-Authorized MAC     │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Ethernet Header: [ Multicast Dest: 01:0C:CD:01:00:xx ] • [ EtherType: 0x88B8 ]"]
+    S2["GOOSE APDU Header • [ APPID: 2B ] [ Length: 2B ] [ Reserved: 4B ] • ASN.1 BER Encoded Payload"]
+    S3["GOOSE PDU Structure: • • gocbRef : Control Block Reference (e.g., 'Relay1/LLN0$GO$gcb01') • • timeAllowedtoLive : Retransmission decay wi..."]
+    S4["Traps: • • stNum Regression or Out-of-Order Replay Attacks • • Unannounced Trip State Shift from Non-Authorized MAC"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-detecting-goose-replay-injection-attacks">2. Detecting GOOSE Replay &amp; Injection Attacks</h2>
 <p><code>libsentinel_plugin_goose.so</code> enforces monotonic sequence invariants per <code>gocbRef</code>:

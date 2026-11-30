@@ -16,14 +16,17 @@
 
 Plugins are loaded using the POSIX `dlopen()` interface with strict encapsulation flags:
 
-```text
-Host Application (libxinfer.so)
-       │
-       ├── dlopen("libxinfer_openvino.so", RTLD_LAZY | RTLD_LOCAL)
-       │      └─► Loads Intel Level Zero & OpenVINO symbols privately
-       │
-       └── dlopen("libxinfer_tensorrt.so", RTLD_LAZY | RTLD_LOCAL)
-              └─► Loads CUDA & TensorRT symbols privately
+```mermaid
+flowchart TD
+    S1["Host Application (libxinfer.so)"]
+    S2["dlopen('libxinfer_openvino.so', RTLD_LAZY • RTLD_LOCAL)"]
+    S3["dlopen('libxinfer_tensorrt.so', RTLD_LAZY • RTLD_LOCAL)"]
+    S4["Loads CUDA & TensorRT symbols privately"]
+    S5["Loads Intel Level Zero & OpenVINO symbols privately"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ### Loading Mechanism

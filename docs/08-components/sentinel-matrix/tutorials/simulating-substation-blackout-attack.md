@@ -6,25 +6,15 @@ This tutorial demonstrates how `sentinel-matrix` simulates and neutralizes a hig
 
 ## 1. Attack Mechanics in the Testbed
 
-```text
- [ sentinel-traffic (10.240.0.50) ]
-                 │
-                 ▼ Replays authentic industroyer_iec104.pcap
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. TCP Port 2404 Handshake (STARTDT Act / Con)              │
- │ 2. General Interrogation: Maps Information Object Addresses │
- │ 3. ASDU Type 46 (Double Command):                           │
- │    IOA 1124 (Feeder Breaker) -> Command: DCS=1 (OPEN)       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Live Wire Transmission
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-node-01 (10.240.0.101: In-Kernel eBPF Filter)      │
- │  - Subsystem 18 (18_cps_sec) & libiec104_dissector.so       │
- │  - Dissects ASDU header in 0.38 µs                          │
- │  - Identifies unauthorized breaker trip command             │
- │  - Executes XDP_DROP in 0.81 µs                             │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ sentinel-traffic (10.240.0.50) ]"]
+    S2["Replays authentic industroyer_iec104.pcap"]
+    S3["1. TCP Port 2404 Handshake (STARTDT Act / Con) • 2. General Interrogation: Maps Information Object Addresses • 3. ASDU Type 46 (Double Co..."]
+    S4["sentinel-node-01 (10.240.0.101: In-Kernel eBPF Filter) • Subsystem 18 (18_cps_sec) & libiec104_dissector.so • Dissects ASDU header in 0.3..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

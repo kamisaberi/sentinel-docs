@@ -8,28 +8,17 @@ Untrusted or corrupted neural network weights present a direct threat to critica
 
 ## 1. Cryptographic Validation Pipeline
 
-```text
- Candidate Model Binary (Disk or Memory Stream)
-                     │
-                     ▼
-+─────────────────────────────────────────────────────────────+
-| Streaming SHA-256 Checksum Calculation (OpenSSL EVP)        |
-|   - 64 KB block streaming (Memory friendly)                 |
-|   - Hardware acceleration via Intel SHA Extensions / ARMv8 CE|
-+─────────────────────────────────────────────────────────────+
-                     │
-                     ▼ Computed Hex Digest
-+─────────────────────────────────────────────────────────────+
-| Constant-Time String Comparison                             |
-|   - Evaluates: CRYPTO_memcmp(computed, expected, 32)        |
-|   - Eliminates timing side-channel analysis                 |
-+─────────────────────────────────────────────────────────────+
-        │                                             │
-        ▼ (Match Verified)                            ▼ (Mismatch Detected)
-[ Load Into Silicon Driver ]               [ Immediate Abort & Raise Alert ]
-                                            - Purge candidate file
-                                            - Throw ERR_INTEGRITY_CHECK_FAILED
-                                            - Emit Security Warning Log
+```mermaid
+flowchart TD
+    S1["Candidate Model Binary (Disk or Memory Stream)"]
+    S2["Streaming SHA-256 Checksum Calculation (OpenSSL EVP) • 64 KB block streaming (Memory friendly) • Hardware acceleration via Intel SHA Exte..."]
+    S3["Computed Hex Digest"]
+    S4["Constant-Time String Comparison • Evaluates: CRYPTO_memcmp(computed, expected, 32) • Eliminates timing side-channel analysis"]
+    S5["(Match Verified) (Mismatch Detected) • [ Load Into Silicon Driver ] [ Immediate Abort & Raise Alert ] • Purge candidate file • Throw ERR_..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

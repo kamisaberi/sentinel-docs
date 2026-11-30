@@ -6,20 +6,25 @@ This document provides empirical Cumulative Distribution Function (CDF) data plo
 
 ## 1. Latency Cumulative Distribution Graph
 
-```text
- CUMULATIVE DISTRIBUTION FUNCTION (CDF): LATENCY vs. PERCENTILE
-
- Probability P(Latency <= X)
- 1.00 ──┐                                                      XDP Native: 99.9% <= 0.91 µs
-        │                                                     ┌──────────────────────
- 0.90 ──┼────────────────────────────────────── XDP: 90% <= 0.78 µs
-        │                        XDP: 50% <= 0.72 µs
- 0.50 ──┼───────┌────────────────┘
-        │       │
- 0.10 ──┼───────┘
-        │
- 0.00 ──┴───────┴───────────────┴───────────────┴───────────────┴──────────────► Latency (µs)
-               0.5 µs          0.7 µs          0.9 µs          1.1 µs
+```mermaid
+flowchart TD
+    S1["CUMULATIVE DISTRIBUTION FUNCTION (CDF): LATENCY vs. PERCENTILE"]
+    S2["Probability P(Latency ≤ X)"]
+    S3["1.00 XDP Native: 99.9% ≤ 0.91 µs"]
+    S4["0.90 XDP: 90% ≤ 0.78 µs"]
+    S5["0.50"]
+    S6["0.10"]
+    S7["0.00 Latency (µs)"]
+    S8["0.5 µs 0.7 µs 0.9 µs 1.1 µs"]
+    S9["XDP: 50% ≤ 0.72 µs"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
 ```
 
 ---

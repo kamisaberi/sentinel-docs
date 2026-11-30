@@ -6,21 +6,19 @@ Once an inference pass completes, continuous output values (such as an autoencod
 
 ## 1. Multi-Tier Escalation Architecture
 
-```text
- Ingress Packet -> Flow Ingestion -> Inference Execution
-                                           │
-                                           ▼ Evaluation Score (S)
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Policy Evaluation Matrix                                                    │
- └─────────────────────────────────────────────────────────────────────────────┘
-      │                                   │                               │
-      │ S < 0.082                         │ 0.082 <= S < 0.250            │ S >= 0.250
-      ▼ (Clean Flow)                      ▼ (Suspicious Deviation)        ▼ (Confirmed Threat)
- ┌─────────────────────────┐         ┌─────────────────────────┐     ┌─────────────────────────┐
- │ Action: XDP_PASS        │         │ Action: Rate Limit /    │     │ Action: XDP_DROP        │
- │ Permitted to Linux stack│         │ Telemetry Flagging      │     │ Insert into in-kernel   │
- │                         │         │ Staged for review       │     │ blocked_ip_map (TTL=60s)│
- └─────────────────────────┘         └─────────────────────────┘     └─────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Ingress Packet -＞ Flow Ingestion -＞ Inference Execution"]
+    S2["Evaluation Score (S)"]
+    S3["Policy Evaluation Matrix"]
+    S4["(Clean Flow) (Suspicious Deviation) (Confirmed Threat)"]
+    S5["S ＜ 0.082 0.082 ≤ S ＜ 0.250 S ≥ 0.250"]
+    S6["Action: XDP_PASS / Action: Rate Limit / / Action: XDP_DROP • Permitted to Linux stack / Telemetry Flagging / Insert into in-kernel • Stag..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

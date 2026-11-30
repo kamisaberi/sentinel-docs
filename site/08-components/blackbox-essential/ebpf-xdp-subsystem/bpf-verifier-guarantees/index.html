@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1410,7 +1410,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2158,7 +2158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2185,7 +2185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2871,7 +2871,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2990,7 +2990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3082,7 +3082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3174,7 +3174,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3266,7 +3266,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3358,7 +3358,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3450,7 +3450,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3477,7 +3477,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4109,7 +4109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4136,7 +4136,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4876,7 +4876,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4903,7 +4903,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5751,7 +5751,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5778,7 +5778,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6637,7 +6637,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6664,7 +6664,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7296,7 +7296,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7323,7 +7323,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8208,26 +8208,14 @@
 <h2 id="2-mathematical-proof-of-bounds-checking">2. Mathematical Proof of Bounds Checking</h2>
 <p>Every packet memory access in <code>xdp_filter.c</code> is preceded by an explicit bounds check. The BPF verifier enforces the invariant that all offsets must satisfy:</p>
 <div class="arithmatex">\[\text{data} + \text{offset} + \text{sizeof}(\text{struct}) \le \text{data\_end}\]</div>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ ctx-&gt;data                                                   │
- └──────┬──────────────────────────────────────────────────────┘
-        │
-        ▼ eth = data
- ┌──────────────────────┐
- │ struct ethhdr (14B)  │
- └──────┬───────────────┘
-        │  [ VERIFICATION PROOF: (eth + 1) &lt;= data_end ]
-        ▼ ip = eth + 1
- ┌──────────────────────┐
- │ struct iphdr (20B)   │
- └──────┬───────────────┘
-        │  [ VERIFICATION PROOF: (ip + 1) &lt;= data_end ]
-        │  [ VERIFICATION PROOF: ((char *)ip + (ip-&gt;ihl * 4)) &lt;= data_end ]
-        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ ctx-&gt;data_end                                               │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["ctx-＞ data • eth = data"]
+    S2["struct ethhdr (14B) • [ VERIFICATION PROOF: (eth + 1) ≤ data_end ] • ip = eth + 1"]
+    S3["struct iphdr (20B) • [ VERIFICATION PROOF: (ip + 1) ≤ data_end ] • [ VERIFICATION PROOF: ((char *)ip + (ip-＞ ihl * 4)) ≤ data_end ]"]
+    S4["ctx-＞ data_end"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <p>If any memory dereference occurs without a prior bounds check, the verifier rejects the program at load time with an error:</p>
 <div class="highlight"><pre><span></span><code>invalid access to packet, memptr=R1, offset=14, size=20
 R1 min value is outside of the allowed memory range

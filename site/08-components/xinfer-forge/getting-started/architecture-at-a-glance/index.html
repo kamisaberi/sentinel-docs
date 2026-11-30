@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7315,7 +7315,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8000,54 +8000,18 @@
 <h1 id="architecture-at-a-glance">Architecture at a Glance</h1>
 <p>The diagram below maps the interaction between real-time network traffic ingestion, uncertainty-based active learning selection, self-supervised continual learning in <code>xinfer-forge</code>, and Canary deployment to the edge fleet.</p>
 <hr />
-<div class="highlight"><pre><span></span><code>                                [ PHYSICAL NETWORK WIRE ]
-                                            │
-                                            ▼ Packets (&lt; 0.84 µs Mitigation)
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ Tier 3: Blackbox-Sentinel Edge Appliance (sentinel daemon)                               │
- │  - Protocol Dissectors decode Modbus / S7 / DNP3                                         │
- │  - Inference Engine (network_threat_v1.onnx) scores incoming 32-dim flow vectors         │
- └──────────────────────────────────────────┬───────────────────────────────────────────────┘
-                                            │
-                                            ▼ Uncertainty Selection: Score in [0.40 - 0.60]
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ Tier 6: Sentinel-Nexus Hub (DatasetCurator.cpp)                                          │
- │  - Batches 5,000 high-uncertainty flows into:                                            │
- │    /var/lib/sentinel-nexus/forge_datasets/forge_dataset_&lt;uuid&gt;.csv                       │
- └──────────────────────────────────────────┬───────────────────────────────────────────────┘
-                                            │
-                                            ▼ File Watcher / forge-cli auto-cycle
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ Tier 4: xinfer-forge Continual Learning Engine                                           │
- │                                                                                          │
- │  ┌────────────────────────────────────────────────────────────────────────────────────┐  │
- │  │ 1. Self-Supervised Training Loop                                                   │  │
- │  │    • 30% Random Tabular Masking (MAE)                                              │  │
- │  │    • InfoNCE Contrastive Regularization (Spatial-Temporal Flow Alignment)          │  │
- │  └───────────────────────────────────────┬────────────────────────────────────────────┘  │
- │                                          │ Candidate Weights (θ*)                         │
- │                                          ▼                                               │
- │  ┌────────────────────────────────────────────────────────────────────────────────────┐  │
- │  │ 2. Golden Attacks Safety Gate (configs/safety/golden_attacks.yaml)                  │  │
- │  │    • Benchmarks θ* against Stuxnet, Triton, Industroyer, and C2 Exploits           │  │
- │  │    • Zero-Tolerance: Requires S(θ*) == 1.000 (100% Detection Rate)                 │  │
- │  │    • If Miss &gt;= 1 Attack ──► AUTOMATIC PURGE &amp; ALERT CISO                          │  │
- │  └───────────────────────────────────────┬────────────────────────────────────────────┘  │
- │                                          │ Passed Verification                           │
- │                                          ▼                                               │
- │  ┌────────────────────────────────────────────────────────────────────────────────────┐  │
- │  │ 3. Automated ONNX Opset 17 Stager                                                  │  │
- │  │    • Compiles PyTorch -&gt; network_threat_v2.onnx                                    │  │
- │  │    • Computes SHA-256 Checksum                                                     │  │
- │  │    • Dispatches REST API: POST /api/v1/ota/stage                                   │  │
- │  └────────────────────────────────────────────────────────────────────────────────────┘  │
- └──────────────────────────────────────────┬───────────────────────────────────────────────┘
-                                            │
-                                            ▼ Canary 5% -&gt; Fleet-Wide Rollout (&lt; 50ms Bus)
- ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │ Production Fleet Appliances (Hot Reload via POST /api/v1/control/reload-model)           │
- └──────────────────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ PHYSICAL NETWORK WIRE ]"]
+    S2["Packets (＜ 0.84 µs Mitigation)"]
+    S3["Tier 3: Blackbox-Sentinel Edge Appliance (sentinel daemon) • Protocol Dissectors decode Modbus / S7 / DNP3 • Inference Engine (network_th..."]
+    S4["Tier 6: Sentinel-Nexus Hub (DatasetCurator.cpp) • Batches 5,000 high-uncertainty flows into: • /var/lib/sentinel-nexus/forge_datasets/for..."]
+    S5["Tier 4: xinfer-forge Continual Learning Engine • 1. Self-Supervised Training Loop • • 30% Random Tabular Masking (MAE) • • InfoNCE Contra..."]
+    S6["Production Fleet Appliances (Hot Reload via POST /api/v1/control/reload-model)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6</code></pre>
 
 
 
@@ -8087,7 +8051,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8097,7 +8061,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

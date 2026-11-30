@@ -12,14 +12,19 @@ When building binaries on cutting-edge Linux host environments (e.g., Ubuntu 26.
 
 Compiled C++20 binaries link against specific versioned symbols exported by `libc.so.6` and `libm.so.6`:
 
-```text
- Host Build Environment: Ubuntu 26.04 (GLIBC 2.43)
-  • Binaries link against: GLIBC_2.43, GLIBCXX_3.4.33
-                      │
-                      ▼ Executed inside standard container
- Target Container: ubuntu:24.04 (GLIBC 2.39)
-  • Container only provides symbols up to: GLIBC_2.39
-  • Result: Dynamic linker aborts with FATAL symbol mismatch
+```mermaid
+flowchart TD
+    S1["Host Build Environment: Ubuntu 26.04 (GLIBC 2.43)"]
+    S2["Binaries link against: GLIBC_2.43, GLIBCXX_3.4.33"]
+    S3["Executed inside standard container"]
+    S4["Target Container: ubuntu:24.04 (GLIBC 2.39)"]
+    S5["Container only provides symbols up to: GLIBC_2.39"]
+    S6["Result: Dynamic linker aborts with FATAL symbol mismatch"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

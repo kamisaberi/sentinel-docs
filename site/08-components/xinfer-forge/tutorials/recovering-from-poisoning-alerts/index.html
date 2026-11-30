@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7585,7 +7585,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8147,31 +8147,16 @@
 <p>This tutorial explains how to investigate why a batch was rejected and how to sanitize training data safely.</p>
 <hr />
 <h2 id="1-triage-workflow">1. Triage Workflow</h2>
-<div class="highlight"><pre><span></span><code> [ Purge Circuit Fired: Safety Gate S(θ*) &lt; 1.000 ]
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 1: Inspect Forge Log: /var/log/sentinel/forge_*.log    │
- │  - Identify which specific Golden Attack vector failed      │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 2: Inspect Quarantined Dataset                         │
- │  - Path: /var/lib/sentinel-nexus/quarantine/forge_*.csv     │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 3: Run Anomaly Isolation Script (isolate_poison.py)    │
- │  - Finds cluster pulling decision boundary toward exploit   │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 4: Sanitize &amp; Resume Autonomous Loop                   │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Purge Circuit Fired: Safety Gate S(θ*) ＜ 1.000 ]"]
+    S2["Step 1: Inspect Forge Log: /var/log/sentinel/forge_*.log • Identify which specific Golden Attack vector failed"]
+    S3["Step 2: Inspect Quarantined Dataset • Path: /var/lib/sentinel-nexus/quarantine/forge_*.csv"]
+    S4["Step 3: Run Anomaly Isolation Script (isolate_poison.py) • Finds cluster pulling decision boundary toward exploit"]
+    S5["Step 4: Sanitize &amp; Resume Autonomous Loop"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-step-1-identifying-the-failed-vector">2. Step 1: Identifying the Failed Vector</h2>
 <p>Check the logs to see which attack was missed:</p>

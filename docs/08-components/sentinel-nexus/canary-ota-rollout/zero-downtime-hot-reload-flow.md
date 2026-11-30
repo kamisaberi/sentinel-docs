@@ -8,28 +8,19 @@ In high-concurrency packet filtering, stopping the daemon or flushing in-kernel 
 
 ## 1. Hot-Reload Sequence
 
-```text
- [ Step 1: Download Complete & SHA-256 Verified on Edge Node ]
-                              │
-                              ▼ Local In-Memory Allocation
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. xinfer::InferenceEngine loads candidate model into RAM   │
- │   - Compiles execution graph for target silicon (NPU/GPU)   │
- │   - Pins input/output scratchpad buffers                    │
- └────────────────────────────┬────────────────────────────────┘
-                              │ Secondary Graph Ready
-                              ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 2. Atomic Pointer Swap (Zero Latency Penalty)               │
- │   - std::atomic<InferenceEngine*>::store(new_engine)        │
- │   - Active eBPF drop filters continue uninterrupted         │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Graceful Cleanup
- ┌─────────────────────────────────────────────────────────────┐
- │ 3. Drain and release memory of previous model version       │
- └─────────────────────────────────────────────────────────────┘
-  TOTAL DOWNTIME: 0.00 Milliseconds (Zero Packet Loss)
+```mermaid
+flowchart TD
+    S1["[ Step 1: Download Complete & SHA-256 Verified on Edge Node ]"]
+    S2["Local In-Memory Allocation"]
+    S3["1. xinfer::InferenceEngine loads candidate model into RAM • Compiles execution graph for target silicon (NPU/GPU) • Pins input/output scr..."]
+    S4["2. Atomic Pointer Swap (Zero Latency Penalty) • std::atomic＜ InferenceEngine*＞ ::store(new_engine) • Active eBPF drop filters continue un..."]
+    S5["3. Drain and release memory of previous model version"]
+    S6["TOTAL DOWNTIME: 0.00 Milliseconds (Zero Packet Loss)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

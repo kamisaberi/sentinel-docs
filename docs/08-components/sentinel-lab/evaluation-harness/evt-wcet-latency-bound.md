@@ -16,17 +16,17 @@ Where:
 * $\mu$: Location parameter (representing typical tail latency).
 * $\sigma$: Scale parameter (representing dispersion of extreme outliers).
 
-```text
- Extreme Value Latency Distribution (Gumbel Fit)
-  Probability Density
-   ▲
-   │        .-.
-   │       /   \
-   │      /     \           p99: 0.84 µs
-   │  ---'       `---. ──────┐
-   │                  `──────┼─────────────────► p99.999% WCET Bound: 1.82 µs
-   └───┴──────────────┴──────┴─────────────────┴────► Latency (µs)
-      0.5 µs         1.0 µs  1.5 µs            2.0 µs
+```mermaid
+flowchart TD
+    S1["Extreme Value Latency Distribution (Gumbel Fit)"]
+    S2["Probability Density"]
+    S3["Latency (µs)"]
+    S4["0.5 µs 1.0 µs 1.5 µs 2.0 µs"]
+    S5[".-. • / \ • / \ p99: 0.84 µs • ' `---. • ` p99.999% WCET Bound: 1.82 µs"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

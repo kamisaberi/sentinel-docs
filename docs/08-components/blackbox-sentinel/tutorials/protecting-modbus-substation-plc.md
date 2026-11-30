@@ -6,19 +6,13 @@ This tutorial guides you through placing `blackbox-sentinel` inline as a transpa
 
 ## 1. Inline Physical Bridge Architecture
 
-```text
- [ SCADA Engineering Workstation ]
-                │
-                ▼ Ingress Cable
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Hardware Appliance (Inline Bridge)        │
- │  - Ingress: eth1 | Egress: eth2                             │
- │  - 18_cps_sec monitors register setpoints                   │
- │  - Drops out-of-bounds commands in kernel space (< 0.84 µs) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Egress Cable
-                                ▼
- [ Critical Field Controller: Schneider Electric Modicon M340 ]
+```mermaid
+flowchart TD
+    S1["[ SCADA Engineering Workstation ]"]
+    S2["Ingress Cable"]
+    S3["Blackbox-Sentinel Hardware Appliance (Inline Bridge) • Ingress: eth1 • Egress: eth2 • 18_cps_sec monitors register setpoints • Drops out-..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3113,7 +3113,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3232,7 +3232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3324,7 +3324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3416,7 +3416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3508,7 +3508,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3600,7 +3600,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3719,7 +3719,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4378,7 +4378,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5145,7 +5145,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6020,7 +6020,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6787,7 +6787,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6906,7 +6906,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7565,7 +7565,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8451,25 +8451,14 @@
 <p><code>25_fdp</code> inspects high-frequency financial protocol streams (e.g., <strong>ISO 20022 XML, FIX Protocol, and SWIFT MT messages</strong>) over internal banking networks, identifying automated account draining, front-running attacks, and transaction graph anomalies.</p>
 <hr />
 <h2 id="1-graph-analysis-pipeline">1. Graph Analysis Pipeline</h2>
-<div class="highlight"><pre><span></span><code> [ Ingress Transaction Stream: ISO 20022 / FIX 4.4 ]
-                        │
-                        ▼ Zero-Copy XML/Tag-Value Parser
- ┌─────────────────────────────────────────────────────────────┐
- │ Entity Transaction Directed Graph                           │
- │  - Nodes: Accounts, Routing Numbers, Originating Terminals  │
- │  - Edges: Transaction Amounts, Currencies, Latency Deltas   │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-                        ▼ Cycle &amp; Velocity Anomaly Traps
- ┌─────────────────────────────────────────────────────────────┐
- │ Heuristic Rules:                                            │
- │  • Rapid Multi-Hop Smurfing (&lt; 50ms account hops)           │
- │  • Sudden High-Volume Egress Outside Operational Baselines  │
- └──────────────────────┬──────────────────────────────────────┘
-                        │
-                        ▼ Anomaly Confirmed
- [ Invalidate Transaction Session &amp; Push Source IP to eBPF Map ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ingress Transaction Stream: ISO 20022 / FIX 4.4 ]"]
+    S2["Zero-Copy XML/Tag-Value Parser"]
+    S3["Entity Transaction Directed Graph • Nodes: Accounts, Routing Numbers, Originating Terminals • Edges: Transaction Amounts, Currencies, Lat..."]
+    S4["Heuristic Rules: • • Rapid Multi-Hop Smurfing (＜ 50ms account hops) • • Sudden High-Volume Egress Outside Operational Baselines • Anomaly..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-performance-sla">2. Performance SLA</h2>
 <ul>

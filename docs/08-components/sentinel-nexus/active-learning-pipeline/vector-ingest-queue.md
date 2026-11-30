@@ -6,18 +6,13 @@ To ingest high-frequency telemetry streams from up to 5,000 concurrent appliance
 
 ## 1. Queue Architecture
 
-```text
- 5,000 Edge Appliances (Multiple Producer Threads over gRPC)
-    │                     │                     │
-    ▼ try_enqueue()       ▼ try_enqueue()       ▼ try_enqueue()
- ┌─────────────────────────────────────────────────────────────┐
- │ VectorIngestQueue (Pre-Allocated 262,144 Slots - Power of 2)│
- │  - 64-Byte Cache-Line Aligned Atomic Heads and Tails        │
- │  - Contiguous Memory Allocation: 262,144 * 128B = ~33.5 MB  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ try_dequeue() (Single Consumer)
-                                ▼
-           [ DatasetCurator Worker Thread (CPU Core 6) ]
+```mermaid
+flowchart TD
+    S1["5,000 Edge Appliances (Multiple Producer Threads over gRPC)"]
+    S2["try_enqueue() try_enqueue() try_enqueue()"]
+    S3["VectorIngestQueue (Pre-Allocated 262,144 Slots - Power of 2) • 64-Byte Cache-Line Aligned Atomic Heads and Tails • Contiguous Memory Allo..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

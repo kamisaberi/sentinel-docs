@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3043,7 +3043,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3162,7 +3162,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3254,7 +3254,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3346,7 +3346,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3438,7 +3438,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3530,7 +3530,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3622,7 +3622,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3649,7 +3649,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4281,7 +4281,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4308,7 +4308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5048,7 +5048,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5075,7 +5075,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5923,7 +5923,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5950,7 +5950,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6717,7 +6717,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6809,7 +6809,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6836,7 +6836,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7468,7 +7468,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7495,7 +7495,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8394,26 +8394,12 @@
 <h2 id="1-physical-invariant-enforcement-model">1. Physical Invariant Enforcement Model</h2>
 <p>Attackers (such as the authors of Stuxnet, Industroyer, or Triton) craft syntactically valid protocol frames with values designed to cause physical destruction. <code>18_cps_sec</code> verifies commands against <strong>thermodynamic state equations</strong>:</p>
 <div class="arithmatex">\[\Delta V = \frac{V_{\text{target}} - V_{\text{current}}}{t - t_{\text{last}}} \le \text{MaxAllowableRateOfChange}\]</div>
-<div class="highlight"><pre><span></span><code> [ Ingress Modbus TCP Packet: Function Code 16 (Write Registers) ]
-                             │
-                             ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Protocol APDU Dissection                                    │
- │   - Target Register: 40001 (Main High-Pressure Gas Valve)   │
- │   - Requested Value: 9,850 PSI                              │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ Physical Invariant Check
- ┌─────────────────────────────────────────────────────────────┐
- │ State Validator (18_cps_sec)                                │
- │   - Current Pressure   : 2,100 PSI                          │
- │   - Max Physical Bound : 4,500 PSI                          │
- │   - Calculated Gradient: +7,750 PSI / 100ms (Illegal Slope) │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ VIOLATION DETECTED
- [ In-Kernel XDP Drop Triggered: Dropped before PLC (&lt; 0.84 µs) ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ingress Modbus TCP Packet: Function Code 16 (Write Registers) ]"]
+    S2["Protocol APDU Dissection • Target Register: 40001 (Main High-Pressure Gas Valve) • Requested Value: 9,850 PSI • Physical Invariant Check"]
+    S3["State Validator (18_cps_sec) • Current Pressure : 2,100 PSI • Max Physical Bound : 4,500 PSI • Calculated Gradient: +7,750 PSI / 100ms (I..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-cumulative-actuator-wear-cycle-counter">2. Cumulative Actuator Wear &amp; Cycle Counter</h2>
 <p>To prevent high-frequency mechanical wear attacks, <code>18_cps_sec</code> tracks cumulative actuator cycles:</p>

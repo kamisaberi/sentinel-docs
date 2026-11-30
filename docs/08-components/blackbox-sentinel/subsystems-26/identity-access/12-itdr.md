@@ -6,25 +6,13 @@
 
 ## 1. Kerberos Wire Inspection Mechanics
 
-```text
- [ Ingress Kerberos TCP/UDP Port 88 Traffic ]
-                       │
-                       ▼ Zero-Copy ASN.1 DER Parser
- ┌─────────────────────────────────────────────────────────────┐
- │ Inspects Kerberos TGS-REQ / AS-REQ APDUs                    │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-        ┌──────────────┴──────────────┐
-        ▼                             ▼
- [ High-Volume SPN Requests ]   [ Legacy RC4-HMAC Cipher ]
- (Service Principal Names)      (Weak encryption requested)
-        │                             │
-        └──────────────┬──────────────┘
-                       ▼
-       [ Kerberoasting Attack Confirmed ]
-                       │
-                       ▼ Triggers Kernel Drop
- [ Attacker Workstation IP Blocked via eBPF (< 0.84 µs) ]
+```mermaid
+flowchart TD
+    S1["[ Ingress Kerberos TCP/UDP Port 88 Traffic ]"]
+    S2["Zero-Copy ASN.1 DER Parser"]
+    S3["Inspects Kerberos TGS-REQ / AS-REQ APDUs • [ High-Volume SPN Requests ] [ Legacy RC4-HMAC Cipher ] • (Service Principal Names) (Weak encr..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

@@ -18,15 +18,13 @@ $$\text{Efficiency} = \frac{\text{Classifications}}{1.0\,\text{Joule}} = \frac{1
 
 ## 2. Hardware Power Instrumentation Setup
 
-```text
- [ Physical Edge Device Under Test ]
-                 │
-                 ▼ Monitored Hardware Power Rails
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Intel RAPL MSR: /sys/class/powercap/intel-rapl/          │
- │ 2. NVIDIA Jetson Tegrastats: sysfs INA3221 Shunt Monitors   │
- │ 3. External Benchtop Precision Power Analyzer (Yokogawa WT) │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Physical Edge Device Under Test ]"]
+    S2["Monitored Hardware Power Rails"]
+    S3["1. Intel RAPL MSR: /sys/class/powercap/intel-rapl/ • 2. NVIDIA Jetson Tegrastats: sysfs INA3221 Shunt Monitors • 3. External Benchtop Pre..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

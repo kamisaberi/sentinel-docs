@@ -6,26 +6,11 @@ To ensure scientific validity under peer-review standards, all comparative bench
 
 ## 1. Testbed Hardware Specifications
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ WORKSTATION & SUT (System Under Test)                       │
- ├─────────────────────────────────────────────────────────────┤
- │ • Motherboard : ASUS Pro WS W680-ACE IPMI (PCIe Gen 5)      │
- │ • CPU         : Intel Core i9-14900K (24 Cores, 32 Threads, │
- │                 3.20 GHz Base, 6.0 GHz Turbo)               │
- │ • RAM         : 192 GB (4x 48GB) DDR5-5200 ECC Unbuffered   │
- │ • Storage     : 2x 2TB Samsung 990 PRO PCIe 4.0 NVMe SSD    │
- │ • NIC         : Intel 82599ES (Dual-Port 10GbE SFP+ PCI-e)  │
- │ • OS          : Ubuntu 24.04 LTS (Kernel 6.8.0-31-generic)  │
- └──────────────────────────────▲──────────────────────────────┘
-                                │ 10GbE Direct Attach Copper (DAC)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ TRAFFIC GENERATOR HARNESS (MoonGen / TRex Blaster)          │
- ├─────────────────────────────────────────────────────────────┤
- │ • NIC         : Intel 82599ES 10GbE Dual-Port SFP+          │
- │ • Injection   : Wire-speed raw AF_PACKET SLAB frames        │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["WORKSTATION & SUT (System Under Test) • • Motherboard : ASUS Pro WS W680-ACE IPMI (PCIe Gen 5) • • CPU : Intel Core i9-14900K (24 Cores, ..."]
+    S2["TRAFFIC GENERATOR HARNESS (MoonGen / TRex Blaster) • • NIC : Intel 82599ES 10GbE Dual-Port SFP • • Injection : Wire-speed raw AF_PACKET S..."]
+    S1 --> S2
 ```
 
 ---

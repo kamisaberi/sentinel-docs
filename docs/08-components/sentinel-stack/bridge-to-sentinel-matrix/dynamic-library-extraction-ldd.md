@@ -8,23 +8,15 @@ Binaries compiled on the host link against complex external libraries (e.g., `li
 
 ## 1. Extraction Algorithm & Workflow
 
-```text
- Target Binary: /usr/local/bin/sentinel-nexus
-                       │
-                       ▼ ldd /usr/local/bin/sentinel-nexus
- ┌─────────────────────────────────────────────────────────────┐
- │ Resolves Dynamic Relocation Table:                          │
- │  • libabsl_synchronization.so => /usr/lib/.../libabsl_...   │
- │  • libre2.so.11               => /usr/lib/.../libre2.so.11  │
- │  • libgrpc++.so.1.62          => /usr/local/lib/libgrpc++.so│
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Filters & Copies to Staging
- ┌─────────────────────────────────────────────────────────────┐
- │ Destination: sentinel-matrix/shared/lib/                    │
- │  - Preserves symbolic links                                 │
- │  - Total Payload Size: ~18 MB (Lean & Fast)                 │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Target Binary: /usr/local/bin/sentinel-nexus"]
+    S2["ldd /usr/local/bin/sentinel-nexus"]
+    S3["Resolves Dynamic Relocation Table: • • libabsl_synchronization.so =＞ /usr/lib/.../libabsl_... • • libre2.so.11 =＞ /usr/lib/.../libre2.so...."]
+    S4["Destination: sentinel-matrix/shared/lib/ • Preserves symbolic links • Total Payload Size: ~18 MB (Lean & Fast)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

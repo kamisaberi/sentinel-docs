@@ -19,26 +19,15 @@ Every packet memory access in `xdp_filter.c` is preceded by an explicit bounds c
 
 $$\text{data} + \text{offset} + \text{sizeof}(\text{struct}) \le \text{data\_end}$$
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ ctx->data                                                   │
- └──────┬──────────────────────────────────────────────────────┘
-        │
-        ▼ eth = data
- ┌──────────────────────┐
- │ struct ethhdr (14B)  │
- └──────┬───────────────┘
-        │  [ VERIFICATION PROOF: (eth + 1) <= data_end ]
-        ▼ ip = eth + 1
- ┌──────────────────────┐
- │ struct iphdr (20B)   │
- └──────┬───────────────┘
-        │  [ VERIFICATION PROOF: (ip + 1) <= data_end ]
-        │  [ VERIFICATION PROOF: ((char *)ip + (ip->ihl * 4)) <= data_end ]
-        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ ctx->data_end                                               │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["ctx-＞ data • eth = data"]
+    S2["struct ethhdr (14B) • [ VERIFICATION PROOF: (eth + 1) ≤ data_end ] • ip = eth + 1"]
+    S3["struct iphdr (20B) • [ VERIFICATION PROOF: (ip + 1) ≤ data_end ] • [ VERIFICATION PROOF: ((char *)ip + (ip-＞ ihl * 4)) ≤ data_end ]"]
+    S4["ctx-＞ data_end"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 If any memory dereference occurs without a prior bounds check, the verifier rejects the program at load time with an error:

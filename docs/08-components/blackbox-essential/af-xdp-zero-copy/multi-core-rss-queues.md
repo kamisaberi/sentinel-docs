@@ -8,25 +8,16 @@ Enterprise network adapters feature multiple hardware receive queues (typically 
 
 The NIC hardware calculates a symmetric Toeplitz hash over packet headers (Source IP, Destination IP, Source Port, Destination Port) and assigns each flow to a dedicated hardware Rx queue:
 
-```text
-                     [ Ingress Fiber Cable: 10Gbps / 40Gbps ]
-                                        │
-                                        ▼
-             ┌─────────────────────────────────────────────────────┐
-             │ NIC Hardware Flow Classifier (Toeplitz Hash Engine) │
-             └──────┬───────────────────┬───────────────────┬──────┘
-                    │ Queue 0           │ Queue 1           │ Queue N
-                    ▼                   ▼                   ▼
-             ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-             │  Rx Queue 0 │     │  Rx Queue 1 │     │  Rx Queue N │
-             └──────┬──────┘     └──────┬──────┘     └──────┬──────┘
-                    │                   │                   │
-                    ▼ AF_XDP Zero-Copy  ▼ AF_XDP Zero-Copy  ▼ AF_XDP Zero-Copy
-             ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-             │ Socket 0    │     │ Socket 1    │     │ Socket N    │
-             │ (Worker 0)  │     │ (Worker 1)  │     │ (Worker N)  │
-             │ Core 2      │     │ Core 3      │     │ Core 4      │
-             └─────────────┘     └─────────────┘     └─────────────┘
+```mermaid
+flowchart TD
+    FIBER["Ingress Fiber Cable (10GbE / 40GbE Line Rate)"] --> RSS["NIC Hardware Flow Classifier (Symmetric Toeplitz Hash Engine)"]
+    RSS -->|"Queue 0"| RQ0["Hardware Rx Queue 0"]
+    RSS -->|"Queue 1"| RQ1["Hardware Rx Queue 1"]
+    RSS -->|"Queue N"| RQN["Hardware Rx Queue N"]
+
+    RQ0 -->|"AF_XDP Zero-Copy"| S0["XSK Socket 0<br/>(Worker 0 • Pinned Core 2)"]
+    RQ1 -->|"AF_XDP Zero-Copy"| S1["XSK Socket 1<br/>(Worker 1 • Pinned Core 3)"]
+    RQN -->|"AF_XDP Zero-Copy"| SN["XSK Socket N<br/>(Worker N • Pinned Core 2+N)"]
 ```
 
 ---

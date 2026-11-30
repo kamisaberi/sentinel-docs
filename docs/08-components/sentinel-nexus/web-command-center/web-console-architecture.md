@@ -6,26 +6,17 @@ The `sentinel-nexus` Web Command Center provides security operations centers (SO
 
 ## 1. Web Serving & Data Flow Architecture
 
-```text
- [ Web Browser / SOC Video Wall ]
-                 │
-                 ├── HTTPS TLS 1.3 (Port 9443): REST API & HTML5 Assets
-                 │
-                 └── HTTP EventStream (Port 9444): Real-Time SSE Stream (< 10ms Push)
-                 │
-                 ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-nexus Embedded Web Engine                          │
- ├─────────────────────────────────────────────────────────────┤
- │ • Port 9443: Static Asset Router & REST API (/api/v1/*)     │
- │ • Port 9444: Dedicated SSE Push Server (SseBroadcaster.cpp)│
- │ • Security : Strict Content-Security-Policy (CSP)           │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ In-Process State Access
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ NodeRegistry, CollectiveDefenseBus, and XaiAggregator       │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Web Browser / SOC Video Wall ]"]
+    S2["HTTPS TLS 1.3 (Port 9443): REST API & HTML5 Assets"]
+    S3["HTTP EventStream (Port 9444): Real-Time SSE Stream (＜ 10ms Push)"]
+    S4["sentinel-nexus Embedded Web Engine • • Port 9443: Static Asset Router & REST API (/api/v1/*) • • Port 9444: Dedicated SSE Push Server (Ss..."]
+    S5["NodeRegistry, CollectiveDefenseBus, and XaiAggregator"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2069,7 +2069,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2844,7 +2844,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2963,7 +2963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3055,7 +3055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3147,7 +3147,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3239,7 +3239,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3331,7 +3331,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3423,7 +3423,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3450,7 +3450,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4082,7 +4082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4109,7 +4109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4849,7 +4849,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4876,7 +4876,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5724,7 +5724,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5751,7 +5751,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6610,7 +6610,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6637,7 +6637,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7269,7 +7269,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7296,7 +7296,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8172,21 +8172,16 @@
 <p>To eliminate operational risk, <code>blackbox-sentinel</code> supports <strong><code>STAGE_SHADOW_MODE</code></strong>: a completely passive evaluation mode designed for 14-day zero-risk network audits.</p>
 <hr />
 <h2 id="1-span-port-network-tap-topology">1. SPAN Port / Network TAP Topology</h2>
-<div class="highlight"><pre><span></span><code> [ Industrial Ethernet Switch ]
-        │
-        ├── Port 1: Engineering Workstation ──► [ PLC / Field Device ]
-        │
-        └── Port 8 (SPAN / Mirror Port): Copies 100% of packets
-               │
-               ▼ Passive Ingress (No Inline Risk)
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Appliance (STAGE_SHADOW_MODE)             │
- │  - Protocol Dissectors decode Modbus / S7 / DNP3            │
- │  - AI Autoencoder scores anomalies in RAM                   │
- │  - Zero Inline Disruption: XDP Filter returns XDP_PASS ONLY │
- │  - Emits XAI Feature Attributions &amp; Compliance Scorecard    │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Industrial Ethernet Switch ]"]
+    S2["PLC / Field Device"]
+    S3["Port 8 (SPAN / Mirror Port): Copies 100% of packets"]
+    S4["Passive Ingress (No Inline Risk)"]
+    S5["Blackbox-Sentinel Appliance (STAGE_SHADOW_MODE) • Protocol Dissectors decode Modbus / S7 / DNP3 • AI Autoencoder scores anomalies in RAM ..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-configuring-shadow-mode">2. Configuring Shadow Mode</h2>
 <p>Set the operational stage in <code>/etc/sentinel/sentinel.yaml</code>:</p>

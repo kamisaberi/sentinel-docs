@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1248,7 +1248,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2084,7 +2084,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2111,7 +2111,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2797,7 +2797,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2916,7 +2916,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3008,7 +3008,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3100,7 +3100,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3192,7 +3192,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3284,7 +3284,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3376,7 +3376,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3403,7 +3403,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4035,7 +4035,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4062,7 +4062,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4802,7 +4802,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4829,7 +4829,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5677,7 +5677,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5704,7 +5704,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6471,7 +6471,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6563,7 +6563,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6590,7 +6590,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7222,7 +7222,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7249,7 +7249,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8160,21 +8160,18 @@
 <hr />
 <h2 id="1-the-cost-of-struct-sk_buff">1. The Cost of <code>struct sk_buff</code></h2>
 <p>In the standard Linux networking architecture, every Ethernet frame that passes the physical network adapter is wrapped inside an <code>sk_buff</code> structure:</p>
-<div class="highlight"><pre><span></span><code>Standard Kernel Path:
-[ Ethernet Frame in RAM ]
-           │
-           ▼
-[ kmem_cache_alloc(skbuff_head_cache) ] ──► ~240 bytes of metadata
-           │
-           ▼
-[ kmem_cache_alloc(skbuff_data_cache) ] ──► Dedicated packet memory
-           │
-           ▼
-[ Initialize ~40 struct members ] ────────► Protocol, timestamp, interface, refcount
-           │
-           ▼
-[ Pass to Netfilter / TCP / UDP ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Standard Kernel Path:"]
+    S2["[ Ethernet Frame in RAM ]"]
+    S3["kmem_cache_alloc(skbuff_head_cache)"]
+    S4["kmem_cache_alloc(skbuff_data_cache)"]
+    S5["Initialize ~40 struct members"]
+    S6["[ Pass to Netfilter / TCP / UDP ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6</code></pre>
 <h3 id="consequences-under-denial-of-service-conditions">Consequences Under Denial-of-Service Conditions</h3>
 <ol>
 <li><strong>Slab Allocator Lock Contention:</strong> The kernel memory allocator (<code>kmem_cache_alloc</code>) incurs spinlock contention across multiple CPU cores when allocating millions of socket buffers per second.</li>
@@ -8293,13 +8290,13 @@
         
         
           
-          <a href="../../benchmarking/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../benchmarking/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

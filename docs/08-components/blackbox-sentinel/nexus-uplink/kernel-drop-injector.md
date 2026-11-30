@@ -8,22 +8,13 @@
 
 Rather than spawning external utilities (such as `iptables` or `bpftool`), `KernelDropInjector` executes direct `bpf()` system calls (`__NR_bpf`):
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ NexusUplink::run_rule_stream_loop()                         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Passes: uint32_t IP, uint64_t TTL
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ KernelDropInjector::inject_blocked_ip()                     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Calls bpf_map_update_elem()
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Linux Kernel: BPF_MAP_UPDATE_ELEM Syscall                   │
- │   - Map: /sys/fs/bpf/blackbox/blocked_ip_map                │
- │   - Insertion Latency: ~180 nanoseconds                     │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["NexusUplink::run_rule_stream_loop() • Passes: uint32_t IP, uint64_t TTL"]
+    S2["KernelDropInjector::inject_blocked_ip() • Calls bpf_map_update_elem()"]
+    S3["Linux Kernel: BPF_MAP_UPDATE_ELEM Syscall • Map: /sys/fs/bpf/blackbox/blocked_ip_map • Insertion Latency: ~180 nanoseconds"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

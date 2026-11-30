@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3097,7 +3097,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3216,7 +3216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3308,7 +3308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3400,7 +3400,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3492,7 +3492,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3584,7 +3584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3676,7 +3676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4335,7 +4335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5102,7 +5102,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5977,7 +5977,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6771,7 +6771,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6863,7 +6863,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7522,7 +7522,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8446,31 +8446,16 @@
 <p>The Modbus TCP dissector inspects industrial Modbus Application Protocol Data Units (APDU) on TCP port <strong>502</strong>. It identifies unauthorized PLC function codes, illegal coil overrides, register range tampering, and high-frequency polling floods.</p>
 <hr />
 <h2 id="1-frame-structure-dissection-pipeline">1. Frame Structure &amp; Dissection Pipeline</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ MBAP Header (Modbus Application Protocol - 7 Bytes)         │
- │  [ Transaction ID: 2B ] [ Protocol ID: 2B ] [ Length: 2B ]  │
- │  [ Unit Identifier: 1B ]                                    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Modbus PDU (Protocol Data Unit)                             │
- │  [ Function Code: 1B ] [ Data / Sub-function: N Bytes ]     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Read Operations       ▼ Diagnostic Operations ▼ Write Operations
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ FC 01: Coils │        │ FC 08: Diags │        │ FC 05: Single│
- │ FC 03: H-Regs│        │ FC 43: Encaps│        │ FC 15: M-Coil│
- │ FC 04: In-Reg│        │ (Suspicious) │        │ FC 16: M-Regs│
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Policy Violation Checked
-                                            ▼
-           [ Command Blocked &amp; Attacker Blocked in Kernel (&lt; 0.84 µs) ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["MBAP Header (Modbus Application Protocol - 7 Bytes) • [ Transaction ID: 2B ] [ Protocol ID: 2B ] [ Length: 2B ] • [ Unit Identifier: 1B ]"]
+    S2["Modbus PDU (Protocol Data Unit) • [ Function Code: 1B ] [ Data / Sub-function: N Bytes ] • Read Operations Diagnostic Operations Write Op..."]
+    S3["FC 01: Coils / FC 08: Diags / FC 05: Single • FC 03: H-Regs / FC 43: Encaps / FC 15: M-Coil • FC 04: In-Reg / (Suspicious) / FC 16: M-Regs"]
+    S4["[ Command Blocked &amp; Attacker Blocked in Kernel (＜ 0.84 µs) ]"]
+    S5["Policy Violation Checked"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-in-place-dissection-implementation-modbusdissectorcpp">2. In-Place Dissection Implementation (<code>ModbusDissector.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sentinel/dissector_interface.hpp&gt;</span>

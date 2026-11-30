@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1464,7 +1464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2104,7 +2104,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8119,44 +8119,50 @@
 <hr />
 <h2 id="1-why-userspace-security-fails-at-line-rate">1. Why Userspace Security Fails at Line Rate</h2>
 <p>Traditional network defense platforms (e.g., Snort, Suricata in NFQUEUE mode, Zeek) rely on copying packets from the kernel to user-space memory via Linux raw sockets (<code>AF_PACKET</code>) or Netfilter queues:</p>
-<div class="highlight"><pre><span></span><code>CONVENTIONAL USERSPACE MITIGATION (15 to 60 Milliseconds Latency Penalty):
-[ Network Wire ] 
-       │
-       ▼ (1) NIC DMA Transfer
-[ Kernel sk_buff Allocation ] ────► High CPU Memory Pressure &amp; Cache Eviction
-       │
-       ▼ (2) Linux TCP/IP Stack Traversal
-[ Netfilter / iptables Hooks ]
-       │
-       ▼ (3) Copy to Userspace Buffer
-[ Userspace EDR Daemon / Python / JVM ]
-       │
-       ▼ (4) Threat Evaluation &amp; Rule Match
-[ Generate Mitigation Command ]
-       │
-       ▼ (5) Kernel System Call (iptables -A INPUT -s ... -j DROP)
-[ Update Netfilter Ruleset ] ────► Triggers Global Table Lock Contention
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["CONVENTIONAL USERSPACE MITIGATION (15 to 60 Milliseconds Latency Penalty):"]
+    S2["[ Network Wire ]"]
+    S3["(1) NIC DMA Transfer"]
+    S4["Kernel sk_buff Allocation"]
+    S5["(2) Linux TCP/IP Stack Traversal"]
+    S6["[ Netfilter / iptables Hooks ]"]
+    S7["(3) Copy to Userspace Buffer"]
+    S8["[ Userspace EDR Daemon / Python / JVM ]"]
+    S9["(4) Threat Evaluation &amp; Rule Match"]
+    S10["[ Generate Mitigation Command ]"]
+    S11["(5) Kernel System Call (iptables -A INPUT -s ... -j DROP)"]
+    S12["Update Netfilter Ruleset"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11
+    S11 --&gt; S12</code></pre>
 <p>Under heavy volumetric attacks (e.g., <span class="arithmatex">\(10\text{ Gbps}\)</span> SYN flood or SCADA Modbus overrides), user-space daemons freeze due to context switching and packet queue exhaustion.</p>
 <hr />
 <h2 id="2-the-blackbox-essential-in-kernel-invariant">2. The <code>blackbox-essential</code> In-Kernel Invariant</h2>
 <p><code>blackbox-essential</code> executes packet filtering at the earliest possible execution point in the Linux kernel: inside the network device driver immediately after DMA reception, before memory is allocated for socket buffers (<code>sk_buff</code>):</p>
-<div class="highlight"><pre><span></span><code>BLACKBOX-ESSENTIAL SUB-MICROSECOND FAST PATH (&lt; 0.84µs Total SLA):
-[ Network Wire ] 
-       │
-       ▼ (1) NIC DMA Ingress
-[ Native XDP Hook (Driver Ring) ] ──► Zero sk_buff allocation
-       │
-       ├───► [ BPF Hash Map Lookup: blocked_ip_map ]
-       │            │
-       │            ▼
-       │      [ MATCH: Return XDP_DROP (&lt; 0.84 µs) ] ──► Frame dropped on wire
-       │
-       └───► [ NO MATCH: Return XDP_PASS ]
-                    │
-                    ▼
-             [ Linux TCP/IP Stack ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["BLACKBOX-ESSENTIAL SUB-MICROSECOND FAST PATH (＜ 0.84µs Total SLA):"]
+    S2["[ Network Wire ]"]
+    S3["(1) NIC DMA Ingress"]
+    S4["Native XDP Hook (Driver Ring)"]
+    S5["BPF Hash Map Lookup: blocked_ip_map"]
+    S6["NO MATCH: Return XDP_PASS"]
+    S7["[ Linux TCP/IP Stack ]"]
+    S8["[ MATCH: Return XDP_DROP (＜ 0.84 µs) ] Frame dropped on wire"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8</code></pre>
 <hr />
 <h2 id="3-the-3-architectural-pillars-of-libblackboxso">3. The 3 Architectural Pillars of <code>libblackbox.so</code></h2>
 <ol>

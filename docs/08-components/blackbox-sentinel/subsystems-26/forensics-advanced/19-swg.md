@@ -6,26 +6,15 @@
 
 ## 1. Outbound Egress Enforcement Architecture
 
-```text
- [ Protected Subnet Device (PLC / Medical Modality / Gateway) ]
-                            │
-                            ▼ Outbound Request (e.g. TCP 443 / UDP 53)
- ┌─────────────────────────────────────────────────────────────┐
- │ 19_swg Sovereign Proxy Engine                               │
- └──────────────────────────┬──────────────────────────────────┘
-                            │
-        ┌───────────────────┼───────────────────┐
-        ▼                   ▼                   ▼
- ┌──────────────┐    ┌──────────────┐    ┌──────────────┐
- │ DNS Filtering│    │ TLS Cert Pin │    │ Zero Egress  │
- │ Blocks DGA & │    │ Traps Rogue  │    │ Blocks Cloud │
- │ C2 Domains   │    │ MITM Proxies │    │ Data Exfil   │
- └──────┬───────┘    └──────┬───────┘    └──────┬───────┘
-        │                   │                   │
-        └───────────────────┼───────────────────┘
-                            │ Violation Detected
-                            ▼
- [ In-Kernel XDP_DROP on Egress: Zero Bytes Leave the Plant ]
+```mermaid
+flowchart TD
+    S1["[ Protected Subnet Device (PLC / Medical Modality / Gateway) ]"]
+    S2["Outbound Request (e.g. TCP 443 / UDP 53)"]
+    S3["19_swg Sovereign Proxy Engine"]
+    S4["DNS Filtering / TLS Cert Pin / Zero Egress • Blocks DGA & / Traps Rogue / Blocks Cloud • C2 Domains / MITM Proxies / Data Exfil • Violati..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

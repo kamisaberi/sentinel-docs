@@ -8,25 +8,13 @@ In classified defense installations and strictly segregated air-gapped facilitie
 
 ## 1. Sneakernet Workflow Overview
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ AIR-GAPPED ON-PREMISES ENCLAVE                              │
- │  - sentinel-nexus exports signed telemetry bundle to USB    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Media Transfer
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ INTERNET-CONNECTED ANALYSIS WORKSTATION                     │
- │  - Uploads telemetry to app.aryorithm.com                   │
- │  - Retrains weights via Cloud Forge farm                    │
- │  - Downloads cryptographically signed network_threat_v3.onnx│
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical Media Return
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ AIR-GAPPED ON-PREMISES ENCLAVE                              │
- │  - sentinel-nexus verifies signature and deploys to fleet   │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["AIR-GAPPED ON-PREMISES ENCLAVE • sentinel-nexus exports signed telemetry bundle to USB • Physical Media Transfer"]
+    S2["INTERNET-CONNECTED ANALYSIS WORKSTATION • Uploads telemetry to app.aryorithm.com • Retrains weights via Cloud Forge farm • Downloads cryp..."]
+    S3["AIR-GAPPED ON-PREMISES ENCLAVE • sentinel-nexus verifies signature and deploys to fleet"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4398,7 +4398,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4785,7 +4785,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4812,7 +4812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5660,7 +5660,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5687,7 +5687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6454,7 +6454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6546,7 +6546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6573,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7205,7 +7205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7232,7 +7232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8124,25 +8124,14 @@
 <p>This tutorial demonstrates how <code>sentinel-matrix</code> simulates and neutralizes a high-voltage electrical grid sabotage attempt by replaying authentic <strong>Industroyer2 (CrashOverride)</strong> IEC 60870-5-104 packets targeting Substation Alpha (<code>sentinel-node-01</code>).</p>
 <hr />
 <h2 id="1-attack-mechanics-in-the-testbed">1. Attack Mechanics in the Testbed</h2>
-<div class="highlight"><pre><span></span><code> [ sentinel-traffic (10.240.0.50) ]
-                 │
-                 ▼ Replays authentic industroyer_iec104.pcap
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. TCP Port 2404 Handshake (STARTDT Act / Con)              │
- │ 2. General Interrogation: Maps Information Object Addresses │
- │ 3. ASDU Type 46 (Double Command):                           │
- │    IOA 1124 (Feeder Breaker) -&gt; Command: DCS=1 (OPEN)       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Live Wire Transmission
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-node-01 (10.240.0.101: In-Kernel eBPF Filter)      │
- │  - Subsystem 18 (18_cps_sec) &amp; libiec104_dissector.so       │
- │  - Dissects ASDU header in 0.38 µs                          │
- │  - Identifies unauthorized breaker trip command             │
- │  - Executes XDP_DROP in 0.81 µs                             │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ sentinel-traffic (10.240.0.50) ]"]
+    S2["Replays authentic industroyer_iec104.pcap"]
+    S3["1. TCP Port 2404 Handshake (STARTDT Act / Con) • 2. General Interrogation: Maps Information Object Addresses • 3. ASDU Type 46 (Double Co..."]
+    S4["sentinel-node-01 (10.240.0.101: In-Kernel eBPF Filter) • Subsystem 18 (18_cps_sec) &amp; libiec104_dissector.so • Dissects ASDU header in 0.3..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-executing-the-replay">2. Executing the Replay</h2>
 <p>Run the attack replay command from the host:</p>
@@ -8214,13 +8203,13 @@
         
         
           
-          <a href="../../vmware-and-networking/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../vmware-and-networking/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

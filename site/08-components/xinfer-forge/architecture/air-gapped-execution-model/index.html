@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7045,7 +7045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8069,31 +8069,12 @@
 <p><code>xinfer-forge</code> enforces an <strong>Air-Gapped Execution Model</strong>, guaranteeing zero telemetry leakage and <span class="arithmatex">\(\$0.00\)</span> cloud egress costs.</p>
 <hr />
 <h2 id="1-network-boundary-isolation">1. Network Boundary Isolation</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐
- │ SECURE ON-PREMISES PERIMETER                                                │
- │                                                                             │
- │  ┌─────────────────────────┐          ┌─────────────────────────┐           │
- │  │ blackbox-sentinel (OT)  │          │ sentinel-nexus (Hub)    │           │
- │  │ IP: 10.240.0.101        │          │ IP: 10.240.0.10         │           │
- │  └────────────┬────────────┘          └────────────┬────────────┘           │
- │               │                                    │                        │
- │               │ Internal Subnet: 10.240.0.0/24     │                        │
- │               └─────────────────┬──────────────────┘                        │
- │                                 │                                           │
- │                                 ▼                                           │
- │               ┌───────────────────────────────────┐                         │
- │               │ xinfer-forge Continual AI Daemon  │                         │
- │               │ IP: 10.240.0.20                   │                         │
- │               │ • Zero Internet Connectivity      │                         │
- │               │ • Local Pre-Seeded Dependencies   │                         │
- │               │ • Local NVMe Checkpoint Storage   │                         │
- │               └───────────────────────────────────┘                         │
- └─────────────────────────────────────────────────────────────────────────────┘
-                                  ║
-                                  ╫ PHYSICAL AIR-GAP (NO ROUTE TO WAN)
-                                  ║
-                          [ PUBLIC CLOUD ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["SECURE ON-PREMISES PERIMETER • blackbox-sentinel (OT) / sentinel-nexus (Hub) • IP: 10.240.0.101 / IP: 10.240.0.10 • Internal Subnet: 10.2..."]
+    S2["╫ PHYSICAL AIR-GAP (NO ROUTE TO WAN)"]
+    S3["[ PUBLIC CLOUD ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-air-gapped-operational-invariants">2. Air-Gapped Operational Invariants</h2>
 <ol>
@@ -8140,7 +8121,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8150,7 +8131,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

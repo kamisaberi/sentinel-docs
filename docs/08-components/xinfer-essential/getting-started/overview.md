@@ -20,15 +20,11 @@ Traditional ML inference frameworks frequently bundle heavy runtimes or assume a
 
 The core library does not link against silicon vendor SDKs at compile time. Instead, it relies on dynamically loaded runtime plugins adhering to the `IInferencePlugin` ABI contract.
 
-```text
-                    +-----------------------+
-                    | xinfer::PluginManager |
-                    +-----------------------+
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
-  libxinfer_openvino.so   libxinfer_tensorrt.so   libxinfer_rknn.so
-  (Intel Level-Zero)       (CUDA Runtime API)      (Librknpu2 / DRM)
+```mermaid
+flowchart TD
+    S1["xinfer::PluginManager"]
+    S2["libxinfer_openvino.so libxinfer_tensorrt.so libxinfer_rknn.so • (Intel Level-Zero) (CUDA Runtime API) (Librknpu2 / DRM)"]
+    S1 --> S2
 ```
 
 ### Architectural Benefits

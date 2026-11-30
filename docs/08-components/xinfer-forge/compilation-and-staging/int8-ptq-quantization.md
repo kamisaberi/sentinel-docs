@@ -8,23 +8,15 @@ The quantizer converts 32-bit floating-point PyTorch weights into **8-bit Quanti
 
 ## 1. QuantizeDequantize (QDQ) Graph Transformation
 
-```text
- [ FP32 PyTorch Model: candidate_weights.pt ]
-                     │
-                     ▼ Calibration Dataset (1,000 Ambient Flows)
- ┌─────────────────────────────────────────────────────────────┐
- │ ONNX Runtime Quantization Engine (MinMax Calibration)       │
- ├─────────────────────────────────────────────────────────────┤
- │ Calculates scale factor (S) and zero-point (Z):             │
- │   q = round(x / S) + Z                                      │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Inserts Fused QDQ Nodes
- ┌─────────────────────────────────────────────────────────────┐
- │ INT8 QDQ ONNX Graph (network_threat_v2_int8.onnx)           │
- │   Input [B, 32] ──► [ QuantizeLinear ] ──► [ INT8 MatMul ]   │
- │                  ──► [ DequantizeLinear ] ──► Output [B, 32] │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ FP32 PyTorch Model: candidate_weights.pt ]"]
+    S2["Calibration Dataset (1,000 Ambient Flows)"]
+    S3["ONNX Runtime Quantization Engine (MinMax Calibration) • Calculates scale factor (S) and zero-point (Z): • q = round(x / S) + Z • Inserts ..."]
+    S4["INT8 QDQ ONNX Graph (network_threat_v2_int8.onnx) • Input [B, 32] [ QuantizeLinear ] [ INT8 MatMul ] • [ DequantizeLinear ] Output [B, 32]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

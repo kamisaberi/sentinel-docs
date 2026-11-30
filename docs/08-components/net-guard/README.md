@@ -21,46 +21,15 @@ Modern high-velocity network infrastructure operates under extreme throughput an
 
 `net-guard` is the high-speed wire vertical for the **Aryorithm Sentinel Ecosystem**. Compiled as a zero-allocation, lock-free C++20 engine linked to `blackbox-sentinel` and `xinfer-essential`, it leverages **Linux `AF_PACKET` raw sockets, `AF_XDP` kernel bypass, and hardware cycle-accurate TSC timers** to enforce deterministic inspection at **$< 120\,\text{ns}$ latency**.
 
-```text
-  PHYSICAL FIBER / HIGH-SPEED WIRE INGRESS (10GbE / 25GbE / 100GbE NIC)
-                                │
-                                ▼
-  ┌───────────────────────────────────────────────────────────────────────────┐
-  │ INGRESS BUS A: AF_PACKET (SOCK_RAW, ETH_P_ALL) / AF_XDP UMEM Zero-Copy    │
-  │ • Kernel-bypass L2 ingress: Ingests raw IEEE 802.3 MAC frames directly    │
-  │ • Filters PACKET_OUTGOING to guarantee zero reflection / loopback storms  │
-  └─────────────────────────────┬─────────────────────────────────────────────┘
-                                │
-         ┌──────────────────────┴──────────────────────┐
-         ▼                                             ▼
-  [ NON-IP LAYER-2 BUS ]                       [ IPV4 / L4 PROTOCOL BUS ]
-  • IEC 61850 GOOSE (0x88B8)                   • 3GPP 5G GTP-U (UDP :2152)
-  • IEC 61850 SV (0x88BA)                      • O-RAN Near-RT RIC E2AP (SCTP :36422)
-  • EtherCAT Automation (0x88A4)               • NASDAQ ITCH 5.0 / OUCH (TCP :9001)
-         │                                     • TLS 1.3 ClientHello (TCP :443)
-         │                                             │
-         └──────────────────────┬──────────────────────┘
-                                │
-                                ▼
-  ╔═══════════════════════════════════════════════════════════════════════════╗
-  ║ TIER-1: net_guard_dissector_plugin.so (< 120 ns Monotonic Gate)           ║
-  ║ • 5G UPF Slice Governor : Blocks eMBB TEID hopping into URLLC OT conduits ║
-  ║ • L2 GOOSE Bus Sentinel : Enforces stNum monotonicity & APPID bounds      ║
-  ║ • Pre-Trade Risk Collar : Clamps algorithmic fat-finger orders (< 15 ns)  ║
-  ║ • O-RAN xApp Sandbox    : Intercepts unauthorized E2AP RICcontrol PDUs    ║
-  ║ • Quantum TLS Inspector : Drops classical-only downgrade attempts         ║
-  ║ • SliceAirGap Tripwire  : Lock-free atomic air-gap latch (< 15 ns)        ║
-  ╚═════════════════════════════┬═════════════════════════════════════════════╝
-                                │
-          ┌─────────────────────┴─────────────────────┐
-          │ PASS (with normalized risk score)         │ KERNEL_DROP (< 0.84 µs)
-          ▼                                           ▼
-  ┌───────────────────────────────┐          ┌────────────────────────────────┐
-  │ TIER-2: xinfer::Engine (ONNX) │          │ IN-KERNEL eBPF XDP_DROP MAP    │
-  │ • network_threat_int8.onnx    │          │ Hardware Line-Rate Drop Queue  │
-  │ • power_quality_anomaly.onnx  │          │ Attacker IP / Interface Bound  │
-  │ • OpenVINO / TensorRT NPU     │          └────────────────────────────────┘
-  └───────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["PHYSICAL FIBER / HIGH-SPEED WIRE INGRESS (10GbE / 25GbE / 100GbE NIC)"]
+    S2["INGRESS BUS A: AF_PACKET (SOCK_RAW, ETH_P_ALL) / AF_XDP UMEM Zero-Copy • • Kernel-bypass L2 ingress: Ingests raw IEEE 802.3 MAC frames di..."]
+    S3["TIER-1: net_guard_dissector_plugin.so (＜ 120 ns Monotonic Gate) • • 5G UPF Slice Governor : Blocks eMBB TEID hopping into URLLC OT condui..."]
+    S4["TIER-2: xinfer::Engine (ONNX) / IN-KERNEL eBPF XDP_DROP MAP • • network_threat_int8.onnx / Hardware Line-Rate Drop Queue • • power_qualit..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

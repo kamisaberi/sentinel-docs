@@ -8,16 +8,11 @@ In hostile or zero-trust deployment environments (such as remote substations, of
 
 ## 1. Vulnerabilities of Software-Only Identities
 
-```text
-CONVENTIONAL SOFTWARE IDENTITY (Vulnerable to Replication & Theft):
- ┌─────────────────────────────────────────────────────────────┐
- │ Storage: /etc/sentinel/client_cert.pem & private_key.pem    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-       ┌────────────────────────┼────────────────────────┐
-       ▼                        ▼                        ▼
- [ Memory Scraped by    ] [ Stolen via Offline ] [ Duplicated via VM  ]
- [ Malicious Process    ] [ Disk Mount / Exfil ] [ Snapshot / Cloning ]
+```mermaid
+flowchart TD
+    S1["CONVENTIONAL SOFTWARE IDENTITY (Vulnerable to Replication & Theft):"]
+    S2["Storage: /etc/sentinel/client_cert.pem & private_key.pem • [ Memory Scraped by ] [ Stolen via Offline ] [ Duplicated via VM ] • [ Malicio..."]
+    S1 --> S2
 ```
 
 * **Filesystem Theft:** An attacker with physical access can mount an edge gateway's eMMC or NVMe drive, clone the private keys, and instantiate spoofed rogue appliances.
@@ -29,23 +24,11 @@ CONVENTIONAL SOFTWARE IDENTITY (Vulnerable to Replication & Theft):
 
 `blackbox::HardwareIdentity` dynamically discovers platform hardware and selects the highest security tier available:
 
-```text
-                        ┌─────────────────────────────────────┐
-                        │   Hardware Discovery & Valuation    │
-                        └──────────────────┬──────────────────┘
-                                           │
-         ┌─────────────────────────────────┼─────────────────────────────────┐
-         ▼                                 ▼                                 ▼
- ┌───────────────┐                 ┌───────────────┐                 ┌───────────────┐
- │    TIER 1     │                 │    TIER 2     │                 │    TIER 3     │
- │  Physical TPM │                 │  Virtual TPM  │                 │  DMI UUID /   │
- │   2.0 Silicon │                 │ (vTPM / swtpm)│                 │  Machine-ID   │
- └───────┬───────┘                 └───────┬───────┘                 └───────┬───────┘
-         │                                 │                                 │
-         ▼                                 ▼                                 ▼
- Non-extractable keys;             Cryptographically bounded         Software fallback for
- TCG TSS2 quotes;                  to hypervisor vCenter CA;         legacy DIN-rail IPCs;
- Sealed to PCR 0 & 4.              Snapshot clone detection.         Tagged with untrusted flag.
+```mermaid
+flowchart TD
+    S1["Hardware Discovery & Valuation"]
+    S2["TIER 1 / TIER 2 / TIER 3 • Physical TPM / Virtual TPM / DMI UUID / • 2.0 Silicon / (vTPM / swtpm) / Machine-ID • Non-extractable keys; Cr..."]
+    S1 --> S2
 ```
 
 ---

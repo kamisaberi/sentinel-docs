@@ -16,16 +16,21 @@ The corrupted input vector $\tilde{x}$ presented to the encoder is:
 
 $$\tilde{x}_i = \begin{cases} 0.0, & \text{if } m_i = 1 \\ x_i, & \text{if } m_i = 0 \end{cases}$$
 
-```text
- RAW FLOW VECTOR:
- [ Dur: 0.12 | Pkts: 1420 | Bytes: 96000 | TCP Win: 65535 | Reg: 40001 | ... ]
-         │
-         ▼ 30% Random Bernoulli Masking (m_i = 1)
- CORRUPTED INPUT (Presented to Encoder):
- [ Dur: 0.12 | [MASK: 0.0] | Bytes: 96000 | [MASK: 0.0] | Reg: 40001 | ... ]
-         │
-         ▼ Autoencoder Target
- Model must reconstruct the masked features [Pkts, TCP Win] using remaining physical context!
+```mermaid
+flowchart TD
+    S1["RAW FLOW VECTOR:"]
+    S2["[ Dur: 0.12 • Pkts: 1420 • Bytes: 96000 • TCP Win: 65535 • Reg: 40001 • ... ]"]
+    S3["30% Random Bernoulli Masking (m_i = 1)"]
+    S4["CORRUPTED INPUT (Presented to Encoder):"]
+    S5["[ Dur: 0.12 • [MASK: 0.0] • Bytes: 96000 • [MASK: 0.0] • Reg: 40001 • ... ]"]
+    S6["Autoencoder Target"]
+    S7["Model must reconstruct the masked features [Pkts, TCP Win] using remaining physical context!"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
 ```
 
 ---

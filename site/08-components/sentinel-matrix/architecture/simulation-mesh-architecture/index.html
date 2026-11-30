@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3858,7 +3858,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4849,7 +4849,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5724,7 +5724,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6491,7 +6491,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6610,7 +6610,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7269,7 +7269,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8169,31 +8169,16 @@
 * Packet mitigation occurs inside the host Linux kernel via real <strong>eBPF/XDP driver hooks</strong> (<code>xdp_filter.o</code>), executing live drops on container <code>veth</code> interfaces in <span class="arithmatex">\(&lt; 0.84\,\mu\text{s}\)</span>.</p>
 <hr />
 <h2 id="3-container-lifecycle-state-machine">3. Container Lifecycle State Machine</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────┐
- │   INITIALIZED   │ make init: Creates /shared/ mounts, PKI certs, bundles libs
- └────────┬────────┘
-          │ make build
-          ▼
- ┌─────────────────┐
- │   IMAGE_BUILT   │ Dockerfile inheritance from ubuntu:devel (GLIBC 2.43 parity)
- └────────┬────────┘
-          │ make up
-          ▼
- ┌─────────────────┐
- │   MESH_ACTIVE   │◄─────────────────────────────┐
- └────────┬────────┘                              │ Continuous Traffic &amp; Attacks
-          │ Traffic flows, attacks blocked,       │ Models updated via OTA Canary
-          │ active learning curator triggers      │
-          ▼                                       │
- ┌─────────────────┐                              │
- │ ADAPTATION_LOOP │──────────────────────────────┘
- └────────┬────────┘
-          │ make down
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │ 0ms instant disconnect sent to Nexus; interfaces unhooked
- └─────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["INITIALIZED make init: Creates /shared/ mounts, PKI certs, bundles libs • make build"]
+    S2["IMAGE_BUILT Dockerfile inheritance from ubuntu:devel (GLIBC 2.43 parity) • make up"]
+    S3["MESH_ACTIVE • Continuous Traffic &amp; Attacks • Traffic flows, attacks blocked, Models updated via OTA Canary • active learning curator trig..."]
+    S4["ADAPTATION_LOOP • make down"]
+    S5["TERMINATED 0ms instant disconnect sent to Nexus; interfaces unhooked"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 
 
 

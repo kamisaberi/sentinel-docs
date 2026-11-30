@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3097,7 +3097,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3216,7 +3216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3308,7 +3308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3400,7 +3400,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3492,7 +3492,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3584,7 +3584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3676,7 +3676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4335,7 +4335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5102,7 +5102,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5977,7 +5977,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6771,7 +6771,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6863,7 +6863,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7522,7 +7522,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8448,21 +8448,10 @@
 <h2 id="1-shannon-entropy-formula-simd-acceleration">1. Shannon Entropy Formula &amp; SIMD Acceleration</h2>
 <p>Encrypted files (ransomware ciphertext) and packed binaries display near-uniform byte frequency distributions, pushing entropy toward <span class="arithmatex">\(8.0\)</span>:</p>
 <div class="arithmatex">\[H(X) = -\sum_{i=0}^{255} P(x_i) \log_2 P(x_i)\]</div>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Byte Frequency Histogram (256-Element Integer Array)        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Vectorized AVX2 / ARM Neon
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Shannon Entropy Classification:                             │
- │  • Plaintext / Source Code:     1.5 to 4.2 bits/byte        │
- │  • Compiled Native Binaries:    5.0 to 6.4 bits/byte        │
- │  • Ransomware Ciphertext:       7.85 to 8.00 bits/byte      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Rapid Shift (&gt; 7.85 on &gt; 10 files/sec)
- [ Ransomware Killswitch: Suspend Process &amp; Freeze Write Queue ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Byte Frequency Histogram (256-Element Integer Array) • Vectorized AVX2 / ARM Neon"]
+    S2["Shannon Entropy Classification: • • Plaintext / Source Code: 1.5 to 4.2 bits/byte • • Compiled Native Binaries: 5.0 to 6.4 bits/byte • • ..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-in-memory-entropy-calculation-entropycalculatorcpp">2. In-Memory Entropy Calculation (<code>EntropyCalculator.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;immintrin.h&gt;</span>

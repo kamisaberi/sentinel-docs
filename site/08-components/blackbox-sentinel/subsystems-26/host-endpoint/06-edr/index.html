@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3097,7 +3097,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3216,7 +3216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3308,7 +3308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3400,7 +3400,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3492,7 +3492,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3584,7 +3584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3676,7 +3676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4335,7 +4335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5102,7 +5102,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5977,7 +5977,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6771,7 +6771,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6863,7 +6863,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7522,7 +7522,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8446,31 +8446,16 @@
 <p><code>06_edr</code> provides local endpoint telemetry, process lineage reconstruction, and memory injection detection. It interfaces with the Linux kernel via the <strong>Netlink Process Event Connector</strong> (<code>cn_proc</code>) and Linux <code>/proc</code> filesystem auditing, maintaining an in-memory Directed Acyclic Graph (DAG) of all running processes.</p>
 <hr />
 <h2 id="1-process-lineage-memory-injection-mechanics">1. Process Lineage &amp; Memory Injection Mechanics</h2>
-<div class="highlight"><pre><span></span><code> [ Linux Kernel: fork / exec / exit / ptrace ]
-                       │
-                       ▼ Linux Netlink Connector (NETLINK_CONNECTOR)
- ┌─────────────────────────────────────────────────────────────┐
- │ 06_edr Netlink Receiver Thread                              │
- │   - Zero Polling: Event-driven notification on process life │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Update In-Memory Process Tree DAG
- ┌─────────────────────────────────────────────────────────────┐
- │ Process Lineage DAG (Statically Pre-Allocated)              │
- │   - Systemd (PID 1) ──► Nginx (PID 1024) ──► /bin/bash (PID 4096)
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Behavioral Anomaly Rules
- ┌─────────────────────────────────────────────────────────────┐
- │ Threat Traps:                                               │
- │  • Shell spawned from Web Server or SCADA Runtime           │
- │  • Process Hollowing (Memory map delta vs. Disk binary)     │
- │  • ptrace injection against critical sentinel worker threads │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Action
- [ SIGKILL Attacker Process &amp; Alert SIEM in &lt; 2.5 µs ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Linux Kernel: fork / exec / exit / ptrace ]"]
+    S2["Linux Netlink Connector (NETLINK_CONNECTOR)"]
+    S3["06_edr Netlink Receiver Thread • Zero Polling: Event-driven notification on process life • Update In-Memory Process Tree DAG"]
+    S4["Process Lineage DAG (Statically Pre-Allocated) • Systemd (PID 1) Nginx (PID 1024) /bin/bash (PID 4096) • Behavioral Anomaly Rules"]
+    S5["Threat Traps: • • Shell spawned from Web Server or SCADA Runtime • • Process Hollowing (Memory map delta vs. Disk binary) • • ptrace inje..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-netlink-process-connector-interface-edrenginecpp">2. Netlink Process Connector Interface (<code>EdrEngine.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;linux/netlink.h&gt;</span>

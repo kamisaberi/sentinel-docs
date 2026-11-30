@@ -9,31 +9,15 @@
 
 `xinfer-essential` is a low-latency, zero-copy C++20 inference engine designed for edge appliances, industrial cyber-physical hardware, and real-time defense networks. It abstracts complex, vendor-specific neural acceleration APIs behind a unified, cache-aligned tensor interface.
 
-```text
-+-----------------------------------------------------------------------------+
-|                          Application / Host Process                         |
-|                 (e.g., Blackbox-Sentinel, EDR, SCADA Monitor)               |
-+-----------------------------------------------------------------------------+
-                                       │
-                                       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-|                         xinfer::InferenceEngine                             |
-|    - Memory Domain Arbiter           - Direct Zero-Copy DMA Exchange        |
-|    - Dynamic Backend Selector        - Strict Symbol Isolation Boundary     |
-+─────────────────────────────────────────────────────────────────────────────+
-         │                       │                         │
-         ▼                       ▼                         ▼
-+─────────────────+    +───────────────────+    +─────────────────────+
-|   libxinfer_    |    |    libxinfer_     |    |     libxinfer_      |
-|   tensorrt.so   |    |   openvino.so     |    |      rknn.so        |
-|  (NVIDIA GPUs)  |    | (Intel NPU/iGPU)  |    |  (Rockchip RK3588)  |
-+─────────────────+    +───────────────────+    +─────────────────────+
-         │                       │                         │
-         ▼                       ▼                         ▼
-+─────────────────+    +───────────────────+    +─────────────────────+
-|   CUDA Streams  |    | ov::RemoteContext |    |  /dev/rknpu (DRM)   |
-| Host-Pinned Mem |    | Shared DMA-BUF    |    | Zero-Copy Buffer IO |
-+─────────────────+    +───────────────────+    +─────────────────────+
+```mermaid
+flowchart TD
+    S1["Application / Host Process • (e.g., Blackbox-Sentinel, EDR, SCADA Monitor)"]
+    S2["xinfer::InferenceEngine • Memory Domain Arbiter - Direct Zero-Copy DMA Exchange • Dynamic Backend Selector - Strict Symbol Isolation Boun..."]
+    S3["libxinfer_ / libxinfer_ / libxinfer_ • tensorrt.so / openvino.so / rknn.so • (NVIDIA GPUs) / (Intel NPU/iGPU) / (Rockchip RK3588)"]
+    S4["CUDA Streams / ov::RemoteContext / /dev/rknpu (DRM) • Host-Pinned Mem / Shared DMA-BUF / Zero-Copy Buffer IO"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ### Core Invariants

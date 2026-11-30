@@ -6,45 +6,19 @@
 
 ## 1. End-to-End Orchestration Sequence
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. DATASET ACQUISITION (dataset_fetcher.py)                 │
- │   - Downloads official PortScan.pcap_ISCX.csv (77.4 MB)     │
- │   - Validates SHA-256 integrity digest                      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 2. NORMALIZATION & CLEANING (normalizer.py)                 │
- │   - Slices 32 continuous network features                   │
- │   - Applies robust MinMax scaling into [-1.0, 1.0]          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 3. BINARY SLAB SERIALIZATION (csv_to_slab.py)               │
- │   - Packs frames into 0x534C4142 format with Ground Truth   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 4. HARDWARE SOCKET BLASTER (socket_injector.py)             │
- │   - Blasts binary packets over AF_PACKET at > 60k EPS       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 5. HARNESS VALIDATION ENGINE (sentinel_lab)                 │
- │   - eBPF in-kernel driver drops vs. AI classification       │
- │   - Collects exact hardware execution cycle counts          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 6. REPORT GENERATION (metrics_exporter.py)                  │
- │   - Derives Confusion Matrix, F1-Score, and Latency CDF     │
- │   - Generates publication-ready paper/tables/results.tex    │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["1. DATASET ACQUISITION (dataset_fetcher.py) • Downloads official PortScan.pcap_ISCX.csv (77.4 MB) • Validates SHA-256 integrity digest"]
+    S2["2. NORMALIZATION & CLEANING (normalizer.py) • Slices 32 continuous network features • Applies robust MinMax scaling into [-1.0, 1.0]"]
+    S3["3. BINARY SLAB SERIALIZATION (csv_to_slab.py) • Packs frames into 0x534C4142 format with Ground Truth"]
+    S4["4. HARDWARE SOCKET BLASTER (socket_injector.py) • Blasts binary packets over AF_PACKET at ＞ 60k EPS"]
+    S5["5. HARNESS VALIDATION ENGINE (sentinel_lab) • eBPF in-kernel driver drops vs. AI classification • Collects exact hardware execution cycle..."]
+    S6["6. REPORT GENERATION (metrics_exporter.py) • Derives Confusion Matrix, F1-Score, and Latency CDF • Generates publication-ready paper/tabl..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

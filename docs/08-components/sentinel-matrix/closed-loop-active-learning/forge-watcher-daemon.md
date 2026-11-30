@@ -6,22 +6,11 @@ The `forge_watcher.py` daemon runs inside the `sentinel-forge` container (`10.24
 
 ## 1. Watcher Daemon Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Host Volume: /opt/sentinel-matrix/shared/datasets/          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Inotify Linux Kernel Notification
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ forge_watcher.py (sentinel-forge Container - 10.240.0.20)   │
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Traps completed forge_dataset_*.csv files                │
- │ 2. Validates sidecar .manifest.json SHA-256 hash            │
- │ 3. Spawns forge-cli train subprocess                        │
- │ 4. Audits candidate weights via forge-cli validate-safety   │
- │ 5. Exports ONNX Opset 17 to /shared/models/                 │
- │ 6. Dispatches POST /api/v1/ota/stage to Nexus (10.240.0.10) │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Host Volume: /opt/sentinel-matrix/shared/datasets/ • Inotify Linux Kernel Notification"]
+    S2["forge_watcher.py (sentinel-forge Container - 10.240.0.20) • 1. Traps completed forge_dataset_*.csv files • 2. Validates sidecar .manifest..."]
+    S1 --> S2
 ```
 
 ---

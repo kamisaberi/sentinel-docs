@@ -6,25 +6,19 @@ In high-frequency cyber-physical systems, transferring network packets or camera
 
 ## 1. Linux DMA-BUF Architecture
 
-```text
-[ Linux Kernel Subsystem: AF_XDP / V4L2 / DRM ]
-                         │
-                         ▼ Allocates contiguous physical memory pages
-+─────────────────────────────────────────────────────────────+
-| Kernel DMA-BUF Exporter (/dev/dma_heap/system)              |
-|   - Exposes buffer handle as standard file descriptor (int fd)|
-|   - Eliminates kernel-to-user memory transitions            |
-+─────────────────────────────────────────────────────────────+
-                         │
-                         ▼ Transfers raw file descriptor
-+─────────────────────────────────────────────────────────────+
-| xinfer::Tensor (DMA-BUF Direct Importer)                    |
-|   - Imports descriptor into accelerator page tables         |
-|   - Maintains zero-copy view of physical RAM                |
-+─────────────────────────────────────────────────────────────+
-         │                                       │
-         ▼ (Hardware MMU Direct Access)          ▼ (Hardware MMU Direct Access)
-[ Rockchip RKNN NPU Core ]              [ Intel Level Zero / DRM i915 ]
+```mermaid
+flowchart TD
+    S1["[ Linux Kernel Subsystem: AF_XDP / V4L2 / DRM ]"]
+    S2["Allocates contiguous physical memory pages"]
+    S3["Kernel DMA-BUF Exporter (/dev/dma_heap/system) • Exposes buffer handle as standard file descriptor (int fd) • Eliminates kernel-to-user m..."]
+    S4["Transfers raw file descriptor"]
+    S5["xinfer::Tensor (DMA-BUF Direct Importer) • Imports descriptor into accelerator page tables • Maintains zero-copy view of physical RAM"]
+    S6["(Hardware MMU Direct Access) (Hardware MMU Direct Access) • [ Rockchip RKNN NPU Core ] [ Intel Level Zero / DRM i915 ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

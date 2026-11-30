@@ -8,37 +8,15 @@ Instead of generating basic synthetic ping floods, OmniFlow runs **seven concurr
 
 ## 1. Multi-Threaded Engine Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-traffic Container (IP: 10.240.0.50)                │
- │ Master Controller: omniflow_engine.py                       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Spawns 7 Independent Worker Threads
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Channel 1:   │        │ Channel 2:   │        │ Channel 3:   │
- │ SCADA OT     │        │ Edge Vision  │        │ L7 Web & Bot │
- │ Modbus/DNP3  │        │ YOLO Tensors │        │ SQLi/API     │
- └──────┬───────┘        └──────┬───────┘        └──────┬───────┘
-        │                       │                       │
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Channel 4:   │        │ Channel 5:   │        │ Channel 6:   │
- │ Identity/ATO │        │ Host Syscalls│        │ Medical IoT  │
- │ Kerberos/Geo │        │ CWPP / Wipers│        │ DICOM/MAVLink│
- └──────┬───────┘        └──────┬───────┘        └──────┬───────┘
-        │                       │                       │
-        └───────────────────────┼───────────────────────┘
-                                ▼
-                         ┌──────────────┐
-                         │ Channel 7:   │
-                         │ NetFlow Blast│
-                         │ Active Learn │
-                         └──────┬───────┘
-                                │ Real Wire Ingress over matrix_net (10.240.0.0/24)
-                                ▼
- [ TARGET APPLIANCES: sentinel-node-01 (.101), node-02 (.102), node-03 (.103) ]
+```mermaid
+flowchart TD
+    S1["sentinel-traffic Container (IP: 10.240.0.50) • Master Controller: omniflow_engine.py • Spawns 7 Independent Worker Threads"]
+    S2["Channel 1: / Channel 2: / Channel 3: • SCADA OT / Edge Vision / L7 Web & Bot • Modbus/DNP3 / YOLO Tensors / SQLi/API"]
+    S3["Channel 4: / Channel 5: / Channel 6: • Identity/ATO / Host Syscalls / Medical IoT • Kerberos/Geo / CWPP / Wipers / DICOM/MAVLink"]
+    S4["Channel 7: • NetFlow Blast • Active Learn • Real Wire Ingress over matrix_net (10.240.0.0/24) • [ TARGET APPLIANCES: sentinel-node-01 (.1..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

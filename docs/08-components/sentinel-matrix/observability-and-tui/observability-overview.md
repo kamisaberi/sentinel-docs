@@ -6,20 +6,11 @@
 
 ## 1. Observability Architecture Comparison
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-nexus Event Core (Ports 9443 & 9444)               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ HTTP EventStream (Port 9444)                  ▼ HTTPS REST / Static (Port 9443)
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Terminal TUI (make tui)     │         │ Web Command Center (Browser)│
- │ • curses / rich Python TUI  │         │ • Embedded HTML5 Canvas SPA │
- │ • 100% Terminal-Native      │         │ • Radial Topology Visualizer│
- │ • Zero Graphic Dependencies │         │ • Interactive Canary Staging│
- │ • Ultra-Low Latency (<10ms) │         │ • Zero External CDNs        │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["sentinel-nexus Event Core (Ports 9443 & 9444) • HTTP EventStream (Port 9444) HTTPS REST / Static (Port 9443)"]
+    S2["Terminal TUI (make tui) / Web Command Center (Browser) • • curses / rich Python TUI / • Embedded HTML5 Canvas SPA • • 100% Terminal-Nativ..."]
+    S1 --> S2
 ```
 
 ---

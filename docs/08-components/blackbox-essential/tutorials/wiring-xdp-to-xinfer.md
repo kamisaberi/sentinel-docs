@@ -8,29 +8,23 @@ Incoming network flow events are pushed into the lock-free `EventRingBuffer`, ev
 
 ## 1. Closed-Loop Autonomous Pipeline
 
-```text
- [ Wire Ingress ] ──► [ Driver Native XDP Filter: xdp_filter.o ]
-                              │
-                              ├── (Matched in blocked_ip_map) ──► XDP_DROP (< 0.84 µs)
-                              │
-                              └── (Unmatched clean flow) ──► XDP_PASS
-                                        │
-                                        ▼ Packet Ingestion
-                         ┌─────────────────────────────┐
-                         │ Lock-Free EventRingBuffer   │
-                         └──────────────┬──────────────┘
-                                        │ Non-blocking dequeue
-                                        ▼
-                         ┌─────────────────────────────┐
-                         │ xinfer::InferenceEngine     │
-                         │ (32-dim Autoencoder)        │
-                         └──────────────┬──────────────┘
-                                        │ Score > Threshold (0.082)
-                                        ▼
-                         ┌─────────────────────────────┐
-                         │ xdp.block_ip(src_ip, 60)    │
-                         │ (Instantly updates BPF map) │
-                         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Wire Ingress"]
+    S2["Driver Native XDP Filter: xdp_filter.o"]
+    S3["(Matched in blocked_ip_map) XDP_DROP (＜ 0.84 µs)"]
+    S4["(Unmatched clean flow) XDP_PASS"]
+    S5["Packet Ingestion"]
+    S6["Lock-Free EventRingBuffer • Non-blocking dequeue"]
+    S7["xinfer::InferenceEngine • (32-dim Autoencoder) • Score ＞ Threshold (0.082)"]
+    S8["xdp.block_ip(src_ip, 60) • (Instantly updates BPF map)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ---

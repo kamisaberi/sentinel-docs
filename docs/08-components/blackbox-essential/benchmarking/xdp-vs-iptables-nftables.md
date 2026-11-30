@@ -6,16 +6,29 @@ Linux Netfilter (`iptables` and `nftables`) is the standard firewall framework i
 
 ## 1. Architectural Divergence
 
-```text
-LINUX NETFILTER (iptables / nftables):
- [ NIC DMA Ingress ] ──► [ alloc_skb() ] ──► [ NAPI Poll ] ──► [ ip_rcv() ] ──► [ iptables DROP ]
-                         (Memory Heavy)      (CPU Intensive)   (Cache Miss)    (Late Drop: ~15 µs)
-
---------------------------------------------------------------------------------
-
-BLACKBOX-ESSENTIAL (eBPF / XDP):
- [ NIC DMA Ingress ] ──► [ xdp_filter.o ] ──► [ XDP_DROP (< 0.84 µs) ]
-                         (Zero Allocations)   (Early Wire Drop)
+```mermaid
+flowchart TD
+    S1["LINUX NETFILTER (iptables / nftables):"]
+    S2["NIC DMA Ingress"]
+    S3["alloc_skb()"]
+    S4["NAPI Poll"]
+    S5["ip_rcv()"]
+    S6["iptables DROP"]
+    S7["(Memory Heavy) (CPU Intensive) (Cache Miss) (Late Drop: ~15 µs)"]
+    S8["BLACKBOX-ESSENTIAL (eBPF / XDP):"]
+    S9["xdp_filter.o"]
+    S10["XDP_DROP (＜ 0.84 µs)"]
+    S11["(Zero Allocations) (Early Wire Drop)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

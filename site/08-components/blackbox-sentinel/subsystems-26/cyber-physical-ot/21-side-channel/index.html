@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3032,7 +3032,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3151,7 +3151,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3243,7 +3243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3335,7 +3335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3427,7 +3427,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3519,7 +3519,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3611,7 +3611,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3638,7 +3638,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4270,7 +4270,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4297,7 +4297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5037,7 +5037,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5064,7 +5064,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5912,7 +5912,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5939,7 +5939,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6706,7 +6706,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6798,7 +6798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6825,7 +6825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7457,7 +7457,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7484,7 +7484,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8370,24 +8370,12 @@
 <p><code>21_side_channel</code> analyzes side-channel emissions—including hardware power consumption profiles, electrical supply ripple, and electromagnetic (EM) variations—ingested via analog-to-digital converters (ADCs) or hardware current shunts (e.g., INA219, INA3221). It detects hardware Trojan activations and unauthorized firmware tampering without interacting with the host OS.</p>
 <hr />
 <h2 id="1-power-waveform-fft-pipeline">1. Power Waveform FFT Pipeline</h2>
-<div class="highlight"><pre><span></span><code> [ Hardware Current Shunt / ADC Input (e.g. 100 kHz Sampling) ]
-                             │
-                             ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Circular Waveform Ring Buffer (1024 Samples)                │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ Fast Fourier Transform (KissFFT / AVX2)
- ┌─────────────────────────────────────────────────────────────┐
- │ Frequency Spectrum Distribution:                            │
- │  • Baseline Steady State: Constant harmonic at 50/60 Hz     │
- │  • Trojan / Injection: High-frequency spectral spikes       │
- │    induced by unauthorized CPU micro-loops (10-25 kHz)      │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ Compute Spectral Distance
- [ Anomaly Detected: Power Signature Diverges -&gt; Alert SIEM ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Hardware Current Shunt / ADC Input (e.g. 100 kHz Sampling) ]"]
+    S2["Circular Waveform Ring Buffer (1024 Samples) • Fast Fourier Transform (KissFFT / AVX2)"]
+    S3["Frequency Spectrum Distribution: • • Baseline Steady State: Constant harmonic at 50/60 Hz • • Trojan / Injection: High-frequency spectral..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-invariants-speed">2. Invariants &amp; Speed</h2>
 <ul>

@@ -6,8 +6,11 @@ The core bottleneck of `TabularMAE` compresses the 32-dimensional input vector d
 
 ## 1. Latent Bottleneck Dimensionality ($32 \to 8$)
 
-```text
- Ingress Features (ℝ³²) ──► [ Encoder ] ──► Bottleneck Space (ℝ⁸) ──► [ Decoder ] ──► Reconstruction (ℝ³²)
+```mermaid
+flowchart TD
+    S1["Encoder"]
+    S2["Decoder"]
+    S1 --> S2
 ```
 
 * **High-Dimensional Redundancy ($D=32$):** Raw flows contain collinear protocol artifacts (e.g., byte count correlated with packet count; header size correlated with protocol).

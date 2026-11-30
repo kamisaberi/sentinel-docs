@@ -8,21 +8,27 @@ This test proves that newly adapted candidate weights ($\theta_{\text{v2}}$) suc
 
 ## 1. Closed-Loop Validation Protocol
 
-```text
- 1. Synthetic Ambiguous Exploit (e.g., Modbus Register Drift) evaluated against v1:
-    Model v1 Score: 0.48 (UNCERTAIN - Within [0.40 - 0.60] Window)
-                         │
-                         ▼ Curated by Nexus into forge_dataset_*.csv
- 2. xinfer-forge runs training cycle:
-    - Self-Supervised Reconstruction & Contrastive Loss optimized
-    - Golden Attacks Safety Gate: Evaluates 52 historical vectors -> 100% Pass
-                         │
-                         ▼ ONNX Export -> network_threat_v2.onnx
- 3. Synthetic Ambiguous Exploit evaluated against candidate v2:
-    Model v2 Score: 0.94 (CONFIDENT ANOMALY -> Triggers eBPF Drop)
-                         │
-                         ▼
- [ VERIFICATION SUCCESS: Drift adapted autonomously without regression ]
+```mermaid
+flowchart TD
+    S1["1. Synthetic Ambiguous Exploit (e.g., Modbus Register Drift) evaluated against v1:"]
+    S2["Model v1 Score: 0.48 (UNCERTAIN - Within [0.40 - 0.60] Window)"]
+    S3["Curated by Nexus into forge_dataset_*.csv"]
+    S4["2. xinfer-forge runs training cycle:"]
+    S5["Self-Supervised Reconstruction & Contrastive Loss optimized"]
+    S6["Golden Attacks Safety Gate: Evaluates 52 historical vectors -＞ 100% Pass"]
+    S7["ONNX Export -＞ network_threat_v2.onnx"]
+    S8["3. Synthetic Ambiguous Exploit evaluated against candidate v2:"]
+    S9["Model v2 Score: 0.94 (CONFIDENT ANOMALY -＞ Triggers eBPF Drop)"]
+    S10["[ VERIFICATION SUCCESS: Drift adapted autonomously without regression ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,29 +8424,16 @@
 <p>The DNP3 (Distributed Network Protocol) dissector inspects electric utility telecontrol and SCADA traffic on TCP/UDP port <strong>20000</strong>. It parses Data Link, Transport, and Application layers to detect unauthorized <strong>Select-Before-Operate (SBO)</strong> relay tripping, class poll anomalies, and outstation address spoofing.</p>
 <hr />
 <h2 id="1-protocol-layer-deconstruction">1. Protocol Layer Deconstruction</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Data Link Layer: [ Start 0x0564: 2B ] [ Len: 1B ] [ Ctrl: 1B]│
- │                  [ Destination: 2B ] [ Source: 2B ] [ CRC: 2B]│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Application Layer: [ App Control: 1B ] [ Function Code: 1B ]│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Polling Operations    ▼ Direct Operate        ▼ Select-Before-Operate
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ FC 01: Read  │        │ FC 05: Direct│        │ FC 03: Select│
- │ Classes 0/1/2│        │ Operate (Risk│        │ FC 04: Operate│
- │ (Telemetry)  │        │ High)        │        │ (Substation) │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Check Outstation Whitelist
-                                            ▼
-               [ Detects Unauthorized Breaker Opening Commands ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Data Link Layer: [ Start 0x0564: 2B ] [ Len: 1B ] [ Ctrl: 1B] • [ Destination: 2B ] [ Source: 2B ] [ CRC: 2B]"]
+    S2["Application Layer: [ App Control: 1B ] [ Function Code: 1B ] • Polling Operations Direct Operate Select-Before-Operate"]
+    S3["FC 01: Read / FC 05: Direct / FC 03: Select • Classes 0/1/2 / Operate (Risk / FC 04: Operate • (Telemetry) / High) / (Substation)"]
+    S4["[ Detects Unauthorized Breaker Opening Commands ]"]
+    S5["Check Outstation Whitelist"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5</code></pre>
 <hr />
 <h2 id="2-invariant-enforcement-threat-signatures">2. Invariant Enforcement &amp; Threat Signatures</h2>
 <ul>

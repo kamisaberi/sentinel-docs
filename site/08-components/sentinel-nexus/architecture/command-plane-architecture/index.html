@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4679,7 +4679,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5724,7 +5724,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6491,7 +6491,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6610,7 +6610,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7269,7 +7269,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8145,27 +8145,14 @@
 <hr />
 <h2 id="1-engine-threading-topology">1. Engine Threading Topology</h2>
 <p>The daemon isolates distinct network interfaces and background workers into dedicated execution domains:</p>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐
- │                      sentinel-nexus Master Process                          │
- └──────────────────────────────────────┬──────────────────────────────────────┘
-                                        │
-        ┌───────────────────────────────┼───────────────────────────────┐
-        ▼                               ▼                               ▼
- ┌──────────────────────────┐    ┌──────────────────────────┐    ┌──────────────────────────┐
- │ gRPC Fleet Thread Pool   │    │ REST &amp; Management Pool   │    │ Background Workers       │
- │ (Port 50051 - HTTP/2)    │    │ (Ports 9443 &amp; 9444)      │    │                          │
- │ • CompletionQueue Workers│    │ • HTTPS Epoll Handlers   │    │ • DatasetCurator Thread  │
- │ • Bidirectional Streams  │    │ • SSE 100Hz Broadcaster  │    │ • RollbackGuard Watchdog │
- │ • Heartbeat Dequeue      │    │ • Static Asset Router    │    │ • StateDatabase Flusher  │
- └──────────────────────────┘    └──────────────────────────┘    └──────────────────────────┘
-        │                               │                               │
-        └───────────────────────────────┼───────────────────────────────┘
-                                        │ Lock-Free / Read-Heavy Synchronization
-                                        ▼
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │           In-Memory State Engine (NodeRegistry &amp; Collective Bus)            │
- └─────────────────────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["sentinel-nexus Master Process"]
+    S2["gRPC Fleet Thread Pool / REST &amp; Management Pool / Background Workers • (Port 50051 - HTTP/2) / (Ports 9443 &amp; 9444) • • CompletionQueue Wo..."]
+    S3["Lock-Free / Read-Heavy Synchronization"]
+    S4["In-Memory State Engine (NodeRegistry &amp; Collective Bus)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-asynchronous-grpc-completion-queue-pool">2. Asynchronous gRPC Completion Queue Pool</h2>
 <p>Edge appliance connections over port 50051 are serviced asynchronously via multiple <code>grpc::ServerCompletionQueue</code> instances bound to dedicated CPU cores:</p>

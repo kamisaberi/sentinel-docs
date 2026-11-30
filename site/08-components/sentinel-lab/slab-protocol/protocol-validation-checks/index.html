@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3523,7 +3523,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4017,7 +4017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4044,7 +4044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8095,23 +8095,28 @@
 <p>When streaming binary packets over raw network sockets, the parser must handle truncated frames, malformed headers, and network noise without throwing uncaught exceptions or crashing the research daemon.</p>
 <hr />
 <h2 id="1-automated-validation-checklist">1. Automated Validation Checklist</h2>
-<div class="highlight"><pre><span></span><code> Incoming Buffer: packet_buffer (Size: S bytes)
-                      │
-                      ▼ Check 1: Minimum Size
- [ S &gt;= 24 Bytes (sizeof(SlabHeader))? ] ──── NO ──► Drop Packet (Truncated)
-                      │ YES
-                      ▼ Check 2: Magic Synchronization Token
- [ header-&gt;magic == 0x534C4142? ] ─────────── NO ──► Drop Packet (Invalid Protocol)
-                      │ YES
-                      ▼ Check 3: Dimension Boundary Sanity
- [ header-&gt;dimensions &lt;= 1024? ] ──────────── NO ──► Drop Packet (Dimension Overflow)
-                      │ YES
-                      ▼ Check 4: Payload Completeness
- [ S &gt;= 24 + (dimensions * 4)? ] ──────────── NO ──► Drop Packet (Incomplete Payload)
-                      │ YES
-                      ▼
- [ PROCEED TO ZERO-COPY INFERENCE EVALUATION ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Incoming Buffer: packet_buffer (Size: S bytes)"]
+    S2["Check 1: Minimum Size"]
+    S3["S ≥ 24 Bytes (sizeof(SlabHeader))?"]
+    S4["Check 2: Magic Synchronization Token"]
+    S5["header-＞ magic == 0x534C4142?"]
+    S6["Check 3: Dimension Boundary Sanity"]
+    S7["header-＞ dimensions ≤ 1024?"]
+    S8["Check 4: Payload Completeness"]
+    S9["S ≥ 24 + (dimensions * 4)?"]
+    S10["[ PROCEED TO ZERO-COPY INFERENCE EVALUATION ]"]
+    S11["YES • YES • YES • YES"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11</code></pre>
 <hr />
 <h2 id="2-in-kernel-ebpf-filter-rejection">2. In-Kernel eBPF Filter Rejection</h2>
 <p>Before frames reach the user-space research harness, the in-kernel eBPF program (<code>xdp_filter.o</code>) performs an initial bounds check:</p>

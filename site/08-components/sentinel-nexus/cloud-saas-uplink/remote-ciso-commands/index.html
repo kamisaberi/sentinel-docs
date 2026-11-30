@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4787,7 +4787,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8068,25 +8068,14 @@
 <p>For enterprise CISOs managing hundreds of remote facilities, the cloud portal (<code>app.aryorithm.com</code>) allows authorized administrators to issue high-priority operational commands that local Nexus instances retrieve during polling sweeps.</p>
 <hr />
 <h2 id="1-command-execution-flow">1. Command Execution Flow</h2>
-<div class="highlight"><pre><span></span><code> Corporate CISO executes Emergency Canary Rollback on Web Dashboard
-                              │
-                              ▼ Queued in Cloud Backend: /commands/pending
- ┌─────────────────────────────────────────────────────────────┐
- │ Local SaaSConnector polls /commands/pending every 2 seconds │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Command Decrypted &amp; Signature Verified
- ┌─────────────────────────────────────────────────────────────┐
- │ SaaSConnector::execute_remote_command()                     │
- ├─────────────────────────────────────────────────────────────┤
- │ • EMERGENCY_MODEL_ROLLBACK: Aborts active Canary fleet-wide │
- │ • GLOBAL_IP_PURGE         : Clears false-positive block rule│
- │ • FORENSIC_DUMP_TRIGGER   : Gathers signed PCAP bundle      │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Executed Locally in &lt; 50ms
- [ Fleet state updated; completion receipt returned to Cloud ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Corporate CISO executes Emergency Canary Rollback on Web Dashboard"]
+    S2["Queued in Cloud Backend: /commands/pending"]
+    S3["Local SaaSConnector polls /commands/pending every 2 seconds • Command Decrypted &amp; Signature Verified"]
+    S4["SaaSConnector::execute_remote_command() • • EMERGENCY_MODEL_ROLLBACK: Aborts active Canary fleet-wide • • GLOBAL_IP_PURGE : Clears false-..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-cryptographic-command-signing">2. Cryptographic Command Signing</h2>
 <p>To prevent rogue server takeovers from compromising edge plants:

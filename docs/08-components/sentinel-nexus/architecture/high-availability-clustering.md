@@ -6,19 +6,13 @@ In mission-critical infrastructure, a single point of failure in the fleet comma
 
 ## 1. Active-Standby Failover Architecture
 
-```text
-                           [ Virtual IP (VIP): 10.240.0.10 ]
-                                         │
-                 ┌───────────────────────┴───────────────────────┐
-                 ▼ (Active Node)                                 ▼ (Standby Node)
- ┌───────────────────────────────┐               ┌───────────────────────────────┐
- │ sentinel-nexus Primary        │               │ sentinel-nexus Secondary      │
- │ • State: LEADER (Active)      │               │ • State: FOLLOWER (Warm)      │
- │ • Holds VIP (10.240.0.10)     │               │ • Monitors Primary Heartbeat  │
- └───────────────┬───────────────┘               └───────────────▲───────────────┘
-                 │                                               │
-                 └──────── Synchronous State Journaling ─────────┘
-                   (nexus_state.json synced over private link)
+```mermaid
+flowchart TD
+    S1["[ Virtual IP (VIP): 10.240.0.10 ]"]
+    S2["(Active Node) (Standby Node)"]
+    S3["sentinel-nexus Primary / sentinel-nexus Secondary • • State: LEADER (Active) / • State: FOLLOWER (Warm) • • Holds VIP (10.240.0.10) / • M..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

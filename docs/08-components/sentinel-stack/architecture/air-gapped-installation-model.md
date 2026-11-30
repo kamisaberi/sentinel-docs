@@ -8,18 +8,27 @@ In classified defense installations and air-gapped industrial facilities, the ta
 
 ## 1. Offline Pre-Seeding Workflow
 
-```text
- [ INTERNET-CONNECTED STAGING MACHINE ]
-  1. Clones all 6 repositories with submodules:
-     git clone --recurse-submodules https://github.com/kamisaberi/<repo>
-  2. Downloads offline APT package cache (.deb bundle)
-  3. Pre-downloads Python binary wheels for /opt/sentinel-stack/venv
-  4. Archives into single portable bundle: sentinel-stack-airgapped.tar.gz
-                       │
-                       ▼ Transferred via Secure Physical Media (USB / Data Diode)
- [ AIR-GAPPED ON-PREMISES TARGET SERVER ]
-  1. Decompresses archive to /opt/sentinel-stack/
-  2. Executes: sudo ./install.sh --offline
+```mermaid
+flowchart TD
+    S1["[ INTERNET-CONNECTED STAGING MACHINE ]"]
+    S2["1. Clones all 6 repositories with submodules:"]
+    S3["git clone --recurse-submodules https://github.com/kamisaberi/＜ repo＞"]
+    S4["2. Downloads offline APT package cache (.deb bundle)"]
+    S5["3. Pre-downloads Python binary wheels for /opt/sentinel-stack/venv"]
+    S6["4. Archives into single portable bundle: sentinel-stack-airgapped.tar.gz"]
+    S7["Transferred via Secure Physical Media (USB / Data Diode)"]
+    S8["[ AIR-GAPPED ON-PREMISES TARGET SERVER ]"]
+    S9["1. Decompresses archive to /opt/sentinel-stack"]
+    S10["2. Executes: sudo ./install.sh --offline"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
 ```
 
 ---

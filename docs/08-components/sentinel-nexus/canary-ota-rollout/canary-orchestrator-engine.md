@@ -10,14 +10,17 @@ To ensure stable cohorts across rollouts, node assignment uses SHA-256 modulo ar
 
 $$\text{Cohort Bucket} = \operatorname{SHA-256}(\text{ApplianceUUID} \parallel \text{Salt}) \pmod{100}$$
 
-```text
- Appliance UUID: "edge-substation-alpha-8a2f"
-                       │
-                       ▼ SHA-256 Hash Engine
- Hash Digest: 0x3c12...9e84
-                       │
-                       ▼ Modulo 100
- Bucket Value: 3  ──► (3 < 5) ──► ASSIGNED TO CANARY 5% COHORT
+```mermaid
+flowchart TD
+    S1["Appliance UUID: 'edge-substation-alpha-8a2f'"]
+    S2["SHA-256 Hash Engine"]
+    S3["Hash Digest: 0x3c12...9e84"]
+    S4["Modulo 100"]
+    S5["Bucket Value: 3 (3 ＜ 5) ASSIGNED TO CANARY 5% COHORT"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 Appliances with bucket values in $[0, 4]$ receive active Canary models; nodes with values in $[5, 99]$ remain on the verified baseline model until fleet-wide promotion.

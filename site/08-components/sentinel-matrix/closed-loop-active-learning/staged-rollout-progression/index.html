@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3966,7 +3966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4757,7 +4757,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8068,24 +8068,36 @@
 <p>Inside <code>sentinel-matrix</code>, researchers can validate the entire staged rollout progression using live container telemetry.</p>
 <hr />
 <h2 id="1-rollout-progression-verification">1. Rollout Progression Verification</h2>
-<div class="highlight"><pre><span></span><code> 1. MODEL STAGED: network_threat_v2.onnx uploaded to Nexus (.10)
-    Status: STAGE_SHADOW_MODE
-    -&gt; All nodes (.101, .102, .103) evaluate v2 in parallel without active drops.
-    -&gt; Verify: Zero divergence errors observed in TUI.
-                       │
-                       ▼ make advance-canary
- 2. CANARY DEPLOYMENT: 5% Cohort Enforced
-    Status: STAGE_CANARY_5_PCT
-    -&gt; Consistent hash assigns sentinel-node-01 (.101) to active Canary cohort.
-    -&gt; Node 01 enforces in-kernel drops using v2 weights (&lt; 0.84 µs).
-    -&gt; Nodes 02 and 03 remain on verified v1 baseline.
-                       │
-                       ▼ make promote-fleet
- 3. FLEET-WIDE PROMOTION: 100% Rollout
-    Status: STAGE_FLEET_WIDE
-    -&gt; Nexus broadcasts model promotion across Collective Defense Bus.
-    -&gt; Nodes 02 and 03 execute in-memory hot-reload to v2 weights.
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["1. MODEL STAGED: network_threat_v2.onnx uploaded to Nexus (.10)"]
+    S2["Status: STAGE_SHADOW_MODE"]
+    S3["＞ All nodes (.101, .102, .103) evaluate v2 in parallel without active drops."]
+    S4["＞ Verify: Zero divergence errors observed in TUI."]
+    S5["make advance-canary"]
+    S6["2. CANARY DEPLOYMENT: 5% Cohort Enforced"]
+    S7["Status: STAGE_CANARY_5_PCT"]
+    S8["＞ Consistent hash assigns sentinel-node-01 (.101) to active Canary cohort."]
+    S9["＞ Node 01 enforces in-kernel drops using v2 weights (＜ 0.84 µs)."]
+    S10["＞ Nodes 02 and 03 remain on verified v1 baseline."]
+    S11["make promote-fleet"]
+    S12["3. FLEET-WIDE PROMOTION: 100% Rollout"]
+    S13["Status: STAGE_FLEET_WIDE"]
+    S14["＞ Nexus broadcasts model promotion across Collective Defense Bus."]
+    S15["＞ Nodes 02 and 03 execute in-memory hot-reload to v2 weights."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11
+    S11 --&gt; S12
+    S12 --&gt; S13
+    S13 --&gt; S14
+    S14 --&gt; S15</code></pre>
 <hr />
 <h2 id="2-shell-command-recipe">2. Shell Command Recipe</h2>
 <p>Control the rollout using <code>nexus-ctl</code> inside the matrix mesh:</p>

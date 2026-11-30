@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3090,7 +3090,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3117,7 +3117,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3199,7 +3199,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3990,7 +3990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4017,7 +4017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4757,7 +4757,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4784,7 +4784,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8068,28 +8068,10 @@
 <p><code>sentinel-lab</code> bridges theoretical algorithms and physical network hardware using a <strong>Hardware-in-the-Loop (HIL)</strong> architecture.</p>
 <hr />
 <h2 id="1-hil-testbed-configuration">1. HIL Testbed Configuration</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ TRAFFIC GENERATOR / PACKET INJECTOR (Node A)                │
- │  - MoonGen / Python SLAB Raw Socket Blaster                 │
- │  - Replays CIC-IDS-2017 PortScan traffic at 60k+ EPS        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Physical 10GbE Fiber (DAC) SFP+
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ DEVICE UNDER TEST: SENTINEL-LAB (Node B)                    │
- │                                                             │
- │  ┌───────────────────────────────────────────────────────┐  │
- │  │ Linux Kernel Driver: Native eBPF/XDP Hook             │  │
- │  │ -&gt; Drops malicious IPs before socket allocation       │  │
- │  └───────────────────────────┬───────────────────────────┘  │
- │                              │ Raw SLAB Frame Transfer      │
- │                              ▼                              │
- │  ┌───────────────────────────────────────────────────────┐  │
- │  │ Edge AI Silicon: Intel Core Ultra NPU / NVIDIA GPU    │  │
- │  │ -&gt; Evaluates 32-dim flow vector in microsecond SLA    │  │
- │  └───────────────────────────────────────────────────────┘  │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["TRAFFIC GENERATOR / PACKET INJECTOR (Node A) • MoonGen / Python SLAB Raw Socket Blaster • Replays CIC-IDS-2017 PortScan traffic at 60k+ E..."]
+    S2["DEVICE UNDER TEST: SENTINEL-LAB (Node B) • Linux Kernel Driver: Native eBPF/XDP Hook • ＞ Drops malicious IPs before socket allocation • R..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-invariants-of-the-hil-methodology">2. Invariants of the HIL Methodology</h2>
 <ul>

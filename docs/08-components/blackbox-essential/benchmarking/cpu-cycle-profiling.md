@@ -8,19 +8,11 @@ Using Linux `perf` and hardware Performance Monitoring Units (PMU), we profile t
 
 ## 1. Instruction Cycle Breakdown
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ 1. Bounds Checks & Pointer Unpacking                         │   18 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 2. Protocol Demux (Ethernet -> IPv4 Check)                   │   12 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 3. In-Kernel BPF Map Lookup (bpf_map_lookup_elem)            │   52 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 4. Ephemeral TTL Check (bpf_ktime_get_ns + Comparison)       │   22 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 5. Return XDP_DROP & Descriptor Reset                        │   14 Cycles  │
- └──────────────────────────────────────────────────────────────┴──────────────┘
-  TOTAL INSTRUCTION BUDGET PER DROP:                             118 CPU Cycles
+```mermaid
+flowchart TD
+    S1["1. Bounds Checks & Pointer Unpacking 18 Cycles • 2. Protocol Demux (Ethernet -＞ IPv4 Check) 12 Cycles • 3. In-Kernel BPF Map Lookup (bpf_..."]
+    S2["TOTAL INSTRUCTION BUDGET PER DROP: 118 CPU Cycles"]
+    S1 --> S2
 ```
 
 On an Intel Xeon processor running at $2.0\,\text{GHz}$, $118\text{ cycles}$ translates to:

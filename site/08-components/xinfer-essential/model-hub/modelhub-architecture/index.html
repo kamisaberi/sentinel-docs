@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6277,7 +6277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6304,7 +6304,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7161,7 +7161,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8063,30 +8063,14 @@
 <p>The <code>xinfer::ModelHub</code> subsystem decouples high-level model requests from physical storage locations. It resolves model targets through a three-tier fallback hierarchy designed to guarantee deterministic execution on edge appliances while supporting remote fleet updates.</p>
 <hr />
 <h2 id="1-three-tier-resolution-flow">1. Three-Tier Resolution Flow</h2>
-<div class="highlight"><pre><span></span><code> Client Request: ModelHub::resolve("network_threat_v2", expected_sha256)
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Tier 1: In-Memory Hot Ring Cache                            │
- │   - Fast lookup via std::shared_mutex                       │
- │   - Returns instantly if weights are already mapped in RAM  │
- └─────────────────────────────┬───────────────────────────────┘
-                               │ (Cache Miss)
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Tier 2: Local NVMe/eMMC Persistent Storage Cache            │
- │   - Path: /var/cache/xinfer/models/&lt;hash&gt;/model.bin         │
- │   - Validates SHA-256 checksum before returning descriptor  │
- └─────────────────────────────┬───────────────────────────────┘
-                               │ (Cache Miss &amp; Offline Mode == false)
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Tier 3: Secure Remote HTTPS Endpoint (Sentinel-Nexus Hub)   │
- │   - Performs TLS 1.3 mutual authentication (mTLS)           │
- │   - Streams payload to atomic .tmp staging file             │
- │   - Enforces SHA-256 cryptographic gate before caching      │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Client Request: ModelHub::resolve('network_threat_v2', expected_sha256)"]
+    S2["Tier 1: In-Memory Hot Ring Cache • Fast lookup via std::shared_mutex • Returns instantly if weights are already mapped in RAM • (Cache Miss)"]
+    S3["Tier 2: Local NVMe/eMMC Persistent Storage Cache • Path: /var/cache/xinfer/models/＜ hash＞ /model.bin • Validates SHA-256 checksum before ..."]
+    S4["Tier 3: Secure Remote HTTPS Endpoint (Sentinel-Nexus Hub) • Performs TLS 1.3 mutual authentication (mTLS) • Streams payload to atomic .tm..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-core-api-architecture-xinfermodelhub">2. Core API Architecture (<code>xinfer::ModelHub</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#pragma once</span>

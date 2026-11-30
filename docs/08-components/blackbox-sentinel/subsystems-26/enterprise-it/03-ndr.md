@@ -6,25 +6,15 @@
 
 ## 1. TLS JA3 & JA4 Fingerprint Extraction
 
-```text
- [ Ingress TLS ClientHello Packet ]
-                 │
-                 ▼ Zero-Copy Parser
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. TLS Version (e.g., 0x0303 for TLS 1.2, 0x0304 TLS 1.3)   │
- │ 2. Cipher Suites Array                                      │
- │ 3. Extensions List                                          │
- │ 4. Supported Elliptic Curves & Point Formats                │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Vectorized String Formatting & Hashing
- ┌─────────────────────────────────────────────────────────────┐
- │ JA3 String: "771,4865-4866-4867,0-23-65281-10-11,29-23-24,0"│
- │ MD5/SHA256 Hash Digest: e9a2c31e847b2c94b13a7b41e2000000    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Checked against C2 Registry
-                                ▼
- [ Cobalt Strike / Sliver / Metasploit Identified (< 2.5 µs) ]
+```mermaid
+flowchart TD
+    S1["[ Ingress TLS ClientHello Packet ]"]
+    S2["Zero-Copy Parser"]
+    S3["1. TLS Version (e.g., 0x0303 for TLS 1.2, 0x0304 TLS 1.3) • 2. Cipher Suites Array • 3. Extensions List • 4. Supported Elliptic Curves & ..."]
+    S4["JA3 String: '771,4865-4866-4867,0-23-65281-10-11,29-23-24,0' • MD5/SHA256 Hash Digest: e9a2c31e847b2c94b13a7b41e2000000 • Checked against..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

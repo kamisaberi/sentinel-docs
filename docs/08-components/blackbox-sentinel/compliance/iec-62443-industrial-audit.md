@@ -6,22 +6,11 @@ The **IEC 62443** standard defines cybersecurity requirements for Industrial Aut
 
 ## 1. Foundational Requirements (FR) Traceability
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ IEC 62443-3-3 System Security Compliance Architecture       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ FR 3: SYSTEM  │       │ FR 5: ZONE    │       │ FR 7: RESOURCE│
- │   INTEGRITY   │       │ SEGMENTATION  │       │  AVAILABILITY │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         ▼                       ▼                       ▼
- SR 3.1 Comm Integrity   SR 5.1 Conduit Segment  SR 7.1 DoS Protection
- SR 3.5 Input Validation SR 5.2 Boundary Filter  SR 7.2 Zero-SKB Alloc
- (Modbus / S7 / DNP3)    (In-Kernel eBPF Drops)  (Line-Rate Resilience)
+```mermaid
+flowchart TD
+    S1["IEC 62443-3-3 System Security Compliance Architecture"]
+    S2["FR 3: SYSTEM / FR 5: ZONE / FR 7: RESOURCE • INTEGRITY / SEGMENTATION / AVAILABILITY • SR 3.1 Comm Integrity SR 5.1 Conduit Segment SR 7...."]
+    S1 --> S2
 ```
 
 ---

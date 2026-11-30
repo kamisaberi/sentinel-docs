@@ -6,31 +6,17 @@ The FOUNDATION Fieldbus dissector inspects process automation communication acro
 
 ## 1. Protocol Architecture & Function Block Execution
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Fieldbus HSE Header: [ PDU Type: 2B ] [ Length: 2B ]        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Function Block Application Protocol (FBAP)                  │
- │  • Resource Block (Hardware Device State)                   │
- │  • Transducer Block (Calibrated Physical Sensors)           │
- │  • Function Block: Analog Input (AI), PID Controller        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Steady-State Telemetry▼ PID Setpoint Change   ▼ Mode Alteration
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Cyclic PV    │        │ Modify SP    │        │ Shift Block  │
- │ (Process Var)│        │ (Inspected)  │        │ Mode to Out- │
- │ (Authorized) │        │              │        │ of-Service   │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Violation Trapped
-                                            ▼
-               [ Destabilizing Chemical Plant Overrides Blocked ]
+```mermaid
+flowchart TD
+    S1["Fieldbus HSE Header: [ PDU Type: 2B ] [ Length: 2B ]"]
+    S2["Function Block Application Protocol (FBAP) • • Resource Block (Hardware Device State) • • Transducer Block (Calibrated Physical Sensors) ..."]
+    S3["Cyclic PV / Modify SP / Shift Block • (Process Var) / (Inspected) / Mode to Out • (Authorized) / of-Service"]
+    S4["[ Destabilizing Chemical Plant Overrides Blocked ]"]
+    S5["Violation Trapped"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

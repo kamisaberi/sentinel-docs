@@ -8,21 +8,11 @@ Running in-kernel XDP filters inside virtualized environments (such as **VMware 
 
 The default virtual network adapter in enterprise VMware environments is **`vmxnet3`**. Linux kernel 5.15+ contains native XDP support for `vmxnet3`, but the driver defaults to enabling Large Receive Offload (LRO) and Generic Receive Offload (GRO), which conflicts with native XDP packet processing:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ PROBLEM: Hardware Offloads (LRO / GRO) Enabled              │
- │  - Merges multiple incoming Ethernet frames into one large   │
- │    64 KB jumbo buffer inside the driver                     │
- │  - Breaks XDP invariant: 1 Descriptor == 1 Frame            │
- │  - Results in: "Operation not supported" (-EOPNOTSUPP)      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ EXECUTE OFF-LOAD STRIPPING
- ┌─────────────────────────────────────────────────────────────┐
- │ SOLUTION: Disable LRO, GRO, and RX-VLAN Offloads via ethtool│
- │  - Restores strict single-frame descriptor boundaries        │
- │  - Enables sub-microsecond Native Driver XDP (XDP_DRV)      │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["PROBLEM: Hardware Offloads (LRO / GRO) Enabled • Merges multiple incoming Ethernet frames into one large • 64 KB jumbo buffer inside the ..."]
+    S2["SOLUTION: Disable LRO, GRO, and RX-VLAN Offloads via ethtool • Restores strict single-frame descriptor boundaries • Enables sub-microseco..."]
+    S1 --> S2
 ```
 
 ---

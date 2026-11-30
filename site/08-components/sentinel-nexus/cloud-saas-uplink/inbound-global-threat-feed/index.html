@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4787,7 +4787,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5632,7 +5632,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6426,7 +6426,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6518,7 +6518,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7177,7 +7177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8068,24 +8068,14 @@
 <p>Subscribers to the Aryorithm Global Defense Consortium opt-in to receive anonymized zero-day threat indicators discovered across other enterprise tenant enclaves.</p>
 <hr />
 <h2 id="1-global-feed-ingestion-ebpf-verification">1. Global Feed Ingestion &amp; eBPF Verification</h2>
-<div class="highlight"><pre><span></span><code> Aryorithm Global Threat Cloud (app.aryorithm.com)
-                       │
-                       ▼ GET /api/v1/threats/global-feed (Polled every 60s)
- ┌─────────────────────────────────────────────────────────────┐
- │ SaaSConnector::poll_global_threat_feed()                    │
- ├─────────────────────────────────────────────────────────────┤
- │ Ingests verified zero-day IoC records:                      │
- │  • Target IPv4 / Subnet CIDR                                │
- │  • Verified Attestation: Discovered on TIER 1 Hardware      │
- │  • MITRE ATT&amp;CK Technique ID &amp; Threat Signature             │
- └─────────────────────┬───────────────────────────────────────┘
-                       │
-                       ▼ Direct Local In-Kernel Injection
- ┌─────────────────────────────────────────────────────────────┐
- │ Injected into local Nexus Collective Defense Bus (&lt; 50ms)   │
- │ -&gt; Programmed into all 5,000 edge eBPF blocked_ip_map tables│
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Aryorithm Global Threat Cloud (app.aryorithm.com)"]
+    S2["GET /api/v1/threats/global-feed (Polled every 60s)"]
+    S3["SaaSConnector::poll_global_threat_feed() • Ingests verified zero-day IoC records: • • Target IPv4 / Subnet CIDR • • Verified Attestation:..."]
+    S4["Injected into local Nexus Collective Defense Bus (＜ 50ms) • ＞ Programmed into all 5,000 edge eBPF blocked_ip_map tables"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-inbound-ioc-schema-globalthreatfeedjson">2. Inbound IoC Schema (<code>GlobalThreatFeed.json</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>

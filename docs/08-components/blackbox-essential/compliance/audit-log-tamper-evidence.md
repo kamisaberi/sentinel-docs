@@ -14,19 +14,15 @@ $$H_0 = \text{TPM\_BOOT\_SEED}$$
 
 $$H_i = \text{SHA-256}\left(H_{i-1} \parallel \text{Timestamp}_i \parallel \text{SourceIP}_i \parallel \text{Action}_i \parallel \text{DropCount}_i\right)$$
 
-```text
- Event 1 (Drop IP A)        Event 2 (Drop IP B)        Event 3 (Drop IP C)
- ┌──────────────────────┐   ┌──────────────────────┐   ┌──────────────────────┐
- │ Hash H_1             │   │ Hash H_2             │   │ Hash H_3             │
- │ SHA256(H_0 || Evt_1) │──►│ SHA256(H_1 || Evt_2) │──►│ SHA256(H_2 || Evt_3) │
- └──────────────────────┘   └──────────────────────┘   └──────────┬───────────┘
-                                                                  │
-                                                                  ▼ Every 300 Seconds
-                                                       ┌──────────────────────┐
-                                                       │ TPM 2.0 PCR Extend   │
-                                                       │ TPM2_PCR_Extend(     │
-                                                       │   PCR_12, H_3)       │
-                                                       └──────────────────────┘
+```mermaid
+flowchart TD
+    S1["Event 1 (Drop IP A) Event 2 (Drop IP B) Event 3 (Drop IP C)"]
+    S2["Hash H_1 / Hash H_2 / Hash H_3 • SHA256(H_0 •• Evt_1) SHA256(H_1 •• Evt_2) SHA256(H_2 •• Evt_3)"]
+    S3["Every 300 Seconds"]
+    S4["TPM 2.0 PCR Extend • TPM2_PCR_Extend( • PCR_12, H_3)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 If an adversary with root privileges modifies, deletes, or reorders a historical log entry:

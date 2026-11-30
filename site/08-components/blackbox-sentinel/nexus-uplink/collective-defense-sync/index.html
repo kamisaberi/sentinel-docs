@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2177,7 +2177,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2806,7 +2806,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2925,7 +2925,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3017,7 +3017,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3109,7 +3109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3201,7 +3201,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3293,7 +3293,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3385,7 +3385,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3412,7 +3412,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4044,7 +4044,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4071,7 +4071,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4811,7 +4811,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4838,7 +4838,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5713,7 +5713,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6480,7 +6480,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6599,7 +6599,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7258,7 +7258,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8123,30 +8123,20 @@
 <p>When an adversary targets any appliance in the global fleet, the attack signature is fanned out and programmed directly into all other appliances' eBPF driver maps in <strong>under <span class="arithmatex">\(50\,\text{milliseconds}\)</span></strong>.</p>
 <hr />
 <h2 id="1-fleet-rule-ingestion-pipeline">1. Fleet Rule Ingestion Pipeline</h2>
-<div class="highlight"><pre><span></span><code> [ Attack Detected on Appliance #1 (e.g. Frankfurt) ]
-                        │
-                        ▼ Triggers Local eBPF Drop (&lt; 0.84 µs)
- ┌─────────────────────────────────────────────────────────────┐
- │ Appliance #1 Emits ThreatIoC to Sentinel-Nexus              │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Transit to Fleet Hub: ~18 ms
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Sentinel-Nexus Collective Defense Bus                       │
- │  - Broadcasts FleetDefenseRule over gRPC Streaming Channels │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Fan-out Stream Transit: ~12 ms
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Appliance #2 (e.g. Munich): NexusUplink Rule Listener       │
- └──────────────────────┬──────────────────────────────────────┘
-                        │ Invokes KernelDropInjector in-process: ~2 ms
-                        ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Kernel BPF Map updated: blocked_ip_map[Attacker IP] = TTL   │
- └─────────────────────────────────────────────────────────────┘
-  TOTAL PROPAGATION LATENCY: 32 ms (&lt; 50 ms SLA Bound)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Attack Detected on Appliance #1 (e.g. Frankfurt) ]"]
+    S2["Triggers Local eBPF Drop (＜ 0.84 µs)"]
+    S3["Appliance #1 Emits ThreatIoC to Sentinel-Nexus • Transit to Fleet Hub: ~18 ms"]
+    S4["Sentinel-Nexus Collective Defense Bus • Broadcasts FleetDefenseRule over gRPC Streaming Channels • Fan-out Stream Transit: ~12 ms"]
+    S5["Appliance #2 (e.g. Munich): NexusUplink Rule Listener • Invokes KernelDropInjector in-process: ~2 ms"]
+    S6["Kernel BPF Map updated: blocked_ip_map[Attacker IP] = TTL"]
+    S7["TOTAL PROPAGATION LATENCY: 32 ms (＜ 50 ms SLA Bound)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7</code></pre>
 <hr />
 <h2 id="2-inbound-stream-handler-nexusuplinkcpp">2. Inbound Stream Handler (<code>NexusUplink.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">NexusUplink::run_rule_stream_loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -8216,7 +8206,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8226,7 +8216,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

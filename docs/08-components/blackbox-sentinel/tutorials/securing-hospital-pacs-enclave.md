@@ -8,24 +8,13 @@ This tutorial walks through deploying `blackbox-sentinel` to protect a hospital 
 
 ## 1. Network Placement
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Hospital Core Switch (VLAN 40: Radiology Imaging Network)   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Inline Appliance (eth0)                   │
- │  - Subsystem 17 (17_iot_sec) Active                         │
- │  - Validates Calling AE Titles & Query Velocities           │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │                              │
-                ▼ Permitted Transfers          ▼ Unauthorized Siphoning
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ Authorized GE CT Scanner    │ │ Rogue Laptop / Exfiltration │
- │ AET: "CT_SCANNER_01"        │ │ AET: "ROGUE_CLIENT"         │
- │ (C-STORE Allowed)           │ │ (DROPPED AT WIRE SPEED)     │
- └─────────────────────────────┘ └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Hospital Core Switch (VLAN 40: Radiology Imaging Network)"]
+    S2["Blackbox-Sentinel Inline Appliance (eth0) • Subsystem 17 (17_iot_sec) Active • Validates Calling AE Titles & Query Velocities • Permitted..."]
+    S3["Authorized GE CT Scanner / Rogue Laptop / Exfiltration • AET: 'CT_SCANNER_01' / AET: 'ROGUE_CLIENT' • (C-STORE Allowed) / (DROPPED AT WIR..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

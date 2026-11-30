@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1907,7 +1907,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8127,23 +8127,10 @@
 </code></pre></div>
 <hr />
 <h2 id="2-the-solution-dual-mode-port-arbitration">2. The Solution: Dual-Mode Port Arbitration</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐
- │                       PHYSICAL INTERFACE: eth0                              │
- │            Primary IP: 10.240.0.100 (Host &amp; Legitimate Services)            │
- └──────────────────────┬──────────────────────────────┬───────────────────────┘
-                        │                              │
-         MODE 1: PASSIVE SNIFFING                      │ MODE 2: DECEPTION VIPs
-         Promiscuous AF_XDP / Raw Sockets              │ Secondary Virtual IP:
-         (Zero Socket Binding)                         │ eth0:1 = 10.240.0.199
-                        │                              │
-                        ▼                              ▼
-         ┌─────────────────────────────┐        ┌─────────────────────────────┐
-         │ Passive Inspection Engine   │        │ 26_ddp (Decoy Honey-PLC)    │
-         │ - Sniffs traffic invisibly  │        │ - Explicitly binds to       │
-         │ - Zero port collisions      │        │   10.240.0.199:502 via      │
-         │ - Subsystems 01-25 Active   │        │   SO_BINDTODEVICE           │
-         └─────────────────────────────┘        └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["PHYSICAL INTERFACE: eth0 • Primary IP: 10.240.0.100 (Host &amp; Legitimate Services) • MODE 1: PASSIVE SNIFFING MODE 2: DECEPTION VIPs • Prom..."]
+    S2["Passive Inspection Engine / 26_ddp (Decoy Honey-PLC) • Sniffs traffic invisibly / Explicitly binds to • Zero port collisions / 10.240.0.1..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="3-secondary-vip-binding-logic">3. Secondary VIP Binding Logic</h2>
 <p>When the deception subsystem (<code>26_ddp</code>) launches decoy Modbus or Siemens PLCs:

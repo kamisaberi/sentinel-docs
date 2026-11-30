@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,30 +8424,14 @@
 <p>The STANAG 4586 dissector inspects interoperable military unmanned aerial vehicle (UAV) Command and Control (C2) datalinks communicating over UDP/IP port <strong>51000</strong>. It parses Vehicle ID, Command, and Telemetry packets, enforcing strict Level of Interoperability (LOI 1 through 5) authorization boundaries.</p>
 <hr />
 <h2 id="1-stanag-4586-packet-deconstruction">1. STANAG 4586 Packet Deconstruction</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Message Header: [ Sync: 2B ] [ Msg ID: 2B ] [ Length: 2B ]  │
- │                 [ Sequence: 4B ] [ Subsystem ID: 1B ]       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Message Type Parsing
- ┌─────────────────────────────────────────────────────────────┐
- │ Critical Military UAV Messages:                             │
- │  • Msg 2000: Vehicle Identification                         │
- │  • Msg 2002: Flight Termination Command (CRITICAL)          │
- │  • Msg 2004: Engine Arm / Disarm Command                    │
- │  • Msg 2010: Payload Steering &amp; Target Designation          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Authorized Station (LOI 4/5)                  ▼ Unauthorized Command
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Cryptographically Signed    │         │ Flight Termination Command  │
- │ Waypoint Update             │         │ Sent from Unverified Station│
- └─────────────────────────────┘         └──────────────┬──────────────┘
-                                                        │
-                                                        ▼
-                        [ Flight Termination Signal Trapped &amp; Purged ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Message Header: [ Sync: 2B ] [ Msg ID: 2B ] [ Length: 2B ] • [ Sequence: 4B ] [ Subsystem ID: 1B ] • Message Type Parsing"]
+    S2["Critical Military UAV Messages: • • Msg 2000: Vehicle Identification • • Msg 2002: Flight Termination Command (CRITICAL) • • Msg 2004: En..."]
+    S3["Cryptographically Signed / Flight Termination Command • Waypoint Update / Sent from Unverified Station"]
+    S4["[ Flight Termination Signal Trapped &amp; Purged ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-interoperability-level-loi-enforcement">2. Interoperability Level (LOI) Enforcement</h2>
 <ul>

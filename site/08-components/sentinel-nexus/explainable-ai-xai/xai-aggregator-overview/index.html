@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4949,7 +4949,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5659,7 +5659,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5686,7 +5686,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6453,7 +6453,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6572,7 +6572,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7204,7 +7204,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7231,7 +7231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8096,29 +8096,22 @@
 <p><code>sentinel-nexus</code> aggregates <strong>Microsecond Residual Decomposition (MRD)</strong> records computed in under <strong><span class="arithmatex">\(80\,\text{nanoseconds}\)</span></strong> by edge appliances, providing security operations centers (SOCs) and compliance auditors with clear physical root-cause attributions for every automated mitigation.</p>
 <hr />
 <h2 id="1-end-to-end-xai-ingestion-architecture">1. End-to-End XAI Ingestion Architecture</h2>
-<div class="highlight"><pre><span></span><code> [ EDGE APPLIANCE: blackbox-sentinel ]
-  • Autoencoder flags threat: Reconstruction MSE &gt; 0.082
-  • In-process MRD decomposes element residuals in &lt; 80 ns:
-    e_j = (x_j - x̂_j)²
-  • Identifies top-3 feature contributors
-                     │
-                     ▼ Emits ThreatIoC with XAI Payload over gRPC (Port 50051)
- ┌─────────────────────────────────────────────────────────────┐
- │ SENTINEL-NEXUS XAI AGGREGATOR (XaiAggregator.cpp)           │
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Ingests raw residual vectors &amp; observed values           │
- │ 2. Translates tensor indices via SemanticDictionary.hpp     │
- │ 3. Normalizes contribution percentages (∑ Pct = 100%)       │
- │ 4. Indexes record into Global Threat Cache alongside MITRE  │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-        ┌──────────────────────┴──────────────────────┐
-        ▼ Query /api/v1/threats/xai                   ▼ Push via Port 9444 SSE
- ┌─────────────────────────────┐               ┌─────────────────────────────┐
- │ Compliance Audit Export     │               │ Web Command Center &amp; TUI    │
- │ (Judicial Proof Bundle)     │               │ (Live Attribution Visualizer│
- └─────────────────────────────┘               └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ EDGE APPLIANCE: blackbox-sentinel ]"]
+    S2["Autoencoder flags threat: Reconstruction MSE ＞ 0.082"]
+    S3["In-process MRD decomposes element residuals in ＜ 80 ns:"]
+    S4["e_j = (x_j - x̂_j)²"]
+    S5["Identifies top-3 feature contributors"]
+    S6["Emits ThreatIoC with XAI Payload over gRPC (Port 50051)"]
+    S7["SENTINEL-NEXUS XAI AGGREGATOR (XaiAggregator.cpp) • 1. Ingests raw residual vectors &amp; observed values • 2. Translates tensor indices via ..."]
+    S8["Compliance Audit Export / Web Command Center &amp; TUI • (Judicial Proof Bundle) / (Live Attribution Visualizer"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8</code></pre>
 <hr />
 <h2 id="2-invariants-performance">2. Invariants &amp; Performance</h2>
 <ul>

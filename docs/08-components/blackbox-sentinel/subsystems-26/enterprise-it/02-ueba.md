@@ -8,19 +8,11 @@
 
 To prevent dynamic heap allocation, `02_ueba` uses a statically pre-allocated state matrix:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ 100k-Entity State Matrix (Fixed 256 MB Static Allocation)   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Hash(Entity ID) & (131072 - 1)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ EntitySlot [131,072 Buckets]                                │
- │  - Baseline Moving Average (Packets, Bytes, Flow Durations) │
- │  - First-Order Markov Chain (State Transition Matrix)       │
- │  - Activity Time Histogram (24-Hour Binned Array)           │
- │  - Cumulative Risk Score (0.0 to 100.0)                     │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["100k-Entity State Matrix (Fixed 256 MB Static Allocation) • Hash(Entity ID) & (131072 - 1)"]
+    S2["EntitySlot [131,072 Buckets] • Baseline Moving Average (Packets, Bytes, Flow Durations) • First-Order Markov Chain (State Transition Matr..."]
+    S1 --> S2
 ```
 
 ---

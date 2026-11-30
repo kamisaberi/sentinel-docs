@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2447,7 +2447,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8118,23 +8118,30 @@
 <p>In air-gapped industrial, healthcare, and defense networks, external requests cause loading timeouts, broken user interfaces, and severe regulatory violations. <code>blackbox-sentinel</code> enforces an <strong>absolute Zero-CDN Guarantee</strong>.</p>
 <hr />
 <h2 id="1-zero-external-asset-dependencies">1. Zero External Asset Dependencies</h2>
-<div class="highlight"><pre><span></span><code>CONVENTIONAL WEB CONSOLE (Vulnerable to Outages &amp; Data Leakage):
- [ Browser ] ────(Failed HTTP GET)────► [ fonts.googleapis.com ] ──► (Blocked)
- [ Browser ] ────(Failed HTTP GET)────► [ cdn.jsdelivr.net     ] ──► (Blocked)
- Result: 30-Second Browser Timeout, Broken CSS, Script Execution Errors
-
---------------------------------------------------------------------------------
-
-BLACKBOX-SENTINEL EMBEDDED CONSOLE (100% Air-Gapped Compliant):
- [ Browser ] ────(Single HTTPS Request)────► [ sentinel:8443 ]
-                                                    │
-                                                    ▼
-                     [ Serves Self-Contained In-Memory Asset Bundle ]
-                     • Embedded Pure CSS (Custom Obsidian/Cyan Theme)
-                     • Embedded Vanilla JavaScript (No External Frameworks)
-                     • Inline SVG Vector Icons &amp; HTML5 Canvas Rendering
-                     • ZERO External Network Calls ($0.00 Egress)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["CONVENTIONAL WEB CONSOLE (Vulnerable to Outages &amp; Data Leakage):"]
+    S2["Browser"]
+    S3["fonts.googleapis.com"]
+    S4["cdn.jsdelivr.net"]
+    S5["Result: 30-Second Browser Timeout, Broken CSS, Script Execution Errors"]
+    S6["BLACKBOX-SENTINEL EMBEDDED CONSOLE (100% Air-Gapped Compliant):"]
+    S7["sentinel:8443"]
+    S8["[ Serves Self-Contained In-Memory Asset Bundle ]"]
+    S9["Embedded Pure CSS (Custom Obsidian/Cyan Theme)"]
+    S10["Embedded Vanilla JavaScript (No External Frameworks)"]
+    S11["Inline SVG Vector Icons &amp; HTML5 Canvas Rendering"]
+    S12["ZERO External Network Calls ($0.00 Egress)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11
+    S11 --&gt; S12</code></pre>
 <hr />
 <h2 id="2-in-memory-asset-compilation-embeddedwebassetshpp">2. In-Memory Asset Compilation (<code>EmbeddedWebAssets.hpp</code>)</h2>
 <p>Static HTML, CSS, JavaScript, and SVG assets are minified, compressed with gzip, and converted into binary C++ byte arrays during compilation using a custom CMake tool (<code>bin2c</code>):</p>
@@ -8233,13 +8240,13 @@ curl<span class="w"> </span>-k<span class="w"> </span>-I<span class="w"> </span>
         
         
           
-          <a href="../../../ccsds-guard/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../../ccsds-guard/" class="md-footer__link md-footer__link--next" aria-label="Next: Repository Manual &amp; Quickstart">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Repository Manual & Quickstart
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1410,7 +1410,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2158,7 +2158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2185,7 +2185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2871,7 +2871,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2990,7 +2990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3082,7 +3082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3174,7 +3174,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3266,7 +3266,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3358,7 +3358,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3450,7 +3450,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3477,7 +3477,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4109,7 +4109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4136,7 +4136,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4876,7 +4876,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4903,7 +4903,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5751,7 +5751,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5778,7 +5778,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6637,7 +6637,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6664,7 +6664,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7296,7 +7296,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7323,7 +7323,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8198,45 +8198,24 @@
 <p>The in-kernel data plane of <code>blackbox-essential</code> is implemented in <code>bpf/xdp_filter.c</code>. It attaches to the network driver ingress hook and evaluates every incoming frame before memory is allocated for socket buffers (<code>sk_buff</code>).</p>
 <hr />
 <h2 id="1-frame-ingress-lifecycle">1. Frame Ingress Lifecycle</h2>
-<div class="highlight"><pre><span></span><code> [ Physical Wire / Fiber Optic Transceiver ]
-                     │
-                     ▼ Direct NIC DMA write to host RAM page
- [ Driver Rx Ring Buffer Descriptor ]
-                     │
-                     ▼ Driver triggers xdp_threat_filter(struct xdp_md *ctx)
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Boundary Initialization: data, data_end pointers         │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 2. Ethernet Parsing: Check protocol (0x0800 IPv4, 0x8100 VLAN)
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 3. IPv4 Bounds &amp; Header Verification (IHL &gt;= 5, Total Length)│
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 4. In-Kernel BPF Map Lookup: bpf_map_lookup_elem(blocked_ip) │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │                              │
-                │ MATCH FOUND                  │ NO MATCH / EXPIRED
-                ▼                              ▼
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ 5. Evaluate Nanosecond TTL  │ │ 7. Increment Clean Telemetry│
- │    now = bpf_ktime_get_ns() │ │    Counter                  │
- └──────────────┬──────────────┘ └─────────────┬───────────────┘
-                │                              │
-        ┌───────┴───────┐                      │
-        │ EXPIRED       │ ACTIVE               │
-        ▼               ▼                      ▼
-  [ XDP_PASS ]    [ XDP_DROP ]           [ XDP_PASS ]
-  (Forward to     (Recycle RX            (Forward to
-   Linux Stack)    Descriptor)            Linux Stack)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Physical Wire / Fiber Optic Transceiver ]"]
+    S2["Direct NIC DMA write to host RAM page"]
+    S3["[ Driver Rx Ring Buffer Descriptor ]"]
+    S4["Driver triggers xdp_threat_filter(struct xdp_md *ctx)"]
+    S5["1. Boundary Initialization: data, data_end pointers"]
+    S6["2. Ethernet Parsing: Check protocol (0x0800 IPv4, 0x8100 VLAN)"]
+    S7["3. IPv4 Bounds &amp; Header Verification (IHL ≥ 5, Total Length)"]
+    S8["4. In-Kernel BPF Map Lookup: bpf_map_lookup_elem(blocked_ip) • MATCH FOUND NO MATCH / EXPIRED"]
+    S9["5. Evaluate Nanosecond TTL / 7. Increment Clean Telemetry • now = bpf_ktime_get_ns() / Counter • EXPIRED ACTIVE • [ XDP_PASS ] [ XDP_DROP..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9</code></pre>
 <hr />
 <h2 id="2-in-kernel-c-implementation-bpfxdp_filterc">2. In-Kernel C Implementation (<code>bpf/xdp_filter.c</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;linux/bpf.h&gt;</span>
@@ -8424,13 +8403,13 @@
         
         
           
-          <a href="../../getting-started/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../getting-started/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

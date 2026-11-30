@@ -10,21 +10,19 @@ The primary bottleneck in the Linux network stack under heavy traffic is the all
 
 In the standard Linux networking architecture, every Ethernet frame that passes the physical network adapter is wrapped inside an `sk_buff` structure:
 
-```text
-Standard Kernel Path:
-[ Ethernet Frame in RAM ]
-           │
-           ▼
-[ kmem_cache_alloc(skbuff_head_cache) ] ──► ~240 bytes of metadata
-           │
-           ▼
-[ kmem_cache_alloc(skbuff_data_cache) ] ──► Dedicated packet memory
-           │
-           ▼
-[ Initialize ~40 struct members ] ────────► Protocol, timestamp, interface, refcount
-           │
-           ▼
-[ Pass to Netfilter / TCP / UDP ]
+```mermaid
+flowchart TD
+    S1["Standard Kernel Path:"]
+    S2["[ Ethernet Frame in RAM ]"]
+    S3["kmem_cache_alloc(skbuff_head_cache)"]
+    S4["kmem_cache_alloc(skbuff_data_cache)"]
+    S5["Initialize ~40 struct members"]
+    S6["[ Pass to Netfilter / TCP / UDP ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ### Consequences Under Denial-of-Service Conditions

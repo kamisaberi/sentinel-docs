@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1302,7 +1302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2104,7 +2104,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8117,16 +8117,28 @@
 <p>Linux Netfilter (<code>iptables</code> and <code>nftables</code>) is the standard firewall framework in Linux. Under volumetric denial-of-service conditions, Netfilter introduces significant CPU load because packets must traverse the kernel's network stack before filtering occurs.</p>
 <hr />
 <h2 id="1-architectural-divergence">1. Architectural Divergence</h2>
-<div class="highlight"><pre><span></span><code>LINUX NETFILTER (iptables / nftables):
- [ NIC DMA Ingress ] ──► [ alloc_skb() ] ──► [ NAPI Poll ] ──► [ ip_rcv() ] ──► [ iptables DROP ]
-                         (Memory Heavy)      (CPU Intensive)   (Cache Miss)    (Late Drop: ~15 µs)
-
---------------------------------------------------------------------------------
-
-BLACKBOX-ESSENTIAL (eBPF / XDP):
- [ NIC DMA Ingress ] ──► [ xdp_filter.o ] ──► [ XDP_DROP (&lt; 0.84 µs) ]
-                         (Zero Allocations)   (Early Wire Drop)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["LINUX NETFILTER (iptables / nftables):"]
+    S2["NIC DMA Ingress"]
+    S3["alloc_skb()"]
+    S4["NAPI Poll"]
+    S5["ip_rcv()"]
+    S6["iptables DROP"]
+    S7["(Memory Heavy) (CPU Intensive) (Cache Miss) (Late Drop: ~15 µs)"]
+    S8["BLACKBOX-ESSENTIAL (eBPF / XDP):"]
+    S9["xdp_filter.o"]
+    S10["XDP_DROP (＜ 0.84 µs)"]
+    S11["(Zero Allocations) (Early Wire Drop)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11</code></pre>
 <hr />
 <h2 id="2-empirical-benchmark-10gbe-wire-speed-flood-1488-mpps">2. Empirical Benchmark: 10GbE Wire-Speed Flood (14.88 Mpps)</h2>
 <p><strong>Workload:</strong> 64-byte UDP packet flood targeting port 80 with <span class="arithmatex">\(10{,}000\)</span> active IP block rules:</p>

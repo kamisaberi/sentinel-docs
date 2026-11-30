@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1302,7 +1302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2094,7 +2094,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2121,7 +2121,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2807,7 +2807,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2926,7 +2926,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3018,7 +3018,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3110,7 +3110,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3202,7 +3202,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3294,7 +3294,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3386,7 +3386,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3413,7 +3413,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4045,7 +4045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4072,7 +4072,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4812,7 +4812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4839,7 +4839,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5687,7 +5687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5714,7 +5714,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6481,7 +6481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6573,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6600,7 +6600,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7232,7 +7232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7259,7 +7259,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8152,19 +8152,10 @@
 <p>Using Linux <code>perf</code> and hardware Performance Monitoring Units (PMU), we profile the instruction and cycle costs of <code>xdp_threat_filter()</code>.</p>
 <hr />
 <h2 id="1-instruction-cycle-breakdown">1. Instruction Cycle Breakdown</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐
- │ 1. Bounds Checks &amp; Pointer Unpacking                         │   18 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 2. Protocol Demux (Ethernet -&gt; IPv4 Check)                   │   12 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 3. In-Kernel BPF Map Lookup (bpf_map_lookup_elem)            │   52 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 4. Ephemeral TTL Check (bpf_ktime_get_ns + Comparison)       │   22 Cycles  │
- ├──────────────────────────────────────────────────────────────┼──────────────┤
- │ 5. Return XDP_DROP &amp; Descriptor Reset                        │   14 Cycles  │
- └──────────────────────────────────────────────────────────────┴──────────────┘
-  TOTAL INSTRUCTION BUDGET PER DROP:                             118 CPU Cycles
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["1. Bounds Checks &amp; Pointer Unpacking 18 Cycles • 2. Protocol Demux (Ethernet -＞ IPv4 Check) 12 Cycles • 3. In-Kernel BPF Map Lookup (bpf_..."]
+    S2["TOTAL INSTRUCTION BUDGET PER DROP: 118 CPU Cycles"]
+    S1 --&gt; S2</code></pre>
 <p>On an Intel Xeon processor running at <span class="arithmatex">\(2.0\,\text{GHz}\)</span>, <span class="arithmatex">\(118\text{ cycles}\)</span> translates to:</p>
 <div class="arithmatex">\[\text{Execution Time} = \frac{118\,\text{cycles}}{2.0 \times 10^9\,\text{cycles/sec}} = 59\,\text{nanoseconds}\]</div>
 <hr />
@@ -8227,7 +8218,7 @@ sudo<span class="w"> </span>perf<span class="w"> </span>stat<span class="w"> </s
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8237,7 +8228,7 @@ sudo<span class="w"> </span>perf<span class="w"> </span>stat<span class="w"> </s
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

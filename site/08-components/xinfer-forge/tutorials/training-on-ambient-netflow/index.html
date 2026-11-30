@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6183,7 +6183,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6275,7 +6275,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6302,7 +6302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6936,7 +6936,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6963,7 +6963,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7585,7 +7585,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -8146,23 +8146,28 @@
 <p>This tutorial demonstrates how to extract continuous 32-dimensional telemetry vectors from raw industrial network traffic (PCAP or NetFlow feeds), train a <code>TabularMAE</code> candidate model, verify safety compliance, and export an updated ONNX model.</p>
 <hr />
 <h2 id="1-pipeline-overview">1. Pipeline Overview</h2>
-<div class="highlight"><pre><span></span><code> [ Industrial Subnet (Modbus / S7 / DNP3) ]
-                     │
-                     ▼ Raw PCAP Capture (tcpdump / mirror port)
- [ traffic.pcap (10,000 Flows) ]
-                     │
-                     ▼ Feature Extraction via Subsystem ModelConfig
- [ ambient_flows.csv (10,000 Rows x 32 Float Columns) ]
-                     │
-                     ▼ forge-cli train
- [ candidate_weights.pt (PyTorch Checkpoint) ]
-                     │
-                     ▼ forge-cli validate-safety
- [ Verified against configs/safety/golden_attacks.yaml ]
-                     │
-                     ▼ forge-cli export-onnx
- [ network_threat_v2.onnx (Opset 17) Ready for Staging ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Industrial Subnet (Modbus / S7 / DNP3) ]"]
+    S2["Raw PCAP Capture (tcpdump / mirror port)"]
+    S3["[ traffic.pcap (10,000 Flows) ]"]
+    S4["Feature Extraction via Subsystem ModelConfig"]
+    S5["[ ambient_flows.csv (10,000 Rows x 32 Float Columns) ]"]
+    S6["forge-cli train"]
+    S7["[ candidate_weights.pt (PyTorch Checkpoint) ]"]
+    S8["forge-cli validate-safety"]
+    S9["[ Verified against configs/safety/golden_attacks.yaml ]"]
+    S10["forge-cli export-onnx"]
+    S11["[ network_threat_v2.onnx (Opset 17) Ready for Staging ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10
+    S10 --&gt; S11</code></pre>
 <hr />
 <h2 id="2-step-1-ingest-and-normalize-raw-flows">2. Step 1: Ingest and Normalize Raw Flows</h2>
 <p>Use the extraction utility in <code>xinfer-forge</code> to convert packet captures into normalized 32-dimensional continuous flow vectors:</p>

@@ -8,10 +8,15 @@ Virtualization and containerization make it easy for adversaries to duplicate ac
 
 ## 1. The Appliance Cloning Threat
 
-```text
- [ Production Appliance A (Valid) ] ──── Clone Image ────► [ Rogue Cloned Appliance B ]
-  IP: 10.240.0.101                                           IP: 10.240.0.199
-  Identical Certs, Disk Secrets, and Model Configurations
+```mermaid
+flowchart TD
+    S1["Production Appliance A (Valid)"]
+    S2["Rogue Cloned Appliance B"]
+    S3["IP: 10.240.0.101 IP: 10.240.0.199"]
+    S4["Identical Certs, Disk Secrets, and Model Configurations"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 If an appliance relies solely on disk-stored certificates, the central orchestrator cannot distinguish Appliance A from Rogue Clone B.
@@ -37,20 +42,18 @@ On VMware and KVM, the engine verifies the hypervisor's runtime UUID against cac
 
 ## 3. Automated Revocation Protocol
 
-```text
- [ Nexus Fleet Hub Detects Clone / Nonce Collision ]
-                         │
-                         ▼ Emits Signed Revocation Command (gRPC 50051)
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox::HardwareIdentity::handle_revocation()             │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-        ┌────────────────┴────────────────┐
-        ▼                                 ▼
- ┌───────────────┐                 ┌───────────────┐
- │ PURGE SECRETS │                 │ KERNEL LOCKOUT│
- └───────────────┘                 └───────────────┘
- Clears in-memory keys;            Commands xdp_filter.o to drop
- zeroizes model weights.           ALL network frames (Fail-Secure).
+```mermaid
+flowchart TD
+    S1["[ Nexus Fleet Hub Detects Clone / Nonce Collision ]"]
+    S2["Emits Signed Revocation Command (gRPC 50051)"]
+    S3["blackbox::HardwareIdentity::handle_revocation()"]
+    S4["PURGE SECRETS / KERNEL LOCKOUT"]
+    S5["Clears in-memory keys; Commands xdp_filter.o to drop"]
+    S6["zeroizes model weights. ALL network frames (Fail-Secure)."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 

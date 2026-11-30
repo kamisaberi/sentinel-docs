@@ -6,29 +6,13 @@
 
 ## 1. Supported Dimension Profiles
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ 32-Dimensional Default NetFlow Vector (Default Autoencoder) │
- │  - Features: Flow duration, bytes/packets in/out, flag      │
- │    counts (SYN, RST, PSH, ACK), min/max/mean packet lengths,│
- │    TCP window statistics, and protocol encodings.           │
- └─────────────────────────────────────────────────────────────┘
-                               ▲
-                               │
- ┌─────────────────────────────┴───────────────────────────────┐
- │ 42-Dimensional Extended Cyber-Physical SCADA Profile        │
- │  - Features: The standard 32 NetFlow features PLUS 10 Modbus│
- │    and DNP3 application layer metrics (Function Code, Coil  │
- │    Quantity, Register Write Spikes, APDU Entropy).          │
- └─────────────────────────────┬───────────────────────────────┘
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 80-Dimensional Academic Benchmark Profile (CIC-IDS-2017)     │
- │  - Features: Comprehensive statistical telemetry including  │
- │    bidirectional inter-arrival time standard deviations,    │
- │    sub-flow forward/backward metrics, and active/idle means.│
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["32-Dimensional Default NetFlow Vector (Default Autoencoder) • Features: Flow duration, bytes/packets in/out, flag • counts (SYN, RST, PSH..."]
+    S2["42-Dimensional Extended Cyber-Physical SCADA Profile • Features: The standard 32 NetFlow features PLUS 10 Modbus • and DNP3 application l..."]
+    S3["80-Dimensional Academic Benchmark Profile (CIC-IDS-2017) • Features: Comprehensive statistical telemetry including • bidirectional inter-..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

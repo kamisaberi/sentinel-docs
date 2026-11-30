@@ -6,28 +6,17 @@ The EtherNet/IP dissector inspects Rockwell Automation (Allen-Bradley) control n
 
 ## 1. Common Industrial Protocol (CIP) Inspection
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ EtherNet/IP Encapsulation Header (24 Bytes)                 │
- │  [ Command: 2B ] [ Length: 2B ] [ Session Handle: 4B ]      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Command: SendRRData / SendUnitData
- ┌─────────────────────────────────────────────────────────────┐
- │ Common Industrial Protocol (CIP) Packet                     │
- │  [ Service: 1B ] [ Path Size: 1B ] [ Request Path: N Bytes ]│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Service 0x4C │        │ Service 0x4E │        │ Service 0x0E │
- │ Read Tag     │        │ Write Tag    │        │ Get Attribute│
- │ (Authorized) │        │ (Inspected)  │        │ (Telemetry)  │
- └──────────────┘        └──────┬───────┘        └──────────────┘
-                                │ Tag: "ESTOP_BYPASS" == 1
-                                ▼
-         [ Safety Invariant Breach -> Trigger eBPF Drop ]
+```mermaid
+flowchart TD
+    S1["EtherNet/IP Encapsulation Header (24 Bytes) • [ Command: 2B ] [ Length: 2B ] [ Session Handle: 4B ] • Command: SendRRData / SendUnitData"]
+    S2["Common Industrial Protocol (CIP) Packet • [ Service: 1B ] [ Path Size: 1B ] [ Request Path: N Bytes ]"]
+    S3["Service 0x4C / Service 0x4E / Service 0x0E • Read Tag / Write Tag / Get Attribute • (Authorized) / (Inspected) / (Telemetry)"]
+    S4["Safety Invariant Breach -＞ Trigger eBPF Drop"]
+    S5["Tag: 'ESTOP_BYPASS' == 1"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

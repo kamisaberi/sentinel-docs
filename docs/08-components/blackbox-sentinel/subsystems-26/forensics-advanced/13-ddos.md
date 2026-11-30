@@ -6,26 +6,15 @@
 
 ## 1. In-Kernel eBPF SYN Cookie Generation
 
-```text
- [ Inbound TCP SYN Packet Flood (14.88 Mpps) ]
-                     │
-                     ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ xdp_filter.o (Subsystem 13 Hook)                            │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Evaluates SynFlood Threshold
- ┌─────────────────────────────────────────────────────────────┐
- │ bpf_tcp_gen_syncookie(ctx, ...)                             │
- │   - Generates 32-bit Cryptographic ISN using SHA-256        │
- │   - ISN encodes MSS, timestamp, and client secret           │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Reflects SYN-ACK directly out the same interface
- ┌─────────────────────────────────────────────────────────────┐
- │ Action: XDP_TX (Bypasses Host Linux Network Stack Entirely) │
- │  - Zero socket memory allocated in kernel RAM               │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Inbound TCP SYN Packet Flood (14.88 Mpps) ]"]
+    S2["xdp_filter.o (Subsystem 13 Hook) • Evaluates SynFlood Threshold"]
+    S3["bpf_tcp_gen_syncookie(ctx, ...) • Generates 32-bit Cryptographic ISN using SHA-256 • ISN encodes MSS, timestamp, and client secret • Refl..."]
+    S4["Action: XDP_TX (Bypasses Host Linux Network Stack Entirely) • Zero socket memory allocated in kernel RAM"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

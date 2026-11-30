@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1140,7 +1140,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2050,7 +2050,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2763,7 +2763,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2882,7 +2882,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2974,7 +2974,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3066,7 +3066,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3158,7 +3158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3250,7 +3250,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3342,7 +3342,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4001,7 +4001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4768,7 +4768,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5643,7 +5643,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6437,7 +6437,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6529,7 +6529,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8145,16 +8145,11 @@ sudo<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </s
 <hr />
 <h2 id="3-empirical-saturation-profile">3. Empirical Saturation Profile</h2>
 <p>Under a sustained <span class="arithmatex">\(14.88\text{ Mpps}\)</span> packet flood (64-byte frame UDP storm):</p>
-<div class="highlight"><pre><span></span><code>THROUGHPUT SATURATION PROFILE (10GbE Wire Speed):
-
-Packets/Sec (Mpps)
-  14.88 Mpps ──┐
-               │  Active Mitigation Engaged
-               │  ┌─────────────────────────────────────────────────────────────┐
-               │  │ Sustained Wire-Speed Drop in Kernel Driver (&lt; 0.84 µs)      │
-               │  │ Zero Dropped Descriptors; Host CPU Utilization &lt; 8%         │
-   0.00 Mpps ──┴──┴─────────────────────────────────────────────────────────────┴────► Time
-</code></pre></div>
+<pre class="mermaid"><code>flowchart LR
+    FLOOD["10GbE Wire-Speed Flood&lt;br/&gt;(14.88 Mpps • 64-Byte UDP Storm)"] --&gt; NIC["NIC Hardware Descriptor Ring&lt;br/&gt;(ixgbe / ice / mlx5_core)"]
+    NIC --&gt;|"XDP_ZEROCOPY"| XDP["In-Kernel eBPF/XDP Driver Hook&lt;br/&gt;(Sustained Drop ＜ 0.84 µs)"]
+    XDP --&gt;|"Hostile Frames Dropped (0 sk_buff Alloc)"| DROP["Wire-Speed Mitigation Engaged&lt;br/&gt;(0 Dropped Descriptors • CPU ＜ 8%)"]
+    XDP --&gt;|"Verified Clean Frames"| UMEM["AF_XDP Zero-Copy UMEM Ring"]</code></pre>
 <ul>
 <li><strong>CPU Core Usage:</strong> <span class="arithmatex">\(&lt; 8\%\)</span> on a single isolated Intel Xeon core running the XDP driver loop.</li>
 <li><strong>Kernel Memory Impact:</strong> <span class="arithmatex">\(0\)</span> socket buffer allocation faults.</li>
@@ -8198,7 +8193,7 @@ Packets/Sec (Mpps)
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8208,7 +8203,7 @@ Packets/Sec (Mpps)
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

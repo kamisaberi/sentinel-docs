@@ -6,25 +6,15 @@ This test validates that when a candidate model breaches line-rate SLAs during t
 
 ## 1. Rollback Execution Sequence
 
-```text
- [ Latency Injection Active on sentinel-node-01 (> 1000 µs) ]
-                            │
-                            ▼ Heartbeat Telemetry (current_drop_latency_us: 1420)
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-nexus: RollbackGuard.cpp                           │
- │  - Traps 3rd consecutive SLA violation                      │
- │  - Transitions state: CANARY_5_PCT -> ROLLED_BACK           │
- └──────────────────────────┬──────────────────────────────────┘
-                            │
-                            ▼ Broadcasts Rollback Command (< 50ms Bus)
- ┌─────────────────────────────────────────────────────────────┐
- │ sentinel-node-01 In-Memory Hot Reload                       │
- │  - Discards candidate v2 model                              │
- │  - Executes atomic pointer swap to network_threat_v1.onnx   │
- └──────────────────────────┬──────────────────────────────────┘
-                            │
-                            ▼ Latency Restored
- [ Normal In-Kernel Mitigation Resumed: 0.81 µs ]
+```mermaid
+flowchart TD
+    S1["[ Latency Injection Active on sentinel-node-01 (＞ 1000 µs) ]"]
+    S2["Heartbeat Telemetry (current_drop_latency_us: 1420)"]
+    S3["sentinel-nexus: RollbackGuard.cpp • Traps 3rd consecutive SLA violation • Transitions state: CANARY_5_PCT -＞ ROLLED_BACK • Broadcasts Rol..."]
+    S4["sentinel-node-01 In-Memory Hot Reload • Discards candidate v2 model • Executes atomic pointer swap to network_threat_v1.onnx • Latency Re..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3749,7 +3749,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3776,7 +3776,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4290,7 +4290,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4865,7 +4865,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4892,7 +4892,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5740,7 +5740,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5767,7 +5767,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6534,7 +6534,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6626,7 +6626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6653,7 +6653,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7285,7 +7285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7312,7 +7312,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8181,24 +8181,14 @@ size 14820352
 <p><code>tools/download_real_pcaps.py</code> automates resolving, verifying, and downloading the binary files.</p>
 <hr />
 <h2 id="1-lfs-batch-api-resolution-sequence">1. LFS Batch API Resolution Sequence</h2>
-<div class="highlight"><pre><span></span><code> [ Discovers 130-Byte Git LFS Pointer File ]
-                      │
-                      ▼ Queries GitHub LFS Batch API
- ┌─────────────────────────────────────────────────────────────┐
- │ POST /repo.git/info/lfs/objects/batch                       │
- │ Payload: { "operation": "download", "objects": [{ "oid" }] }│
- └────────────────────┬────────────────────────────────────────┘
-                      │
-                      ▼ Resolves Pre-Signed AWS S3 Binary URL
- ┌─────────────────────────────────────────────────────────────┐
- │ Direct Binary Download via HTTPS Streaming                  │
- │  - Validates Magic Bytes: 0xa1b2c3d4                        │
- │  - Verifies Full SHA-256 Digest against pointer OID         │
- └────────────────────┬────────────────────────────────────────┘
-                      │
-                      ▼
- [ Overwrites pointer file with genuine binary PCAP payload ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Discovers 130-Byte Git LFS Pointer File ]"]
+    S2["Queries GitHub LFS Batch API"]
+    S3["POST /repo.git/info/lfs/objects/batch • Payload: { 'operation': 'download', 'objects': [{ 'oid' }] } • Resolves Pre-Signed AWS S3 Binary URL"]
+    S4["Direct Binary Download via HTTPS Streaming • Validates Magic Bytes: 0xa1b2c3d4 • Verifies Full SHA-256 Digest against pointer OID • [ Ove..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-ingestion-script-usage">2. Ingestion Script Usage</h2>
 <p>Execute the automated downloader:</p>
@@ -8244,7 +8234,7 @@ size 14820352
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Executive Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8254,7 +8244,7 @@ size 14820352
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
           </a>

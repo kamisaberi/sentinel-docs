@@ -6,16 +6,13 @@ Channel 7 is the primary data feeder for the active learning closed-loop flywhee
 
 ## 1. Uncertainty Feed Mechanics
 
-```text
- Ingress Flow Generation (Channel 7)
-              │
-              ▼ Generates 32-dim Flow Vectors
- ┌─────────────────────────────────────────────────────────────┐
- │ Probability Distribution:                                   │
- │  • 80% Unambiguous Benign (f(x) < 0.15)                     │
- │  • 15% High-Uncertainty Boundary Flows (0.40 <= f(x) <= 0.60│ ──► CURATOR QUEUE
- │  •  5% Unambiguous Exploits (f(x) > 0.85)                   │ ──► IN-KERNEL DROP
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Ingress Flow Generation (Channel 7)"]
+    S2["Generates 32-dim Flow Vectors"]
+    S3["Probability Distribution: • • 80% Unambiguous Benign (f(x) ＜ 0.15) • • 15% High-Uncertainty Boundary Flows (0.40 ≤ f(x) ≤ 0.60 CURATOR QU..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

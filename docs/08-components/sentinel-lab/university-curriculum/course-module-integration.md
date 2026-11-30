@@ -6,24 +6,11 @@
 
 ## 1. 3-Week Laboratory Syllabus Overview
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ WEEK 1: In-Kernel Packet Processing with eBPF/XDP           │
- │  - Lab Exercise: Writing, compiling, and loading xdp_drop   │
- │  - Learning Goal: Understand driver NAPI hooks and zero-SKB │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
- ┌──────────────────────────────┴──────────────────────────────┐
- │ WEEK 2: The SLAB Universal Binary Protocol & Raw Sockets    │
- │  - Lab Exercise: Serializing datasets; injecting at 60k EPS │
- │  - Learning Goal: Hardware-in-the-loop socket programming   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
- ┌─────────────────────────────────────────────────────────────┐
- │ WEEK 3: Heterogeneous Silicon Profiling & Latency Physics   │
- │  - Lab Exercise: Profiling Intel NPU vs CPU via TSC cycles  │
- │  - Learning Goal: Microsecond hardware timer instrumentation│
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["WEEK 1: In-Kernel Packet Processing with eBPF/XDP • Lab Exercise: Writing, compiling, and loading xdp_drop • Learning Goal: Understand dr..."]
+    S2["WEEK 3: Heterogeneous Silicon Profiling & Latency Physics • Lab Exercise: Profiling Intel NPU vs CPU via TSC cycles • Learning Goal: Micr..."]
+    S1 --> S2
 ```
 
 ---

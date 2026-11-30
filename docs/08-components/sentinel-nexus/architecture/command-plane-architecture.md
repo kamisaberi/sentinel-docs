@@ -8,27 +8,15 @@
 
 The daemon isolates distinct network interfaces and background workers into dedicated execution domains:
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                      sentinel-nexus Master Process                          │
- └──────────────────────────────────────┬──────────────────────────────────────┘
-                                        │
-        ┌───────────────────────────────┼───────────────────────────────┐
-        ▼                               ▼                               ▼
- ┌──────────────────────────┐    ┌──────────────────────────┐    ┌──────────────────────────┐
- │ gRPC Fleet Thread Pool   │    │ REST & Management Pool   │    │ Background Workers       │
- │ (Port 50051 - HTTP/2)    │    │ (Ports 9443 & 9444)      │    │                          │
- │ • CompletionQueue Workers│    │ • HTTPS Epoll Handlers   │    │ • DatasetCurator Thread  │
- │ • Bidirectional Streams  │    │ • SSE 100Hz Broadcaster  │    │ • RollbackGuard Watchdog │
- │ • Heartbeat Dequeue      │    │ • Static Asset Router    │    │ • StateDatabase Flusher  │
- └──────────────────────────┘    └──────────────────────────┘    └──────────────────────────┘
-        │                               │                               │
-        └───────────────────────────────┼───────────────────────────────┘
-                                        │ Lock-Free / Read-Heavy Synchronization
-                                        ▼
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │           In-Memory State Engine (NodeRegistry & Collective Bus)            │
- └─────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["sentinel-nexus Master Process"]
+    S2["gRPC Fleet Thread Pool / REST & Management Pool / Background Workers • (Port 50051 - HTTP/2) / (Ports 9443 & 9444) • • CompletionQueue Wo..."]
+    S3["Lock-Free / Read-Heavy Synchronization"]
+    S4["In-Memory State Engine (NodeRegistry & Collective Bus)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

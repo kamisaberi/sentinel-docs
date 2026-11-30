@@ -14,24 +14,15 @@ size 14820352
 
 ## 1. LFS Batch API Resolution Sequence
 
-```text
- [ Discovers 130-Byte Git LFS Pointer File ]
-                      │
-                      ▼ Queries GitHub LFS Batch API
- ┌─────────────────────────────────────────────────────────────┐
- │ POST /repo.git/info/lfs/objects/batch                       │
- │ Payload: { "operation": "download", "objects": [{ "oid" }] }│
- └────────────────────┬────────────────────────────────────────┘
-                      │
-                      ▼ Resolves Pre-Signed AWS S3 Binary URL
- ┌─────────────────────────────────────────────────────────────┐
- │ Direct Binary Download via HTTPS Streaming                  │
- │  - Validates Magic Bytes: 0xa1b2c3d4                        │
- │  - Verifies Full SHA-256 Digest against pointer OID         │
- └────────────────────┬────────────────────────────────────────┘
-                      │
-                      ▼
- [ Overwrites pointer file with genuine binary PCAP payload ]
+```mermaid
+flowchart TD
+    S1["[ Discovers 130-Byte Git LFS Pointer File ]"]
+    S2["Queries GitHub LFS Batch API"]
+    S3["POST /repo.git/info/lfs/objects/batch • Payload: { 'operation': 'download', 'objects': [{ 'oid' }] } • Resolves Pre-Signed AWS S3 Binary URL"]
+    S4["Direct Binary Download via HTTPS Streaming • Validates Magic Bytes: 0xa1b2c3d4 • Verifies Full SHA-256 Digest against pointer OID • [ Ove..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

@@ -28,19 +28,13 @@ The 32-dimensional continuous feature vectors consumed by `TabularMAE` contain *
 
 ## 2. Absolute $0.00 Cloud Egress Guarantee
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Protected On-Premises Network Enclave                       │
- │                                                             │
- │  [ Edge Appliance ] ──► [ Local Hub ] ──► [ xinfer-forge ]  │
- │                                                     │       │
- │                                                     ▼       │
- │                            [ On-Premises Training Loop ]    │
- └─────────────────────────────────────────────────────────────┘
-                                ║
-                                ╫ ZERO CLOUD EGRESS ($0.00)
-                                ║
-                       [ PUBLIC INTERNET ]
+```mermaid
+flowchart TD
+    S1["Protected On-Premises Network Enclave • [ Edge Appliance ] [ Local Hub ] [ xinfer-forge ] • [ On-Premises Training Loop ]"]
+    S2["╫ ZERO CLOUD EGRESS ($0.00)"]
+    S3["[ PUBLIC INTERNET ]"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 * **Zero Cloud Data Egress:** Training, validation, compilation, and canary deployment execute 100% on-premises.

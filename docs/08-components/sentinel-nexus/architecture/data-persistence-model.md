@@ -11,11 +11,11 @@ To prevent file corruption during sudden power outages:
 2. The file is flushed to physical storage using `fsync()`.
 3. An atomic POSIX `rename()` replaces the active database (`data/nexus_state.json`).
 
-```text
- [ State Change Event ] ──► Write to nexus_state.json.tmp ──► fsync() ──► rename()
-                                                                               │
-                                                                               ▼
-                                                             [ Active nexus_state.json ]
+```mermaid
+flowchart TD
+    S1["State Change Event"]
+    S2["[ Active nexus_state.json ]"]
+    S1 --> S2
 ```
 
 ---

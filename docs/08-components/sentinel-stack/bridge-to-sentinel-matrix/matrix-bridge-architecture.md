@@ -6,30 +6,13 @@
 
 ## 1. Handover Pipeline Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ BARE-METAL HOST BUILD (sentinel-stack Topological DAG)      │
- │  - Compiles Tiers 1-6 natively using Clang-16 (AVX2/AVX-512)│
- │  - Installs binaries to /usr/local/bin/ and /usr/local/lib/ │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Post-Build Handover Trigger (Phase 3)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ AUTOMATED MATRIX BRIDGE (scripts/bridge_to_matrix.sh)        │
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Binary Harvester  : Copies sentinel, nexus, nexus-ctl    │
- │                        to sentinel-matrix/shared/bin/       │
- │ 2. Dynamic Extractor : Resolves ldd dependencies (libabsl,  │
- │                        libre2, libgrpc) to shared/lib/      │
- │ 3. Assets Sync       : Syncs .proto and web SPA assets      │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Ready for Launch
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ CYBER-RANGE DIGITAL TWIN MESH (sentinel-matrix)             │
- │  - Direct Mount: ./shared/lib -> /usr/local/lib/matrix-deps │
- │  - Immediate Execution: make up -> make tui (Zero Build Lag)│
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["BARE-METAL HOST BUILD (sentinel-stack Topological DAG) • Compiles Tiers 1-6 natively using Clang-16 (AVX2/AVX-512) • Installs binaries to..."]
+    S2["AUTOMATED MATRIX BRIDGE (scripts/bridge_to_matrix.sh) • 1. Binary Harvester : Copies sentinel, nexus, nexus-ctl • to sentinel-matrix/shar..."]
+    S3["CYBER-RANGE DIGITAL TWIN MESH (sentinel-matrix) • Direct Mount: ./shared/lib -＞ /usr/local/lib/matrix-deps • Immediate Execution: make up..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

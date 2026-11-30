@@ -6,32 +6,15 @@
 
 ## 1. High-Level Subsystem Layout
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                      ApplianceCore Orchestrator                             │
- │   - Signal Handlers (SIGINT/SIGTERM 0ms Disconnect)                         │
- │   - ConfigManager (/etc/sentinel/sentinel.yaml Parser)                      │
- │   - LicenseManager (TPM 2.0 PCR-Sealed Entitlements)                        │
- └──────────────────────────────────────┬──────────────────────────────────────┘
-                                        │
-        ┌───────────────────────────────┼───────────────────────────────┐
-        ▼                               ▼                               ▼
- ┌──────────────────────────┐    ┌──────────────────────────┐    ┌──────────────────────────┐
- │ Enterprise IT & Web Sec  │    │ Host, Workload & Binary  │    │ Cyber-Physical OT & Foren│
- │ • 01 SIEM Core           │    │ • 06 EDR Process Tree    │    │ • 17 IoT (DICOM/HL7)     │
- │ • 02 UEBA Analytics      │    │ • 07 EPP/NGAV Entropy    │    │ • 18 CPS SCADA Validator │
- │ • 03 NDR TLS Fingerprint │    │ • 09 CWPP Syscall BPF    │    │ • 21 Side-Channel Power  │
- │ • 04 IDS/IPS Engine      │    │ • 16 CDR Macro Stripper  │    │ • 22 DFIR PCAP Carver    │
- │ • 05 WAF / 10 BAD / 11 RASP│  │ • 20 FSE Firmware Check  │    │ • 26 DDP Deception Decoys│
- └──────────────────────────┘    └──────────────────────────┘    └──────────────────────────┘
-        │                               │                               │
-        └───────────────────────────────┼───────────────────────────────┘
-                                        │ Non-blocking In-Memory Event Bus
-                                        ▼
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                     Foundational Shared Runtimes                            │
- │  [Tier 2 libblackbox.so: eBPF/XDP Drop]  [Tier 1 libxinfer.so: Zero-Copy AI]│
- └─────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["ApplianceCore Orchestrator • Signal Handlers (SIGINT/SIGTERM 0ms Disconnect) • ConfigManager (/etc/sentinel/sentinel.yaml Parser) • Licen..."]
+    S2["Enterprise IT & Web Sec / Host, Workload & Binary / Cyber-Physical OT & Foren • • 01 SIEM Core / • 06 EDR Process Tree / • 17 IoT (DICOM/..."]
+    S3["Non-blocking In-Memory Event Bus"]
+    S4["Foundational Shared Runtimes • [Tier 2 libblackbox.so: eBPF/XDP Drop] [Tier 1 libxinfer.so: Zero-Copy AI]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

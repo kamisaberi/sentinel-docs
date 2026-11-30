@@ -6,22 +6,13 @@ The fleet topology is rendered on an HTML5 Canvas using a **multi-ring radial la
 
 ## 1. Multi-Ring Radial Geometry
 
-```text
-                            RING 3: Sensors & Field PLCs (Outer Perimeter)
-                                    • • • • • • • • • •
-                                 •                       •
-                         RING 2: Blackbox-Sentinel Appliances
-                                 ┌───────────────┐
-                              •  │  Appliance 1  │  •
-                                 └───────┬───────┘
-                                         │
-                             RING 1:  [NEXUS] (Central Hub)
-                                         │
-                                 ┌───────┴───────┐
-                              •  │  Appliance 2  │  •
-                                 └───────────────┘
-                                 •                       •
-                                    • • • • • • • • • •
+```mermaid
+flowchart TD
+    S1["RING 3: Sensors & Field PLCs (Outer Perimeter)"]
+    S2["RING 2: Blackbox-Sentinel Appliances"]
+    S3["Appliance 1 • • RING 1: [NEXUS] (Central Hub) • • Appliance 2"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 * **Center Node (Ring 0):** `sentinel-nexus` Central Hub.

@@ -21,23 +21,11 @@ Deploying an active security daemon on an industrial network creates an operatio
 
 ## 2. The Solution: Dual-Mode Port Arbitration
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                       PHYSICAL INTERFACE: eth0                              │
- │            Primary IP: 10.240.0.100 (Host & Legitimate Services)            │
- └──────────────────────┬──────────────────────────────┬───────────────────────┘
-                        │                              │
-         MODE 1: PASSIVE SNIFFING                      │ MODE 2: DECEPTION VIPs
-         Promiscuous AF_XDP / Raw Sockets              │ Secondary Virtual IP:
-         (Zero Socket Binding)                         │ eth0:1 = 10.240.0.199
-                        │                              │
-                        ▼                              ▼
-         ┌─────────────────────────────┐        ┌─────────────────────────────┐
-         │ Passive Inspection Engine   │        │ 26_ddp (Decoy Honey-PLC)    │
-         │ - Sniffs traffic invisibly  │        │ - Explicitly binds to       │
-         │ - Zero port collisions      │        │   10.240.0.199:502 via      │
-         │ - Subsystems 01-25 Active   │        │   SO_BINDTODEVICE           │
-         └─────────────────────────────┘        └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["PHYSICAL INTERFACE: eth0 • Primary IP: 10.240.0.100 (Host & Legitimate Services) • MODE 1: PASSIVE SNIFFING MODE 2: DECEPTION VIPs • Prom..."]
+    S2["Passive Inspection Engine / 26_ddp (Decoy Honey-PLC) • Sniffs traffic invisibly / Explicitly binds to • Zero port collisions / 10.240.0.1..."]
+    S1 --> S2
 ```
 
 ---

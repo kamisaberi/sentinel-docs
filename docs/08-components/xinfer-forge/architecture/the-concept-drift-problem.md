@@ -12,19 +12,11 @@ In real-world networks, the joint probability distribution $P_t(X, Y)$ changes o
 
 $$P_t(X, Y) \ne P_{t + \Delta t}(X, Y)$$
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Covariate Shift: P_t(X) ≠ P_{t+Δt}(X), while P(Y|X) is Fixed│
- │  - Cause: A new PLC engineering tool increases packet rate.│
- │  - Consequence: Static models misclassify new normal flows  │
- │    as anomalies, causing massive false-positive alert storms│
- └─────────────────────────────────────────────────────────────┘
- ┌─────────────────────────────────────────────────────────────┐
- │ Concept Shift: P_t(Y|X) ≠ P_{t+Δt}(Y|X)                     │
- │  - Cause: A protocol once considered normal becomes an      │
- │    exploited attack vector (e.g., Log4j / zero-days).       │
- │  - Consequence: Static models fail to identify new threats. │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Covariate Shift: P_t(X) ≠ P_{t+Δt}(X), while P(Y•X) is Fixed • Cause: A new PLC engineering tool increases packet rate. • Consequence: St..."]
+    S2["Concept Shift: P_t(Y•X) ≠ P_{t+Δt}(Y•X) • Cause: A protocol once considered normal becomes an • exploited attack vector (e.g., Log4j / ze..."]
+    S1 --> S2
 ```
 
 ---
@@ -33,17 +25,21 @@ $$P_t(X, Y) \ne P_{t + \Delta t}(X, Y)$$
 
 Over a 12-month evaluation across water treatment and electrical distribution networks, static detection models trained on frozen baselines exhibit steady accuracy decay:
 
-```text
-STATIC MODEL ACCURACY DECAY (Without Continual Learning):
-
-Accuracy (%)
- 100% ──┐
-        │  Day 0: 98.4% (Initial Deployment)
-  80% ──┼─────────────────────── Day 90: 84.1%
-        │                                ┌────────────────────── Day 180: 71.2%
-  60% ──┼────────────────────────────────┼─────────────────────────────────────── Day 360: 64.2%
-        │                                │                                        (Complete Model Decay)
-   0% ──┴──────────┴─────────────────────┴──────────────────────┴──────────────────────┴────► Time
+```mermaid
+flowchart TD
+    S1["STATIC MODEL ACCURACY DECAY (Without Continual Learning):"]
+    S2["Accuracy (%)"]
+    S3["100%"]
+    S4["80% Day 90: 84.1%"]
+    S5["60% Day 360: 64.2%"]
+    S6["0% Time"]
+    S7["Day 0: 98.4% (Initial Deployment) • Day 180: 71.2% • (Complete Model Decay)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
 ```
 
 By continually ingesting ambient flow batches, `xinfer-forge` updates the internal representation manifold to maintain sustained detection accuracy ($> 98.0\%$).

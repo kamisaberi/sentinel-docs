@@ -8,24 +8,13 @@ In sovereign defense networks, energy grids, and air-gapped industrial control s
 
 ## 1. Architectural Safeguards in Offline Mode
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │                  Application Execution Path                 │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ ModelHub::resolve()
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ xinfer::ModelHub (offline_mode = true)                      │
- │   - Bypasses outbound sockets and network thread pools      │
- │   - Searches local pre-seeded model stores only             │
- │   - If model missing: Throws immediately (Deterministic)    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Resolves via read-only local store
- ┌─────────────────────────────────────────────────────────────┐
- │ Pre-Seeded Local Storage: /opt/sentinel/models/             │
- │   (Immutable squashfs, read-only mount, or USB Token)       │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Application Execution Path • ModelHub::resolve()"]
+    S2["xinfer::ModelHub (offline_mode = true) • Bypasses outbound sockets and network thread pools • Searches local pre-seeded model stores only..."]
+    S3["Pre-Seeded Local Storage: /opt/sentinel/models/ • (Immutable squashfs, read-only mount, or USB Token)"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

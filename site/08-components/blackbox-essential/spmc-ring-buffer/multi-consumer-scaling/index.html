@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1626,7 +1626,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2104,7 +2104,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8118,17 +8118,10 @@
 <p>Consumers arbitrate slot access using an atomic Compare-And-Swap (CAS) loop on <code>read_index_</code>.</p>
 <hr />
 <h2 id="1-consumer-cas-arbitration-loop">1. Consumer CAS Arbitration Loop</h2>
-<div class="highlight"><pre><span></span><code> Consumer Thread A                                Consumer Thread B
- ┌───────────────────────────────────────┐        ┌───────────────────────────────────────┐
- │ 1. Read current head:                 │        │ 1. Read current head:                 │
- │    head = read_index_.load(relaxed)   │        │    head = read_index_.load(relaxed)   │
- │ 2. Check if data available (head &lt; w) │        │ 2. Check if data available (head &lt; w) │
- │ 3. Attempt CAS:                       │        │ 3. Attempt CAS:                       │
- │    CAS(read_index_, head, head + 1)   │        │    CAS(read_index_, head, head + 1)   │
- └──────────────────┬────────────────────┘        └──────────────────┬────────────────────┘
-                    │                                                │
-         SUCCESS ───┴───► [ Claims Slot N ]               FAILS ─────┴──► [ Retries Loop ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Consumer Thread A Consumer Thread B"]
+    S2["1. Read current head: / 1. Read current head: • head = read_index_.load(relaxed) / head = read_index_.load(relaxed) • 2. Check if data av..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-implementation-try_dequeue">2. Implementation: <code>try_dequeue()</code></h2>
 <div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="nf">EventRingBuffer::try_dequeue</span><span class="p">(</span><span class="n">FlowEvent</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out_event</span><span class="p">)</span><span class="w"> </span><span class="k">noexcept</span><span class="w"> </span><span class="p">{</span>

@@ -6,28 +6,13 @@
 
 ## 1. Sovereign On-Premises Topology
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ AIR-GAPPED INDUSTRIAL FACILITY                              │
- │                                                             │
- │  ┌───────────────────────┐        ┌───────────────────────┐ │
- │  │ blackbox-sentinel (1) │        │ blackbox-sentinel (N) │ │
- │  └───────────┬───────────┘        └───────────┬───────────┘ │
- │              │ Internal Network (10.240.0.0/24)│            │
- │              └────────────────┬───────────────┘             │
- │                               ▼                             │
- │               ┌───────────────────────────────┐             │
- │               │ sentinel-nexus Fleet Hub      │             │
- │               │ • Port 50051: Fleet gRPC      │             │
- │               │ • Port 9443: Web Console      │             │
- │               │ • Port 9444: Real-Time SSE    │             │
- │               │ • 100% On-Premises Execution  │             │
- │               └───────────────────────────────┘             │
- └─────────────────────────────────────────────────────────────┘
-                                 ║
-                                 ╫ PHYSICAL AIR-GAP (NO INTERNET ROUTE)
-                                 ║
-                         [ PUBLIC CLOUD ]
+```mermaid
+flowchart TD
+    S1["AIR-GAPPED INDUSTRIAL FACILITY • blackbox-sentinel (1) / blackbox-sentinel (N) • Internal Network (10.240.0.0/24) • sentinel-nexus Fleet ..."]
+    S2["╫ PHYSICAL AIR-GAP (NO INTERNET ROUTE)"]
+    S3["[ PUBLIC CLOUD ]"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

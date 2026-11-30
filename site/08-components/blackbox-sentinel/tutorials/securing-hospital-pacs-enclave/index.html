@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2393,7 +2393,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2780,7 +2780,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2899,7 +2899,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2991,7 +2991,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3083,7 +3083,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3175,7 +3175,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3267,7 +3267,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3359,7 +3359,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3386,7 +3386,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4018,7 +4018,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4045,7 +4045,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4785,7 +4785,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4812,7 +4812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5660,7 +5660,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5687,7 +5687,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6454,7 +6454,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6546,7 +6546,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6573,7 +6573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7205,7 +7205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7232,7 +7232,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8125,24 +8125,12 @@
 <p>This tutorial walks through deploying <code>blackbox-sentinel</code> to protect a hospital radiology enclave from unauthorized DICOM <strong>C-MOVE mass exfiltration</strong> and ransomware payload injection.</p>
 <hr />
 <h2 id="1-network-placement">1. Network Placement</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ Hospital Core Switch (VLAN 40: Radiology Imaging Network)   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Blackbox-Sentinel Inline Appliance (eth0)                   │
- │  - Subsystem 17 (17_iot_sec) Active                         │
- │  - Validates Calling AE Titles &amp; Query Velocities           │
- └──────────────┬──────────────────────────────┬───────────────┘
-                │                              │
-                ▼ Permitted Transfers          ▼ Unauthorized Siphoning
- ┌─────────────────────────────┐ ┌─────────────────────────────┐
- │ Authorized GE CT Scanner    │ │ Rogue Laptop / Exfiltration │
- │ AET: "CT_SCANNER_01"        │ │ AET: "ROGUE_CLIENT"         │
- │ (C-STORE Allowed)           │ │ (DROPPED AT WIRE SPEED)     │
- └─────────────────────────────┘ └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Hospital Core Switch (VLAN 40: Radiology Imaging Network)"]
+    S2["Blackbox-Sentinel Inline Appliance (eth0) • Subsystem 17 (17_iot_sec) Active • Validates Calling AE Titles &amp; Query Velocities • Permitted..."]
+    S3["Authorized GE CT Scanner / Rogue Laptop / Exfiltration • AET: 'CT_SCANNER_01' / AET: 'ROGUE_CLIENT' • (C-STORE Allowed) / (DROPPED AT WIR..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-configuring-dicom-protection-rules">2. Configuring DICOM Protection Rules</h2>
 <p>Configure Subsystem <code>17_iot_sec</code> in <code>/etc/sentinel/sentinel.yaml</code>:</p>
@@ -8230,13 +8218,13 @@ movescu<span class="w"> </span>-v<span class="w"> </span>-aet<span class="w"> </
         
         
           
-          <a href="../../web-command-center/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../web-command-center/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

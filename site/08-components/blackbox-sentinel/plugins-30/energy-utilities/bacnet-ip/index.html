@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2231,7 +2231,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,36 +8424,18 @@
 <p>The BACnet/IP dissector monitors building management systems (BMS), commercial HVAC controllers, fire alarms, and physical access entry points operating over UDP port <strong>47808 (<code>0xBAC0</code>)</strong>. It decodes BACnet Virtual Link Control (BVLC) and APDU layers to detect environmental sabotage and unauthorized access control overrides.</p>
 <hr />
 <h2 id="1-packet-topology-dissection">1. Packet Topology &amp; Dissection</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ BVLL Header (BACnet Virtual Link Layer - 4 Bytes)           │
- │  [ Type: 0x81 ] [ Function: 1B ] [ BVLC Length: 2B ]        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Function 0x0A: Original-Unicast-NPDU
- ┌─────────────────────────────────────────────────────────────┐
- │ NPDU (Network Protocol Data Unit - Version 1)               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ BACnet APDU (Application Protocol Data Unit)                │
- │  [ PDU Type: 1B ] [ Service Choice: 1B ]                    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Read Operations       ▼ Write Operations      ▼ Device Control
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Service 12:  │        │ Service 15:  │        │ Service 00:  │
- │ ReadProperty │        │ WriteProperty│        │ I-Am         │
- │ (Telemetry)  │        │ (Setpoint)   │        │ Service 17:  │
- └──────────────┘        └──────┬───────┘        │ DeviceCommOff│
-                                │                └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Violation Evaluated
-                                            ▼
-               [ Environmental Sabotage Overrides Purged ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["BVLL Header (BACnet Virtual Link Layer - 4 Bytes) • [ Type: 0x81 ] [ Function: 1B ] [ BVLC Length: 2B ] • Function 0x0A: Original-Unicast..."]
+    S2["NPDU (Network Protocol Data Unit - Version 1)"]
+    S3["BACnet APDU (Application Protocol Data Unit) • [ PDU Type: 1B ] [ Service Choice: 1B ] • Read Operations Write Operations Device Control"]
+    S4["Service 12: / Service 15: / Service 00: • ReadProperty / WriteProperty / I-Am • (Telemetry) / (Setpoint) / Service 17:"]
+    S5["[ Environmental Sabotage Overrides Purged ]"]
+    S6["Violation Evaluated"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6</code></pre>
 <hr />
 <h2 id="2-preventing-physical-facility-sabotage">2. Preventing Physical Facility Sabotage</h2>
 <ul>

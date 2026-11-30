@@ -14,22 +14,15 @@ $$e_j = (x_j - \hat{x}_j)^2$$
 
 $$\text{Top-3 Attributions} = \operatorname{arg\,max}_{j \in \{1 \dots D\}} \left(e_j\right)$$
 
-```text
- [ Model Prediction Anomaly Flagged (Reconstruction MSE > 0.082) ]
-                               │
-                               ▼ Fast Element-wise Residual Compute (< 80 ns)
- ┌─────────────────────────────────────────────────────────────┐
- │ Semantic Dictionary Attribution Lookup (SemanticDictionary.hpp)
- ├─────────────────────────────────────────────────────────────┤
- │ #1 Contributor (64%): Modbus Target Register 40001 Overwrite│
- │ #2 Contributor (24%): Flow Packet Rate Deviation (+75k pps) │
- │ #3 Contributor (12%): Abnormal TCP Window Zero-Flagging     │
- └─────────────────────────────┬───────────────────────────────┘
-                               │ Streamed to Web Console
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Web UI XAI Proof Card: Explains root cause to operator      │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Model Prediction Anomaly Flagged (Reconstruction MSE ＞ 0.082) ]"]
+    S2["Fast Element-wise Residual Compute (＜ 80 ns)"]
+    S3["Semantic Dictionary Attribution Lookup (SemanticDictionary.hpp) • #1 Contributor (64%): Modbus Target Register 40001 Overwrite • #2 Contr..."]
+    S4["Web UI XAI Proof Card: Explains root cause to operator"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

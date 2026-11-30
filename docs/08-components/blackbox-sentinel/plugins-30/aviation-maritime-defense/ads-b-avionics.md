@@ -6,31 +6,13 @@ The ADS-B dissector analyzes air traffic surveillance data feeds (1090 MHz Mode 
 
 ## 1. ASTERIX Cat 021 Message Parsing
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ ASTERIX Cat 021 Header: [ Category: 0x15 (21) ] [ Len: 2B ] │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Field Specification (FSPEC)
- ┌─────────────────────────────────────────────────────────────┐
- │ Decoded Flight Trajectory:                                  │
- │  • ICAO 24-bit Aircraft Address (e.g., 0x3C65B4)            │
- │  • Mode 3/A Squawk Code (e.g., 7700 Emergency, 7500 Hijack) │
- │  • Airspeed & Mach Vector                                   │
- │  • Geometric vs. Barometric Altitude Delta                  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Transponder Spoofing                          ▼ Ghost Aircraft Injection
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Flags Unknown ICAO Hex      │         │ Flags Aircraft Appearing at │
- │ Codes Not in Civil Registry │         │ Mach 3 without Flight Plan  │
- └──────────────┬──────────────┘         └──────────────┬──────────────┘
-                │                                       │
-                └───────────────────┬───────────────────┘
-                                    │ Violation Logged
-                                    ▼
-       [ Injected Aircraft Discarded before Air Traffic Console ]
+```mermaid
+flowchart TD
+    S1["ASTERIX Cat 021 Header: [ Category: 0x15 (21) ] [ Len: 2B ] • Field Specification (FSPEC)"]
+    S2["Decoded Flight Trajectory: • • ICAO 24-bit Aircraft Address (e.g., 0x3C65B4) • • Mode 3/A Squawk Code (e.g., 7700 Emergency, 7500 Hijack)..."]
+    S3["Flags Unknown ICAO Hex / Flags Aircraft Appearing at • Codes Not in Civil Registry / Mach 3 without Flight Plan • Violation Logged • [ In..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

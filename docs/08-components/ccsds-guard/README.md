@@ -32,58 +32,11 @@ Autonomous Unmanned Aerial Vehicle (UAV) swarms and Low-Earth Orbit (LEO) satell
 
 `ccsds-guard` integrates into the **Aryorithm Sentinel** ecosystem using strict **Open-Closed Principle (OCP)** plugin contracts—extending the CLI, the in-kernel eBPF/AF_XDP edge sentry, the scientific research testbed, and the 3D Mission Control web cockpit without monolithic coupling:
 
-```text
-┌────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                 OPERATOR & 3D THEATRE COMMAND PLANE                                │
-│                                                                                                    │
-│  ┌──────────────────────────────────────────┐        ┌──────────────────────────────────────────┐  │
-│  │        sentinel-stack (`aryo` CLI)       │        │      sentinel-nexus (Mission Control)    │  │
-│  │                                          │        │                                          │  │
-│  │ • Dynamic CLI Extension:                 │        │ • Declarative UI Templates & Overrides   │  │
-│  │   `aryo aerospace <action>`              │        │ • Pane 01 Multi-Apparatus Dispatcher:    │  │
-│  │ • 6 Permanent Lab Harnesses (`make init`)│        │   - Alpha: 360° Tactical Radar Sweep     │  │
-│  │   `aryo lab uav-replay-blast`            │        │   - Bravo: Swarm Formation Intercept HUD │  │
-│  │   `aryo lab uav-gps-spoof`               │        │   - Charlie: Radiometric FLIR Gimbal     │  │
-│  │   `aryo lab uav-desync-audit`            │        │ • 7-Layer 3D Tactical Swarm Theatre C2   │  │
-│  │   `aryo lab uav-ccsds-sec`               │        │   (Live 3D Coordinate Sync on :18090)    │  │
-│  │   `aryo lab uav-mesh-cohesion`           │        └────────────────────▲─────────────────────┘  │
-│  │   `aryo lab uav-airgap-tripwire`         │                             │                        │
-│  └────────────────────┬─────────────────────┘                             │ gRPC (:50051) & REST   │
-└───────────────────────┼───────────────────────────────────────────────────┼────────────────────────┘
-                        │ Launches 16-Container Combat Grid                 │ ThreatIndicators &
-                        ▼                                                   │ Heartbeat Telemetry
-┌───────────────────────────────────────────────────────────────────────────┴────────────────────────┐
-│                       REAL-TIME EDGE SENTRY RUNTIME (`blackbox-sentinel`)                          │
-│                                                                                                    │
-│  [Wire / SDR UDP :50050] ──> [AF_XDP Zero-Copy UMEM] ──> [PluginSupervisor (Signal-Isolated)]      │
-│                                                                 │                                  │
-│                                                                 ▼                                  │
-│  ┌──────────────────────────────────────────────────────────────────────────────────────────────┐  │
-│  │ STAGE 1 & 2: `ccsds_guard_dissector_plugin.so` (C++20 Deterministic Engine — 23.77 ns Mean)  │  │
-│  │   1. STANAG 4586 / CCSDS 133 Header & IEEE-754 3D Waypoint [X, Y, Z] Extraction              │  │
-│  │   2. Telemetry Desynchronization Filter (|Δt| <= 500 ms)                                     │  │
-│  │   3. 128-Bit Sliding-Window Sequence Monotonicity Check (< 20 ns)                            │  │
-│  │   4. Dead-Reckoning Kinematic Envelope & CBF Safety Barrier (ΔV <= 80 m/s, ΔA <= 30 m/s²)    │  │
-│  │   5. Sub-15 ns Hardware Actuator Air-Gap Latch                                               │  │
-│  └──────────────────────────────┬───────────────────────────────────────────┬───────────────────┘  │
-│                                 │ PASS (Normalized Score 0..1000)           │ VIOLATION            │
-│                                 ▼                                           ▼                      │
-│  ┌──────────────────────────────────────────────────────────┐  ┌────────────────────────────────┐  │
-│  │ STAGE 3: `ModelRouter` Multi-Silicon ONNX Chain          │  │ IMMEDIATE KERNEL DROP (<0.84µs)│  │
-│  │   • Alpha   (INTEL_OPENVINO)  -> network_threat_int8.onnx│  │ • Trips Actuator Air-Gap Latch │  │
-│  │   • Bravo   (NVIDIA_TENSORRT) -> vibration_spectral_ae   │  │ • Carves 60s Forensic PCAP     │  │
-│  │   • Charlie (ROCKCHIP_RKNN)   -> lidar_spatial_detector  │  │ • Streams Alert via NexusUplink│  │
-│  ├──────────────────────────────────────────────────────────┤  └────────────────────────────────┘  │
-│  │ STAGE 4: Cross-Modal Cyber-Physical Sensor Fusion        │                                      │
-│  │   • Correlates Cyber Demod vs. Physical GNSS/IMU/LiDAR   │                                      │
-│  └──────────────────────────────────────────────────────────┘                                      │
-└───────────────────────────────────────┬───────────────────────────────────┬────────────────────────┘
-                                        │                                   │
-                                        ▼                                   ▼
-                      ┌───────────────────────────────────┐ ┌───────────────────────────────────┐
-                      │         blackbox-essential        │ │          xinfer-essential         │
-                      │    (`/usr/local/lib/libblackbox`) │ │     (`/usr/local/lib/libxinfer`)  │
-                      └───────────────────────────────────┘ └───────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["OPERATOR & 3D THEATRE COMMAND PLANE • sentinel-stack (`aryo` CLI) / sentinel-nexus (Mission Control) • • Dynamic CLI Extension: / • Decla..."]
+    S2["blackbox-essential / xinfer-essential • (`/usr/local/lib/libblackbox`) / (`/usr/local/lib/libxinfer`)"]
+    S1 --> S2
 ```
 
 ---

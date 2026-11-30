@@ -6,30 +6,13 @@ The OPC UA (Open Platform Communications Unified Architecture) dissector inspect
 
 ## 1. Transport Layer Deconstruction
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ OPC UA TCP Message Header (8 Bytes)                         │
- │  [ MessageType: 3B ('HEL', 'ACK', 'OPN', 'MSG', 'CLO') ]    │
- │  [ ChunkType  : 1B ('F' = Final, 'C' = Intermediate) ]      │
- │  [ MessageSize: 4B (Total frame byte count) ]               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ MessageType == 'MSG'
- ┌─────────────────────────────────────────────────────────────┐
- │ SecureChannel & Security Header                             │
- │  [ SecureChannelId: 4B ] [ SecurityTokenId: 4B ]            │
- │  [ SecurityPolicyURI: Length + String ]                     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Insecure Configuration                        ▼ Secure Handshake
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Policy: "http://opcfound... │         │ Policy: "Basic256Sha256"    │
- │ .../SecurityPolicy#None"    │         │ Policy: "Aes128_Sha256_Rsa" │
- └──────────────┬──────────────┘         └─────────────────────────────┘
-                │
-                ▼ INSECURE CONNECTION TRAPPED
- [ Downgrade Attack Identified -> Enforces Kernel Drop / Reset ]
+```mermaid
+flowchart TD
+    S1["OPC UA TCP Message Header (8 Bytes) • [ MessageType: 3B ('HEL', 'ACK', 'OPN', 'MSG', 'CLO') ] • [ ChunkType : 1B ('F' = Final, 'C' = Inte..."]
+    S2["SecureChannel & Security Header • [ SecureChannelId: 4B ] [ SecurityTokenId: 4B ] • [ SecurityPolicyURI: Length + String ] • Insecure Con..."]
+    S3["Policy: 'http://opcfound... / Policy: 'Basic256Sha256' • .../SecurityPolicy#None' / Policy: 'Aes128_Sha256_Rsa' • INSECURE CONNECTION TRA..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

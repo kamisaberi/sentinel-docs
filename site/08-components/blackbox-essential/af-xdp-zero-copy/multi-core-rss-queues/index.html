@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1140,7 +1140,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2050,7 +2050,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2763,7 +2763,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2882,7 +2882,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2974,7 +2974,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3066,7 +3066,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3158,7 +3158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3250,7 +3250,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3342,7 +3342,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4001,7 +4001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4768,7 +4768,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5643,7 +5643,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6437,7 +6437,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6529,7 +6529,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8091,25 +8091,15 @@
 <hr />
 <h2 id="1-multi-queue-rss-architecture">1. Multi-Queue RSS Architecture</h2>
 <p>The NIC hardware calculates a symmetric Toeplitz hash over packet headers (Source IP, Destination IP, Source Port, Destination Port) and assigns each flow to a dedicated hardware Rx queue:</p>
-<div class="highlight"><pre><span></span><code>                     [ Ingress Fiber Cable: 10Gbps / 40Gbps ]
-                                        │
-                                        ▼
-             ┌─────────────────────────────────────────────────────┐
-             │ NIC Hardware Flow Classifier (Toeplitz Hash Engine) │
-             └──────┬───────────────────┬───────────────────┬──────┘
-                    │ Queue 0           │ Queue 1           │ Queue N
-                    ▼                   ▼                   ▼
-             ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-             │  Rx Queue 0 │     │  Rx Queue 1 │     │  Rx Queue N │
-             └──────┬──────┘     └──────┬──────┘     └──────┬──────┘
-                    │                   │                   │
-                    ▼ AF_XDP Zero-Copy  ▼ AF_XDP Zero-Copy  ▼ AF_XDP Zero-Copy
-             ┌─────────────┐     ┌─────────────┐     ┌─────────────┐
-             │ Socket 0    │     │ Socket 1    │     │ Socket N    │
-             │ (Worker 0)  │     │ (Worker 1)  │     │ (Worker N)  │
-             │ Core 2      │     │ Core 3      │     │ Core 4      │
-             └─────────────┘     └─────────────┘     └─────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    FIBER["Ingress Fiber Cable (10GbE / 40GbE Line Rate)"] --&gt; RSS["NIC Hardware Flow Classifier (Symmetric Toeplitz Hash Engine)"]
+    RSS --&gt;|"Queue 0"| RQ0["Hardware Rx Queue 0"]
+    RSS --&gt;|"Queue 1"| RQ1["Hardware Rx Queue 1"]
+    RSS --&gt;|"Queue N"| RQN["Hardware Rx Queue N"]
+
+    RQ0 --&gt;|"AF_XDP Zero-Copy"| S0["XSK Socket 0&lt;br/&gt;(Worker 0 • Pinned Core 2)"]
+    RQ1 --&gt;|"AF_XDP Zero-Copy"| S1["XSK Socket 1&lt;br/&gt;(Worker 1 • Pinned Core 3)"]
+    RQN --&gt;|"AF_XDP Zero-Copy"| SN["XSK Socket N&lt;br/&gt;(Worker N • Pinned Core 2+N)"]</code></pre>
 <hr />
 <h2 id="2-multi-queue-initialization-in-c20">2. Multi-Queue Initialization in C++20</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;blackbox/xdp_manager.hpp&gt;</span>

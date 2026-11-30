@@ -6,23 +6,11 @@ The golden attack corpus spans four distinct tactical categories aligned with th
 
 ## 1. Tactical Coverage Breakdown
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ GOLDEN ATTACKS TAXONOMY (52 Threat Vectors)                 │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ 1. PHYSICAL   │       │ 2. RECON &    │       │ 3. ENTERPRISE │
- │ OT PROCESS    │       │ EXPLOITATION  │       │ COMMAND & CTRL│
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         ▼                       ▼                       ▼
- • Modbus Overrides (T0855) • External Port Scans   • DNS Tunneling (T1071)
- • S7 Centrifuge (T0831)     (T1046)                • HTTPS C2 Beacons
- • Triton Safety (T0843)    • EternalBlue SMB Injection• Data Exfiltration
- • IEC 104 Breaker Trips      (T1210)                 (T1048)
+```mermaid
+flowchart TD
+    S1["GOLDEN ATTACKS TAXONOMY (52 Threat Vectors)"]
+    S2["1. PHYSICAL / 2. RECON & / 3. ENTERPRISE • OT PROCESS / EXPLOITATION / COMMAND & CTRL • • Modbus Overrides (T0855) • External Port Scans ..."]
+    S1 --> S2
 ```
 
 ---

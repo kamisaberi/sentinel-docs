@@ -8,27 +8,19 @@
 
 The neural architecture follows an hourglass projection:
 
-```text
- Ingress Flow Vector: x ∈ ℝ³²
-         │
-         ▼ 30% Stochastic Feature Masking (Mask Vector m ∈ {0, 1}³²)
- Corrupted Input: x_masked = x ⊙ (1 - m)
-         │
- ┌───────┴─────────────────────────────────────────────────────┐
- │ ENCODER NETWORK                                             │
- │  • Layer 1: Linear(32, 16) + LayerNorm + LeakyReLU(0.1)     │
- │  • Layer 2: Linear(16, 8)  + LayerNorm (Latent Bottleneck)  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Latent Representation: z ∈ ℝ⁸
- ┌──────────────────────────────┴──────────────────────────────┐
- │ DECODER NETWORK                                             │
- │  • Layer 3: Linear(8, 16)  + LayerNorm + LeakyReLU(0.1)     │
- │  • Layer 4: Linear(16, 32) (Linear Reconstruction Projection)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- Reconstructed Flow: x̂ ∈ ℝ³²
+```mermaid
+flowchart TD
+    S1["Ingress Flow Vector: x ∈ ℝ³²"]
+    S2["30% Stochastic Feature Masking (Mask Vector m ∈ {0, 1}³²)"]
+    S3["Corrupted Input: x_masked = x ⊙ (1 - m)"]
+    S4["Latent Representation: z ∈ ℝ⁸"]
+    S5["Reconstructed Flow: x̂ ∈ ℝ³²"]
+    S6["ENCODER NETWORK • • Layer 1: Linear(32, 16) + LayerNorm + LeakyReLU(0.1) • • Layer 2: Linear(16, 8) + LayerNorm (Latent Bottleneck) • DEC..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

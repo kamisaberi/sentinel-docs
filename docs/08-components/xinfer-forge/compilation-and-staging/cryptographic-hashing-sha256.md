@@ -6,25 +6,15 @@ To prevent in-transit tampering, man-in-the-middle weight injection, and filesys
 
 ## 1. Checksum Generation Pipeline
 
-```text
- [ Compiled Model: network_threat_v2.onnx ]
-                      │
-                      ▼ 64 KB Block Streaming
- ┌─────────────────────────────────────────────────────────────┐
- │ Cryptographic Hash Engine: SHA-256                          │
- └────────────────────┬────────────────────────────────────────┘
-                      │ Emits: 64-Character Hexadecimal Digest
-                      ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Manifest File: network_threat_v2.manifest.json              │
- │  {                                                          │
- │    "model_name": "network_threat",                          │
- │    "version": "2.4.0",                                      │
- │    "sha256": "e9a2c31e847b2c94b13a7b41e2d90100...",        │
- │    "trained_at_epoch": 1791172800,                          │
- │    "safety_gate_score": 1.000                               │
- │  }                                                          │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Compiled Model: network_threat_v2.onnx ]"]
+    S2["64 KB Block Streaming"]
+    S3["Cryptographic Hash Engine: SHA-256 • Emits: 64-Character Hexadecimal Digest"]
+    S4["Manifest File: network_threat_v2.manifest.json • 'model_name': 'network_threat', • 'version': '2.4.0', • 'sha256': 'e9a2c31e847b2c94b13a7..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

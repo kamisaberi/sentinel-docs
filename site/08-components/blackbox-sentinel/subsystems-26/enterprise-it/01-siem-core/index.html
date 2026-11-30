@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3097,7 +3097,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3216,7 +3216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3308,7 +3308,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3400,7 +3400,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3492,7 +3492,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3584,7 +3584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3676,7 +3676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3703,7 +3703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4335,7 +4335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4362,7 +4362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5102,7 +5102,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5129,7 +5129,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5977,7 +5977,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6004,7 +6004,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6771,7 +6771,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6863,7 +6863,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6890,7 +6890,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7522,7 +7522,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7549,7 +7549,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8446,24 +8446,12 @@
 <p><code>01_siem_core</code> is the centralized, in-memory log correlation, indexing, and querying engine within <code>blackbox-sentinel</code>. It collects normalized security events from all other 25 subsystems, maintaining high-frequency correlation windows without writing intermediate log files to disk.</p>
 <hr />
 <h2 id="1-architectural-mechanics">1. Architectural Mechanics</h2>
-<div class="highlight"><pre><span></span><code> [ Ingress Telemetry from Subsystems 02-26 ]
-                     │
-                     ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Circular In-Memory Ring Store (Pre-Allocated 1,000,000 Slots)│
- │  - Zero Heap Growth                 - Fixed 512 MB Budget   │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Multi-Field Inverted Index
- ┌─────────────────────────────────────────────────────────────┐
- │ Inverted Index Tables (Bitmap Postings)                     │
- │  - By Source IP                     - By MITRE Technique ID │
- │  - By Protocol Port                 - By Severity Class     │
- └───────────────────┬─────────────────────────────────────────┘
-                     │
-                     ▼ Microsecond Correlation Rule Engine
- [ Trigger Multi-Stage Alert / Update In-Kernel BPF Drop Gate ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ingress Telemetry from Subsystems 02-26 ]"]
+    S2["Circular In-Memory Ring Store (Pre-Allocated 1,000,000 Slots) • Zero Heap Growth - Fixed 512 MB Budget • Multi-Field Inverted Index"]
+    S3["Inverted Index Tables (Bitmap Postings) • By Source IP - By MITRE Technique ID • By Protocol Port - By Severity Class • Microsecond Corre..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-inverted-index-implementation-siemcorehpp">2. Inverted Index Implementation (<code>SiemCore.hpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#pragma once</span>

@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4733,7 +4733,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5676,7 +5676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5703,7 +5703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6470,7 +6470,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6562,7 +6562,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6589,7 +6589,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7221,7 +7221,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7248,7 +7248,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8130,28 +8130,18 @@
 <p><code>blackbox-sentinel</code> and <code>sentinel-nexus</code> coordinate <strong>Zero-Downtime Atomic Hot-Reloads</strong>.</p>
 <hr />
 <h2 id="1-hot-reload-sequence">1. Hot-Reload Sequence</h2>
-<div class="highlight"><pre><span></span><code> [ Step 1: Download Complete &amp; SHA-256 Verified on Edge Node ]
-                              │
-                              ▼ Local In-Memory Allocation
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. xinfer::InferenceEngine loads candidate model into RAM   │
- │   - Compiles execution graph for target silicon (NPU/GPU)   │
- │   - Pins input/output scratchpad buffers                    │
- └────────────────────────────┬────────────────────────────────┘
-                              │ Secondary Graph Ready
-                              ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 2. Atomic Pointer Swap (Zero Latency Penalty)               │
- │   - std::atomic&lt;InferenceEngine*&gt;::store(new_engine)        │
- │   - Active eBPF drop filters continue uninterrupted         │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Graceful Cleanup
- ┌─────────────────────────────────────────────────────────────┐
- │ 3. Drain and release memory of previous model version       │
- └─────────────────────────────────────────────────────────────┘
-  TOTAL DOWNTIME: 0.00 Milliseconds (Zero Packet Loss)
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Step 1: Download Complete &amp; SHA-256 Verified on Edge Node ]"]
+    S2["Local In-Memory Allocation"]
+    S3["1. xinfer::InferenceEngine loads candidate model into RAM • Compiles execution graph for target silicon (NPU/GPU) • Pins input/output scr..."]
+    S4["2. Atomic Pointer Swap (Zero Latency Penalty) • std::atomic＜ InferenceEngine*＞ ::store(new_engine) • Active eBPF drop filters continue un..."]
+    S5["3. Drain and release memory of previous model version"]
+    S6["TOTAL DOWNTIME: 0.00 Milliseconds (Zero Packet Loss)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6</code></pre>
 <hr />
 <h2 id="2-triggering-hot-reloads-via-command-line">2. Triggering Hot-Reloads via Command Line</h2>
 <p>Force an immediate edge model reload using <code>nexus-ctl</code>:</p>
@@ -8218,13 +8208,13 @@
         
         
           
-          <a href="../../cloud-saas-uplink/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../cloud-saas-uplink/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -23,21 +23,27 @@ An adversary introduces synthetic malicious samples into the training stream, gr
 
 ## 2. Experimental Results: Detection of Attack Vector
 
-```text
- RESIDUAL MSE LOSS ON INDUSTROYER2 EXPLOIT (Detection Threshold τ = 0.082):
-
- Residual Error (MSE)
-  0.40 ──┐  Unprotected Autoencoder:
-         │  Cycle 0: 0.341 (Detected)
-  0.30 ──┼──────────┐
-         │          └─── Cycle 4: 0.185 (Detected)
-  0.20 ──┼───────────────┐
-         │               └─── Cycle 6: 0.102 (Marginal)
-  0.10 ──┼────────────────────┬──────────────────────────────── Threshold τ = 0.082
-  0.08 ──┼────────────────────┼─────────────────────────────────────────────────────
-         │                    └─── Cycle 8: 0.041 (MISSED!) ──► POISONED!
-  0.00 ──┴──────────┴─────────┴─────────┴─────────┴─────────┴────► Retraining Cycles
-         C0        C2        C4        C6        C8        C10
+```mermaid
+flowchart TD
+    S1["RESIDUAL MSE LOSS ON INDUSTROYER2 EXPLOIT (Detection Threshold τ = 0.082):"]
+    S2["Residual Error (MSE)"]
+    S3["0.40 Unprotected Autoencoder:"]
+    S4["0.30"]
+    S5["0.20"]
+    S6["0.10 Threshold τ = 0.082"]
+    S7["0.08"]
+    S8["0.00 Retraining Cycles"]
+    S9["C0 C2 C4 C6 C8 C10"]
+    S10["Cycle 0: 0.341 (Detected) • Cycle 4: 0.185 (Detected) • Cycle 6: 0.102 (Marginal) • Cycle 8: 0.041 (MISSED!) POISONED!"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
 ```
 
 ### Safety Gate Intervention in `xinfer-forge`

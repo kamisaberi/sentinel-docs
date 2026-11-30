@@ -8,26 +8,29 @@ In private 5G and 6G industrial networks, user plane traffic is encapsulated ove
 
 ## 1. Dual-Header Encapsulation Architecture
 
-```text
- [ Outer Ethernet Header ] -> [ Outer IP (gNodeB / UPF) ] -> [ UDP Port 2152 ]
-                                                                     │
- ┌───────────────────────────────────────────────────────────────────┘
- ▼
- [ 3GPP GTP-U Header (8 Bytes) ]
-   ├── Flags (Version=1, PT=1)
-   ├── Message Type (0xFF = T-PDU)
-   ├── Length
-   └── TEID (32-Bit Tunnel Endpoint Identifier)
-           │
-           ▼ Optional QFI Extension Header
- ┌───────────────────────────────────────────────┐
- │ Inner IPv4 Header (Industrial Device IP)     │
- └───────────────────────┬───────────────────────┘
-                         │
-                         ▼
- ┌───────────────────────────────────────────────┐
- │ Inner TCP Payload (Modbus :502 / S7Comm :102) │
- └───────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Outer Ethernet Header"]
+    S2["Outer IP (gNodeB / UPF)"]
+    S3["UDP Port 2152"]
+    S4["[ 3GPP GTP-U Header (8 Bytes) ]"]
+    S5["Flags (Version=1, PT=1)"]
+    S6["Message Type (0xFF = T-PDU)"]
+    S7["Length"]
+    S8["TEID (32-Bit Tunnel Endpoint Identifier)"]
+    S9["Optional QFI Extension Header"]
+    S10["Inner IPv4 Header (Industrial Device IP)"]
+    S11["Inner TCP Payload (Modbus :502 / S7Comm :102)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

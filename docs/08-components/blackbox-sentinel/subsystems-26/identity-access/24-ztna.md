@@ -8,22 +8,13 @@
 
 $$R(t) = w_{\text{endpoint}} \cdot S_{\text{EDR}} + w_{\text{network}} \cdot S_{\text{NDR}} + w_{\text{identity}} \cdot S_{\text{ITDR}} + w_{\text{anomaly}} \cdot S_{\text{AI}}$$
 
-```text
- Continuous Frame Ingress
-            │
-            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Real-Time Risk Regressor (Evaluated every 100ms)            │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
-   R < 0.30                0.30 <= R < 0.70             R >= 0.70
- ┌───────────────┐       ┌───────────────────┐   ┌───────────────────┐
- │ LOW RISK      │       │ ELEVATED RISK     │   │ CRITICAL RISK     │
- │ Fully Trusted │       │ Enforce Step-Up   │   │ Immediate Session │
- │ Access        │       │ MFA Challenge     │   │ Revocation / Drop │
- └───────────────┘       └───────────────────┘   └───────────────────┘
+```mermaid
+flowchart TD
+    S1["Continuous Frame Ingress"]
+    S2["Real-Time Risk Regressor (Evaluated every 100ms) • R ＜ 0.30 0.30 ≤ R ＜ 0.70 R ≥ 0.70"]
+    S3["LOW RISK / ELEVATED RISK / CRITICAL RISK • Fully Trusted / Enforce Step-Up / Immediate Session • Access / MFA Challenge / Revocation / Drop"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

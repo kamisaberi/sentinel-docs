@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2447,7 +2447,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8129,23 +8129,14 @@
 <hr />
 <h2 id="2-the-1-click-unblock-api-flow">2. The 1-Click Unblock API Flow</h2>
 <p>When an administrator clicks <strong><code>[UNBLOCK]</code></strong>:</p>
-<div class="highlight"><pre><span></span><code> Operator Clicks [UNBLOCK] in Web Dashboard
-                   │
-                   ▼ HTTP POST /api/v1/drops/unblock
- ┌─────────────────────────────────────────────────────────────┐
- │ Web API Handler validates JWT Bearer Authorization Token    │
- └─────────────────┬───────────────────────────────────────────┘
-                   │ Invokes blackbox::XdpManager::unblock_ip()
-                   ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Linux Kernel: BPF_MAP_DELETE_ELEM Syscall                   │
- │   - Map: /sys/fs/bpf/blackbox/blocked_ip_map                │
- │   - Execution Latency: ~140 nanoseconds                     │
- └─────────────────┬───────────────────────────────────────────┘
-                   │
-                   ▼
- [ Source IP unblocked immediately; subsequent packets pass ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Operator Clicks [UNBLOCK] in Web Dashboard"]
+    S2["HTTP POST /api/v1/drops/unblock"]
+    S3["Web API Handler validates JWT Bearer Authorization Token • Invokes blackbox::XdpManager::unblock_ip()"]
+    S4["Linux Kernel: BPF_MAP_DELETE_ELEM Syscall • Map: /sys/fs/bpf/blackbox/blocked_ip_map • Execution Latency: ~140 nanoseconds • [ Source IP ..."]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="3-c-unblock-handler-implementation">3. C++ Unblock Handler Implementation</h2>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">handle_unblock_request</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">HttpRequest</span><span class="o">&amp;</span><span class="w"> </span><span class="n">req</span><span class="p">,</span><span class="w"> </span><span class="n">HttpResponse</span><span class="o">&amp;</span><span class="w"> </span><span class="n">resp</span><span class="p">,</span><span class="w"> </span><span class="n">blackbox</span><span class="o">::</span><span class="n">XdpManager</span><span class="o">&amp;</span><span class="w"> </span><span class="n">xdp</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>

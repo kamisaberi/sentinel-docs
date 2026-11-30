@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1734,7 +1734,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2050,7 +2050,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2077,7 +2077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2763,7 +2763,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2882,7 +2882,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2974,7 +2974,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3066,7 +3066,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3158,7 +3158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3250,7 +3250,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3342,7 +3342,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4001,7 +4001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4768,7 +4768,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5643,7 +5643,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6437,7 +6437,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6529,7 +6529,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7188,7 +7188,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8091,29 +8091,22 @@
 <p>Incoming network flow events are pushed into the lock-free <code>EventRingBuffer</code>, evaluated by an <code>xinfer</code> autoencoder, and if an anomaly is detected, blocked immediately in kernel space—achieving an autonomous, closed-loop mitigation cycle.</p>
 <hr />
 <h2 id="1-closed-loop-autonomous-pipeline">1. Closed-Loop Autonomous Pipeline</h2>
-<div class="highlight"><pre><span></span><code> [ Wire Ingress ] ──► [ Driver Native XDP Filter: xdp_filter.o ]
-                              │
-                              ├── (Matched in blocked_ip_map) ──► XDP_DROP (&lt; 0.84 µs)
-                              │
-                              └── (Unmatched clean flow) ──► XDP_PASS
-                                        │
-                                        ▼ Packet Ingestion
-                         ┌─────────────────────────────┐
-                         │ Lock-Free EventRingBuffer   │
-                         └──────────────┬──────────────┘
-                                        │ Non-blocking dequeue
-                                        ▼
-                         ┌─────────────────────────────┐
-                         │ xinfer::InferenceEngine     │
-                         │ (32-dim Autoencoder)        │
-                         └──────────────┬──────────────┘
-                                        │ Score &gt; Threshold (0.082)
-                                        ▼
-                         ┌─────────────────────────────┐
-                         │ xdp.block_ip(src_ip, 60)    │
-                         │ (Instantly updates BPF map) │
-                         └─────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["Wire Ingress"]
+    S2["Driver Native XDP Filter: xdp_filter.o"]
+    S3["(Matched in blocked_ip_map) XDP_DROP (＜ 0.84 µs)"]
+    S4["(Unmatched clean flow) XDP_PASS"]
+    S5["Packet Ingestion"]
+    S6["Lock-Free EventRingBuffer • Non-blocking dequeue"]
+    S7["xinfer::InferenceEngine • (32-dim Autoencoder) • Score ＞ Threshold (0.082)"]
+    S8["xdp.block_ip(src_ip, 60) • (Instantly updates BPF map)"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8</code></pre>
 <hr />
 <h2 id="2-complete-c20-implementation-autonomous_defensecpp">2. Complete C++20 Implementation (<code>autonomous_defense.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;blackbox/blackbox.hpp&gt;</span>
@@ -8296,13 +8289,13 @@ sudo<span class="w"> </span>./autonomous_defense
         
         
           
-          <a href="../../../blackbox-sentinel/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../../../blackbox-sentinel/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

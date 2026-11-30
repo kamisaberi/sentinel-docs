@@ -6,22 +6,15 @@ In mission-critical industrial, healthcare, and defense deployments, the daemons
 
 ## 1. Systemd Service Hierarchy & Dependencies
 
-```text
- [ Network & Filesystem Targets (network-online.target, local-fs.target) ]
-                                    │
-                                    ▼ Requires BPF Virtual Filesystem Mounted
- ┌─────────────────────────────────────────────────────────────────────────┐
- │ /sys/fs/bpf (Mounted via bpffs during Phase 0)                          │
- └──────────────────────────────────┬──────────────────────────────────────┘
-                                    │
-        ┌───────────────────────────┴───────────────────────────┐
-        ▼ Starts Central Hub First                              ▼ Starts Edge Defense Node
- ┌─────────────────────────────┐                         ┌─────────────────────────────┐
- │ sentinel-nexus.service      │                         │ sentinel.service            │
- │ • Fleet Hub (Port 50051)    │◄────────────────────────┤ • Edge XDR Daemon           │
- │ • Web Console (Port 9443)   │   gRPC Connection       │ • In-Kernel eBPF XDP Drops  │
- │ • WorkingDir: /var/lib/...  │                         │ • Real-Time SCHED_RR Pri 98 │
- └─────────────────────────────┘                         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Network & Filesystem Targets (network-online.target, local-fs.target) ]"]
+    S2["Requires BPF Virtual Filesystem Mounted"]
+    S3["sys/fs/bpf (Mounted via bpffs during Phase 0) • Starts Central Hub First Starts Edge Defense Node"]
+    S4["sentinel-nexus.service / sentinel.service • • Fleet Hub (Port 50051) • Edge XDR Daemon • • Web Console (Port 9443) gRPC Connection • In-K..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

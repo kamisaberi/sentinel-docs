@@ -8,31 +8,17 @@ In air-gapped industrial, healthcare, and defense networks, security software ca
 
 ## 1. Asymmetric Verification Model
 
-```text
- [ ARYORITHM AIR-GAPPED LICENSING CA (Offline Master Vault) ]
-                              │
-                              ▼ Signs License Envelope with Private Key (Ed25519 / RSA-4096)
- ┌─────────────────────────────────────────────────────────────┐
- │ Cryptographic License File: /etc/sentinel/license.lic        │
- │  - Base64 Encoded JSON Payload + Ed25519 Digital Signature  │
- │  - Encapsulates: Tenant ID, Expiration Date, Entitled IDs,  │
- │    and Locked Hardware Silicon Digest (TPM PCR 0 + DMI)     │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-                              ▼ Transferred via Secure USB / Air-Gapped Staging
- ┌─────────────────────────────────────────────────────────────┐
- │ Edge Appliance: blackbox-sentinel (LicenseManager.hpp)      │
- │  - Verifies Signature using In-Process Embedded Public Key  │
- │  - Computes Local Hardware Token & PCR 0 Measurement        │
- │  - Matches Entitled Subsystems (5 Free vs. 26 Enterprise)   │
- └────────────────────────────┬────────────────────────────────┘
-                              │
-        ┌─────────────────────┴─────────────────────┐
-        ▼ VALID LICENSE                             ▼ TAMPERED / EXPIRED / WRONG CHIP
- ┌───────────────────────────┐               ┌───────────────────────────┐
- │ Activates Entitled Engine │               │ Drops to Community Mode   │
- │ Modules & Dissectors      │               │ (5 Core Modules Only)     │
- └───────────────────────────┘               └───────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ ARYORITHM AIR-GAPPED LICENSING CA (Offline Master Vault) ]"]
+    S2["Signs License Envelope with Private Key (Ed25519 / RSA-4096)"]
+    S3["Cryptographic License File: /etc/sentinel/license.lic • Base64 Encoded JSON Payload + Ed25519 Digital Signature • Encapsulates: Tenant ID..."]
+    S4["Edge Appliance: blackbox-sentinel (LicenseManager.hpp) • Verifies Signature using In-Process Embedded Public Key • Computes Local Hardwar..."]
+    S5["Activates Entitled Engine / Drops to Community Mode • Modules & Dissectors / (5 Core Modules Only)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

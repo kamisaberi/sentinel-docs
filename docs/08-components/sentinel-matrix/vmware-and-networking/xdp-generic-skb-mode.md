@@ -8,23 +8,29 @@ However, inside containerized bridges (`veth` pairs) and nested virtual machine 
 
 ## 1. Driver Mode vs. Generic Mode in Virtualization
 
-```text
- PHYSICAL BARE-METAL (Native Driver Mode):
- [ Physical NIC DMA ] ──► [ Driver Rx Ring ] ──► [ xdp_filter.o ] ──► XDP_DROP (< 0.84 µs)
-                                                        │
-                                                        ▼ XDP_PASS
-                                              [ alloc_skb() ] ──► OS Stack
-
- -------------------------------------------------------------------------------
-
- VIRTUAL DIGITAL TWIN MESH (Generic SKB Mode):
- [ Docker veth Pair ] ──► [ alloc_skb() ] ──► [ netif_receive_skb() ]
-                                                      │
-                                                      ▼
-                                             [ xdp_filter.o ] ──► XDP_DROP (~2.5 µs)
-                                                      │
-                                                      ▼ XDP_PASS
-                                             [ Container TCP/IP Stack ]
+```mermaid
+flowchart TD
+    S1["PHYSICAL BARE-METAL (Native Driver Mode):"]
+    S2["Physical NIC DMA"]
+    S3["Driver Rx Ring"]
+    S4["xdp_filter.o"]
+    S5["XDP_PASS"]
+    S6["alloc_skb()"]
+    S7["VIRTUAL DIGITAL TWIN MESH (Generic SKB Mode):"]
+    S8["Docker veth Pair"]
+    S9["netif_receive_skb()"]
+    S10["XDP_PASS"]
+    S11["[ Container TCP/IP Stack ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

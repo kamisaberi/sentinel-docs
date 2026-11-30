@@ -6,30 +6,15 @@ The `xinfer::ModelHub` subsystem decouples high-level model requests from physic
 
 ## 1. Three-Tier Resolution Flow
 
-```text
- Client Request: ModelHub::resolve("network_threat_v2", expected_sha256)
-                               │
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Tier 1: In-Memory Hot Ring Cache                            │
- │   - Fast lookup via std::shared_mutex                       │
- │   - Returns instantly if weights are already mapped in RAM  │
- └─────────────────────────────┬───────────────────────────────┘
-                               │ (Cache Miss)
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Tier 2: Local NVMe/eMMC Persistent Storage Cache            │
- │   - Path: /var/cache/xinfer/models/<hash>/model.bin         │
- │   - Validates SHA-256 checksum before returning descriptor  │
- └─────────────────────────────┬───────────────────────────────┘
-                               │ (Cache Miss & Offline Mode == false)
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Tier 3: Secure Remote HTTPS Endpoint (Sentinel-Nexus Hub)   │
- │   - Performs TLS 1.3 mutual authentication (mTLS)           │
- │   - Streams payload to atomic .tmp staging file             │
- │   - Enforces SHA-256 cryptographic gate before caching      │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Client Request: ModelHub::resolve('network_threat_v2', expected_sha256)"]
+    S2["Tier 1: In-Memory Hot Ring Cache • Fast lookup via std::shared_mutex • Returns instantly if weights are already mapped in RAM • (Cache Miss)"]
+    S3["Tier 2: Local NVMe/eMMC Persistent Storage Cache • Path: /var/cache/xinfer/models/＜ hash＞ /model.bin • Validates SHA-256 checksum before ..."]
+    S4["Tier 3: Secure Remote HTTPS Endpoint (Sentinel-Nexus Hub) • Performs TLS 1.3 mutual authentication (mTLS) • Streams payload to atomic .tm..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

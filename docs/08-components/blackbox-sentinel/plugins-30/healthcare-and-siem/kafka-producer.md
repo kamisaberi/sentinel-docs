@@ -6,23 +6,15 @@ The Kafka Producer streams raw telemetry and threat detection events directly in
 
 ## 1. Kafka Producer Pipeline
 
-```text
- [ In-Memory Ring Buffer Event ]
-                │
-                ▼ Zero-Copy JSON / Protobuf Serializer
- ┌─────────────────────────────────────────────────────────────┐
- │ libsentinel_plugin_kafka.so (Librdkafka C++ Core)           │
- │  - Partition Routing via Source IP Hash                     │
- │  - Memory Pinned Message Batching (LINGER_MS: 5ms)          │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ SASL_SSL / SCRAM-SHA-512
- ┌─────────────────────────────────────────────────────────────┐
- │ Enterprise Kafka Cluster Topics:                            │
- │  • sentinel.threats.mitigated (High Priority)               │
- │  • sentinel.telemetry.flows   (Volumetric Flow Stream)      │
- │  • sentinel.audit.compliance  (Tamper-Evident Records)      │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ In-Memory Ring Buffer Event ]"]
+    S2["Zero-Copy JSON / Protobuf Serializer"]
+    S3["libsentinel_plugin_kafka.so (Librdkafka C++ Core) • Partition Routing via Source IP Hash • Memory Pinned Message Batching (LINGER_MS: 5ms..."]
+    S4["Enterprise Kafka Cluster Topics: • • sentinel.threats.mitigated (High Priority) • • sentinel.telemetry.flows (Volumetric Flow Stream) • •..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

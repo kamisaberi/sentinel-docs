@@ -6,38 +6,17 @@
 
 ## 1. End-to-End Active Learning Pipeline
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ 5,000 Edge Appliances (blackbox-sentinel)                   │
- │  - Real-time inference scores 32-dim flow vectors           │
- │  - Filters boundary cases where 0.40 <= Score <= 0.60       │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Streaming gRPC StreamUncertainVectors
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Sentinel-Nexus Hub: Vector Ingest Queue (200k RAM Ring)     │
- │  - Lock-free concurrent ingestion                           │
- │  - Deduplicates repetitive protocol telemetry               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Dequeued by Curator Thread
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ DatasetCurator.cpp (Batch Packaging Engine)                 │
- │  - Reaches Quota: 5,000 Ambiguous Vectors                   │
- │  - Writes: forge_dataset_<uuid>.csv & .manifest.json        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Inotify / REST Trigger
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Tier 4: xinfer-forge (Continual Retraining Daemon)          │
- │  - Self-Supervised Tabular MAE + InfoNCE Adaptation         │
- │  - Validates against Golden Attacks Safety Gate (100% Pass) │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Emits network_threat_v2.onnx
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Nexus Canary OTA Rollout Engine: Staged Fleet Deployment    │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["5,000 Edge Appliances (blackbox-sentinel) • Real-time inference scores 32-dim flow vectors • Filters boundary cases where 0.40 ≤ Score ≤ ..."]
+    S2["Sentinel-Nexus Hub: Vector Ingest Queue (200k RAM Ring) • Lock-free concurrent ingestion • Deduplicates repetitive protocol telemetry • D..."]
+    S3["DatasetCurator.cpp (Batch Packaging Engine) • Reaches Quota: 5,000 Ambiguous Vectors • Writes: forge_dataset_＜ uuid＞ .csv & .manifest.jso..."]
+    S4["Tier 4: xinfer-forge (Continual Retraining Daemon) • Self-Supervised Tabular MAE + InfoNCE Adaptation • Validates against Golden Attacks ..."]
+    S5["Nexus Canary OTA Rollout Engine: Staged Fleet Deployment"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

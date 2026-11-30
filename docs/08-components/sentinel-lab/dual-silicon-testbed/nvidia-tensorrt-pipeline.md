@@ -6,20 +6,13 @@ This pipeline measures inference execution across NVIDIA edge and datacenter sil
 
 ## 1. CUDA Stream & Graph Enqueue Architecture
 
-```text
- Ingress SLAB Packet Buffer (Host Pinned Memory: cudaHostAlloc)
-                             │
-                             ▼ Direct PCIe DMA Bus Transfer
- ┌─────────────────────────────────────────────────────────────┐
- │ Asynchronous CUDA Stream Execution (cudaStream_t stream_)   │
- ├─────────────────────────────────────────────────────────────┤
- │ 1. Enqueue Input Bindings via IExecutionContext::enqueueV3   │
- │ 2. Captured CUDA Graph Replay (Eliminates CPU Driver Jitter)│
- │ 3. GPU Tensor Cores evaluate FP16/INT8 Matrix Multiplication │
- └───────────────────────────┬─────────────────────────────────┘
-                             │
-                             ▼ cudaEventSynchronize()
- [ Prediction Emitted to Output Memory in Host RAM ]
+```mermaid
+flowchart TD
+    S1["Ingress SLAB Packet Buffer (Host Pinned Memory: cudaHostAlloc)"]
+    S2["Direct PCIe DMA Bus Transfer"]
+    S3["Asynchronous CUDA Stream Execution (cudaStream_t stream_) • 1. Enqueue Input Bindings via IExecutionContext::enqueueV3 • 2. Captured CUDA..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

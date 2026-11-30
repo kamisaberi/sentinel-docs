@@ -6,31 +6,19 @@ The DICOM (Digital Imaging and Communications in Medicine) dissector inspects ho
 
 ## 1. Frame Encapsulation Architecture
 
-```text
- [ TCP Port 104 / 11112 Stream ]
-                │
-                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ DULP PDU Header (6 Bytes: PDU Type, Reserved, PDU Length)   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ 0x01: A-ASSOCIATE-RQ  ▼ 0x04: P-DATA-TF       ▼ 0x07: A-ABORT
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Negotiates   │        │ Carries PDV  │        │ Immediate    │
- │ Calling/     │        │ Presentation │        │ Association  │
- │ Called AETs  │        │ Data Values  │        │ Termination  │
- └──────┬───────┘        └──────┬───────┘        └──────────────┘
-        │                       │
-        ▼ AET Whitelist Check   ▼ DICOM Command & Dataset Slicing
- ┌─────────────────────────────┐┌──────────────────────────────┐
- │ Traps Rogue Modality AETs   ││ Tag (0000,0100): CommandType │
- │ Rejecting Unknown Scanners  ││ Tag (0010,0020): Patient ID  │
- └─────────────────────────────┘│ Tag (7FE0,0010): Pixel Data  │
-                                └──────────────┬───────────────┘
-                                               │ Check Transfer Syntax
-                                               ▼
-                         [ Traps Steganography / Encrypted Ransomware Slices ]
+```mermaid
+flowchart TD
+    S1["[ TCP Port 104 / 11112 Stream ]"]
+    S2["DULP PDU Header (6 Bytes: PDU Type, Reserved, PDU Length) • 0x01: A-ASSOCIATE-RQ 0x04: P-DATA-TF 0x07: A-ABORT"]
+    S3["Negotiates / Carries PDV / Immediate • Calling/ / Presentation / Association • Called AETs / Data Values / Termination • AET Whitelist Ch..."]
+    S4["Traps Rogue Modality AETs Tag (0000,0100): CommandType • Rejecting Unknown Scanners Tag (0010,0020): Patient ID"]
+    S5["[ Traps Steganography / Encrypted Ransomware Slices ]"]
+    S6["Check Transfer Syntax"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

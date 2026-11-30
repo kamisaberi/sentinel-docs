@@ -33,7 +33,7 @@
     
     
       
-        <title>Overview - Aryorithm / Blackbox Sentinel — Master Ecosystem Portal</title>
+        <title>Repository Manual & Quickstart - Aryorithm / Blackbox Sentinel — Master Ecosystem Portal</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Repository Manual & Quickstart
             
           </span>
         </div>
@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4514,7 +4514,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4541,7 +4541,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5389,7 +5389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5416,7 +5416,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6194,7 +6194,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6211,7 +6211,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6557,7 +6557,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6584,7 +6584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7216,7 +7216,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7243,7 +7243,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8309,37 +8309,12 @@
 <li><strong>High-Speed Industrial Inspection Control:</strong> Line-rate automated sorters (e.g., 200 FPS conveyor defect ejectors) communicate over <strong>GigE Vision GVCP (<code>:3956</code>)</strong>. Malicious or errant register writes to camera exposure, gain, or trigger offsets can blind automated quality gates and cause mass manufacturing defects.</li>
 </ol>
 <p><code>vision-guard</code> is the edge vision and privacy vertical for the <strong>Aryorithm Sentinel Ecosystem</strong>. Designed for deployment on low-power industrial edge silicon (Rockchip RK3588, Intel NPU/Arc, Hailo-8, NVIDIA Jetson), it enforces <strong>deterministic sub-120 ns protocol and safety-barrier verification</strong> coupled with <strong>$0.00 cloud egress</strong>:</p>
-<div class="highlight"><pre><span></span><code> ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
- │                          PHYSICAL CAMERA &amp; HIGH-SPEED OPTICAL INGRESS                                  │
- ├──────────────────────────────────────────┬─────────────────────────────┬───────────────────────────────┤
- │ CONDUIT A: RTSP / ONVIF Stream           │ CONDUIT B: GigE Vision GVCP │ CONDUIT C: POSIX Shared Ring  │
- │ • H.264 / H.265 4K Video (:8554)         │ • Machine Vision UDP (:3956)│ • Lock-Free /dev/shm Ring     │
- │ • ONVIF Discovery &amp; Control (:3702)      │ • AIA GVCP / GVSP Framing   │ • 0-Byte Persistent Disk I/O  │
- │ • Zero Cloud Egress Gateway              │ • Micro-Defect Trigger Line │ • Ephemeral RAM Purge (VIS1)  │
- └──────────────────────────────────────────┴──────────────┬──────────────┴───────────────────────────────┘
-                                                           │
-                                                           ▼
- ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗
- ║ TIER 1: vision_guard_dissector_plugin.so (&lt; 120 ns Deterministic Safety Gate)                          ║
- ║                                                                                                        ║
- ║ • HIPAA RAM-Only Interlock : Enforces ram_only_ephemeral=1; drops any unencrypted disk retention path ║
- ║ • Optical Blinding Guard  : Detects laser dazzle saturation (&gt; 85%) and scene entropy collapse (&lt; 0.35)║
- ║ • Frame-Freeze Tripwire   : Validates strict frame_seq forward progression (rejects video replay loops)║
- ║ • GigE GVCP Register Lock : Intercepts unauthorized WRITEREG_CMD (0x0082) &amp; WRITEMEM_CMD (0x0086)     ║
- ║ • RTSP Stream Guard       : Drops hostile TEARDOWN, SET_PARAMETER, and ONVIF factory resets           ║
- ║ • PrivacyAirGap Latch     : Sub-15 ns lock-free atomic isolation of compromised video conduits         ║
- ╚═════════════════════════════════════════════════════════┬══════════════════════════════════════════════╝
-                                                           │
-                   ┌───────────────────────────────────────┴───────────────────────────────────────┐
-                   │ PASS (Frame Verified Clean)                                                   │ KERNEL_DROP / AIR-GAP
-                   ▼                                                                               ▼
- ┌───────────────────────────────────────────────────┐                           ┌─────────────────────────────────┐
- │ TIER 2: xinfer::Engine (Local Hardware NPU)       │                           │ PHYSICAL PRIVACY AIR-GAP LATCH  │
- │ • 100% On-Premises Volatile RAM Inference         │                           │ Instant Hardware Stream Cut     │
- │ • Zero-Copy Host Tensors (DMA-BUF / ShmRing)      │                           │ Protects Patient/Facility Data  │
- │ • Automated Ephemeral Memory Zeroization          │                           └─────────────────────────────────┘
- └───────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["PHYSICAL CAMERA &amp; HIGH-SPEED OPTICAL INGRESS • CONDUIT A: RTSP / ONVIF Stream CONDUIT B: GigE Vision GVCP CONDUIT C: POSIX Shared Ring • ..."]
+    S2["TIER 1: vision_guard_dissector_plugin.so (＜ 120 ns Deterministic Safety Gate) • • HIPAA RAM-Only Interlock : Enforces ram_only_ephemeral=..."]
+    S3["TIER 2: xinfer::Engine (Local Hardware NPU) / PHYSICAL PRIVACY AIR-GAP LATCH • • 100% On-Premises Volatile RAM Inference / Instant Hardwa..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-zero-retention-memory-architecture-hipaa-gdpr-by-design">2. Zero-Retention Memory Architecture: HIPAA &amp; GDPR by Design</h2>
 <p>In healthcare inpatient rooms and critical defense enclaves, saving raw video frames to disk creates permanent legal and regulatory exposure under <strong>HIPAA (45 CFR § 164.312)</strong> and <strong>GDPR Article 25 (Privacy by Design)</strong>.</p>
@@ -8727,13 +8702,13 @@ make<span class="w"> </span>vision-down
         
         
           
-          <a href="../xinfer-essential/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../xinfer-essential/" class="md-footer__link md-footer__link--next" aria-label="Next: Executive Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Executive Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

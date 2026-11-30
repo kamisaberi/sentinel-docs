@@ -12,22 +12,29 @@ Managing cybersecurity across distributed critical infrastructure—such as doze
 
 ## 1. The "Attacked Once, Immune Everywhere" Paradigm
 
-```text
- 1. ADVERSARY LAUNCHES ZERO-DAY ATTACK:
-    Target: Electrical Substation Alpha (Munich East)
-    Mitigation: In-kernel eBPF drop executed in 0.82 µs.
-              │
-              ▼ Emits Threat IoC to Nexus Hub via gRPC Port 50051 (Transit: ~14 ms)
- 2. NEXUS COLLECTIVE DEFENSE BUS:
-    Evaluates severity, checks originator loop suppression, and fans out rule.
-              │
-              ▼ Parallel Fanout over Streaming gRPC Channels (Transit: ~18 ms)
- 3. FLEET-WIDE IMMUNITY ENFORCED:
-    Target: 4,999 Remaining Substations across Europe
-    Reaction: KernelDropInjector writes IP to blocked_ip_map in driver space.
-              │
-              ▼
- TOTAL FLEET SYNCHRONIZATION TIME: 32 ms (< 50 ms SLA Bound)
+```mermaid
+flowchart TD
+    S1["1. ADVERSARY LAUNCHES ZERO-DAY ATTACK:"]
+    S2["Target: Electrical Substation Alpha (Munich East)"]
+    S3["Mitigation: In-kernel eBPF drop executed in 0.82 µs."]
+    S4["Emits Threat IoC to Nexus Hub via gRPC Port 50051 (Transit: ~14 ms)"]
+    S5["2. NEXUS COLLECTIVE DEFENSE BUS:"]
+    S6["Evaluates severity, checks originator loop suppression, and fans out rule."]
+    S7["Parallel Fanout over Streaming gRPC Channels (Transit: ~18 ms)"]
+    S8["3. FLEET-WIDE IMMUNITY ENFORCED:"]
+    S9["Target: 4,999 Remaining Substations across Europe"]
+    S10["Reaction: KernelDropInjector writes IP to blocked_ip_map in driver space."]
+    S11["TOTAL FLEET SYNCHRONIZATION TIME: 32 ms (＜ 50 ms SLA Bound)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

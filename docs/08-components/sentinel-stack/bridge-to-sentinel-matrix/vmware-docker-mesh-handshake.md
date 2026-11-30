@@ -6,23 +6,29 @@ The ultimate goal of `sentinel-stack` is to enable immediate testing inside the 
 
 ## 1. Handshake Flow
 
-```text
- 1. Developer runs: sudo ./install.sh
-    [ Compiles all 6 tiers -> Installs to host -> Harvests into matrix/shared/ ]
-                           │
-                           ▼ Installation completes in < 8 minutes
- 2. Developer enters simulation directory:
-    $ cd /opt/sentinel-matrix
-                           │
-                           ▼
- 3. Developer launches mesh:
-    $ make up
-    [ Containers boot instantly using pre-staged binaries and libraries ]
-                           │
-                           ▼
- 4. Developer opens live dashboard:
-    $ make tui
-    [ Full cyber-range digital twin is live and interactive! ]
+```mermaid
+flowchart TD
+    S1["1. Developer runs: sudo ./install.sh"]
+    S2["Compiles all 6 tiers -＞ Installs to host -＞ Harvests into matrix/shared"]
+    S3["Installation completes in ＜ 8 minutes"]
+    S4["2. Developer enters simulation directory:"]
+    S5["$ cd /opt/sentinel-matrix"]
+    S6["3. Developer launches mesh:"]
+    S7["$ make up"]
+    S8["[ Containers boot instantly using pre-staged binaries and libraries ]"]
+    S9["4. Developer opens live dashboard:"]
+    S10["$ make tui"]
+    S11["[ Full cyber-range digital twin is live and interactive! ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

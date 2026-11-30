@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2720,7 +2720,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2812,7 +2812,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2904,7 +2904,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2996,7 +2996,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3088,7 +3088,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3115,7 +3115,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3747,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3774,7 +3774,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4516,7 +4516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4543,7 +4543,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4679,7 +4679,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5724,7 +5724,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6491,7 +6491,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6610,7 +6610,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7269,7 +7269,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8145,19 +8145,10 @@
 <p><code>sentinel-nexus</code> implements a strict <strong><code>NEXUS_ENV</code> Runtime Security Gate</strong> (<code>HttpServer.cpp</code>) that enforces a hard boundary between physical production environments (<code>production</code>) and virtualized range meshes (<code>simulation</code>).</p>
 <hr />
 <h2 id="1-operating-mode-comparison">1. Operating Mode Comparison</h2>
-<div class="highlight"><pre><span></span><code>                                 ┌─────────────────────────────┐
-                                 │   NEXUS_ENV Runtime Gate    │
-                                 └──────────────┬──────────────┘
-                                                │
-         ┌──────────────────────────────────────┴──────────────────────────────────────┐
-         ▼ MODE: "production" (Default)                                                 ▼ MODE: "simulation"
- ┌─────────────────────────────────────────────┐                               ┌─────────────────────────────────────────────┐
- │ • Attack Simulation Endpoints: DISABLED     │                               │ • Attack Simulation Endpoints: ENABLED      │
- │ • Triggering /api/v1/range/attack -&gt; 403   │                               │ • Red-Team Simulation Buttons Rendered      │
- │ • DOM UI: Strips All Red-Team Attack Buttons│                               │ • Target: sentinel-matrix Subnet (10.240.0) │
- │ • Frame 4: Displays In-Kernel SLA Audits    │                               │ • Range Orchestrator (scenario_engine.py)  │
- └─────────────────────────────────────────────┘                               └─────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["NEXUS_ENV Runtime Gate • MODE: 'production' (Default) MODE: 'simulation'"]
+    S2["Attack Simulation Endpoints: DISABLED / • Attack Simulation Endpoints: ENABLED • • Triggering /api/v1/range/attack -＞ 403 / • Red-Team Si..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-in-engine-security-gate-implementation-httpservercpp">2. In-Engine Security Gate Implementation (<code>HttpServer.cpp</code>)</h2>
 <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sentinel_nexus/HttpServer.hpp&gt;</span>

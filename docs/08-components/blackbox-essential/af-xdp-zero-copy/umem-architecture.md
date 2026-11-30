@@ -8,23 +8,20 @@ AF_XDP (Address Family XDP, formerly XSK) provides low-latency, high-throughput 
 
 A UMEM is allocated as a contiguous memory block in user-space RAM, divided into fixed-size regions called **chunks** (typically 2048 or 4096 bytes, matching standard page or jumbo frame boundaries):
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                     blackbox::UmemArea (Host RAM)                           │
- │   - Size: 128 MB (32,768 Chunks x 4096 Bytes)                               │
- │   - Aligned to 4096-Byte Page Boundaries (posix_memalign / mmap)            │
- └─────────────────────────────────────────────────────────────────────────────┘
-      │ Chunk 0          │ Chunk 1          │ Chunk 2          │ Chunk 32767
-      ▼ (4096 Bytes)     ▼ (4096 Bytes)     ▼ (4096 Bytes)     ▼ (4096 Bytes)
- ┌──────────────────┬──────────────────┬──────────────────┬─────── ... ────────┐
- │ Packet Header    │ Packet Header    │ Packet Header    │ Packet Header      │
- │ & Frame Payload  │ & Frame Payload  │ & Frame Payload  │ & Frame Payload    │
- └──────────────────┴──────────────────┴──────────────────┴────────────────────┘
-      ▲                  ▲                  ▲                  ▲
-      │ Direct DMA Write │ Direct DMA Write │ Direct DMA Write │ Direct DMA Write
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │              Network Interface Card (NIC) Hardware DMA Controller           │
- └─────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph UMEM["blackbox::UmemArea (Host RAM • 128 MB • 32,768 Chunks x 4096 Bytes • Page-Aligned)"]
+        C0["Chunk 0 (4096 B)<br/>Packet Header & Frame Payload"]
+        C1["Chunk 1 (4096 B)<br/>Packet Header & Frame Payload"]
+        C2["Chunk 2 (4096 B)<br/>Packet Header & Frame Payload"]
+        CN["Chunk 32767 (4096 B)<br/>Packet Header & Frame Payload"]
+    end
+
+    DMA["Network Interface Card (NIC) Hardware DMA Controller"]
+    DMA -->|"Direct Zero-Copy DMA Write"| C0
+    DMA -->|"Direct Zero-Copy DMA Write"| C1
+    DMA -->|"Direct Zero-Copy DMA Write"| C2
+    DMA -->|"Direct Zero-Copy DMA Write"| CN
 ```
 
 ---

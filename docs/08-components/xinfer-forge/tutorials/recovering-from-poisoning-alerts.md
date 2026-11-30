@@ -8,31 +8,17 @@ This tutorial explains how to investigate why a batch was rejected and how to sa
 
 ## 1. Triage Workflow
 
-```text
- [ Purge Circuit Fired: Safety Gate S(θ*) < 1.000 ]
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 1: Inspect Forge Log: /var/log/sentinel/forge_*.log    │
- │  - Identify which specific Golden Attack vector failed      │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 2: Inspect Quarantined Dataset                         │
- │  - Path: /var/lib/sentinel-nexus/quarantine/forge_*.csv     │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 3: Run Anomaly Isolation Script (isolate_poison.py)    │
- │  - Finds cluster pulling decision boundary toward exploit   │
- └───────────────────────┬─────────────────────────────────────┘
-                         │
-                         ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Step 4: Sanitize & Resume Autonomous Loop                   │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Purge Circuit Fired: Safety Gate S(θ*) ＜ 1.000 ]"]
+    S2["Step 1: Inspect Forge Log: /var/log/sentinel/forge_*.log • Identify which specific Golden Attack vector failed"]
+    S3["Step 2: Inspect Quarantined Dataset • Path: /var/lib/sentinel-nexus/quarantine/forge_*.csv"]
+    S4["Step 3: Run Anomaly Isolation Script (isolate_poison.py) • Finds cluster pulling decision boundary toward exploit"]
+    S5["Step 4: Sanitize & Resume Autonomous Loop"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

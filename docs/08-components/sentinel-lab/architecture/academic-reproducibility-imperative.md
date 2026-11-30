@@ -8,26 +8,11 @@ This methodology introduces what `sentinel-lab` defines as the **"CSV Illusion"*
 
 ## 1. The "CSV Illusion" vs. Real-World Systems
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ THE CSV ILLUSION (Standard Academic Literature)             │
- ├─────────────────────────────────────────────────────────────┤
- │ • Training on static, pre-extracted, pre-cleaned CSV tables │
- │ • Ignores packet arrival timings and inter-arrival jitter   │
- │ • Zero PCIe bus serialization, zero DMA transfers           │
- │ • Evaluates theoretical classification, NOT active drop     │
- │ • Reports 99.9% accuracy; COLLAPSES to < 50% on live wire   │
- └─────────────────────────────────────────────────────────────┘
-                               VS
- ┌─────────────────────────────────────────────────────────────┐
- │ HARDWARE-IN-THE-LOOP REALITY (Sentinel-Lab Paradigm)        │
- ├─────────────────────────────────────────────────────────────┤
- │ • Features streamed as raw binary wire frames (SLAB)        │
- │ • Ingress through real Linux network drivers (AF_PACKET)    │
- │ • Measured from wire arrival to in-kernel drop (< 0.84 µs)  │
- │ • Accounts for CPU cache eviction, memory bus stalls        │
- │ • 100% reproducible on physical bare-metal hardware         │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["THE CSV ILLUSION (Standard Academic Literature) • • Training on static, pre-extracted, pre-cleaned CSV tables • • Ignores packet arrival ..."]
+    S2["HARDWARE-IN-THE-LOOP REALITY (Sentinel-Lab Paradigm) • • Features streamed as raw binary wire frames (SLAB) • • Ingress through real Linu..."]
+    S1 --> S2
 ```
 
 ---

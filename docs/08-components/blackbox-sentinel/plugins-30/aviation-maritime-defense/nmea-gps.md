@@ -6,23 +6,13 @@ The NMEA dissector monitors marine and aviation GPS/GNSS receiver sentences comm
 
 ## 1. Sentence Parsing & Validation
 
-```text
- [ Sentence: $GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47 ]
-                                      │
-                                      ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Hardware XOR Checksum Verification (Must match 0x47)     │
- │ 2. Satellite Fix Quality Check (0 = Invalid, 1 = GPS Fix)   │
- │ 3. Satellite Tracking Count (Must be >= 4 for 3D Fix)       │
- │ 4. HDOP Validation (Horizontal Dilution of Precision <= 2.0)│
- └────────────────────────────────────┬────────────────────────┘
-                                      │
-                                      ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Positional Delta Engine                                     │
- │  - Traps instantaneous coordinate teleportation             │
- │  - Flags satellite count drops accompanied by sudden jumps  │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Sentence: $GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47 ]"]
+    S2["1. Hardware XOR Checksum Verification (Must match 0x47) • 2. Satellite Fix Quality Check (0 = Invalid, 1 = GPS Fix) • 3. Satellite Tracki..."]
+    S3["Positional Delta Engine • Traps instantaneous coordinate teleportation • Flags satellite count drops accompanied by sudden jumps"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

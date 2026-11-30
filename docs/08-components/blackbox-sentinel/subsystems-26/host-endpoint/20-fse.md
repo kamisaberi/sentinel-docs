@@ -6,29 +6,13 @@
 
 ## 1. Physical Firmware Audit Pipeline
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Direct SPI Controller Access (/dev/mem / MTD driver)        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ UEFI Firmware Volume (FV) Dissector                         │
- │   - Traverses Firmware File System (FFS) headers            │
- │   - Extracts PE32/TE EFI drivers and DXE executables        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ SHA-256 Hash  │       │ Verify Secure │       │ Compare with  │
- │ Extraction    │       │ Boot db/dbx   │       │ TPM 2.0 PCR 0 │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         └───────────────────────┼───────────────────────┘
-                                 │
-                                 ▼
- [ Detects Rootkits, MoonBounce, CosmicStrand, and BlackLotus ]
+```mermaid
+flowchart TD
+    S1["Direct SPI Controller Access (/dev/mem / MTD driver)"]
+    S2["UEFI Firmware Volume (FV) Dissector • Traverses Firmware File System (FFS) headers • Extracts PE32/TE EFI drivers and DXE executables"]
+    S3["SHA-256 Hash / Verify Secure / Compare with • Extraction / Boot db/dbx / TPM 2.0 PCR 0 • [ Detects Rootkits, MoonBounce, CosmicStrand, an..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

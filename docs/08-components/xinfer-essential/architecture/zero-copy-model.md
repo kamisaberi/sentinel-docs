@@ -8,36 +8,29 @@ In high-throughput edge systems, memory copying over the system bus introduces l
 
 ## 1. Traditional Path vs. `xInfer` Zero-Copy Path
 
-```text
-TRADITIONAL INFERENCE PIPELINE (4 Copies, High Cache Thrashing):
-[Kernel Space NIC / V4L2]
-       │  copy 1 (read/recv syscall)
-       ▼
-[Userspace Socket Buffer]
-       │  copy 2 (Vector assembly / normalizer)
-       ▼
-[Framework Input Buffer]
-       │  copy 3 (Driver staging buffer)
-       ▼
-[Pinned Driver Memory]
-       │  copy 4 (PCIe DMA transfer)
-       ▼
-[Accelerator Memory / GPU / NPU SRAM]
-
---------------------------------------------------------------------------------
-
-XINFER ZERO-COPY PIPELINE (0 Host Copies, True Direct DMA):
-[Kernel Driver / eBPF XDP / V4L2 Camera]
-       │
-       │ Direct Physical Address / DMA-BUF File Descriptor
-       ▼
-+─────────────────────────────────────────────────────────────────────────────+
-| xinfer::Tensor (DMA-BUF Shared File Descriptor Reference)                   |
-|  - Physical Pages Mapped Directly via /dev/dma_heap or DRM Driver           |
-+─────────────────────────────────────────────────────────────────────────────+
-       │
-       ▼
-[Accelerator Memory Engine: TensorRT / OpenVINO / RKNN NPU Core]
+```mermaid
+flowchart TD
+    S1["TRADITIONAL INFERENCE PIPELINE (4 Copies, High Cache Thrashing):"]
+    S2["[Kernel Space NIC / V4L2]"]
+    S3["[Userspace Socket Buffer]"]
+    S4["[Framework Input Buffer]"]
+    S5["[Pinned Driver Memory]"]
+    S6["[Accelerator Memory / GPU / NPU SRAM]"]
+    S7["XINFER ZERO-COPY PIPELINE (0 Host Copies, True Direct DMA):"]
+    S8["[Kernel Driver / eBPF XDP / V4L2 Camera]"]
+    S9["copy 1 (read/recv syscall) • copy 2 (Vector assembly / normalizer) • copy 3 (Driver staging buffer) • copy 4 (PCIe DMA transfer) • Direct..."]
+    S10["xinfer::Tensor (DMA-BUF Shared File Descriptor Reference) • Physical Pages Mapped Directly via /dev/dma_heap or DRM Driver"]
+    S11["[Accelerator Memory Engine: TensorRT / OpenVINO / RKNN NPU Core]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
 ```
 
 ---

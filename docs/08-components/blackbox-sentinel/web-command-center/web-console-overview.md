@@ -6,31 +6,17 @@
 
 ## 1. Embedded Server Architecture
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Web Browser (Operator Workstation / Engineering Laptop)     │
- └──────────────────────────────▲──────────────────────────────┘
-                                │ HTTPS TLS 1.3 (Port 8443)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox-sentinel: Embedded HTTPS Server Core               │
- │  - Native C++20 Non-Blocking HTTP/1.1 & HTTP/2 Engine       │
- │  - TLS 1.3 Termination (OpenSSL EVP Session Management)     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Static Assets Router  ▼ REST API Dispatcher   ▼ Real-Time SSE Stream
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Serves       │        │ Handles      │        │ Pushes 10 Hz │
- │ In-Memory    │        │ JSON APIs    │        │ Telemetry to │
- │ Pre-Compiled │        │ (/api/v1/...)│        │ Web Client   │
- │ HTML5 Bundle │        │              │        │ (/stream)    │
- └──────────────┘        └──────┬───────┘        └──────────────┘
-                                │ In-Process State Access
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Subsystem States, eBPF Maps, and AI Diagnostics             │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Web Browser (Operator Workstation / Engineering Laptop) • HTTPS TLS 1.3 (Port 8443)"]
+    S2["blackbox-sentinel: Embedded HTTPS Server Core • Native C++20 Non-Blocking HTTP/1.1 & HTTP/2 Engine • TLS 1.3 Termination (OpenSSL EVP Ses..."]
+    S3["Serves / Handles / Pushes 10 Hz • In-Memory / JSON APIs / Telemetry to • Pre-Compiled / (/api/v1/...) / Web Client • HTML5 Bundle / (/str..."]
+    S4["In-Process State Access"]
+    S5["Subsystem States, eBPF Maps, and AI Diagnostics"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

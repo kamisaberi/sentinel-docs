@@ -121,25 +121,15 @@ This tutorial demonstrates how to ingest raw 16-bit radiometric thermal camera d
 
 ## 1. Processing Chain
 
-```text
-[ 16-Bit Centi-Kelvin Sensor Frame (160x120 raw uint16_t) ]
-                            │
-                            ▼
-+─────────────────────────────────────────────────────────────+
-| libxinfer_plugin_thermal.so (Radiometric Normalizer)         |
-|   - Dead-pixel interpolation & noise reduction              |
-|   - Converts centi-Kelvin to Celsius                        |
-|   - Maps range [0.0°C, 150.0°C] into normalized [0.0, 1.0]  |
-+─────────────────────────────────────────────────────────────+
-                            │
-                            ▼
-+─────────────────────────────────────────────────────────────+
-| xinfer::InferenceEngine (Thermal Profiling Autoencoder)     |
-|   - Evaluates normal operational heat dissipation patterns  |
-+─────────────────────────────────────────────────────────────+
-                            │
-                            ▼
-[ Max Hotspot Detection & Impending Bearing Failure Warning ]
+```mermaid
+flowchart TD
+    S1["[ 16-Bit Centi-Kelvin Sensor Frame (160x120 raw uint16_t) ]"]
+    S2["libxinfer_plugin_thermal.so (Radiometric Normalizer) • Dead-pixel interpolation & noise reduction • Converts centi-Kelvin to Celsius • Ma..."]
+    S3["xinfer::InferenceEngine (Thermal Profiling Autoencoder) • Evaluates normal operational heat dissipation patterns"]
+    S4["[ Max Hotspot Detection & Impending Bearing Failure Warning ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---
@@ -257,15 +247,15 @@ This tutorial demonstrates how to run a primary production model and a secondary
 
 ## 1. Dual-Model Architecture
 
-```text
-[ Ingress Network Telemetry ]
-              │
-              ├───► [ Primary Engine (v1) ] ──► Fast-Path Mitigation (<12 µs)
-              │
-              └───► [ Asynchronous Shadow Queue ]
-                            │
-                            ▼
-                    [ Shadow Engine (v2) ] ──► Metric Divergence Logging (0 ms Impact)
+```mermaid
+flowchart TD
+    S1["[ Ingress Network Telemetry ]"]
+    S2["Primary Engine (v1)"]
+    S3["Asynchronous Shadow Queue"]
+    S4["Shadow Engine (v2)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

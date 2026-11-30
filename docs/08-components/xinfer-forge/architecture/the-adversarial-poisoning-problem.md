@@ -16,10 +16,13 @@ Where $\tilde{x}_t$ represents a perturbed vector introduced by the adversary at
 
 $$\tilde{x}_t = x_{\text{benign}} + \epsilon_t \cdot (x_{\text{attack}} - x_{\text{benign}}), \quad \epsilon_t \ll 1$$
 
-```text
- ADVERSARIAL DRIFT MANIFOLD:
- Baseline Normal (t=0) ──► Perturbation (t=1) ──► Perturbation (t=2) ──► Exploit Accepted (t=N)
-        [ 0.10 ]                 [ 0.25 ]               [ 0.50 ]               [ ATTACK NORMALIZED ]
+```mermaid
+flowchart TD
+    S1["ADVERSARIAL DRIFT MANIFOLD:"]
+    S2["Baseline Normal (t=0) Perturbation (t=1) Perturbation (t=2) Exploit Accepted (t=N)"]
+    S3["[ 0.10 ] [ 0.25 ] [ 0.50 ] [ ATTACK NORMALIZED ]"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 Over $N$ retraining cycles, the decision boundary shifts until the full exploit $x_{\text{attack}}$ no longer triggers an anomaly threshold.
@@ -30,23 +33,13 @@ Over $N$ retraining cycles, the decision boundary shifts until the full exploit 
 
 `xinfer-forge` prevents data poisoning through its **immutable golden attack safety gate**:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Candidate Model Parameters: θ*                              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │ Evaluated against Golden Attacks (configs/safety/)
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Zero-Tolerance Safety Verification Invariant:               │
- │                 S(θ*) = ⋀_{i=1}^{M} [ Loss(a_i; θ*) > τ ]   │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ S(θ*) == 1 (100% Pass)                        ▼ S(θ*) == 0 (Any Miss)
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Candidate Approved          │         │ POISONING ATTEMPT DETECTED  │
- │ Compile & Stage to Fleet    │         │ Immediate Deletion of θ*    │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Candidate Model Parameters: θ* • Evaluated against Golden Attacks (configs/safety/)"]
+    S2["Zero-Tolerance Safety Verification Invariant: • S(θ*) = ⋀_{i=1}^{M} [ Loss(a_i; θ*) ＞ τ ] • S(θ*) == 1 (100% Pass) S(θ*) == 0 (Any Miss)"]
+    S3["Candidate Approved / POISONING ATTEMPT DETECTED • Compile & Stage to Fleet / Immediate Deletion of θ*"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 Even if an attacker injects subtle perturbations into the ambient training batches, the safety gate enforces that the model must maintain detection of historical exploits. If candidate weights exhibit performance regression on any historical attack, the model is rejected.

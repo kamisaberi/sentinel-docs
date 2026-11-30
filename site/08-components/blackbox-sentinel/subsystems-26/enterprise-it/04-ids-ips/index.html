@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2285,7 +2285,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3086,7 +3086,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3205,7 +3205,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3297,7 +3297,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3389,7 +3389,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3481,7 +3481,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3573,7 +3573,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3665,7 +3665,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3692,7 +3692,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4324,7 +4324,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4351,7 +4351,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5091,7 +5091,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5118,7 +5118,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5966,7 +5966,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5993,7 +5993,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6760,7 +6760,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6852,7 +6852,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6879,7 +6879,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7511,7 +7511,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7538,7 +7538,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8424,27 +8424,14 @@
 <p><code>04_ids_ips</code> executes inline pattern matching over packet streams using a SIMD-accelerated <strong>Aho-Corasick automaton</strong>. When an exploit signature matches, it commands Tier 2 <code>libblackbox</code> to block the attacker in kernel driver space in <span class="arithmatex">\(&lt; 0.84\,\mu\text{s}\)</span>.</p>
 <hr />
 <h2 id="1-architectural-pipeline">1. Architectural Pipeline</h2>
-<div class="highlight"><pre><span></span><code> [ Ingress Packet Stream ]
-            │
-            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ SIMD-Accelerated Aho-Corasick Matcher (AVX2 / AVX-512)      │
- │  - Matches 45,000+ Signatures Simultaneously                │
- │  - Scans L4 Payloads in a Single Memory Pass                │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Match Detected                                ▼ Clean Flow
- ┌─────────────────────────────┐                 ┌─────────────┐
- │ Threat Identified (CVE-XXXX)│                 │ Return PASS │
- └──────────────┬──────────────┘                 └─────────────┘
-                │
-                ▼ Commands Tier 2 Kernel Hook
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox::XdpManager::block_ip(src_ip, 3600)                │
- │ -&gt; All subsequent packets dropped in &lt; 0.84 µs              │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Ingress Packet Stream ]"]
+    S2["SIMD-Accelerated Aho-Corasick Matcher (AVX2 / AVX-512) • Matches 45,000+ Signatures Simultaneously • Scans L4 Payloads in a Single Memory..."]
+    S3["Threat Identified (CVE-XXXX) / Return PASS • Commands Tier 2 Kernel Hook"]
+    S4["blackbox::XdpManager::block_ip(src_ip, 3600) • ＞ All subsequent packets dropped in ＜ 0.84 µs"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-in-kernel-integration">2. In-Kernel Integration</h2>
 <p>Unlike legacy Snort or Suricata daemons that run in user space and suffer context-switch delays, <code>04_ids_ips</code> directly populates the eBPF <code>blocked_ip_map</code>. The attacker's network connection is severed before the exploit's second packet reaches the host OS.</p>

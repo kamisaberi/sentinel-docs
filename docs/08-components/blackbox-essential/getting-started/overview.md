@@ -10,24 +10,31 @@ Modern industrial plants, power substations, autonomous vehicles, and financial 
 
 Traditional network defense platforms (e.g., Snort, Suricata in NFQUEUE mode, Zeek) rely on copying packets from the kernel to user-space memory via Linux raw sockets (`AF_PACKET`) or Netfilter queues:
 
-```text
-CONVENTIONAL USERSPACE MITIGATION (15 to 60 Milliseconds Latency Penalty):
-[ Network Wire ] 
-       │
-       ▼ (1) NIC DMA Transfer
-[ Kernel sk_buff Allocation ] ────► High CPU Memory Pressure & Cache Eviction
-       │
-       ▼ (2) Linux TCP/IP Stack Traversal
-[ Netfilter / iptables Hooks ]
-       │
-       ▼ (3) Copy to Userspace Buffer
-[ Userspace EDR Daemon / Python / JVM ]
-       │
-       ▼ (4) Threat Evaluation & Rule Match
-[ Generate Mitigation Command ]
-       │
-       ▼ (5) Kernel System Call (iptables -A INPUT -s ... -j DROP)
-[ Update Netfilter Ruleset ] ────► Triggers Global Table Lock Contention
+```mermaid
+flowchart TD
+    S1["CONVENTIONAL USERSPACE MITIGATION (15 to 60 Milliseconds Latency Penalty):"]
+    S2["[ Network Wire ]"]
+    S3["(1) NIC DMA Transfer"]
+    S4["Kernel sk_buff Allocation"]
+    S5["(2) Linux TCP/IP Stack Traversal"]
+    S6["[ Netfilter / iptables Hooks ]"]
+    S7["(3) Copy to Userspace Buffer"]
+    S8["[ Userspace EDR Daemon / Python / JVM ]"]
+    S9["(4) Threat Evaluation & Rule Match"]
+    S10["[ Generate Mitigation Command ]"]
+    S11["(5) Kernel System Call (iptables -A INPUT -s ... -j DROP)"]
+    S12["Update Netfilter Ruleset"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
+    S11 --> S12
 ```
 
 Under heavy volumetric attacks (e.g., $10\text{ Gbps}$ SYN flood or SCADA Modbus overrides), user-space daemons freeze due to context switching and packet queue exhaustion.
@@ -38,22 +45,23 @@ Under heavy volumetric attacks (e.g., $10\text{ Gbps}$ SYN flood or SCADA Modbus
 
 `blackbox-essential` executes packet filtering at the earliest possible execution point in the Linux kernel: inside the network device driver immediately after DMA reception, before memory is allocated for socket buffers (`sk_buff`):
 
-```text
-BLACKBOX-ESSENTIAL SUB-MICROSECOND FAST PATH (< 0.84µs Total SLA):
-[ Network Wire ] 
-       │
-       ▼ (1) NIC DMA Ingress
-[ Native XDP Hook (Driver Ring) ] ──► Zero sk_buff allocation
-       │
-       ├───► [ BPF Hash Map Lookup: blocked_ip_map ]
-       │            │
-       │            ▼
-       │      [ MATCH: Return XDP_DROP (< 0.84 µs) ] ──► Frame dropped on wire
-       │
-       └───► [ NO MATCH: Return XDP_PASS ]
-                    │
-                    ▼
-             [ Linux TCP/IP Stack ]
+```mermaid
+flowchart TD
+    S1["BLACKBOX-ESSENTIAL SUB-MICROSECOND FAST PATH (＜ 0.84µs Total SLA):"]
+    S2["[ Network Wire ]"]
+    S3["(1) NIC DMA Ingress"]
+    S4["Native XDP Hook (Driver Ring)"]
+    S5["BPF Hash Map Lookup: blocked_ip_map"]
+    S6["NO MATCH: Return XDP_PASS"]
+    S7["[ Linux TCP/IP Stack ]"]
+    S8["[ MATCH: Return XDP_DROP (＜ 0.84 µs) ] Frame dropped on wire"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ---

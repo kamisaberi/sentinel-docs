@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1410,7 +1410,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2197,7 +2197,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2224,7 +2224,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2910,7 +2910,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3029,7 +3029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3121,7 +3121,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3213,7 +3213,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3305,7 +3305,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3397,7 +3397,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3489,7 +3489,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3516,7 +3516,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4148,7 +4148,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4175,7 +4175,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4915,7 +4915,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4942,7 +4942,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5790,7 +5790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5817,7 +5817,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6584,7 +6584,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6676,7 +6676,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6703,7 +6703,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7335,7 +7335,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7362,7 +7362,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8276,26 +8276,26 @@
 <p><code>blackbox-essential</code> supports multiple XDP execution modes depending on network hardware, virtualization layers, and host driver capabilities.</p>
 <hr />
 <h2 id="1-architectural-comparison">1. Architectural Comparison</h2>
-<div class="highlight"><pre><span></span><code>NATIVE DRIVER MODE (XDP_FLAGS_DRV_MODE):
-[ NIC Hardware DMA ] ──► [ Driver Rx Ring ] ──► [ xdp_filter.o ] ──► XDP_DROP (&lt; 0.84 µs)
-                                                       │
-                                                       ▼ XDP_PASS
-                                             [ alloc_skb() ] ──► Linux Network Stack
-
---------------------------------------------------------------------------------
-
-GENERIC SKB MODE (XDP_FLAGS_SKB_MODE):
-[ NIC Hardware DMA ] ──► [ Driver Rx Ring ] ──► [ alloc_skb() ]
-                                                       │
-                                                       ▼
-                                            [ netif_receive_skb() ]
-                                                       │
-                                                       ▼
-                                              [ xdp_filter.o ] ──► XDP_DROP (~2.5 - 5.0 µs)
-                                                       │
-                                                       ▼ XDP_PASS
-                                             [ TCP/IP Stack ]
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["NATIVE DRIVER MODE (XDP_FLAGS_DRV_MODE):"]
+    S2["NIC Hardware DMA"]
+    S3["Driver Rx Ring"]
+    S4["xdp_filter.o"]
+    S5["XDP_PASS"]
+    S6["alloc_skb()"]
+    S7["GENERIC SKB MODE (XDP_FLAGS_SKB_MODE):"]
+    S8["[ netif_receive_skb() ]"]
+    S9["XDP_PASS"]
+    S10["[ TCP/IP Stack ]"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4
+    S4 --&gt; S5
+    S5 --&gt; S6
+    S6 --&gt; S7
+    S7 --&gt; S8
+    S8 --&gt; S9
+    S9 --&gt; S10</code></pre>
 <hr />
 <h2 id="2-mode-trade-off-matrix">2. Mode Trade-Off Matrix</h2>
 <table>

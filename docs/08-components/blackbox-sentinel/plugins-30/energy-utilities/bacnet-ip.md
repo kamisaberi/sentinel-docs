@@ -6,36 +6,19 @@ The BACnet/IP dissector monitors building management systems (BMS), commercial H
 
 ## 1. Packet Topology & Dissection
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ BVLL Header (BACnet Virtual Link Layer - 4 Bytes)           │
- │  [ Type: 0x81 ] [ Function: 1B ] [ BVLC Length: 2B ]        │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼ Function 0x0A: Original-Unicast-NPDU
- ┌─────────────────────────────────────────────────────────────┐
- │ NPDU (Network Protocol Data Unit - Version 1)               │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ BACnet APDU (Application Protocol Data Unit)                │
- │  [ PDU Type: 1B ] [ Service Choice: 1B ]                    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Read Operations       ▼ Write Operations      ▼ Device Control
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ Service 12:  │        │ Service 15:  │        │ Service 00:  │
- │ ReadProperty │        │ WriteProperty│        │ I-Am         │
- │ (Telemetry)  │        │ (Setpoint)   │        │ Service 17:  │
- └──────────────┘        └──────┬───────┘        │ DeviceCommOff│
-                                │                └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Violation Evaluated
-                                            ▼
-               [ Environmental Sabotage Overrides Purged ]
+```mermaid
+flowchart TD
+    S1["BVLL Header (BACnet Virtual Link Layer - 4 Bytes) • [ Type: 0x81 ] [ Function: 1B ] [ BVLC Length: 2B ] • Function 0x0A: Original-Unicast..."]
+    S2["NPDU (Network Protocol Data Unit - Version 1)"]
+    S3["BACnet APDU (Application Protocol Data Unit) • [ PDU Type: 1B ] [ Service Choice: 1B ] • Read Operations Write Operations Device Control"]
+    S4["Service 12: / Service 15: / Service 00: • ReadProperty / WriteProperty / I-Am • (Telemetry) / (Setpoint) / Service 17:"]
+    S5["[ Environmental Sabotage Overrides Purged ]"]
+    S6["Violation Evaluated"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

@@ -6,25 +6,17 @@ The NVDEC Video Unpacker plugin leverages NVIDIA’s dedicated silicon hardware 
 
 ## 1. Zero-Copy Hardware Pipeline
 
-```text
-[ RTSP Camera H.264/HEVC Bitstream ]
-                  │
-                  ▼
-+─────────────────────────────────────────────────────────────+
-| Dedicated NVDEC Hardware ASIC on GPU                        |
-|   - Bitstream Parsing & Entropy Decoding                    |
-|   - Motion Compensation & Inverse Transform                 |
-+─────────────────────────────────────────────────────────────+
-                  │
-                  ▼ Direct Hardware DMA
-+─────────────────────────────────────────────────────────────+
-| CUDA Device Memory (NV12 / YUV420 Surface)                  |
-|   - Color Space Conversion via CUDA Kernel (NV12 -> RGB Planar)
-|   - Normalization & Resizing (e.g. 1920x1080 -> 640x640x3)  |
-+─────────────────────────────────────────────────────────────+
-                  │
-                  ▼ Pointer Aliased directly to Inference Input
-[ TensorRT Engine Execution Context (xinfer::InferenceEngine) ]
+```mermaid
+flowchart TD
+    S1["[ RTSP Camera H.264/HEVC Bitstream ]"]
+    S2["Dedicated NVDEC Hardware ASIC on GPU • Bitstream Parsing & Entropy Decoding • Motion Compensation & Inverse Transform"]
+    S3["Direct Hardware DMA"]
+    S4["CUDA Device Memory (NV12 / YUV420 Surface) • Color Space Conversion via CUDA Kernel (NV12 -＞ RGB Planar) • Normalization & Resizing (e.g...."]
+    S5["Pointer Aliased directly to Inference Input • [ TensorRT Engine Execution Context (xinfer::InferenceEngine) ]"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

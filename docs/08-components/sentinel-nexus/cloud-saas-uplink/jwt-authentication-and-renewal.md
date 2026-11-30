@@ -6,25 +6,19 @@
 
 ## 1. Authentication Lifecycle Sequence
 
-```text
- SaaSConnector Startup
-          │
-          ▼ Check data/cloud_session.json
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Does a valid cached JWT exist with > 5 minutes lease?    │
- └────────┬───────────────────────────────────────────┬────────┘
-          │ YES                                       │ NO / Expired
-          ▼                                           ▼
- ┌─────────────────────────────┐             ┌─────────────────────────────┐
- │ Load active token from disk │             │ POST /api/v1/auth/login     │
- │ and proceed to fleet sync   │             │ Authenticate API key/secret │
- └─────────────────────────────┘             └──────────────┬──────────────┘
-                                                            │
-                                                            ▼ Save Session
-                                             ┌─────────────────────────────┐
-                                             │ Cache JWT & expiry timestamp│
-                                             │ to data/cloud_session.json  │
-                                             └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["SaaSConnector Startup"]
+    S2["Check data/cloud_session.json"]
+    S3["1. Does a valid cached JWT exist with ＞ 5 minutes lease? • YES NO / Expired"]
+    S4["Load active token from disk / POST /api/v1/auth/login • and proceed to fleet sync / Authenticate API key/secret"]
+    S5["Save Session"]
+    S6["Cache JWT & expiry timestamp • to data/cloud_session.json"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
 ```
 
 ---

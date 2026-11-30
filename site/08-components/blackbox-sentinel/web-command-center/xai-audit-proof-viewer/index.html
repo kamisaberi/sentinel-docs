@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1798,7 +1798,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1825,7 +1825,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2447,7 +2447,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2790,7 +2790,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2909,7 +2909,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3001,7 +3001,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3093,7 +3093,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3185,7 +3185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3277,7 +3277,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3369,7 +3369,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3396,7 +3396,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4028,7 +4028,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4055,7 +4055,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4795,7 +4795,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4822,7 +4822,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5670,7 +5670,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5697,7 +5697,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6464,7 +6464,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6556,7 +6556,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6583,7 +6583,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7215,7 +7215,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7242,7 +7242,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8121,22 +8121,14 @@
 <p>Instead of calculating computationally prohibitive SHAP or LIME values (which take seconds to evaluate), the C++ engine computes element-wise autoencoder residuals in <strong><span class="arithmatex">\(&lt; 80\,\text{nanoseconds}\)</span></strong>:</p>
 <div class="arithmatex">\[e_j = (x_j - \hat{x}_j)^2\]</div>
 <div class="arithmatex">\[\text{Top-3 Attributions} = \operatorname{arg\,max}_{j \in \{1 \dots D\}} \left(e_j\right)\]</div>
-<div class="highlight"><pre><span></span><code> [ Model Prediction Anomaly Flagged (Reconstruction MSE &gt; 0.082) ]
-                               │
-                               ▼ Fast Element-wise Residual Compute (&lt; 80 ns)
- ┌─────────────────────────────────────────────────────────────┐
- │ Semantic Dictionary Attribution Lookup (SemanticDictionary.hpp)
- ├─────────────────────────────────────────────────────────────┤
- │ #1 Contributor (64%): Modbus Target Register 40001 Overwrite│
- │ #2 Contributor (24%): Flow Packet Rate Deviation (+75k pps) │
- │ #3 Contributor (12%): Abnormal TCP Window Zero-Flagging     │
- └─────────────────────────────┬───────────────────────────────┘
-                               │ Streamed to Web Console
-                               ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ Web UI XAI Proof Card: Explains root cause to operator      │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["[ Model Prediction Anomaly Flagged (Reconstruction MSE ＞ 0.082) ]"]
+    S2["Fast Element-wise Residual Compute (＜ 80 ns)"]
+    S3["Semantic Dictionary Attribution Lookup (SemanticDictionary.hpp) • #1 Contributor (64%): Modbus Target Register 40001 Overwrite • #2 Contr..."]
+    S4["Web UI XAI Proof Card: Explains root cause to operator"]
+    S1 --&gt; S2
+    S2 --&gt; S3
+    S3 --&gt; S4</code></pre>
 <hr />
 <h2 id="2-web-ui-xai-proof-display">2. Web UI XAI Proof Display</h2>
 <div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────────────────────┐

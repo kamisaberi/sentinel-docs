@@ -8,27 +8,13 @@ Hardcoding feature extraction logic into low-level C++ network engines creates t
 
 ## 1. The Decoupled Abstraction
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Raw Network Ingress: AF_XDP / eBPF Flow Telemetry           │
- │ (IP Headers, TCP Flags, Inter-Arrival Times, Window Sizes)  │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox::ModelConfig Subsystem (Dynamic Feature Arbiter)   │
- │   - Reads model_config.yaml at startup                      │
- │   - Maps internal feature IDs to arbitrary vector positions │
- │   - Applies scaling, clamping, and log1p transformations    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-         ┌──────────────────────┼──────────────────────┐
-         ▼                      ▼                      ▼
- ┌───────────────┐      ┌───────────────┐      ┌───────────────┐
- │ Model A (v1)  │      │ Model B (v2)  │      │ Model C (ICS) │
- │ 32-Dim NetFlow│      │ 42-Dim Hybrid │      │ 80-Dim CIC-IDS│
- │ Tabular Vector│      │ SCADA Flow    │      │ Full Topology │
- └───────────────┘      └───────────────┘      └───────────────┘
+```mermaid
+flowchart TD
+    S1["Raw Network Ingress: AF_XDP / eBPF Flow Telemetry • (IP Headers, TCP Flags, Inter-Arrival Times, Window Sizes)"]
+    S2["blackbox::ModelConfig Subsystem (Dynamic Feature Arbiter) • Reads model_config.yaml at startup • Maps internal feature IDs to arbitrary v..."]
+    S3["Model A (v1) / Model B (v2) / Model C (ICS) • 32-Dim NetFlow / 42-Dim Hybrid / 80-Dim CIC-IDS • Tabular Vector / SCADA Flow / Full Topology"]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

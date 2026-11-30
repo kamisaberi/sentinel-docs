@@ -33,7 +33,7 @@
     
     
       
-        <title>Overview - Aryorithm / Blackbox Sentinel — Master Ecosystem Portal</title>
+        <title>Repository Manual & Quickstart - Aryorithm / Blackbox Sentinel — Master Ecosystem Portal</title>
       
     
     
@@ -126,7 +126,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Overview
+              Repository Manual & Quickstart
             
           </span>
         </div>
@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1029,7 +1029,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1056,7 +1056,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1796,7 +1796,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1823,7 +1823,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2509,7 +2509,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2628,7 +2628,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2731,7 +2731,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2748,7 +2748,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3077,7 +3077,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3169,7 +3169,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3261,7 +3261,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3353,7 +3353,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3380,7 +3380,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4012,7 +4012,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4039,7 +4039,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4779,7 +4779,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4806,7 +4806,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5654,7 +5654,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5681,7 +5681,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6448,7 +6448,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6540,7 +6540,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6567,7 +6567,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7199,7 +7199,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7226,7 +7226,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8275,36 +8275,12 @@
 <li><strong>Sensor-Fusion Blindness:</strong> Autonomous mining haul trucks and AGVs can suffer steering hijacking or obstacle-sensor freezing. Without cross-validation between the fieldbus actuation conduit and physical obstacle boundaries, high-speed collisions occur.</li>
 </ol>
 <p><code>motion-guard</code> is the robotics and motion safety vertical for the <strong>Aryorithm Sentinel Ecosystem</strong>. Designed to comply with <strong>ISO 13849-1 Performance Level e (PL-e)</strong> and <strong>ISO/TS 15066</strong>, it combines a <strong>zero-allocation C++20 Tier-1 deterministic protocol dissector</strong> with <strong>formal Nagumo Control Barrier Functions (CBFs)</strong> and <strong>three multi-bus ingress adapters</strong>:</p>
-<div class="highlight"><pre><span></span><code> ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
- │                              MULTI-BUS PHYSICAL INGRESS ARCHITECTURE                                    │
- ├──────────────────────────────────────────┬─────────────────────────────┬───────────────────────────────┤
- │ BUS A: Non-IP Layer-2 Ethernet           │ BUS B: Fieldbus CAN-FD      │ BUS C: Direct Memory Ring     │
- │ • AF_PACKET (SOCK_RAW, ETH_P_ALL)        │ • SocketCAN (AF_CAN) /      │ • POSIX /dev/shm Shared Ring  │
- │ • Raw IEEE 802.3 MAC Frames              │   Portable AF_UNIX Bridge   │ • Zero-Copy Host Tensors      │
- │ • EtherCAT Servo Protocol (0x88A4)       │ • CAN-FD / CANopen CiA 402  │ • AMR Obstacle &amp; Brake (MOT1) │
- └──────────────────────────────────────────┴──────────────┬──────────────┴───────────────────────────────┘
-                                                           │
-                                                           ▼
- ╔════════════════════════════════════════════════════════════════════════════════════════════════════════╗
- ║ TIER 1: motion_guard_dissector_plugin.so (&lt; 120 ns Deterministic Safety Gate)                          ║
- ║                                                                                                        ║
- ║ • EtherCAT L2 Interlock   : Validates PDU lengths, WKC counters, and clamps joint accel (≤ 15.0 m/s²)  ║
- ║ • CAN-FD Actuator Guard   : Filters arbitration IDs (0x100–0x5FF); clamps steering angle (≤ 35.0°)     ║
- ║ • ShmRing Collision Gate  : Enforces safe obstacle margins (≥ 0.50 m) and brake temperatures (≤ 320°C) ║
- ║ • Nagumo Invariant Engine : Enforces formal velocity barrier h_v(x) = v_max - |v| ≥ 0                  ║
- ║ • MotionAirGap Tripwire   : Sub-15 ns lock-free atomic physical actuator latch                         ║
- ╚═════════════════════════════════════════════════════════┬══════════════════════════════════════════════╝
-                                                           │
-                   ┌───────────────────────────────────────┴───────────────────────────────────────┐
-                   │ PASS (with normalized risk score)                                             │ KERNEL_DROP / E-STOP
-                   ▼                                                                               ▼
- ┌───────────────────────────────────────────────────┐                           ┌─────────────────────────────────┐
- │ TIER 2: xinfer::Engine (INT8 / FP32 ONNX Models)  │                           │ HARDWARE ACTUATOR AIR-GAP LATCH │
- │ • vibration_spectral_ae.onnx (Bearing Resonance)  │                           │ Sub-15 ns Immediate E-Stop      │
- │ • lidar_spatial_detector.onnx (Spatial Clearance) │                           │ Prevents Physical Runaway       │
- │ • OpenVINO / TensorRT NPU Execution               │                           └─────────────────────────────────┘
- └───────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["MULTI-BUS PHYSICAL INGRESS ARCHITECTURE • BUS A: Non-IP Layer-2 Ethernet BUS B: Fieldbus CAN-FD BUS C: Direct Memory Ring • • AF_PACKET (..."]
+    S2["TIER 1: motion_guard_dissector_plugin.so (＜ 120 ns Deterministic Safety Gate) • • EtherCAT L2 Interlock : Validates PDU lengths, WKC coun..."]
+    S3["TIER 2: xinfer::Engine (INT8 / FP32 ONNX Models) / HARDWARE ACTUATOR AIR-GAP LATCH • • vibration_spectral_ae.onnx (Bearing Resonance) / S..."]
+    S1 --&gt; S2
+    S2 --&gt; S3</code></pre>
 <hr />
 <h2 id="2-formal-control-theory-nagumo-control-barrier-functions">2. Formal Control Theory: Nagumo Control Barrier Functions</h2>
 <p>Rather than relying purely on static heuristics, <code>motion-guard</code> models physical kinetic boundaries mathematically using <strong>Control Barrier Functions (CBFs)</strong> and guarantees safety forward-invariance under Nagumo's theorem:</p>
@@ -8685,7 +8661,7 @@ make<span class="w"> </span>cobot-down
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../ics-guard/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+          <a href="../ics-guard/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Repository Manual &amp; Quickstart">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -8695,20 +8671,20 @@ make<span class="w"> </span>cobot-down
                 Previous
               </span>
               <div class="md-ellipsis">
-                Overview
+                Repository Manual & Quickstart
               </div>
             </div>
           </a>
         
         
           
-          <a href="../net-guard/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../net-guard/" class="md-footer__link md-footer__link--next" aria-label="Next: Repository Manual &amp; Quickstart">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Repository Manual & Quickstart
               </div>
             </div>
             <div class="md-footer__button md-icon">

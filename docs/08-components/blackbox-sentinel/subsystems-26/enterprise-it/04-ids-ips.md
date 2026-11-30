@@ -6,27 +6,15 @@
 
 ## 1. Architectural Pipeline
 
-```text
- [ Ingress Packet Stream ]
-            │
-            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ SIMD-Accelerated Aho-Corasick Matcher (AVX2 / AVX-512)      │
- │  - Matches 45,000+ Signatures Simultaneously                │
- │  - Scans L4 Payloads in a Single Memory Pass                │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Match Detected                                ▼ Clean Flow
- ┌─────────────────────────────┐                 ┌─────────────┐
- │ Threat Identified (CVE-XXXX)│                 │ Return PASS │
- └──────────────┬──────────────┘                 └─────────────┘
-                │
-                ▼ Commands Tier 2 Kernel Hook
- ┌─────────────────────────────────────────────────────────────┐
- │ blackbox::XdpManager::block_ip(src_ip, 3600)                │
- │ -> All subsequent packets dropped in < 0.84 µs              │
- └─────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Ingress Packet Stream ]"]
+    S2["SIMD-Accelerated Aho-Corasick Matcher (AVX2 / AVX-512) • Matches 45,000+ Signatures Simultaneously • Scans L4 Payloads in a Single Memory..."]
+    S3["Threat Identified (CVE-XXXX) / Return PASS • Commands Tier 2 Kernel Hook"]
+    S4["blackbox::XdpManager::block_ip(src_ip, 3600) • ＞ All subsequent packets dropped in ＜ 0.84 µs"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
 ```
 
 ---

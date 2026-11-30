@@ -6,18 +6,11 @@
 
 ## 1. Layer 7 State Machine
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Stateful Flow Tracker (1,000,000 Concurrent Conntrack Slots)│
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ TCP Three-Way │       │ L7 Protocol   │       │ Policy Check  │
- │ Handshake Val │──────►│ Classification│──────►│ (Permit, Deny,│
- │ (SYN, ACK)    │       │ (HTTP, S7, SSH│       │  Rate-Limit)  │
- └───────────────┘       └───────────────┘       └───────────────┘
+```mermaid
+flowchart TD
+    S1["Stateful Flow Tracker (1,000,000 Concurrent Conntrack Slots)"]
+    S2["TCP Three-Way / L7 Protocol / Policy Check • Handshake Val Classification (Permit, Deny, • (SYN, ACK) / (HTTP, S7, SSH / Rate-Limit)"]
+    S1 --> S2
 ```
 
 ---

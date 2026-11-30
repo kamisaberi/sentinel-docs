@@ -6,23 +6,11 @@ This guide outlines collaborative research initiatives with the **Secure Systems
 
 ## 1. Institutional Research Alignment
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Aalto University: Secure Systems Group                      │
- ├─────────────────────────────────────────────────────────────┤
- │ • Primary Focus: Trusted Execution Environments (TEEs),     │
- │   Platform Security, Linux Kernel Hardening                 │
- │ • Key Competencies: Hardware Attestation, Formal Proofs     │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┴───────────────────────┐
-        ▼ Collaborative Track 1                         ▼ Collaborative Track 2
- ┌─────────────────────────────┐         ┌─────────────────────────────┐
- │ Formal BPF Verification     │         │ TPM 2.0 PCR Quoting Models  │
- │ Mathematically proving      │         │ Verifying remote attestation│
- │ bounds safety and cycle     │         │ protocols under adversarial │
- │ determinism for XDP filters.│         │ hypervisor conditions.      │
- └─────────────────────────────┘         └─────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Aalto University: Secure Systems Group • • Primary Focus: Trusted Execution Environments (TEEs), • Platform Security, Linux Kernel Harden..."]
+    S2["Formal BPF Verification / TPM 2.0 PCR Quoting Models • Mathematically proving / Verifying remote attestation • bounds safety and cycle / ..."]
+    S1 --> S2
 ```
 
 ---

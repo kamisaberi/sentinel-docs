@@ -6,32 +6,23 @@ The IEC 61850 MMS (Manufacturing Message Specification) dissector monitors clien
 
 ## 1. Protocol Encapsulation Hierarchy
 
-```text
- [ TCP Port 102 Stream ] ──► [ TPKT (RFC 1006) ] ──► [ ISO-COTP (ISO 8073) ]
-                                                            │
-                                                            ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ OSI Presentation & Session Layer Layering                    │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-                                ▼
- ┌─────────────────────────────────────────────────────────────┐
- │ MMS PDU (Manufacturing Message Specification - ISO 9506)    │
- │  [ confirmed-RequestPDU ] [ confirmed-ResponsePDU ]         │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼ Read Request          ▼ Write Request         ▼ File Services
- ┌──────────────┐        ┌──────────────┐        ┌──────────────┐
- │ getNameList  │        │ writeVariable│        │ fileOpen /   │
- │ readVariable │        │ (Relay Trips │        │ fileDelete   │
- │ (Authorized) │        │  & Setpoints)│        │ (Tampering)  │
- └──────────────┘        └──────┬───────┘        └──────┬───────┘
-                                │                       │
-                                └───────────┬───────────┘
-                                            │ Violation Logged
-                                            ▼
-               [ Out-of-Spec Substation Changes Blocked ]
+```mermaid
+flowchart TD
+    S1["TCP Port 102 Stream"]
+    S2["TPKT (RFC 1006)"]
+    S3["ISO-COTP (ISO 8073)"]
+    S4["OSI Presentation & Session Layer Layering"]
+    S5["MMS PDU (Manufacturing Message Specification - ISO 9506) • [ confirmed-RequestPDU ] [ confirmed-ResponsePDU ] • Read Request Write Reques..."]
+    S6["getNameList / writeVariable / fileOpen / • readVariable / (Relay Trips / fileDelete • (Authorized) / & Setpoints) / (Tampering)"]
+    S7["[ Out-of-Spec Substation Changes Blocked ]"]
+    S8["Violation Logged"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
 ```
 
 ---

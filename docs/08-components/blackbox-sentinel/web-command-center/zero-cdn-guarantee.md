@@ -8,23 +8,31 @@ In air-gapped industrial, healthcare, and defense networks, external requests ca
 
 ## 1. Zero External Asset Dependencies
 
-```text
-CONVENTIONAL WEB CONSOLE (Vulnerable to Outages & Data Leakage):
- [ Browser ] ────(Failed HTTP GET)────► [ fonts.googleapis.com ] ──► (Blocked)
- [ Browser ] ────(Failed HTTP GET)────► [ cdn.jsdelivr.net     ] ──► (Blocked)
- Result: 30-Second Browser Timeout, Broken CSS, Script Execution Errors
-
---------------------------------------------------------------------------------
-
-BLACKBOX-SENTINEL EMBEDDED CONSOLE (100% Air-Gapped Compliant):
- [ Browser ] ────(Single HTTPS Request)────► [ sentinel:8443 ]
-                                                    │
-                                                    ▼
-                     [ Serves Self-Contained In-Memory Asset Bundle ]
-                     • Embedded Pure CSS (Custom Obsidian/Cyan Theme)
-                     • Embedded Vanilla JavaScript (No External Frameworks)
-                     • Inline SVG Vector Icons & HTML5 Canvas Rendering
-                     • ZERO External Network Calls ($0.00 Egress)
+```mermaid
+flowchart TD
+    S1["CONVENTIONAL WEB CONSOLE (Vulnerable to Outages & Data Leakage):"]
+    S2["Browser"]
+    S3["fonts.googleapis.com"]
+    S4["cdn.jsdelivr.net"]
+    S5["Result: 30-Second Browser Timeout, Broken CSS, Script Execution Errors"]
+    S6["BLACKBOX-SENTINEL EMBEDDED CONSOLE (100% Air-Gapped Compliant):"]
+    S7["sentinel:8443"]
+    S8["[ Serves Self-Contained In-Memory Asset Bundle ]"]
+    S9["Embedded Pure CSS (Custom Obsidian/Cyan Theme)"]
+    S10["Embedded Vanilla JavaScript (No External Frameworks)"]
+    S11["Inline SVG Vector Icons & HTML5 Canvas Rendering"]
+    S12["ZERO External Network Calls ($0.00 Egress)"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
+    S9 --> S10
+    S10 --> S11
+    S11 --> S12
 ```
 
 ---

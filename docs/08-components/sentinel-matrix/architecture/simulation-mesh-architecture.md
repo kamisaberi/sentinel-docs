@@ -39,30 +39,16 @@ Unlike traditional network simulators (e.g., Mininet or NS-3) that mock networki
 
 ## 3. Container Lifecycle State Machine
 
-```text
- ┌─────────────────┐
- │   INITIALIZED   │ make init: Creates /shared/ mounts, PKI certs, bundles libs
- └────────┬────────┘
-          │ make build
-          ▼
- ┌─────────────────┐
- │   IMAGE_BUILT   │ Dockerfile inheritance from ubuntu:devel (GLIBC 2.43 parity)
- └────────┬────────┘
-          │ make up
-          ▼
- ┌─────────────────┐
- │   MESH_ACTIVE   │◄─────────────────────────────┐
- └────────┬────────┘                              │ Continuous Traffic & Attacks
-          │ Traffic flows, attacks blocked,       │ Models updated via OTA Canary
-          │ active learning curator triggers      │
-          ▼                                       │
- ┌─────────────────┐                              │
- │ ADAPTATION_LOOP │──────────────────────────────┘
- └────────┬────────┘
-          │ make down
-          ▼
- ┌─────────────────┐
- │   TERMINATED    │ 0ms instant disconnect sent to Nexus; interfaces unhooked
- └─────────────────┘
+```mermaid
+flowchart TD
+    S1["INITIALIZED make init: Creates /shared/ mounts, PKI certs, bundles libs • make build"]
+    S2["IMAGE_BUILT Dockerfile inheritance from ubuntu:devel (GLIBC 2.43 parity) • make up"]
+    S3["MESH_ACTIVE • Continuous Traffic & Attacks • Traffic flows, attacks blocked, Models updated via OTA Canary • active learning curator trig..."]
+    S4["ADAPTATION_LOOP • make down"]
+    S5["TERMINATED 0ms instant disconnect sent to Nexus; interfaces unhooked"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 

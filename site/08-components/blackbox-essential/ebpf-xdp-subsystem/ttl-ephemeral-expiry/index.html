@@ -946,7 +946,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1031,7 +1031,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -1058,7 +1058,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1410,7 +1410,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2158,7 +2158,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -2185,7 +2185,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2871,7 +2871,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2990,7 +2990,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3082,7 +3082,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3174,7 +3174,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3266,7 +3266,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3358,7 +3358,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3450,7 +3450,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -3477,7 +3477,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4109,7 +4109,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4136,7 +4136,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4876,7 +4876,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -4903,7 +4903,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5751,7 +5751,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -5778,7 +5778,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6545,7 +6545,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6637,7 +6637,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -6664,7 +6664,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7296,7 +7296,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Executive Overview
 
     
   </span>
@@ -7323,7 +7323,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Repository Manual & Quickstart
 
     
   </span>
@@ -8199,28 +8199,10 @@
 <p><code>blackbox-essential</code> implements a dual-stage <strong>Ephemeral TTL Eviction Engine</strong>.</p>
 <hr />
 <h2 id="1-two-tier-eviction-architecture">1. Two-Tier Eviction Architecture</h2>
-<div class="highlight"><pre><span></span><code> ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 1: IN-KERNEL FAST PATH EVALUATION (Zero-Latency)      │
- │                                                             │
- │  Incoming Packet Ingress                                    │
- │            │                                                │
- │            ▼ Lookup key in blocked_ip_map                   │
- │  [ now = bpf_ktime_get_ns() ]                               │
- │            │                                                │
- │            ├── (now &lt;= expire_timestamp_ns) ──► XDP_DROP    │
- │            │                                                │
- │            └── (now &gt;  expire_timestamp_ns) ──► XDP_PASS    │
- └─────────────────────────────────────────────────────────────┘
-
- ┌─────────────────────────────────────────────────────────────┐
- │ STAGE 2: USERSPACE ASYNCHRONOUS SWEEPER (Lazy Cleanup)      │
- │                                                             │
- │  Runs every 5.0 seconds in background worker thread:        │
- │  - Traverses map via bpf_map_get_next_key()                 │
- │  - Unlinks stale expired elements via bpf_map_delete_elem() │
- │  - Reclaims hash table buckets without kernel locks         │
- └─────────────────────────────────────────────────────────────┘
-</code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    S1["STAGE 1: IN-KERNEL FAST PATH EVALUATION (Zero-Latency) • Incoming Packet Ingress • Lookup key in blocked_ip_map • [ now = bpf_ktime_get_n..."]
+    S2["STAGE 2: USERSPACE ASYNCHRONOUS SWEEPER (Lazy Cleanup) • Runs every 5.0 seconds in background worker thread: • Traverses map via bpf_map_..."]
+    S1 --&gt; S2</code></pre>
 <hr />
 <h2 id="2-in-kernel-monotonic-evaluation">2. In-Kernel Monotonic Evaluation</h2>
 <p>Kernel time is sampled using <code>bpf_ktime_get_ns()</code>, which reads the hardware cycle counter (<code>CLOCK_MONOTONIC</code>):</p>

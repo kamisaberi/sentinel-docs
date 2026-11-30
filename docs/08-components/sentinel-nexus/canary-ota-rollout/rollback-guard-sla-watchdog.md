@@ -8,23 +8,17 @@ Edge cyber-physical security requires deterministic execution. If an updated can
 
 ## 1. Watchdog Enforcement Loop
 
-```text
- [ Canary Edge Appliances (5% Cohort) ]
-                   │
-                   ▼ Telemetry Heartbeat Stream (Every 5 seconds)
- ┌─────────────────────────────────────────────────────────────┐
- │ RollbackGuard::evaluate_heartbeat()                         │
- │  - Reads: current_drop_latency_us                           │
- └─────────────────┬───────────────────────────────────────────┘
-                   │
-        ┌──────────┴──────────┐
-        ▼ Latency <= 1000 µs  ▼ Latency > 1000 µs (SLA Breach!)
- ┌───────────────┐     ┌───────────────────────────────────────┐
- │ Nominal State │     │ EMERGENCY ROLLBACK TRIGGERED          │
- │ Canary Retained     │ • Dispatches AbortRollout command     │
- └───────────────┘     │ • Pushes network_threat_v1.onnx to 5% │
-                       │ • Restores Sub-Microsecond Mitigation │
-                       └───────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ Canary Edge Appliances (5% Cohort) ]"]
+    S2["Telemetry Heartbeat Stream (Every 5 seconds)"]
+    S3["RollbackGuard::evaluate_heartbeat() • Reads: current_drop_latency_us • Latency ≤ 1000 µs Latency ＞ 1000 µs (SLA Breach!)"]
+    S4["Nominal State / EMERGENCY ROLLBACK TRIGGERED • Canary Retained • Dispatches AbortRollout command"]
+    S5["Restores Sub-Microsecond Mitigation"]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
 ```
 
 ---

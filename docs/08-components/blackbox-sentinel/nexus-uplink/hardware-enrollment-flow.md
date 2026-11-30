@@ -6,33 +6,11 @@ When an edge appliance connects to `sentinel-nexus`, it undergoes a cryptographi
 
 ## 1. Handshake Protocol Sequence
 
-```text
-Edge Appliance (NexusUplink)                         Fleet Command (Nexus Hub)
-       │                                                         │
-       │ 1. InitiateEnrollmentRequest(appliance_uuid)            │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │ 2. InitiateEnrollmentResponse(challenge_nonce_32b)      │
-       │◄────────────────────────────────────────────────────────┤
-       │                                                         │
- ┌─────┴────────────────────────────────┐                        │
- │ - Invokes HardwareIdentity::instance()│                        │
- │ - Generates TPM Quote over PCR 0 & 4 │                        │
- │ - Hardware signs nonce using AIK     │                        │
- └─────┬────────────────────────────────┘                        │
-       │                                                         │
-       │ 3. CompleteEnrollmentRequest(TPM_Quote + Public AIK)    │
-       ├────────────────────────────────────────────────────────►│
-       │                                                         │
-       │                                            ┌────────────┴────────────┐
-       │                                            │ Validates:              │
-       │                                            │ • TPM Quote signature   │
-       │                                            │ • Golden PCR 0 baseline │
-       │                                            │ • Nonce match           │
-       │                                            └────────────┬────────────┘
-       │                                                         │
-       │ 4. EnrollmentSuccess(ApplianceJWTToken, Lease=24h)      │
-       │◄────────────────────────────────────────────────────────┤
+```mermaid
+flowchart TD
+    S1["Edge Appliance (NexusUplink) Fleet Command (Nexus Hub)"]
+    S2["1. InitiateEnrollmentRequest(appliance_uuid) • 2. InitiateEnrollmentResponse(challenge_nonce_32b) • Invokes HardwareIdentity::instance() ..."]
+    S1 --> S2
 ```
 
 ---

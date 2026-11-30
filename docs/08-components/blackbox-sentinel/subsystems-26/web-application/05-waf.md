@@ -8,19 +8,13 @@
 
 `05_waf` tokenizes URI paths, headers, and request bodies using an internal parser that avoids copying strings onto the heap:
 
-```text
- [ HTTP POST /api/v1/telemetry?query=SELECT%20* HTTP/1.1 ]
-                           │
-                           ▼ In-Place Tokenizer
- ┌─────────────────────────────────────────────────────────────┐
- │ 1. Decodes Percent-Encoding in-place                        │
- │ 2. Strips Whitespace & Comment Injection                    │
- │ 3. Computes Character Entropy (Shannon)                     │
- │ 4. Evaluates SQL Grammar AST (Abstract Syntax Tree) Nodes   │
- └─────────────────────────┬───────────────────────────────────┘
-                           │
-                           ▼ Malicious SQL Pattern Confirmed
- [ In-Kernel XDP Block Triggered: Source IP Dropped (< 0.84 µs) ]
+```mermaid
+flowchart TD
+    S1["[ HTTP POST /api/v1/telemetry?query=SELECT%20* HTTP/1.1 ]"]
+    S2["In-Place Tokenizer"]
+    S3["1. Decodes Percent-Encoding in-place • 2. Strips Whitespace & Comment Injection • 3. Computes Character Entropy (Shannon) • 4. Evaluates ..."]
+    S1 --> S2
+    S2 --> S3
 ```
 
 ---

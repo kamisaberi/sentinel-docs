@@ -23,32 +23,25 @@
 
 ## Architecture & Data Flow
 
-```text
-                        PHYSICAL WIRE (10GbE / 25GbE / 100GbE)
-                                         │
-                                         ▼
-                   [ NIC Hardware Rx FIFO / Driver Ring ]
-                                         │
-    ┌────────────────────────────────────┴────────────────────────────────────┐
-    │                                                                         │
-    ▼ [IN-KERNEL eBPF CO-RE: xdp_firewall (xdp_drop.o)]                       │
-    • Lookup source IP in `blocked_ip_map`                                    │
-    • IF BLOCKED: Return XDP_DROP ──────────────► [DROPPED AT NIC IN 0.84 µs] │
-    • IF CLEAN  : bpf_redirect_map(&xsks_map, rx_queue_index, XDP_PASS)       │
-    │                                                                         │
-    └────────────────────────────────────┬────────────────────────────────────┘
-                                         │
-                                         ▼ (Direct Hardware DMA)
-                     [ Userspace UMEM Memory Chunks (RAM) ]
-                                         │
-                                         ▼ (Zero-Copy Descriptor)
-                         [ AfXdpEngine::poll_batch() ]
-                                         │
-                                         ▼
-                 [ Lock-Free SPMC EventRingBuffer (libblackbox) ]
-                                         │
-                                         ▼
-                 [ AI Inference Core (libxinfer.so / OpenVINO) ]
+```mermaid
+flowchart TD
+    S1["PHYSICAL WIRE (10GbE / 25GbE / 100GbE)"]
+    S2["[ NIC Hardware Rx FIFO / Driver Ring ]"]
+    S3["(Direct Hardware DMA)"]
+    S4["[ Userspace UMEM Memory Chunks (RAM) ]"]
+    S5["(Zero-Copy Descriptor)"]
+    S6["[ AfXdpEngine::poll_batch() ]"]
+    S7["[ Lock-Free SPMC EventRingBuffer (libblackbox) ]"]
+    S8["[ AI Inference Core (libxinfer.so / OpenVINO) ]"]
+    S9["[IN-KERNEL eBPF CO-RE: xdp_firewall (xdp_drop.o)] • • Lookup source IP in `blocked_ip_map` • • IF BLOCKED: Return XDP_DROP [DROPPED AT NI..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
 ```
 
 ---

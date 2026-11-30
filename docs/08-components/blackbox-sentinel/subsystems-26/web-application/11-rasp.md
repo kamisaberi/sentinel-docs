@@ -8,22 +8,11 @@
 
 `11_rasp` periodically audits the process memory spaces defined in `/proc/self/maps`:
 
-```text
- ┌─────────────────────────────────────────────────────────────┐
- │ Auditing Process Address Space                              │
- └──────────────────────────────┬──────────────────────────────┘
-                                │
-        ┌───────────────────────┼───────────────────────┐
-        ▼                       ▼                       ▼
- ┌───────────────┐       ┌───────────────┐       ┌───────────────┐
- │ Check PLT/GOT │       │ Verify Shared │       │ Validate Call │
- │ Relocations   │       │ Library Hashes│       │ Stack Frames  │
- └───────┬───────┘       └───────┬───────┘       └───────┬───────┘
-         │                       │                       │
-         └───────────────────────┼───────────────────────┘
-                                 │ Tampering Detected
-                                 ▼
-           [ Terminate Corrupted Context & Alert SIEM ]
+```mermaid
+flowchart TD
+    S1["Auditing Process Address Space"]
+    S2["Check PLT/GOT / Verify Shared / Validate Call • Relocations / Library Hashes / Stack Frames • Tampering Detected • [ Terminate Corrupted ..."]
+    S1 --> S2
 ```
 
 ---

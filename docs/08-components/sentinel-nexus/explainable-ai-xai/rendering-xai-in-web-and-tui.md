@@ -34,13 +34,10 @@ The Web Command Center visualizes feature deviations using SVG impact bars:
 
 In air-gapped server environments without desktop web browsers, system operators run the dual-panel terminal TUI:
 
-```text
- ┌─ Sentinel-Nexus TUI v2.4 ─────────────────────────────── Top Attributions ─┐
- │ Node                 Status   Drops   SLA      │ Rank 1: MODBUS_REG_40001  │
- │ edge-substation-01   ONLINE   1,420   0.82 µs  │  Delta: +7,750 PSI (64%)  │
- │ edge-substation-02   ONLINE     840   0.81 µs  │ Rank 2: FLOW_PPS          │
- │ edge-substation-03   ONLINE      12   0.84 µs  │  Delta: +81,850 pps (24%) │
- │ > edge-water-plant   ONLINE   4,129   0.82 µs  │ Rank 3: IAT_MEAN          │
- └────────────────────────────────────────────────┴───────────────────────────┘
+```mermaid
+flowchart TD
+    S1["Sentinel-Nexus TUI v2.4 Top Attributions"]
+    S2["Node Status Drops SLA Rank 1: MODBUS_REG_40001 • edge-substation-01 ONLINE 1,420 0.82 µs Delta: +7,750 PSI (64%) • edge-substation-02 ONL..."]
+    S1 --> S2
 ```
 

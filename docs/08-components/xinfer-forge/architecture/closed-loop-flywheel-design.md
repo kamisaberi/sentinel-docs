@@ -6,45 +6,21 @@
 
 ## 1. Flywheel Data Flow
 
-```text
-                     [ INDUSTRIAL NETWORK TRAFFIC ]
-                                   │
-                                   ▼ Ingress Slices (< 0.84 µs Mitigation)
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 1: Edge Inference Execution (Tier 3: blackbox-sentinel)                │
- │  - Model network_threat_v1.onnx scores 32-dim flow vectors                  │
- │  - Unambiguous threats (Score > 0.85) dropped in driver space               │
- │  - Unambiguous benign (Score < 0.10) passed to host stack                   │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Uncertainty Selection: Score ∈ [0.40, 0.60]
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 2: Telemetry Batch Curation (Tier 6: sentinel-nexus)                   │
- │  - DatasetCurator.cpp isolates ambiguous flows (Edge Cases)                 │
- │  - Emits: /var/lib/sentinel-nexus/forge_datasets/forge_dataset_<uuid>.csv   │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Inotify Watcher Trigger
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 3: Continual Self-Supervised Adaptation (Tier 4: xinfer-forge)         │
- │  - 30% Stochastic Feature Masking (Tabular MAE)                             │
- │  - InfoNCE Contrastive Regularization                                       │
- │  - Produces candidate checkpoint: candidate_weights.pt                      │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Golden Attacks Safety Gate Pass (100% Score)
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 4: ONNX Opset 17 Compilation & Cryptographic Staging                   │
- │  - Compiles candidate weights to network_threat_v2.onnx                     │
- │  - Dispatches POST /api/v1/ota/stage payload to sentinel-nexus              │
- └─────────────────────────────────┬───────────────────────────────────────────┘
-                                   │
-                                   ▼ Staged Canary Deployment (< 50ms Sync)
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │ Step 5: Zero-Downtime Hot Reload across Edge Fleet                          │
- │  - Edge nodes reload weights via POST /api/v1/control/reload-model          │
- │  - Newly adapted model resolves previously ambiguous edge cases             │
- └─────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    S1["[ INDUSTRIAL NETWORK TRAFFIC ]"]
+    S2["Ingress Slices (＜ 0.84 µs Mitigation)"]
+    S3["Step 1: Edge Inference Execution (Tier 3: blackbox-sentinel) • Model network_threat_v1.onnx scores 32-dim flow vectors • Unambiguous thre..."]
+    S4["Step 2: Telemetry Batch Curation (Tier 6: sentinel-nexus) • DatasetCurator.cpp isolates ambiguous flows (Edge Cases) • Emits: /var/lib/se..."]
+    S5["Step 3: Continual Self-Supervised Adaptation (Tier 4: xinfer-forge) • 30% Stochastic Feature Masking (Tabular MAE) • InfoNCE Contrastive ..."]
+    S6["Step 4: ONNX Opset 17 Compilation & Cryptographic Staging • Compiles candidate weights to network_threat_v2.onnx • Dispatches POST /api/v..."]
+    S7["Step 5: Zero-Downtime Hot Reload across Edge Fleet • Edge nodes reload weights via POST /api/v1/control/reload-model • Newly adapted mode..."]
+    S1 --> S2
+    S2 --> S3
+    S3 --> S4
+    S4 --> S5
+    S5 --> S6
+    S6 --> S7
 ```
 
 ---
