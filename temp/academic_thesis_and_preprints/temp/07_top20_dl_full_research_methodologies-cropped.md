@@ -1,10 +1,3 @@
-# Complete 5-Stage Research Methodologies for the Top 20 Deep Learning & Cybersecurity Thesis Propositions
-**Integrating PRISMA 2020, Design Science (DSRM), CRISP-ML(Q), Formal Threat Modeling, and Wilcoxon Factorial Ablation**  
-**Candidate:** Kamran Saberifard (M.Sc. in Cybersecurity Candidate)  
-**Testbed Environment:** 100% Virtualized Linux Testbed (`sentinel-matrix` 50 Digital Twins, `sentinel-lab` 51 Harnesses, `libxinfer.so`, `xinfer-forge` — Zero External Physical Hardware Required)
-
----
-
 ## Standardized 5-Stage Methodological Protocol Applied to Every Proposition
 1. **Stage 1 — PRISMA 2020 Systematic Literature Review (Chapter 2):** Automated Boolean search across IEEE Xplore, ACM DL, USENIX, and Scopus (2020–2026) following *Identification -> Screening -> Eligibility -> Inclusion* to establish the formal Research Gap Matrix.
 2. **Stage 2 — Design Science Research Methodology / DSRM (Chapter 3):** Formal mathematical formulation and C++20 / ONNX / eBPF artifact architecture (`libxinfer.so`, `xinfer-forge`, `blackbox-sentinel`, and the 5 domain cartridges).
@@ -14,7 +7,7 @@
 
 ---
 
-## Proposition 01 (Track 07): Neuro-Symbolic Deep Autoencoders & Nanosecond Control Barrier Functions
+## Proposition 01: Neuro-Symbolic Deep Autoencoders & Nanosecond Control Barrier Functions
 * **Master's Thesis Title:** *Neuro-Symbolic Cyber-Physical Intrusion Prevention: Fusing Zero-Copy INT8 Deep Autoencoders with Nanosecond Control Barrier Functions Across Multi-Bus Critical Infrastructure*
 * **Companion Paper Title:** *Neuro-Symbolic Defense at Wire Speed: Coupling Deep Reconstruction Autoencoders with Differential Control Barrier Envelopes for Zero-False-Positive SCADA Protection*
 * **Stage 1 (PRISMA 2020):** Query `("Cyber-Physical Systems" OR "SCADA" OR "ICS") AND ("Deep Autoencoder" OR "Anomaly Detection") AND ("Control Barrier Function" OR "Physics-Informed" OR "eBPF")`. Proves prior DL models lack physical safety guarantees while pure CBFs lack zero-day neural correlation.
@@ -25,7 +18,7 @@
 
 ---
 
-## Proposition 02 (Track 08): Self-Supervised Continual Deep Learning via Tabular MAE & Contrastive InfoNCE
+## Proposition 02: Self-Supervised Continual Deep Learning via Tabular MAE & Contrastive InfoNCE
 * **Master's Thesis Title:** *Self-Supervised Continual Deep Learning for Air-Gapped Cyber-Physical Systems: Mitigating Concept Drift and Catastrophic Forgetting via Tabular Masked Autoencoders and Contrastive InfoNCE*
 * **Companion Paper Title:** *Tabular MAE and InfoNCE at the Edge: Forgetting-Free Continual Deep Learning and Golden-Attack Regression Gating for Industrial Intrusion Detection*
 * **Stage 1 (PRISMA 2020):** Query `("Continual Learning" OR "Catastrophic Forgetting" OR "Concept Drift") AND ("Intrusion Detection" OR "Cyber-Physical") AND ("Self-Supervised" OR "Masked Autoencoder" OR "Contrastive")`.
@@ -36,7 +29,7 @@
 
 ---
 
-## Proposition 03 (Track 98): White-Box Adversarial ML (PGD / Carlini-Wagner) & The Adversarial Futility Proof
+## Proposition 03: White-Box Adversarial ML (PGD / Carlini-Wagner) & The Adversarial Futility Proof
 * **Master's Thesis Title:** *Evaluating and Certifying the Adversarial Robustness of Hybrid Control-Barrier and Deep Autoencoder Defenses Against Physics-Constrained White-Box Gradient Evasion Attacks*
 * **Companion Paper Title:** *The Adversarial Futility Theorem in Physics-Shielded AI: Why White-Box PGD and Carlini-Wagner Evasion Cannot Induce Physical Damage Through a 12 ns Nagumo CBF*
 * **Stage 1 (PRISMA 2020):** Query `("Adversarial Machine Learning" OR "PGD" OR "Carlini-Wagner") AND ("Industrial Control" OR "Cyber-Physical") AND ("Certified Robustness" OR "Control Barrier")`.
@@ -47,7 +40,7 @@
 
 ---
 
-## Proposition 04 (Track 17): Sub-80 ns Explainable Deep Learning (XAI) via Isometric Residual Attribution
+## Proposition 04: Sub-80 ns Explainable Deep Learning (XAI) via Isometric Residual Attribution
 * **Master's Thesis Title:** *Sub-100 Nanosecond Explainable Deep Learning (XAI) for Cyber-Physical Security: Deterministic Per-Sensor Residual Attribution Across 570 Industrial and Avionics Channels*
 * **Companion Paper Title:** *80-Nanosecond Explainable AI for OT Security: Replacing Post-Hoc SHAP and LIME with Direct Zero-Copy Autoencoder Residual Attribution*
 * **Stage 1 (PRISMA 2020):** Query `("Explainable AI" OR "XAI" OR "SHAP" OR "LIME") AND ("Intrusion Detection" OR "Cyber-Physical" OR "SCADA") AND ("Real-Time" OR "Low-Latency")`.
@@ -58,7 +51,7 @@
 
 ---
 
-## Proposition 05 (Track 23): Information-Theoretic Deep Uncertainty (Shannon Entropy) & OOD Zero-Day Triage
+## Proposition 05: Information-Theoretic Deep Uncertainty (Shannon Entropy) & OOD Zero-Day Triage
 * **Master's Thesis Title:** *Information-Theoretic Uncertainty Quantification in Deep Cyber-Physical Intrusion Detection: Sub-Microsecond Shannon Entropy Routing Between Reflex Gates and Autonomous HoneyNet Decoys*
 * **Companion Paper Title:** *Entropy-Gated XDR: Normalized Shannon Softmax Uncertainty for Real-Time Zero-Day Triage, HoneyNet Redirection (`mock_plc`), and Active Continual Learning*
 * **Stage 1 (PRISMA 2020):** Query `("Out-of-Distribution" OR "Epistemic Uncertainty" OR "Shannon Entropy") AND ("Zero-Day" OR "Intrusion Detection") AND ("Deep Learning" OR "Honeypot")`.
@@ -69,7 +62,7 @@
 
 ---
 
-## Proposition 06 (Track 13): Spatio-Temporal Graph Deep Learning (GNNs) for Multi-Node Fleet Correlation
+## Proposition 06: Spatio-Temporal Graph Deep Learning (GNNs) for Multi-Node Fleet Correlation
 * **Master's Thesis Title:** *Spatio-Temporal Graph Deep Learning for Distributed Cyber-Physical Intrusion Detection: Correlating Multi-Node Telemetry Across Substations, 5G Slices, and Autonomous Swarms*
 * **Companion Paper Title:** *Graph-Sentinel: Spatio-Temporal Graph Deep Autoencoders for Detecting Coordinated False Data Injection Across Multi-Container Industrial Digital Twins*
 * **Stage 1 (PRISMA 2020):** Query `("Graph Neural Network" OR "Spatio-Temporal Graph" OR "GNN") AND ("Cyber-Physical" OR "Smart Grid" OR "SCADA") AND ("Intrusion Detection" OR "False Data Injection")`.
@@ -80,7 +73,7 @@
 
 ---
 
-## Proposition 07 (Track 14): Byte-Level Sequence Transformers, `Packet-MAE` & Knowledge Distillation
+## Proposition 07: Byte-Level Sequence Transformers, `Packet-MAE` & Knowledge Distillation
 * **Master's Thesis Title:** *Quantized Sequence Transformers and Deep Byte-Level Masked Autoencoders for Wire-Speed Protocol Dissection Across Heterogeneous Industrial and Avionics Buses*
 * **Companion Paper Title:** *Packet-MAE: Self-Supervised Byte-Level Sequence Deep Learning for Zero-Day Exploit Detection Across Modbus, IEC-104, STANAG 4586, and 5G GTP-U*
 * **Stage 1 (PRISMA 2020):** Query `("Transformer" OR "Masked Autoencoder" OR "Sequence Deep Learning") AND ("Industrial Protocol" OR "Binary Payload") AND ("Knowledge Distillation" OR "Quantization")`.
@@ -91,7 +84,7 @@
 
 ---
 
-## Proposition 08 (Track 36): Causal Deep Representation Learning & Counterfactual Fault-vs-Attack Disentanglement
+## Proposition 08: Causal Deep Representation Learning & Counterfactual Fault-vs-Attack Disentanglement
 * **Master's Thesis Title:** *Causal Deep Representation Learning and Counterfactual Intervention Analysis for Distinguishing Malicious Cyber Attacks from Benign Physical Equipment Faults*
 * **Companion Paper Title:** *Attack or Mechanical Wear? Causal Deep Autoencoders and Lie-Derivative Barrier Analysis for Zero-False-Alarm SCADA Diagnostics*
 * **Stage 1 (PRISMA 2020):** Query `("Causal Deep Learning" OR "Structural Causal Model" OR "Counterfactual") AND ("Cyber-Physical" OR "SCADA" OR "Fault Diagnosis") AND ("Intrusion Detection")`.
@@ -102,7 +95,7 @@
 
 ---
 
-## Proposition 09 (Track 71): Cross-Modal Contrastive Deep Learning (InfoNCE) Across Heterogeneous Physical Buses
+## Proposition 09: Cross-Modal Contrastive Deep Learning (InfoNCE) Across Heterogeneous Physical Buses
 * **Master's Thesis Title:** *Cross-Modal Contrastive Deep Learning (InfoNCE) Across Heterogeneous Physical Buses: Detecting Cyber-Physical Spoofing by Aligning Network Commands with Mechanical and Optical Feedback*
 * **Companion Paper Title:** *When the Network Lies, the Physics Speaks: Multimodal Deep Contrastive Verification Across Ethernet L2, SocketCAN, Shared Memory, and Video Buses*
 * **Stage 1 (PRISMA 2020):** Query `("Contrastive Learning" OR "InfoNCE" OR "Multimodal Deep Learning") AND ("Cyber-Physical" OR "Sensor Fusion" OR "CAN Bus") AND ("Spoofing")`.
@@ -113,7 +106,7 @@
 
 ---
 
-## Proposition 10 (Track 25): Safety-Shielded Deep Reinforcement Learning ("Safe RL") via Nanosecond Control Barrier Projections
+## Proposition 10: Safety-Shielded Deep Reinforcement Learning ("Safe RL") via Nanosecond Control Barrier Projections
 * **Master's Thesis Title:** *Safety-Shielded Deep Reinforcement Learning for Autonomous Cyber-Physical Control: Enforcing Sub-25 Nanosecond Nagumo Control Barrier Invariants Over Untrusted Neural Policies*
 * **Companion Paper Title:** *Nanosecond Safety Shields for Deep Reinforcement Learning: Projecting Unsafe Neural Actions onto Forward-Invariant Control Barrier Sets*
 * **Stage 1 (PRISMA 2020):** Query `("Safe Reinforcement Learning" OR "Shielded RL" OR "Simplex Architecture") AND ("Control Barrier Function") AND ("Adversarial" OR "Cyber-Physical")`.
@@ -124,7 +117,7 @@
 
 ---
 
-## Proposition 11 (Track 16): Physics-Informed Neural Networks (PINNs) & Deep State Reconstruction Under Sensor Blinding
+## Proposition 11: Physics-Informed Neural Networks (PINNs) & Deep State Reconstruction Under Sensor Blinding
 * **Master's Thesis Title:** *Physics-Informed Deep Residual Forecasting and Runge-Kutta Control Barrier Interlocks for Preventing Thermal and Chemical Runaway Under Covert Sensor-Blinding Attacks*
 * **Companion Paper Title:** *Defeating Stuxnet-Class Sensor Replay in BESS, Nuclear, and Hydrogen Plants: Coupling Deep State Reconstruction with 12 ns Nagumo CBF Interlocks*
 * **Stage 1 (PRISMA 2020):** Query `("Physics-Informed Neural Network" OR "PINN") AND ("SCADA" OR "State Estimation" OR "False Data Injection") AND ("Safety" OR "Runaway")`.
@@ -135,7 +128,7 @@
 
 ---
 
-## Proposition 12 (Track 47): Fourier Neural Operators (FNOs) for Spatio-Temporal PDEs in Pipelines & Thermal Grids
+## Proposition 12: Fourier Neural Operators (FNOs) for Spatio-Temporal PDEs in Pipelines & Thermal Grids
 * **Master's Thesis Title:** *Fourier Neural Operators and Nanosecond Runge-Kutta Control Barrier Functions for Real-Time Partial Differential Equation (PDE) Safety Enforcement in Pipelines and Thermal Grids*
 * **Companion Paper Title:** *FNO-Sentinel: Coupling Quantized Fourier Neural Operators with 12 ns Control Barrier Interlocks for Subsea Gas Pipeline and Metallurgy Breakout Protection*
 * **Stage 1 (PRISMA 2020):** Query `("Fourier Neural Operator" OR "Neural Operator" OR "DeepONet") AND ("Partial Differential Equation" OR "Pipeline" OR "Thermal") AND ("Safety" OR "Anomaly")`.
@@ -146,7 +139,7 @@
 
 ---
 
-## Proposition 13 (Track 61): Deep Koopman Operator Linearization & Sub-20 ns Latent Control Barrier Functions
+## Proposition 13: Deep Koopman Operator Linearization & Sub-20 ns Latent Control Barrier Functions
 * **Master's Thesis Title:** *Deep Koopman Operator Linearization and Sub-20 Nanosecond Latent Control Barrier Functions for Intrusion Prevention in Highly Nonlinear Cyber-Physical Systems*
 * **Companion Paper Title:** *Koopman-CBF: Lifting Nonlinear SCADA and Avionics Dynamics into Linear Deep Autoencoder Embeddings for Sub-20 ns Multi-Step Safety Verification*
 * **Stage 1 (PRISMA 2020):** Query `("Koopman Operator" OR "Deep Koopman") AND ("Control Barrier Function" OR "Model Predictive Control") AND ("Cyber-Physical" OR "Safety")`.
@@ -157,7 +150,7 @@
 
 ---
 
-## Proposition 14 (Track 35): Continuous-Time Liquid Neural Networks & Selective State-Space Models (Mamba)
+## Proposition 14: Continuous-Time Liquid Neural Networks & Selective State-Space Models (Mamba)
 * **Master's Thesis Title:** *Continuous-Time Liquid Neural Networks and Selective State-Space Models for Sub-Millisecond Anomaly Detection on Irregularly Sampled Multi-Bus Cyber-Physical Telemetry*
 * **Companion Paper Title:** *Liquid-Sentinel: Linear-Complexity State-Space Deep Autoencoders for Asynchronous Multi-Bus Telemetry Across Ethernet L2, SocketCAN, and Shared Memory*
 * **Stage 1 (PRISMA 2020):** Query `("Liquid Neural Network" OR "State Space Model" OR "Mamba" OR "Continuous-Time") AND ("Time Series" OR "Intrusion Detection" OR "Telemetry")`.
@@ -168,7 +161,7 @@
 
 ---
 
-## Proposition 15 (Track 26): Physics-Constrained Generative Deep Learning (Tabular Diffusion / VAEs) for Zero-Day Synthesis
+## Proposition 15: Physics-Constrained Generative Deep Learning (Tabular Diffusion / VAEs) for Zero-Day Synthesis
 * **Master's Thesis Title:** *Physics-Constrained Generative Deep Learning for Cyber-Physical Security: Synthesizing Rare Zero-Day Attack Trajectories Across 570 Industrial and Avionics Sensors*
 * **Companion Paper Title:** *Overcoming Extreme Class Imbalance in Industrial Intrusion Detection via Differential-Equation-Guided Tabular Diffusion and Masked Autoencoders*
 * **Stage 1 (PRISMA 2020):** Query `("Diffusion Model" OR "Variational Autoencoder" OR "Generative Deep Learning") AND ("Intrusion Detection" OR "Cyber-Physical") AND ("Class Imbalance" OR "Physics")`.
@@ -179,7 +172,7 @@
 
 ---
 
-## Proposition 16 (Track 53): Safety-Bounded Test-Time Training (TTT) & Online Layer Calibration for Multi-Regime Plants
+## Proposition 16: Safety-Bounded Test-Time Training (TTT) & Online Layer Calibration for Multi-Regime Plants
 * **Master's Thesis Title:** *Safety-Bounded Test-Time Deep Learning Adaptation on High-Frequency Cyber-Physical Streams: Coping with Abrupt Operational Mode Switches Without False Positives*
 * **Companion Paper Title:** *Regime-Aware Edge XDR: CBF-Gated Test-Time Neural Calibration and Background InfoNCE Consolidation (`xinfer-forge`) for Multi-Regime Industrial Plants*
 * **Stage 1 (PRISMA 2020):** Query `("Test-Time Adaptation" OR "Test-Time Training" OR "Online Normalization") AND ("Anomaly Detection" OR "Industrial Control" OR "Concept Shift")`.
@@ -190,7 +183,7 @@
 
 ---
 
-## Proposition 17 (Track 54): Deep Survival Analysis & Time-to-Barrier-Breach ($\text{TTB}$) Hazard Forecasting
+## Proposition 17: Deep Survival Analysis & Time-to-Barrier-Breach ($\text{TTB}$) Hazard Forecasting
 * **Master's Thesis Title:** *Deep Cyber-Physical Survival Analysis and Time-to-Barrier-Breach ($\text{TTB}$) Forecasting: Proactive Multi-Step Interception of Stealthy Drift Attacks*
 * **Companion Paper Title:** *Predicting the Exact Millisecond of Physical Safety Violation: Coupling Deep Latent Velocity Forecasting with Runge-Kutta Trajectory Integration*
 * **Stage 1 (PRISMA 2020):** Query `("Survival Analysis" OR "Time-to-Event" OR "Hazard Forecasting") AND ("Deep Learning" OR "Control Barrier Function") AND ("Cyber-Physical")`.
@@ -201,7 +194,7 @@
 
 ---
 
-## Proposition 18 (Track 63): Spectral & Fast-Wavelet Deep Autoencoders for Sub-Cycle Harmonic & Resonance Attacks
+## Proposition 18: Spectral & Fast-Wavelet Deep Autoencoders for Sub-Cycle Harmonic & Resonance Attacks
 * **Master's Thesis Title:** *Spectral and Fast-Wavelet Deep Autoencoders for Detecting Sub-Cycle Harmonic Distortion, Mechanical Resonance, and Acoustic Spoofing in Cyber-Physical Systems*
 * **Companion Paper Title:** *Wavelet-Sentinel: Detecting Sub-Cycle IEEE C37.118 Synchrophasor THD Spoofing and Turbine Resonance Sabotage via Spectral Deep Autoencoders*
 * **Stage 1 (PRISMA 2020):** Query `("Wavelet" OR "Spectral Deep Learning" OR "Frequency Domain") AND ("Synchrophasor" OR "PMU" OR "Smart Grid" OR "Resonance") AND ("Anomaly Detection")`.
@@ -212,7 +205,7 @@
 
 ---
 
-## Proposition 19 (Track 65): Topological Deep Learning & Persistent Homology on Phase-Space Attractor Manifolds
+## Proposition 19: Topological Deep Learning & Persistent Homology on Phase-Space Attractor Manifolds
 * **Master's Thesis Title:** *Topological Deep Learning for Cyber-Physical Intrusion Detection: Preserving Phase-Space Attractor Homology in Quantized Edge Autoencoders*
 * **Companion Paper Title:** *Topological-Sentinel: Detecting Limit-Cycle Phase-Space Deformations in Power Grids and Robotic Loops via Persistent Homology Autoencoders*
 * **Stage 1 (PRISMA 2020):** Query `("Topological Data Analysis" OR "Persistent Homology" OR "Topological Deep Learning") AND ("Dynamical Systems" OR "Cyber-Physical" OR "Anomaly Detection")`.
@@ -223,7 +216,7 @@
 
 ---
 
-## Proposition 20 (Track 40): Neural-to-eBPF JIT Distillation — Translating Deep Autoencoder Residuals into Kernel Filters
+## Proposition 20: Neural-to-eBPF JIT Distillation — Translating Deep Autoencoder Residuals into Kernel Filters
 * **Master's Thesis Title:** *Distilling Deep Neural Anomaly Detectors into Verifier-Safe In-Kernel eBPF/XDP Filters and `.spkg` Vaccines for Sub-Microsecond Wire-Speed Intrusion Mitigation*
 * **Companion Paper Title:** *From Deep Autoencoder Residual to In-Kernel eBPF Filter in 50 Milliseconds: Autonomous Neural-to-Kernel Distillation for Zero-Day Cyber-Physical Defense*
 * **Stage 1 (PRISMA 2020):** Query `("Knowledge Distillation" OR "Rule Extraction") AND ("Deep Learning" OR "Autoencoder") AND ("eBPF" OR "XDP" OR "Packet Filtering")`.
