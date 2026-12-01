@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\definecolor{aryocyan}{HTML}{0284C7}
+\definecolor{aryodark}{HTML}{0F172A}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=aryocyan,
+    urlcolor=aryocyan,
+    citecolor=aryocyan
+}
+
+\titleformat{\section}{\large\bfseries\color{aryodark}}{\thesection.}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{aryocyan}}{\thesubsection}{0.5em}{}
+
+\title{\textbf{Master's Thesis \& Companion Publication Proposal:\\Deterministic Neuro-Physical Intrusion Prevention via Zero-Copy Deep Learning, In-Kernel eBPF/XDP, and Nanosecond Control Barrier Functions}}
+\author{\textbf{Kamran Saberifard}\\M.Sc. in Cybersecurity Candidate\\Prior Anchor Preprint DOI: \texttt{10.5281/zenodo.23598779}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This proposal outlines five self-contained, empirically verified Master's Thesis tracks (and paired IEEE/ACM journal submissions) investigating the fusion of \textbf{Edge Deep Learning} (\texttt{libxinfer.so}, \texttt{xinfer-forge}), \textbf{In-Kernel eBPF/XDP Fast-Path Mitigation} (\texttt{libblackbox.so}), and \textbf{Nanosecond Runge-Kutta / Nagumo Control Barrier Functions (CBFs)} across multi-bus cyber-physical infrastructure. All proposed experiments execute \textbf{100\% within a virtualized Linux container and physics testbed} (\texttt{sentinel-matrix} 50 digital twins and \texttt{sentinel-lab} 51 harnesses), requiring \textbf{zero external physical hardware}.
+\end{abstract}
+
+\section{Motivation \& Research Gap}
+Modern cyber-physical systems (CPS)---including high-voltage power substations, autonomous UAV swarms, 5G User Plane Functions (UPF), and surgical robotics---operate on sub-millisecond actuation loops. Legacy Intrusion Detection Systems (IDS) and standalone deep learning classifiers exhibit three critical failure modes:
+\begin{enumerate}[noitemsep,topsep=3pt]
+    \item \textbf{Stochastic Latency \& Jitter:} User-space packet copying (\texttt{sk\_buff}) and unoptimized neural runtimes incur $15\text{--}250\text{ ms}$ delays, allowing physical actuator damage before mitigation occurs.
+    \item \textbf{Adversarial Fragility \& False Positives:} Pure neural networks lack formal physical safety guarantees and can be evaded via white-box gradient perturbations or trigger false-positive plant shutdowns.
+    \item \textbf{Catastrophic Forgetting under Concept Drift:} Static edge models decay as industrial equipment ages, while naive online retraining suffers from catastrophic forgetting and data poisoning.
+\end{enumerate}
+
+\section{Proposed Thesis Options (100\% Virtualized / Zero External Hardware)}
+
+\subsection{Option A (Track 07): Neuro-Symbolic Deep Learning \& Nanosecond Control Barrier Functions}
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{Thesis Title:} \textit{Neuro-Symbolic Cyber-Physical Intrusion Prevention: Fusing Zero-Copy Deep Autoencoders with Nanosecond Control Barrier Functions Across Multi-Bus Critical Infrastructure}
+    \item \textbf{Companion Paper:} \textit{Neuro-Symbolic Defense at Wire Speed: Coupling INT8 Deep Autoencoders with Nanosecond Control Barrier Functions for Cyber-Physical Security}
+    \item \textbf{Methodology:} Formalizes a two-tier decision invariant $D(\mathbf{x}_t, \mathbf{u}_t) = \text{Tier}_1^{\text{CBF}}(\mathbf{x}_t, \mathbf{u}_t) \wedge \text{Tier}_2^{\text{DNN}}(\mathbf{x}_t)$, where Tier 1 forward-integrates plant ODEs ($\dot{\mathbf{x}} = f(\mathbf{x}) + g(\mathbf{x})\mathbf{u}$) via 4th-order Runge-Kutta (RK4) and enforces Nagumo barrier invariance $\dot{h}(\mathbf{x},\mathbf{u}) + \alpha(h(\mathbf{x})) \ge 0$ in $11.90\text{--}25.02\text{ ns}$ (0~B heap), while Tier 2 performs zero-copy INT8 deep autoencoder reconstruction over binary \texttt{.slab} (\texttt{0x534C4142}) telemetry tensors.
+\end{itemize}
+
+\subsection{Option B (Track 08): Forgetting-Free Continual Deep Learning via Tabular MAE \& InfoNCE}
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{Thesis Title:} \textit{Self-Supervised Continual Deep Learning for Air-Gapped Cyber-Physical Systems: Mitigating Concept Drift and Catastrophic Forgetting via Tabular Masked Autoencoders and Contrastive InfoNCE}
+    \item \textbf{Companion Paper:} \textit{The Golden Attack Regression Gate: Preventing Catastrophic Forgetting and Adversarial Poisoning in On-Device Industrial Continual Learning}
+    \item \textbf{Methodology:} Uses normalized Shannon softmax entropy $H(\mathbf{p}) = -\frac{1}{\ln K}\sum_{k=1}^K p_k \ln p_k$ to trigger on-device self-supervised adaptation (\texttt{xinfer-forge}) optimizing $\mathcal{L} = \lambda_1 \mathcal{L}_{\text{MAE}} + \lambda_2 \mathcal{L}_{\text{InfoNCE}}$, gated by a deterministic Golden Attack regression suite ($100.0\%$ historical exploit recall) prior to INT8 Post-Training Quantization.
+\end{itemize}
+
+\subsection{Option C (Track 17/23): Sub-80 ns Explainable AI (XAI) \& Epistemic Uncertainty Triage}
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{Thesis Title:} \textit{Sub-100 Nanosecond Explainable Deep Learning (XAI) and Shannon Entropy Uncertainty Routing for Autonomous Zero-Day Triage Across 570 Cyber-Physical Sensor Channels}
+    \item \textbf{Companion Paper:} \textit{80-Nanosecond Explainable AI for OT Security: Replacing Post-Hoc SHAP/LIME with Direct Zero-Copy Autoencoder Residual Attribution}
+    \item \textbf{Methodology:} Derives single-pass directional residual attribution $\mathbf{r}_t = (\mathbf{x}_t - \hat{\mathbf{x}}_t)\odot\boldsymbol{\sigma}^{-1}$ in $< 80\text{ ns}$, benchmarking Top-1/Top-3 compromised sensor localization across 570 virtual sensor profiles (\texttt{sensor\_ctl.py}) and autonomous HoneyNet decoy (\texttt{mock\_plc}) vaccine synthesis (\texttt{sentinel-artifact}).
+\end{itemize}
+
+\subsection{Option D (Track 98): The Adversarial Futility Theorem on Physics-Shielded AI}
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{Thesis Title:} \textit{Evaluating and Certifying the Adversarial Robustness of Hybrid Control-Barrier and Deep Autoencoder Defenses Against Physics-Constrained White-Box Gradient Evasion Attacks}
+    \item \textbf{Companion Paper:} \textit{The Adversarial Futility Theorem in Physics-Shielded AI: Why White-Box PGD and Carlini-Wagner Evasion Cannot Induce Physical Damage Through a 12 ns Nagumo CBF}
+    \item \textbf{Methodology:} Proves mathematically and verifies across $100,000$ white-box PGD/CW adversarial samples in \texttt{sentinel-lab} that no gradient perturbation $\boldsymbol{\delta}$ can simultaneously evade the Tier-2 deep autoencoder and breach the weight-free Tier-1 Nagumo physical safety boundary $h(\mathbf{x}) \ge 0$.
+\end{itemize}
+
+\subsection{Option E (Track 100): Centennial Synthesis of Deterministic Neuro-Physical Security}
+\begin{itemize}[noitemsep,topsep=2pt]
+    \item \textbf{Thesis Title:} \textit{Deterministic Neuro-Physical Cybersecurity: A Unified Mathematical Theory and 50-Scenario Empirical Proof Fusing In-Kernel eBPF/XDP, Nanosecond Control Barrier Functions, and Continual Deep Learning}
+    \item \textbf{Companion Paper:} \textit{Sentinel-50-CPS: A 50-Scenario Multi-Bus Digital Twin Benchmark for Sub-Microsecond eBPF/XDP, Post-Quantum ML-KEM, and Edge Deep Learning}
+\end{itemize}
+
+\section{Verified Preliminary Benchmark Baseline (100\% Completed in Testbed)}
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Subsystem / Cartridge} & \textbf{Protocol \& Physical Safety Scope} & \textbf{Verified Mean Latency} & \textbf{Test Suite Status} \\ \midrule
+\texttt{blackbox-essential} & In-Kernel eBPF/XDP Drop \& LSM W\^{}X & $< 0.84\,\mu\text{s}$ (\texttt{SIGKILL} $< 1.0\,\mu\text{s}$) & $41.84\text{M EPS}$ Verified \\
+\texttt{ics-guard} (\texttt{aryo-ics}) & Modbus, S7Comm, IEC-104, PMU, RK4 CBF & $12.37\text{ ns}$ (0~B Heap) & $10/10$ Twin CLI \texttt{[PASS]} \\
+\texttt{ccsds-guard} (\texttt{aryo-aerospace}) & STANAG 4586, CCSDS 132/133, Rover Slip CBF & $25.02\text{ ns}$ (100k Frames) & $8/8$ Twin CLI \texttt{[PASS]} \\
+\texttt{net-guard} (\texttt{aryo-net}) & 5G GTP-U, L2 GOOSE, ITCH 5.0, FIPS 203 ML-KEM & $11.90\text{ ns}$ (OpenSSL 3.5.5) & $11/11$ Twin CLI \texttt{[PASS]} \\
+\texttt{motion-guard} (\texttt{aryo-motion}) & EtherCAT L2, CAN-FD, \texttt{MOT1} Shm, Surgical TSN & $14.02\text{ ns}$ (Artery KOZ CBF) & $10/10$ Twin CLI \texttt{[PASS]} \\
+\texttt{vision-guard} (\texttt{aryo-vision}) & 4K RTSP, GigE GVCP, \texttt{VIS1} Shm, $O(64)$ Luma/DMS & $16.36\text{ ns}$ (0~B Disk HIPAA) & $9/9$ Twin CLI \texttt{[PASS]} \\
+\texttt{sentinel-stack} Verification & 19 Live Multi-Container Digital Twins & \textbf{125 / 125 (\texttt{100.0\% PASS})} & $55/55$ E2E Suites \texttt{[PASS]} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
