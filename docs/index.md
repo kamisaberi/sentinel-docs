@@ -96,9 +96,18 @@
     <div class="aryo-card-link">Open Component Atlas &rarr;</div>
   </a>
 
+  <a class="aryo-card" href="09-ai-research/00-master-research-atlas/">
+    <div>
+      <div class="aryo-card-tag">Section 09 • Empirical Deep Learning Research</div>
+      <div class="aryo-card-title">20 Deep Learning &amp; Cybersecurity Studies</div>
+      <div class="aryo-card-desc">Self-bootstrapping PyTorch/ONNX empirical proofs across Neuro-Symbolic CBFs, Tabular MAE/InfoNCE, PGD Futility, 68.4 ns XAI, GNNs, FNOs, Koopman, and eBPF JIT.</div>
+    </div>
+    <div class="aryo-card-link">Explore 20 DL Studies &rarr;</div>
+  </a>
+
   <a class="aryo-card" href="strategic-pillars/00-master-index/">
     <div>
-      <div class="aryo-card-tag">Section 09 • Strategic Roadmap [PLANNED]</div>
+      <div class="aryo-card-tag">Section 10 • Strategic Roadmap [PLANNED]</div>
       <div class="aryo-card-title">100 Strategic Expansion Pillars</div>
       <div class="aryo-card-desc">Forward-looking formal verification, neuromorphic silicon, post-quantum mesh, and autonomous regulatory standards specifications.</div>
     </div>
