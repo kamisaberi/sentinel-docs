@@ -25,6 +25,10 @@ To validate the **Aryorithm / Blackbox Sentinel** ecosystem under strict academi
   </div>
 </div>
 
+
+!!! success "Live Multi-Container Docker Twin Validations (All 5 Cartridges)"
+    Six flagship propositions (**Prop 01, Prop 02, Prop 06, Prop 09, Prop 10, and Prop 20**) have been additionally validated inside **live multi-container Docker digital twins (`Scenarios 51–56`)** across all five production cartridges (`ics-guard`, `ccsds-guard`, `motion-guard`, `vision-guard`, and `net-guard`). [**Explore the 6 Live Docker Twin Reports &rarr;**](21_enhanced_live_docker_twins.md)
+
 ---
 
 ## Standardized 5-Stage Research Methodology
