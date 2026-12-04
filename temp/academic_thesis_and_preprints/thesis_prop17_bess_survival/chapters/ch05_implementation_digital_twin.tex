@@ -1,7 +1,7 @@
 \chapter{System Implementation and Live Digital Twin Architecture}
 \label{ch:implementation}
 
-This chapter documents the software engineering, container orchestration, binary artifact serialization, and real-world data ingestion pipelines implementing Proposition~17. In strict accordance with non-invasive research isolation, all live digital-twin extensions reside under \texttt{enhanced\_docker\_propositions/prop17\_survival\_tbreach\_bess/}, leaving all $15$ base Blackbox Sentinel repositories and the baseline five-domain workbench (\texttt{prop17\_deep\_survival\_ttb\_hazard/}) completely unmodified.
+This chapter documents the software engineering, container orchestration, binary artifact serialization, ONNX Runtime streaming harness, and real-world data ingestion pipelines implementing Proposition~17. In strict accordance with non-invasive research isolation, all live digital-twin extensions reside under \texttt{enhanced\_docker\_propositions/prop17\_survival\_tbreach\_bess/}, leaving all $15$ base Blackbox Sentinel repositories and the baseline five-domain workbench (\texttt{prop17\_deep\_survival\_ttb\_hazard/}) completely unmodified.
 
 \section{Non-Invasive Live Digital Twin Provisioning (\texttt{Scenario 59})}
 \label{sec:scenario59}
@@ -38,7 +38,7 @@ To evaluate deep survival forecasting against authentic industrial control-plane
 Upon booting the mesh via \texttt{/usr/local/bin/aryo scenario up 59\_dl\_survival\_ttb\_bess}, \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py} performs three verification and anchoring steps inside a guaranteed \texttt{try...finally} teardown block:
 \begin{enumerate}
     \item \textbf{Deterministic CBF Interlock Audit:} Executes \texttt{/usr/local/bin/aryo-ics verify-cbf}, confirming \texttt{rc=0} for the zero-allocation C++20 safety gate \cite{saberifard2026sentinel}.
-    \item \textbf{Live Telemetry \& Modbus Polling:} Polls \texttt{matrix-nexus} (\texttt{:9443/api/v1/sensors/live}) and raw Modbus/TCP function code \texttt{0x03} holding registers, acquiring the live physical operating anchor ($T_{\text{cell}} = 34.20\,^\circ\text{C}$, $R_{\text{int}} = 1.80\,\text{m}\Omega$, $\text{BMS Reg}_0 = 34.20$).
+    \item \textbf{Live Telemetry \& Modbus Polling:} Polls \texttt{matrix-nexus} (\texttt{:9443/api/v1/sensors/live}) and raw Modbus/TCP function code \texttt{0x03} holding registers (\texttt{>HHHBBHH} big-endian request framing), acquiring the live physical operating anchor ($T_{\text{cell}} = 34.20\,^\circ\text{C}$, $R_{\text{int}} = 1.80\,\text{m}\Omega$, $\text{BMS Reg}_0 = 34.20$).
     \item \textbf{Six-Regime Corpus Synthesis \& Teardown:} Generates $360$ live-anchored electro-thermal episodes ($60$ steps/episode, $21{,}600$ total frames) partitioned into \textbf{Train} ($200$ episodes, $12{,}000$ frames), \textbf{Conformal Calibration} ($40$ episodes, $2{,}400$ frames), and \textbf{Test} ($120$ episodes, $7{,}200$ frames), followed by clean container and bridge network dismantling via \texttt{aryo scenario down}.
 \end{enumerate}
 
@@ -46,9 +46,9 @@ Upon booting the mesh via \texttt{/usr/local/bin/aryo scenario up 59\_dl\_surviv
 \label{sec:binary_artifacts}
 To maintain interoperability with the C++20 \texttt{libxinfer.so} engine and forensic packet tools, Stage~1 serializes the $7{,}200$ test frames into three synchronized formats:
 \begin{itemize}
-    \item \textbf{Binary \texttt{.slab} v2 Vault (\texttt{576,032 B}):} Encodes a $32$-byte little-endian header (\texttt{0x534C4142} magic, version $2$, $N=7{,}200$ records, $C=16$ channels) followed by nanosecond-timestamped, label-tagged \texttt{float32} telemetry records.
+    \item \textbf{Binary \texttt{.slab} v2 Vault (\texttt{576,032 B}):} Encodes the $32$-byte \texttt{0x534C4142} header followed by nanosecond-timestamped, label-tagged \texttt{float32} telemetry records (\cref{tab:slab_format}).
     \item \textbf{Authentic \texttt{.pcap} Capture (\texttt{60 KB}):} Wraps telemetry records in standard Ethernet/IPv4/UDP frames with valid link-layer timestamps for replay verification.
-    \item \textbf{Structured CSV & Compressed NumPy (\texttt{.npz}):} Stores the full $24$-channel $W=12$ causal tensor (\texttt{(N, 12, 24)}) alongside ground-truth $\text{TTB}$, linear baseline $\text{TTB}_{\text{lin}}$, censoring indicator $\delta_i$, and regime identifier.
+    \item \textbf{Structured CSV (\texttt{1.4 MB}) \& Compressed NumPy (\texttt{.npz}):} Stores the full $24$-channel $W=12$ causal tensor (\texttt{(N, 12, 24)}) alongside ground-truth $\text{TTB}$, linear baseline $\text{TTB}_{\text{lin}}$, censoring indicator $\delta_i$, and regime identifier.
 \end{itemize}
 
 \section{Dynamic ONNX Export and Streaming Runtime}
@@ -73,9 +73,8 @@ The complete eight-stage experimental pipeline is orchestrated by \texttt{run\_e
 \centering
 \caption{Eight-stage reproducible execution pipeline in \texttt{prop17\_survival\_tbreach\_bess/}.}
 \label{tab:pipeline_stages}
-\small
 \resizebox{\textwidth}{!}{%
-\begin{tabularx}{\textwidth}{@{}clX@{}}
+\begin{tabular}{@{}clp{8.6cm}@{}}
 \toprule
 \textbf{Stage} & \textbf{Module} & \textbf{Primary Responsibility \& Verified Output} \\ \midrule
 0 & \texttt{stage0\_provision\_scenario59.py} & Clones \texttt{03\_bess\_thermal\_runaway} onto \texttt{10.240.159.0/24} \\
@@ -87,6 +86,6 @@ The complete eight-stage experimental pipeline is orchestrated by \texttt{run\_e
 7 & \texttt{stage7\_real\_datasets\_and\_sota\_survival.py} & Benchmarks SOTA Transformer/SSM/TCN on NASA Battery \& real \texttt{.pcap} \\
 4 & \texttt{stage4\_compile\_latex\_and\_figures.py} & Compiles Overleaf LaTeX tables, TikZ plots, and Markdown scorecard \\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 }
 \end{table}
