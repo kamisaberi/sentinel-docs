@@ -14,7 +14,7 @@ The Blackbox Sentinel Ecosystem is governed by four non-negotiable engineering i
     \item \textbf{Sub-Microsecond Kernel-Space Enforcement ($<0.84\,\mu\text{s}$):} Malicious network frames are dropped directly at the NIC driver ring buffer via eBPF/XDP (\texttt{XDP\_DROP}) in under $0.84\,\mu\text{s}$, while unauthorized memory-execution violations ($W \oplus X$ breaches) trigger immediate kernel-level \texttt{SIGKILL} termination in under $1.0\,\mu\text{s}$.
     \item \textbf{Line-Rate Multi-Queue Ingestion ($10.25\text{M}\text{--}41.84\text{M EPS}$):} Zero-copy \texttt{AF\_XDP} Receive Side Scaling (RSS) ring buffers ingest high-velocity telemetry and packet streams at multi-million events per second without user-space socket copy overhead.
     \item \textbf{Sub-30\,ns Deterministic Zero-Allocation Safety Gates ($11.90\text{--}26.73\,\text{ns}$):} All five domain Control Barrier Function (CBF) interlocks execute in pure C++20 on stack-allocated, cache-aligned fixed-size buffers with \textbf{zero dynamic heap allocation} ($0\,\text{B}$ \texttt{malloc}/\texttt{new} on the hot path), guaranteeing bounded worst-case execution time (WCET).
-    \item \textbf{Air-Gapped Sovereignty ($\mathbf{\$0.00}$ Cloud Egress) & TPM~2.0 Silicon Roots:} Every edge node operates completely autonomously with zero outbound cloud telemetry, anchoring model weights, binary vault integrity, and runtime attestation in physical Trusted Platform Module (TPM~2.0) Platform Configuration Registers (PCRs~0, 2, and~10).
+    \item \textbf{Air-Gapped Sovereignty ($\mathbf{\$0.00}$ Cloud Egress) \& TPM~2.0 Silicon Roots:} Every edge node operates completely autonomously with zero outbound cloud telemetry, anchoring model weights, binary vault integrity, and runtime attestation in physical Trusted Platform Module (TPM~2.0) Platform Configuration Registers (PCRs~0, 2, and~10).
 \end{enumerate}
 
 \section{Five-Tier Ecosystem Topology (15 Core Repositories)}
@@ -28,11 +28,11 @@ As depicted in \cref{fig:sentinel_5tier} and cataloged in \cref{tab:eco_15repos}
     tier/.style={rectangle, draw=teal!75!black, fill=teal!5, rounded corners=3pt, text width=12.8cm, align=left, font=\footnotesize, inner sep=6pt},
     arr/.style={-{Stealth[length=2.2mm]}, thick}
 ]
-    \node[tier] (t5) {\textbf{Tier 5 — Unified Control Plane & Documentation:} \texttt{sentinel-stack} (Master CLI \texttt{aryo} & Installer) $\bullet$ \texttt{sentinel-docs} (1,250+ Volume Technical Portal)};
-    \node[tier, below=of t5] (t4) {\textbf{Tier 4 — Cyber-Range, Digital Twins & Fleet Telemetry:} \texttt{sentinel-matrix} (Docker Scenario Engine) $\bullet$ \texttt{sentinel-lab} (Adversarial Attack Harness) $\bullet$ \texttt{sentinel-nexus} (gRPC/REST Fleet Aggregator \texttt{:9443})};
+    \node[tier] (t5) {\textbf{Tier 5 — Unified Control Plane \& Documentation:} \texttt{sentinel-stack} (Master CLI \texttt{aryo} \& Installer) $\bullet$ \texttt{sentinel-docs} (1,250+ Volume Technical Portal)};
+    \node[tier, below=of t5] (t4) {\textbf{Tier 4 — Cyber-Range, Digital Twins \& Fleet Telemetry:} \texttt{sentinel-matrix} (Docker Scenario Engine) $\bullet$ \texttt{sentinel-lab} (Adversarial Attack Harness) $\bullet$ \texttt{sentinel-nexus} (gRPC/REST Fleet Aggregator \texttt{:9443})};
     \node[tier, below=of t4] (t3) {\textbf{Tier 3 — Five Deterministic Domain Cartridges (Sub-30\,ns CBF Gates):} \texttt{ics-guard} ($12.05\text{--}12.37\,\text{ns}$) $\bullet$ \texttt{ccsds-guard} ($26.73\,\text{ns}$) $\bullet$ \texttt{net-guard} ($11.90\,\text{ns}$) $\bullet$ \texttt{motion-guard} ($14.02\,\text{ns}$) $\bullet$ \texttt{vision-guard} ($16.36\,\text{ns}$)};
-    \node[tier, below=of t3] (t2) {\textbf{Tier 2 — Edge Runtime & Model Forge:} \texttt{blackbox-sentinel} (eBPF/XDP + TPM~2.0 Agent) $\bullet$ \texttt{xinfer-forge} (ONNX Quantization, Distillation & \texttt{.spkg} Compiler)};
-    \node[tier, below=of t2] (t1) {\textbf{Tier 1 — Kernel & Deterministic Foundation:} \texttt{sentinel-fs} (Immutable \texttt{.slab} Vault) $\bullet$ \texttt{blackbox-essential} (AF\_XDP / eBPF Core) $\bullet$ \texttt{xinfer-essential} (\texttt{libxinfer.so} C++20 Zero-Alloc Inference)};
+    \node[tier, below=of t3] (t2) {\textbf{Tier 2 — Edge Runtime \& Model Forge:} \texttt{blackbox-sentinel} (eBPF/XDP + TPM~2.0 Agent) $\bullet$ \texttt{xinfer-forge} (ONNX Quantization, Distillation \& \texttt{.spkg} Compiler)};
+    \node[tier, below=of t2] (t1) {\textbf{Tier 1 — Kernel \& Deterministic Foundation:} \texttt{sentinel-fs} (Immutable \texttt{.slab} Vault) $\bullet$ \texttt{blackbox-essential} (AF\_XDP / eBPF Core) $\bullet$ \texttt{xinfer-essential} (\texttt{libxinfer.so} C++20 Zero-Alloc Inference)};
 
     \draw[arr] (t1.north) -- (t2.south);
     \draw[arr] (t2.north) -- (t3.south);
@@ -51,21 +51,21 @@ As depicted in \cref{fig:sentinel_5tier} and cataloged in \cref{tab:eco_15repos}
 \begin{tabular}{@{}cllp{6.8cm}@{}}
 \toprule
 \textbf{Tier} & \textbf{Repository} & \textbf{Language / Runtime} & \textbf{Primary Engineering Responsibility} \\ \midrule
-1 & \texttt{sentinel-fs} & C++20 / POSIX & Immutable binary \texttt{.slab} (\texttt{0x534C4142}) forensic vault & zero-copy memory mapping \\
+1 & \texttt{sentinel-fs} & C++20 / POSIX & Immutable binary \texttt{.slab} (\texttt{0x534C4142}) forensic vault \& zero-copy memory mapping \\
 1 & \texttt{blackbox-essential} & C / eBPF / XDP & \texttt{AF\_XDP} RSS ring ingestion, \texttt{XDP\_DROP} hooks, W$\oplus$X \texttt{SIGKILL} enforcement \\
-1 & \texttt{xinfer-essential} & C++20 / ONNX & \texttt{libxinfer.so} deterministic zero-allocation inference & SIMD residual kernels \\
+1 & \texttt{xinfer-essential} & C++20 / ONNX & \texttt{libxinfer.so} deterministic zero-allocation inference \& SIMD residual kernels \\
 2 & \texttt{blackbox-sentinel} & C++20 / Rust / eBPF & Host XDR daemon, TPM~2.0 PCR (0, 2, 10) sealing, HoneyNet redirection \\
 2 & \texttt{xinfer-forge} & Python / C++20 & Automated ONNX quantization, knowledge distillation, \texttt{.spkg} vaccine packaging \\
 3 & \texttt{ics-guard} & C++20 / Modbus / IEC-104 & Industrial SCADA/BESS/Substation CBF interlock ($12.05\text{--}12.37\,\text{ns}$) \\
-3 & \texttt{ccsds-guard} & C++20 / CCSDS / STANAG & Aerospace/UAV/Satcom telemetry & swarm CBF interlock ($26.73\,\text{ns}$) \\
-3 & \texttt{net-guard} & C++20 / eBPF / 5G UPF & Line-rate L3/L4/L7 packet & 5G slicing vaccine interlock ($11.90\,\text{ns}$) \\
+3 & \texttt{ccsds-guard} & C++20 / CCSDS / STANAG & Aerospace/UAV/Satcom telemetry \& swarm CBF interlock ($26.73\,\text{ns}$) \\
+3 & \texttt{net-guard} & C++20 / eBPF / 5G UPF & Line-rate L3/L4/L7 packet \& 5G slicing vaccine interlock ($11.90\,\text{ns}$) \\
 3 & \texttt{motion-guard} & C++20 / ISO~13849 & Cobot, AMR, and surgical kinematics CBF velocity/force clamp ($14.02\,\text{ns}$) \\
-3 & \texttt{vision-guard} & C++20 / FLIR / RTSP & Optical/thermal frame integrity & cross-bus correlation guard ($16.36\,\text{ns}$) \\
+3 & \texttt{vision-guard} & C++20 / FLIR / RTSP & Optical/thermal frame integrity \& cross-bus correlation guard ($16.36\,\text{ns}$) \\
 4 & \texttt{sentinel-matrix} & Python / Docker & Isolated multi-container digital-twin scenario engine (\texttt{10.240.x.0/24}) \\
-4 & \texttt{sentinel-lab} & C++20 / Python & Synthetic & protocol-replay adversarial attack injection harness \\
+4 & \texttt{sentinel-lab} & C++20 / Python & Synthetic \& protocol-replay adversarial attack injection harness \\
 4 & \texttt{sentinel-nexus} & Go / Python / gRPC & Fleet-wide node registration, live sensor API (\texttt{:9443}), XAI threat telemetry \\
 5 & \texttt{sentinel-stack} & Bash / Python & Unified \texttt{aryo} CLI orchestrator, 30-check installer, and E2E test runner \\
-5 & \texttt{sentinel-docs} & MkDocs / Mermaid & Enterprise SPA portal indexing $1{,}250+$ architectural & research volumes \\
+5 & \texttt{sentinel-docs} & MkDocs / Mermaid & Enterprise SPA portal indexing $1{,}250+$ architectural \& research volumes \\
 \bottomrule
 \end{tabular}
 }
@@ -96,7 +96,7 @@ Every Blackbox Sentinel edge node binds its runtime identity to a physical Trust
 \subsection{\texttt{xinfer-forge}: Automated Quantization, Distillation, and \texttt{.spkg} Synthesis}
 \texttt{xinfer-forge} automates the lifecycle from PyTorch research models to production edge artifacts:
 \begin{itemize}
-    \item \textbf{ONNX Opset-18 Export & Verification:} Converts trained survival networks (\texttt{PhysicsGuidedTCNQuantile}, \texttt{DualEntropyClassifierAutoencoder}, \texttt{DeepCyberPhysicalAutoencoder}) into static or dynamic-batch \texttt{.onnx} graphs with structural parity checks.
+    \item \textbf{ONNX Opset-18 Export \& Verification:} Converts trained survival networks (\texttt{PhysicsGuidedTCNQuantile}, \texttt{DualEntropyClassifierAutoencoder}, \texttt{DeepCyberPhysicalAutoencoder}) into static or dynamic-batch \texttt{.onnx} graphs with structural parity checks.
     \item \textbf{Knowledge Distillation & Vaccine Synthesis (\texttt{.spkg}):} Distills heavy teacher networks into ultra-compact decision-tree or linear-BPF rulesets packaged as signed \texttt{.spkg} bundles (verified in $3.47\,\text{ms}$ synthesis time on 5G UPF slicing), enabling a $581\times$ throughput jump to $41{,}840{,}000\,\text{EPS}$ when deployed to XDP.
 \end{itemize}
 
@@ -167,7 +167,7 @@ Header ($32\,\text{B}$) & \texttt{magic} & \texttt{0x00} / $4\,\text{B}$ & \text
 Header & \texttt{version} & \texttt{0x04} / $4\,\text{B}$ & \texttt{uint32} & Schema version ($2$) \\
 Header & \texttt{n\_records} & \texttt{0x08} / $4\,\text{B}$ & \texttt{uint32} & Total telemetry frames ($N = 7{,}200$) \\
 Header & \texttt{n\_channels} & \texttt{0x0C} / $4\,\text{B}$ & \texttt{uint32} & Feature channels per frame ($C = 16$) \\
-Header & \texttt{flags\_reserved} & \texttt{0x10} / $16\,\text{B}$ & \texttt{uint32[4]} & Domain, endianness, & integrity flags \\ \midrule
+Header & \texttt{flags\_reserved} & \texttt{0x10} / $16\,\text{B}$ & \texttt{uint32[4]} & Domain, endianness, \& integrity flags \\ \midrule
 Record $i$ & \texttt{timestamp\_ns} & $+0\,\text{B}$ / $8\,\text{B}$ & \texttt{uint64} & Monotonic nanosecond capture timestamp \\
 Record $i$ & \texttt{label} & $+8\,\text{B}$ / $4\,\text{B}$ & \texttt{uint32} & Event / censoring indicator ($\delta_i \in \{0, 1\}$) \\
 Record $i$ & \texttt{payload\_bytes} & $+12\,\text{B}$ / $4\,\text{B}$ & \texttt{uint32} & Vector byte length ($C \times 4 = 64\,\text{B}$) \\
@@ -187,3 +187,98 @@ Prior to deploying Proposition~17, the $15$-repository Blackbox Sentinel Ecosyst
     \item \textbf{Full End-to-End Integration Suite:} $55 / 55$ tests \texttt{[PASS]}.
 \end{itemize}
 Within this verified substrate, \textbf{Proposition~17} fills a critical architectural role: whereas Tier~3 cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{motion-guard}) enforce instantaneous Nagumo safety ($h(\mathbf{x}_t) \ge 0$) in $<30\,\text{ns}$, they lack look-ahead hazard forecasting. By deploying \texttt{PhysicsGuidedTCNQuantile} inside \texttt{libxinfer.so} at $14.09\,\mu\text{s}$ per frame, Proposition~17 upgrades every Tier~3 cartridge from a reactive binary breaker into a proactive, conformalized 3-stage graded mitigation controller.
+\section{The 20-Proposition Deep Learning Research Workbench}
+\label{sec:eco_workbench}
+To systematically bridge deterministic C++20 safety cartridges with modern representation learning, the Blackbox Sentinel Ecosystem maintains a standalone experimental repository (\texttt{sentinel-research-workbench/}) encompassing $20$ self-bootstrapping Deep Learning and Cybersecurity propositions (\texttt{prop01}--\texttt{prop20}). Across these $20$ baseline studies, the workbench generates $82$ binary \texttt{.slab} vaults, $82$ \texttt{.pcap} captures, and $40$ Overleaf LaTeX/TikZ artifacts, all sharing a unified physics-ODE simulation core (\texttt{core/physics\_ode\_simulators.py}) and statistical verification engine (\texttt{core/metrics\_and\_stats.py}).
+
+\Cref{tab:eco_20props} synthesizes the architectural taxonomy of the research workbench, illustrating how **Proposition~17** (Track~54: Deep Survival Analysis \& $\text{TTB}$ Hazard Forecasting) complements the ecosystem's other core capabilities—including neuro-symbolic CBF verification (\texttt{prop01}), continual drift adaptation (\texttt{prop02}), sub-$80\,\text{ns}$ isometric residual XAI (\texttt{prop04}), Shannon entropy OOD zero-day triage (\texttt{prop05}), spatio-temporal GNN synchrophasor monitoring (\texttt{prop06}), cross-bus surgical vision (\texttt{prop09}), SafeRL UAV swarm shielding (\texttt{prop10}), PINN sensor-blinding reconstruction (\texttt{prop11}), and eBPF 5G slicing vaccines (\texttt{prop20}).
+
+\begin{table}[htbp]
+\centering
+\caption{Selected flagship propositions within \texttt{sentinel-research-workbench/} and their synergistic roles alongside Proposition~17.}
+\label{tab:eco_20props}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clllp{5.5cm}@{}}
+\toprule
+\textbf{Prop.} & \textbf{Track / Domain} & \textbf{Primary Model / Mechanism} & \textbf{Verified Baseline} & \textbf{Synergy with Proposition~17} \\ \midrule
+\texttt{prop01} & Track~01 / \texttt{ics-guard} & Neuro-Symbolic CBF-QP + AE & $1.0000$ $F_1$, $0$ breaches & Enforces hard boundary once Stage~3 triggers \\
+\texttt{prop02} & Track~08 / \texttt{ics-guard} & Tabular MAE + InfoNCE Replay & $0.9832$ Mean $F_1$ & Mitigates seasonal concept drift in plant baselines \\
+\texttt{prop04} & Track~17 / All 5 Domains & Isometric Residual XAI ($68.4\,\text{ns}$) & $97.67\%$ Top-1, $7{,}755\times$ SHAP & Localizes which tampered sensor drives $\text{TTB}$ drop \\
+\texttt{prop05} & Track~23 / \texttt{ics-guard} & Normalized Shannon Entropy OOD & $1.0000$ AUROC, $0.0309$ ECE & Routes unknown zero-days to Stage~1 HoneyNet \\
+\texttt{prop06} & Track~31 / \texttt{ics-guard} & Spatio-Temporal Graph Neural Net & $1.0000$ $F_1$ (9-bus IEEE) & Captures topological cascade propagation \\
+\texttt{prop09} & Track~42 / \texttt{motion+vision} & Cross-Bus Contrastive Vision & $0.9956$ $F_1$, $\Delta\text{sim}=0.687$ & Detects FLIR/optical spoofing before Stage~2 \\
+\texttt{prop10} & Track~45 / \texttt{ccsds-guard} & SafeRL + CBF Swarm Shield & $0$ violations vs.\ $2{,}178$ & Extends graded clamping to 3D UAV kinematics \\
+\texttt{prop11} & Track~16 / \texttt{ics-guard} & Physics-Informed NN (PINN) & $95.9\%$ blinded interception & Reconstructs blinded $I_{\text{pack}}$ for Prop~17 \\
+\textbf{\texttt{prop17}} & \textbf{Track~54 / All 5 + BESS} & \textbf{Physics-TCN + Conformal CQR} & \textbf{$3.48\text{--}9.94\,\text{ms}$ MAE, $-84.8\%$ Jerk} & \textbf{Core Focus: Proactive $\text{TTB}$ countdown \& clamping} \\
+\texttt{prop20} & Track~72 / \texttt{net-guard} & Distilled eBPF \texttt{.spkg} Vaccine & $41.84\,\text{M EPS}$, $0.84\,\mu\text{s}$ & Executes Stage~3 kernel-level packet drop \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Live Multi-Container Digital Twins (\texttt{Scenarios 51--59})}
+\label{sec:eco_live_twins}
+To verify that deep learning models withstand real Docker bridge networking, gRPC service discovery, and live Modbus/IEC-104/CCSDS/RTSP protocol stacks without degrading deterministic cartridge execution, the ecosystem maintains nine enhanced live multi-container digital twins (\texttt{enhanced\_docker\_propositions/}). Each live twin clones a production scenario onto a dedicated \texttt{10.240.15x.0/24} subnet, ensuring zero cross-talk and $100\%$ immutability of the $15$ base repositories. \Cref{tab:eco_live_twins} catalogs all nine verified live digital twins spanning $100\%$ of the five Tier~3 cartridges.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete registry of verified live multi-container Docker digital twins (\texttt{Scenarios 51--59}).}
+\label{tab:eco_live_twins}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clllp{5.8cm}@{}}
+\toprule
+\textbf{Scenario} & \textbf{Subnet} & \textbf{Cartridge(s)} & \textbf{Parent Prop.} & \textbf{Verified Live Empirical Result} \\ \midrule
+\texttt{51\_dl\_neuro\_symbolic} & \texttt{10.240.151.0/24} & \texttt{ics-guard} ($12.05\,\text{ns}$) & \texttt{prop01} & $1.0000$ $F_1$, $0$ physical breaches ($p = 1.95\times 10^{-3}$) \\
+\texttt{52\_dl\_continual\_drift} & \texttt{10.240.152.0/24} & \texttt{ics-guard} & \texttt{prop02} & $0.9832$ Mean $F_1$ vs.\ $0.5299$ Static ($\text{BWT}=+0.0000$) \\
+\texttt{53\_dl\_gnn\_9node} & \texttt{10.240.153.0/24} & \texttt{ics-guard} + \texttt{nexus} & \texttt{prop06} & $1.0000$ $F_1$ vs.\ $0.5395$ Node-MLP ($61.20\%$ FPR95) \\
+\texttt{54\_dl\_saferl\_uav} & \texttt{10.240.154.0/24} & \texttt{ccsds-guard} ($26.73\,\text{ns}$) & \texttt{prop10} & $0$ swarm collisions vs.\ $2{,}178$ Lagrangian RL \\
+\texttt{55\_dl\_crossbus\_surgical} & \texttt{10.240.155.0/24} & \texttt{motion} + \texttt{vision} & \texttt{prop09} & $0.9956$ $F_1$ ($1.0000$ AUROC, $\Delta\text{sim}=0.687$) \\
+\texttt{56\_dl\_ebpf\_vaccine\_5g} & \texttt{10.240.156.0/24} & \texttt{net-guard} ($11.90\,\text{ns}$) & \texttt{prop20} & $1.0000$ $F_1$, $3.47\,\text{ms}$ \texttt{.spkg}, $41.84\,\text{M EPS}$ \\
+\texttt{57\_dl\_xai\_water\_dosing} & \texttt{10.240.157.0/24} & \texttt{ics-guard} & \texttt{prop04} & $97.67\%$ Top-1 / $100.0\%$ Top-3 at $68.4\,\text{ns}$ ($7{,}755\times$ SHAP) \\
+\texttt{58\_dl\_shannon\_ood} & \texttt{10.240.158.0/24} & \texttt{ics-guard} & \texttt{prop05} & $1.0000$ AUROC, $0.0309$ ECE, $100.0\%$ Triton/Stuxnet recall \\
+\textbf{\texttt{59\_dl\_survival\_ttb\_bess}} & \textbf{\texttt{10.240.159.0/24}} & \textbf{\texttt{ics-guard} ($12.37\,\text{ns}$)} & \textbf{\texttt{prop17}} & \textbf{$9.94\,\text{ms}$ MAE, $0.9916$ C-Index, $-84.8\%$ Jerk} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{End-to-End Packet-to-Mitigation Timing Budget}
+\label{sec:eco_timing}
+To understand how the Blackbox Sentinel Ecosystem achieves deterministic safety within a $10\,\text{ms}$ ($10{,}000\,\mu\text{s}$) industrial control cycle, \cref{fig:eco_timing} traces the exact end-to-end latency budget from wire packet arrival at the NIC driver ring through Stage~1--3 survival actuation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.65cm,
+    st/.style={rectangle, draw=blue!65!black, fill=blue!5, rounded corners=2pt, text width=11.8cm, align=left, font=\footnotesize, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.0mm]}, thick}
+]
+    \node[st] (s1) {\textbf{1. Wire Ingestion (\texttt{AF\_XDP} RSS Ring):} Zero-copy DMA into pinned \texttt{UMEM} ring ($< 0.50\,\mu\text{s}$)};
+    \node[st, below=of s1] (s2) {\textbf{2. Feature Extraction \& Causal Window Update:} 24-ch BESS + derivative update in L1 cache ($\approx 0.80\,\mu\text{s}$)};
+    \node[st, below=of s2] (s3) {\textbf{3. Deterministic Survival Inference (\texttt{libxinfer.so} / ORT):} \texttt{PhysicsGuidedTCNQuantile} ($14.09\,\mu\text{s}$)};
+    \node[st, below=of s3] (s4) {\textbf{4. Conformal Bound \& Tier~3 CBF Gate (\texttt{ics-guard}):} $T_{10}^{\text{conf}}$ evaluation + C++20 CBF ($12.37\,\text{ns}$)};
+    \node[st, below=of s4] (s5) {\textbf{5. Graded Actuation / Kernel Drop:} Stage~2 smooth clamping OR Stage~3 \texttt{XDP\_DROP} ($< 0.84\,\mu\text{s}$)};
+
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (s3);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s4) -- (s5);
+\end{tikzpicture}
+\caption{End-to-end deterministic latency budget ($\approx 16.2\,\mu\text{s}$ total vs.\ $10{,}000\,\mu\text{s}$ BMS cycle).}
+\label{fig:eco_timing}
+\end{figure}
+
+Summing all five stages yields a total end-to-end critical-path latency of approximately $\mathbf{16.2\,\mu\text{s}}$, consuming less than $\mathbf{0.17\%}$ of a standard $10\,\text{ms}$ industrial PLC/BMS scan cycle and leaving $>9{,}980\,\mu\text{s}$ of deterministic margin for physical plant actuation.
+
+\section{TPM~2.0 Silicon Root Attestation and Zero-Egress Guarantees}
+\label{sec:eco_tpm}
+Finally, operational deployments in substations and grid-scale BESS facilities must resist persistent firmware and model-tampering threats. \texttt{blackbox-sentinel} binds the survival inference pipeline to hardware TPM~2.0 registers:
+\begin{itemize}
+    \item \textbf{PCR~0 (Hardware/Firmware Root):} Verifies BIOS, UEFI, and bootloader integrity prior to kernel initialization.
+    \item \textbf{PCR~2 (Kernel \& eBPF Bytecode):} Measures the loaded \texttt{xdp\_drop.o} object and \texttt{AF\_XDP} kernel hooks.
+    \item \textbf{PCR~10 (Model \& Vault Manifest):} Seals the SHA-256 digest of \texttt{physics\_tcn\_survival.onnx} ($36{,}452\,\text{B}$), conformal margin $\hat{q}_{\text{conf}} = 15.80\,\text{ms}$, and \texttt{.slab} vault headers.
+\end{itemize}
+If any PCR deviates from the sealed policy, \texttt{ics-guard} automatically refuses autonomous dispatch and fails safe to hardware-interlocked local containment, while maintaining $\mathbf{\$0.00}$ outbound cloud egress across the entire lifecycle.
+
+
+
