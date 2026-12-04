@@ -1,0 +1,90 @@
+\chapter{System Implementation and Live Digital Twin Architecture}
+\label{ch:implementation}
+
+This chapter documents the software engineering, container orchestration, binary artifact serialization, and real-world data ingestion pipelines implementing Proposition~17. In strict accordance with non-invasive research isolation, all live digital-twin extensions reside under \texttt{enhanced\_docker\_propositions/prop17\_survival\_tbreach\_bess/}, leaving all $15$ base Blackbox Sentinel repositories and the baseline five-domain workbench (\texttt{prop17\_deep\_survival\_ttb\_hazard/}) completely unmodified.
+
+\section{Non-Invasive Live Digital Twin Provisioning (\texttt{Scenario 59})}
+\label{sec:scenario59}
+To evaluate deep survival forecasting against authentic industrial control-plane constraints, \texttt{stage0\_provision\_scenario59.py} clones the cataloged \texttt{03\_bess\_thermal\_runaway} template into an isolated scenario \texttt{59\_dl\_survival\_ttb\_bess} on dedicated Docker bridge subnet \texttt{10.240.159.0/24} (gateway \texttt{10.240.159.1}). As illustrated in \cref{fig:scenario59_mesh}, the multi-container mesh emulates three heterogeneous edge nodes governed by the \texttt{ics-guard} deterministic safety cartridge:
+\begin{itemize}
+    \item \textbf{\texttt{BESS-Rack-BMS-01} (\texttt{bms-01.matrix.internal}):} Emulates a Lithium-Ion rack Battery Management System exposing Modbus/TCP holding registers on port \texttt{502} (mapped to host port \texttt{15501}) with Intel OpenVINO runtime hooks.
+    \item \textbf{\texttt{BESS-Thermal-FLIR-02} (\texttt{bess-flir-02.matrix.internal}):} Emulates an infrared thermal monitoring camera streaming surface temperature over RTSP (\texttt{8554/tcp}) with TensorRT acceleration.
+    \item \textbf{\texttt{BESS-Inverter-PCS-03} (\texttt{bess-pcs-03.matrix.internal}):} Emulates a Power Conversion System (PCS) impedance meter (\texttt{15501/tcp}) tracking internal cell resistance in $\text{m}\Omega$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=1.0cm,
+    cont/.style={rectangle, draw=teal!75!black, fill=teal!6, rounded corners=3pt, text width=4.0cm, align=center, font=\footnotesize, minimum height=1.1cm},
+    ctrl/.style={rectangle, draw=blue!70!black, fill=blue!6, rounded corners=3pt, text width=4.4cm, align=center, font=\footnotesize, minimum height=1.1cm},
+    arr/.style={<->, >=Stealth, thick}
+]
+    \node[ctrl] (nexus) {\textbf{Host Orchestrator \& Nexus}\\ \texttt{aryo scenario up} / \texttt{:9443}\\ \texttt{aryo-ics verify-cbf} ($12.37\,\text{ns}$)};
+    \node[cont, below left=1.2cm and 0.6cm of nexus] (bms) {\textbf{BESS-Rack-BMS-01}\\Modbus/TCP \texttt{:502}\\Cell Temp \& Pack Current};
+    \node[cont, below=1.2cm of nexus] (flir) {\textbf{BESS-Thermal-FLIR-02}\\RTSP \texttt{:8554}\\Lagged Surface Thermal};
+    \node[cont, below right=1.2cm and 0.6cm of nexus] (pcs) {\textbf{BESS-Inverter-PCS-03}\\PCS Meter \texttt{:15501}\\Impedance ($\text{m}\Omega$)};
+
+    \draw[arr] (nexus.south west) -- (bms.north);
+    \draw[arr] (nexus.south) -- (flir.north);
+    \draw[arr] (nexus.south east) -- (pcs.north);
+\end{tikzpicture}
+\caption{Isolated multi-container Docker digital twin topology (\texttt{59\_dl\_survival\_ttb\_bess}, subnet \texttt{10.240.159.0/24}).}
+\label{fig:scenario59_mesh}
+\end{figure}
+
+\section{Kernel-Space Cartridge Verification and Live Anchoring}
+\label{sec:live_anchoring}
+Upon booting the mesh via \texttt{/usr/local/bin/aryo scenario up 59\_dl\_survival\_ttb\_bess}, \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py} performs three verification and anchoring steps inside a guaranteed \texttt{try...finally} teardown block:
+\begin{enumerate}
+    \item \textbf{Deterministic CBF Interlock Audit:} Executes \texttt{/usr/local/bin/aryo-ics verify-cbf}, confirming \texttt{rc=0} for the zero-allocation C++20 safety gate \cite{saberifard2026sentinel}.
+    \item \textbf{Live Telemetry & Modbus Polling:} Polls \texttt{matrix-nexus} (\texttt{:9443/api/v1/sensors/live}) and raw Modbus/TCP function code \texttt{0x03} holding registers, acquiring the live physical operating anchor ($T_{\text{cell}} = 34.20\,^\circ\text{C}$, $R_{\text{int}} = 1.80\,\text{m}\Omega$, $\text{BMS Reg}_0 = 34.20$).
+    \item \textbf{Six-Regime Corpus Synthesis & Teardown:} Generates $360$ live-anchored electro-thermal episodes ($60$ steps/episode, $21{,}600$ total frames) partitioned into \textbf{Train} ($200$ episodes, $12{,}000$ frames), \textbf{Conformal Calibration} ($40$ episodes, $2{,}400$ frames), and \textbf{Test} ($120$ episodes, $7{,}200$ frames), followed by clean container and bridge network dismantling via \texttt{aryo scenario down}.
+\end{enumerate}
+
+\section{Binary \texttt{.slab} and \texttt{.pcap} Artifact Pipeline}
+\label{sec:binary_artifacts}
+To maintain interoperability with the C++20 \texttt{libxinfer.so} engine and forensic packet tools, Stage~1 serializes the $7{,}200$ test frames into three synchronized formats:
+\begin{itemize}
+    \item \textbf{Binary \texttt{.slab} v2 Vault (\texttt{576,032 B}):} Encodes a $32$-byte little-endian header (\texttt{0x534C4142} magic, version $2$, $N=7{,}200$ records, $C=16$ channels) followed by nanosecond-timestamped, label-tagged \texttt{float32} telemetry records.
+    \item \textbf{Authentic \texttt{.pcap} Capture (\texttt{60 KB}):} Wraps telemetry records in standard Ethernet/IPv4/UDP frames with valid link-layer timestamps for replay verification.
+    \item \textbf{Structured CSV & Compressed NumPy (\texttt{.npz}):} Stores the full $24$-channel $W=12$ causal tensor (\texttt{(N, 12, 24)}) alongside ground-truth $\text{TTB}$, linear baseline $\text{TTB}_{\text{lin}}$, censoring indicator $\delta_i$, and regime identifier.
+\end{itemize}
+
+\section{Dynamic ONNX Export and Streaming Runtime}
+\label{sec:onnx_streaming}
+All five neural survival architectures in Stage~2—\texttt{CoxPHLinearSurvival} ($25$ parameters, $765\,\text{B}$ ONNX), \texttt{DeepSurvMLPSurvival} ($2{,}897$ parameters, $13{,}075\,\text{B}$), \texttt{DeepHitDiscreteSurvival} ($3{,}524$ parameters, $17{,}164\,\text{B}$), \texttt{CausalGRUSurvival} ($6{,}385$ parameters, $28{,}741\,\text{B}$), and \texttt{PhysicsGuidedTCNQuantile} ($7{,}502$ parameters, $36{,}452\,\text{B}$)—are trained for $42$ epochs using AdamW ($\text{lr} = 4\times 10^{-3}$) and exported with \texttt{opset\_version=18} and dynamic batch axes.
+
+Crucially, to eliminate artificial batching throughput inflation, \texttt{stage3\_evaluate\_ttb\_cindex\_and\_jerk.py} executes \textbf{single-frame streaming inference} (\texttt{batch\_size = 1}, \texttt{intra\_op\_num\_threads = 1}) via \texttt{onnxruntime} across all $7{,}200$ test windows, measuring genuine edge-gateway per-frame latency ($14.09\,\mu\text{s}$ for \texttt{Proposed\_PhysicsGuided\_TCN}).
+
+\section{External Real-World Hardware and \texttt{.pcap} Ingestion (\texttt{Stage 7})}
+\label{sec:stage7_pipeline}
+To eliminate synthetic-only validation bias, \texttt{stage7\_real\_datasets\_and\_sota\_survival.py} implements a cached streaming downloader (with real-time byte-rate progress reporting) and pure-Python parsers for two external real-world modalities:
+\begin{enumerate}
+    \item \textbf{NASA Ames PCoE 18650 Li-Ion Battery Aging Dataset (\texttt{21.74 MB}):} Groups raw discharge telemetry (\texttt{Voltage\_measured}, \texttt{Current\_measured}, \texttt{Temperature\_measured}, \texttt{Time}, \texttt{Capacity}) by cycle, computes instantaneous derivatives ($\Delta V/\Delta t$, $\Delta T/\Delta t$), defines the hardware safety barrier ($V \le 2.75\,\text{V}$ or $T \ge 38.0\,^\circ\text{C}$), and extracts $16{,}932$ causal $16$-step windows ($65\%$ train / $15\%$ conformal cal / $20\%$ test).
+    \item \textbf{Genuine OT/ICS \texttt{.pcap} Wire Dissector (\texttt{modbus.pcap} \texttt{9.30 MB}, \texttt{ModbusTCP.pcap} \texttt{1.48 MB}):} Parses standard PCAP global and per-packet headers, Ethernet/IPv4/TCP/UDP ports (\texttt{502} Modbus, \texttt{2404} IEC-104), inter-arrival time $\Delta t$, TCP flags, payload length, and per-packet Shannon payload entropy into $8$-feature vectors, benchmarking \texttt{ProposedPhysicsTransformerTCN} throughput over $16$-packet sliding windows.
+\end{enumerate}
+
+\section{End-to-End Orchestration and Statistical Protocol}
+\label{sec:orchestration}
+The complete eight-stage experimental pipeline is orchestrated by \texttt{run\_enhanced\_prop17.sh} (\cref{tab:pipeline_stages}). All comparative claims are subjected to $10$-fold paired Wilcoxon signed-rank significance tests and $95\%$ bootstrap confidence intervals via \texttt{core/metrics\_and\_stats.py}.
+
+\begin{table}[t]
+\centering
+\caption{Eight-stage reproducible execution pipeline in \texttt{prop17\_survival\_tbreach\_bess/}.}
+\label{tab:pipeline_stages}
+\small
+\begin{tabularx}{\textwidth}{@{}clX@{}}
+\toprule
+\textbf{Stage} & \textbf{Module} & \textbf{Primary Responsibility & Verified Output} \\ \midrule
+0 & \texttt{stage0\_provision\_scenario59.py} & Clones \texttt{03\_bess\_thermal\_runaway} onto \texttt{10.240.159.0/24} \\
+1 & \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py} & Boots \texttt{Scenario 59}, polls live BMS, exports $21{,}600$ frames + \texttt{.slab}/\texttt{.pcap} \\
+2 & \texttt{stage2\_train\_bess\_survival\_models.py} & Trains 5 models, computes $\hat{q}_{\text{conf}}=15.80\,\text{ms}$, exports ONNX \\
+3 & \texttt{stage3\_evaluate\_ttb\_cindex\_and\_jerk.py} & Streams ORT inference across 6 models, 5 regimes, IBS, and Wilcoxon tests \\
+5 & \texttt{stage5\_ablation\_and\_stress\_tests.py} & Runs 4 component ablations, $40\text{--}10\,\text{dB}$ AWGN, blinding, and conformal audit \\
+6 & \texttt{stage6\_closed\_loop\_cbf\_mitigation.py} & Simulates 120-episode closed-loop 3-stage CBF vs.\ reactive/linear policies \\
+7 & \texttt{stage7\_real\_datasets\_and\_sota\_survival.py} & Benchmarks SOTA Transformer/SSM/TCN on NASA Battery \& real \texttt{.pcap} \\
+4 & \texttt{stage4\_compile\_latex\_and\_figures.py} & Compiles Overleaf LaTeX tables, TikZ plots, and Markdown scorecard \\
+\bottomrule
+\end{tabularx}
+\end{table}
