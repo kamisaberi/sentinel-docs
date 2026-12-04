@@ -27,7 +27,15 @@ Given a continuously differentiable function $h: \mathcal{D} \to \mathbb{R}$ wit
 where $L_f h(\mathbf{x}) = \nabla h(\mathbf{x})^\top f(\mathbf{x})$ and $L_g h(\mathbf{x}) = \nabla h(\mathbf{x})^\top g(\mathbf{x})$ are the Lie derivatives of $h$ along $f$ and $g$.
 \end{theorem}
 
-In practice, a safety-critical controller solves a real-time Quadratic Program (CBF-QP) that minimally modifies a nominal performance command $\mathbf{u}_{\text{nom}}(t)$ subject to \eqref{eq:cbf_condition}. However, when a cyber-adversary injects spoofed setpoints or compromises the PLC before the CBF-QP layer, or when legacy Safety Instrumented Systems (SIS) replace smooth QP modulation with a hard binary trip at $h(\mathbf{x}_t) \le 0$, the control input undergoes a step discontinuity $\Delta \mathbf{u}$ within a single control period $\Delta t = 10\,\text{ms}$. By \eqref{eq:control_affine}, a step discontinuity in $\mathbf{u}$ produces an impulse in acceleration $\ddot{\mathbf{x}}$ and an unbounded spike in mechanical or electro-mechanical jerk $J = \|d^3\mathbf{x}/dt^3\|_2$.
+\begin{proof}[Proof Sketch]
+At any boundary point $\mathbf{x} \in \partial\mathcal{C}$, $h(\mathbf{x}) = 0$ and $\alpha(0) = 0$ since $\alpha \in \mathcal{K}_\infty$. Condition \eqref{eq:cbf_condition} therefore reduces to $\dot{h}(\mathbf{x}) = \nabla h(\mathbf{x})^\top \dot{\mathbf{x}} \ge 0$, which states that the closed-loop vector field $\dot{\mathbf{x}}$ lies in Bouligand's tangent cone $T_{\mathcal{C}}(\mathbf{x})$ everywhere on $\partial\mathcal{C}$. By Nagumo's theorem \cite{nagumo1942uber}, $\mathbf{x}(0) \in \mathcal{C} \implies \mathbf{x}(t) \in \mathcal{C}$ for all $t \ge 0$. Moreover, for $\mathbf{x}(0) \in \mathcal{D} \setminus \mathcal{C}$ with $h(\mathbf{x}) < 0$, $\dot{h} \ge -\alpha(h) > 0$ ensures asymptotic convergence back toward $\mathcal{C}$.
+\end{proof}
+
+In practice, a safety-critical controller solves a real-time Quadratic Program (CBF-QP) that minimally modifies a nominal performance command $\mathbf{u}_{\text{nom}}(t)$ subject to \eqref{eq:cbf_condition}:
+\begin{equation}
+    \mathbf{u}^*(t) = \arg\min_{\mathbf{u} \in \mathcal{U}} \frac{1}{2} \|\mathbf{u} - \mathbf{u}_{\text{nom}}(t)\|_2^2 \quad \text{s.t.} \quad L_f h(\mathbf{x}) + L_g h(\mathbf{x})\,\mathbf{u} + \alpha\big(h(\mathbf{x})\big) \ge 0.
+\end{equation}
+However, when a cyber-adversary compromises the PLC prior to the CBF-QP layer, or when legacy Safety Instrumented Systems (SIS) replace smooth QP modulation with a hard binary trip at $h(\mathbf{x}_t) \le 0$, the control input undergoes a step discontinuity $\Delta \mathbf{u}$ within a single control period $\Delta t = 10\,\text{ms}$, inducing an unbounded spike in mechanical or electro-mechanical jerk $J = \|d^3\mathbf{x}/dt^3\|_2$.
 
 \section{Coupled Electro-Thermal Dynamics of Lithium-Ion BESS}
 \label{sec:bess_physics}
@@ -42,10 +50,11 @@ where $I_{\text{pack}}(t)$ is the pack current, $R_{\text{int}}(t)$ is the tempe
     \label{eq:arrhenius}
 \end{equation}
 
-Equations \eqref{eq:tcore_ode}--\eqref{eq:arrhenius} expose two critical vulnerabilities exploited in stealthy CPS attacks:
+\subsection{Thermal Bifurcation and Surface-to-Core Phase Lag}
+Equations \eqref{eq:tcore_ode}--\eqref{eq:arrhenius} expose two critical physical vulnerabilities exploited in stealthy CPS attacks:
 \begin{enumerate}
-    \item \textbf{Thermal Capacitance Lag:} Because $C_{\text{core}}$ and the internal thermal resistance $R_{\text{th,in}}$ decouple core heating from surface dissipation, an external infrared (FLIR) camera measuring $T_{\text{surf}}(t)$ observes a smoothed, delayed replica of $T_{\text{core}}(t)$. Under cooling-loop sabotage ($\eta_{\text{cool}} \to 0.15$), $T_{\text{surf}}$ lags severely behind $T_{\text{core}}$.
-    \item \textbf{Exponential Positive Feedback:} Once $T_{\text{core}}$ enters the SEI breakdown regime, $\dot{Q}_{\text{exo}}$ grows exponentially. Consequently, a linear extrapolator relying on $\dot{T}_{\text{surf}}$ vastly overestimates the remaining safe time before crossing the Nagumo thermal safety barrier $h(\mathbf{x}_t) = T_{\text{safe}} - T_{\text{core}}(t) \ge 0$ ($T_{\text{safe}} = 65.0\,^\circ\text{C}$).
+    \item \textbf{Thermal Capacitance Lag:} Because $C_{\text{core}}$ and the internal thermal resistance $R_{\text{th,in}}$ act as a low-pass thermal filter between core and casing, an external infrared (FLIR) camera measuring $T_{\text{surf}}(t)$ observes a smoothed, phase-delayed replica of $T_{\text{core}}(t)$. Under cooling-loop sabotage ($\eta_{\text{cool}} \to 0.15$), $T_{\text{surf}}$ lags severely behind $T_{\text{core}}$.
+    \item \textbf{Semenov Thermal Runaway Bifurcation:} Once $\frac{\partial \dot{Q}_{\text{exo}}}{\partial T_{\text{core}}} > \frac{\partial \dot{Q}_{\text{cool}}}{\partial T_{\text{core}}}$, the system crosses a saddle-node thermal bifurcation where $dT_{\text{core}}/dt$ accelerates super-exponentially. Consequently, any linear extrapolator relying on $\dot{T}_{\text{surf}}$ vastly overestimates the remaining safe time before crossing the Nagumo thermal safety barrier $h(\mathbf{x}_t) = T_{\text{safe}} - T_{\text{core}}(t) \ge 0$ ($T_{\text{safe}} = 65.0\,^\circ\text{C}$).
 \end{enumerate}
 
 \section{Survival Analysis and Right-Censored Time-to-Event Modeling}
@@ -85,12 +94,16 @@ Single-frame survival models ($\mathbf{x}_t \in \mathbb{R}^d$) cannot directly o
     \item \textbf{Selective State-Space Models (Mamba / S4) \cite{gu2023mamba}:} Combine gated depthwise convolutions with structured state-space recurrences for linear-time long-horizon modeling.
 \end{itemize}
 
-For safety-critical actuation, point estimates $\widehat{\text{TTB}}$ are insufficient: under sensor noise, an optimistic over-prediction of $\text{TTB}$ by even $20\,\text{ms}$ can cause a missed mitigation window. \textbf{Conformalized Quantile Regression (CQR)} \cite{romano2019conformalized} resolves this by wrapping a conditional quantile predictor $[\hat{q}_{\alpha/2}(\mathbf{X}), \hat{q}_{1-\alpha/2}(\mathbf{X})]$ with a finite-sample calibration margin $\hat{q}_{\text{conf}}$ computed on a held-out exchangeability set $\mathcal{D}_{\text{cal}}$:
+\begin{theorem}[Finite-Sample Coverage of Split-Conformalized Quantile Regression \cite{romano2019conformalized}]
+\label{thm:cqr}
+Let $\{(\mathbf{X}_i, T_i)\}_{i \in \mathcal{D}_{\text{cal}} \cup \{\text{test}\}}$ be exchangeable random variables drawn from an arbitrary joint distribution, and let $[\hat{q}_{\alpha/2}(\mathbf{X}), \hat{q}_{1-\alpha/2}(\mathbf{X})]$ be any quantile predictor trained independently on $\mathcal{D}_{\text{train}}$. Define the conformity scores $s_i = \max(\hat{q}_{\alpha/2}(\mathbf{X}_i) - T_i,\; T_i - \hat{q}_{1-\alpha/2}(\mathbf{X}_i))$ for $i \in \mathcal{D}_{\text{cal}}$ and let $\hat{q}_{\text{conf}}$ be the $\lceil (1-\alpha)(|\mathcal{D}_{\text{cal}}| + 1) \rceil / |\mathcal{D}_{\text{cal}}|$-th empirical quantile of $\{s_i\}$. Then the conformalized interval $\mathcal{I}(\mathbf{X}_{\text{test}}) = [\max(0, \hat{q}_{\alpha/2} - \hat{q}_{\text{conf}}),\; \hat{q}_{1-\alpha/2} + \hat{q}_{\text{conf}}]$ satisfies
 \begin{equation}
-    s_i = \max\big(\hat{q}_{\alpha/2}(\mathbf{X}_i) - T_i,\; T_i - \hat{q}_{1-\alpha/2}(\mathbf{X}_i)\big), \quad
-    \hat{q}_{\text{conf}} = \text{Quantile}_{1-\alpha}\!\left(\{s_i\}_{i \in \mathcal{D}_{\text{cal}}} \cup \{\infty\}\right).
+    \mathbb{P}\!\big(T_{\text{test}} \in \mathcal{I}(\mathbf{X}_{\text{test}})\big) \ge 1 - \alpha.
 \end{equation}
-By the exchangeability theorem of Split-Conformal Prediction \cite{romano2019conformalized}, the resulting conformalized interval $\mathcal{I}(\mathbf{X}_{\text{test}}) = [\max(0, \hat{q}_{\alpha/2} - \hat{q}_{\text{conf}}),\; \hat{q}_{1-\alpha/2} + \hat{q}_{\text{conf}}]$ satisfies $\mathbb{P}(T_{\text{test}} \in \mathcal{I}(\mathbf{X}_{\text{test}})) \ge 1 - \alpha$ without distributional assumptions. Crucially, the conformalized lower bound $T_{10}^{\text{conf}} = \max(0, \hat{q}_{10} - \hat{q}_{\text{conf}})$ provides a mathematically guaranteed worst-case countdown for proactive CBF actuation.
+\end{theorem}
+\begin{proof}[Proof Sketch]
+By exchangeability of the $n_{\text{cal}} + 1$ calibration and test conformity scores $\{s_1, \dots, s_{n_{\text{cal}}}, s_{\text{test}}\}$, the rank of $s_{\text{test}}$ among the $n_{\text{cal}} + 1$ scores is uniformly distributed on $\{1, \dots, n_{\text{cal}} + 1\}$ (breaking ties uniformly). Therefore, $\mathbb{P}(s_{\text{test}} \le \hat{q}_{\text{conf}}) \ge \lceil (1-\alpha)(n_{\text{cal}} + 1) \rceil / (n_{\text{cal}} + 1) \ge 1 - \alpha$. Since $s_{\text{test}} \le \hat{q}_{\text{conf}} \iff T_{\text{test}} \in [\hat{q}_{\alpha/2} - \hat{q}_{\text{conf}}, \hat{q}_{1-\alpha/2} + \hat{q}_{\text{conf}}]$ and $T_{\text{test}} \ge 0$, clipping the lower bound at $0$ preserves coverage.
+\end{proof}
 
 \section{Systematic Literature Review (PRISMA 2020)}
 \label{sec:prisma}
@@ -125,15 +138,13 @@ As summarized in \cref{fig:prisma_flow} and \cref{tab:lit_comparison}, existing 
 \begin{enumerate}
     \item \textbf{Control Theory (CBF-QPs \cite{ames2017cbf}):} Guarantees forward invariance mathematically, but operates reactively on instantaneous states without forecasting nonlinear future hazard or mitigating jerk under compromised telemetry.
     \item \textbf{ICS Intrusion Detection (\cite{shin2020hai,falliere2011w32stuxnet}):} Classifies packet anomalies post-hoc, but lacks physical barrier countdowns ($\text{TTB}$) and closed-loop actuator modulation.
-    \item \textbf{Deep Survival & Battery RUL (\cite{katzman2018deepsurv,lee2018deephit,saha2007nasa}):} Models right-censored lifetimes at coarse macro-scales (hours/cycles), but rarely targets sub-second ($10\,\text{ms}$) real-time control loops or conformalized lower-bound actuation.
+    \item \textbf{Deep Survival \& Battery RUL (\cite{katzman2018deepsurv,lee2018deephit,saha2007nasa}):} Models right-censored lifetimes at coarse macro-scales (hours/cycles), but rarely targets sub-second ($10\,\text{ms}$) real-time control loops or conformalized lower-bound actuation.
 \end{enumerate}
-This thesis bridges all three domains into a unified, conformalized, sub-$15\,\mu\text{s}$ cyber-physical survival and 3-stage mitigation framework.
 
 \begin{table}[htbp]
 \centering
 \caption{Qualitative comparison of representative prior art against the proposed Proposition~17 framework.}
 \label{tab:lit_comparison}
-\small
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}p{4.1cm}ccccp{4.8cm}@{}}
 \toprule
