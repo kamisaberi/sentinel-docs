@@ -38,8 +38,8 @@ To evaluate deep survival forecasting against authentic industrial control-plane
 Upon booting the mesh via \texttt{/usr/local/bin/aryo scenario up 59\_dl\_survival\_ttb\_bess}, \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py} performs three verification and anchoring steps inside a guaranteed \texttt{try...finally} teardown block:
 \begin{enumerate}
     \item \textbf{Deterministic CBF Interlock Audit:} Executes \texttt{/usr/local/bin/aryo-ics verify-cbf}, confirming \texttt{rc=0} for the zero-allocation C++20 safety gate \cite{saberifard2026sentinel}.
-    \item \textbf{Live Telemetry & Modbus Polling:} Polls \texttt{matrix-nexus} (\texttt{:9443/api/v1/sensors/live}) and raw Modbus/TCP function code \texttt{0x03} holding registers, acquiring the live physical operating anchor ($T_{\text{cell}} = 34.20\,^\circ\text{C}$, $R_{\text{int}} = 1.80\,\text{m}\Omega$, $\text{BMS Reg}_0 = 34.20$).
-    \item \textbf{Six-Regime Corpus Synthesis & Teardown:} Generates $360$ live-anchored electro-thermal episodes ($60$ steps/episode, $21{,}600$ total frames) partitioned into \textbf{Train} ($200$ episodes, $12{,}000$ frames), \textbf{Conformal Calibration} ($40$ episodes, $2{,}400$ frames), and \textbf{Test} ($120$ episodes, $7{,}200$ frames), followed by clean container and bridge network dismantling via \texttt{aryo scenario down}.
+    \item \textbf{Live Telemetry \& Modbus Polling:} Polls \texttt{matrix-nexus} (\texttt{:9443/api/v1/sensors/live}) and raw Modbus/TCP function code \texttt{0x03} holding registers, acquiring the live physical operating anchor ($T_{\text{cell}} = 34.20\,^\circ\text{C}$, $R_{\text{int}} = 1.80\,\text{m}\Omega$, $\text{BMS Reg}_0 = 34.20$).
+    \item \textbf{Six-Regime Corpus Synthesis \& Teardown:} Generates $360$ live-anchored electro-thermal episodes ($60$ steps/episode, $21{,}600$ total frames) partitioned into \textbf{Train} ($200$ episodes, $12{,}000$ frames), \textbf{Conformal Calibration} ($40$ episodes, $2{,}400$ frames), and \textbf{Test} ($120$ episodes, $7{,}200$ frames), followed by clean container and bridge network dismantling via \texttt{aryo scenario down}.
 \end{enumerate}
 
 \section{Binary \texttt{.slab} and \texttt{.pcap} Artifact Pipeline}
@@ -76,7 +76,7 @@ The complete eight-stage experimental pipeline is orchestrated by \texttt{run\_e
 \small
 \begin{tabularx}{\textwidth}{@{}clX@{}}
 \toprule
-\textbf{Stage} & \textbf{Module} & \textbf{Primary Responsibility & Verified Output} \\ \midrule
+\textbf{Stage} & \textbf{Module} & \textbf{Primary Responsibility \& Verified Output} \\ \midrule
 0 & \texttt{stage0\_provision\_scenario59.py} & Clones \texttt{03\_bess\_thermal\_runaway} onto \texttt{10.240.159.0/24} \\
 1 & \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py} & Boots \texttt{Scenario 59}, polls live BMS, exports $21{,}600$ frames + \texttt{.slab}/\texttt{.pcap} \\
 2 & \texttt{stage2\_train\_bess\_survival\_models.py} & Trains 5 models, computes $\hat{q}_{\text{conf}}=15.80\,\text{ms}$, exports ONNX \\
