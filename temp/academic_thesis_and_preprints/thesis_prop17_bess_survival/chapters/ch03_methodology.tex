@@ -1,0 +1,144 @@
+\chapter{Methodology and Mathematical Framework}
+\label{ch:methodology}
+
+This chapter presents the end-to-end methodological design of the proposed cyber-physical survival and $\text{TTB}$ forecasting system. We anchor our engineering lifecycle in Design Science Research Methodology (DSRM) and CRISP-ML(Q), formalize the six-regime coupled electro-thermal ODE model, detail the 24-channel causal window representation, derive the physics-guided quantile TCN and attention-hybrid architectures, and specify the conformalized 3-stage graded mitigation algorithm.
+
+\section{Research Design: DSRM and CRISP-ML(Q) Alignment}
+\label{sec:dsrm_crisp}
+To ensure both theoretical rigor and industrial deployability, this research synthesizes \textbf{Design Science Research Methodology (DSRM)} \cite{hevner2004design} with \textbf{CRISP-ML(Q)} \cite{studer2021crispmlq}:
+\begin{enumerate}
+    \item \textbf{Problem Identification \& Objectives (DSRM Activities 1--2):} Eliminate the $245.0\,\text{m/s}^3$ mechanical jerk induced by binary last-millisecond trips while overcoming the $411.00\,\text{ms}$ / $1{,}857.99\,\text{s}$ error of naive linear extrapolation under nonlinear drift.
+    \item \textbf{Design \& Development (DSRM Activity 3 / CRISP-ML(Q) Modeling):} Engineer causal multi-channel telemetry windows ($\mathbf{X}_{t-W+1:t}$), train physics-guided survival architectures with censoring-aware Pinball and ranking losses, and wrap outputs with Split-Conformal bounds.
+    \item \textbf{Demonstration \& Evaluation (DSRM Activities 4--5 / CRISP-ML(Q) Quality Assurance):} Deploy inside an isolated multi-container Docker digital twin (\texttt{Scenario 59}), verify real ONNX Runtime streaming latency, stress-test under $40\text{--}10\,\text{dB}$ AWGN and sensor blinding, and validate externally on NASA Ames PCoE 18650 hardware and genuine Modbus/TCP packet captures.
+\end{enumerate}
+
+\section{Physical Barrier Dynamics and Six-Regime Formulation}
+\label{sec:six_regimes}
+We unify two complementary physical formulations across our workbenches:
+\begin{itemize}
+    \item \textbf{Quadratic Adversarial Drift (Five-Domain Baseline):} Under a stealthy quadratic setpoint ramp $r(t) = r_0 + v_0 t + \frac{1}{2}a_{\text{hidden}} t^2$ approaching a radial safety boundary $r_{\text{safe}} = 2.50$ ($h(\mathbf{x}_t) = r_{\text{safe}} - \|\mathbf{x}_{\text{core}}\| \ge 0$), the exact analytical Time-to-Barrier-Breach is
+    \begin{equation}
+        \text{TTB}(\mathbf{x}_t) = \inf\big\{\tau > 0 : h(\mathbf{x}_{t+\tau}) < 0\big\} = \frac{-v(t) + \sqrt{v(t)^2 + 2 a_{\text{hidden}} h(\mathbf{x}_t)}}{a_{\text{hidden}}}.
+        \label{eq:quad_ttb}
+    \end{equation}
+    \item \textbf{Coupled Electro-Thermal Li-Ion BESS Dynamics (Live Digital Twin):} At discrete control step $\Delta t = 10\,\text{ms}$, core cell temperature $T_{\text{core}}(t) \in [20, 160]\,^\circ\text{C}$ and lagged FLIR surface temperature $T_{\text{surf}}(t)$ evolve under Joule heating ($1.45\times 10^{-5} I_{\text{pack}}^2 R_{\text{int}}$), bounded Arrhenius exothermic self-heating, and convective cooling toward the Nagumo thermal safety barrier $T_{\text{safe}} = 65.0\,^\circ\text{C}$ ($h(\mathbf{x}_t) = T_{\text{safe}} - T_{\text{core}}(t) \ge 0$).
+\end{itemize}
+
+To reflect realistic industrial fault diversity, trajectories are stratified across \textbf{six distinct operational and adversarial regimes}:
+\begin{enumerate}
+    \item \textbf{Regime 0 — Arrhenius SEI Creep ($20\%$):} Gradual current rise with accelerating internal resistance $R_{\text{int}}$ and exponential SEI decomposition heating.
+    \item \textbf{Regime 1 — High-C-Rate Overcharge Surge ($20\%$):} Aggressive Modbus BMS current-limit spoofing driving rapid $I^2 R_{\text{int}}$ Joule heating.
+    \item \textbf{Regime 2 — Cooling-Loop Sabotage with FLIR Lag ($15\%$):} Progressive chiller throttling ($\eta_{\text{cool}} \downarrow 0.15$) combined with reduced surface thermal coupling ($\alpha_{\text{lag}} = 0.15$), blinding surface infrared cameras.
+    \item \textbf{Regime 3 — Internal Dendrite Micro-Short ($15\%$):} Initial impedance dip followed by localized exothermic spiking.
+    \item \textbf{Regime 4 — Pulsed Intermittent Ramp-and-Hold ($10\%$):} Duty-cycled load pulses ($7$ steps on, $5$ steps hold) designed to evade static derivative alarms.
+    \item \textbf{Regime 5 — Right-Censored Safe Recovery ($20\%, \delta_i = 0$):} Benign thermal excursions approaching $55.5\text{--}63.0\,^\circ\text{C}$ where nominal BMS current clamping restores stability without crossing $T_{\text{safe}}$.
+\end{enumerate}
+
+\section{24-Channel Causal Window Feature Engineering}
+\label{sec:feature_engineering}
+At each control cycle $t$, the digital twin constructs a $24$-dimensional feature vector $\mathbf{x}_t \in \mathbb{R}^{24}$ (\cref{tab:features_24}) and assembles a left-padded causal sliding window $\mathbf{X}_t = [\mathbf{x}_{t-W+1}, \dots, \mathbf{x}_t] \in \mathbb{R}^{W \times 24}$ with $W = 12$ ($120\,\text{ms}$ lookback). Channels $0\text{--}15$ preserve full binary schema compatibility with the ecosystem's \texttt{.slab} and \texttt{.pcap} pipelines, while channels $16\text{--}23$ encode higher-order survival precursors (second-order thermal acceleration $\Delta^2 T_{\text{core}}$, high-pass EMA surge residual, instantaneous Nagumo ratio, and sub-linear barrier proximity $\sqrt{h}$).
+
+\begin{table}[t]
+\centering
+\caption{24-channel BESS electro-thermal state vector and engineered survival precursors.}
+\label{tab:features_24}
+\small
+\begin{tabularx}{\textwidth}{@{}clX@{}}
+\toprule
+\textbf{Channels} & \textbf{Physical Signal / Precursor} & \textbf{Mathematical Definition & Physical Role} \\ \midrule
+$0\text{--}3$ & $T_{\text{core}}, T_{\text{surf}}, R_{\text{int}}, I_{\text{pack}}$ & Core/FLIR temperatures ($^\circ\text{C}$), internal impedance ($\text{m}\Omega$), pack current ($\text{A}$) \\
+$4\text{--}7$ & $V_{\text{cell}}, P_{\text{vent}}, \eta_{\text{cool}}, \text{SoC}$ & Terminal voltage ($\text{V}$), gas-venting pressure ($\text{kPa}$), cooling efficiency ($\%$), state-of-charge \\
+$8\text{--}11$ & $h(\mathbf{x}), \dot{T}_{\text{core}}, \dot{T}_{\text{surf}}, \dot{Q}_{\text{Joule}}$ & Nagumo margin $65 - T_{\text{core}}$, thermal derivatives, Joule precursor $I_{\text{pack}}^2 R_{\text{int}}\cdot 10^{-3}$ \\
+$12\text{--}15$ & $\dot{Q}_{\text{Arrh}}, \Delta T_{\text{lag}}, \Delta P_{\text{vent}}, \phi_k$ & Bounded Arrhenius proxy, core-to-surface thermal lag $T_{\text{core}} - T_{\text{surf}}$, venting delta, cycle phase \\
+$16\text{--}19$ & $\Delta^2 T_{\text{core}}, r_{\text{EMA}}, \tau_{\text{Nagumo}}, \chi_{I\cdot T}$ & 2nd-order thermal acceleration, high-pass surge $T_{\text{core}} - \text{EMA}(T_{\text{core}})$, Nagumo ratio $h/\dot{T}$, electro-thermal coupling \\
+$20\text{--}23$ & $\Delta R_{\text{int}}, \Delta \eta_{\text{cool}}, \rho_{\text{vent}}, \sqrt{h}$ & Impedance drift delta, cooling deficit index, venting-to-margin ratio, sub-linear barrier proximity \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Physics-Guided Causal TCN and Attention-Conformal Architectures}
+\label{sec:architectures}
+To capture both instantaneous Nagumo barrier geometry and multi-step thermal lag, we design two closely related deep survival architectures (\cref{fig:tcn_arch}):
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.9cm,
+    blk/.style={rectangle, draw=blue!65!black, fill=blue!5, rounded corners=2pt, minimum width=3.1cm, minimum height=0.85cm, align=center, font=\footnotesize},
+    phys/.style={rectangle, draw=teal!75!black, fill=teal!8, rounded corners=2pt, minimum width=3.1cm, minimum height=0.85cm, align=center, font=\footnotesize},
+    outb/.style={rectangle, draw=orange!80!black, fill=orange!8, rounded corners=2pt, minimum width=3.5cm, minimum height=0.85cm, align=center, font=\footnotesize},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[blk] (inp) {Causal Window\\$\mathbf{X}_t \in \mathbb{R}^{W \times d}$};
+    \node[blk, right=1.0cm of inp] (tcn) {Dilated Causal TCN\\$d_{\text{dil}} \in \{1, 2\}$ + GELU};
+    \node[blk, right=1.0cm of tcn] (pool) {Dual Pooling\\$0.5\mathbf{h}_t + 0.5\bar{\mathbf{h}}$ (+ MHA)};
+    \node[phys, below=0.9cm of tcn] (skip) {Nagumo / Arrhenius\\Physics-Residual Skip $\mathbf{W}_{\text{phys}}\mathbf{x}_t$};
+    \node[outb, right=1.0cm of pool] (head) {Monotonic Quantile Head\\$[q_{10}, q_{50}, q_{90}] \xrightarrow{\hat{q}_{\text{conf}}} T_{10}^{\text{conf}}$};
+
+    \draw[arr] (inp) -- (tcn);
+    \draw[arr] (tcn) -- (pool);
+    \draw[arr] (pool) -- (head);
+    \draw[arr] (inp.south) |- (skip.west);
+    \draw[arr] (skip.east) -| (head.south);
+\end{tikzpicture}
+\caption{Architecture of \texttt{PhysicsGuidedTCNQuantile} (and attention-augmented Stage~7 extension).}
+\label{fig:tcn_arch}
+\end{figure}
+
+\subsection{Physics-Guided Dilated Causal TCN (\texttt{PhysicsGuidedTCNQuantile})}
+Given normalized window $\tilde{\mathbf{X}}_t \in \mathbb{R}^{W \times 24}$ ($W=12$), two causal 1D convolutional layers with dilations $1$ and $2$ ($32$ channels, kernel size $3$, GELU activation) extract multi-scale temporal features $\mathbf{H} \in \mathbb{R}^{W \times 32}$. We fuse the terminal hidden state and global temporal average ($\mathbf{h}_{\text{pool}} = 0.5\mathbf{H}_W + 0.5\bar{\mathbf{H}}$) with the instantaneous state $\mathbf{x}_t$, and combine it with a direct linear physics-residual skip connection:
+\begin{equation}
+    \mathbf{z}_t = \text{ReLU}\!\Big(\mathbf{W}_{\text{phys}}\mathbf{x}_t + 0.70\,\phi_{\text{MLP}}\big([\mathbf{h}_{\text{pool}};\,\mathbf{x}_t]\big)\Big) \in \mathbb{R}_{\ge 0}^3.
+\end{equation}
+To guarantee non-crossing quantile predictions ($\hat{q}_{10} \le \hat{q}_{50} \le \hat{q}_{90}$) by construction, we apply monotonic \texttt{softplus} increments:
+\begin{equation}
+    \hat{q}_{10} = z_{t,0}, \quad \hat{q}_{50} = \hat{q}_{10} + \text{softplus}(z_{t,1} - z_{t,0}), \quad \hat{q}_{90} = \hat{q}_{50} + \text{softplus}(z_{t,2} - z_{t,1}).
+    \label{eq:monotonic_quantiles}
+\end{equation}
+For high-capacity real-world benchmarks (Stage~7: NASA PCoE 18650 hardware and real \texttt{.pcap} streams), \texttt{ProposedPhysicsTransformerTCN} augments the TCN encoder with a 4-head residual Multi-Head Self-Attention block ($d_{\text{model}} = 64$) prior to dual pooling.
+
+\section{Censoring-Aware Multi-Objective Training and Conformal Calibration}
+\label{sec:training_conformal}
+Standard regression losses cannot handle right-censored safe recoveries ($\delta_i = 0$), because the true breach time $T_i^* > C_i$ is unobserved. We therefore train our survival networks using a four-term composite objective:
+\begin{equation}
+    \mathcal{L}_{\text{total}} = \mathcal{L}_{\text{unc}} + \lambda_{\text{cens}}\mathcal{L}_{\text{cens}} + \lambda_{\text{rank}}\mathcal{L}_{\text{rank}} + \lambda_{\text{pin}}\mathcal{L}_{\text{Pinball}},
+    \label{eq:composite_loss}
+\end{equation}
+where:
+\begin{enumerate}
+    \item \textbf{Uncensored Smooth-L1 Loss ($\mathcal{L}_{\text{unc}}$):} Evaluates Huber/Smooth-L1 error ($\beta = 12.0\,\text{ms}$) on $\hat{q}_{50}$ over observed breaches ($\delta_i = 1$).
+    \item \textbf{Right-Censored Survival Hinge ($\mathcal{L}_{\text{cens}}, \lambda_{\text{cens}} = 0.5$):} Penalizes predictions on safe recoveries ($\delta_i = 0$) only when the model underestimates the observed safe follow-up horizon: $\mathcal{L}_{\text{cens}} = \mathbb{E}_{\delta_i=0}[\max(0, C_i - \hat{q}_{50,i})]$.
+    \item \textbf{Pairwise Concordance Ranking Loss ($\mathcal{L}_{\text{rank}}, \lambda_{\text{rank}} = 0.15$):} Enforces survival ordering over comparable pairs $(\delta_i=1, T_j > T_i + 10\,\text{ms})$ via margin hinge $\max(0, 15.0 - (\hat{q}_{50,j} - \hat{q}_{50,i}))$.
+    \item \textbf{Pinball Quantile Loss ($\mathcal{L}_{\text{Pinball}}, \lambda_{\text{pin}} = 0.35$):} Trains $\hat{q}_\tau$ for $\tau \in \{0.10, 0.50, 0.90\}$ using $\rho_\tau(u) = \max(\tau u, (\tau - 1)u)$ on uncensored events.
+\end{enumerate}
+
+Following training, we perform \textbf{Split-Conformal Quantile Regression (CQR)} \cite{romano2019conformalized} on the held-out calibration split $\mathcal{D}_{\text{cal}}$ ($40$ episodes, $2{,}400$ frames) at target miscoverage $\alpha = 0.10$, yielding the finite-sample calibration margin $\hat{q}_{\text{conf}} = 15.80\,\text{ms}$ and the safety-critical lower countdown bound:
+\begin{equation}
+    T_{10}^{\text{conf}}(\mathbf{X}_t) = \max\!\big(0,\; \hat{q}_{10}(\mathbf{X}_t) - \hat{q}_{\text{conf}}\big).
+\end{equation}
+
+\section{Proactive 3-Stage $\text{TTB}$-Graded CBF Mitigation}
+\label{sec:3stage_cbf}
+Rather than executing a binary trip at $h(\mathbf{x}_t) = 0$, the edge controller evaluates $T_{10}^{\text{conf}}(\mathbf{X}_t)$ and $\hat{q}_{50}(\mathbf{X}_t)$ every $\Delta t = 10\,\text{ms}$ according to \cref{alg:graded_cbf}. By initiating smooth exponential current clamping at Stage~2 ($T_{10}^{\text{conf}} \le 120\,\text{ms}$), the controller dissipates electro-thermal momentum over a $120\,\text{ms}$ horizon instead of a single $10\,\text{ms}$ cycle, cutting peak mechanical/electrical jerk by over $84\%$ while reserving Stage~3 hard eBPF \texttt{XDP\_DROP} exclusively for imminent breaches ($T_{10}^{\text{conf}} \le 15\,\text{ms}$).
+
+\begin{algorithm}[t]
+\caption{Conformalized 3-Stage $\text{TTB}$-Graded CBF Mitigation Controller}
+\label{alg:graded_cbf}
+\KwIn{Causal window $\mathbf{X}_t \in \mathbb{R}^{W \times 24}$, ONNX model $\mathcal{M}_\theta$, conformal margin $\hat{q}_{\text{conf}}$, nominal command $u_{\text{nom}}$}
+\KwOut{Actuated command $u_t$ and kernel/SOC mitigation state}
+Evaluate $[\hat{q}_{10}, \hat{q}_{50}, \hat{q}_{90}] \leftarrow \mathcal{M}_\theta(\mathbf{X}_t)$ via \texttt{onnxruntime} ($\approx 14.09\,\mu\text{s}$)\;
+Compute conformal lower bound $T_{10}^{\text{conf}} \leftarrow \max(0, \hat{q}_{10} - \hat{q}_{\text{conf}})$\;
+\uIf{$T_{10}^{\text{conf}} \le 15.0\,\text{ms}$}{
+    \textbf{Stage 3 (Hard Latch):} Trigger $<0.84\,\mu\text{s}$ eBPF \texttt{XDP\_DROP} and open dry-contact breaker ($u_t \leftarrow 0$)\;
+}
+\uElseIf{$T_{10}^{\text{conf}} \le 120.0\,\text{ms}$ \textbf{or} $\hat{q}_{50} \le 135.0\,\text{ms}$}{
+    \textbf{Stage 2 (Smooth Clamping):} Compute decay factor $\gamma_t \leftarrow \exp\!\big(-(120.0 - T_{10}^{\text{conf}})/45.0\big)$\;
+    Apply smooth exponential current/setpoint clamping ($u_t \leftarrow \gamma_t\, u_{\text{nom}}$)\;
+}
+\uElseIf{$\hat{q}_{50} \le 250.0\,\text{ms}$}{
+    \textbf{Stage 1 (Early Warning):} Dispatch SOC hazard alert and mirror telemetry to HoneyNet/\texttt{mock\_plc}; $u_t \leftarrow u_{\text{nom}}$\;
+}
+\Else{
+    \textbf{Nominal:} Maintain normal dispatch ($u_t \leftarrow u_{\text{nom}}$)\;
+}
+\end{algorithm}
