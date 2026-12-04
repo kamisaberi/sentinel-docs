@@ -1,0 +1,94 @@
+\chapter{Industrial Safety Case, Edge Hardware Sizing, and Zero-Egress Economics}
+\label{ch:safety_case}
+
+Translating a deep survival model from an academic benchmark into a certified industrial protection system requires more than high concordance and low prediction error: asset owners, Grid Operators (TSOs/DSOs), and safety assessors demand a structured \emph{Safety Case}, deterministic edge-hardware resource bounds, and a defensible total-cost-of-ownership (TCO) profile. This chapter formalizes the Goal Structuring Notation (GSN) safety argument for Proposition~17, profiles edge-gateway deployment across heterogeneous industrial accelerators, quantifies zero-egress operational economics, and synthesizes a defense-in-depth pipeline with companion Blackbox Sentinel propositions.
+
+\section{Goal Structuring Notation (GSN) Safety Case for BESS}
+\label{sec:gsn_safety_case}
+In safety-critical engineering (IEC~61508, ISO~13849, and UL~9540A), a \emph{Safety Case} provides a structured, auditable argument demonstrating that a system is acceptably safe for a specific operational context. \Cref{fig:gsn_tree} presents the top-level GSN argument for deploying \texttt{PhysicsGuidedTCNQuantile} alongside \texttt{ics-guard} on a grid-scale Lithium-Ion BESS rack.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85cm,
+    goal/.style={rectangle, draw=blue!70!black, fill=blue!5, text width=6.2cm, align=center, font=\footnotesize, inner sep=5pt},
+    strat/.style={trapezium, trapezium left angle=75, trapezium right angle=105, draw=teal!75!black, fill=teal!5, text width=5.6cm, align=center, font=\footnotesize, inner sep=4pt},
+    sol/.style={circle, draw=orange!80!black, fill=orange!8, minimum size=1.4cm, align=center, font=\scriptsize, inner sep=2pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[goal] (g1) {\textbf{G1:} Grid-scale BESS operates with zero unmitigated thermal runaway breaches ($T_{\text{core}} < 65\,^\circ\text{C}$) and $<40\,\text{m/s}^3$ contactor jerk.};
+    \node[strat, below=of g1] (s1) {\textbf{S1:} Argue via conformalized $\text{TTB}$ look-ahead (\texttt{Stage 2} clamping) backed by deterministic kernel CBF (\texttt{Stage 3}).};
+    \node[goal, below left=1.0cm and 0.3cm of s1, text width=5.2cm] (g2) {\textbf{G2:} $\text{TTB}$ predictor captures Arrhenius \& FLIR-lag dynamics with $\ge 90\%$ finite-sample coverage.};
+    \node[goal, below right=1.0cm and 0.3cm of s1, text width=5.2cm] (g3) {\textbf{G3:} Edge inference \& eBPF drop execute deterministically within $10\,\text{ms}$ scan cycle.};
+
+    \node[sol, below left=1.0cm and -0.4cm of g2] (sn1) {\textbf{Sn1}\\$9.94\,\text{ms}$ MAE\\$0.9916$ C-Idx};
+    \node[sol, below right=1.0cm and -0.4cm of g2] (sn2) {\textbf{Sn2}\\CQR $90.95\%$\\NASA $0.9962$};
+    \node[sol, below left=1.0cm and -0.4cm of g3] (sn3) {\textbf{Sn3}\\ORT $14.09\,\mu\text{s}$\\CBF $12.37\,\text{ns}$};
+    \node[sol, below right=1.0cm and -0.4cm of g3] (sn4) {\textbf{Sn4}\\XDP $<0.84\,\mu\text{s}$\\$0.0\%$ False Trip};
+
+    \draw[arr] (g1) -- (s1);
+    \draw[arr] (s1) -- (g2);
+    \draw[arr] (s1) -- (g3);
+    \draw[arr] (g2) -- (sn1);
+    \draw[arr] (g2) -- (sn2);
+    \draw[arr] (g3) -- (sn3);
+    \draw[arr] (g3) -- (sn4);
+\end{tikzpicture}
+\caption{Goal Structuring Notation (GSN) safety case linking Top-Level Goal \textbf{G1} to verified empirical solutions \textbf{Sn1--Sn4}.}
+\label{fig:gsn_tree}
+\end{figure}
+
+Each leaf solution (\textbf{Sn1--Sn4}) maps directly to reproducible evidence: \textbf{Sn1} and \textbf{Sn2} are established in \cref{ch:evaluation} (\cref{tab:prop17_live_ttb,tab:nasa_sota}), \textbf{Sn3} is verified via single-threaded \texttt{onnxruntime} and \texttt{aryo-ics verify-cbf}, and \textbf{Sn4} is demonstrated in the $120$-episode closed-loop simulation (\cref{tab:prop17_closed_loop}).
+
+\section{Edge Hardware Sizing and Deterministic Resource Envelope}
+\label{sec:edge_sizing}
+Industrial BESS containers and substations deploy ruggedized, fanless DIN-rail edge gateways rather than data-center GPUs. \Cref{tab:edge_sizing} profiles the memory, compute, and latency footprint of \texttt{PhysicsGuidedTCNQuantile} across the three hardware accelerator targets modeled inside \texttt{Scenario 59}.
+
+\begin{table}[htbp]
+\centering
+\caption{Edge-gateway resource footprint for \texttt{PhysicsGuidedTCNQuantile} ($7{,}502$ parameters, \texttt{opset 18}).}
+\label{tab:edge_sizing}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Target Node / Accelerator} & \textbf{Runtime Provider} & \textbf{ONNX Size} & \textbf{Arena RAM} & \textbf{Latency / Frame} & \textbf{Scan Budget ($10\,\text{ms}$)} \\ \midrule
+x86\_64 Industrial IPC (OpenVINO) & \texttt{CPUExecutionProvider} ($1$ thread) & $36.45\,\text{KB}$ & $<2.0\,\text{MB}$ & $14.09\,\mu\text{s}$ & $0.14\%$ \\
+NVIDIA Jetson Orin NX (TensorRT) & \texttt{TensorrtExecutionProvider} & $36.45\,\text{KB}$ & $<4.0\,\text{MB}$ & $<8.50\,\mu\text{s}$ & $<0.09\%$ \\
+Rockchip RK3588 (RKNN NPU) & \texttt{RKNN / CPU Fallback} & $36.45\,\text{KB}$ & $<2.0\,\text{MB}$ & $<25.0\,\mu\text{s}$ & $<0.25\%$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Because the entire model binary occupies only $36.45\,\text{KB}$, it fits completely inside the L1/L2 instruction and data caches of modern embedded processors, eliminating DRAM page-fault jitter.
+
+\section{Zero-Egress Operational Economics and Asset Preservation}
+\label{sec:economics}
+Beyond cybersecurity efficacy, adopting Proposition~17 within the Blackbox Sentinel Ecosystem yields three quantifiable economic advantages for energy-storage operators:
+\begin{enumerate}
+    \item \textbf{$\mathbf{\$0.00}$ Cloud Telemetry Egress:} Streaming $24$-channel telemetry at $100\,\text{Hz}$ across a $100$-rack utility BESS site generates $\approx 8.3\,\text{TB/month}$ of raw data. Cloud-tethered SIEM/ML platforms incur substantial cellular/fiber backhaul and ingestion fees, whereas Sentinel executes $100\%$ on-premise with TPM~2.0 attestation.
+    \item \textbf{Contactor \& Switchgear Lifecycle Extension:} Abrupt high-current DC contactor trips ($J = 245.0\,\text{m/s}^3$) accelerate contact-tip erosion and arc-chute degradation. Cutting peak switching jerk by $-84.8\%$ ($37.4\,\text{m/s}^3$) via Stage~2 smooth exponential clamping preserves mechanical switchgear ratings across thousands of operational cycles.
+    \item \textbf{Zero False-Trip Availability:} Achieving a $0.0\%$ false-trip rate on right-censored safe recoveries (\cref{tab:prop17_closed_loop}) eliminates spurious revenue-loss outages during peak grid frequency-regulation dispatch.
+\end{enumerate}
+
+\section{Unified Cross-Proposition Defense-in-Depth Pipeline}
+\label{sec:cross_prop_pipeline}
+As highlighted in \cref{sec:threats_validity}, zeroing out pack current channels (\texttt{Pack\_Current\_Blinded}) degrades single-model $\text{TTB}$ MAE to $243.73\,\text{ms}$. In production Blackbox Sentinel deployments, Proposition~17 operates inside a five-proposition cooperative loop (\cref{tab:cross_prop_coop}) that closes this observability gap automatically.
+
+\begin{table}[htbp]
+\centering
+\caption{Cooperative defense-in-depth integration uniting Proposition~17 with companion Sentinel propositions.}
+\label{tab:cross_prop_coop}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llp{7.8cm}@{}}
+\toprule
+\textbf{Proposition} & \textbf{Execution Budget} & \textbf{Cooperative Role in BESS Protection} \\ \midrule
+\texttt{prop11} (PINN Reconstruction) & $<50\,\mu\text{s}$ & Reconstructs blinded $I_{\text{pack}}$ or $T_{\text{core}}$ from voltage/impedance ODEs before $\text{TTB}$ evaluation \\
+\texttt{prop04} (Isometric Residual XAI) & $68.4\,\text{ns}$ & Pinpoints the exact tampered sensor channel ($97.67\%$ Top-1) when Stage~1 alert fires \\
+\texttt{prop05} (Shannon OOD Triage) & $11.27\,\mu\text{s}$ & Routes unseen Triton/Stuxnet zero-days to isolated HoneyNet containers ($100.0\%$ recall) \\
+\textbf{\texttt{prop17} (Survival $\text{TTB}$ + CQR)} & $\mathbf{14.09\,\mu\text{s}}$ & \textbf{Computes conformalized $T_{10}^{\text{conf}}$ and drives Stage~2 smooth clamping} \\
+\texttt{prop01} / \texttt{prop20} (CBF + XDP) & $12.37\,\text{ns}$ / $0.84\,\mu\text{s}$ & Executes Stage~3 hard Nagumo latch and kernel packet drop if $T_{10}^{\text{conf}} \le 15\,\text{ms}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
