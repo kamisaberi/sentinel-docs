@@ -7,7 +7,22 @@ This chapter presents the comprehensive empirical validation of Proposition~17 a
 \label{sec:tier1_baseline}
 To establish domain-agnostic generality prior to BESS-specific digital-twin specialization, we evaluated \texttt{DeepSurvivalTTBForecaster} across all five production safety cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, and \texttt{vision-guard}), totaling $12{,}000$ adversarial quadratic ramp-to-breach test frames ($2{,}400$ frames per domain).
 
-Under hidden quadratic acceleration $r(t) = r_0 + v_0 t + \frac{1}{2}a_{\text{hidden}} t^2$ encoded in auxiliary precursor channels $8\text{--}15$, \textbf{Naive Linear Extrapolation} suffered an aggregate error of $\text{MAE} = 411.00\,\text{ms}$ and a near-random Harrell's Concordance Index of $\text{C-Index} = 0.5347$. By contrast, \textbf{Proposed Deep-TTB} achieved an aggregate error of $\text{MAE} = 3.48\,\text{ms}$—a $\mathbf{118\times}$ accuracy improvement (paired Wilcoxon $p = 1.425 \times 10^{-246}$)—and $\text{C-Index} = \mathbf{0.9938}$. Engaging 3-stage $\text{TTB}$-graded clamping reduced peak actuator mechanical jerk from $245.0\,\text{m/s}^3$ to $38.9\,\text{m/s}^3$ ($\mathbf{-84.1\%}$ shock reduction).
+Under hidden quadratic acceleration $r(t) = r_0 + v_0 t + \frac{1}{2}a_{\text{hidden}} t^2$ encoded in auxiliary precursor channels $8\text{--}15$, \textbf{Naive Linear Extrapolation} suffered an aggregate error of $\text{MAE} = 411.00\,\text{ms}$ and a near-random Harrell's Concordance Index of $\text{C-Index} = 0.5347$. By contrast, \textbf{Proposed Deep-TTB} achieved an aggregate error of $\text{MAE} = 3.48\,\text{ms}$—a $\mathbf{118\times}$ accuracy improvement (paired Wilcoxon $p = 1.425 \times 10^{-246}$)—and $\text{C-Index} = \mathbf{0.9938}$. Engaging 3-stage $\text{TTB}$-graded clamping reduced peak actuator mechanical jerk from $245.0\,\text{m/s}^3$ to $38.9\,\text{m/s}^3$ ($\mathbf{-84.1\%}$ shock reduction, \cref{tab:tier1_summary}).
+
+\begin{table}[htbp]
+\centering
+\caption{Tier~1 aggregate benchmark across all five Blackbox Sentinel domain cartridges ($12{,}000$ test frames).}
+\label{tab:tier1_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Forecasting Method} & \textbf{TTB MAE ($\downarrow$)} & \textbf{Harrell's C-Index ($\uparrow$)} & \textbf{Peak Actuator Jerk ($\downarrow$)} & \textbf{Wilcoxon Significance} \\ \midrule
+Naive Linear Extrapolation & $411.00\,\text{ms}$ & $0.5347$ & $245.0\,\text{m/s}^3$ (Abrupt Trip) & Baseline \\
+\textbf{Proposed Deep-TTB Forecaster} & $\mathbf{3.48\,\text{ms}}$ ($\mathbf{118\times}$) & $\mathbf{0.9938}$ & $\mathbf{38.9\,\text{m/s}^3}$ ($\mathbf{-84.1\%}$) & $\mathbf{p = 1.425 \times 10^{-246}}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
 \section{Tier 2: Live Multi-Container BESS Digital Twin (\texttt{Scenario 59})}
 \label{sec:tier2_live_twin}
@@ -27,7 +42,7 @@ As detailed in \cref{tab:prop17_live_ttb} and \cref{fig:prop17_live_ttb_bars}, \
 \input{figures/prop17_regime_table.tex}
 
 \subsection{Per-Regime Fault Breakdown}
-\Cref{tab:prop17_regimes} disaggregates uncensored $\text{TTB}$ MAE across the five physical fault regimes. Notably, under \texttt{Cooling\_Sabotage\_FLIR\_Lag}, where chiller throttling causes surface infrared telemetry to lag behind internal core heating, Naive Linear Extrapolation degrades to $151.56\,\text{ms}$, whereas \texttt{Proposed\_PhysicsGuided\_TCN} achieves $\mathbf{4.25\,\text{ms}}$ ($\mathbf{35.6\times}$ more accurate) by fusing causal thermal-lag sequences with core impedance and venting precursors.
+\Cref{tab:prop17_regimes} disaggregates uncensored $\text{TTB}$ MAE across the five physical fault regimes. Notably, under \texttt{Cooling\_Sabotage\_FLIR\_Lag}, where chiller throttling causes surface infrared telemetry to lag behind internal core heating, Naive Linear Extrapolation degrades to $151.56\,\text{ms}$, whereas \texttt{Proposed\_PhysicsGuided\_TCN} achieves $\mathbf{4.25\,\text{ms}}$ ($\mathbf{35.6\times}$ more accurate) by fusing causal thermal-lag sequences with core impedance and venting precursors. Similarly, on \texttt{Dendrite\_Micro\_Short}, error drops from $158.75\,\text{ms}$ (Linear) to $\mathbf{11.18\,\text{ms}}$ ($14.2\times$ improvement).
 
 \section{Component Ablation, Stress Testing, and Conformal Audit}
 \label{sec:ablation_stress}
@@ -35,7 +50,7 @@ To isolate the contribution of each architectural and loss component—and to qu
 
 \input{figures/prop17_ablation_stress_table.tex}
 
-Three critical empirical insights emerge from \cref{tab:prop17_ablation_stress}:
+Four critical empirical insights emerge from \cref{tab:prop17_ablation_stress}:
 \begin{enumerate}
     \item \textbf{Architectural \& Loss Necessity:} Removing the Nagumo/Arrhenius physics-residual skip increases error from $9.94\,\text{ms}$ to $16.52\,\text{ms}$ ($+6.58\,\text{ms}$); collapsing the causal window to $W=1$ degrades MAE to $41.92\,\text{ms}$ ($+31.98\,\text{ms}$, C-Index $0.9652$); removing pairwise ranking loss degrades MAE to $39.01\,\text{ms}$ ($+29.07\,\text{ms}$); and removing the censoring hinge drops C-Index from $0.9916$ to $0.9788$.
     \item \textbf{Gaussian Noise \& FLIR-Blinding Resilience:} Under $30\,\text{dB}$ AWGN, MAE rises modestly to $12.80\,\text{ms}$ (C-Index $0.9895$). Under complete \texttt{FLIR\_Surface\_Blinded} attack (zeroing channels $1, 10, 13$), the model maintains $14.62\,\text{ms}$ MAE and $0.9625$ C-Index by relying on internal pack current, impedance, and venting channels.
@@ -59,7 +74,6 @@ Finally, Stage~7 validated high-capacity SOTA survival architectures on $16{,}93
 \centering
 \caption{Stage~7 real-world validation on NASA Ames PCoE 18650 Li-ion hardware ($16{,}932$ windows).}
 \label{tab:nasa_sota}
-\small
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
@@ -79,7 +93,6 @@ Proposed Hybrid TCN-Attention & $36{,}778$ & $76.04\,\text{s}$ & $0.9918$ & $11.
 \centering
 \caption{Stage~7 genuine OT/ICS \texttt{.pcap} wire-traffic dissection and SOTA survival throughput.}
 \label{tab:real_pcap}
-\small
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccc@{}}
 \toprule
