@@ -99,3 +99,91 @@ Every Blackbox Sentinel edge node binds its runtime identity to a physical Trust
     \item \textbf{ONNX Opset-18 Export & Verification:} Converts trained survival networks (\texttt{PhysicsGuidedTCNQuantile}, \texttt{DualEntropyClassifierAutoencoder}, \texttt{DeepCyberPhysicalAutoencoder}) into static or dynamic-batch \texttt{.onnx} graphs with structural parity checks.
     \item \textbf{Knowledge Distillation & Vaccine Synthesis (\texttt{.spkg}):} Distills heavy teacher networks into ultra-compact decision-tree or linear-BPF rulesets packaged as signed \texttt{.spkg} bundles (verified in $3.47\,\text{ms}$ synthesis time on 5G UPF slicing), enabling a $581\times$ throughput jump to $41{,}840{,}000\,\text{EPS}$ when deployed to XDP.
 \end{itemize}
+
+\section{Tier 3: The Five Deterministic Domain Cartridges}
+\label{sec:eco_tier3}
+While Tiers~1 and~2 provide hardware-rooted ingestion, inference, and packet enforcement, physical safety invariants are inherently domain-specific: a $220\,\text{kV}$ substation busbar differential relay obeys entirely different physics than a $6$-DOF surgical robot or a $5\text{G}$ User Plane Function (UPF). Tier~3 encapsulates domain physics into five hot-swappable, zero-allocation C++20 safety cartridges (\cref{tab:eco_cartridges}), each enforcing a verified sub-$30\,\text{ns}$ Control Barrier Function gate.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified deterministic execution budgets and physical safety invariants across all five Tier~3 cartridges.}
+\label{tab:eco_cartridges}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccp{5.2cm}@{}}
+\toprule
+\textbf{Cartridge} & \textbf{Target Sector} & \textbf{CBF Gate Latency} & \textbf{Heap Alloc.} & \textbf{Live Scenarios} & \textbf{Enforced Physical / Protocol Invariant} \\ \midrule
+\texttt{ics-guard} & Energy, Water, BESS, Oil & $12.05\text{--}12.37\,\text{ns}$ & $0\,\text{B}$ & $51, 52, 53, 57, 58, 59$ & $h(x) = T_{\text{safe}} - T_{\text{core}} \ge 0$; pH $[6.5, 8.5]$; $\Delta f \le \pm 0.5\,\text{Hz}$ \\
+\texttt{ccsds-guard} & Aerospace, UAV, Satcom & $26.73\,\text{ns}$ & $0\,\text{B}$ & $54$ & Minimum inter-UAV separation $d_{ij} \ge d_{\min}$; CCSDS/STANAG~4586 frame integrity \\
+\texttt{net-guard} & 5G UPF, O-RAN, PQC-TLS & $11.90\,\text{ns}$ & $0\,\text{B}$ & $56$ & Slice bandwidth ceiling; GTP-U anti-spoofing; $41.84\,\text{M EPS}$ XDP drop \\
+\texttt{motion-guard} & Cobots, AMRs, Surgical & $14.02\,\text{ns}$ & $0\,\text{B}$ & $55$ & ISO~13849 workspace boundary $h(x) \ge 0$; velocity/force clamp \\
+\texttt{vision-guard} & FLIR, Optical, Cross-Bus & $16.36\,\text{ns}$ & $0\,\text{B}$ & $55$ & Cross-bus cosine similarity $\Delta\text{sim}$; thermal/optical replay detection \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{\texttt{ics-guard}: Industrial SCADA, Substation, Water, and BESS Protection}
+\texttt{ics-guard} serves as the primary production cartridge for this thesis (\texttt{Scenario 59\_dl\_survival\_ttb\_bess}). It parses Modbus/TCP (function codes \texttt{0x01}--\texttt{0x10}), IEC~60870-5-104 ASDUs, S7comm, and TriStation frames at the bus boundary. Its compiled C++20 CBF evaluator executes in $12.05\text{--}12.37\,\text{ns}$ with $0\,\text{B}$ heap allocation, enforcing hard Nagumo invariants on substation busbar voltage, drinking-water caustic ($\text{NaOH}$) pH, nuclear control-rod reactivity, and Li-ion BESS cell temperature ($T_{\text{safe}} = 65.0\,^\circ\text{C}$). In live multi-container testing, \texttt{ics-guard} underpins neuro-symbolic substation protection (\texttt{Scenario 51}, $1.0000$ $F_1$, $0$ breaches), continual drift adaptation in water treatment (\texttt{Scenario 52}, $0.9832$ Mean $F_1$), $9$-node synchrophasor GNN monitoring (\texttt{Scenario 53}, $1.0000$ $F_1$), sub-$80\,\text{ns}$ isometric residual XAI (\texttt{Scenario 57}, $68.4\,\text{ns}$), Shannon entropy OOD HoneyNet triage (\texttt{Scenario 58}, $1.0000$ AUROC), and Proposition~17 $\text{TTB}$ survival forecasting (\texttt{Scenario 59}).
+
+\subsection{\texttt{ccsds-guard}: Aerospace, Satcom, and Autonomous Swarm Safety}
+\texttt{ccsds-guard} protects Space Packet Protocol (CCSDS) downlinks, NATO STANAG~4586 UAV control links, and planetary rover actuators. Its deterministic CBF gate executes in $26.73\,\text{ns}$, enforcing pairwise collision-avoidance barriers across multi-agent swarms (\texttt{Scenario 54}: $0$ safety violations vs.\ $2{,}178$ violations under unconstrained Lagrangian RL, Wilcoxon $p = 2.74 \times 10^{-10}$).
+
+\subsection{\texttt{net-guard}: Line-Rate 5G UPF Slicing and eBPF Vaccine Enforcement}
+\texttt{net-guard} operates at the L3/L4/L7 boundary for 5G User Plane Function (UPF) slicing, O-RAN Near-RT RIC governors, and Post-Quantum Cryptography (PQC) TLS accelerators. Its $11.90\,\text{ns}$ gate couples with \texttt{xinfer-forge} \texttt{.spkg} vaccines (\texttt{Scenario 56}), achieving $1.0000$ distilled $F_1$ ($99.53\%$ teacher fidelity) and $41{,}840{,}000\,\text{EPS}$ at $0.84\,\mu\text{s}$ XDP drop latency.
+
+\subsection{\texttt{motion-guard} and \texttt{vision-guard}: Cross-Bus Surgical and Robotic Safety}
+\texttt{motion-guard} ($14.02\,\text{ns}$) and \texttt{vision-guard} ($16.36\,\text{ns}$) operate in tandem across ISO~13849 collaborative robots, autonomous mobile robots (AMRs), and surgical boundary motion clamps (\texttt{Scenario 55}). By computing cross-bus latent cosine similarity between kinematic bus telemetry and FLIR/optical streams ($\Delta\text{sim} = 0.687$), the dual-cartridge pair achieves $0.9956$ $F_1$ ($1.0000$ AUROC) vs.\ $0.4549$ for unimodal monitors ($p = 1.95 \times 10^{-3}$).
+
+\section{Tier 4: Multi-Container Digital Twins, Attack Harness, and Fleet Nexus}
+\label{sec:eco_tier4}
+Validating cyber-physical survival models requires realistic network-induced jitter, protocol framing, and distributed service discovery rather than isolated unit scripts. Tier~4 provides three orchestration engines:
+\begin{itemize}
+    \item \textbf{\texttt{sentinel-matrix} (Docker Cyber-Range Engine):} Provisions isolated \texttt{10.240.x.0/24} Docker bridge networks populated with domain-specific PLC, BMS, FLIR, and PCS containers. Each scenario (\texttt{01}--\texttt{30} baseline, \texttt{51}--\texttt{59} Deep Learning digital twins) is defined declaratively via \texttt{scenario.yaml} and \texttt{manifest.json} and managed via \texttt{aryo scenario up/down}.
+    \item \textbf{\texttt{sentinel-lab} (Adversarial Attack Harness):} Injects calibrated protocol and physical fault waveforms (e.g., Oldsmar caustic ramps, BESS thermal surges, Triton TriStation firmware subversion, Stuxnet S7comm harmonic resonance, and Industroyer IEC-104 spurious breaker trips) with microsecond timestamp synchronization.
+    \item \textbf{\texttt{sentinel-nexus} (gRPC / REST Fleet Aggregator):} Listens on port \texttt{:9443}, maintaining real-time node registration (\texttt{/api/v1/fleet/nodes}), live telemetry polling (\texttt{/api/v1/sensors/live}), and explainable threat attribution (\texttt{/api/v1/threats/xai}).
+\end{itemize}
+
+\section{Tier 5: Unified CLI (\texttt{sentinel-stack}) and Knowledge Portal (\texttt{sentinel-docs})}
+\label{sec:eco_tier5}
+Tier~5 unifies operational control and technical governance across the entire $15$-component stack:
+\begin{itemize}
+    \item \textbf{\texttt{sentinel-stack} (\texttt{aryo} CLI):} Exposes unified lifecycle commands (\texttt{aryo scenario up}, \texttt{aryo-ics verify-cbf}, \texttt{aryo lab}) and orchestrates the automated verification suites.
+    \item \textbf{\texttt{sentinel-docs} (Enterprise SPA Portal):} Serves $1{,}250+$ indexed technical volumes at \texttt{http://127.0.0.1:8008}, including $8$ turnkey demonstration playbooks, $22$ AI research volumes (covering Propositions~$01$--$20$ and the live Docker digital twins), and $100$ strategic roadmap pillars.
+\end{itemize}
+
+\section{Binary Vault (\texttt{.slab} v2) and Vaccine (\texttt{.spkg}) Specifications}
+\label{sec:eco_binary}
+Inter-tier communication between Python research workbenches, Docker containers, and C++20 kernel engines relies on deterministic binary serialization. \Cref{tab:slab_format} specifies the exact byte-level layout of the \texttt{.slab} v2 forensic vault generated in Stage~1 of Proposition~17 (\texttt{576,032 B} for $7{,}200$ test frames).
+
+\begin{table}[htbp]
+\centering
+\caption{Byte-level specification of the \texttt{sentinel-fs} binary \texttt{.slab} v2 container format.}
+\label{tab:slab_format}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccp{6.4cm}@{}}
+\toprule
+\textbf{Section} & \textbf{Field} & \textbf{Offset / Size} & \textbf{Type} & \textbf{Description} \\ \midrule
+Header ($32\,\text{B}$) & \texttt{magic} & \texttt{0x00} / $4\,\text{B}$ & \texttt{char[4]} & ASCII \texttt{"SLAB"} (\texttt{0x534C4142}) \\
+Header & \texttt{version} & \texttt{0x04} / $4\,\text{B}$ & \texttt{uint32} & Schema version ($2$) \\
+Header & \texttt{n\_records} & \texttt{0x08} / $4\,\text{B}$ & \texttt{uint32} & Total telemetry frames ($N = 7{,}200$) \\
+Header & \texttt{n\_channels} & \texttt{0x0C} / $4\,\text{B}$ & \texttt{uint32} & Feature channels per frame ($C = 16$) \\
+Header & \texttt{flags\_reserved} & \texttt{0x10} / $16\,\text{B}$ & \texttt{uint32[4]} & Domain, endianness, & integrity flags \\ \midrule
+Record $i$ & \texttt{timestamp\_ns} & $+0\,\text{B}$ / $8\,\text{B}$ & \texttt{uint64} & Monotonic nanosecond capture timestamp \\
+Record $i$ & \texttt{label} & $+8\,\text{B}$ / $4\,\text{B}$ & \texttt{uint32} & Event / censoring indicator ($\delta_i \in \{0, 1\}$) \\
+Record $i$ & \texttt{payload\_bytes} & $+12\,\text{B}$ / $4\,\text{B}$ & \texttt{uint32} & Vector byte length ($C \times 4 = 64\,\text{B}$) \\
+Record $i$ & \texttt{features[C]} & $+16\,\text{B}$ / $64\,\text{B}$ & \texttt{float32[16]} & IEEE~754 little-endian physical telemetry \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Ecosystem Verification Baselines and Alignment with Proposition~17}
+\label{sec:eco_verification}
+Prior to deploying Proposition~17, the $15$-repository Blackbox Sentinel Ecosystem was verified across four independent regression suites:
+\begin{itemize}
+    \item \textbf{Installer Verification Suite:} $30 / 30$ checks \texttt{[PASS]}.
+    \item \textbf{Individual Scenario-Backed CLI Suite:} $125 / 125$ tests \texttt{[PASS]} ($0$ failures).
+    \item \textbf{Fast Sandbox CLI Suite:} $95 / 95$ tests \texttt{[PASS]}.
+    \item \textbf{Full End-to-End Integration Suite:} $55 / 55$ tests \texttt{[PASS]}.
+\end{itemize}
+Within this verified substrate, \textbf{Proposition~17} fills a critical architectural role: whereas Tier~3 cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{motion-guard}) enforce instantaneous Nagumo safety ($h(\mathbf{x}_t) \ge 0$) in $<30\,\text{ns}$, they lack look-ahead hazard forecasting. By deploying \texttt{PhysicsGuidedTCNQuantile} inside \texttt{libxinfer.so} at $14.09\,\mu\text{s}$ per frame, Proposition~17 upgrades every Tier~3 cartridge from a reactive binary breaker into a proactive, conformalized 3-stage graded mitigation controller.
