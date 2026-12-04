@@ -1,0 +1,148 @@
+\chapter{Theoretical Foundations and Systematic Literature Review}
+\label{ch:background}
+
+This chapter establishes the mathematical, physical, and statistical foundations required to formulate proactive cyber-physical survival forecasting, followed by a PRISMA~2020 systematic literature review synthesizing existing gaps across control theory, battery thermal physics, deep survival analysis, and conformal uncertainty quantification.
+
+\section{Control Barrier Functions and Nagumo's Invariance Theorem}
+\label{sec:cbf_theory}
+Consider a continuous-time nonlinear control-affine cyber-physical system (CPS) governed by
+\begin{equation}
+    \dot{\mathbf{x}}(t) = f(\mathbf{x}(t)) + g(\mathbf{x}(t))\,\mathbf{u}(t),
+    \label{eq:control_affine}
+\end{equation}
+where $\mathbf{x}(t) \in \mathcal{D} \subset \mathbb{R}^d$ denotes the physical state vector, $\mathbf{u}(t) \in \mathcal{U} \subset \mathbb{R}^m$ denotes the admissible control input (e.g., pack charging current, valve aperture, or actuator torque), and $f, g$ are locally Lipschitz continuous vector fields. Let $\mathcal{C} \subset \mathcal{D}$ be the safe operating set defined as the $0$-superlevel set of a continuously differentiable scalar \emph{Control Barrier Function} (CBF) $h: \mathcal{D} \to \mathbb{R}$ \cite{ames2017cbf}:
+\begin{align}
+    \mathcal{C} &= \{ \mathbf{x} \in \mathcal{D} : h(\mathbf{x}) \ge 0 \}, \\
+    \partial\mathcal{C} &= \{ \mathbf{x} \in \mathcal{D} : h(\mathbf{x}) = 0 \}, \\
+    \text{Int}(\mathcal{C}) &= \{ \mathbf{x} \in \mathcal{D} : h(\mathbf{x}) > 0 \}.
+\end{align}
+
+\begin{theorem}[Nagumo's Forward Invariance Condition \cite{nagumo1942uber,ames2017cbf}]
+\label{thm:nagumo}
+Given a continuously differentiable function $h: \mathcal{D} \to \mathbb{R}$ with $\nabla h(\mathbf{x}) \neq \mathbf{0}$ on $\partial\mathcal{C}$, the safe set $\mathcal{C}$ is forward invariant under the closed-loop dynamics \eqref{eq:control_affine} if and only if there exists an extended class-$\mathcal{K}_\infty$ function $\alpha(\cdot)$ such that
+\begin{equation}
+    \sup_{\mathbf{u} \in \mathcal{U}} \left[ L_f h(\mathbf{x}) + L_g h(\mathbf{x})\,\mathbf{u} + \alpha\big(h(\mathbf{x})\big) \right] \ge 0, \quad \forall \mathbf{x} \in \mathcal{C},
+    \label{eq:cbf_condition}
+\end{equation}
+where $L_f h(\mathbf{x}) = \nabla h(\mathbf{x})^\top f(\mathbf{x})$ and $L_g h(\mathbf{x}) = \nabla h(\mathbf{x})^\top g(\mathbf{x})$ are the Lie derivatives of $h$ along $f$ and $g$.
+\end{theorem}
+
+In practice, a safety-critical controller solves a real-time Quadratic Program (CBF-QP) that minimally modifies a nominal performance command $\mathbf{u}_{\text{nom}}(t)$ subject to \eqref{eq:cbf_condition}. However, when a cyber-adversary injects spoofed setpoints or compromises the PLC before the CBF-QP layer, or when legacy Safety Instrumented Systems (SIS) replace smooth QP modulation with a hard binary trip at $h(\mathbf{x}_t) \le 0$, the control input undergoes a step discontinuity $\Delta \mathbf{u}$ within a single control period $\Delta t = 10\,\text{ms}$. By \eqref{eq:control_affine}, a step discontinuity in $\mathbf{u}$ produces an impulse in acceleration $\ddot{\mathbf{x}}$ and an unbounded spike in mechanical or electro-mechanical jerk $J = \|d^3\mathbf{x}/dt^3\|_2$.
+
+\section{Coupled Electro-Thermal Dynamics of Lithium-Ion BESS}
+\label{sec:bess_physics}
+Grid-scale Lithium-Ion Battery Energy Storage Systems (BESS) exemplify why cyber-physical inertia precludes reactive last-millisecond intervention. Following established electrochemical-thermal literature \cite{feng2018thermal,saha2007nasa}, the internal core temperature $T_{\text{core}}(t)$ and observable surface temperature $T_{\text{surf}}(t)$ of a lithium-ion cell rack evolve according to coupled ordinary differential equations:
+\begin{align}
+    C_{\text{core}} \frac{d T_{\text{core}}}{dt} &= I_{\text{pack}}^2(t)\,R_{\text{int}}(t) + \dot{Q}_{\text{exo}}\big(T_{\text{core}}(t)\big) - \frac{T_{\text{core}}(t) - T_{\text{surf}}(t)}{R_{\text{th,in}}}, \label{eq:tcore_ode} \\
+    C_{\text{surf}} \frac{d T_{\text{surf}}}{dt} &= \frac{T_{\text{core}}(t) - T_{\text{surf}}(t)}{R_{\text{th,in}}} - \eta_{\text{cool}}(t)\,h_{\text{conv}} A_{\text{cell}} \big(T_{\text{surf}}(t) - T_{\text{amb}}\big), \label{eq:tsurf_ode}
+\end{align}
+where $I_{\text{pack}}(t)$ is the pack current, $R_{\text{int}}(t)$ is the temperature- and state-of-health-dependent internal ohmic resistance, $\eta_{\text{cool}}(t) \in (0, 1]$ is the active cooling-loop efficiency, and $\dot{Q}_{\text{exo}}$ is the Arrhenius exothermic decomposition heat generation rate:
+\begin{equation}
+    \dot{Q}_{\text{exo}}(T_{\text{core}}) = A_{\text{SEI}} \exp\!\left(-\frac{E_a}{R_{\text{gas}}\, T_{\text{core}}}\right).
+    \label{eq:arrhenius}
+\end{equation}
+
+Equations \eqref{eq:tcore_ode}--\eqref{eq:arrhenius} expose two critical vulnerabilities exploited in stealthy CPS attacks:
+\begin{enumerate}
+    \item \textbf{Thermal Capacitance Lag:} Because $C_{\text{core}}$ and the internal thermal resistance $R_{\text{th,in}}$ decouple core heating from surface dissipation, an external infrared (FLIR) camera measuring $T_{\text{surf}}(t)$ observes a smoothed, delayed replica of $T_{\text{core}}(t)$. Under cooling-loop sabotage ($\eta_{\text{cool}} \to 0.15$), $T_{\text{surf}}$ lags severely behind $T_{\text{core}}$.
+    \item \textbf{Exponential Positive Feedback:} Once $T_{\text{core}}$ enters the SEI breakdown regime, $\dot{Q}_{\text{exo}}$ grows exponentially. Consequently, a linear extrapolator relying on $\dot{T}_{\text{surf}}$ vastly overestimates the remaining safe time before crossing the Nagumo thermal safety barrier $h(\mathbf{x}_t) = T_{\text{safe}} - T_{\text{core}}(t) \ge 0$ ($T_{\text{safe}} = 65.0\,^\circ\text{C}$).
+\end{enumerate}
+
+\section{Survival Analysis and Right-Censored Time-to-Event Modeling}
+\label{sec:survival_theory}
+To forecast the exact remaining Time-to-Barrier-Breach ($\text{TTB}$) while accommodating both observed breaches and safe recovery episodes, we formulate barrier forecasting within the statistical framework of \emph{survival analysis}. Let $T^* \ge 0$ denote the true latent time until physical safety violation $h(\mathbf{x}_{t+T^*}) < 0$, and let $C \ge 0$ denote the finite observation horizon (censoring time). For each trajectory $i$, we observe $(T_i, \delta_i)$, where $T_i = \min(T_i^*, C_i)$ and $\delta_i = \mathbb{I}(T_i^* \le C_i) \in \{0, 1\}$ is the event indicator. Episodes that stabilize safely without breaching ($T_i^* > C_i$) are \emph{right-censored} ($\delta_i = 0$).
+
+The survival function $S(t \mid \mathbf{x})$ and instantaneous hazard rate $\lambda(t \mid \mathbf{x})$ are defined as
+\begin{equation}
+    S(t \mid \mathbf{x}) = \mathbb{P}(T^* > t \mid \mathbf{x}) = \exp\!\left(-\int_0^t \lambda(s \mid \mathbf{x})\,ds\right), \quad
+    \lambda(t \mid \mathbf{x}) = \lim_{\Delta t \to 0^+} \frac{\mathbb{P}(t \le T^* < t + \Delta t \mid T^* \ge t, \mathbf{x})}{\Delta t}.
+\end{equation}
+
+Classical and deep survival models parameterize $\lambda(t \mid \mathbf{x})$ or $S(t \mid \mathbf{x})$ in three principal paradigms:
+\begin{itemize}
+    \item \textbf{Cox Proportional Hazards (CoxPH) \cite{cox1972regression}:} Factorizes the hazard as $\lambda(t \mid \mathbf{x}) = \lambda_0(t)\exp(\boldsymbol{\beta}^\top \mathbf{x})$, assuming log-linear covariates and time-invariant proportional hazards—an assumption violated when Joule heating ($I^2 R$) and Arrhenius dynamics interact nonlinearly.
+    \item \textbf{DeepSurv \cite{katzman2018deepsurv}:} Replaces the linear predictor $\boldsymbol{\beta}^\top \mathbf{x}$ with a deep neural network $\psi_\theta(\mathbf{x})$ trained via the negative Cox partial log-likelihood, capturing nonlinear covariate interactions at a single time step.
+    \item \textbf{DeepHit \cite{lee2018deephit}:} Discretizes time into $K$ bins $\{t_1, \dots, t_K\}$ and outputs a probability mass function $\hat{\mathbf{p}}(\mathbf{x}) \in \Delta^{K-1}$ via softmax, avoiding proportional-hazards assumptions altogether.
+\end{itemize}
+
+\subsection{Evaluation Metrics for Right-Censored Hazard Forecasting}
+Model discrimination and calibration are rigorously quantified using three complementary metrics:
+\begin{enumerate}
+    \item \textbf{Censoring-Aware Harrell's Concordance Index (C-Index) \cite{harrell1982evaluating}:} Measures the probability that for any comparable pair $(i, j)$ where the earlier event is uncensored ($\delta_i = 1, T_i < T_j$), the model correctly ranks $\widehat{\text{TTB}}_i < \widehat{\text{TTB}}_j$:
+    \begin{equation}
+        \text{C-Index} = \frac{\sum_{i,j} \mathbb{I}(T_i < T_j)\,\delta_i \big[\mathbb{I}(\widehat{\text{TTB}}_i < \widehat{\text{TTB}}_j) + 0.5\,\mathbb{I}(\widehat{\text{TTB}}_i = \widehat{\text{TTB}}_j)\big]}{\sum_{i,j} \mathbb{I}(T_i < T_j)\,\delta_i}.
+    \end{equation}
+    \item \textbf{Integrated Brier Score (IBS) \cite{graf1999assessment}:} Evaluates probabilistic calibration across forecast horizons $\tau \in [\tau_{\min}, \tau_{\max}]$ by averaging the squared error between predicted breach probability $\hat{p}_i(\tau) = \mathbb{P}(T_i^* \le \tau \mid \mathbf{x}_i)$ and observed horizon status $y_i(\tau) = \mathbb{I}(T_i \le \tau \land \delta_i = 1)$ over evaluable trajectories.
+    \item \textbf{Uncensored $\text{TTB}$ Mean Absolute Error (MAE):} Quantifies exact millisecond precision $|\text{TTB}_i - \widehat{\text{TTB}}_i|$ on observed barrier breaches ($\delta_i = 1$).
+\end{enumerate}
+
+\section{Deep Sequence Modeling and Split-Conformal Uncertainty}
+\label{sec:sequence_conformal}
+Single-frame survival models ($\mathbf{x}_t \in \mathbb{R}^d$) cannot directly observe temporal derivatives or surface-to-core phase lag unless engineered explicitly or extracted via sequence encoders over causal windows $\mathbf{X}_{t-W+1:t} \in \mathbb{R}^{W \times d}$. Three modern sequence families are directly applicable:
+\begin{itemize}
+    \item \textbf{Dilated Causal Temporal Convolutional Networks (TCN) \cite{bai2018tcn}:} Use exponentially dilated 1D convolutions ($d = 1, 2, \dots$) to expand the receptive field without recurrent state bottlenecks, enabling deterministic sub-$20\,\mu\text{s}$ ONNX Runtime inference.
+    \item \textbf{Time-Series Transformers (PatchTST) \cite{nie2023patchtst}:} Leverage multi-head self-attention to model arbitrary pairwise temporal dependencies across the lookback window.
+    \item \textbf{Selective State-Space Models (Mamba / S4) \cite{gu2023mamba}:} Combine gated depthwise convolutions with structured state-space recurrences for linear-time long-horizon modeling.
+\end{itemize}
+
+For safety-critical actuation, point estimates $\widehat{\text{TTB}}$ are insufficient: under sensor noise, an optimistic over-prediction of $\text{TTB}$ by even $20\,\text{ms}$ can cause a missed mitigation window. \textbf{Conformalized Quantile Regression (CQR)} \cite{romano2019conformalized} resolves this by wrapping a conditional quantile predictor $[\hat{q}_{\alpha/2}(\mathbf{X}), \hat{q}_{1-\alpha/2}(\mathbf{X})]$ with a finite-sample calibration margin $\hat{q}_{\text{conf}}$ computed on a held-out exchangeability set $\mathcal{D}_{\text{cal}}$:
+\begin{equation}
+    s_i = \max\big(\hat{q}_{\alpha/2}(\mathbf{X}_i) - T_i,\; T_i - \hat{q}_{1-\alpha/2}(\mathbf{X}_i)\big), \quad
+    \hat{q}_{\text{conf}} = \text{Quantile}_{1-\alpha}\!\left(\{s_i\}_{i \in \mathcal{D}_{\text{cal}}} \cup \{\infty\}\right).
+\end{equation}
+By the exchangeability theorem of Split-Conformal Prediction \cite{romano2019conformalized}, the resulting conformalized interval $\mathcal{I}(\mathbf{X}_{\text{test}}) = [\max(0, \hat{q}_{\alpha/2} - \hat{q}_{\text{conf}}),\; \hat{q}_{1-\alpha/2} + \hat{q}_{\text{conf}}]$ satisfies $\mathbb{P}(T_{\text{test}} \in \mathcal{I}(\mathbf{X}_{\text{test}})) \ge 1 - \alpha$ without distributional assumptions. Crucially, the conformalized lower bound $T_{10}^{\text{conf}} = \max(0, \hat{q}_{10} - \hat{q}_{\text{conf}})$ provides a mathematically guaranteed worst-case countdown for proactive CBF actuation.
+
+\section{Systematic Literature Review (PRISMA 2020)}
+\label{sec:prisma}
+To rigorously position this thesis within prior art, we conducted a structured literature review adhering to the \textbf{PRISMA~2020} reporting standard \cite{page2021prisma}. Searches were executed across IEEE~Xplore, ScienceDirect, ACM Digital Library, and arXiv (2017--2026) using Boolean queries combining \texttt{("Control Barrier Function" OR "Safety Interlock") AND ("Survival Analysis" OR "Time-to-Failure" OR "Remaining Useful Life") AND ("Cyber-Physical" OR "Battery Energy Storage" OR "ICS")}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85cm,
+    pbox/.style={rectangle, draw=teal!75!black, fill=teal!5, rounded corners=2pt, text width=7.5cm, align=center, font=\footnotesize, minimum height=0.8cm},
+    exbox/.style={rectangle, draw=red!70!black, fill=red!5, rounded corners=2pt, text width=4.6cm, align=center, font=\footnotesize, minimum height=0.8cm},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[pbox] (id) {\textbf{Identification:} Records identified from IEEE Xplore, ScienceDirect, ACM DL, arXiv ($n = 412$)};
+    \node[pbox, below=of id] (scr) {\textbf{Screening:} Records screened after duplicate removal ($n = 318$)};
+    \node[exbox, right=0.8cm of scr] (ex1) {Excluded on title/abstract ($n = 231$): IT-only IDS or non-temporal RUL};
+    \node[pbox, below=of scr] (elig) {\textbf{Eligibility:} Full-text articles assessed ($n = 87$)};
+    \node[exbox, right=0.8cm of elig] (ex2) {Excluded ($n = 63$): No CBF/actuator loop or no censoring/uncertainty};
+    \node[pbox, below=of elig] (inc) {\textbf{Included:} Core studies synthesized in qualitative \& quantitative taxonomy ($n = 24$)};
+
+    \draw[arr] (id) -- (scr);
+    \draw[arr] (scr) -- (ex1);
+    \draw[arr] (scr) -- (elig);
+    \draw[arr] (elig) -- (ex2);
+    \draw[arr] (elig) -- (inc);
+\end{tikzpicture}
+\caption{PRISMA~2020 study selection flow diagram for cyber-physical survival and CBF safety literature.}
+\label{fig:prisma_flow}
+\end{figure}
+
+As summarized in \cref{fig:prisma_flow} and \cref{tab:lit_comparison}, existing literature exhibits a pronounced disciplinary divide:
+\begin{enumerate}
+    \item \textbf{Control Theory (CBF-QPs \cite{ames2017cbf}):} Guarantees forward invariance mathematically, but operates reactively on instantaneous states without forecasting nonlinear future hazard or mitigating jerk under compromised telemetry.
+    \item \textbf{ICS Intrusion Detection (\cite{shin2020hai,falliere2011w32stuxnet}):} Classifies packet anomalies post-hoc, but lacks physical barrier countdowns ($\text{TTB}$) and closed-loop actuator modulation.
+    \item \textbf{Deep Survival & Battery RUL (\cite{katzman2018deepsurv,lee2018deephit,saha2007nasa}):} Models right-censored lifetimes at coarse macro-scales (hours/cycles), but rarely targets sub-second ($10\,\text{ms}$) real-time control loops or conformalized lower-bound actuation.
+\end{enumerate}
+This thesis bridges all three domains into a unified, conformalized, sub-$15\,\mu\text{s}$ cyber-physical survival and 3-stage mitigation framework.
+
+\begin{table}[t]
+\centering
+\caption{Qualitative comparison of representative prior art against the proposed Proposition~17 framework.}
+\label{tab:lit_comparison}
+\small
+\begin{tabularx}{\textwidth}{@{}lccccX@{}}
+\toprule
+\textbf{Approach / Paradigm} & \textbf{Nonlinear $\text{TTB}$} & \textbf{Censoring} & \textbf{Conformal Bound} & \textbf{Jerk Mitig.} & \textbf{Primary Limitation} \\ \midrule
+Reactive Binary CBF \cite{ames2017cbf} & No & No & No & No & Abrupt trip induces $245\,\text{m/s}^3$ peak jerk \\
+Naive Linear Extrap. & No & No & No & Partial & Fails under quadratic/Arrhenius drift \\
+CoxPH / DeepSurv \cite{cox1972regression,katzman2018deepsurv} & Partial & Yes & No & No & Single-step; lacks temporal lag capture \\
+DeepHit \cite{lee2018deephit} & Yes & Yes & No & No & No physics skip or closed-loop CBF \\
+PatchTST / Mamba \cite{nie2023patchtst,gu2023mamba} & Yes & No & No & No & Uncalibrated point predictions \\
+\textbf{Proposed (Prop~17)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes ($90.95\%$)} & \textbf{Yes ($-84.8\%$)} & \textbf{Requires current/precursor observability} \\
+\bottomrule
+\end{tabularx}
+\end{table}
