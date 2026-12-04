@@ -1,53 +1,33 @@
-\relax 
-\providecommand\hyper@newdestlabel[2]{}
-\@writefile{toc}{\contentsline {chapter}{\numberline {A}Hyperparameters and Reproducibility Artifacts}{31}{appendix.A}\protected@file@percent }
-\@writefile{lof}{\addvspace {10\p@ }}
-\@writefile{lot}{\addvspace {10\p@ }}
-\@writefile{loa}{\addvspace {10\p@ }}
-\newlabel{app:reproducibility}{{A}{31}{Hyperparameters and Reproducibility Artifacts}{appendix.A}{}}
-\newlabel{app:reproducibility@cref}{{[chapter][1][]A}{[1][31][]31}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.1}Model Hyperparameters and Training Configuration}{31}{section.A.1}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {A.1}{\ignorespaces Training and calibration hyperparameters across Tier~2 (\texttt  {Scenario 59}) and Tier~3 (\texttt  {Stage 7}).}}{31}{table.caption.24}\protected@file@percent }
-\newlabel{tab:app_hyperparams}{{A.1}{31}{Training and calibration hyperparameters across Tier~2 (\texttt {Scenario 59}) and Tier~3 (\texttt {Stage 7})}{table.caption.24}{}}
-\newlabel{tab:app_hyperparams@cref}{{[table][1][1]A.1}{[1][31][]31}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A.2}Reproducible Artifact Inventory}{31}{section.A.2}\protected@file@percent }
-\@setckpt{chapters/appendix}{
-\setcounter{page}{33}
-\setcounter{equation}{0}
-\setcounter{enumi}{3}
-\setcounter{enumii}{0}
-\setcounter{enumiii}{0}
-\setcounter{enumiv}{0}
-\setcounter{footnote}{0}
-\setcounter{mpfootnote}{0}
-\setcounter{part}{0}
-\setcounter{chapter}{1}
-\setcounter{section}{2}
-\setcounter{subsection}{0}
-\setcounter{subsubsection}{0}
-\setcounter{paragraph}{0}
-\setcounter{subparagraph}{0}
-\setcounter{figure}{0}
-\setcounter{table}{1}
-\setcounter{parentequation}{0}
-\setcounter{theorem}{0}
-\setcounter{definition}{0}
-\setcounter{lemma}{0}
-\setcounter{proposition}{0}
-\setcounter{remark}{0}
-\setcounter{float@type}{8}
-\setcounter{caption@flags}{2}
-\setcounter{continuedfloat}{0}
-\setcounter{subfigure}{0}
-\setcounter{subtable}{0}
-\setcounter{AlgoLine}{11}
-\setcounter{algocfline}{1}
-\setcounter{algocfproc}{1}
-\setcounter{algocf}{1}
-\setcounter{lstnumber}{1}
-\setcounter{section@level}{1}
-\setcounter{Item}{40}
-\setcounter{Hfootnote}{0}
-\setcounter{bookmark@seq@number}{48}
-\setcounter{lstlisting}{0}
+\chapter{Hyperparameters, Artifacts, and Scenario Manifest}
+\label{app:reproducibility}
+
+\section{Model Hyperparameters and Training Configuration}
+\Cref{tab:app_hyperparams} summarizes the exact architectural and optimization hyperparameters used across the live BESS digital twin (\texttt{Scenario 59}) and Stage~7 real-world validation.
+
+\begin{table}[htbp]
+\centering
+\caption{Training and calibration hyperparameters across Tier~2 (\texttt{Scenario 59}) and Tier~3 (\texttt{Stage 7}).}
+\label{tab:app_hyperparams}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Tier 2 (\texttt{Scenario 59} BESS Twin)} & \textbf{Tier 3 (\texttt{Stage 7} NASA / \texttt{.pcap})} \\ \midrule
+Causal Window ($W \times d$) & $12 \times 24$ ($120\,\text{ms}$ lookback) & $16 \times 12$ (NASA) / $16 \times 8$ (\texttt{.pcap}) \\
+Optimizer & AdamW ($\text{lr}=4\times 10^{-3}$, $\text{wd}=10^{-4}$) & AdamW ($\text{lr}=3\times 10^{-3}$, $\text{wd}=10^{-4}$) \\
+Epochs / Batch Size & $42$ epochs / $128$ & $24$ epochs / $128$ \\
+Loss Weights ($\lambda_{\text{cens}}, \lambda_{\text{rank}}, \lambda_{\text{pin}}$) & $0.50,\; 0.15,\; 0.35$ & $0.50,\; 0.15,\; 0.35$ \\
+Conformal Miscoverage ($\alpha$) & $0.10$ ($\hat{q}_{\text{conf}} = 15.80\,\text{ms}$) & $0.10$ (held-out $15\%$ cal split) \\
+ONNX Export / Runtime & \texttt{opset 18}, \texttt{batch=1}, 1 thread & PyTorch \texttt{eval()} ($8.96\text{--}17.07\,\mu\text{s}$) \\
+\bottomrule
+\end{tabular}
 }
+\end{table}
+
+\section{Relative-Path Reproducibility Inventory}
+All source scripts, binary telemetry vaults, trained ONNX models, and Overleaf LaTeX outputs are archived under the following portable relative workspace paths:
+\begin{itemize}
+    \item \textbf{Tier 1 Baseline:} \texttt{sentinel-research-workbench/prop17\_deep\_survival\_ttb\_hazard/}
+    \item \textbf{Tier 2 \& 3 Live Twin + Stage 7:} \texttt{sentinel-research-workbench/enhanced\_docker\_propositions/prop17\_survival\_tbreach\_bess/}
+    \item \textbf{Overleaf Thesis Monograph:} \texttt{sentinel-docs/temp/academic\_thesis\_and\_preprints/thesis\_prop17\_bess\_survival/}
+\end{itemize}
+Executing \texttt{run\_enhanced\_prop17.sh} deterministically reproduces Stages~$0\text{--}7$ and regenerates all LaTeX tables and TikZ figures.
