@@ -12,7 +12,7 @@ To evaluate deep survival forecasting against authentic industrial control-plane
     \item \textbf{\texttt{BESS-Inverter-PCS-03} (\texttt{bess-pcs-03.matrix.internal}):} Emulates a Power Conversion System (PCS) impedance meter (\texttt{15501/tcp}) tracking internal cell resistance in $\text{m}\Omega$.
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
     node distance=1.0cm,
@@ -69,11 +69,12 @@ To eliminate synthetic-only validation bias, \texttt{stage7\_real\_datasets\_and
 \label{sec:orchestration}
 The complete eight-stage experimental pipeline is orchestrated by \texttt{run\_enhanced\_prop17.sh} (\cref{tab:pipeline_stages}). All comparative claims are subjected to $10$-fold paired Wilcoxon signed-rank significance tests and $95\%$ bootstrap confidence intervals via \texttt{core/metrics\_and\_stats.py}.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Eight-stage reproducible execution pipeline in \texttt{prop17\_survival\_tbreach\_bess/}.}
 \label{tab:pipeline_stages}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabularx}{\textwidth}{@{}clX@{}}
 \toprule
 \textbf{Stage} & \textbf{Module} & \textbf{Primary Responsibility \& Verified Output} \\ \midrule
@@ -87,4 +88,5 @@ The complete eight-stage experimental pipeline is orchestrated by \texttt{run\_e
 4 & \texttt{stage4\_compile\_latex\_and\_figures.py} & Compiles Overleaf LaTeX tables, TikZ plots, and Markdown scorecard \\
 \bottomrule
 \end{tabularx}
+}
 \end{table}

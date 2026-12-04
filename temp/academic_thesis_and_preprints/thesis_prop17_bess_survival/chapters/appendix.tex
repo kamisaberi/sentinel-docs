@@ -4,11 +4,12 @@
 \section{Model Hyperparameters and Training Configuration}
 \Cref{tab:app_hyperparams} summarizes the exact architectural and optimization hyperparameters used across the live BESS digital twin (\texttt{Scenario 59}) and Stage~7 real-world validation.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \caption{Training and calibration hyperparameters across Tier~2 (\texttt{Scenario 59}) and Tier~3 (\texttt{Stage 7}).}
 \label{tab:app_hyperparams}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Parameter} & \textbf{Tier 2 (\texttt{Scenario 59} BESS Twin)} & \textbf{Tier 3 (\texttt{Stage 7} NASA / \texttt{.pcap})} \\ \midrule
@@ -20,6 +21,7 @@ Conformal Miscoverage ($\alpha$) & $0.10$ ($\hat{q}_{\text{conf}} = 15.80\,\text
 ONNX Export / Runtime & \texttt{opset 18}, \texttt{batch=1}, 1 thread & PyTorch \texttt{eval()} ($8.96\text{--}17.07\,\mu\text{s}$) \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 \section{Reproducible Artifact Inventory}

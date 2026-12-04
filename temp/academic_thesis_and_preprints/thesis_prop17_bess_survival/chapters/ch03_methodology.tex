@@ -38,11 +38,12 @@ To reflect realistic industrial fault diversity, trajectories are stratified acr
 \label{sec:feature_engineering}
 At each control cycle $t$, the digital twin constructs a $24$-dimensional feature vector $\mathbf{x}_t \in \mathbb{R}^{24}$ (\cref{tab:features_24}) and assembles a left-padded causal sliding window $\mathbf{X}_t = [\mathbf{x}_{t-W+1}, \dots, \mathbf{x}_t] \in \mathbb{R}^{W \times 24}$ with $W = 12$ ($120\,\text{ms}$ lookback). Channels $0\text{--}15$ preserve full binary schema compatibility with the ecosystem's \texttt{.slab} and \texttt{.pcap} pipelines, while channels $16\text{--}23$ encode higher-order survival precursors (second-order thermal acceleration $\Delta^2 T_{\text{core}}$, high-pass EMA surge residual, instantaneous Nagumo ratio, and sub-linear barrier proximity $\sqrt{h}$).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{24-channel BESS electro-thermal state vector and engineered survival precursors.}
 \label{tab:features_24}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabularx}{\textwidth}{@{}clX@{}}
 \toprule
 \textbf{Channels} & \textbf{Physical Signal / Precursor} & \textbf{Mathematical Definition \& Physical Role} \\ \midrule
@@ -54,13 +55,14 @@ $16\text{--}19$ & $\Delta^2 T_{\text{core}}, r_{\text{EMA}}, \tau_{\text{Nagumo}
 $20\text{--}23$ & $\Delta R_{\text{int}}, \Delta \eta_{\text{cool}}, \rho_{\text{vent}}, \sqrt{h}$ & Impedance drift delta, cooling deficit index, venting-to-margin ratio, sub-linear barrier proximity \\
 \bottomrule
 \end{tabularx}
+}
 \end{table}
 
 \section{Physics-Guided Causal TCN and Attention-Conformal Architectures}
 \label{sec:architectures}
 To capture both instantaneous Nagumo barrier geometry and multi-step thermal lag, we design two closely related deep survival architectures (\cref{fig:tcn_arch}):
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
     node distance=0.9cm,

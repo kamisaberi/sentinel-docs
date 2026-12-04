@@ -55,11 +55,12 @@ Three critical empirical insights emerge from \cref{tab:prop17_ablation_stress}:
 \label{sec:tier3_real}
 Finally, Stage~7 validated high-capacity SOTA survival architectures on $16{,}932$ real hardware discharge windows from the \textbf{NASA Ames PCoE 18650 Li-Ion Battery Aging Dataset} ($21.74\,\text{MB}$) \cite{saha2007nasa} and genuine OT/ICS packet captures (\texttt{modbus.pcap} $9.30\,\text{MB}$, \texttt{ModbusTCP.pcap} $1.48\,\text{MB}$).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Stage~7 real-world validation on NASA Ames PCoE 18650 Li-ion hardware ($16{,}932$ windows).}
 \label{tab:nasa_sota}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Survival Architecture} & \textbf{Parameters} & \textbf{TTB MAE (s $\downarrow$)} & \textbf{C-Index ($\uparrow$)} & \textbf{Batch Lat/Frame} \\ \midrule
@@ -71,13 +72,15 @@ PatchTST Transformer \cite{nie2023patchtst} & $71{,}041$ & $67.11\,\text{s}$ & $
 Proposed Hybrid TCN-Attention & $36{,}778$ & $76.04\,\text{s}$ & $0.9918$ & $11.37\,\mu\text{s}$ \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Stage~7 genuine OT/ICS \texttt{.pcap} wire-traffic dissection and SOTA survival throughput.}
 \label{tab:real_pcap}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \textbf{Real \texttt{.pcap} Capture} & \textbf{Parsed Packets} & \textbf{16-Packet Windows} & \textbf{SOTA Survival Throughput} \\ \midrule
@@ -85,6 +88,7 @@ Proposed Hybrid TCN-Attention & $36{,}778$ & $76.04\,\text{s}$ & $0.9918$ & $11.
 \texttt{ModbusTCP.pcap} ($1.48\,\text{MB}$) & $12{,}000$ & $11{,}985$ & $34{,}390\,\text{pps}$ \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
 As shown in \cref{tab:nasa_sota}, naive linear extrapolation fails catastrophically on real NASA 18650 cells ($1{,}857.99\,\text{s}$ MAE, $\text{C-Index} = 0.4630$), whereas deep sequence survival models achieve $\mathbf{0.9918\text{--}0.9962}$ Harrell's C-Index and $31.83\text{--}76.04\,\text{s}$ MAE (a $\mathbf{58\times}$ error reduction). On genuine Modbus/TCP wire traffic (\cref{tab:real_pcap}), the pure-Python dissector and \texttt{ProposedPhysicsTransformerTCN} sustain $10{,}769\text{--}34{,}390\,\text{pps}$ throughput, confirming wire-rate viability.
