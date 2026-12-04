@@ -1,0 +1,32 @@
+\chapter{Hyperparameters and Reproducibility Artifacts}
+\label{app:reproducibility}
+
+\section{Model Hyperparameters and Training Configuration}
+\Cref{tab:app_hyperparams} summarizes the exact architectural and optimization hyperparameters used across the live BESS digital twin (\texttt{Scenario 59}) and Stage~7 real-world validation.
+
+\begin{table}[h]
+\centering
+\caption{Training and calibration hyperparameters across Tier~2 (\texttt{Scenario 59}) and Tier~3 (\texttt{Stage 7}).}
+\label{tab:app_hyperparams}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Tier 2 (\texttt{Scenario 59} BESS Twin)} & \textbf{Tier 3 (\texttt{Stage 7} NASA / \texttt{.pcap})} \\ \midrule
+Causal Window ($W \times d$) & $12 \times 24$ ($120\,\text{ms}$ lookback) & $16 \times 12$ (NASA) / $16 \times 8$ (\texttt{.pcap}) \\
+Optimizer & AdamW ($\text{lr}=4\times 10^{-3}$, $\text{wd}=10^{-4}$) & AdamW ($\text{lr}=3\times 10^{-3}$, $\text{wd}=10^{-4}$) \\
+Epochs / Batch Size & $42$ epochs / $128$ & $24$ epochs / $128$ \\
+Loss Weights ($\lambda_{\text{cens}}, \lambda_{\text{rank}}, \lambda_{\text{pin}}$) & $0.50,\; 0.15,\; 0.35$ & $0.50,\; 0.15,\; 0.35$ \\
+Conformal Miscoverage ($\alpha$) & $0.10$ ($\hat{q}_{\text{conf}} = 15.80\,\text{ms}$) & $0.10$ (held-out $15\%$ cal split) \\
+ONNX Export / Runtime & \texttt{opset 18}, \texttt{batch=1}, 1 thread & PyTorch \texttt{eval()} ($8.96\text{--}17.07\,\mu\text{s}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducible Artifact Inventory}
+All source scripts, binary telemetry vaults, trained ONNX models, and Overleaf LaTeX outputs are archived under:
+\begin{itemize}
+    \item \textbf{Tier 1 Baseline:} \texttt{/home/kami/sentinel-research-workbench/prop17\_deep\_survival\_ttb\_hazard/}
+    \item \textbf{Tier 2 \& 3 Live Twin + Stage 7:} \texttt{/home/kami/sentinel-research-workbench/enhanced\_docker\_propositions/prop17\_survival\_tbreach\_bess/}
+    \item \textbf{Overleaf Thesis Monograph:} \texttt{/home/kami/sentinel-docs/temp/academic\_thesis\_and\_preprints/thesis\_prop17\_bess\_survival/}
+\end{itemize}
+Executing \texttt{run\_enhanced\_prop17.sh} deterministically reproduces Stages~$0\text{--}7$ and regenerates all LaTeX tables and TikZ figures.
