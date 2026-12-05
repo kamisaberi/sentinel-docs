@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Proposition 17 Subject \#3 Component Ablation, Gaussian SNR ($40\text{--}10\,\text{dB}$), and NavCam/Thruster-Blinding Stress Matrix.}
+\label{tab:prop17_sub3_ablation_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Experimental Configuration} & \textbf{TTB MAE ($\downarrow$)} & \textbf{C-Index ($\uparrow$)} \\ \midrule
+Ablation: \texttt{Full\_PhysicsGuided\_TCN} & $5.57\,\text{ms}$ & 0.9977 \\
+Ablation: \texttt{wo\_RK4\_Burckhardt\_Skip} & $284.14\,\text{ms}$ & 0.5000 \\
+Ablation: \texttt{wo\_Temporal\_Window\_W1} & $10.39\,\text{ms}$ & 0.9912 \\
+Ablation: \texttt{wo\_Pairwise\_Ranking\_Loss} & $5.22\,\text{ms}$ & 0.9976 \\
+Ablation: \texttt{wo\_Censoring\_Hinge\_Loss} & $8.54\,\text{ms}$ & 0.9938 \\
+Stress: \texttt{Clean\_Nominal} & $5.57\,\text{ms}$ & 0.9977 \\
+Stress: \texttt{AWGN\_30dB\_SNR} & $5.92\,\text{ms}$ & 0.9973 \\
+Stress: \texttt{AWGN\_20dB\_SNR} & $8.59\,\text{ms}$ & 0.9927 \\
+Stress: \texttt{AWGN\_10dB\_SNR} & $31.47\,\text{ms}$ & 0.9704 \\
+Stress: \texttt{Stereo\_NavCam\_Blinded} & $17.28\,\text{ms}$ & 0.9938 \\
+Stress: \texttt{Thruster\_Current\_Blinded} & $41.55\,\text{ms}$ & 0.8970 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
