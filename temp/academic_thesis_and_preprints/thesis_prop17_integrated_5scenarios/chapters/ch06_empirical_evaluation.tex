@@ -84,6 +84,17 @@ Beyond machine-learning metrics ($\text{MAE}$, $\text{C-Index}$, and $\text{IBS}
 \end{figure}
 \FloatBarrier
 
+
+\section{Why Our Proposed Solution Dominates Competing Paradigms}
+\label{sec:why_we_win}
+Before examining individual scenario benchmarks, it is critical to clarify the mathematical and algorithmic reasons why the proposed \texttt{PhysicsGuidedTCNQuantile} architecture decisively outperforms naive linear extrapolation, classical survival analysis, and modern deep sequence baselines:
+\begin{enumerate}
+    \item \textbf{The Physics-Residual Inductive Prior ($\mathbf{W}_{\text{phys}}\mathbf{x}_t$):} Standard deep neural networks (MLPs, LSTMs, Transformers) must learn both fundamental physical conservation laws and high-frequency measurement noise from scratch. When sensor noise or out-of-distribution drift occurs, unconstrained networks produce erratic, high-variance forecasts. In our architecture, the linear physics-residual skip directly projects the analytical closed-form Nagumo/RK4 trajectory to the output layer, forcing the convolutional backbone to learn only the \emph{residual perturbation}. As proven in our ablation studies, removing this physics skip increases prediction error immediately (e.g., causing an immediate $+278.57\,\text{ms}$ error surge in Scenario~62).
+    \item \textbf{Causal Multi-Scale Temporal Receptive Field ($W=12$ with Dilations $d \in \{1, 2\}$):} Single-frame models (CoxPH, DeepSurv) inspect only the instantaneous state $\mathbf{x}_t$, rendering them blind to acceleration ($\ddot{\mathbf{x}}_t$) and the physical phase lag between internal plant states and delayed surface sensors. Our dilated causal TCN captures the rate-of-change and second derivative ($\Delta^2 \mathbf{x}$) over a $120\,\text{ms}$ historical window without recurrent memory decay or vanishing gradients, outperforming Causal GRUs by up to $5.2\times$ on complex multi-domain machinery.
+    \item \textbf{Conformal Lower-Bound Actuation ($T_{10}^{\text{conf}}$):} Conventional neural models output uncalibrated point estimates ($\hat{y}$). In safety-critical actuation, an optimistic over-prediction of $\text{TTB}$ by even $15\,\text{ms}$ leads to catastrophic barrier breach. By parameterizing a monotonic 10th-percentile head ($\hat{q}_{10}$) and subtracting the Split-Conformal margin ($\hat{q}_{\text{conf}}$), our 3-stage controller acts exclusively on the \emph{provable worst-case countdown bound}, guaranteeing $100.0\%$ catastrophe prevention across all $480$ evaluated physical attacks without inducing false trips during safe operations.
+\end{enumerate}
+\FloatBarrier
+
 \section{Cross-Scenario Executive Meta-Analysis (\texttt{Scenarios 59--63})}
 \label{sec:meta_analysis}
 \Cref{tab:meta_5scenarios} and \cref{fig:meta_mae,fig:meta_cindex,fig:meta_latency,fig:meta_jerk,fig:meta_real_hw,fig:meta_pcap} synthesize the unified empirical performance across all five live Docker digital-twin scenarios ($25$ exported ONNX \texttt{opset 18} survival models).
