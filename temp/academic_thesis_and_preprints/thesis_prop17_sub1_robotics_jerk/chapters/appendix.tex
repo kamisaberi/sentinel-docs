@@ -1,0 +1,286 @@
+\chapter{Hyperparameters, Extended Figures, and Kernel Specifications}
+\label{app:reproducibility}
+
+\section{Model Hyperparameters and Hardware Environment}
+\label{app:hyperparams}
+\Cref{tab:app_hyperparams} summarizes the exact architectural, optimization, and calibration hyperparameters used across the live BESS digital twin (\texttt{Scenario 60}) and Stage~7 real-world validation.
+
+\begin{table}[htbp]
+\centering
+\caption{Training and calibration hyperparameters across Tier~2 (\texttt{Scenario 60}) and Tier~3 (\texttt{Stage 7}).}
+\label{tab:app_hyperparams}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Tier 2 (\texttt{Scenario 60} BESS Twin)} & \textbf{Tier 3 (\texttt{Stage 7} NASA / \texttt{.pcap})} \\ \midrule
+Causal Window ($W \times d$) & $12 \times 24$ ($120\,\text{ms}$ lookback) & $16 \times 12$ (NASA) / $16 \times 8$ (\texttt{.pcap}) \\
+Optimizer & AdamW ($\text{lr}=4\times 10^{-3}$, $\text{wd}=10^{-4}$) & AdamW ($\text{lr}=3\times 10^{-3}$, $\text{wd}=10^{-4}$) \\
+Epochs / Batch Size & $42$ epochs / $128$ & $24$ epochs / $128$ \\
+Loss Weights ($\lambda_{\text{cens}}, \lambda_{\text{rank}}, \lambda_{\text{pin}}$) & $0.50,\; 0.15,\; 0.35$ & $0.50,\; 0.15,\; 0.35$ \\
+Conformal Miscoverage ($\alpha$) & $0.10$ ($\hat{q}_{\text{conf}} = 8.97\,\text{ms}$) & $0.10$ (held-out $15\%$ cal split) \\
+ONNX Export / Runtime & \texttt{opset 18}, \texttt{batch=1}, 1 thread & PyTorch \texttt{eval()} ($8.96\text{--}17.07\,\mu\text{s}$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Portable Relative-Path Reproducibility Inventory}
+\label{app:paths}
+All source scripts, binary telemetry vaults, trained ONNX models, and Overleaf LaTeX outputs are archived under portable relative workspace paths:
+\begin{itemize}
+    \item \textbf{Tier 1 Baseline (5-Domain Workbench):}\\
+    \texttt{sentinel-research-workbench/prop17\_deep\_survival\_ttb\_hazard/}
+    \item \textbf{Tier 2 \& 3 Live Twin + Stage 7 (BESS + NASA + \texttt{.pcap}):}\\
+    \texttt{sentinel-research-workbench/enhanced\_docker\_propositions/prop17\_sub1\_robotics\_jerk\_ttb/}
+    \item \textbf{Overleaf Thesis Monograph:}\\
+    \texttt{sentinel-docs/temp/academic\_thesis\_and\_preprints/thesis\_prop17\_bess\_survival/}
+\end{itemize}
+Executing \texttt{run\_enhanced\_prop17.sh} deterministically reproduces Stages~$0\text{--}7$ and regenerates all LaTeX tables and TikZ figures.
+
+\section{\texttt{Scenario 60} Container Topology and Port Bindings}
+\label{app:scenario59_manifest}
+\Cref{tab:app_containers} documents the isolated Docker bridge subnet (\texttt{10.240.160.0/24}, gateway \texttt{10.240.160.1}) provisioned by \texttt{stage0\_provision\_scenario59.py} from the \texttt{28\_cobot\_iso13849\_governor} template.
+
+\begin{table}[htbp]
+\centering
+\caption{Container service registry and protocol bindings for \texttt{60\_dl\_survival\_ttb\_robotics}.}
+\label{tab:app_containers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllc@{}}
+\toprule
+\textbf{Node Identifier} & \textbf{Internal Hostname} & \textbf{Runtime Accelerator} & \textbf{Protocol / Port} & \textbf{Anchor Value} \\ \midrule
+\texttt{BESS-Rack-BMS-01} & \texttt{bms-01.matrix.internal} & Intel OpenVINO & Modbus/TCP \texttt{502} & $34.2\,^\circ\text{C}$ \\
+\texttt{BESS-Thermal-FLIR-02} & \texttt{bess-flir-02.matrix.internal} & NVIDIA TensorRT & FLIR RTSP \texttt{8554} & $36.5\,^\circ\text{C}$ \\
+\texttt{BESS-Inverter-PCS-03} & \texttt{bess-pcs-03.matrix.internal} & Rockchip RKNN & PCS Meter \texttt{15501} & $1.80\,\text{m}\Omega$ \\
+\texttt{matrix-nexus} & \texttt{127.0.0.1} (Host Aggregator) & gRPC / REST & HTTP \texttt{9443} & Live Polling \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Extended Empirical Figures (TikZ / PGFPlots)}
+\label{app:extended_figures}
+To supplement the main evaluation in \cref{ch:evaluation}, \cref{fig:app_jerk,fig:app_stress,fig:app_ablation,fig:app_nasa} visualize closed-loop actuator jerk reduction, adversarial noise/blinding degradation, architectural component ablations, and Stage~7 NASA PCoE 18650 hardware results.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=18pt,
+    width=0.88\textwidth,
+    height=5.6cm,
+    ymin=0, ymax=280,
+    ylabel={Peak Actuator Jerk ($\text{m/s}^3$ $\downarrow$)},
+    symbolic x coords={Reactive, LinearTTB, ConformalCBF},
+    xtick=data,
+    xticklabels={Policy A: Reactive Trip, Policy B: Linear-TTB, \textbf{Policy C: Conformal CBF}},
+    nodes near coords,
+    every node near coord/.append style={font=\small},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=red!70!black] coordinates {(Reactive,245.0) (LinearTTB,65.5) (ConformalCBF,37.4)};
+\end{axis}
+\end{tikzpicture}
+\caption{Closed-loop peak contactor/actuator jerk across $120$ BESS test episodes ($-84.8\%$ reduction under Policy~C).}
+\label{fig:app_jerk}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=0.92\textwidth,
+    height=5.6cm,
+    ymin=0, ymax=275,
+    ylabel={Uncensored $\text{TTB}$ MAE (ms $\downarrow$)},
+    symbolic x coords={Clean, SNR30, SNR20, SNR10, FLIRBlind, CurrBlind},
+    xtick=data,
+    xticklabels={Clean, 30 dB, 20 dB, 10 dB, FLIR Blind, Curr. Blind},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=orange!80!black] coordinates {(Clean,9.94) (SNR30,12.80) (SNR20,26.40) (SNR10,65.89) (FLIRBlind,14.62) (CurrBlind,243.73)};
+\end{axis}
+\end{tikzpicture}
+\caption{Adversarial Gaussian noise ($30\text{--}10\,\text{dB}$) and sensor-blinding stress profile for \texttt{Proposed\_PhysicsGuided\_TCN}.}
+\label{fig:app_stress}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=16pt,
+    width=0.90\textwidth,
+    height=5.5cm,
+    ymin=0, ymax=50,
+    ylabel={Uncensored $\text{TTB}$ MAE (ms $\downarrow$)},
+    symbolic x coords={Full, NoSkip, NoWin, NoRank, NoHinge},
+    xtick=data,
+    xticklabels={\textbf{Full TCN}, w/o Physics Skip, w/o Window ($W=1$), w/o Ranking Loss, w/o Cens. Hinge},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!80!black] coordinates {(Full,9.94) (NoSkip,16.52) (NoWin,41.92) (NoRank,39.01) (NoHinge,6.46)};
+\end{axis}
+\end{tikzpicture}
+\caption{Component ablation impact on $\text{TTB}$ MAE (note: removing censoring hinge drops C-Index from $0.9950$ to $0.9788$).}
+\label{fig:app_ablation}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=0.92\textwidth,
+    height=5.6cm,
+    ymin=0.40, ymax=1.05,
+    ylabel={Harrell's C-Index ($\uparrow$)},
+    symbolic x coords={Linear, CoxPH, DeepSurv, PatchTST, MambaSSM, HybridTCN},
+    xtick=data,
+    xticklabels={Linear, CoxPH, DeepSurv, PatchTST, \textbf{Mamba SSM}, Hybrid TCN},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=blue!70!black] coordinates {(Linear,0.4630) (CoxPH,0.8465) (DeepSurv,0.9958) (PatchTST,0.9960) (MambaSSM,0.9962) (HybridTCN,0.9918)};
+\end{axis}
+\end{tikzpicture}
+\caption{Stage~7 real-world Harrell's C-Index across $16{,}932$ NASA Ames PCoE 18650 Li-ion discharge windows.}
+\label{fig:app_nasa}
+\end{figure}
+
+\section{Statistical Significance Summary (Wilcoxon Signed-Rank Tests)}
+\label{app:wilcoxon}
+\Cref{tab:app_wilcoxon} consolidates the paired Wilcoxon signed-rank $p$-values across all evaluation tiers.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired Wilcoxon signed-rank statistical significance across Tiers~1 and~2.}
+\label{tab:app_wilcoxon}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Evaluation Tier} & \textbf{Paired Comparison} & \textbf{Metric Delta} & \textbf{Wilcoxon $p$-Value} \\ \midrule
+Tier~1 (5-Domain Baseline) & Deep-TTB vs.\ Naive Linear ($12{,}000$ frames) & $3.48$ vs.\ $411.00\,\text{ms}$ & $1.425 \times 10^{-246}$ \\
+Tier~2 (\texttt{Scenario 60}) & Physics-TCN vs.\ Naive Linear ($10$ folds) & $9.94$ vs.\ $271.64\,\text{ms}$ & $1.953 \times 10^{-3}$ \\
+Tier~2 (\texttt{Scenario 60}) & Physics-TCN vs.\ Causal GRU ($10$ folds) & $9.94$ vs.\ $13.78\,\text{ms}$ & $9.766 \times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{C++20 \texttt{libxinfer.so} \& eBPF \texttt{xdp\_drop.o} Interface Contract}
+\label{app:cpp_ebpf}
+To ensure deterministic zero-allocation execution inside \texttt{ics-guard}, the survival state buffer and Stage~3 eBPF map contract adhere to the C++20 layout below:
+
+\begin{lstlisting}[language=C++,basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true]
+struct alignas(64) SentinelSurvivalWindow {
+    uint64_t timestamp_ns;
+    float    features[12][24];   // W=12 causal history, 24 channels
+    float    conformal_q_hat_ms; // 15.80 ms (alpha = 0.10)
+};
+
+// Stage 3 hard containment: write offending 5-tuple to pinned BPF map
+// when max(0.0f, q10 - conformal_q_hat_ms) <= 15.0f -> <0.84 us XDP_DROP
+\end{lstlisting}
+
+
+\section{PRISMA~2020 24-Study Literature Extraction Matrix}
+\label{app:prisma_matrix}
+\Cref{tab:app_prisma24} catalogs the $24$ core peer-reviewed studies and technical baselines synthesized during the PRISMA~2020 screening process in \cref{sec:prisma}, detailing their primary domain, modeling paradigm, censoring support, and identified research gap.
+
+\begin{table}[htbp]
+\centering
+\caption{Synthesis matrix of the 24 included PRISMA~2020 studies across CBFs, BESS physics, survival analysis, and ICS security.}
+\label{tab:app_prisma24}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllp{5.5cm}@{}}
+\toprule
+\textbf{Study / Reference} & \textbf{Domain} & \textbf{Method} & \textbf{Censoring} & \textbf{Identified Gap Addressed by Prop~17} \\ \midrule
+Ames et al.\ (2017) \cite{ames2017cbf} & Control & CBF-QP & No & Reactive instantaneous boundary; no $\text{TTB}$ look-ahead \\
+Nagumo (1942) \cite{nagumo1942uber} & Math/ODE & Tangent Cone & No & Continuous-time invariance without ML precursors \\
+Cox (1972) \cite{cox1972regression} & Survival & CoxPH & Yes & Log-linear hazard fails under $I^2 R$ \& Arrhenius \\
+Harrell et al.\ (1982) \cite{harrell1982evaluating} & Survival & C-Index & Yes & Evaluation metric; no predictive architecture \\
+Graf et al.\ (1999) \cite{graf1999assessment} & Survival & IBS & Yes & Calibration metric; no conformal bounds \\
+Katzman et al.\ (2018) \cite{katzman2018deepsurv} & Survival & DeepSurv MLP & Yes & Single-step input; misses thermal lag \\
+Lee et al.\ (2018) \cite{lee2018deephit} & Survival & DeepHit PMF & Yes & Discrete bins without physics skip or CBF loop \\
+Romano et al.\ (2019) \cite{romano2019conformalized} & Uncertainty & CQR & No & Not coupled to right-censored survival or CBFs \\
+Bai et al.\ (2018) \cite{bai2018tcn} & Sequence & Causal TCN & No & Point forecasting without survival hinge \\
+Nie et al.\ (2023) \cite{nie2023patchtst} & Sequence & PatchTST & No & Quadratic attention cost; uncalibrated \\
+Gu \& Dao (2023) \cite{gu2023mamba} & Sequence & Selective SSM & No & Strong on long horizons; lacks CQR safety gate \\
+Saha \& Goebel (2007) \cite{saha2007nasa} & BESS & NASA PCoE Data & No & Benchmark dataset; no cyber-attack regimes \\
+Feng et al.\ (2018) \cite{feng2018thermal} & BESS & Thermal ODEs & No & Physical modeling without real-time XDP defense \\
+Falliere et al.\ (2011) \cite{falliere2011w32stuxnet} & ICS & Stuxnet Analysis & No & Forensic dossier; no automated mitigation \\
+Shin et al.\ (2020) \cite{shin2020hai} & ICS & HAI HIL Dataset & No & Anomaly labels without $\text{TTB}$ countdown \\
+Saberifard (2026) \cite{saberifard2026sentinel} & CPS/XDR & Sentinel Stack & No & Sub-$30\,\text{ns}$ CBFs; lacked survival look-ahead \\
+Hevner et al.\ (2004) \cite{hevner2004design} & Method & DSRM & N/A & Research framework adapted for CPS engineering \\
+Studer et al.\ (2021) \cite{studer2021crispmlq} & Method & CRISP-ML(Q) & N/A & Quality assurance lifecycle for ML models \\
+Page et al.\ (2021) \cite{page2021prisma} & Method & PRISMA~2020 & N/A & Systematic review reporting protocol \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Declarative \texttt{Scenario 60} Manifest and Stage Execution Schema}
+\label{app:scenario_manifest}
+Below is the sanitized JSON manifest generated by \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py} upon completing live anchoring on \texttt{60\_dl\_survival\_ttb\_robotics}:
+
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true]
+{
+  "scenario": "60_dl_survival_ttb_robotics",
+  "subnet": "10.240.160.0/24",
+  "cartridge": "ics-guard",
+  "cbf_verify_rc": 0,
+  "window_w": 12,
+  "n_features": 24,
+  "live_anchor": {
+    "cell_temp_c": 34.2,
+    "impedance_mohm": 1.8,
+    "bms_reg0": 34.2
+  },
+  "splits": {
+    "train_frames": 12000,
+    "cal_frames": 2400,
+    "test_frames": 7200
+  },
+  "artifacts": {
+    "slab_bytes": 576032,
+    "pcap_bytes": 61024,
+    "csv_bytes": 1468006
+  }
+}
+\end{lstlisting}
+
+\section{Five-Domain Baseline and Stage~7 External Artifact Summary}
+\label{app:domain_external}
+\Cref{tab:app_ext_artifacts} records the exact byte sizes and acquisition verification status of all external real-world datasets and genuine OT/ICS \texttt{.pcap} captures cached during Stage~7.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~7 cached external real-world datasets and genuine \texttt{.pcap} wire captures.}
+\label{tab:app_ext_artifacts}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcc@{}}
+\toprule
+\textbf{Artifact Filename} & \textbf{Upstream Source} & \textbf{Size on Disk} & \textbf{Parsed Records / Windows} \\ \midrule
+\texttt{nasa\_discharge.csv} & NASA Ames PCoE 18650 Aging Repo & $21{,}738{,}009\,\text{B}$ & $16{,}932$ hardware windows \\
+\texttt{modbus.pcap} & ITI \texttt{ICS-Security-Tools} & $9{,}297{,}319\,\text{B}$ & $12{,}000$ pkts / $11{,}985$ windows \\
+\texttt{ModbusTCP.pcap} & ITI \texttt{ICS-Security-Tools} & $1{,}478{,}608\,\text{B}$ & $12{,}000$ pkts / $11{,}985$ windows \\
+\texttt{triton\_malware\_exec.pcap} & Nozomi Networks \texttt{tricotools} & $174{,}052\,\text{B}$ & \texttt{pcapng} archived \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
