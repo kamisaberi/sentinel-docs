@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm, headheight=14pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Mehr Astan Institute of Higher Education — Form No. 2 (M.Sc. Thesis Proposal)}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% ============================================================================
+% OFFICIAL HEADER (MEHR ASTAN INSTITUTE OF HIGHER EDUCATION - FORM NO. 2)
+% ============================================================================
+\begin{center}
+    {\small\textsc{In the Name of God}}\\[0.2cm]
+    {\Large\bfseries Mehr Astan Non-Profit and Non-Governmental Institute of Higher Education}\\[0.2cm]
+    {\large\bfseries Form No. 2: Application for Approval of Master's Thesis Topic}\\[0.3cm]
+    \begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+        \textbf{Semester:} First / Second (2026--2027) & \textbf{Academic Year:} 2026--2027 (1405--1406) \\
+    \end{tabular}
+    \vspace{0.2cm}
+    \hrule height 1.0pt
+\end{center}
+
+% ============================================================================
+% SECTION 1: STUDENT, SUPERVISOR(S), AND ADVISOR INFORMATION
+% ============================================================================
+\section*{1. Student, Supervisor(s), and Advisor Specifications}
+
+\renewcommand{\arraystretch}{1.35}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{5.5cm}|p{5.0cm}|p{5.5cm}|}
+\hline
+\textbf{Student Name:} Kamran Saberifard & \textbf{Student ID:} \dotfill & \textbf{Field \& Track:} Computer Eng.\ / Cybersecurity \\ \hline
+\textbf{Program Type:} Non-Profit (\textit{Gheyr-e-Entefa'i}) & \multicolumn{2}{l|}{\textbf{Department:} Computer Engineering and Information Technology} \\ \hline
+\textbf{Primary Supervisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\textbf{Co-Supervisor / Advisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\end{tabular}
+}
+
+% ============================================================================
+% SECTION 2: THESIS TITLE AND DETAILED SPECIFICATIONS (ITEMS A - N)
+% ============================================================================
+\section*{2. Thesis Title and Detailed Specifications}
+
+\subsection*{A. Thesis Title (Persian Equivalent / Transliteration)}
+\textit{Tahlil-e Bagha-ye Amigh-e Sayberi-Fiziki va Pishbini-ye Zaman-e Residan be Shekast-e Marz-e Imeni ($\text{TTB}$): Rahgiri-ye Pishgiraneh-ye Chand-Marhale-i-ye Hamalat-e Enheraf-e Panhan dar Sistem-haye Zakhireh-sazi-ye Enerzhi}
+
+\subsection*{B. Keywords (Persian Equivalent)}
+\textit{Tahlil-e Bagha-ye Amigh (Deep Survival Analysis); Zaman تا Shekast-e Marz ($\text{TTB}$); Tavabe-ye Maneh-ye Kontrol (Control Barrier Functions); Pishbini-ye Ham-shekl (Conformal Prediction); Farar-e Hararati-ye Batri-ye Li-Ion; مهار هسته eBPF/XDP; Kahesh-e Tekaneh-ye Mekaniki (Jerk Reduction).}
+
+\subsection*{C. Thesis Title in English}
+\textbf{Deep Cyber-Physical Survival Analysis and Time-to-Barrier-Breach ($\text{TTB}$) Forecasting: Proactive Multi-Step Interception of Stealthy Drift Attacks}
+
+\subsection*{D. Keywords in English}
+Deep Survival Analysis; Time-to-Barrier-Breach ($\text{TTB}$); Control Barrier Functions (CBF); Conformalized Quantile Regression (CQR); Lithium-Ion BESS Thermal Runaway; eBPF/XDP Kernel Containment; Mechanical Jerk Mitigation.
+
+\subsection*{E. Type of Research Work}
+$\square$ Theoretical \hspace{1.2cm} $\boxtimes$ Experimental / Practical (Applied) \hspace{1.2cm} $\boxtimes$ Semi-Experimental (Live Digital Twin)
+
+\subsection*{F. Problem Statement (\textit{Bayan-e Mas'aleh})}
+Modern critical infrastructures—including grid-scale Lithium-Ion Battery Energy Storage Systems (BESS), high-voltage IEC~61850 substations, water chemical-dosing plants, and surgical robotics—rely on Control Barrier Functions (CBFs) $h(\mathbf{x}_t) \ge 0$ and Safety Instrumented Systems (SIS) to enforce physical invariance \cite{ames2017cbf}. However, existing safety interlocks operate as \textbf{reactive binary gates}: they output \texttt{Safe = 1} while $h(\mathbf{x}_t) > 0$ and trigger an emergency hardware trip (\texttt{Trip = 0}) only at the final millisecond when $h(\mathbf{x}_t) \to 0$. Waiting until the safety boundary is reached induces two critical failures:
+\begin{enumerate}
+    \item \textbf{Catastrophic Mechanical and Electro-Mechanical Jerk:} Slamming an actuator brake or opening a high-current DC BESS contactor within a single $\Delta t = 10\,\text{ms}$ control cycle generates extreme third-derivative jerk ($J = \|d^3\mathbf{x}/dt^3\|_2 = 245.0\,\text{m/s}^3$), causing mechanical fatigue, water-hammer pipe shock, or DC contactor arc-welding.
+    \item \textbf{Failure of Naive Linear Extrapolation Under Accelerating Drift:} Estimating remaining Time-to-Barrier-Breach via naive linear extrapolation ($\text{TTB}_{\text{lin}} = h(\mathbf{x}_t)/|\dot{h}_t|$) assumes constant drift velocity. Under stealthy quadratic setpoint attacks ($r(t) = r_0 + v_0 t + \frac{1}{2}a_{\text{hidden}}t^2$) or exothermic Arrhenius self-heating in lithium-ion cells ($\dot{Q}_{\text{exo}} = A \exp(-E_a / R T_{\text{core}})$) \cite{feng2018thermal,qin2021thermal}, coupled with thermal capacitance lag between internal cell core temperature $T_{\text{core}}$ and surface FLIR cameras $T_{\text{surf}}$, linear extrapolation severely overestimates remaining safe time ($411.00\,\text{ms}$ MAE across five domains; $1{,}857.99\,\text{s}$ MAE on real NASA 18650 cells), failing to intervene before physical catastrophe.
+\end{enumerate}
+
+\subsection*{G. Necessity and Importance of the Research (\textit{Zaroorat va Ahamiyat-e Pazhoohesh})}
+As industrial control systems face increasingly sophisticated stealthy drift and sensor-blinding campaigns \cite{alanazi2023scada,kravchik2022poisoning}, asset operators require a safety architecture that bridges deep sequence forecasting with deterministic sub-millisecond actuation:
+\begin{itemize}
+    \item \textbf{Prevention of Irreversible Thermal Runaway:} Once a Li-ion BESS crosses its SEI decomposition threshold ($T_{\text{safe}} = 65.0\,^\circ\text{C}$), exothermic venting becomes self-sustaining \cite{feng2018thermal}. Forecasting $\text{TTB}$ with millisecond precision enables smooth pre-breach current clamping.
+    \item \textbf{Preservation of Heavy Machinery \& Switchgear:} Replacing single-cycle binary trips with a $120\,\text{ms}$ smooth exponential clamping horizon attenuates peak mechanical/contactor jerk by $>84\%$.
+    \item \textbf{Finite-Sample Safety Guarantees Without False Trips:} Industrial plants frequently experience benign load excursions that recover safely (right-censored trajectories, $\delta_i = 0$). Combining censoring-aware survival analysis with Split-Conformal Quantile Regression (CQR) guarantees $\ge 90\%$ finite-sample safety coverage while maintaining a $0.0\%$ false-trip rate on safe recoveries.
+    \item \textbf{Air-Gapped Sovereignty ($\mathbf{\$0.00}$ Cloud Egress):} Embedding the survival forecaster inside the C++20 \texttt{libxinfer.so} runtime ($13.17\,\mu\text{s}$ latency) and \texttt{ics-guard} ($12.37\,\text{ns}$ CBF gate) eliminates cloud latency and external data exposure.
+\end{itemize}
+
+\subsection*{H. Research Objectives (\textit{Ahdaf-e Pazhoohesh})}
+\textbf{Main Objective:} To design, implement, and empirically validate a Physics-Guided Deep Survival and Conformal Time-to-Barrier-Breach ($\text{TTB}$) Forecasting framework coupled with a 3-stage graded CBF mitigation controller inside the Blackbox Sentinel Ecosystem.
+
+\textbf{Specific Objectives:}
+\begin{enumerate}
+    \item Engineer a $24$-channel causal temporal window representation ($W=12$, $120\,\text{ms}$ lookback) capturing Joule heating ($I_{\text{pack}}^2 R_{\text{int}}$), Arrhenius self-heating precursors, second-order thermal acceleration ($\Delta^2 T_{\text{core}}$), and core-to-surface FLIR thermal lag.
+    \item Formulate \texttt{PhysicsGuidedTCNQuantile} (and its attention-augmented extension \texttt{ProposedPhysicsTransformerTCN}), fusing dilated causal 1D convolutions with a Nagumo/Arrhenius physics-residual skip and a monotonic three-quantile Pinball head ($[\hat{q}_{10}, \hat{q}_{50}, \hat{q}_{90}]$).
+    \item Develop a four-term censoring-aware composite loss (uncensored Smooth-L1 + right-censored hinge + pairwise concordance ranking + Pinball loss) paired with Split-Conformal Calibration ($\alpha = 0.10$) to obtain a provable lower countdown bound $T_{10}^{\text{conf}}$.
+    \item Implement a closed-loop 3-stage graded mitigation controller: Stage~1 ($\hat{q}_{50} \le 250\,\text{ms}$ SOC warning \& HoneyNet mirror), Stage~2 ($T_{10}^{\text{conf}} \le 120\,\text{ms}$ smooth exponential clamping), and Stage~3 ($T_{10}^{\text{conf}} \le 15\,\text{ms}$ hard $<0.84\,\mu\text{s}$ eBPF \texttt{XDP\_DROP}).
+    \item Validate across three tiers: (i) a 5-domain baseline ($12{,}000$ frames), (ii) a live multi-container Docker BESS digital twin (\texttt{Scenario 63}, $21{,}600$ frames), and (iii) real NASA Ames PCoE 18650 hardware ($16{,}932$ windows) plus $24{,}000$ genuine Modbus/TCP packets.
+\end{enumerate}
+
+\subsection*{I. Research Questions (\textit{Porsesh-haye Pazhoohesh})}
+\begin{itemize}
+    \item \textbf{RQ1:} Can a physics-guided deep survival network ingesting causal multi-channel telemetry windows accurately forecast $\text{TTB}(\mathbf{x}_t)$ under hidden quadratic and Arrhenius acceleration where naive linear extrapolation fails?
+    \item \textbf{RQ2:} How can censoring-aware survival objectives and Split-Conformal Quantile Regression be unified to achieve high Harrell's C-Index and low Integrated Brier Score (IBS) while guaranteeing $\ge 90\%$ empirical coverage and zero false trips on safe recoveries?
+    \item \textbf{RQ3:} Does driving a 3-stage graded CBF controller with the conformal lower bound $T_{10}^{\text{conf}}$ achieve $100\%$ pre-breach interception while reducing peak actuator/contactor jerk by $>80\%$?
+    \item \textbf{RQ4:} Does the proposed architecture generalize to real hardware degradation telemetry (NASA Ames PCoE 18650 Li-ion cells) and wire-rate OT/ICS packet captures (\texttt{modbus.pcap}, \texttt{ModbusTCP.pcap}) within microsecond-scale latency budgets?
+\end{itemize}
+
+\subsection*{J. Research Hypotheses (\textit{Farziyeh-haye Pazhoohesh})}
+\begin{itemize}
+    \item \textbf{H1:} \texttt{PhysicsGuidedTCNQuantile} reduces uncensored $\text{TTB}$ MAE by $>90\%$ compared to naive linear extrapolation ($p < 0.01$ under paired Wilcoxon signed-rank testing) across both 5-domain and live BESS benchmarks.
+    \item \textbf{H2:} Censoring-aware composite training achieves a Harrell's C-Index $>0.99$ and IBS $<0.020$, while Split-Conformal calibration at $\alpha = 0.10$ attains $\ge 90.0\%$ empirical test coverage.
+    \item \textbf{H3:} Closed-loop 3-stage conformal CBF mitigation reduces peak contactor jerk from $245.0\,\text{m/s}^3$ to $<40.0\,\text{m/s}^3$ ($>84\%$ reduction) with $100.0\%$ breach interception and $0.0\%$ false trips on right-censored recoveries.
+    \item \textbf{H4:} On real NASA 18650 discharge cycles and genuine Modbus/TCP \texttt{.pcap} streams, deep sequence survival models achieve C-Index $>0.99$ and sustain $>10{,}000\,\text{packets/s}$ streaming throughput at $<20\,\mu\text{s}$ per frame.
+\end{itemize}
+
+\subsection*{K. Theoretical Framework and Literature Review (\textit{Adabiyat-e Nazari va Pishineh-ye Pazhoohesh})}
+Prior research spans three distinct streams documented extensively in Elsevier and IEEE venues:
+\begin{enumerate}
+    \item \textbf{Battery Electro-Thermal Runaway \& RUL Prognostics:} Feng et al.\ \cite{feng2018thermal} (\textit{Energy Storage Materials}) and Qin et al.\ \cite{qin2021thermal} (\textit{Journal of Power Sources}) established the coupled Joule-heating and Arrhenius SEI decomposition equations governing lithium-ion thermal runaway and gas venting. Data-driven RUL predictors—such as hybrid LSTM-Elman networks by Li et al.\ \cite{li2019rul} (\textit{Journal of Energy Storage}) and Gaussian-process maintenance optimization by Lee \& Mitici \cite{lee2022ress} (\textit{Reliability Engineering \& System Safety})—predict macro-scale cycle life over hours/weeks, but do not address millisecond-scale cyber-induced barrier breaches or closed-loop CBF clamping.
+    \item \textbf{Deep Learning for ICS Anomaly Detection:} Recent surveys by Alanazi et al.\ \cite{alanazi2023scada} (\textit{Computers \& Security}) and Aldweesh et al.\ \cite{aldweesh2020kbs} (\textit{Knowledge-Based Systems}), alongside GRU-based multivariate ICS detectors by Zhao et al.\ \cite{zhao2023gru} (\textit{Computers \& Security}), multi-generator GANs by Adiban et al.\ \cite{adiban2023neucom} (\textit{Neurocomputing}), and poisoning evaluations by Kravchik \& Shabtai \cite{kravchik2022poisoning} (\textit{Computers \& Security}), demonstrate strong anomaly classification. However, they output binary or scalar anomaly scores rather than calibrated remaining milliseconds until physical boundary violation ($\text{TTB}$).
+    \item \textbf{Control Barrier Functions, Survival Analysis \& Conformal Prediction:} Ames et al.\ \cite{ames2017cbf} formalized CBF-QPs via Nagumo's theorem, while Katzman et al.\ \cite{katzman2018deepsurv} (\textit{DeepSurv}), Lee et al.\ \cite{lee2018deephit} (\textit{DeepHit}), and Romano et al.\ \cite{romano2019conformalized} (\textit{CQR}) advanced right-censored survival modeling and distribution-free quantile calibration. This thesis is the first to unify these three pillars into a sub-$15\,\mu\text{s}$ conformalized survival controller.
+\end{enumerate}
+
+\subsection*{L. Research Methodology (\textit{Ravesh-shenasi-ye Pazhoohesh})}
+The research follows \textbf{Design Science Research Methodology (DSRM)} and \textbf{CRISP-ML(Q)} across an automated 8-stage pipeline (\texttt{run\_enhanced\_prop17.sh}):
+\begin{itemize}
+    \item \textbf{Stage 0--1 (Live Digital Twin \& Telemetry Harvesting):} Provisions \texttt{63\_dl\_survival\_ttb\_universal\_cps} on isolated Docker bridge subnet \texttt{10.240.163.0/24} loaded with \texttt{ics-guard} ($12.37\,\text{ns}$ CBF gate), polls live Modbus/TCP BMS anchors ($34.20\,^\circ\text{C}$, $1.80\,\text{m}\Omega$), and synthesizes $21{,}600$ frames ($360$ episodes across $6$ electro-thermal regimes including right-censored recoveries), exported to binary \texttt{.slab} (\texttt{0x534C4142}), \texttt{.pcap}, and \texttt{.npz}.
+    \item \textbf{Stage 2--3 (Survival Training, ONNX Export \& Streaming Evaluation):} Benchmarks 6 models (Naive Linear, CoxPH, DeepSurv, DeepHit, Causal GRU, and Proposed Physics-Guided TCN) using single-threaded \texttt{onnxruntime} streaming (\texttt{opset 18}, \texttt{batch=1}) and 10-fold paired Wilcoxon signed-rank tests.
+    \item \textbf{Stage 5--6 (Ablation, Stress Testing \& Closed-Loop CBF):} Evaluates 4 architectural ablations, $40\text{--}10\,\text{dB}$ AWGN, FLIR/current sensor blinding, Split-Conformal coverage ($\hat{q}_{\text{conf}} = 4.92\,\text{ms}$), and 120-episode closed-loop 3-stage mitigation.
+    \item \textbf{Stage 7 (Real Hardware \& Wire-Traffic Validation):} Evaluates SOTA Transformer (\texttt{PatchTST}), State-Space (\texttt{Selective\_SSM}), and Hybrid TCN-Attention models on $16{,}932$ real windows from the \textbf{NASA Ames PCoE 18650 Li-Ion Battery Dataset} ($21.74\,\text{MB}$) and $24{,}000$ genuine Modbus/TCP packets (\texttt{modbus.pcap}, \texttt{ModbusTCP.pcap}).
+\end{itemize}
+
+\subsection*{M. Research Limitations (\textit{Mahdoodiyat-haye Pazhoohesh})}
+\begin{enumerate}
+    \item \textbf{Exogenous Current Observability:} Under complete \texttt{Pack\_Current\_Blinded} stress (zeroing channels $3, 11, 19$), single-model MAE degrades from $6.59\,\text{ms}$ to $243.73\,\text{ms}$, requiring hardware-redundant Hall-effect shunts or cooperative PINN state reconstruction (\texttt{prop11}).
+    \item \textbf{Macro- vs.\ Micro-Horizon Scaling:} Live BESS control loops operate at $10\,\text{ms}$ steps, whereas public NASA 18650 aging datasets record $\sim 3{,}000\,\text{s}$ discharge cycles.
+\end{enumerate}
+
+\subsection*{N. Novelty and Innovation (\textit{Janbeh-ye No-avari-ye Pazhoohesh})}
+\begin{enumerate}
+    \item \textbf{First Conformalized Cyber-Physical Survival Controller:} Replaces reactive binary CBF trips ($245.0\,\text{m/s}^3$ jerk) with a monotonic 3-quantile Physics-Guided TCN calibrated via Split-Conformal Prediction ($90.95\%$ coverage, $6.59\,\text{ms}$ MAE, $0.9960$ C-Index).
+    \item \textbf{Sub-$15\,\mu\text{s}$ Zero-Egress Edge Execution:} Achieves $13.17\,\mu\text{s}$ single-frame ONNX Runtime inference inside a $36.45\,\text{KB}$ model binary, cutting closed-loop peak jerk by $-84.8\%$ ($37.4\,\text{m/s}^3$) with $100.0\%$ breach interception and $0.0\%$ safe-recovery false trips.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 3: BIBLIOGRAPHY (ELSEVIER / SCIENCEDIRECT & CORE REFERENCES)
+% ============================================================================
+\begin{thebibliography}{15}
+
+\bibitem{feng2018thermal}
+X.~Feng, M.~Ouyang, X.~Liu, L.~Lu, Y.~Xia, and X.~He, ``Thermal runaway mechanism of lithium ion battery for electric vehicles: A review,'' \emph{Energy Storage Materials} (Elsevier), vol.~10, pp.~246--267, 2018. DOI: \url{https://doi.org/10.1016/j.ensm.2017.05.013}
+
+\bibitem{qin2021thermal}
+P.~Qin, J.~Sun, and Q.~Wang, ``A new method to explore thermal and venting behavior of lithium-ion battery thermal runaway,'' \emph{Journal of Power Sources} (Elsevier), vol.~486, Art.~no.~229357, 2021. DOI: \url{https://doi.org/10.1016/j.jpowsour.2020.229357}
+
+\bibitem{li2019rul}
+X.~Li, L.~Zhang, Z.~Wang, and P.~Dong, ``Remaining useful life prediction for lithium-ion batteries based on a hybrid model combining the long short-term memory and Elman neural networks,'' \emph{Journal of Energy Storage} (Elsevier), vol.~21, pp.~510--518, 2019. DOI: \url{https://doi.org/10.1016/j.est.2018.12.011}
+
+\bibitem{lee2022ress}
+J.~Lee and M.~Mitici, ``Multi-objective design of aircraft maintenance using Gaussian process learning and adaptive sampling,'' \emph{Reliability Engineering \& System Safety} (Elsevier), vol.~218, Art.~no.~108123, 2022. DOI: \url{https://doi.org/10.1016/j.ress.2021.108123}
+
+\bibitem{zhao2023gru}
+Y.~Zhao \emph{et al.}, ``GRU-Based interpretable multivariate time series anomaly detection in industrial control system,'' \emph{Computers \& Security} (Elsevier), vol.~127, Art.~no.~103094, 2023. DOI: \url{https://doi.org/10.1016/j.cose.2023.103094}
+
+\bibitem{alanazi2023scada}
+M.~Alanazi, A.~Mahmood, and M.~J.~M.~Chowdhury, ``SCADA vulnerabilities and attacks: A review of the state-of-the-art and open issues,'' \emph{Computers \& Security} (Elsevier), vol.~125, Art.~no.~103028, 2023. DOI: \url{https://doi.org/10.1016/j.cose.2022.103028}
+
+\bibitem{kravchik2022poisoning}
+M.~Kravchik and A.~Shabtai, ``Practical evaluation of poisoning attacks on online anomaly detectors in industrial control systems,'' \emph{Computers \& Security} (Elsevier), vol.~122, Art.~no.~102901, 2022. DOI: \url{https://doi.org/10.1016/j.cose.2022.102901}
+
+\bibitem{aldweesh2020kbs}
+A.~Aldweesh, A.~Derhab, and A.~Z.~Emam, ``Deep learning approaches for anomaly-based intrusion detection systems: A survey, taxonomy, and open issues,'' \emph{Knowledge-Based Systems} (Elsevier), vol.~189, Art.~no.~105124, 2020. DOI: \url{https://doi.org/10.1016/j.knosys.2019.105124}
+
+\bibitem{adiban2023neucom}
+M.~Adiban, S.~M.~Siniscalchi, and G.~Salvi, ``A step-by-step training method for multi generator GANs with application to anomaly detection and cybersecurity,'' \emph{Neurocomputing} (Elsevier), vol.~537, pp.~296--308, 2023. DOI: \url{https://doi.org/10.1016/j.neucom.2023.03.056}
+
+\bibitem{ames2017cbf}
+A.~D.~Ames, X.~Xu, J.~W.~Grizzle, and P.~Tabuada, ``Control barrier function based quadratic programs for safety critical systems,'' \emph{IEEE Transactions on Automatic Control}, vol.~62, no.~8, pp.~3861--3876, 2017. DOI: \url{https://doi.org/10.1109/TAC.2016.2638961}
+
+\bibitem{katzman2018deepsurv}
+J.~L.~Katzman \emph{et al.}, ``DeepSurv: Personalized treatment recommender system using a Cox proportional hazards deep neural network,'' \emph{BMC Medical Research Methodology}, vol.~18, no.~24, 2018.
+
+\bibitem{lee2018deephit}
+C.~Lee, W.~Zame, J.~Yoon, and M.~van~der~Schaar, ``DeepHit: A deep learning approach to survival analysis with competing risks,'' in \emph{Proc.\ AAAI}, vol.~32, no.~1, 2018.
+
+\bibitem{romano2019conformalized}
+Y.~Romano, E.~Patterson, and E.~J.~Cand{\`e}s, ``Conformalized quantile regression,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~32, 2019.
+
+\end{thebibliography}
+
+% ============================================================================
+% SECTION 4: STUDENT COMMITMENTS FOR APPROVAL AND EXECUTION
+% ============================================================================
+\section*{4. Student Commitments for Approval and Execution of the Thesis}
+I, \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3.5cm}}, having completed the steps below and acknowledged the mandatory regulations, hereby request the formal approval of my M.Sc.\ thesis proposal:
+
+\textbf{Approval and Registration Procedure:}
+\begin{itemize}
+    \item \textbf{A.} Complete the Supervisor Designation Form (Form No.~1) and submit it to the Office of Education.
+    \item \textbf{B.} Register the proposed thesis title in the IranDoc background registry (\url{www.irandoc.ac.ir}), obtain the confirmation receipt, and submit a printed copy to the Office of Education.
+    \item \textbf{C.} Complete the Thesis Proposal Form (Form No.~2), submit it to the Office of Education, and receive the official university approval date.
+    \item \textbf{D.} Register the approved proposal in IranDoc (\url{www.irandoc.ac.ir}), obtain the tracking code, and submit it to the Office of Education.
+    \item \textbf{E.} Complete the Defense Authorization Form (Form No.~3) to schedule the thesis defense session.
+    \item \textbf{F.} Register the final defended thesis manuscript in IranDoc (\url{www.irandoc.ac.ir}) following the defense session.
+\end{itemize}
+
+\textbf{Mandatory Regulations:}
+\begin{itemize}
+    \item \textbf{G.} The maximum allowed duration for defending the M.Sc.\ thesis is until the end of the fourth semester; defense in the fifth semester requires Special Committee approval and tuition extension.
+    \item \textbf{H.} The thesis grade is evaluated out of \textbf{18.5 points}, with the remaining \textbf{1.5 points} allocated to extracted scholarly publications (subject to presenting an official acceptance certificate or published article at the time of defense, as verified by the examination committee).
+\end{itemize}
+
+\vspace{0.5cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\textbf{Student Signature \& Date:} & \textbf{Supervisor Signature \& Date:} & \textbf{Advisor Signature \& Date:} \\[0.8cm]
+\dotfill & \dotfill & \dotfill
+\end{tabularx}
+
+% ============================================================================
+% SECTION 5: OFFICIAL APPROVAL WORKFLOW
+% ============================================================================
+\section*{5. Thesis Topic Approval Workflow}
+
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{16.0cm}|}
+\hline
+Mr./Ms.\ \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3cm}}, in the field of \textbf{Computer Engineering -- Cybersecurity}, cohort \underline{\hspace{2cm}}, has completed Form No.~1 (Supervisor Designation). \hfill \textbf{Graduate Studies Rep.\ Signature \& Date:} \underline{\hspace{3cm}} \\ \hline
+Mr./Ms.\ \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3cm}}, meets all academic prerequisites for proposal approval. \hfill \textbf{Education Officer Signature \& Date:} \underline{\hspace{3cm}} \\ \hline
+The \textbf{Computer Engineering Department}, in its Graduate Studies Committee session dated \underline{\hspace{3cm}}, approved this thesis proposal in the presence of the undersigned members: \\[0.2cm]
+\begin{tabular}{|p{8.5cm}|p{6.8cm}|}
+\hline
+\textbf{Graduate Committee Member Name} & \textbf{Signature \& Date} \\ \hline
+1.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+2.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+3.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+4.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+\end{tabular}
+\\[0.3cm]
+\hfill \textbf{Department Chair Signature \& Date:} \underline{\hspace{4cm}} \\ \hline
+The \textbf{Graduate Studies Council of Mehr Astan Institute}, in its session dated \underline{\hspace{3cm}}, formally ratified the execution of the above thesis. \hfill \textbf{Director of Education \& Research Signature \& Date:} \underline{\hspace{3.5cm}} \\ \hline
+\end{tabular}
+}
+
+\end{document}

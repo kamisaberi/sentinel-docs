@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Live Digital Twin Proposition 17 Subject \#4 (Scenario \texttt{63\_dl\_survival\_ttb\_universal\_cps}, All 5 Cartridges Unified, 120 RK4 Heavy-Machinery \& Actuator Episodes across 6 Regimes): 6-Model $\text{TTB}$ Forecasting, C-Index, IBS, and Real ONNX Runtime Streaming Latency.}
+\label{tab:prop17_sub4_ttb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Survival Model} & \textbf{TTB MAE ($\downarrow$)} & \textbf{$\Delta$ vs.\ Lin.} & \textbf{C-Index ($\uparrow$)} & \textbf{IBS ($\downarrow$)} & \textbf{Jerk Red.} & \textbf{ORT Latency} \\ \midrule
+Naive Linear Extrapolation & $254.93\,\text{ms}$ & Baseline & 0.8867 & 0.0302 & $-64.5\%$ & $0.25\,\mu\text{s}$ \\
+CoxPH Linear Survival & $186.42\,\text{ms}$ & $-26.9\%$ & 0.8220 & 0.3316 & $-70.1\%$ & $3.94\,\mu\text{s}$ \\
+DeepSurv MLP (Katzman et al.) & $13.20\,\text{ms}$ & $-94.8\%$ & 0.9882 & 0.0140 & $-84.2\%$ & $4.97\,\mu\text{s}$ \\
+DeepHit Discrete (Lee et al.) & $8.92\,\text{ms}$ & $-96.5\%$ & 0.9937 & 0.0141 & $-84.6\%$ & $5.54\,\mu\text{s}$ \\
+Causal GRU Survival ($W=12$) & $34.54\,\text{ms}$ & $-86.5\%$ & 0.9747 & 0.0615 & $-82.5\%$ & $11.11\,\mu\text{s}$ \\
+\textbf{Proposed Universal RK4-TCN} & \textbf{$6.59\,\text{ms}$} & \textbf{$-97.4\%$} & \textbf{0.9960} & \textbf{0.0138} & \textbf{$-84.8\%$} & \textbf{$13.17\,\mu\text{s}$} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

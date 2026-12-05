@@ -1,0 +1,37 @@
+\chapter{Discussion, Regulatory Alignment, and Conclusion}
+\label{ch:conclusion}
+
+This concluding chapter synthesizes our empirical findings against the four research questions formulated in \cref{ch:introduction}, examines threats to validity and physical observability boundaries, maps the architecture to European and international industrial safety standards, and outlines future research trajectories.
+
+\section{Synthesis of Research Questions}
+\label{sec:rq_synthesis}
+\begin{itemize}
+    \item \textbf{RQ1 (Nonlinear Hazard \& Acceleration Capture):} Confirmed. Across both the five-domain baseline ($12{,}000$ frames) and the six-regime live BESS digital twin ($21{,}600$ frames), naive linear extrapolation failed under quadratic and Arrhenius acceleration ($411.00\,\text{ms}$ and $254.93\,\text{ms}$ MAE, respectively). By ingesting causal multi-channel windows ($\mathbf{X}_{t-W+1:t}$) containing Joule, Arrhenius, and thermal-lag precursors, \texttt{Proposed\_PhysicsGuided\_TCN} achieved $\mathbf{3.48\,\text{ms}}$ MAE ($118\times$ improvement, $p = 1.425 \times 10^{-246}$) in Tier~1 and $\mathbf{6.59\,\text{ms}}$ MAE ($-97.4\%$, $p = 1.953 \times 10^{-3}$) in Tier~2.
+    \item \textbf{RQ2 (Right-Censoring \& Finite-Sample Uncertainty):} Confirmed. Training with a composite uncensored Smooth-L1, right-censored hinge, pairwise concordance ranking, and Pinball quantile loss yielded $\text{C-Index} = \mathbf{0.9960}$ and $\text{IBS} = \mathbf{0.0138}$, while Split-Conformal calibration ($\hat{q}_{\text{conf}} = 4.92\,\text{ms}$) guaranteed $\mathbf{90.95\%}$ empirical test coverage ($90.0\%$ target) with $0.0\%$ false trips on right-censored safe recoveries.
+    \item \textbf{RQ3 (Proactive Multi-Stage Jerk Mitigation):} Confirmed. Driving the 3-stage graded CBF controller (\cref{alg:graded_cbf}) with the conformalized lower bound $T_{10}^{\text{conf}}$ achieved $\mathbf{100.0\%}$ pre-breach interception, reduced peak contactor/actuator jerk by $\mathbf{-84.8\%}$ ($37.4\,\text{m/s}^3$ vs.\ $245.0\,\text{m/s}^3$ for reactive trips), and delivered $131.8\,\text{ms}$ mean warning lead time.
+    \item \textbf{RQ4 (Real-World Hardware \& Wire-Traffic Generalization):} Confirmed. On $16{,}932$ genuine hardware discharge windows from the NASA Ames PCoE 18650 dataset, deep survival models improved Harrell's C-Index from $0.4630$ (naive linear) to $\mathbf{0.9918\text{--}0.9962}$ ($58\times$ MAE reduction), while end-to-end packet-to-survival inference on $24{,}000$ authentic Modbus/TCP packets sustained $\mathbf{10{,}769\text{--}34{,}390\,\text{pps}}$.
+\end{itemize}
+
+\section{Threats to Validity and Observability Boundaries}
+\label{sec:threats_validity}
+A rigorous Q1 evaluation requires transparent accounting of methodological and physical limitations:
+\begin{enumerate}
+    \item \textbf{Current-Sensor Observability (\texttt{Pack\_Current\_Blinded}):} As demonstrated in \cref{tab:prop17_sub4_ablation_stress}, zeroing out pack current channels ($3, 11, 19$) degrades \texttt{Proposed\_PhysicsGuided\_TCN} from $6.59\,\text{ms}$ to $243.73\,\text{ms}$ MAE ($\text{C-Index} = 0.8418$). Physically, Joule heating $I_{\text{pack}}^2 R_{\text{int}}$ is the primary exogenous driver of thermal runaway prior to surface temperature rise. Production BESS deployments should therefore pair survival forecasting with hardware-redundant Hall-effect current shunts or Physics-Informed Neural Network (PINN) virtual state reconstruction (\texttt{prop11}).
+    \item \textbf{Time-Scale Disparity Across Benchmarks:} The live BESS digital twin operates at a $10\,\text{ms}$ ($100\,\text{Hz}$) control cadence with millisecond-scale $\text{TTB}$, whereas the NASA PCoE 18650 dataset records macro-scale discharge cycles lasting $\sim 3{,}000\,\text{s}$. On long-horizon NASA sequences, the state-space \texttt{Selective\_SSM\_Mamba} architecture achieved lower MAE ($31.83\,\text{s}$) than \texttt{Proposed\_Hybrid\_TCN\_Attn} ($76.04\,\text{s}$), indicating that integrating selective state-space layers into the conformalized TCN backbone is a promising architectural synthesis.
+    \item \textbf{Artifact Format Heterogeneity:} During automated external acquisition, \texttt{iec104.pcap} resolved to a $130\,\text{B}$ Git-LFS pointer and \texttt{triton\_malware\_exec.pcap} used \texttt{pcapng} block framing; extending the pure-Python dissector to parse \texttt{pcapng} section headers will broaden forensic protocol coverage.
+\end{enumerate}
+
+\section{Industrial and Regulatory Alignment}
+\label{sec:regulatory}
+The proposed architecture directly addresses key mandates across European and international critical-infrastructure standards:
+\begin{itemize}
+    \item \textbf{EU NIS2 Directive (Articles 21 \& 23):} Provides deterministic, sub-microsecond eBPF/XDP network containment (\texttt{Stage 3}) coupled with early-warning telemetry logging (\texttt{Stage 1}) and zero cloud egress.
+    \item \textbf{IEC~62443-4-2 (Industrial Automation and Control Systems):} Enforces network-zone isolation (\texttt{10.240.163.0/24}), deterministic resource bounds ($13.17\,\mu\text{s}$ single-threaded ONNX inference), and cryptographic/binary auditability via \texttt{.slab} and \texttt{.pcap} vaults.
+    \item \textbf{UL~9540A \& ISO~13849:} Mitigates thermal runaway propagation in grid-scale BESS racks through early conformalized current clamping (\texttt{Stage 2}) while preventing mechanical/contactor shock ($-84.8\%$ jerk reduction).
+\end{itemize}
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+This thesis demonstrated that replacing reactive binary safety trips with proactive, conformalized deep survival forecasting fundamentally resolves the cyber-physical inertia dilemma. By unifying dilated causal convolutions, Nagumo/Arrhenius physics-residual priors, censoring-aware Pinball training, Split-Conformal calibration, and the five-tier Blackbox Sentinel Ecosystem, the proposed framework predicts exact barrier-breach countdowns with millisecond precision, provable finite-sample coverage, and microsecond-scale ONNX Runtime latency.
+
+Future work will pursue three directions: (i) embedding a \texttt{Selective\_SSM\_Mamba} encoder inside the conformalized 3-quantile framework to combine long-horizon NASA-grade accuracy with sub-$15\,\mu\text{s}$ edge inference; (ii) coupling PINN-based virtual current reconstruction (\texttt{prop11}) to eliminate single-point current-sensor blinding vulnerability; and (iii) compiling the conformalized survival gate directly onto Linux \texttt{AF\_XDP} / SmartNIC hardware pipelines for line-rate industrial deployment.

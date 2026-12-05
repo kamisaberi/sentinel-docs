@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Proposition 17 Subject \#4 Component Ablation, Gaussian SNR ($40\text{--}10\,\text{dB}$), and Endoscope/Actuator-Blinding Stress Matrix.}
+\label{tab:prop17_sub4_ablation_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Experimental Configuration} & \textbf{TTB MAE ($\downarrow$)} & \textbf{C-Index ($\uparrow$)} \\ \midrule
+Ablation: \texttt{Full\_PhysicsGuided\_TCN} & $6.59\,\text{ms}$ & 0.9960 \\
+Ablation: \texttt{wo\_Universal\_RK4\_Skip} & $11.52\,\text{ms}$ & 0.9943 \\
+Ablation: \texttt{wo\_Temporal\_Window\_W1} & $21.30\,\text{ms}$ & 0.9835 \\
+Ablation: \texttt{wo\_Pairwise\_Ranking\_Loss} & $8.57\,\text{ms}$ & 0.9949 \\
+Ablation: \texttt{wo\_Censoring\_Hinge\_Loss} & $6.48\,\text{ms}$ & 0.9929 \\
+Stress: \texttt{Clean\_Nominal} & $6.59\,\text{ms}$ & 0.9960 \\
+Stress: \texttt{AWGN\_30dB\_SNR} & $7.23\,\text{ms}$ & 0.9948 \\
+Stress: \texttt{AWGN\_20dB\_SNR} & $11.85\,\text{ms}$ & 0.9892 \\
+Stress: \texttt{AWGN\_10dB\_SNR} & $39.90\,\text{ms}$ & 0.9562 \\
+Stress: \texttt{Optical\_Endoscope\_Blinded} & $22.20\,\text{ms}$ & 0.9898 \\
+Stress: \texttt{Actuator\_Current\_Blinded} & $58.50\,\text{ms}$ & 0.8323 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm, headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{remark}{Remark}[chapter]
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+
+\usepackage{listings}
+
+\lstset{
+    backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{teal!60!black}\itshape,
+    frame=single,
+    framerule=0.8pt,
+    rulecolor=\color{teal!60!black},
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{orange!70!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    xleftmargin=14pt,
+    aboveskip=10pt,
+    belowskip=10pt,
+    showstringspaces=false,
+    tabsize=4
+}
+
+\usepackage{cite}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+\newcommand{\thesistitle}{Deep Cyber-Physical Survival Analysis and Time-to-Barrier-Breach ($\text{TTB}$) Forecasting: Proactive Multi-Step Interception of Stealthy Drift Attacks}
+\newcommand{\thesisauthor}{Kamran Saberifard}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\Large\textsc{Master of Science Thesis in Cybersecurity}\par}
+    \vspace{1.5cm}
+    \rule{\linewidth}{1.2pt}\\[0.6cm]
+    {\LARGE\bfseries \thesistitle\par}
+    \vspace{0.4cm}
+    \rule{\linewidth}{1.2pt}\\[1.6cm]
+    {\large Submitted in partial fulfillment of the requirements for the degree of\\[0.2cm]
+    \textbf{Master of Science (M.Sc.) in Cybersecurity}\par}
+    \vspace{1.8cm}
+    {\Large\textbf{Author:} \thesisauthor\par}
+    \vspace{0.5cm}
+    {\large Research Lineage: Blackbox Sentinel Ecosystem / Aryorithm Technologies B.V.\\
+    Preliminary Artifact DOI: \texttt{10.5281/zenodo.23598779}\par}
+    \vfill
+    {\large December 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Declaration of Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Authorship}
+I, \textbf{\thesisauthor}, declare that this thesis titled, ``\textit{\thesistitle}'', and the work presented in it are my own. I confirm that this work was performed wholly while in candidature for a Master of Science degree in Cybersecurity, all external sources are explicitly cited, and all empirical experiments across the Blackbox Sentinel Ecosystem, the live multi-container Docker digital twin (\texttt{63\_dl\_survival\_ttb\_universal\_cps}), the Combined 51,155-Window UCI 6-Axis Robot and SKAB Valve/Rotor-Actuator dataset, and genuine OT/ICS packet captures are fully reproducible.
+\vspace{1.2cm}
+\noindent\textbf{Signed:} \thesisauthor \hfill \textbf{Date:} December 2026
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Modern cyber-physical systems (CPS)—spanning grid-scale Lithium-Ion Battery Energy Storage Systems (BESS), high-voltage substations, autonomous aerospace vehicles, and surgical robotics—rely on Control Barrier Functions (CBFs) to enforce hard physical safety invariants $h(\mathbf{x}_t) \ge 0$. However, conventional CBF and Industrial Control System (ICS) protection architectures operate as reactive binary switches (\texttt{Safe} vs.\ \texttt{Trip}). Waiting until the final millisecond before $h(\mathbf{x}_t) = 0$ to engage an emergency dry-contact trip induces severe mechanical and electrical jerk ($J = |d^3\mathbf{x}/dt^3| \approx 245.0\,\text{m/s}^3$), risking mechanical fracture, contactor arc welding, and hydraulic water-hammer shock. Conversely, predicting the remaining Time-to-Barrier-Breach ($\text{TTB}$) via naive linear extrapolation ($\text{TTB}_{\text{lin}} = h(\mathbf{x}_t)/\dot{h}_t$) fails catastrophically under stealthy, nonlinearly accelerating drift attacks ($411.00\,\text{ms}$ MAE, Harrell's C-Index $0.5347$ across five domains; $1{,}857.99\,\text{s}$ MAE, C-Index $0.4630$ on real NASA Li-ion hardware).
+
+Anchored in the five-tier, 15-component \textbf{Blackbox Sentinel Ecosystem} (\texttt{libxinfer.so}, eBPF/XDP kernel enforcement, TPM~2.0 silicon roots, and five deterministic domain cartridges), this thesis introduces a unified \textbf{Deep Cyber-Physical Survival Analysis and $\text{TTB}$ Hazard Forecasting} framework that transforms reactive binary safety gates into proactive, multi-stage graded mitigation controllers. By coupling causal temporal convolutions (TCN) and multi-head self-attention with a Nagumo/Arrhenius physics-residual skip connection and a three-quantile Pinball head ($[q_{10}, q_{50}, q_{90}]$) calibrated via Split-Conformal Prediction, the proposed architecture captures hidden acceleration precursors in auxiliary telemetry channels while providing finite-sample safety guarantees.
+
+We validate the framework across a three-tier empirical protocol: (i) a five-domain multi-cartridge baseline workbench ($12{,}000$ test frames), achieving $3.48\,\text{ms}$ MAE ($118\times$ more accurate than linear extrapolation, Wilcoxon $p = 1.425 \times 10^{-246}$) and $0.9938$ C-Index; (ii) a live multi-container Docker digital twin (\texttt{63\_dl\_survival\_ttb\_universal\_cps} on \texttt{10.240.163.0/24}, $21{,}600$ frames across six electro-thermal Li-ion BESS regimes including right-censored recoveries), achieving $6.59\,\text{ms}$ MAE ($-97.4\%$ vs.\ linear, $p = 1.953 \times 10^{-3}$), $0.9960$ C-Index, $0.0138$ Integrated Brier Score, $90.95\%$ conformal coverage, $13.17\,\mu\text{s}$ ONNX Runtime streaming latency, $100.0\%$ closed-loop pre-breach interception, $-84.8\%$ peak jerk reduction ($37.4\,\text{m/s}^3$), and $0.0\%$ false trips; and (iii) real-world hardware and wire-traffic validation on the Combined 51,155-Window UCI 6-Axis Robot and SKAB Valve/Rotor-Actuator dataset ($16{,}932$ hardware windows; $0.9918\text{--}0.9962$ C-Index vs.\ $0.4630$ linear) and $24{,}000$ genuine Modbus/TCP packets ($10{,}769\text{--}34{,}390\,\text{pps}$).
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I express my sincere gratitude to my academic supervisor for their rigorous methodological guidance, insistence on empirical depth, and continuous encouragement to bridge theoretical survival analysis with real-world industrial control resilience. I also acknowledge the engineering and research foundations of the Blackbox Sentinel Ecosystem and the open-source maintainers of the NASA Prognostics Center of Excellence (PCoE) and ICS security packet repositories.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Nomenclature and Mathematical Symbols}
+\addcontentsline{toc}{chapter}{Nomenclature and Mathematical Symbols}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\toprule
+\textbf{Symbol / Acronym} & \textbf{Definition} \\ \midrule
+$\mathbf{x}_t \in \mathbb{R}^d$ & Cyber-physical state vector at discrete control cycle $t$ ($\Delta t = 10\,\text{ms}$) \\
+$h(\mathbf{x}_t) \in \mathbb{R}$ & Control Barrier Function (CBF) safety margin ($h(\mathbf{x}_t) \ge 0$ defines safe set $\mathcal{C}$) \\
+$\text{TTB}(\mathbf{x}_t)$ & True remaining Time-to-Barrier-Breach in milliseconds (or seconds on NASA hardware) \\
+$\widehat{\text{TTB}}_\theta(\mathbf{x}_{t-W+1:t})$ & Predicted Time-to-Barrier-Breach from causal temporal window of length $W$ \\
+$\delta_i \in \{0, 1\}$ & Right-censoring event indicator ($1 =$ barrier breach observed; $0 =$ right-censored safe recovery) \\
+$q_{10}, q_{50}, q_{90}$ & Predicted $10\text{th}$, $50\text{th}$ (median), and $90\text{th}$ conditional quantiles of $\text{TTB}$ \\
+$\hat{q}_{\text{conf}}$ & Split-Conformal calibration margin guaranteeing $1-\alpha = 90\%$ finite-sample coverage \\
+$T_{10}^{\text{conf}}$ & Conformalized lower safety bound, $\max(0, \hat{q}_{10} - \hat{q}_{\text{conf}})$ \\
+$J = |d^3\mathbf{x}/dt^3|$ & Mechanical or electro-mechanical jerk ($\text{m/s}^3$) induced during emergency actuation \\
+C-Index & Censoring-aware Harrell's Concordance Index \\
+IBS & Integrated Brier Score evaluated across horizons $\tau \in \{50, 100, 150, 200, 250\}\,\text{ms}$ \\
+BESS / BMS & Battery Energy Storage System / Battery Management System \\
+eBPF / XDP & Extended Berkeley Packet Filter / eXpress Data Path ($\text{< 0.84}\,\mu\text{s}$ kernel drop) \\
+TPM 2.0 & Trusted Platform Module 2.0 (hardware PCRs 0, 2, 10 anchoring zero cloud egress) \\
+\bottomrule
+\end{tabular}
+}
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_background_literature}
+\input{chapters/ch03_sentinel_ecosystem}
+\input{chapters/ch03b_cartridges_and_twins}
+\input{chapters/ch04_methodology}
+\input{chapters/ch05_implementation_digital_twin}
+\input{chapters/ch06_empirical_evaluation}
+\input{chapters/ch07_discussion_conclusion}
+\input{chapters/ch08_industrial_deployment_and_safety_case}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+\input{chapters/appendix}
+\input{chapters/appendix_code_and_schematics}
+\input{chapters/appendix_bess_physics_and_twins}
+\input{chapters/appendix_visual_diagrams_and_pipeline}
+
+\end{document}
