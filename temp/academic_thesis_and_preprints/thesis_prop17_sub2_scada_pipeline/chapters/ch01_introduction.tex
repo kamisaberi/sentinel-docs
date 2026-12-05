@@ -1,0 +1,102 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Background and Motivation: The Cyber-Physical Inertia Dilemma}
+Critical infrastructure has undergone a profound structural transformation over the past two decades. Grid-scale Lithium-Ion Battery Energy Storage Systems (BESS), high-voltage IEC~61850 substations, autonomous unmanned aerial swarms, and collaborative surgical robots are no longer isolated mechanical or electromechanical assemblies; they are tightly coupled \emph{cyber-physical systems} (CPS) in which networked programmable logic controllers (PLCs), Battery Management Systems (BMS), and industrial protocols (Modbus/TCP, IEC~60870-5-104, and PROFINET) govern high-energy physical plants in closed loop. While this digital convergence enables millisecond-level frequency regulation and predictive dispatch, it simultaneously exposes physical actuators to remote cyber-adversaries capable of manipulating setpoints, spoofing telemetry, or blinding safety sensors \cite{falliere2011w32stuxnet,saberifard2026sentinel}.
+
+Unlike enterprise information technology (IT) networks—where an intrusion manifests as data exfiltration or service unavailability—a cyber-attack against a physical plant interacts directly with mass, thermal capacitance, electrochemical enthalpy, and hydraulic momentum. Once a lithium-ion battery rack crosses its Solid Electrolyte Interphase (SEI) decomposition threshold ($T_{\text{core}} \ge 65\text{--}80\,^\circ\text{C}$), exothermic Arrhenius self-heating accelerates exponentially, leading to gas venting, thermal runaway, and catastrophic fire \cite{feng2018thermal}. Similarly, in a high-pressure penstock valve or a 400-ton mining haul truck, kinetic energy cannot be dissipated instantaneously without severe structural consequences.
+
+To guarantee physical safety, modern control theory employs \emph{Control Barrier Functions} (CBFs) \cite{ames2017cbf}, grounded in Nagumo's invariance theorem \cite{nagumo1942uber}. A CBF defines a continuously differentiable scalar safety margin $h(\mathbf{x}_t)$ such that the safe operating region is the superlevel set $\mathcal{C} = \{\mathbf{x} \in \mathbb{R}^d : h(\mathbf{x}) \ge 0\}$. Yet, in nearly all industrial deployments, CBF interlocks and Safety Instrumented Systems (SIS) are implemented as \textbf{reactive binary gates}: they output \texttt{Safe = 1} for all $h(\mathbf{x}_t) > 0$ and instantaneously command \texttt{Trip = 0} only at the final millisecond when $h(\mathbf{x}_t) \to 0$.
+
+\section{The Core Problem: Mechanical Jerk and Stealthy Accelerating Drift}
+Waiting until the boundary $h(\mathbf{x}_t) = 0$ to engage an emergency hardware trip creates two severe operational pathologies:
+
+\begin{enumerate}
+    \item \textbf{Catastrophic Mechanical and Electro-Mechanical Jerk:} Slamming an emergency brake, closing a high-pressure valve, or opening a multi-megawatt DC contactor within a single $10\,\text{ms}$ control cycle induces extreme \emph{jerk}, defined as the third time-derivative of position or state:
+    \begin{equation}
+        J(t) = \left\| \frac{d^3 \mathbf{x}(t)}{dt^3} \right\|_2.
+    \end{equation}
+    In our baseline multi-domain experiments, abrupt single-cycle trips generate peak jerk on the order of $J_{\text{abrupt}} = 245.0\,\text{m/s}^3$, causing gear-tooth shear in surgical robotics, water-hammer pipe fatigue in water utilities, and DC arc-flash contactor welding in grid-scale BESS installations.
+    \item \textbf{Failure of Naive Linear Extrapolation Under Accelerating Drift:} A natural remedy is to estimate the remaining \emph{Time-to-Barrier-Breach} ($\text{TTB}$) and begin smooth deceleration earlier. However, the standard engineering heuristic—\emph{naive linear extrapolation}:
+    \begin{equation}
+        \text{TTB}_{\text{lin}}(\mathbf{x}_t) = \frac{h(\mathbf{x}_t)}{\max(\epsilon, -\dot{h}(\mathbf{x}_t))}
+    \end{equation}
+    assumes constant drift velocity. Stealthy adversaries and physical failure modes—such as Stuxnet-style quadratic ramp-to-breach trajectories $r(t) = r_0 + v_0 t + \frac{1}{2}a_{\text{hidden}}t^2$ or Arrhenius exothermic self-heating $\dot{T} \propto A \exp(-E_a / R T)$—exhibit \emph{hidden nonlinear acceleration}. Because instantaneous position $r(t)$ and lagged surface sensors (such as FLIR thermal cameras) initially exhibit small $\dot{h}(\mathbf{x}_t)$, linear extrapolation dramatically overestimates remaining safe time, failing to warn before catastrophe ($411.00\,\text{ms}$ MAE across five domains; $1{,}857.99\,\text{s}$ MAE on real NASA 18650 discharge cycles).
+\end{enumerate}
+
+\section{Mathematical Formulation of Jerk-Energy Dissipation}
+\label{sec:jerk_energy}
+To formalize why early look-ahead reduces structural shock, consider a first-order deceleration of an actuator or current-ramp state from initial velocity $v_{\text{max}}$ to rest over a mitigation horizon $T_{\text{mit}} > 0$. Under a reactive binary trip ($T_{\text{mit}} = \Delta t = 10\,\text{ms}$), the discrete acceleration step is $\Delta a \propto v_{\text{max}} / \Delta t$ and the resulting peak jerk scales inversely with $\Delta t^2$:
+\begin{equation}
+    J_{\text{peak}}(T_{\text{mit}}) \propto \frac{v_{\text{max}}}{T_{\text{mit}}^2} \quad \Longrightarrow \quad \frac{J_{\text{graded}}}{J_{\text{abrupt}}} \approx \left(\frac{\Delta t}{T_{\text{mit}}}\right)^2.
+    \label{eq:jerk_scaling}
+\end{equation}
+Extending the mitigation horizon from a single $10\,\text{ms}$ cycle to a $120\,\text{ms}$ smooth exponential clamping window (\texttt{Stage 2}) theoretically attenuates peak mechanical jerk by an order of magnitude—a scaling law directly corroborated by our empirical $-84.1\%$ to $-84.8\%$ jerk reduction across both Tier~1 and Tier~2 evaluations.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    box/.style={rectangle, draw=teal!70!black, fill=teal!6, rounded corners=3pt, minimum width=3.3cm, minimum height=1.0cm, align=center, font=\small},
+    warn/.style={rectangle, draw=orange!80!black, fill=orange!10, rounded corners=3pt, minimum width=3.3cm, minimum height=0.9cm, align=center, font=\small},
+    crit/.style={rectangle, draw=red!75!black, fill=red!8, rounded corners=3pt, minimum width=3.3cm, minimum height=0.9cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick}
+]
+    \node[box] (sens) {24-Ch Causal Window\\$\mathbf{X}_{t-W+1:t}$ (Telemetry + Precursors)};
+    \node[box, right=1.3cm of sens] (tcn) {Physics-Guided TCN\\+ Conformal Quantiles\\$[q_{10}^{\text{conf}}, q_{50}, q_{90}^{\text{conf}}]$};
+    \node[warn, below=1.1cm of tcn] (s1) {\textbf{Stage 1} ($T_{50} < 250\,\text{ms}$)\\SOC Alert \& HoneyNet Mirror};
+    \node[warn, left=1.0cm of s1] (s2) {\textbf{Stage 2} ($T_{10}^{\text{conf}} < 120\,\text{ms}$)\\Smooth Exponential Clamping};
+    \node[crit, right=1.0cm of s1] (s3) {\textbf{Stage 3} ($T_{10}^{\text{conf}} \le 15\,\text{ms}$)\\Hard $<0.84\,\mu\text{s}$ XDP Drop};
+
+    \draw[arr] (sens) -- (tcn);
+    \draw[arr] (tcn) -- (s1);
+    \draw[arr] (tcn.south west) -- (s2.north);
+    \draw[arr] (tcn.south east) -- (s3.north);
+\end{tikzpicture}
+\caption{Conceptual transition from reactive binary barrier trips to proactive conformalized 3-stage $\text{TTB}$-graded mitigation.}
+\label{fig:ch1_concept}
+\end{figure}
+
+\section{Threat Model and Adversarial Kill-Chain Taxonomy}
+We consider a resource-capable cyber-physical adversary aligned with the MITRE ATT\&CK for ICS framework, possessing network reachability to the OT control bus and partial knowledge of static threshold alarms. \Cref{tab:threat_killchain} maps each adversarial vector to its physical manifestation and corresponding Sentinel defense layer.
+
+\begin{table}[htbp]
+\centering
+\caption{MITRE ATT\&CK for ICS threat vectors, physical manifestations, and Proposition~17 countermeasures.}
+\label{tab:threat_killchain}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llp{5.0cm}p{5.0cm}@{}}
+\toprule
+\textbf{MITRE ICS ID} & \textbf{Attack Vector} & \textbf{Physical Plant Manifestation} & \textbf{Sentinel + Prop~17 Defense} \\ \midrule
+T0836 / T0855 & Stealthy Quadratic / Arrhenius Creep & Gradual current/setpoint ramp below static rate-of-change thresholds & Causal $W=12$ TCN captures $\Delta^2 T$ \& Joule precursors \\
+T0879 & Cooling-Loop Sabotage & Chiller throttling ($\eta_{\text{cool}} \downarrow$) while FLIR surface temp lags core & Impedance $R_{\text{int}}$ + venting pressure fusion ($4.25\,\text{ms}$ MAE) \\
+T0830 / T0856 & Sensor Blinding / Spoofing & Zeroing or freezing FLIR surface channels ($1, 10, 13$) & Multi-channel resilience ($14.62\,\text{ms}$ MAE, $0.9625$ C-Index) \\
+T0831 & Manipulation of Control & Rogue Modbus/TCP \texttt{0x06}/\texttt{0x10} or IEC-104 trip commands & Stage~3 $<0.84\,\mu\text{s}$ \texttt{XDP\_DROP} + dry-contact latch \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Crucially, we assume that auxiliary physical precursors (e.g., internal cell impedance $R_{\text{int}}$, gas-venting pressure $P_{\text{vent}}$, pack current $I_{\text{pack}}$, or motor torque) remain observable at the kernel/bus boundary prior to physical barrier breach, and that the host edge node enforces sub-microsecond eBPF/XDP packet filtering \cite{saberifard2026sentinel}.
+
+\section{Research Questions}
+To systematically address the limitations of reactive binary safety gates and linear extrapolation, this thesis investigates four core research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Nonlinear Hazard \& Acceleration Capture):} Can a physics-guided deep survival architecture ingesting causal multi-channel telemetry windows accurately forecast $\text{TTB}(\mathbf{x}_t)$ under hidden quadratic and Arrhenius acceleration where naive linear extrapolation fails?
+    \item \textbf{RQ2 (Right-Censoring \& Finite-Sample Uncertainty):} How can censoring-aware survival loss functions and Split-Conformal Quantile Regression (CQR) be combined to maintain high concordance (Harrell's C-Index) while guaranteeing empirical safety coverage ($1-\alpha = 90\%$) without triggering false trips on safe recovery episodes?
+    \item \textbf{RQ3 (Proactive Multi-Stage Jerk Mitigation):} Does replacing binary last-millisecond trips with a conformalized 3-stage $\text{TTB}$-graded mitigation controller (\cref{fig:ch1_concept}) eliminate thermal/physical barrier breaches while substantially reducing peak actuator jerk?
+    \item \textbf{RQ4 (Real-World Hardware \& Wire-Traffic Generalization):} Do the survival forecasting accuracy, concordance, and microsecond-scale inference latency observed in live multi-container digital twins generalize to genuine hardware degradation data (NASA Ames PCoE Li-ion cells) and authentic OT/ICS packet captures (\texttt{modbus.pcap}, \texttt{ModbusTCP.pcap})?
+\end{itemize}
+
+\section{Summary of Contributions}
+This thesis makes five principal contributions to cyber-physical security and deep survival analysis:
+\begin{enumerate}
+    \item \textbf{Physics-Guided Deep Survival \& Conformal Architecture:} We formulate \texttt{PhysicsGuidedTCNQuantile} and its attention-augmented extension \texttt{ProposedPhysicsTransformerTCN}, fusing dilated causal 1D convolutions with a Nagumo/Arrhenius physics-residual skip and a monotonic three-quantile Pinball head calibrated via Split-Conformal Prediction \cite{romano2019conformalized}.
+    \item \textbf{Censoring-Aware Multi-Objective Training:} We introduce a composite loss combining uncensored Smooth-L1 regression, a right-censored survival hinge penalty, pairwise concordance ranking, and Pinball quantile calibration, enabling safe discrimination between true runaway trajectories and right-censored recoveries.
+    \item \textbf{3-Stage $\text{TTB}$-Graded CBF Mitigation State Machine:} We design and simulate a closed-loop controller driven by the conformalized lower bound $T_{10}^{\text{conf}}$, achieving $100.0\%$ pre-breach interception, $-84.8\%$ peak jerk reduction ($37.4\,\text{m/s}^3$ vs.\ $245.0\,\text{m/s}^3$), and $0.0\%$ false trips on safe recoveries.
+    \item \textbf{Ecosystem Integration \& Live Digital Twin (\texttt{Scenario 61}):} Without modifying the 15 base Blackbox Sentinel repositories, we provision and verify \texttt{61\_dl\_survival\_ttb\_pipeline} on isolated subnet \texttt{10.240.161.0/24} loaded with \texttt{ics-guard}, exporting binary \texttt{.slab}, \texttt{.pcap}, and ONNX (\texttt{opset 18}) artifacts ($13.47\,\mu\text{s}$ streaming latency).
+    \item \textbf{Three-Tier Empirical \& Real-Data Validation:} We validate across (a) 5-domain baseline benchmarks ($12{,}000$ frames, $3.48\,\text{ms}$ MAE, $0.9938$ C-Index), (b) the 6-regime live BESS digital twin ($21{,}600$ frames, $3.88\,\text{ms}$ MAE, $0.9979$ C-Index, $0.0164$ IBS), and (c) real NASA 18650 hardware ($16{,}932$ windows, $0.9918\text{--}0.9962$ C-Index) plus $24{,}000$ genuine Modbus/TCP packets ($10{,}769\text{--}34{,}390\,\text{pps}$).
+\end{enumerate}
+
+\section{Thesis Organization}
+The remainder of this monograph is structured as follows. \textbf{\Cref{ch:background}} establishes the mathematical foundations of Control Barrier Functions, coupled electro-thermal Li-ion ODEs, survival analysis, and conformal prediction, alongside a PRISMA~2020 systematic literature review. \textbf{\Cref{ch:ecosystem}} presents a comprehensive architectural exposition of the five-tier, $15$-component Blackbox Sentinel Ecosystem. \textbf{\Cref{ch:methodology}} details our DSRM/CRISP-ML(Q) methodology, 24-channel causal feature engineering, deep survival architectures, and 3-stage graded CBF algorithms. \textbf{\Cref{ch:implementation}} documents the live Docker digital twin (\texttt{Scenario 61}), binary \texttt{.slab}/\texttt{.pcap} pipelines, and real-dataset ingestion. \textbf{\Cref{ch:evaluation}} presents the complete three-tier empirical evaluation, component ablations, SNR/sensor-blinding stress tests, and closed-loop mitigation results. Finally, \textbf{\Cref{ch:conclusion}} discusses threats to validity, regulatory compliance (NIS2, IEC~62443, UL~9540A), and future research directions.

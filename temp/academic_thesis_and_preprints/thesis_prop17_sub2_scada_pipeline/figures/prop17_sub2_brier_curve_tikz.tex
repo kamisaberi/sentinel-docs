@@ -1,0 +1,17 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\textwidth, height=5.4cm, xlabel={Forecast Horizon $\tau$ (ms)}, ylabel={Time-Dependent Brier Score ($\downarrow$)},
+    xmin=50, xmax=250, ymin=0, ymax=0.35, legend pos=north east, ymajorgrids=true, grid style=dashed
+]
+\addplot[color=red, mark=square*] coordinates { (50,0.0165) (100,0.0164) (150,0.0311) (200,0.0597) (250,0.0989) };
+\addplot[color=orange, mark=triangle*] coordinates { (50,0.0183) (100,0.0153) (150,0.0155) (200,0.0161) (250,0.0167) };
+\addplot[color=blue, mark=diamond*] coordinates { (50,0.0191) (100,0.0161) (150,0.0157) (200,0.0157) (250,0.0157) };
+\addplot[color=teal!85!black, thick, mark=*] coordinates { (50,0.0188) (100,0.0159) (150,0.0157) (200,0.0159) (250,0.0159) };
+\legend{Naive Linear, DeepSurv MLP, Causal GRU, \textbf{Proposed RK4-TCN}}
+\end{axis}
+\end{tikzpicture}
+\caption{Multi-Horizon Brier Score ($\tau \in [50, 250]\,\text{ms}$) across 120 Pipeline Survival Episodes.}
+\label{fig:prop17_sub2_brier_curve}
+\end{figure}

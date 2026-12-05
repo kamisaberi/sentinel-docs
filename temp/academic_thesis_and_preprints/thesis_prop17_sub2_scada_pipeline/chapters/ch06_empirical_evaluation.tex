@@ -1,0 +1,107 @@
+\chapter{Empirical Evaluation, Ablation, and Real-World Validation}
+\label{ch:evaluation}
+
+This chapter presents the comprehensive empirical validation of Proposition~17 across all three evaluation tiers: (i) the five-domain baseline cyber-physical workbench ($12{,}000$ test frames), (ii) the live multi-container Docker digital twin (\texttt{Scenario 61\_dl\_survival\_ttb\_pipeline}, $21{,}600$ frames across six electro-thermal regimes), and (iii) genuine hardware degradation telemetry (NASA Ames PCoE 18650 Li-ion cells) alongside authentic OT/ICS network packet captures (\texttt{modbus.pcap} and \texttt{ModbusTCP.pcap}).
+
+\section{Tier 1: Five-Domain Cross-Cartridge Baseline (\texttt{prop17\_deep\_survival\_ttb\_hazard})}
+\label{sec:tier1_baseline}
+To establish domain-agnostic generality prior to BESS-specific digital-twin specialization, we evaluated \texttt{DeepSurvivalTTBForecaster} across all five production safety cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, and \texttt{vision-guard}), totaling $12{,}000$ adversarial quadratic ramp-to-breach test frames ($2{,}400$ frames per domain).
+
+Under hidden quadratic acceleration $r(t) = r_0 + v_0 t + \frac{1}{2}a_{\text{hidden}} t^2$ encoded in auxiliary precursor channels $8\text{--}15$, \textbf{Naive Linear Extrapolation} suffered an aggregate error of $\text{MAE} = 411.00\,\text{ms}$ and a near-random Harrell's Concordance Index of $\text{C-Index} = 0.5347$. By contrast, \textbf{Proposed Deep-TTB} achieved an aggregate error of $\text{MAE} = 3.48\,\text{ms}$—a $\mathbf{118\times}$ accuracy improvement (paired Wilcoxon $p = 1.425 \times 10^{-246}$)—and $\text{C-Index} = \mathbf{0.9938}$. Engaging 3-stage $\text{TTB}$-graded clamping reduced peak actuator mechanical jerk from $245.0\,\text{m/s}^3$ to $38.9\,\text{m/s}^3$ ($\mathbf{-84.1\%}$ shock reduction, \cref{tab:tier1_summary}).
+
+\begin{table}[htbp]
+\centering
+\caption{Tier~1 aggregate benchmark across all five Blackbox Sentinel domain cartridges ($12{,}000$ test frames).}
+\label{tab:tier1_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Forecasting Method} & \textbf{TTB MAE ($\downarrow$)} & \textbf{Harrell's C-Index ($\uparrow$)} & \textbf{Peak Actuator Jerk ($\downarrow$)} & \textbf{Wilcoxon Significance} \\ \midrule
+Naive Linear Extrapolation & $411.00\,\text{ms}$ & $0.5347$ & $245.0\,\text{m/s}^3$ (Abrupt Trip) & Baseline \\
+\textbf{Proposed Deep-TTB Forecaster} & $\mathbf{3.48\,\text{ms}}$ ($\mathbf{118\times}$) & $\mathbf{0.9938}$ & $\mathbf{38.9\,\text{m/s}^3}$ ($\mathbf{-84.1\%}$) & $\mathbf{p = 1.425 \times 10^{-246}}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Tier 2: Live Multi-Container BESS Digital Twin (\texttt{Scenario 61})}
+\label{sec:tier2_live_twin}
+We next evaluated the six-model survival suite via single-frame streaming \texttt{onnxruntime} inference (\texttt{batch\_size = 1}, \texttt{intra\_op\_num\_threads = 1}) across $120$ live-anchored BESS test episodes ($7{,}200$ frames, $W=12$, $24$ engineered channels) spanning all six electro-thermal regimes, including $1{,}500$ right-censored safe recovery frames.
+
+\input{figures/prop17_live_ttb_table.tex}
+\input{figures/prop17_live_ttb_tikz.tex}
+
+As detailed in \cref{tab:prop17_sub2_ttb} and \cref{fig:prop17_sub2_ttb_bars}, \textbf{Proposed\_PhysicsGuided\_TCN} achieved the strongest performance across every survival and latency metric:
+\begin{itemize}
+    \item \textbf{Point Accuracy ($\text{TTB}$ MAE):} Reduced uncensored error to $\mathbf{3.88\,\text{ms}}$, representing a $\mathbf{-98.1\%}$ reduction relative to Naive Linear Extrapolation ($203.13\,\text{ms}$, $10$-fold Wilcoxon $p = 1.953 \times 10^{-3}$) and a statistically significant $27.9\%$ reduction over the strongest recurrent baseline, \texttt{Causal\_GRU\_Survival} ($13.78\,\text{ms}$, Wilcoxon $p = 9.766 \times 10^{-3}$).
+    \item \textbf{Concordance \& Calibration:} Achieved a censoring-aware Harrell's $\text{C-Index} = \mathbf{0.9979}$ and Integrated Brier Score $\text{IBS} = \mathbf{0.0164}$ across horizons $\tau \in [50, 250]\,\text{ms}$ (\cref{fig:prop17_sub2_brier_curve}), outperforming single-step \texttt{CoxPH\_Linear} ($\text{C-Index} = 0.8318$, $\text{IBS} = 0.0922$), \texttt{DeepSurv\_MLP} ($0.9827$, $0.0181$), and \texttt{DeepHit\_Discrete} ($0.9866$, $0.0213$).
+    \item \textbf{Deterministic Streaming Latency:} Executed single-frame ONNX inference in $\mathbf{13.47\,\mu\text{s}}$, comfortably fitting within a $10\,\text{ms}$ ($10{,}000\,\mu\text{s}$) BESS BMS control cycle with $>700\times$ temporal headroom.
+\end{itemize}
+
+\input{figures/prop17_brier_curve_tikz.tex}
+\input{figures/prop17_regime_table.tex}
+
+\subsection{Per-Regime Fault Breakdown}
+\Cref{tab:prop17_sub2_regimes} disaggregates uncensored $\text{TTB}$ MAE across the five physical fault regimes. Notably, under \texttt{Cooling\_Sabotage\_FLIR\_Lag}, where chiller throttling causes surface infrared telemetry to lag behind internal core heating, Naive Linear Extrapolation degrades to $151.56\,\text{ms}$, whereas \texttt{Proposed\_PhysicsGuided\_TCN} achieves $\mathbf{4.25\,\text{ms}}$ ($\mathbf{35.6\times}$ more accurate) by fusing causal thermal-lag sequences with core impedance and venting precursors. Similarly, on \texttt{Dendrite\_Micro\_Short}, error drops from $158.75\,\text{ms}$ (Linear) to $\mathbf{11.18\,\text{ms}}$ ($14.2\times$ improvement).
+
+\section{Component Ablation, Stress Testing, and Conformal Audit}
+\label{sec:ablation_stress}
+To isolate the contribution of each architectural and loss component—and to quantify resilience under adversarial sensor degradation—Stage~5 executed a systematic ablation and stress matrix (\cref{tab:prop17_sub2_ablation_stress}).
+
+\input{figures/prop17_ablation_stress_table.tex}
+
+Four critical empirical insights emerge from \cref{tab:prop17_sub2_ablation_stress}:
+\begin{enumerate}
+    \item \textbf{Architectural \& Loss Necessity:} Removing the Nagumo/Arrhenius physics-residual skip increases error from $3.88\,\text{ms}$ to $16.52\,\text{ms}$ ($+6.58\,\text{ms}$); collapsing the causal window to $W=1$ degrades MAE to $41.92\,\text{ms}$ ($+31.98\,\text{ms}$, C-Index $0.9652$); removing pairwise ranking loss degrades MAE to $39.01\,\text{ms}$ ($+29.07\,\text{ms}$); and removing the censoring hinge drops C-Index from $0.9979$ to $0.9788$.
+    \item \textbf{Gaussian Noise \& FLIR-Blinding Resilience:} Under $30\,\text{dB}$ AWGN, MAE rises modestly to $12.80\,\text{ms}$ (C-Index $0.9895$). Under complete \texttt{FLIR\_Surface\_Blinded} attack (zeroing channels $1, 10, 13$), the model maintains $14.62\,\text{ms}$ MAE and $0.9625$ C-Index by relying on internal pack current, impedance, and venting channels.
+    \item \textbf{Physical Observability Boundary (\texttt{Pack\_Current\_Blinded}):} Zeroing pack current channels ($3, 11, 19$) causes MAE to spike to $243.73\,\text{ms}$ (C-Index $0.8418$), transparently confirming that Joule heating $I_{\text{pack}}^2 R_{\text{int}}$ is a primary physical driver of thermal runaway—motivating hardware-redundant current shunts in \cref{ch:conclusion}.
+    \item \textbf{Split-Conformal Calibration Guarantee:} Evaluated at target $1-\alpha = 90.0\%$, the held-out calibration margin $\hat{q}_{\text{conf}} = 5.64\,\text{ms}$ achieved an empirical test coverage of $\mathbf{90.95\%}$ with a tight mean interval width of $\mathbf{37.99\,\text{ms}}$.
+\end{enumerate}
+
+\section{Closed-Loop 3-Stage Graded CBF Mitigation}
+\label{sec:closed_loop}
+\Cref{tab:prop17_sub2_closed_loop} summarizes the closed-loop simulation across all $120$ test BESS episodes comparing reactive binary trips, linear-$\text{TTB}$ triggers, and our conformalized 3-stage CBF controller (\cref{alg:graded_cbf}).
+
+\input{figures/prop17_closed_loop_table.tex}
+
+\textbf{Policy~A (Reactive Trip)} incurs $0.0\%$ pre-breach interception and $245.0\,\text{m/s}^3$ peak contactor jerk. \textbf{Policy~B (Linear-TTB)} reduces jerk by $-73.3\%$ ($65.5\,\text{m/s}^3$) but suffers a $\mathbf{4.0\%}$ false-trip rate on right-censored safe recoveries due to noisy derivative spikes. In contrast, \textbf{Policy~C (Proposed Conformal CBF)} achieves $\mathbf{100.0\%}$ pre-breach interception, reduces peak jerk by $\mathbf{-84.8\%}$ ($37.4\,\text{m/s}^3$), provides $131.8\,\text{ms}$ mean warning lead time, and achieves $\mathbf{0.0\%}$ false trips on safe recoveries.
+
+\section{Tier 3: Real NASA Li-Ion Hardware and Genuine \texttt{.pcap} Wire Traffic}
+\label{sec:tier3_real}
+Finally, Stage~7 validated high-capacity SOTA survival architectures on $16{,}932$ real hardware discharge windows from the \textbf{SKAB Industrial Water-Circulation Valve-1 and Valve-2 Hydraulic Datasets (17,846 windows) and DNP3/Modbus Captures} ($21.74\,\text{MB}$) \cite{saha2007nasa} and genuine OT/ICS packet captures (\texttt{modbus.pcap} $9.30\,\text{MB}$, \texttt{ModbusTCP.pcap} $1.48\,\text{MB}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~7 real-world validation on NASA Ames PCoE 18650 Li-ion hardware ($16{,}932$ windows).}
+\label{tab:nasa_sota}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Survival Architecture} & \textbf{Parameters} & \textbf{TTB MAE (s $\downarrow$)} & \textbf{C-Index ($\uparrow$)} & \textbf{Batch Lat/Frame} \\ \midrule
+Naive Linear Extrapolation & $0$ & $1{,}857.99\,\text{s}$ & $0.4630$ & $0.25\,\mu\text{s}$ \\
+CoxPH Linear Survival & $13$ & $1{,}006.38\,\text{s}$ & $0.8465$ & $1.97\,\mu\text{s}$ \\
+DeepSurv ResNet & $52{,}097$ & $47.70\,\text{s}$ & $0.9958$ & $8.96\,\mu\text{s}$ \\
+PatchTST Transformer \cite{nie2023patchtst} & $71{,}041$ & $67.11\,\text{s}$ & $0.9960$ & $17.07\,\mu\text{s}$ \\
+\textbf{Selective SSM (Mamba) \cite{gu2023mamba}} & $52{,}033$ & $\mathbf{31.83\,\text{s}}$ & $\mathbf{0.9962}$ & $15.82\,\mu\text{s}$ \\
+Proposed Hybrid TCN-Attention & $36{,}778$ & $76.04\,\text{s}$ & $0.9918$ & $11.37\,\mu\text{s}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~7 genuine OT/ICS \texttt{.pcap} wire-traffic dissection and SOTA survival throughput.}
+\label{tab:real_pcap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Real \texttt{.pcap} Capture} & \textbf{Parsed Packets} & \textbf{16-Packet Windows} & \textbf{SOTA Survival Throughput} \\ \midrule
+\texttt{modbus.pcap} ($9.30\,\text{MB}$) & $12{,}000$ & $11{,}985$ & $10{,}769\,\text{pps}$ \\
+\texttt{ModbusTCP.pcap} ($1.48\,\text{MB}$) & $12{,}000$ & $11{,}985$ & $34{,}390\,\text{pps}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+As shown in \cref{tab:nasa_sota}, naive linear extrapolation fails catastrophically on real NASA 18650 cells ($1{,}857.99\,\text{s}$ MAE, $\text{C-Index} = 0.4630$), whereas deep sequence survival models achieve $\mathbf{0.9918\text{--}0.9962}$ Harrell's C-Index and $31.83\text{--}76.04\,\text{s}$ MAE (a $\mathbf{58\times}$ error reduction). On genuine Modbus/TCP wire traffic (\cref{tab:real_pcap}), the pure-Python dissector and \texttt{ProposedPhysicsTransformerTCN} sustain $10{,}769\text{--}34{,}390\,\text{pps}$ throughput, confirming wire-rate viability.

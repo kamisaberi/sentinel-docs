@@ -1,0 +1,61 @@
+\chapter{Deterministic Domain Safety Cartridges and Cyber-Range Orchestration}
+\label{ch:cartridges_twins}
+
+While \cref{ch:ecosystem} introduced the five-tier architecture of the Blackbox Sentinel Ecosystem, deploying proactive survival forecasting in safety-critical infrastructure requires understanding the exact internal mechanics of each Tier~3 domain safety cartridge and Tier~4/5 cyber-range engine. This chapter provides a component-by-component engineering specification of all five deterministic C++20 cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, and \texttt{vision-guard}), followed by the operational protocols of \texttt{sentinel-matrix}, \texttt{sentinel-lab}, \texttt{sentinel-nexus}, \texttt{sentinel-stack}, and \texttt{sentinel-docs}.
+
+\section{Design Principles of Tier~3 Zero-Allocation Cartridges}
+\label{sec:cartridge_design}
+Every Tier~3 cartridge is compiled as a standalone, position-independent C++20 binary and shared library adhering to four strict real-time constraints:
+\begin{enumerate}
+    \item \textbf{Zero Heap Allocation on the Hot Path:} Dynamic memory operators (\texttt{malloc}, \texttt{calloc}, \texttt{new}, \texttt{std::vector::push\_back}) are forbidden inside the packet/telemetry evaluation loop. All state vectors $\mathbf{x}_t \in \mathbb{R}^{16}$, ring buffers, and CBF Jacobian matrices reside in cache-line-aligned (\texttt{alignas(64)}) stack or static arena structs.
+    \item \textbf{Deterministic Worst-Case Execution Time (WCET):} Loops are statically bounded at compile time ($N_{\text{ch}} \le 16$, $W \le 12$), enabling verified nanosecond-scale execution budgets ($11.90\text{--}26.73\,\text{ns}$) with zero garbage-collection pauses.
+    \item \textbf{Protocol-Native Frame Parsing:} Rather than relying on heavyweight user-space regex or JSON parsers, each cartridge inspects raw big-endian/little-endian wire structs directly from \texttt{AF\_XDP} \texttt{UMEM} frames.
+    \item \textbf{Fail-Safe Hardware Interlock Binding:} Every cartridge exposes a standardized CLI and C-ABI verification hook (e.g., \texttt{aryo-ics verify-cbf}) that returns \texttt{0} only when the Nagumo barrier evaluator, dry-contact latch driver, and TPM~2.0 PCR~10 digest pass self-test.
+\end{enumerate}
+
+\section{\texttt{ics-guard}: Industrial SCADA, Substation, Water, and BESS Protection}
+\label{sec:ics_guard_deep}
+\texttt{ics-guard} is the flagship industrial safety cartridge of the Blackbox Sentinel Ecosystem, achieving a verified mean CBF evaluation latency of $\mathbf{12.05\text{--}12.37\,\text{ns}}$ with $0\,\text{B}$ heap allocation. It protects four critical industrial sub-sectors:
+\begin{itemize}
+    \item \textbf{High-Voltage Substations (\texttt{Scenario 01, 51, 58}):} Parses IEC~60870-5-104 Application Service Data Units (ASDUs, TCP port \texttt{2404}) and IEC~61850 GOOSE frames, enforcing busbar voltage limits ($220.4\,\text{kV} \pm 10\%$), grid frequency stability ($50.0\,\text{Hz} \pm 0.5\,\text{Hz}$), and differential phase current bounds.
+    \item \textbf{Wide-Area Synchrophasor Grids (\texttt{Scenario 02, 53}):} Monitors IEEE~C37.118 PMU phase angles across multi-bus topologies, coupling with spatio-temporal Graph Neural Networks (\texttt{prop06}) to intercept cascading relay trips ($1.0000$ $F_1$ vs.\ $0.5395$ for Node-MLP).
+    \item \textbf{Drinking Water Chemical Dosing (\texttt{Scenario 05, 52, 57}):} Enforces Nagumo chemical-concentration barriers ($6.5 \le \text{pH} \le 8.5$, residual $\text{Cl}_2 \le 4.0\,\text{ppm}$) against Oldsmar-style caustic soda ($\text{NaOH}$) setpoint poisoning, integrating continual Tabular MAE drift adaptation (\texttt{prop02}, $0.9832$ Mean $F_1$) and $68.4\,\text{ns}$ isometric residual XAI (\texttt{prop04}, $97.67\%$ Top-1 localization).
+    \item \textbf{Grid-Scale Lithium-Ion BESS (\texttt{Scenario 03, 59}):} Monitors Modbus/TCP BMS holding registers (function codes \texttt{0x03}, \texttt{0x06}, \texttt{0x10} on port \texttt{502}), cell impedance ($R_{\text{int}}$ in $\text{m}\Omega$), and core thermal margins ($h(\mathbf{x}_t) = 65.0 - T_{\text{core}}(t) \ge 0$). Coupled with Proposition~17's \texttt{PhysicsGuidedTCNQuantile}, \texttt{ics-guard} executes Stage~2 smooth current clamping at $T_{10}^{\text{conf}} \le 120\,\text{ms}$ and Stage~3 \texttt{XDP\_DROP} at $T_{10}^{\text{conf}} \le 15\,\text{ms}$, eliminating thermal runaway breaches while cutting peak contactor jerk by $-84.8\%$.
+\end{itemize}
+
+\section{\texttt{ccsds-guard}: Aerospace, Satcom, and Autonomous Swarm Safety}
+\label{sec:ccsds_guard_deep}
+\texttt{ccsds-guard} governs aerospace and defense telemetry buses—including Consultative Committee for Space Data Systems (CCSDS) Space Packet Protocol downlinks, NATO STANAG~4586 unmanned aerial vehicle (UAV) control links, and planetary rover actuators—at a verified CBF gate latency of $\mathbf{26.73\,\text{ns}}$.
+
+In multi-UAV swarm deployments (\texttt{Scenario 54}), unconstrained Reinforcement Learning (Lagrangian RL) policies frequently violate minimum inter-agent separation $d_{\min}$ during evasive maneuvers ($2{,}178$ safety violations observed). \texttt{ccsds-guard} wraps the RL policy with a pairwise Euclidean Control Barrier Function:
+\begin{equation}
+    h_{ij}(\mathbf{p}_i, \mathbf{p}_j) = \|\mathbf{p}_i - \mathbf{p}_j\|_2^2 - d_{\min}^2 \ge 0, \quad \forall i \neq j,
+\end{equation}
+projecting unsafe velocity commands onto the forward-invariant safe set in $26.73\,\text{ns}$ and achieving $\mathbf{0}$ swarm collisions (Wilcoxon $p = 2.74 \times 10^{-10}$).
+
+\section{\texttt{net-guard}: Line-Rate 5G UPF Slicing and eBPF Vaccine Enforcement}
+\label{sec:net_guard_deep}
+\texttt{net-guard} defends high-throughput telecommunications and financial network planes—specifically 5G User Plane Function (UPF) GTP-U tunnels (UDP port \texttt{2152}), O-RAN Near-RT RIC governors, and Post-Quantum Cryptography (PQC) TLS accelerators—at a verified CBF gate latency of $\mathbf{11.90\,\text{ns}}$.
+
+Because neural network inference cannot execute per-packet at $40+\,\text{million}$ events per second in user space, \texttt{net-guard} pairs with \texttt{xinfer-forge} (\texttt{Scenario 56}) to distill deep anomaly teachers into compact \texttt{.spkg} eBPF vaccine rulesets in $3.47\,\text{ms}$. Deployed directly into \texttt{xdp\_drop.o}, these distilled rulesets achieve $1.0000$ $F_1$ ($99.53\%$ teacher fidelity) and sustain $\mathbf{41{,}840{,}000\,\text{EPS}}$ ($581\times$ speedup over user-space inference) at $<0.84\,\mu\text{s}$ drop latency.
+
+\section{\texttt{motion-guard} and \texttt{vision-guard}: Cross-Bus Surgical and Robotic Safety}
+\label{sec:motion_vision_deep}
+Collaborative industrial robots (ISO~13849), autonomous mobile robots (AMRs), and surgical tele-operation platforms face cross-modal spoofing attacks in which an adversary freezes or replays camera feeds while injecting dangerous joint-torque commands. \texttt{motion-guard} ($\mathbf{14.02\,\text{ns}}$) and \texttt{vision-guard} ($\mathbf{16.36\,\text{ns}}$) solve this jointly (\texttt{Scenario 55}):
+\begin{itemize}
+    \item \textbf{\texttt{motion-guard}:} Enforces workspace boundary CBFs ($h(\mathbf{q}, \dot{\mathbf{q}}) \ge 0$) and smooth velocity/torque clamping on EtherCAT and CANopen motor buses.
+    \item \textbf{\texttt{vision-guard}:} Inspects RTSP/FLIR optical and thermal streams for frame-freeze replay and computes cross-bus latent cosine similarity against \texttt{motion-guard} kinematics ($\Delta\text{sim} = 0.687$), achieving $0.9956$ $F_1$ ($1.0000$ AUROC) vs.\ $0.4549$ for unimodal bus monitors ($p = 1.95 \times 10^{-3}$).
+\end{itemize}
+
+\section{Tier~4 Orchestration: \texttt{sentinel-matrix}, \texttt{sentinel-lab}, and \texttt{sentinel-nexus}}
+\label{sec:tier4_orchestration}
+Tier~4 transforms static algorithms into reproducible, network-isolated cyber-physical experiments:
+\begin{enumerate}
+    \item \textbf{\texttt{sentinel-matrix} (Multi-Container Scenario Engine):} Reads declarative \texttt{scenario.yaml} and \texttt{manifest.json} descriptors from \texttt{\~{}/.sentinel/scenarios/catalog/}, provisions isolated \texttt{10.240.x.0/24} Docker bridge networks, binds host-mapped protocol ports (Modbus \texttt{:15501}, FLIR RTSP \texttt{:8554}), and tears down all containers cleanly upon completion.
+    \item \textbf{\texttt{sentinel-lab} (Adversarial Attack Harness):} Provides deterministic attack-injection primitives across electrical (\texttt{ics-pmu-harmonics}), chemical (\texttt{oldsmar-naoh-surge}), thermal (\texttt{bess-thermal-surge}), and protocol-replay (\texttt{triton\_tristation}, \texttt{stuxnet\_s7comm}, \texttt{industroyer\_iec104}) vectors.
+    \item \textbf{\texttt{sentinel-nexus} (gRPC / REST Fleet Control Plane):} Aggregates node heartbeats, live sensor telemetry (\texttt{/api/v1/sensors/live}), fleet inventory (\texttt{/api/v1/fleet/nodes}), and explainable threat attribution (\texttt{/api/v1/threats/xai}) on port \texttt{:9443}.
+\end{enumerate}
+
+\section{Tier~5 Governance: \texttt{sentinel-stack} and \texttt{sentinel-docs}}
+\label{sec:tier5_governance}
+Tier~5 provides unified operator ergonomics and audit documentation. \texttt{sentinel-stack} exposes the \texttt{aryo} CLI (\texttt{aryo scenario up/down}, \texttt{aryo-ics verify-cbf}, \texttt{aryo lab}) and executes the four ecosystem-wide regression suites ($30/30$ installer, $125/125$ scenario CLI, $95/95$ sandbox CLI, and $55/55$ E2E). \texttt{sentinel-docs} serves the synchronized enterprise portal ($1{,}250+$ volumes, $8$ turnkey playbooks, and $22$ AI research volumes), ensuring full traceability from kernel eBPF bytecode up to academic preprints and this Master's thesis.

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Live Digital Twin Proposition 17 Subject \#2 (Scenario \texttt{61\_dl\_survival\_ttb\_pipeline}, \texttt{ics-guard}, 120 RK4 High-Pressure Pipeline Episodes across 6 Regimes): 6-Model $\text{TTB}$ Forecasting, C-Index, IBS, and Real ONNX Runtime Streaming Latency.}
+\label{tab:prop17_sub2_ttb}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Survival Model} & \textbf{TTB MAE ($\downarrow$)} & \textbf{$\Delta$ vs.\ Lin.} & \textbf{C-Index ($\uparrow$)} & \textbf{IBS ($\downarrow$)} & \textbf{Jerk Red.} & \textbf{ORT Latency} \\ \midrule
+Naive Linear Extrapolation & $203.13\,\text{ms}$ & Baseline & 0.8846 & 0.0446 & $-68.7\%$ & $0.25\,\mu\text{s}$ \\
+CoxPH Linear Survival & $83.71\,\text{ms}$ & $-58.8\%$ & 0.8300 & 0.1661 & $-78.5\%$ & $3.74\,\mu\text{s}$ \\
+DeepSurv MLP (Katzman et al.) & $9.05\,\text{ms}$ & $-95.5\%$ & 0.9912 & 0.0164 & $-84.6\%$ & $4.82\,\mu\text{s}$ \\
+DeepHit Discrete (Lee et al.) & $11.00\,\text{ms}$ & $-94.6\%$ & 0.9956 & 0.0186 & $-84.4\%$ & $5.29\,\mu\text{s}$ \\
+Causal GRU Survival ($W=12$) & $3.96\,\text{ms}$ & $-98.1\%$ & 0.9981 & 0.0165 & $-85.0\%$ & $10.90\,\mu\text{s}$ \\
+\textbf{Proposed RK4-Joukowsky-TCN} & \textbf{$3.88\,\text{ms}$} & \textbf{$-98.1\%$} & \textbf{0.9979} & \textbf{0.0164} & \textbf{$-85.0\%$} & \textbf{$13.47\,\mu\text{s}$} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
