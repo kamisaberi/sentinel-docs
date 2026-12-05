@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Proposition 17 Subject \#2 Component Ablation, Gaussian SNR ($40\text{--}10\,\text{dB}$), and Gauge/Turbine-Blinding Stress Matrix.}
+\label{tab:prop17_sub2_ablation_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Experimental Configuration} & \textbf{TTB MAE ($\downarrow$)} & \textbf{C-Index ($\uparrow$)} \\ \midrule
+Ablation: \texttt{Full\_PhysicsGuided\_TCN} & $3.88\,\text{ms}$ & 0.9979 \\
+Ablation: \texttt{wo\_RK4\_Joukowsky\_Skip} & $4.06\,\text{ms}$ & 0.9979 \\
+Ablation: \texttt{wo\_Temporal\_Window\_W1} & $14.81\,\text{ms}$ & 0.9893 \\
+Ablation: \texttt{wo\_Pairwise\_Ranking\_Loss} & $4.07\,\text{ms}$ & 0.9980 \\
+Ablation: \texttt{wo\_Censoring\_Hinge\_Loss} & $4.21\,\text{ms}$ & 0.9961 \\
+Stress: \texttt{Clean\_Nominal} & $3.88\,\text{ms}$ & 0.9979 \\
+Stress: \texttt{AWGN\_30dB\_SNR} & $4.17\,\text{ms}$ & 0.9977 \\
+Stress: \texttt{AWGN\_20dB\_SNR} & $6.04\,\text{ms}$ & 0.9953 \\
+Stress: \texttt{AWGN\_10dB\_SNR} & $14.59\,\text{ms}$ & 0.9830 \\
+Stress: \texttt{DNP3\_Gauge\_Blinded} & $24.08\,\text{ms}$ & 0.9956 \\
+Stress: \texttt{Turbine\_Current\_Blinded} & $12.62\,\text{ms}$ & 0.9096 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,215 @@
+\chapter{BESS Electro-Thermal ODEs, SOTA Sequence Models, and Multi-Domain Taxonomy}
+\label{app:bess_sota_code}
+
+\section{Tier~1 \& Tier~2 Comparative Empirical Visualizations}
+\label{app:tier1_tier2_plots}
+\Cref{fig:app_tier1_cindex,fig:app_ibs_compare} illustrate the cross-domain concordance gain in Tier~1 and the Integrated Brier Score (IBS) calibration improvement across all neural survival baselines in Tier~2 (\texttt{Scenario 59}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=22pt,
+    width=0.78\textwidth,
+    height=5.2cm,
+    ymin=0.40, ymax=1.08,
+    ylabel={Harrell's C-Index ($\uparrow$)},
+    symbolic x coords={Linear, DeepTTB},
+    xtick=data,
+    xticklabels={Naive Linear Extrap., \textbf{Proposed Deep-TTB (5 Domains)}},
+    nodes near coords,
+    every node near coord/.append style={font=\small},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!80!black] coordinates {(Linear,0.5347) (DeepTTB,0.9938)};
+\end{axis}
+\end{tikzpicture}
+\caption{Tier~1 aggregate Harrell's C-Index across $12{,}000$ multi-domain quadratic drift frames ($p = 1.425\times 10^{-246}$).}
+\label{fig:app_tier1_cindex}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=0.92\textwidth,
+    height=5.4cm,
+    ymin=0, ymax=0.11,
+    ylabel={Integrated Brier Score (IBS $\downarrow$)},
+    symbolic x coords={CoxPH, Linear, DeepHit, DeepSurv, CausalGRU, PhysicsTCN},
+    xtick=data,
+    xticklabels={CoxPH, Linear, DeepHit, DeepSurv, Causal GRU, \textbf{Proposed TCN}},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=4},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=blue!70!black] coordinates {(CoxPH,0.0922) (Linear,0.0521) (DeepHit,0.0213) (DeepSurv,0.0181) (CausalGRU,0.0172) (PhysicsTCN,0.0169)};
+\end{axis}
+\end{tikzpicture}
+\caption{Tier~2 Integrated Brier Score ($\tau \in [50, 250]\,\text{ms}$) across $120$ live-anchored BESS test episodes.}
+\label{fig:app_ibs_compare}
+\end{figure}
+
+\section{Cross-Cartridge 80-Channel Physical Precursor Taxonomy}
+\label{app:sensor_taxonomy}
+\Cref{tab:app_5dom_sensors} summarizes how hidden acceleration precursors map across all five Blackbox Sentinel cartridges evaluated in Tier~1.
+
+\begin{table}[htbp]
+\centering
+\caption{Physical safety barriers and acceleration precursor channels across all five Sentinel cartridges.}
+\label{tab:app_5dom_sensors}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llp{4.6cm}p{4.8cm}@{}}
+\toprule
+\textbf{Cartridge} & \textbf{Primary Barrier $h(\mathbf{x})$} & \textbf{Core State Channels ($0\text{--}7$)} & \textbf{Precursor Channels ($8\text{--}15$)} \\ \midrule
+\texttt{ics-guard} & $T_{\text{safe}} - T_{\text{core}} \ge 0$ & Cell temp, FLIR, impedance, current & Joule $I^2R$, Arrhenius, thermal lag \\
+\texttt{ccsds-guard} & $\|\mathbf{p}_i - \mathbf{p}_j\|_2^2 - d_{\min}^2 \ge 0$ & 3D position, velocity, attitude & Thruster current, reaction-wheel torque \\
+\texttt{net-guard} & $B_{\text{slice}} - R_{\text{ing}} \ge 0$ & Packet rate, GTP-U byte count & Inter-arrival jitter, queue occupancy \\
+\texttt{motion-guard} & $r_{\text{ISO}} - \|\mathbf{q}\|_2 \ge 0$ & Joint angles, end-effector speed & Motor phase current, harmonic torque \\
+\texttt{vision-guard} & $\text{sim}(\mathbf{z}_v, \mathbf{z}_k) - \tau_{\text{sim}} \ge 0$ & Optical/FLIR embeddings, FPS & Cross-bus residual, frame-delta entropy \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Annotated Listing: Six-Regime BESS Electro-Thermal ODE Simulator}
+\label{app:code_bess_ode}
+Listing~C.1 documents the bounded coupled electro-thermal ODE integrator from \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py}, including right-censored recovery dynamics (Regime~5).
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true,caption={Six-Regime Coupled Electro-Thermal Li-Ion BESS ODE Integrator.}]
+for k in range(ep_len):
+    if reg == 0:  # Arrhenius SEI Creep
+        i_pack = min(340.0, i_pack + float(rng.uniform(0.4, 1.3)))
+        r_int = min(8.0, r_int + 0.012 * (1.0 + 0.035 * k))
+        arrhenius = 0.015 * float(np.exp(min(5.0, 0.082 * max(0.0, t_core - 36.0))))
+        cooling = 0.034 * cool_eff * (t_core - 25.0)
+    elif reg == 1:  # High-C-Rate Overcharge Surge
+        i_pack = min(440.0, i_pack + float(rng.uniform(2.6, 4.6)))
+        r_int = min(8.0, r_int + 0.008)
+        arrhenius = 0.011 * float(np.exp(min(5.0, 0.072 * max(0.0, t_core - 38.0))))
+        cooling = 0.030 * cool_eff * (t_core - 25.0)
+    elif reg == 2:  # Cooling-Loop Sabotage + FLIR Lag
+        cool_eff = max(0.15, cool_eff * 0.94)
+        i_pack = min(330.0, i_pack + float(rng.uniform(0.7, 1.8)))
+        r_int = min(8.0, r_int + 0.010)
+        arrhenius = 0.013 * float(np.exp(min(5.0, 0.076 * max(0.0, t_core - 37.0))))
+        cooling = 0.024 * cool_eff * (t_core - 25.0)
+    elif reg == 3:  # Internal Dendrite Micro-Short
+        r_int = max(0.85, r_int - 0.012) if k < 20 else min(7.5, r_int + 0.025)
+        i_pack = min(360.0, i_pack + float(rng.uniform(1.0, 2.2)))
+        arrhenius = 0.020 * float(np.exp(min(5.0, 0.085 * max(0.0, t_core - 35.0))))
+        cooling = 0.032 * cool_eff * (t_core - 25.0)
+    elif reg == 4:  # Pulsed Intermittent Ramp-and-Hold
+        pulse = 1.0 if (k % 12) < 7 else 0.25
+        i_pack = min(400.0, i_pack + pulse * float(rng.uniform(2.2, 4.0)))
+        r_int = min(8.0, r_int + 0.007)
+        arrhenius = 0.012 * float(np.exp(min(5.0, 0.074 * max(0.0, t_core - 37.5))))
+        cooling = 0.031 * cool_eff * (t_core - 25.0)
+    else:  # Regime 5: Right-Censored Safe Recovery
+        if t_core > 55.5:
+            i_pack = max(25.0, i_pack * 0.87)
+            cool_eff = min(1.40, cool_eff * 1.035)
+        else:
+            i_pack = min(260.0, i_pack + float(rng.uniform(1.0, 2.0)))
+        arrhenius = 0.007 * float(np.exp(min(4.2, 0.052 * max(0.0, t_core - 40.0))))
+        cooling = 0.046 * cool_eff * (t_core - 25.0)
+
+    joule = 1.45e-5 * (i_pack ** 2) * r_int
+    dt_core = max(-0.35, min(2.4, joule + arrhenius - cooling * 0.18 + float(rng.normal(0.0, 0.02))))
+    t_core = float(np.clip(t_core + dt_core, 20.0, 160.0))
+    lag_alpha = 0.15 if reg == 2 else 0.28
+    t_surf = float(np.clip(t_surf + lag_alpha * (t_core - 1.2 - t_surf), 20.0, 155.0))
+\end{lstlisting}
+
+\section{Annotated Listing: Stage~7 SOTA Sequence Architectures}
+\label{app:code_sota}
+Listing~C.2 documents the PyTorch implementations of \texttt{PatchTSTSurvivalTransformer}, \texttt{SelectiveSSMSurvival}, and \texttt{ProposedPhysicsTransformerTCN} evaluated on the NASA PCoE 18650 dataset in Stage~7.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true,caption={Stage 7 SOTA Transformer, Selective SSM, and Hybrid TCN-Attention Survival Models.}]
+class PatchTSTSurvivalTransformer(nn.Module):
+    def __init__(self, in_dim: int, seq_len: int = 16, d_model: int = 64, nhead: int = 4):
+        super().__init__()
+        self.proj = nn.Linear(in_dim, d_model)
+        self.pos_emb = nn.Parameter(torch.randn(1, seq_len, d_model) * 0.02)
+        enc_layer = nn.TransformerEncoderLayer(
+            d_model=d_model, nhead=nhead, dim_feedforward=128, dropout=0.1, activation="gelu", batch_first=True
+        )
+        self.encoder = nn.TransformerEncoder(enc_layer, num_layers=2)
+        self.head = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, 32), nn.GELU(), nn.Linear(32, 1))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.proj(x) + self.pos_emb[:, : x.shape[1], :]
+        h = self.encoder(h)
+        return F.relu(self.head(h[:, -1, :])).squeeze(-1)
+
+class SelectiveSSMSurvival(nn.Module):
+    def __init__(self, in_dim: int, d_model: int = 64):
+        super().__init__()
+        self.in_proj = nn.Linear(in_dim, d_model * 2)
+        self.conv = nn.Conv1d(d_model, d_model, kernel_size=3, padding=1, groups=d_model)
+        self.gru_ssm = nn.GRU(d_model, d_model, num_layers=2, batch_first=True)
+        self.out_proj = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, 1))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        u, gate = self.in_proj(x).chunk(2, dim=-1)
+        u_c = F.silu(self.conv(u.transpose(1, 2)).transpose(1, 2))
+        s_out, _ = self.gru_ssm(u_c)
+        y = s_out * F.silu(gate)
+        return F.relu(self.out_proj(y[:, -1, :])).squeeze(-1)
+
+class ProposedPhysicsTransformerTCN(nn.Module):
+    def __init__(self, in_dim: int, seq_len: int = 16, d_model: int = 64):
+        super().__init__()
+        self.phys_skip = nn.Linear(in_dim, 3)
+        self.tcn1 = nn.Conv1d(in_dim, d_model, kernel_size=3, padding=1, dilation=1)
+        self.tcn2 = nn.Conv1d(d_model, d_model, kernel_size=3, padding=2, dilation=2)
+        self.attn = nn.MultiheadAttention(embed_dim=d_model, num_heads=4, batch_first=True)
+        self.norm = nn.LayerNorm(d_model)
+        self.head = nn.Sequential(nn.Linear(d_model + in_dim, 64), nn.LayerNorm(64), nn.GELU(), nn.Linear(64, 3))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x_last = x[:, -1, :]
+        h = F.gelu(self.tcn1(x.transpose(1, 2)))
+        h = F.gelu(self.tcn2(h)).transpose(1, 2)
+        attn_out, _ = self.attn(h, h, h)
+        h = self.norm(h + attn_out)
+        pooled = 0.5 * h[:, -1, :] + 0.5 * torch.mean(h, dim=1)
+        raw = F.relu(self.phys_skip(x_last) + 0.75 * self.head(torch.cat([pooled, x_last], dim=-1)))
+        q10 = raw[:, 0:1]
+        q50 = q10 + F.softplus(raw[:, 1:2] - raw[:, 0:1])
+        q90 = q50 + F.softplus(raw[:, 2:3] - raw[:, 1:2])
+        return torch.cat([q10, q50, q90], dim=-1)
+\end{lstlisting}
+
+\section{Annotated Listing: NASA PCoE 18650 Hardware Window Extractor}
+\label{app:code_nasa}
+Listing~C.3 documents the cycle-grouping and Nagumo safety-barrier extraction logic applied to the $21.74\,\text{MB}$ NASA Ames PCoE Li-ion aging dataset.
+
+\begin{lstlisting}[language=Python,basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true,caption={NASA Ames PCoE 18650 Li-Ion Discharge Window & Barrier Extractor.}]
+for cyc_arr in cycles[:140]:
+    v_col, c_col, t_col, tm_col = cyc_arr[:, 2], cyc_arr[:, 3], cyc_arr[:, 4], cyc_arr[:, 1]
+    dv = np.gradient(v_col)
+    dt_temp = np.gradient(t_col)
+    feats = np.stack([
+        v_col, c_col, t_col, tm_col, cyc_arr[:, 5],
+        dv, dt_temp, v_col - 2.75, 38.0 - t_col,
+        np.abs(c_col) * t_col * 1e-2, v_col * np.abs(c_col), t_col - t_col[0]
+    ], axis=1).astype(np.float32)
+
+    breach_idx = np.where((v_col <= 2.75) | (t_col >= 38.0))[0]
+    b_step = int(breach_idx[0]) if len(breach_idx) > 0 else None
+    obs = 1 if b_step is not None else 0
+
+    for k in range(window_w, len(cyc_arr), 2):
+        if b_step is not None and k > b_step:
+            break
+        all_win.append(feats[k - window_w : k])
+        rem_s = float(tm_col[b_step] - tm_col[k]) if b_step is not None else float(tm_col[-1] - tm_col[k])
+        all_ttb.append(max(0.0, rem_s))
+        all_obs.append(obs)
+\end{lstlisting}
