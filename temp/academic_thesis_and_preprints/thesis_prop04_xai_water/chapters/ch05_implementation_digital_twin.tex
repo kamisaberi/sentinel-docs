@@ -1,0 +1,91 @@
+\chapter{Implementation: Scenario 57 Digital Twin and Real-World Fine-Tuning Pipeline}
+\label{ch:impl}
+
+\section{Live Multi-Container Digital Twin (\texttt{Scenario 57})}
+To validate our XAI framework inside an isolated containerized industrial network without modifying the base 15 Sentinel repositories, \texttt{stage0\_provision\_scenario57.py} clones \texttt{05\_drinking\_water\_dosing\_guard} into \texttt{57\_dl\_xai\_water\_dosing} inside \texttt{/home/kami/.sentinel/scenarios/catalog/}. It binds an isolated Docker bridge subnet \texttt{10.240.157.0/24} (gateway \texttt{10.240.157.1}) loaded with \texttt{ics-guard} ($12.05\,\text{ns}$ CBF gate) and \texttt{sentinel-nexus} (\texttt{:9443}).
+
+During Stage~1 (\texttt{stage1\_boot\_and\_harvest\_xai\_faults.py}), the harness boots the container mesh via \texttt{/usr/local/bin/aryo scenario up 57\_dl\_xai\_water\_dosing}, verifies \texttt{aryo-ics verify-cbf} (\texttt{rc=0}) and \texttt{127.0.0.1:9443/api/v1/threats/xai} (\texttt{ONLINE}), and polls live Modbus/TCP holding registers on port \texttt{15701} (\Cref{fig:ch5_twin_lifecycle,tab:ch5_manifest}). The harvested physical anchor calibrates the water-dosing plant at:
+\begin{equation}
+    T_{\text{water}} = 74.50\,^\circ\text{C}, \qquad v_{\text{vib}} = 1.24\,\text{mm/s}, \qquad \text{Modbus Reg}_0 = 5.00\ (\text{pH}_{\text{anchor}} = 7.32).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.9cm,
+    stepbox/.style={draw, rounded corners=4pt, minimum width=3.1cm, minimum height=1.1cm, align=center, font=\footnotesize}
+]
+\node[stepbox, fill=gray!12] (s0) {\textbf{Stage 0 Provisioner}\\Clone to \texttt{57\_dl\_xai\_water}\\Bind \texttt{10.240.157.0/24}};
+\node[stepbox, fill=blue!10, right=of s0] (up) {\textbf{\texttt{aryo scenario up}}\\Boot Container Mesh\\Verify \texttt{ics-guard} ($12.05\,\text{ns}$)};
+\node[stepbox, fill=teal!12, right=of up] (poll) {\textbf{Live Anchor Polling}\\Modbus \texttt{:15701} ($\text{Reg}_0=5.0$)\\Nexus \texttt{:9443/threats/xai}};
+\node[stepbox, fill=orange!12, below=0.8cm of poll] (gen) {\textbf{Fault Synthesizer}\\5k Clean Train + 2k Eval\\$600$ Faults ($k\in\{1,2,3\}$)};
+\node[stepbox, fill=purple!10, left=of gen] (ser) {\textbf{Artifact Serialization}\\ \texttt{.npz}, \texttt{.csv} ($382\,\text{KB}$)\\ \texttt{.pcap}, \texttt{.slab} ($160\,\text{KB}$)};
+\node[stepbox, fill=red!10, left=of ser] (down) {\textbf{\texttt{aryo scenario down}}\\Clean Bridge Teardown\\Zero Orphan Containers};
+
+\draw[-{Stealth}, thick] (s0) -- (up);
+\draw[-{Stealth}, thick] (up) -- (poll);
+\draw[-{Stealth}, thick] (poll) -- (gen);
+\draw[-{Stealth}, thick] (gen) -- (ser);
+\draw[-{Stealth}, thick] (ser) -- (down);
+\end{tikzpicture}%
+}
+\caption{Automated provisioning, live Modbus/Nexus probing, fault harvesting, and clean teardown of Scenario~57 (\texttt{57\_dl\_xai\_water\_dosing}).}
+\label{fig:ch5_twin_lifecycle}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Verified Scenario~57 live digital-twin endpoints and serialized corpus metrics (\texttt{prop04\_live\_manifest.json}).}
+\label{tab:ch5_manifest}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Interface / Artifact} & \textbf{Protocol / Format} & \textbf{Verified Value / Size} & \textbf{Role in Pipeline} \\
+\midrule
+\texttt{127.0.0.1:15701} (Water PLC) & Modbus/TCP FC \texttt{0x03} & $\text{Reg}_0 = 5.00$ ($\text{pH}=7.32$) & Live chemical-dosing anchor \\
+\texttt{127.0.0.1:9443/api/v1/threats/xai} & HTTP REST JSON & \texttt{ONLINE} ($74.5\,^\circ\text{C}$, $1.24\,\text{mm/s}$) & Live Nexus XAI telemetry plane \\
+\texttt{aryo-ics verify-cbf} & C++20 Cartridge CLI & \texttt{rc = 0} ($12.05\,\text{ns}$ gate) & Pre-harvest physical CBF verification \\
+\texttt{xai\_water\_corpus.slab} & \texttt{SLAB} v2 Binary Vault & $160{,}032\,\text{B}$ ($2{,}000$ records) & Immutable forensic replay archive \\
+\texttt{xai\_water\_corpus.pcap} & Classic \texttt{libpcap} Capture & $61{,}024\,\text{B}$ & Wire-level audit artifact \\
+\texttt{xai\_water\_corpus.csv} & CSV Telemetry Export & $382{,}264\,\text{B}$ & Tabular audit log ($600$ localized faults) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Physical Cross-Sensor Coupling Equations in Scenario 57}
+In Scenario~57, channels $v_0, \dots, v_6$ represent primary physical sensors and actuators (NaOH Basin pH, Caustic Dosing Pump, Residual $\text{Cl}_2$, Membrane Pressure, Intake Flow, Thermal Drift, and Shaft Vibration), whereas channels $v_7, \dots, v_{15}$ obey coupled physical conservation laws:
+\begin{align}
+    v_7 &= 0.45 v_0 + 0.10 v_2 + 0.05 v_3 \quad (\text{Coupled Conductivity}), \\
+    v_8 &= 0.35 v_1 - 0.12 v_0 \quad (\text{Dosing Valve Torque}), \\
+    v_9 &= 0.60 v_3 + 0.008 v_4 \quad (\text{Differential Filter Head}), \\
+    v_{10} &= 0.50 v_2 + 0.25 v_0 \quad (\text{ORP Redox Potential}).
+\end{align}
+In Stage~5 and Stage~6, \texttt{build\_water\_coupling\_matrix(d)} encodes these exact cross-channel physical couplings into $\mathbf{C} \in \mathbb{R}^{D \times D}$ for both $D=16$ and $D=570$ ($35$ coupled 16-sensor sub-basins plus $10$ plant-wide headers), propagating root-cause perturbations via $\mathbf{x}_{\text{obs}} = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$.
+
+\section{Nine-Stage Automated Software Pipeline (\texttt{run\_enhanced\_prop04.sh})}
+All nine stages execute deterministically under \texttt{/opt/sentinel-stack/venv/bin/python3} (\Cref{tab:ch5_stages}).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete stage-by-stage software architecture of \texttt{prop04\_xai\_570\_sensor\_water}.}
+\label{tab:ch5_stages}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Stage} & \textbf{Script Name} & \textbf{Primary Inputs} & \textbf{Verified Outputs} \\
+\midrule
+0 & \texttt{stage0\_provision\_scenario57.py} & \texttt{05\_drinking\_water\_dosing\_guard} & Scenario~57 catalog \& \texttt{10.240.157.0/24} \\
+1 & \texttt{stage1\_boot\_and\_harvest\_xai\_faults.py} & Live Modbus \texttt{:15701} \& \texttt{:9443} & \texttt{train\_clean\_live.npz}, \texttt{test\_xai\_live.npz}, \texttt{.slab} \\
+2 & \texttt{stage2\_train\_isometric\_xai\_ae.py} & \texttt{train\_clean\_live.npz} ($5{,}000$) & \texttt{xai\_ae\_live.pt}, \texttt{water\_xai\_ae.onnx} \\
+3 & \texttt{stage3\_benchmark\_live\_xai\_vs\_baselines.py} & \texttt{test\_xai\_live.npz} ($300$ events) & \texttt{prop04\_live\_xai\_results.json} ($68.4\,\text{ns}$, $7{,}755\times$) \\
+4 & \texttt{stage4\_compile\_latex\_and\_figures.py} & Stage~3 JSON & Baseline \texttt{.tex} table, TikZ, \& Markdown report \\
+5 & \texttt{stage5\_train\_amortized\_neural\_shapley\_xai.py} & Coupled $D=16$ \& $D=570$ arrays & \texttt{prop04\_stage5\_xai\_16ch/570ch.onnx} \& JSON \\
+6 & \texttt{stage6\_coupled\_smearing\_stress\_...py} & Stage~5 ckpt + 5 stress suites & \texttt{prop04\_stage6\_coupled\_stress\_quarantine.json} \\
+7 & \texttt{stage7\_real\_datasets\_finetuned\_xai.py} & SKAB, UCI Robot, \& Wire PCAPs & \texttt{prop04\_stage7\_real\_datasets\_xai.json} + 3 ONNX \\
+8 & \texttt{stage8\_compile\_prop04\_thesis\_artifacts.py} & Stages 5--7 JSONs & \texttt{prop04\_thesis\_sota\_tables.tex}, TikZ \& Report \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
