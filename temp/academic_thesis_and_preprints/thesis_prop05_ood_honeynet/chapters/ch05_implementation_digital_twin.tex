@@ -1,0 +1,34 @@
+\chapter{Implementation: Scenario 58 Digital Twin and Real-World Ingestion}
+\label{ch:impl}
+
+\section{Live Multi-Container Digital Twin (\texttt{Scenario 58})}
+To validate Entropy-Gated XDR within an authentic containerized network mesh without perturbing the core 15 repositories, \texttt{stage0\_provision\_scenario58.py} clones the baseline substation topology into \texttt{58\_dl\_shannon\_ood\_honeynet} inside \texttt{/home/kami/.sentinel/scenarios/catalog/}. It binds an isolated Docker bridge subnet \texttt{10.240.158.0/24} (gateway \texttt{10.240.158.1}) loaded with \texttt{ics-guard} ($12.05\,\text{ns}$ deterministic CBF gate) and \texttt{sentinel-nexus} (\texttt{:9443}).
+
+During Stage~1 (\texttt{stage1\_boot\_and\_harvest\_openset\_scada.py}), the harness boots the multi-container mesh via \texttt{/usr/local/bin/aryo scenario up 58\_dl\_shannon\_ood\_honeynet}, verifies \texttt{aryo-ics verify-cbf} (\texttt{rc=0}), and executes live Modbus/TCP holding-register queries on port \texttt{15502} alongside HTTP sensor polls on \texttt{127.0.0.1:9443/api/v1/sensors/live}. The harvested physical baseline anchors the open-set generator at:
+\begin{equation}
+    T_{\text{oil}} = 64.20\,^\circ\text{C}, \qquad f_{\text{grid}} = 50.00\,\text{Hz}, \qquad V_{\text{bus}} = 220.4\,\text{kV}.
+\end{equation}
+Subsequently, Stage~1 synthesizes $8{,}000$ In-Distribution training frames spanning classes $\{0:\text{Benign}, 1:\text{IEC-104 Spurious Trip}, 2:\text{Modbus Correlation Spoof}, 3:\text{Replay}\}$ and $4{,}000$ Open-Set evaluation frames ($3{,}214$ ID frames plus $786$ unseen zero-day frames split between Class~$4$ \texttt{TRITON/TriStation} firmware subversion and Class~$5$ \texttt{Stuxnet/S7comm} harmonic subspace attacks). The test stream is serialized into \texttt{openset\_test\_live.npz}, \texttt{openset\_scada\_corpus.csv} ($819{,}607\,\text{B}$), \texttt{openset\_scada\_corpus.pcap} ($61{,}024\,\text{B}$), and an immutable \texttt{.slab} v2 binary vault ($320{,}032\,\text{B}$) before executing a clean container teardown (\texttt{aryo scenario down}).
+
+\section{Nine-Stage Automated Software Pipeline (\texttt{run\_enhanced\_prop05.sh})}
+All experiments execute deterministically under \texttt{/opt/sentinel-stack/venv/bin/python3} via \texttt{run\_enhanced\_prop05.sh}:
+\begin{itemize}
+    \item \textbf{Stages 0--1:} Provision \texttt{Scenario 58}, boot Docker containers, anchor physical substation states, export \texttt{.npz}/\texttt{.csv}/\texttt{.pcap}/\texttt{.slab}, and tear down.
+    \item \textbf{Stages 2--4:} Train baseline \texttt{DualEntropyClassifierAutoencoder} ($2{,}800$ parameters, $100.00\%$ ID accuracy), export \texttt{scada\_entropy\_net.onnx} ($21{,}773\,\text{B}$), evaluate open-set Triton/Stuxnet triage, and emit initial Overleaf artifacts.
+    \item \textbf{Stage 5 (\texttt{stage5\_sota\_ood\_models\_and\_conformal.py}):} Enforce an 80/20 train/calibration split ($6{,}400$/$1{,}600$), train \texttt{CalibratedDualHeadOODNet} ($13{,}556$ parameters) for $45$ epochs, optimize NLL temperature $T^*$, benchmark six SOTA OOD detectors with strictly unscaled ECE/Brier, compute Split-Conformal thresholds ($\alpha \in \{0.01, 0.02, 0.05\}$), export dynamic ONNX (\texttt{prop05\_stage5\_calibrated\_ood.onnx}, $65\,\text{KB}$), and benchmark single-threaded \texttt{onnxruntime} streaming.
+    \item \textbf{Stage 6 (\texttt{stage6\_hard\_near\_ood\_and\_honeynet\_ablation.py}):} Evaluate all six detectors across five hard Near-OOD/EMI regimes ($10$-fold paired Wilcoxon), execute a five-variant component ablation, and simulate a $3{,}186$-frame closed-loop Shadow-Honeynet deception campaign.
+    \item \textbf{Stage 7 (\texttt{stage7\_real\_ics\_datasets\_and\_wire\_ood.py}):} Resolve cached real SKAB CSV traces and authentic industrial \texttt{.pcap}/\texttt{.pcapng} captures, construct gap-separated exchangeable splits, benchmark four temporal SOTA models (\texttt{1D-TCN}, \texttt{PatchTST}, \texttt{Mamba-SSM}, and \texttt{Proposed\_Temporal\_Shannon\_AE\_Conformal}), and profile single-threaded ONNX streaming on both domains.
+    \item \textbf{Stage 8 (\texttt{stage8\_compile\_thesis\_tables\_and\_figures.py}):} Synthesize Stages~5--7 JSON logs into camera-ready Overleaf \texttt{.tex} tables, PGFPlots/TikZ figures, and consolidated Markdown reports.
+\end{itemize}
+
+\section{Dual-Format Pure-Python Wire Dissector (\texttt{pcapng} and \texttt{libpcap})}
+During Stage~7 engineering, inspecting \texttt{triton\_malware\_exec.pcap} ($174{,}052\,\text{B}$) revealed a critical format pitfall: unlike standard \texttt{libpcap} captures (\texttt{0xA1B2C3D4}), authentic \texttt{tricotools} captures use the \textbf{\texttt{pcapng}} Next-Generation format starting with Section Header Block magic \texttt{0x0A0D0D0A}. A naive \texttt{libpcap}-only parser aborts after reading one malformed record, silently discarding $895$ packets.
+
+To guarantee complete fidelity across heterogeneous OT captures, \texttt{\_parse\_pure\_payload\_pcap} implements a zero-dependency dual-format dissector supporting both \texttt{pcapng} (parsing Interface Description Blocks \texttt{0x00000001}, Enhanced Packet Blocks \texttt{0x00000006}, and Simple Packet Blocks \texttt{0x00000003}) and classic big/little-endian \texttt{libpcap} across Ethernet (\texttt{link\_type=1}), Linux Cooked SLL (\texttt{113}), and Raw IP (\texttt{101}). Crucially, the extractor intentionally discards TCP/UDP port numbers, outputting eight purely behavioral L4/L7 features per packet:
+\begin{equation}
+    \mathbf{f}_{\text{pkt}} = \big[\ell_{\text{cap}},\ \ln(1 + \Delta t_{\text{ms}}),\ \tfrac{\text{proto}}{17},\ \tfrac{\text{flags}}{64},\ \ell_{\text{L7}},\ H_{\text{byte}}(\text{L7}),\ \bar{b}_{\text{L7}},\ \sigma_{b,\text{L7}}\big]^\top \in \mathbb{R}^8,
+\end{equation}
+where $H_{\text{byte}}(\text{L7}) = -\sum_{v=0}^{255} q_v \log_2 q_v$ measures the Shannon entropy of raw application-layer payload bytes. This guarantees that zero-day \texttt{TRITON} detection relies on genuine payload structure and timing cadence rather than trivial port-number memorization.
+
+\section{Single-Threaded ONNX Runtime Streaming Profiling}
+Because batched GPU throughput masks per-packet control-loop latency, all ONNX models are benchmarked strictly under single-threaded CPU execution (\texttt{intra\_op\_num\_threads=1}, \texttt{inter\_op\_num\_threads=1}, \texttt{CPUExecutionProvider}) with \texttt{batch=1} sequential calls after $50$ warm-up iterations, recording exact nanosecond-resolution distributions ($\text{mean}$, $p_{50}$, $p_{95}$, $p_{99}$, and windows/sec).
