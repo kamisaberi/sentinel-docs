@@ -12,12 +12,12 @@
     st/.style={draw, rounded corners=3pt, minimum width=3.1cm, minimum height=0.95cm, align=center, font=\scriptsize, fill=blue!7}
 ]
 \node[st] (s0) {\textbf{Stage 0}: Provision\\ \texttt{58\_dl\_shannon\_ood\_honeynet}\\Subnet \texttt{10.240.158.0/24}};
-\node[st, right=of s0] (s1) {\textbf{Stage 1}: Boot Twin\\Poll Modbus \texttt{:15502} & \texttt{:9443}\\Export \texttt{.npz/.slab/.pcap}};
-\node[st, right=of s1] (s2) {\textbf{Stage 2--4}: Baseline\\Train DualEntropyNet\\Live Triage & Table};
-\node[st, below=0.75cm of s0] (s5) {\textbf{Stage 5}: SOTA + CQR\\80/20 NLL $T^*$ & Conformal\\Export \texttt{stage5.onnx} ($8.79\,\mu\text{s}$)};
-\node[st, right=of s5] (s6) {\textbf{Stage 6}: Hard Near-OOD\\5 Regimes + 10-Fold Wilcoxon\\Ablation & 3,186 HoneyNet};
-\node[st, right=of s6] (s7) {\textbf{Stage 7}: Real ICS & PCAPs\\SKAB Cross-Fault + \texttt{pcapng}\\TRITON ($31.50\,\mu\text{s}$ ONNX)};
-\node[st, below=0.7cm of s6, fill=teal!10] (s8) {\textbf{Stage 8}: Publication Artifact Compiler\\Overleaf \texttt{.tex} Tables, TikZ Figures & Consolidated Empirical Report};
+\node[st, right=of s0] (s1) {\textbf{Stage 1}: Boot Twin\\Poll Modbus \texttt{:15502} \& \texttt{:9443}\\Export \texttt{.npz/.slab/.pcap}};
+\node[st, right=of s1] (s2) {\textbf{Stage 2--4}: Baseline\\Train DualEntropyNet\\Live Triage \& Table};
+\node[st, below=0.75cm of s0] (s5) {\textbf{Stage 5}: SOTA + CQR\\80/20 NLL $T^*$ \& Conformal\\Export \texttt{stage5.onnx} ($8.79\,\mu\text{s}$)};
+\node[st, right=of s5] (s6) {\textbf{Stage 6}: Hard Near-OOD\\5 Regimes + 10-Fold Wilcoxon\\Ablation \& 3,186 HoneyNet};
+\node[st, right=of s6] (s7) {\textbf{Stage 7}: Real ICS \& PCAPs\\SKAB Cross-Fault + \texttt{pcapng}\\TRITON ($31.50\,\mu\text{s}$ ONNX)};
+\node[st, below=0.7cm of s6, fill=teal!10] (s8) {\textbf{Stage 8}: Publication Artifact Compiler\\Overleaf \texttt{.tex} Tables, TikZ Figures \& Consolidated Empirical Report};
 
 \draw[-{Stealth}, thick] (s0) -- (s1);
 \draw[-{Stealth}, thick] (s1) -- (s2);

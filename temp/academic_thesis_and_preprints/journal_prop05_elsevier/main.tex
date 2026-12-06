@@ -116,7 +116,7 @@ Purely logit-based detectors—including MSP \cite{hendrycks2017msp}, ODIN \cite
 \subsection{Distribution-Free Split-Conformal Routing}
 Heuristically setting a honeynet redirection threshold invites either missed zero-days or excessive diversion of legitimate SCADA traffic. Under Split-Conformal Prediction \cite{angelopoulos2023conformal,romano2019conformalized}, any nonconformity score $\mathcal{U}_{\text{OOD}}(\mathbf{x})$ evaluated on exchangeable ID calibration samples $\{\mathbf{x}_i\}_{i=1}^{n_{\text{cal}}}$ defines a finite-sample quantile threshold:
 \begin{equation}
-    \hat{q}_{1-\alpha} = \text{Quantile}\!\left(\{\mathcal{U}_{\text{OOD}}(\mathbf{x}_i)\}_{i=1}^{n_{\text{cal}}}; \frac{\lceil (n_{\text{cal}}+1)(1-\alpha) \rceil}{n_{\text{cal}}}\right).
+    \resizebox{0.96\columnwidth}{!}{$\displaystyle \hat{q}_{1-\alpha} = \mathrm{Quantile}\!\left(\{\mathcal{U}_{\text{OOD}}(\mathbf{x}_i)\}_{i=1}^{n_{\text{cal}}}; \frac{\lceil (n_{\text{cal}}+1)(1-\alpha) \rceil}{n_{\text{cal}}}\right).$}
     \label{eq:conformal_q}
 \end{equation}
 By exchangeability, any future benign frame satisfies $\mathbb{P}(\mathcal{U}_{\text{OOD}}(\mathbf{x}_{n+1}) \ge \hat{q}_{1-\alpha}) \le \alpha$, providing a mathematically rigorous false-redirection ceiling.
@@ -217,7 +217,8 @@ with $(w_H, w_{\text{AE}}, w_M) = (0.40, 0.35, 0.25)$ for frame telemetry and $(
 \KwOut{Kernel/Deception Action $\in \{\texttt{XDP\_PASS}, \texttt{XDP\_DROP}, \texttt{HONEYNET}\}$}
 $(\mathbf{z}_L, \hat{\mathbf{x}}_t, \mathbf{z}) \leftarrow \text{ONNXRun}(f_\theta, \mathbf{x}_t)$\;
 $H \leftarrow \text{NormalizedShannonEntropy}(\text{Softmax}(\mathbf{z}_L / T^*))$\;
-$e_{\text{rec}} \leftarrow \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$, \quad $D_M \leftarrow \min_c (\mathbf{z}-\boldsymbol{\mu}_c)^\top \hat{\Sigma}^{-1} (\mathbf{z}-\boldsymbol{\mu}_c)$\;
+$e_{\text{rec}} \leftarrow \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$\;
+$D_M \leftarrow \min_c (\mathbf{z}-\boldsymbol{\mu}_c)^\top \hat{\Sigma}^{-1} (\mathbf{z}-\boldsymbol{\mu}_c)$\;
 $\mathcal{U}_{\text{OOD}} \leftarrow w_H \tilde{H} + w_{\text{AE}} \tilde{e}_{\text{rec}} + w_M \tilde{D}_M$\;
 \If{$\mathcal{U}_{\text{OOD}} \ge \hat{q}_{1-\alpha}$}{
     Redirect flow to \texttt{mock\_plc} HoneyNet \& seal forensic \texttt{.slab} $\to$ \texttt{.spkg}\;

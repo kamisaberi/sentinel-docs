@@ -30,15 +30,15 @@ All experiments execute deterministically under \texttt{/opt/sentinel-stack/venv
 \toprule
 \textbf{Stage} & \textbf{Script Name} & \textbf{Primary Inputs} & \textbf{Verified Outputs} \\
 \midrule
-0 & \texttt{stage0\_provision\_scenario58.py} & \texttt{01\_substation\_busbar\_trip} & Scenario~58 catalog & \texttt{10.240.158.0/24} \\
-1 & \texttt{stage1\_boot\_and\_harvest\_openset\_scada.py} & Live Modbus \texttt{:15502} & \texttt{:9443} & \texttt{id\_train\_live.npz}, \texttt{openset\_test\_live.npz}, \texttt{.slab} \\
+0 & \texttt{stage0\_provision\_scenario58.py} & \texttt{01\_substation\_busbar\_trip} & Scenario~58 catalog \& \texttt{10.240.158.0/24} \\
+1 & \texttt{stage1\_boot\_and\_harvest\_openset\_scada.py} & Live Modbus \texttt{:15502} \& \texttt{:9443} & \texttt{id\_train\_live.npz}, \texttt{openset\_test\_live.npz}, \texttt{.slab} \\
 2 & \texttt{stage2\_train\_dual\_entropy\_net.py} & \texttt{id\_train\_live.npz} ($8{,}000$) & \texttt{entropy\_net\_live.pt}, \texttt{scada\_entropy\_net.onnx} \\
 3 & \texttt{stage3\_evaluate\_ood\_and\_honeynet\_triage.py} & \texttt{openset\_test\_live.npz} ($4{,}000$) & \texttt{prop05\_live\_ood\_results.json} ($100\%$ recall) \\
-4 & \texttt{stage4\_compile\_latex\_and\_figures.py} & Stage~3 JSON & Baseline \texttt{.tex} table, TikZ, & Markdown report \\
-5 & \texttt{stage5\_sota\_ood\_models\_and\_conformal.py} & 80/20 Train/Cal + Test & \texttt{prop05\_stage5\_calibrated\_ood.onnx}, unscaled ECE & CQR \\
+4 & \texttt{stage4\_compile\_latex\_and\_figures.py} & Stage~3 JSON & Baseline \texttt{.tex} table, TikZ, \& Markdown report \\
+5 & \texttt{stage5\_sota\_ood\_models\_and\_conformal.py} & 80/20 Train/Cal + Test & \texttt{prop05\_stage5\_calibrated\_ood.onnx}, unscaled ECE \& CQR \\
 6 & \texttt{stage6\_hard\_near\_ood\_and\_honeynet\_ablation.py} & Stage~5 checkpoint + 5 stress suites & \texttt{prop05\_stage6\_near\_ood\_ablation.json} (Wilcoxon) \\
 7 & \texttt{stage7\_real\_ics\_datasets\_and\_wire\_ood.py} & SKAB CSVs + \texttt{triton/modbus/dnp3} PCAPs & \texttt{prop05\_stage7\_real\_ics\_wire\_ood.json} + 2 ONNX \\
-8 & \texttt{stage8\_compile\_thesis\_tables\_and\_figures.py} & Stages 5--7 JSONs & \texttt{prop05\_thesis\_sota\_tables.tex}, TikZ & Report \\
+8 & \texttt{stage8\_compile\_thesis\_tables\_and\_figures.py} & Stages 5--7 JSONs & \texttt{prop05\_thesis\_sota\_tables.tex}, TikZ \& Report \\
 \bottomrule
 \end{tabular}%
 }

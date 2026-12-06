@@ -10,7 +10,7 @@ We design two complementary neural architectures sharing a common tri-output epi
 \subsection{Frame-Level \texttt{CalibratedDualHeadOODNet}}
 For single-cycle 16-channel substation telemetry ($\Delta t = 10\,\text{ms}$), \texttt{CalibratedDualHeadOODNet} processes standardized inputs $\mathbf{x}_t \in \mathbb{R}^{16}$ through:
 \begin{enumerate}
-    \item \textbf{Input Projection & Residual Backbone:} A linear projection ($16 \to 64$) with \texttt{LayerNorm} and $\mathrm{SiLU}$ activation feeds a residual block ($\mathbf{h} + \mathcal{F}(\mathbf{h})$) incorporating $p = 0.15$ dropout for regularizing epistemic representation boundaries.
+    \item \textbf{Input Projection \& Residual Backbone:} A linear projection ($16 \to 64$) with \texttt{LayerNorm} and $\mathrm{SiLU}$ activation feeds a residual block ($\mathbf{h} + \mathcal{F}(\mathbf{h})$) incorporating $p = 0.15$ dropout for regularizing epistemic representation boundaries.
     \item \textbf{Latent Bottleneck:} A projection compresses residual activations into an isometric $32$-dimensional embedding $\mathbf{z} \in \mathbb{R}^{32}$ normalized via \texttt{LayerNorm}.
     \item \textbf{Dual Heads:} A linear classification head maps $\mathbf{z} \mapsto \mathbf{z}_L \in \mathbb{R}^K$ ($K=4$ known operational classes), while a symmetric nonlinear decoder maps $\mathbf{z} \mapsto \hat{\mathbf{x}}_t \in \mathbb{R}^{16}$.
 \end{enumerate}
@@ -20,7 +20,7 @@ For sliding physical sensor windows ($W=12$, $d=12$ SKAB channels) and wire-pack
 \begin{enumerate}
     \item \textbf{Dilated Causal 1D Convolutions:} Two stacked 1D convolutional layers (kernel size $3$, dilations $1$ and $2$, $d_{\text{model}} = 48$) with $\mathrm{GELU}$ activations capture multi-scale local dynamics.
     \item \textbf{Multi-Head Self-Attention Pooling:} A $4$-head self-attention block with residual \texttt{LayerNorm} aggregates global window dependencies, pooled equally between the terminal step and temporal mean ($\mathbf{h}_{\text{pool}} = 0.5\mathbf{h}_{W} + 0.5\bar{\mathbf{h}}$).
-    \item \textbf{Latent Bottleneck & Sequence Decoder:} Projects $\mathbf{h}_{\text{pool}}$ into $\mathbf{z} \in \mathbb{R}^{24}$, emitting $K$-class logits $\mathbf{z}_L$ and a full sequence reconstruction $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times d}$.
+    \item \textbf{Latent Bottleneck \& Sequence Decoder:} Projects $\mathbf{h}_{\text{pool}}$ into $\mathbf{z} \in \mathbb{R}^{24}$, emitting $K$-class logits $\mathbf{z}_L$ and a full sequence reconstruction $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times d}$.
 \end{enumerate}
 
 \subsection{Multi-Task Composite Training Objective}
@@ -91,7 +91,7 @@ Evaluate deterministic physical CBF invariant $h(\mathbf{x}_t)$ inside \texttt{i
 \section{Non-Saturated Near-OOD and Real-World Evaluation Protocol}
 A critical contribution of our methodology is eliminating synthetic ceiling-effect saturation. Standard synthetic OOD benchmarks often place unseen zero-days far outside training variance, causing MSP, ODIN, Energy, and Entropy detectors to tie at $1.0000$ AUROC ($p = 1.0$). To establish rigorous scientific discrimination, our evaluation introduces:
 \begin{enumerate}
-    \item \textbf{Five Hard Near-OOD & EMI Stress Regimes (Stage~6):} Stealthy Coil Mimicry (perturbing coupled electrical channels while preserving marginal ranges), Low-Amplitude Sensor Drift, Protocol Replay with Jitter, and full open-set evaluation under $20\,\text{dB}$ and $10\,\text{dB}$ industrial AWGN EMI.
+    \item \textbf{Five Hard Near-OOD \& EMI Stress Regimes (Stage~6):} Stealthy Coil Mimicry (perturbing coupled electrical channels while preserving marginal ranges), Low-Amplitude Sensor Drift, Protocol Replay with Jitter, and full open-set evaluation under $20\,\text{dB}$ and $10\,\text{dB}$ industrial AWGN EMI.
     \item \textbf{Real Physical Cross-Fault OOD (SKAB, Stage~7):} Training exclusively on steady-state operation, Valve-1 cavitation, and Actuator Drift, while holding out completely unseen Valve-2 hydraulic surges and Rotor mechanical imbalance faults.
     \item \textbf{Port-Agnostic Genuine Wire-Traffic OOD (\texttt{TRITON} + \texttt{DNP3}, Stage~7):} Training on $20{,}000$ real Modbus packets using 8 strictly port-agnostic L4/L7 features (packet length, $\log(1+\Delta t)$, IP protocol, TCP flags, payload length, payload Shannon byte-entropy, normalized byte mean, and normalized byte standard deviation) and testing against $896$ genuine \texttt{pcapng} packets from \texttt{triton\_malware\_exec.pcap} and $214$ packets from \texttt{dnp3\_pipe.pcap}.
 \end{enumerate}

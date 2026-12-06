@@ -71,7 +71,7 @@ $\alpha = 0.05$ ($5.0\%$) & $1.4766$ & $6.00\%$ & $100.00\%$ \\
 \section{Stage 6: Hard Near-OOD and Industrial EMI Stress Analysis}
 \Cref{tab:ch6_near_ood} summarizes our non-saturated stress evaluation across five stealthy Near-OOD and EMI regimes over 10 stratified folds. Two striking failure modes emerge among competing baselines:
 \begin{enumerate}
-    \item \textbf{Stealthy Drift & Replay Collapse:} Logit-only detectors fail to flag manifold-adjacent deviations, with MSP dropping to $0.6024$ on Low-Amplitude Sensor Drift ($0.7347$ on Protocol Replay) and Energy-OOD dropping even lower to $0.5653$ and $0.6307$.
+    \item \textbf{Stealthy Drift \& Replay Collapse:} Logit-only detectors fail to flag manifold-adjacent deviations, with MSP dropping to $0.6024$ on Low-Amplitude Sensor Drift ($0.7347$ on Protocol Replay) and Energy-OOD dropping even lower to $0.5653$ and $0.6307$.
     \item \textbf{EMI Fragility of Pure Latent Distance:} Under $20\,\text{dB}$ and $10\,\text{dB}$ industrial AWGN EMI, MSP ($0.4212$), Energy ($0.3831$), and even standalone Deep Mahalanobis ($0.3743$) degrade below random guessing ($<0.50$).
 \end{enumerate}
 Conversely, \textbf{Proposed Shannon-AE-Conformal XDR} sustains $\mathbf{0.9996\text{--}1.0000}$ AUROC with $\mathbf{0.00\%\text{--}0.03\%}$ FPR95 across all five regimes, achieving consistent statistical significance ($p = 1.95 \times 10^{-3}$, 10-fold paired Wilcoxon signed-rank test vs.\ MSP and Energy).
@@ -95,7 +95,7 @@ Severe EMI ($\text{SNR}=10\,\text{dB}$) & 0.4212 & 0.4408 & 0.3831 & 0.3743 & \t
 }
 \end{table}
 
-\section{Component Ablation & Closed-Loop Shadow-Honeynet Campaign}
+\section{Component Ablation \& Closed-Loop Shadow-Honeynet Campaign}
 To quantify the causal contribution of each modality in $\mathcal{U}_{\text{OOD}}$, \Cref{tab:ch6_ablation} evaluates five architectural variants on the combined Mimicry + Drift workload alongside closed-loop HoneyNet isolation across $3{,}186$ unseen zero-day frames. Normalized Shannon Entropy alone reaches $0.8022$ AUROC ($85.25\%$ FPR95) and Mahalanobis alone reaches $0.9679$ ($19.17\%$ FPR95), whereas autoencoder reconstruction closes coordinate-level mimicry completely ($1.0000$ AUROC, $0.00\%$ FPR95). Under Split-Conformal gating at $\alpha = 0.02$ ($\hat{q}=2.0650$), the Shadow-Honeynet isolates $\mathbf{3{,}185/3{,}186}$ zero-days ($\mathbf{99.97\%}$) at $2.89\%$ benign redirection and $\mathbf{0}$ unauthorized physical breaches.
 
 \begin{table}[htbp]
@@ -123,7 +123,7 @@ $\alpha = 0.05$ ($\hat{q}=1.4766$) & $3{,}185 / 3{,}186$ & $99.97\%$ & $6.00\%$ 
 }
 \end{table}
 
-\section{Tier 3 & Tier 4: Real Physical SKAB Cross-Faults and Genuine Wire \texttt{TRITON} Validation}
+\section{Tier 3 \& Tier 4: Real Physical SKAB Cross-Faults and Genuine Wire \texttt{TRITON} Validation}
 Real-world industrial data strips away synthetic simplifications. Using gap-separated exchangeable block splits ($W=12$ for SKAB, $W=16$ for wire PCAPs), Stage~7 benchmarks four temporal SOTA architectures (\texttt{TCN\_MSP\_Baseline}, \texttt{PatchTST\_Energy\_OOD}, \texttt{Selective\_SSM\_Mamba\_OOD}, and \texttt{Proposed\_Temporal\_Shannon\_AE\_Conformal}) across both domains (\Cref{tab:ch6_real_ics,tab:ch6_stage7_conformal,fig:prop05_thesis_sota_auroc,fig:conformal_calibration}).
 
 \subsection{Real Physical SKAB Cross-Fault OOD}
@@ -169,7 +169,7 @@ Selective-SSM (Mamba) & 0.5289 & 0.6585 & 56.82\% & 0.0907 & 0.9933 & 0.9896 & 3
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Real Dataset & Risk Level} & \textbf{Quantile $\hat{q}_{1-\alpha}$} & \textbf{ID False Redir.} & \textbf{Regime 1 Recall} & \textbf{Regime 2 Recall} & \textbf{Combined Recall} \\
+\textbf{Real Dataset \& Risk Level} & \textbf{Quantile $\hat{q}_{1-\alpha}$} & \textbf{ID False Redir.} & \textbf{Regime 1 Recall} & \textbf{Regime 2 Recall} & \textbf{Combined Recall} \\
 \midrule
 SKAB ($\alpha = 0.02$) & $5.8636$ & $0.38\%$ & $100.0\%$ (Valve-2) & $100.0\%$ (Rotor) & $100.0\%$ \\
 SKAB ($\alpha = 0.05$) & $5.2043$ & $1.52\%$ & $100.0\%$ (Valve-2) & $100.0\%$ (Rotor) & $100.0\%$ \\

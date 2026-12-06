@@ -13,18 +13,18 @@
 \toprule
 \textbf{Subsystem / Parameter} & \textbf{Configured Value} & \textbf{Stage / Scope} \\
 \midrule
-Deterministic Seed & \texttt{58} (PyTorch & NumPy); \texttt{580} (Near-OOD) & Stages 2--7 \\
+Deterministic Seed & \texttt{58} (PyTorch \& NumPy); \texttt{580} (Near-OOD) & Stages 2--7 \\
 Frame Backbone (\texttt{CalibratedDualHeadOODNet}) & $d_{\text{in}}=16 \to 64 \to \text{Latent }32 \to K=4$ ($\text{Dropout}=0.15$) & Stage 5--6 \\
-Temporal Backbone (\texttt{ProposedTemporalShannonAENet}) & 2-Layer Dilated 1D-TCN ($d=48$, dilations $1,2$) + 4-Head Attn + $\text{Latent }24$ & Stage 7 (SKAB & Wire) \\
-Optimizer & Learning Rate Schedule & \texttt{AdamW} ($\text{lr}=2.5\times 10^{-3}$, $\text{wd}=2\times 10^{-4}$), Cosine Annealing & Stages 5 & 7 \\
-Training Epochs & Batch Size & $45$ epochs ($B=128$, Stage 5); $30$ epochs ($B=96$, Stage 7) & Stages 5 & 7 \\
-Reconstruction Loss Weight ($\lambda_{\text{rec}}$) & $0.50$ (Frame Substation); $0.65$ (Temporal SKAB & Wire) & Stages 5 & 7 \\
-Exact Calibration Split & $80/20$ ID Train/Cal (Stage 5); $3:1:1$ Non-Overlapping Blocks (Stage 7) & Stages 5 & 7 \\
-NLL Optimal Temperature $T^*$ & $0.250$ (Scenario~58); $1.1156$ (SKAB); $1.4384$ (Wire PCAPs) & Stages 5 & 7 \\
+Temporal Backbone (\texttt{ProposedTemporalShannonAENet}) & 2-Layer Dilated 1D-TCN ($d=48$, dilations $1,2$) + 4-Head Attn + $\text{Latent }24$ & Stage 7 (SKAB \& Wire) \\
+Optimizer \& Learning Rate Schedule & \texttt{AdamW} ($\text{lr}=2.5\times 10^{-3}$, $\text{wd}=2\times 10^{-4}$), Cosine Annealing & Stages 5 \& 7 \\
+Training Epochs \& Batch Size & $45$ epochs ($B=128$, Stage 5); $30$ epochs ($B=96$, Stage 7) & Stages 5 \& 7 \\
+Reconstruction Loss Weight ($\lambda_{\text{rec}}$) & $0.50$ (Frame Substation); $0.65$ (Temporal SKAB \& Wire) & Stages 5 \& 7 \\
+Exact Calibration Split & $80/20$ ID Train/Cal (Stage 5); $3:1:1$ Non-Overlapping Blocks (Stage 7) & Stages 5 \& 7 \\
+NLL Optimal Temperature $T^*$ & $0.250$ (Scenario~58); $1.1156$ (SKAB); $1.4384$ (Wire PCAPs) & Stages 5 \& 7 \\
 Tri-Modal Fusion Weights $(w_H, w_{\text{AE}}, w_M)$ & $(0.40, 0.35, 0.25)$ Frame; $(0.35, 0.40, 0.25)$ Temporal & Stages 5--7 \\
 Split-Conformal Risk Levels ($\alpha$) & $\{0.01, 0.02, 0.05\}$ (Exact finite-sample quantile $\lceil (n+1)(1-\alpha)\rceil / n$) & Stages 5--7 \\
-ONNX Export & Runtime Threads & Opset $17$, Dynamic Batch Axis, \texttt{intra\_op=1, inter\_op=1} & Stages 5 & 7 \\
-Python & Accelerator Runtime & Python 3.14 (\texttt{/opt/sentinel-stack/venv/bin/python3}), CPUExecutionProvider & All Stages \\
+ONNX Export \& Runtime Threads & Opset $17$, Dynamic Batch Axis, \texttt{intra\_op=1, inter\_op=1} & Stages 5 \& 7 \\
+Python \& Accelerator Runtime & Python 3.14 (\texttt{/opt/sentinel-stack/venv/bin/python3}), CPUExecutionProvider & All Stages \\
 \bottomrule
 \end{tabular}%
 }
@@ -50,9 +50,9 @@ Every experimental artifact, dataset, trained ONNX weight file, and LaTeX output
 \texttt{models/prop05\_stage5\_calibrated\_ood.onnx} & ONNX Opset 17 ($65\,\text{KB}$) & Single-thread $8.79\,\mu\text{s}$ frame router \\
 \texttt{models/prop05\_stage7\_skab\_temporal\_ood.onnx} & ONNX Opset 17 ($124\,\text{KB}$) & Single-thread $31.80\,\mu\text{s}$ SKAB router \\
 \texttt{models/prop05\_stage7\_wire\_triton\_ood.onnx} & ONNX Opset 17 ($118\,\text{KB}$) & Single-thread $31.50\,\mu\text{s}$ wire router \\
-\texttt{results/prop05\_stage5\_sota\_conformal.json} & JSON Summary & Stage~5 calibration, conformal & ONNX metrics \\
-\texttt{results/prop05\_stage6\_near\_ood\_ablation.json} & JSON Summary & Stage~6 Near-OOD, ablation & HoneyNet campaign \\
-\texttt{results/prop05\_stage7\_real\_ics\_wire\_ood.json} & JSON Summary & Stage~7 real SKAB & wire TRITON metrics \\
+\texttt{results/prop05\_stage5\_sota\_conformal.json} & JSON Summary & Stage~5 calibration, conformal \& ONNX metrics \\
+\texttt{results/prop05\_stage6\_near\_ood\_ablation.json} & JSON Summary & Stage~6 Near-OOD, ablation \& HoneyNet campaign \\
+\texttt{results/prop05\_stage7\_real\_ics\_wire\_ood.json} & JSON Summary & Stage~7 real SKAB \& wire TRITON metrics \\
 \bottomrule
 \end{tabular}%
 }
@@ -72,8 +72,8 @@ Every experimental artifact, dataset, trained ONNX weight file, and LaTeX output
 \midrule
 Bridge Subnet & \texttt{10.240.158.0/24} (GW \texttt{.1}) & Isolated Docker Bridge & Zero collision with host or Scenarios 51--63 \\
 \texttt{ics-guard} CBF Engine & \texttt{aryo-ics verify-cbf} & C++20 ($12.05\,\text{ns}$) & Deterministic $220\,\text{kV}$ / $50\,\text{Hz}$ physical gate \\
-\texttt{mock\_plc} HoneyNet Decoy & \texttt{127.0.0.1:15502} & Modbus/TCP & Holding register anchor & zero-day payload sink \\
-\texttt{sentinel-nexus} Telemetry & \texttt{127.0.0.1:9443} & HTTP / gRPC JSON & Live oil thermal ($64.20\,^\circ\text{C}$) & frequency polling \\
+\texttt{mock\_plc} HoneyNet Decoy & \texttt{127.0.0.1:15502} & Modbus/TCP & Holding register anchor \& zero-day payload sink \\
+\texttt{sentinel-nexus} Telemetry & \texttt{127.0.0.1:9443} & HTTP / gRPC JSON & Live oil thermal ($64.20\,^\circ\text{C}$) \& frequency polling \\
 \bottomrule
 \end{tabular}%
 }
