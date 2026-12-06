@@ -1,0 +1,72 @@
+\chapter{Methodology: Amortized Neural Shapley and Sub-Basin De-Smearing}
+\label{ch:methodology}
+
+\section{Design Science Research Methodology (DSRM) and CRISP-ML(Q)}
+This research adheres to Design Science Research Methodology (DSRM) coupled with the CRISP-ML(Q) quality-assured machine learning lifecycle. Across nine automated stages (\texttt{stage0} through \texttt{stage8}), we progress from live multi-container digital-twin provisioning (\texttt{57\_dl_xai\_water\_dosing}) and physical anchor harvesting to dual-head neural Shapley training, 570-sensor sub-basin scaling, coupled-physics smearing stress testing, closed-loop surgical quarantine, domain fine-tuning on real hardware and wire corpora, and automated LaTeX/TikZ synthesis.
+
+\section{Dual-Head Neural Architectures for De-Smeared Attribution}
+We formulate two single-pass neural explainers sharing the tri-output interface $(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) = \mathcal{M}_{\theta,\psi}(\mathbf{x}_t)$:
+
+\subsection{Spatial Frame & 570-Sensor \texttt{AmortizedNeuralShapleyXAINet}}
+To localize compromised sensors across both a 16-channel water-dosing bus ($D=16$, $30{,}264$ parameters) and a full 570-sensor municipal water plant ($D=570$, $271{,}066$ parameters):
+\begin{enumerate}
+    \item \textbf{Head 1 (Coupled Reconstruction Autoencoder $f_\theta$):} Maps standardized telemetry $\mathbf{x}_t \in \mathbb{R}^D$ through a LayerNorm-SiLU encoder ($D \to H \to d_z$) into latent embedding $\mathbf{z}_t \in \mathbb{R}^{d_z}$ ($d_z=8$ for $D=16$; $d_z=48$ for $D=570$) and symmetric decoder $\hat{\mathbf{x}}_t \in \mathbb{R}^D$.
+    \item \textbf{Head 2 (Sub-Basin Folded De-Smearing Explainer $g_\psi$):} A naive dense explainer mapping $3D \to H_{\text{xai}} \to D$ for $D=570$ requires $>1.1\text{M}$ parameters and suffers severe sample starvation when individual channels are attacked sparsely. Because physical water treatment plants are modularly organized into coupled 16-channel sub-basins ($B_{\text{sub}} = \lceil D/16 \rceil = 36$, padded to $576$ and sliced back to $570$), we fold $(\mathbf{x}_t,\ \mathbf{x}_t-\hat{\mathbf{x}}_t,\ |\mathbf{x}_t-\hat{\mathbf{x}}_t|)$ into parallel sub-basin tensors of shape $(\text{Batch}, B_{\text{sub}}, 48)$ conditioned on global latent context $\mathbf{z}_t$:
+    \begin{align}
+        \mathbf{h}_{t,b} &= \mathbf{W}_{\text{proj}}\big[\mathbf{x}_{t,b}\,\|\,(\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b})\,\|\,|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big] + \mathbf{W}_{\text{ctx}}\mathbf{z}_t, \\
+        \mathbf{z}_{\phi,t,b} &= \mathrm{MLP}_{\text{de-smear}}(\mathbf{h}_{t,b}) + \mathbf{W}_{\text{inv}}|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|, \\
+        \hat{\boldsymbol{\phi}}_{t,b} &= \mathrm{Softplus}(\mathbf{z}_{\phi,t,b}) \in \mathbb{R}^{16}_+.
+    \end{align}
+    Sharing $(\mathbf{W}_{\text{proj}}, \mathrm{MLP}_{\text{de-smear}}, \mathbf{W}_{\text{inv}})$ across all $B_{\text{sub}}=36$ sub-basins yields a $36\times$ increase in training sample efficiency per sensor channel while keeping the 570-sensor ONNX graph compact ($1.10\,\text{MB}$) and fast ($16.81\,\mu\text{s}$ batch, $54.48\,\mu\text{s}$ single-threaded ONNX).
+\end{enumerate}
+
+\subsection{Temporal Sequence \texttt{TemporalNeuralShapleyXAINet} (Pre-Trained + Fine-Tuned)}
+For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ on real hardware (SKAB $W=12$, UCI 6-Axis Robot $W=15$, Wire PCAPs $W=16$), \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ parameters) combines:
+\begin{enumerate}
+    \item \textbf{Dilated 1D-TCN + Multi-Head Self-Attention Backbone:} Two 1D convolutional layers (kernel $3$, dilations $1$ and $2$, $d_{\text{model}}=48$) followed by 4-head self-attention and residual LayerNorm pooling ($\mathbf{h}_{\text{pool}} = 0.5\mathbf{h}_W + 0.5\bar{\mathbf{h}}$) compress window dynamics into $\mathbf{z}_t \in \mathbb{R}^{16}$ and reconstruct $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times D}$.
+    \item \textbf{Fine-Tunable Inverse-Coupling & Channel-Gated Explainer:} Computes temporal mean signed residual $\bar{\mathbf{d}}_t = \frac{1}{W}\sum_{\tau=1}^W (\mathbf{X}_{t,\tau} - \hat{\mathbf{X}}_{t,\tau})$, absolute residual $\bar{\mathbf{r}}_t$, and input magnitude $\bar{\mathbf{a}}_t$, applying a learnable inverse-coupling operator $\mathbf{W}_{\text{inv}}$ modulated by channel gate $\mathbf{g}_c = \mathrm{Softplus}(\boldsymbol{\gamma}_c)$:
+    \begin{equation}
+        \mathbf{s}_{\text{de-smear}} = |\mathbf{W}_{\text{inv}}\bar{\mathbf{d}}_t| \odot \mathbf{g}_c, \qquad \hat{\boldsymbol{\phi}}_t = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{xai}}([\bar{\mathbf{a}}_t\,\|\,\bar{\mathbf{r}}_t\,\|\,\mathbf{s}_{\text{de-smear}}\,\|\,\mathbf{z}_t]) + 1.25\mathbf{s}_{\text{de-smear}} + 0.85\bar{\mathbf{a}}_t\odot\mathbf{g}_c\big).
+    \end{equation}
+\end{enumerate}
+
+\section{Two-Phase Training, Completeness Regularization, and Domain Fine-Tuning}
+Training proceeds in two decoupled phases:
+\begin{enumerate}
+    \item \textbf{Phase 1 (Clean Operational Manifold Pre-Training):} The autoencoder backbone $f_\theta$ is trained exclusively on clean operational telemetry $\mathcal{D}_{\text{clean}}$ via mean squared error $\mathcal{L}_{\text{AE}}(\theta) = \mathbb{E}[\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2]$, after which $\theta$ is frozen and per-channel residual standard deviations $\boldsymbol{\sigma}_{\text{res}}$ are calibrated.
+    \item \textbf{Phase 2 (Amortized De-Smearing & Fine-Tuning):} The explainer head $g_\psi$ is trained (or fine-tuned on real SKAB, UCI Robot, and Wire fault splits) using a three-term composite objective:
+    \begin{equation}
+        \mathcal{L}_{\text{XAI}}(\psi) = \mathcal{L}_{\text{BCE}}(\mathbf{z}_\phi, \mathbf{m}^*_t; w_{\text{pos}}) + \lambda_{\text{smear}}\,\frac{1}{D}\sum_{i=1}^D \hat{\phi}_{t,i}(1 - m^*_{t,i}) + \lambda_{\text{comp}}\left(\sum_{i=1}^D \hat{\phi}_{t,i} - \sum_{i=1}^D m^*_{t,i}|x_{t,i}-\hat{x}_{t,i}|\right)^2,
+    \end{equation}
+    where $\mathcal{L}_{\text{BCE}}$ supervises true root-cause channels $\mathbf{m}^*_t \in \{0,1\}^D$, $\lambda_{\text{smear}} = 0.45$ penalizes attribution smearing onto healthy coupled sensors ($m^*_{t,i}=0$), and $\lambda_{\text{comp}} = 0.05$ enforces axiomatic Shapley completeness.
+\end{enumerate}
+
+\section{Quantitative XAI Evaluation Metrics}
+Every method is evaluated across six quantitative metrics:
+\begin{enumerate}
+    \item \textbf{Top-1 and Top-3 Root-Cause Localization Accuracy (\%):} Fraction of fault events where the highest-ranked channel ($\arg\max_j \hat{\phi}_j$) or top-3 channels intersect the ground-truth root-cause set $S^*$.
+    \item \textbf{Mean Reciprocal Rank ($\mathrm{MRR}$) & $\mathrm{NDCG@3}$:} $\mathrm{MRR} = \frac{1}{N}\sum_{n=1}^N (\min_{i \in S^*_n} \mathrm{rank}_n(i))^{-1}$.
+    \item \textbf{Cross-Sensor Smearing Ratio ($\mathrm{SSR} \downarrow$):} Defined in \eqref{eq:ssr}, measuring the fraction of attribution energy leaked onto unattacked channels $j \notin S^*$.
+    \item \textbf{Deletion Faithfulness ($\Delta\text{Anomaly}\,\% \uparrow$):} Percentage reduction in anomaly score $\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2$ when the top-$k$ attributed sensors and their coupled cascade $(\mathbf{I}+\mathbf{C})^\top$ are surgically masked and healed.
+    \item \textbf{Single-Threaded ONNX Latency ($\mu\text{s}$) & SIMD Gate ($68.4\,\text{ns}$):} Un-clamped batch-1 CPU latency.
+    \item \textbf{Closed-Loop Plant Continuity (\%):} Percentage of fault episodes maintained in safe continuous operation via surgical sensor quarantine (\Cref{alg:ch4_quarantine}) without whole-plant trips or physical CBF breaches.
+\end{enumerate}
+
+\begin{algorithm}[htbp]
+\caption{Closed-Loop Amortized Neural Shapley XAI \& Surgical Sensor Quarantine}
+\label{alg:ch4_quarantine}
+\KwIn{Telemetry $\mathbf{x}_t \in \mathbb{R}^D$, frozen ONNX model $\mathcal{M}_{\theta,\psi}$, anomaly threshold $\tau_{\text{anom}}$, CBF $h(\cdot)$}
+\KwOut{Healed state $\tilde{\mathbf{x}}_t$ or deterministic fallback interlock}
+Execute single-threaded ONNX forward pass: $(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) \leftarrow \mathcal{M}_{\theta,\psi}(\mathbf{x}_t)$\;
+\If{$\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2 \ge \tau_{\text{anom}}$}{
+    Select top-$k$ root-cause channels $S_{\text{quar}} \leftarrow \mathrm{TopK}(\hat{\boldsymbol{\phi}}_t, k)$ via $68.4\,\text{ns}$ AVX-512 SIMD gate\;
+    Surgically heal localized channels: $\tilde{x}_{t,j} \leftarrow \hat{x}_{t,j}$ for $j \in S_{\text{quar}}$, else $x_{t,j}$\;
+    Evaluate deterministic physical safety inside \texttt{ics-guard} ($12.05\,\text{ns}$): $h(\tilde{\mathbf{x}}_t) \ge 0$\;
+    \If{$h(\tilde{\mathbf{x}}_t) \ge 0$}{
+        Seal forensic event to \texttt{.slab} v2 (\texttt{0x534C4142}) \& continue plant operation with $\tilde{\mathbf{x}}_t$\;
+        \Return{\texttt{SURGICAL\_HEALED\_CONTINUE}}\;
+    }
+    \Return{\texttt{SAFE\_FALLBACK\_TRIP}}\;
+}
+\Return{\texttt{NOMINAL\_CONTINUE}}\;
+\end{algorithm}
