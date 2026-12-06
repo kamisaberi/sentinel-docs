@@ -1,0 +1,37 @@
+\chapter{Discussion, Hypothesis Verification, and Conclusion}
+\label{ch:conclusion}
+
+\section{Verification of Research Questions and Hypotheses}
+Our four-tier empirical findings directly resolve all four research questions and confirm Hypotheses \textbf{H1--H4}:
+\begin{itemize}
+    \item \textbf{RQ1 / H1 (Confirmed):} Under coupled physical cascade propagation, \texttt{AmortizedNeuralShapleyXAINet} elevated Top-1 localization from $42.00\%$ (\texttt{Raw\_AE\_Residual}) and $41.00\%$ (\texttt{KernelSHAP-320}) to $\mathbf{97.33\%}$ ($100.00\%$ Top-3, $p = 1.953\times 10^{-3}$), slashing Cross-Sensor Smearing Ratio (SSR) from $0.7289$ down to $\mathbf{0.1144}$ and improving Deletion Faithfulness from $16.74\%$ to $\mathbf{30.15\%}$.
+    \item \textbf{RQ2 / H2 (Confirmed):} Sub-basin weight folding scaled single-pass attribution to the 570-sensor municipal water plant with $\mathbf{85.00\%}$ Top-1 and $\mathbf{91.67\%}$ Top-3 accuracy at $16.808\,\mu\text{s}$ batch ($\mathbf{4{,}809.3\times}$ faster than \texttt{KernelSHAP-320}'s $80.84\,\text{ms}$) and $54.483\,\mu\text{s}$ single-threaded ONNX streaming.
+    \item \textbf{RQ3 / H3 (Confirmed):} Closed-loop Surgical Sensor Quarantine inside \texttt{ics-guard} ($12.05\,\text{ns}$) sustained $\mathbf{97.33\%}$ continuous plant operation with $\mathbf{0.00\%}$ physical breaches, outperforming binary shutdowns ($0.00\%$ continuity) and KernelSHAP quarantine ($41.00\%$ continuity at $620.0\,\mu\text{s}$).
+    \item \textbf{RQ4 / H4 (Confirmed):} Fine-tuned temporal neural Shapley attribution achieved $\mathbf{100.00\%}$ Top-1 ($0.0285$ SSR) on real SKAB physical loops, $\mathbf{88.44\%}$ Top-1 ($\mathbf{100.00\%}$ Top-3, $0.1102$ SSR) on real UCI 6-Axis Robot collisions, and $\mathbf{100.00\%}$ Top-1 ($0.1309$ SSR) on genuine \texttt{TRITON} \texttt{pcapng} wire captures at $36.33\text{--}48.00\,\mu\text{s}$ single-threaded ONNX streaming.
+\end{itemize}
+
+\section{Comparative Threat-Model Coverage Matrix}
+\Cref{tab:ch7_threat_coverage} synthesizes root-cause localization resilience across six adversarial ICS fault regimes, demonstrating that our architecture is the sole paradigm maintaining $>85\%\text{--}100\%$ Top-1 localization and sub-$55\,\mu\text{s}$ execution across all regimes.
+
+\begin{table}[htbp]
+\centering
+\caption{Threat-model root-cause localization matrix across six adversarial ICS vectors and competing XAI paradigms.}
+\label{tab:ch7_threat_coverage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Adversarial Fault / Attack Vector} & \textbf{Raw AE Residual} & \textbf{Grad $\times$ Input / IG-40} & \textbf{LIME-200 / KernelSHAP} & \textbf{PatchTST / Mamba} & \textbf{Proposed Neural Shapley XAI} \\
+\midrule
+Uncoupled Single-Sensor Spike & $97.67\%\text{--}100\%$ & $96.00\%\text{--}100\%$ & $95.67\%\text{--}100\%$ (Slow) & --- & \textbf{$97.67\%\text{--}100\%$ ($68.4\,\text{ns}$ SIMD)} \\
+Coupled Water-Dosing Cascade & $42.00\%$ ($0.73$ SSR) & $35.67\%\text{--}42.00\%$ & $41.00\%\text{--}42.67\%$ & --- & \textbf{$97.33\%$ Top-1 / $100\%$ Top-3 ($0.1144$ SSR)} \\
+Bottleneck-Canceling ($k=3$ Spoof) & $42.67\%$ ($0.66$ SSR) & $39.67\%\text{--}42.00\%$ & $43.00\%\text{--}45.67\%$ & --- & \textbf{$94.67\%$ Top-1 / $100\%$ Top-3 ($0.1407$ SSR)} \\
+Stealthy Low-Amplitude Drift ($1.4\sigma$) & $8.67\%$ (Fails) & $9.67\%$ (Fails) & $7.00\%\text{--}12.00\%$ (Fails) & --- & \textbf{$91.00\%$ Top-1 / $99.0\%$ Top-3 ($0.2190$ SSR)} \\
+Severe Industrial EMI ($10\,\text{dB}$) & $39.00\%$ & $39.33\%\text{--}43.00\%$ & $38.33\%\text{--}41.00\%$ & --- & \textbf{$85.67\%$ Top-1 / $96.0\%$ Top-3 ($0.3300$ SSR)} \\
+Real SKAB / UCI Robot / Wire \texttt{TRITON} & $1.02\%\text{--}87.95\%$ & $3.23\%\text{--}87.05\%$ & Prohibitive Latency & $9.01\%\text{--}83.48\%$ & \textbf{$88.44\%\text{--}100.0\%$ Top-1 / $100\%$ Top-3} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Limitations and Future Research Directions}
+Two operational boundaries guide future extensions: (i) surgical sensor substitution requires that fewer than $50\%$ of redundant coupled channels within a single 16-sensor sub-basin are simultaneously blinded; if an adversary blinds an entire sub-basin, cooperative Physics-Informed Neural Network (PINN) state reconstruction (\texttt{prop11}) or safe fallback tripping is required; and (ii) adapting the de-smearing head to a newly commissioned physical plant benefits from automated online Jacobian system identification.
