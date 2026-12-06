@@ -1,0 +1,167 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm, headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{remark}{Remark}[chapter]
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{listings}
+
+\lstset{
+    backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{teal!60!black}\itshape,
+    frame=single,
+    framerule=0.8pt,
+    rulecolor=\color{teal!60!black},
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{orange!70!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    xleftmargin=14pt,
+    aboveskip=10pt,
+    belowskip=10pt,
+    showstringspaces=false,
+    tabsize=4
+}
+
+\usepackage{cite}
+\usepackage[strings]{underscore}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+\newcommand{\thesistitle}{Sub-Microsecond Explainable AI (XAI) and Amortized Neural Shapley Attribution for Root-Cause Sensor Localization and Surgical Quarantine in High-Dimensional Cyber-Physical Systems}
+\newcommand{\thesisauthor}{Kamran Saberifard}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\Large\textsc{Master of Science Thesis in Cybersecurity}\par}
+    \vspace{1.5cm}
+    \rule{\linewidth}{1.2pt}\\[0.6cm]
+    {\LARGE\bfseries \thesistitle\par}
+    \vspace{0.4cm}
+    \rule{\linewidth}{1.2pt}\\[1.6cm]
+    {\large Submitted in partial fulfillment of the requirements for the degree of\\[0.2cm]
+    \textbf{Master of Science (M.Sc.) in Cybersecurity}\par}
+    \vspace{1.8cm}
+    {\Large\textbf{Author:} \thesisauthor\par}
+    \vspace{0.5cm}
+    {\large Research Lineage: Blackbox Sentinel Ecosystem / Aryorithm Technologies B.V.\\
+    Preliminary Artifact DOI: \texttt{10.5281/zenodo.23598779}\par}
+    \vfill
+    {\large December 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Declaration of Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Authorship}
+I, \textbf{\thesisauthor}, declare that this thesis titled, ``\textit{\thesistitle}'', and the work presented in it are my own. I confirm that this work was performed wholly while in candidature for a Master of Science degree in Cybersecurity, all external sources are explicitly cited, and all empirical experiments across the Blackbox Sentinel Ecosystem, the live multi-container Docker digital twin (\texttt{57\_dl\_xai\_water\_dosing}), the Skoltech Anomaly Benchmark (SKAB), the UCI 6-Axis Industrial Robot Force/Torque repository, and genuine industrial wire-traffic captures (\texttt{triton\_malware\_exec.pcap}, \texttt{dnp3\_pipe.pcap}, \texttt{modbus.pcap}, and \texttt{ModbusTCP.pcap}) are fully reproducible.
+\vspace{1.2cm}
+\noindent\textbf{Signed:} \thesisauthor \hfill \textbf{Date:} December 2026
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Deep neural anomaly detectors protecting high-dimensional Cyber-Physical Systems (CPS) and Industrial Control Systems (ICS)—such as 570-sensor municipal drinking-water dosing facilities, 6-axis robotic assembly cells, and electrical substations—routinely act as opaque ``black boxes.'' When a cyber-attacker compromises $k \in \{1,2,3\}$ sensors or actuators, existing Explainable AI (XAI) paradigms fail due to two simultaneous operational crises: (i) iterative post-hoc explainers such as \texttt{KernelSHAP} ($320$ coalitions), \texttt{LIME} ($200$ perturbations), and \texttt{Integrated Gradients} (\texttt{IG-40}) require $40\text{--}320$ forward/backward passes per frame ($194.66\,\mu\text{s}$ on 16 channels and $80.84\,\text{ms}$ on 570 channels), violating microsecond PLC scan cycles by up to four orders of magnitude; and (ii) in physically coupled plants, an attack on a primary sensor cascades through the plant coupling Jacobian $(\mathbf{I}+\mathbf{C})$ while shared autoencoder bottlenecks smear reconstruction residuals across healthy neighbors. Under coupled physical propagation, naive \texttt{Raw\_AE\_Residual}, \texttt{IG-40}, and \texttt{KernelSHAP-320} collapse to $35.67\%\text{--}43.00\%$ Top-1 accuracy ($7.00\%\text{--}9.67\%$ under $1.4\sigma$ stealthy drift), misattributing faults to healthy downstream symptoms and forcing $100\%$ whole-plant emergency shutdowns.
+
+Anchored inside the five-tier, 15-component \textbf{Blackbox Sentinel Ecosystem} (\texttt{libxinfer.so}, $68.4\,\text{ns}$ C++20 SIMD top-$k$ attribution gates, TPM~2.0 silicon roots, and $12.05\,\text{ns}$ \texttt{ics-guard} Control Barrier Functions), this thesis introduces a \textbf{Dual-Head Amortized Neural Shapley and Jacobian De-Smearing XAI} architecture (\texttt{AmortizedNeuralShapleyXAINet} and its temporal extension \texttt{TemporalNeuralShapleyXAINet}). By coupling a residual reconstruction autoencoder $f_\theta$ with a sub-basin folded de-smearing explainer head $g_\psi$ ($36$ parallel 16-channel sub-basins conditioned on global latent context) trained under root-cause supervision, axiomatic Shapley completeness, and off-target $\ell_1$ smearing suppression, the network inverts cross-sensor physical coupling in a single deterministic forward pass.
+
+Across a four-tier validation protocol, the proposed framework demonstrates decisive superiority: (i) on the five-domain uncoupled baseline workbench, it achieves $100.0\%$ Top-1 localization at $68.4\,\text{ns}$ SIMD latency ($6{,}099\times\text{--}10{,}655\times$ faster than \texttt{KernelSHAP} and \texttt{IG-40}); (ii) inside live Docker twin \texttt{Scenario 57} (\texttt{10.240.157.0/24}), it achieves $\mathbf{96.33\%}$ Top-1 and $\mathbf{100.00\%}$ Top-3 ($0.1200$ Smearing Ratio SSR, $9.972\,\mu\text{s}$ single-threaded ONNX streaming at $100{,}283.8\,\text{fps}$) on 16 coupled channels, and $\mathbf{85.00\%}$ Top-1 ($\mathbf{91.67\%}$ Top-3, $54.483\,\mu\text{s}$ ONNX at $18{,}354.3\,\text{fps}$, $\mathbf{4{,}809.3\times}$ faster than \texttt{KernelSHAP-320}) across a 570-sensor full water plant; (iii) across five coupled-physics and $10\,\text{dB}$ EMI stress regimes, it sustains $85.67\%\text{--}97.33\%$ Top-1 ($p = 1.953\times 10^{-3}$ vs.\ Raw AE and KernelSHAP) and enables closed-loop \textbf{Surgical Sensor Quarantine} inside \texttt{ics-guard} ($12.05\,\text{ns}$), sustaining $\mathbf{97.33\%}$ continuous plant operation with $\mathbf{0.00\%}$ physical breaches; and (iv) fine-tuned temporal XAI validation across real \textbf{SKAB} physical loops ($\mathbf{100.00\%}$ Top-1, $0.0285$ SSR, $36.33\,\mu\text{s}$ ONNX), real \textbf{UCI 6-Axis Industrial Robot} collisions ($\mathbf{88.44\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $48.00\,\mu\text{s}$ ONNX), and genuine \textbf{\texttt{triton\_malware\_exec.pcap}} ($896$ \texttt{pcapng} packets) + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures ($\mathbf{100.00\%}$ Top-1, $39.22\,\mu\text{s}$ ONNX).
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I express my sincere gratitude to my academic supervisor for their rigorous methodological guidance, insistence on empirical depth, and continuous encouragement to bridge game-theoretic Explainable AI with deterministic industrial control resilience. I also acknowledge the engineering foundations of the Blackbox Sentinel Ecosystem and the open-source maintainers of the SKAB benchmark, the UCI Machine Learning Repository, and the ICS security packet repositories.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Nomenclature and Mathematical Symbols}
+\addcontentsline{toc}{chapter}{Nomenclature and Mathematical Symbols}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\toprule
+\textbf{Symbol / Acronym} & \textbf{Definition} \\ \midrule
+$\mathbf{x}_t \in \mathbb{R}^D$ & Cyber-physical telemetry vector across $D$ sensors ($D=16$ bus, $D=570$ full plant) \\
+$\mathbf{X}_t \in \mathbb{R}^{W \times D}$ & Causal temporal window of length $W$ ($W=12$ SKAB, $W=15$ UCI Robot, $W=16$ Wire) \\
+$\mathbf{C} \in \mathbb{R}^{D \times D}$ & Cross-sensor physical coupling Jacobian matrix ($\mathbf{x}_{\text{obs}} = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$) \\
+$S^* \subset \{1,\dots,D\}$ & Ground-truth compromised root-cause sensor set ($|S^*| = k \in \{1, 2, 3\}$) \\
+$f_\theta(\mathbf{x}_t) = (\hat{\mathbf{x}}_t, \mathbf{z}_t)$ & Head~1 coupled reconstruction autoencoder and latent bottleneck embedding \\
+$g_\psi(\mathbf{x}_t, \hat{\mathbf{x}}_t, \mathbf{z}_t) = \hat{\boldsymbol{\phi}}_t$ & Head~2 sub-basin folded Amortized Neural Shapley & Jacobian De-Smearing explainer \\
+$\phi_i(\mathbf{x}_t)$ & Exact game-theoretic Shapley attribution value for sensor channel $i$ \\
+$\mathrm{SSR} \in [0, 1]$ & Cross-Sensor Smearing Ratio (fraction of attribution energy leaked onto $j \notin S^*$) \\
+$\mathrm{MRR}$ / $\mathrm{NDCG@3}$ & Mean Reciprocal Rank and Normalized Discounted Cumulative Gain at rank $3$ \\
+$h(\mathbf{x}_t) \ge 0$ & Control Barrier Function (CBF) safety invariant enforced by \texttt{ics-guard} ($12.05\,\text{ns}$) \\
+$\tilde{\mathbf{x}}_t$ & Surgically healed telemetry vector ($\tilde{x}_{t,j^*} \leftarrow \hat{x}_{t,j^*}$ on quarantined channel $j^*$) \\
+\texttt{libxinfer.so} & Zero-allocation C++20 ONNX Runtime & $68.4\,\text{ns}$ AVX2/AVX-512 SIMD top-$k$ engine \\
+\texttt{.slab} / \texttt{.spkg} & Immutable binary forensic vault (\texttt{0x534C4142}) and signed eBPF vaccine bundle \\
+\bottomrule
+\end{tabular}
+}
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_background_literature}
+\input{chapters/ch03_sentinel_ecosystem}
+\input{chapters/ch03b_cartridges_and_twins}
+\input{chapters/ch04_methodology}
+\input{chapters/ch05_implementation_digital_twin}
+\input{chapters/ch06_empirical_evaluation}
+\input{chapters/ch07_discussion_conclusion}
+\input{chapters/ch08_industrial_deployment_and_safety_case}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+\input{chapters/appendix}
+\input{chapters/appendix_code_and_schematics}
+\input{chapters/appendix_xai_de_smearing_and_twins}
+\input{chapters/appendix_visual_diagrams_and_pipeline}
+
+\end{document}
