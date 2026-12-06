@@ -100,7 +100,7 @@ Closed-Loop Plant Continuity & $42.00\%$ ($58\%$ Trip) & $42.00\%$ & $35.67\%$ &
 \subsection{Axiomatic Shapley Attribution and Cross-Sensor Smearing}
 Given an anomaly scoring functional $\mathcal{A}(\mathbf{x}_t) = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$ over $D$ sensors, the exact game-theoretic Shapley value \cite{shapley1953value,lundberg2017shap} for sensor $i \in \{1,\dots,D\}$ is:
 \begin{equation}
-    \phi_i(\mathbf{x}_t) = \sum_{S \subseteq \{1,\dots,D\}\setminus\{i\}} \frac{|S|!(D-|S|-1)!}{D!} \big(\mathcal{A}(\mathbf{x}_{t,S\cup\{i\}}) - \mathcal{A}(\mathbf{x}_{t,S})\big).
+    \resizebox{0.88\columnwidth}{!}{$\displaystyle \phi_i(\mathbf{x}_t) = \sum_{S \subseteq \{1,\dots,D\}\setminus\{i\}} \frac{|S|!(D-|S|-1)!}{D!} \big(\mathcal{A}(\mathbf{x}_{t,S\cup\{i\}}) - \mathcal{A}(\mathbf{x}_{t,S})\big).$}
     \label{eq:shapley_def}
 \end{equation}
 Evaluating \eqref{eq:shapley_def} requires $2^D$ coalitions (approximated via $M=320$ regressions in \texttt{KernelSHAP}). Worse, in a physically coupled plant where a sparse root-cause vector $\boldsymbol{\delta}_{\text{root}}$ (supported on $S^* \subset \{1,\dots,D\}$) induces observed telemetry $\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$, downstream symptom channels $j \notin S^*$ carry non-zero physical deviations $(\mathbf{C}^\top \boldsymbol{\delta}_{\text{root}})_j \neq 0$.
@@ -111,7 +111,7 @@ Let $\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \bo
 
 To quantify attribution leakage onto unattacked channels, we define the \emph{Cross-Sensor Smearing Ratio} ($\mathrm{SSR} \in [0, 1]$, lower is better):
 \begin{equation}
-    \mathrm{SSR}(\hat{\boldsymbol{\phi}}, S^*) = \frac{\sum_{j \notin S^*} \max(0, \hat{\phi}_j)}{\sum_{i \in S^*} \max(0, \hat{\phi}_i) + \sum_{j \notin S^*} \max(0, \hat{\phi}_j) + \epsilon}.
+    \resizebox{0.88\columnwidth}{!}{$\displaystyle \mathrm{SSR}(\hat{\boldsymbol{\phi}}, S^*) = \frac{\sum_{j \notin S^*} \max(0, \hat{\phi}_j)}{\sum_{i \in S^*} \max(0, \hat{\phi}_i) + \sum_{j \notin S^*} \max(0, \hat{\phi}_j) + \epsilon}.$}
     \label{eq:ssr}
 \end{equation}
 
@@ -174,10 +174,10 @@ As illustrated in \cref{fig:prop04_arch}, we instantiate two single-pass neural 
 \begin{enumerate}
     \item \textbf{Spatial Frame \& 570-Sensor \texttt{AmortizedNeuralShapleyXAINet}:} Head~1 ($f_\theta$) maps $\mathbf{x}_t \in \mathbb{R}^D$ through a LayerNorm-SiLU encoder-decoder ($D \to H \to d_z \to H \to D$). To scale Head~2 ($g_\psi$) from $D=16$ ($30{,}264$ params) to $D=570$ ($271{,}066$ params) without parameter explosion or sample starvation, we fold $(\mathbf{x}_t, \mathbf{x}_t-\hat{\mathbf{x}}_t, |\mathbf{x}_t-\hat{\mathbf{x}}_t|)$ into $B_{\text{sub}} = \lceil D/16 \rceil = 36$ parallel 16-channel sub-basins $(\text{Batch}, 36, 48)$ conditioned on global latent context $\mathbf{z}_t$:
     \begin{equation}
-        \mathbf{h}_{b} = \mathbf{W}_{\text{proj}}\big[\mathbf{x}_{t,b}\,\|\,(\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b})\,\|\,|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big] + \mathbf{W}_z \mathbf{z}_t,
+        \resizebox{0.88\columnwidth}{!}{$\displaystyle \mathbf{h}_{b} = \mathbf{W}_{\text{proj}}\big[\mathbf{x}_{t,b}\,\|\,(\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b})\,\|\,|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big] + \mathbf{W}_z \mathbf{z}_t,$}
     \end{equation}
     \begin{equation}
-        \hat{\boldsymbol{\phi}}_{t,b} = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{de-smear}}(\mathbf{h}_b) + \mathbf{W}_{\text{inv}}|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big).
+        \resizebox{0.88\columnwidth}{!}{$\displaystyle \hat{\boldsymbol{\phi}}_{t,b} = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{de-smear}}(\mathbf{h}_b) + \mathbf{W}_{\text{inv}}|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big).$}
     \end{equation}
     Because all 36 sub-basins share $(\mathbf{W}_{\text{proj}}, \mathrm{MLP}_{\text{de-smear}}, \mathbf{W}_{\text{inv}})$, every localized training fault updates all 36 sub-basins simultaneously ($36\times$ sample efficiency).
     \item \textbf{Temporal Sequence \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ params):} Combines two dilated causal 1D convolutions (dilations $1,2$) with 4-head Multi-Head Self-Attention, sequence reconstruction $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times D}$, and a fine-tunable inverse-coupling de-smearing head with learnable channel gates.
