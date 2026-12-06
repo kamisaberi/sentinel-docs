@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.6cm,
+    goal/.style={draw, rectangle, fill=blue!7, minimum width=3.5cm, minimum height=0.9cm, align=center, font=\footnotesize},
+    strat/.style={draw, trapezium, trapezium left angle=72, trapezium right angle=108, fill=orange!10, minimum width=4.2cm, align=center, font=\footnotesize},
+    evid/.style={draw, ellipse, fill=green!10, minimum width=3.1cm, align=center, font=\scriptsize}
+]
+\node[goal] (g0) {\textbf{G1:} Compromised ICS Sensors Localized\\\& Surgically Quarantined Within One PLC Cycle};
+\node[strat, below=0.65cm of g0] (s1) {\textbf{S1:} Sub-Basin De-Smearing Neural Shapley +\\$68.4\,\text{ns}$ SIMD Gate + \texttt{ics-guard} CBF Substitution};
+\node[goal, below left=0.8cm and 1.1cm of s1] (g1) {\textbf{G2:} De-Smeared Top-1\\Root-Cause Recall ($\ge 85\%$)};
+\node[goal, below=0.8cm of s1] (g2) {\textbf{G3:} Microsecond Scan\\Compliance ($<55\,\mu\text{s}$)};
+\node[goal, below right=0.8cm and 1.1cm of s1] (g3) {\textbf{G4:} Continuous Operation\\With $0\%$ Physical Breaches};
+
+\node[evid, below=0.6cm of g1] (e1) {\textbf{E1:} $96.33\%$ (16ch), $85.0\%$ (570ch)\\$100\%$ SKAB \& Triton};
+\node[evid, below=0.6cm of g2] (e2) {\textbf{E2:} $9.97\text{--}54.48\,\mu\text{s}$ ONNX\\$4{,}809\times$ vs.\ KernelSHAP};
+\node[evid, below=0.6cm of g3] (e3) {\textbf{E3:} $97.33\%$ Continuity\\$0.00\%$ Breaches ($12.05\,\text{ns}$)};
+
+\draw[-{Stealth}, thick] (g0) -- (s1);
+\draw[-{Stealth}, thick] (s1) -- (g1);
+\draw[-{Stealth}, thick] (s1) -- (g2);
+\draw[-{Stealth}, thick] (s1) -- (g3);
+\draw[-{Stealth}, thick] (g1) -- (e1);
+\draw[-{Stealth}, thick] (g2) -- (e2);
+\draw[-{Stealth}, thick] (g3) -- (e3);
+\end{tikzpicture}%
+}
+\caption{Goal Structuring Notation (GSN) assurance case linking de-smeared root-cause localization, microsecond ONNX execution, and closed-loop surgical sensor quarantine.}
+\label{fig:gsn_assurance_case}
+\end{figure}
