@@ -1,0 +1,25 @@
+\chapter{Discussion, Hypothesis Verification, and Conclusion}
+\label{ch:conclusion}
+
+\section{Verification of Research Questions and Hypotheses}
+Our multi-tier empirical evidence directly resolves all four research questions and confirms Hypotheses \textbf{H1--H4}:
+\begin{itemize}
+    \item \textbf{RQ1 / H1 (Confirmed):} On five-domain open-set telemetry, Normalized Shannon Entropy XDR elevated OOD AUROC from $0.7924$ (MSP) and $0.8529$ (10-pass MC-Dropout) to $\mathbf{0.9961}$, slashing FPR95 from $79.18\%$ down to $\mathbf{1.40\%}$ at $1.955\,\mu\text{s}$ ($3.5\times$ faster than MC-Dropout).
+    \item \textbf{RQ2 / H2 (Confirmed):} Eliminating heuristic calibration scaling and fitting NLL Temperature Scaling ($T^*$) strictly on held-out calibration splits achieved $0.0000$ unscaled ECE on Scenario~58 and $0.0016$ ECE on real wire captures, while Split-Conformal gating at $\alpha = 0.02$ bounded empirical benign redirection to $0.38\%$ (SKAB) and $0.23\%$ (Wire PCAPs).
+    \item \textbf{RQ3 / H3 (Confirmed):} Under five non-saturated Near-OOD mimicry and $10\,\text{dB}$ EMI workloads, MSP ($0.4212\text{--}0.9345$), Energy ($0.3831\text{--}0.7327$), and standalone Mahalanobis ($0.3743$ at $10\,\text{dB}$) degraded substantially, whereas tri-modal fusion sustained $\mathbf{0.9996\text{--}1.0000}$ AUROC ($p = 1.95 \times 10^{-3}$).
+    \item \textbf{RQ4 / H4 (Confirmed):} On real physical SKAB cross-faults ($1.0000$ AUROC) and port-agnostic real wire \texttt{TRITON} \texttt{pcapng} captures ($0.9994$ AUROC, $100.0\%$ Triton isolation), \texttt{Proposed\_Temporal\_Shannon\_AE\_Conformal} outperformed \texttt{1D-TCN}, \texttt{PatchTST}, and \texttt{Mamba-SSM} ($p = 1.953 \times 10^{-3}$) at $31.50\text{--}31.80\,\mu\text{s}$ single-threaded ONNX streaming latency.
+\end{itemize}
+
+\section{Theoretical Insight: Why Logit-Only SOTA Collapses on Real ICS}
+A central theoretical finding of this monograph is the systematic inversion ($0.1011\text{--}0.3687$ AUROC) exhibited by logit-only temporal baselines (\texttt{TCN-MSP} and \texttt{PatchTST-Energy}) on unseen SKAB Valve-2/Rotor faults and wire \texttt{DNP3}/\texttt{TRITON} traffic. Because ReLU/GELU feature norms scale monotonically with abnormal sensor excursions (e.g., severe cavitation pressure spikes or burst packet entropy), logits along a dominant known class ray grow larger in magnitude than during steady-state operation, driving softmax entropy downward and energy scores lower. Fusing temperature-scaled Shannon entropy with input-space autoencoder reconstruction surprise and latent Mahalanobis density resolves this fundamental geometric pathology.
+
+\section{Limitations and Operational Boundaries}
+Three engineering boundaries guide real-world deployment:
+\begin{enumerate}
+    \item \textbf{Exchangeability Under Seasonal Process Drift:} Split-Conformal bounds hold whenever calibration and production blocks remain exchangeable; major plant turnarounds or seasonal load transitions require periodic online quantile recalibration (e.g., sliding-window Adaptive Conformal Inference).
+    \item \textbf{Decoy Interaction Depth:} Extended multi-day adversary engagement inside \texttt{mock\_plc} depends on maintaining realistic stateful ladder-logic register responses across diverse vendor dialects.
+    \item \textbf{Physical Observability Boundaries:} As corroborated by complementary Proposition~17 findings, complete blinding of primary current/voltage sensors necessitates cooperative Physics-Informed Neural Network (PINN) state reconstruction (\texttt{prop11}).
+\end{enumerate}
+
+\section{Future Research Directions}
+Promising extensions include Adaptive Conformal Inference (ACI) under non-stationary seasonal drift, automated \texttt{xinfer-forge} eBPF bytecode synthesis directly from \texttt{mock\_plc} AST traces, and federated cross-substation Mahalanobis centroid sharing anchored by TPM~2.0 remote attestation.
