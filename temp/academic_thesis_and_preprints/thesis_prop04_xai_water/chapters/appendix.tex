@@ -1,0 +1,283 @@
+\chapter{Hyperparameters, Extended Figures, and Kernel Specifications}
+\label{app:hyperparams}
+
+\section{Model Hyperparameters and Hardware Environment}
+\Cref{tab:app_hyper} consolidates every architectural, optimization, sub-basin folding, and runtime execution parameter across Stages~2--7 of Proposition~04 to guarantee bit-level reproducibility.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete hyperparameter, sub-basin folding, and runtime specification across all Proposition~04 stages.}
+\label{tab:app_hyper}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Subsystem / Parameter} & \textbf{Configured Value} & \textbf{Stage / Scope} \\
+\midrule
+Deterministic Seed & \texttt{57} (16-Ch \& Stage 7); \texttt{570} (570-Sensor Plant) & Stages 2--7 \\
+16-Ch Backbone (\texttt{AmortizedNeuralShapleyXAINet}) & $D=16 \to H=64 \to d_z=8 \to 64 \to 16$ ($30{,}264$ params) & Stage 5--6 \\
+570-Sensor Backbone (\texttt{AmortizedNeuralShapleyXAINet}) & $D=570 \to H=192 \to d_z=48$; $B_{\text{sub}}=36\times 16$ ($271{,}066$ params) & Stage 5 \\
+Sub-Basin De-Smearing Head ($g_\psi$) & $48 \to 128 \to 128 \to 16$ + $\mathbf{W}_{\text{inv}} \in \mathbb{R}^{16\times 16}$ shared across basins & Stages 5--6 \\
+Temporal XAI Backbone (\texttt{TemporalNeuralShapleyXAINet}) & 2-Layer Dilated 1D-TCN ($d=48$, dilations $1,2$) + 4-Head Attn + $d_z=16$ & Stage 7 \\
+Optimizer \& Learning Rate & \texttt{AdamW} ($\text{lr}=3\times 10^{-3}$ AE, $2.5\times 10^{-3}$ XAI head, $\text{wd}=10^{-4}$) & Stages 5 \& 7 \\
+Training Epochs \& Batch Size & $35+40$ epochs ($B=128$, Stage 5); $24+34$ epochs ($B=64$, Stage 7) & Stages 5 \& 7 \\
+De-Smearing \& Completeness Weights & $\lambda_{\text{smear}}=0.45$, $\lambda_{\text{comp}}=0.05$, $w_{\text{pos}}=6.4$ ($16$-ch) / $18.0$ ($570$-ch) & Stages 5--7 \\
+ONNX Export \& Runtime Threads & Opset $17$, Dynamic Batch Axis, \texttt{intra\_op=1, inter\_op=1} & Stages 5 \& 7 \\
+C++20 SIMD & CBF Hardware Gates & $68.4\,\text{ns}$ AVX-512 Top-$k$ Gate; $12.05\,\text{ns}$ \texttt{ics-guard} CBF & Tier 1 \& Tier 3 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Portable Relative-Path Reproducibility Inventory}
+\Cref{tab:app_inventory} indexes all executable scripts, datasets, exported ONNX models, and JSON verification logs inside \texttt{enhanced\_docker\_propositions/prop04\_xai\_570\_sensor\_water/}.
+
+\begin{table}[htbp]
+\centering
+\caption{Portable artifact inventory for end-to-end verification of Proposition~04.}
+\label{tab:app_inventory}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Artifact Path (Relative)} & \textbf{Format / Size} & \textbf{Verification Role} \\
+\midrule
+\texttt{run\_enhanced\_prop04.sh} & Bash Runner & End-to-end Stages 0--8 orchestrator \\
+\texttt{data/train\_clean\_live.npz} & Compressed NumPy & $5{,}000$ Scenario~57 clean water-dosing frames \\
+\texttt{data/test\_xai\_live.npz} & Compressed NumPy & $2{,}000$ eval frames ($600$ localized faults $k\in\{1,2,3\}$) \\
+\texttt{data/xai\_water\_corpus.slab} & \texttt{SLAB} v2 ($160{,}032\,\text{B}$) & Immutable binary forensic vault (\texttt{0x534C4142}) \\
+\texttt{models/prop04\_stage5\_xai\_16ch.onnx} & ONNX Opset 17 ($126.4\,\text{KB}$) & Single-thread $9.972\,\mu\text{s}$ 16-channel XAI explainer \\
+\texttt{models/prop04\_stage5\_xai\_570ch.onnx} & ONNX Opset 17 ($1{,}095.6\,\text{KB}$) & Single-thread $54.483\,\mu\text{s}$ 570-sensor XAI explainer \\
+\texttt{models/prop04\_stage7\_skab\_xai.onnx} & ONNX Opset 17 ($190.4\,\text{KB}$) & Single-thread $36.330\,\mu\text{s}$ fine-tuned SKAB explainer \\
+\texttt{models/prop04\_stage7\_uci\_robot\_xai.onnx} & ONNX Opset 17 ($197.5\,\text{KB}$) & Single-thread $47.997\,\mu\text{s}$ fine-tuned UCI Robot explainer \\
+\texttt{models/prop04\_stage7\_wire\_xai.onnx} & ONNX Opset 17 ($199.8\,\text{KB}$) & Single-thread $39.219\,\mu\text{s}$ fine-tuned Wire TRITON explainer \\
+\texttt{results/prop04\_stage5\_amortized\_xai.json} & JSON Summary & Stage~5 16-Ch \& 570-Ch localization \& ONNX metrics \\
+\texttt{results/prop04\_stage6\_coupled\_stress\_quarantine.json} & JSON Summary & Stage~6 stress regimes, ablation, \& surgical quarantine \\
+\texttt{results/prop04\_stage7\_real\_datasets\_xai.json} & JSON Summary & Stage~7 real SKAB, UCI Robot, \& Wire TRITON metrics \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{\texttt{Scenario 57} Container Topology and Port Bindings}
+\Cref{tab:app_scen57_net} documents the isolated Docker bridge network provisioned by \texttt{stage0\_provision\_scenario57.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Isolated Docker bridge network and service bindings for \texttt{57\_dl\_xai\_water\_dosing}.}
+\label{tab:app_scen57_net}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Service / Node} & \textbf{Network / Endpoint} & \textbf{Protocol / Cartridge} & \textbf{Operational Function} \\
+\midrule
+Bridge Subnet & \texttt{10.240.157.0/24} (GW \texttt{.1}) & Isolated Docker Bridge & Zero collision with host or Scenarios 51--63 \\
+\texttt{ics-guard} CBF Engine & \texttt{aryo-ics verify-cbf} & C++20 ($12.05\,\text{ns}$) & Deterministic pH/pressure CBF \& surgical healing \\
+Water Dosing PLC Nodes & \texttt{127.0.0.1:15701--15703} & Modbus/TCP FC \texttt{0x03} & Holding register anchor ($\text{Reg}_0=5.00$, $\text{pH}=7.32$) \\
+\texttt{sentinel-nexus} XAI Plane & \texttt{127.0.0.1:9443/api/v1/threats/xai} & HTTP / gRPC JSON & Live thermal ($74.5\,^\circ\text{C}$) \& vibration ($1.24\,\text{mm/s}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Extended Empirical Figures (TikZ / PGFPlots)}
+\Cref{fig:app_stress_bars,fig:app_ablation_bars,fig:app_onnx_latency} provide extended visual comparisons across Stage~6 coupled-physics stress regimes, component ablations, and single-threaded ONNX tail latency percentiles.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7pt,
+    width=14.2cm,
+    height=6.0cm,
+    ymin=0, ymax=112,
+    ylabel={Top-1 Root-Cause Localization (\%)},
+    symbolic x coords={Cascade, CancelK3, Drift14, EMI20, EMI10},
+    xtick=data,
+    xticklabels={Coupled Cascade, Bottleneck Cancel ($k=3$), Stealthy $1.4\sigma$ Drift, Industrial EMI (20dB), Severe EMI (10dB)},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=4, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!65] coordinates {(Cascade,42.0) (CancelK3,42.7) (Drift14,8.7) (EMI20,41.0) (EMI10,39.0)};
+\addplot[fill=orange!75] coordinates {(Cascade,35.7) (CancelK3,39.7) (Drift14,9.7) (EMI20,37.0) (EMI10,39.3)};
+\addplot[fill=blue!55] coordinates {(Cascade,41.0) (CancelK3,43.0) (Drift14,7.0) (EMI20,41.7) (EMI10,41.0)};
+\addplot[fill=teal!85!black] coordinates {(Cascade,97.3) (CancelK3,94.7) (Drift14,91.0) (EMI20,96.7) (EMI10,85.7)};
+\legend{Raw AE Residual, Integrated Gradients (IG-40), KernelSHAP-320, \textbf{Proposed Neural Shapley XAI}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Stage~6 Top-1 root-cause localization (\%) across all five coupled-physics and industrial EMI stress regimes.}
+\label{fig:app_stress_bars}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=13.5cm,
+    height=5.6cm,
+    ymin=0, ymax=112,
+    ylabel={Localization Accuracy (\%)},
+    symbolic x coords={RawAE, GradIn, InvOnly, NoLatent, FullProp},
+    xtick=data,
+    xticklabels={1. Raw AE Only, 2. Grad$\times$Input, 3. Inv-Matrix Only, 4. MLP No Latent, 5. Full Proposed},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=cyan!65!black] coordinates {(RawAE,42.0) (GradIn,42.0) (InvOnly,54.0) (NoLatent,92.0) (FullProp,97.33)};
+\addplot[fill=teal!85!black] coordinates {(RawAE,87.33) (GradIn,89.33) (InvOnly,94.0) (NoLatent,97.33) (FullProp,100.0)};
+\legend{Top-1 Localization Accuracy ($\uparrow$), Top-3 Localization Accuracy ($\uparrow$)}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Stage~6 five-variant architectural ablation on Coupled Cascade Water Dosing.}
+\label{fig:app_ablation_bars}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=13.8cm,
+    height=5.6cm,
+    ymin=0, ymax=190,
+    ylabel={1-Thread ONNX Latency ($\mu\text{s}$)},
+    symbolic x coords={Water16, SKAB, WirePCAP, UCIRobot, Plant570},
+    xtick=data,
+    xticklabels={16-Ch Water, Real SKAB ($W=12$), Real Wire ($W=16$), UCI Robot ($W=15$), 570-Sensor Plant},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=3, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!80!black] coordinates {(Water16,10.0) (SKAB,36.3) (WirePCAP,39.2) (UCIRobot,48.0) (Plant570,54.5)};
+\addplot[fill=blue!60!black] coordinates {(Water16,10.2) (SKAB,50.3) (WirePCAP,52.1) (UCIRobot,100.0) (Plant570,78.1)};
+\addplot[fill=orange!80!black] coordinates {(Water16,11.1) (SKAB,88.1) (WirePCAP,70.5) (UCIRobot,172.8) (Plant570,167.4)};
+\legend{Mean Latency ($\mu\text{s}$), p95 Latency ($\mu\text{s}$), p99 Tail Latency ($\mu\text{s}$)}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Single-threaded \texttt{onnxruntime} streaming latency percentiles ($\text{batch}=1$) across all five exported ONNX XAI models.}
+\label{fig:app_onnx_latency}
+\end{figure}
+
+\section{Statistical Significance Summary (Wilcoxon Signed-Rank Tests)}
+\Cref{tab:app_wilcoxon} consolidates all paired Wilcoxon signed-rank tests and 95\% bootstrap confidence intervals across Stages~1, 3, 6, and~7.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete paired Wilcoxon signed-rank tests and 95\% bootstrap CIs across Tier~1, Stage~3, Stage~6, and Stage~7.}
+\label{tab:app_wilcoxon}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Benchmark / Regime} & \textbf{Comparator Baseline} & \textbf{Proposed Mean} & \textbf{Baseline Mean} & \textbf{Mean Diff} & \textbf{95\% CI} & \textbf{Wilcoxon $p$} \\
+\midrule
+Tier~1: 5-Domain Latency (ns) & \texttt{KernelSHAP\_320} & $68.4\,\text{ns}$ & $417{,}184.1\,\text{ns}$ & $-417{,}115.7\,\text{ns}$ & $[320.9\text{k}, 595.5\text{k}]$ & $5.978 \times 10^{-100}$ \\
+Stage~3: Scenario~57 Latency (ns) & \texttt{KernelSHAP\_320} & $68.4\,\text{ns}$ & $530{,}472.7\,\text{ns}$ & $-530{,}404.3\,\text{ns}$ & $[345.3\text{k}, 848.6\text{k}]$ & $6.083 \times 10^{-51}$ \\
+Stage~6: Coupled Cascade Top-1 & \texttt{Raw\_AE} / \texttt{K-SHAP} & $97.33\%$ & $42.00\%$ / $41.00\%$ & $+55.33\%$ / $+56.33\%$ & $[95.33\%, 99.00\%]$ & $1.953 \times 10^{-3}$ \\
+Stage~6: Bottleneck Cancel ($k=3$) & \texttt{Raw\_AE} / \texttt{K-SHAP} & $94.67\%$ & $42.67\%$ / $43.00\%$ & $+52.00\%$ / $+51.67\%$ & $[92.67\%, 96.67\%]$ & $1.953 \times 10^{-3}$ \\
+Stage~6: Stealthy $1.4\sigma$ Drift & \texttt{Raw\_AE} / \texttt{K-SHAP} & $91.00\%$ & $8.67\%$ / $7.00\%$ & $+82.33\%$ / $+84.00\%$ & $[86.67\%, 95.00\%]$ & $1.953 \times 10^{-3}$ \\
+Stage~6: Industrial EMI ($20\,\text{dB}$) & \texttt{Raw\_AE} / \texttt{K-SHAP} & $96.67\%$ & $41.00\%$ / $41.67\%$ & $+55.67\%$ / $+55.00\%$ & $[95.00\%, 98.33\%]$ & $1.953 \times 10^{-3}$ \\
+Stage~6: Severe EMI ($10\,\text{dB}$) & \texttt{Raw\_AE} / \texttt{K-SHAP} & $85.67\%$ & $39.00\%$ / $41.00\%$ & $+46.67\%$ / $+44.67\%$ & $[81.67\%, 89.33\%]$ & $1.953 \times 10^{-3}$ \\
+Stage~7: Real SKAB Physical & \texttt{Raw\_AE} / \texttt{PatchTST} & $100.00\%$ & $40.20\%$ / $20.98\%$ & $+59.80\%$ / $+79.02\%$ & $[100.0\%, 100.0\%]$ & $1.953 \times 10^{-3}$ \\
+Stage~7: Real UCI 6-Axis Robot & \texttt{Raw\_AE} / \texttt{PatchTST} & $88.28\%$ & $1.03\%$ / $8.97\%$ & $+87.24\%$ / $+79.31\%$ & $[86.38\%, 90.00\%]$ & $1.953 \times 10^{-3}$ \\
+Stage~7: Real Wire \texttt{TRITON+DNP3} & \texttt{Raw\_AE} / \texttt{PatchTST} & $100.00\%$ & $88.18\%$ / $83.64\%$ & $+11.82\%$ / $+16.36\%$ & $[100.0\%, 100.0\%]$ & $7.81\times 10^{-3}$ / $1.95\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{C++20 \texttt{libxinfer.so} SIMD \& \texttt{ics-guard} Surgical Quarantine ABI}
+Listing~\ref{lst:cpp_ffi} defines the zero-allocation C++20 interface connecting \texttt{libxinfer.so} ($68.4\,\text{ns}$ SIMD top-$k$ selector) and \texttt{ics-guard} ($12.05\,\text{ns}$ surgical sensor healing and CBF verification).
+
+\begin{lstlisting}[language=C++, caption={Zero-allocation C++20 FFI contract for Proposition~04 SIMD top-$k$ attribution and surgical sensor quarantine.}, label={lst:cpp_ffi}]
+#pragma once
+#include <cstdint>
+
+namespace sentinel::xai {
+struct SurgicalQuarantineVerdict {
+    uint16_t top3_channels[3];
+    float top3_shapley_phi[3];
+    float cbf_h_margin;
+    uint8_t quarantine_action; // 0=NOMINAL, 1=SURGICAL_HEALED_CONTINUE, 2=SAFE_FALLBACK_TRIP
+};
+
+extern "C" {
+    int32_t xinfer_simd_topk_attribution(const float* phi_vec, uint32_t d_channels, SurgicalQuarantineVerdict* out) noexcept; // 68.4 ns
+    bool ics_guard_surgical_heal_and_verify(float* state_vec, const float* recon_vec, const uint16_t* quar_cols, uint32_t k_cols, float* h_out) noexcept; // 12.05 ns
+}
+}
+\end{lstlisting}
+
+\section{Declarative \texttt{Scenario 57} Manifest and Archived JSON Telemetry}
+Listings~\ref{lst:scen57_manifest}, \ref{lst:app_stage5_json}, and~\ref{lst:app_stage7_json} archive the exact JSON outputs emitted by Stage~1, Stage~5, and Stage~7.
+
+\begin{lstlisting}[caption={Verified Scenario~57 dataset manifest (\texttt{prop04\_live\_manifest.json}).}, label={lst:scen57_manifest}]
+{
+  "scenario": "57_dl_xai_water_dosing",
+  "nodes_registered": 0, "cbf_verify_rc": 0,
+  "xai_endpoint_online": true, "sensor_ctl_online": false,
+  "live_anchor": { "temperature_c": 74.5, "vibration_mm_s": 1.24, "modbus_reg0": 5.0 },
+  "train_frames": 5000, "eval_frames": 2000, "localized_faults": 600,
+  "slab_bytes": 160032, "pcap_bytes": 61024, "csv_bytes": 382264
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Archived Stage~5 16-Channel and 570-Sensor ONNX telemetry (\texttt{prop04\_stage5\_amortized\_xai.json}).}, label={lst:app_stage5_json}]
+{
+  "scale_16ch_coupled_water": {
+    "n_params": 30264, "onnx_bytes": 126427,
+    "Proposed_Amortized_Neural_Shapley_XAI": {
+      "top1_acc_pct": 96.33, "top3_acc_pct": 100.0, "mrr": 0.9811,
+      "ndcg3": 0.9587, "smearing_ratio_ssr": 0.12, "latency_us": 2.647, "speedup_vs_kshap": 73.5
+    },
+    "onnx_single_thread_streaming": {
+      "mean_us": 9.972, "p50_us": 9.552, "p95_us": 10.163, "p99_us": 11.112, "throughput_fps": 100283.8
+    }
+  },
+  "scale_570ch_full_plant": {
+    "n_params": 271066, "onnx_bytes": 1095621,
+    "Proposed_Amortized_Neural_Shapley_XAI": {
+      "top1_acc_pct": 85.0, "top3_acc_pct": 91.67, "mrr": 0.8864,
+      "ndcg3": 0.7963, "smearing_ratio_ssr": 0.9289, "latency_us": 16.808, "speedup_vs_kshap": 4809.3
+    },
+    "onnx_single_thread_streaming": {
+      "mean_us": 54.483, "p50_us": 49.075, "p95_us": 78.054, "p99_us": 167.389, "throughput_fps": 18354.3
+    }
+  }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Archived Stage~7 fine-tuned real SKAB, UCI Robot, and Wire TRITON summary (\texttt{prop04\_stage7\_real\_datasets\_xai.json}).}, label={lst:app_stage7_json}]
+{
+  "skab_physical_xai": {
+    "n_clean_pretrain": 2619, "n_finetune_train": 945, "n_test_events": 510, "n_params": 43032, "onnx_bytes": 190398,
+    "Proposed": { "top1_acc_pct": 100.0, "top3_acc_pct": 100.0, "mrr": 1.0, "ndcg3": 0.9973, "smearing_ratio_ssr": 0.0285 },
+    "onnx_single_thread_streaming": { "mean_us": 36.33, "p50_us": 34.364, "p95_us": 50.255, "p99_us": 88.05, "throughput_fps": 27525.5 }
+  },
+  "uci_robot_6axis_xai": {
+    "n_clean_pretrain": 1068, "n_finetune_train": 1092, "n_test_events": 588, "n_params": 44796, "onnx_bytes": 197454,
+    "Proposed": { "top1_acc_pct": 88.44, "top3_acc_pct": 100.0, "mrr": 0.9422, "ndcg3": 0.954, "smearing_ratio_ssr": 0.1102 },
+    "onnx_single_thread_streaming": { "mean_us": 47.997, "p50_us": 38.076, "p95_us": 99.97, "p99_us": 172.755, "throughput_fps": 20834.5 }
+  },
+  "wire_triton_pcap_xai": {
+    "n_clean_pretrain": 4659, "n_finetune_train": 416, "n_test_events": 224, "n_params": 45384, "onnx_bytes": 199806,
+    "Proposed": { "top1_acc_pct": 100.0, "top3_acc_pct": 100.0, "mrr": 1.0, "ndcg3": 1.0, "smearing_ratio_ssr": 0.1309 },
+    "onnx_single_thread_streaming": { "mean_us": 39.219, "p50_us": 36.769, "p95_us": 52.115, "p99_us": 70.539, "throughput_fps": 25498.1 }
+  }
+}
+\end{lstlisting}
