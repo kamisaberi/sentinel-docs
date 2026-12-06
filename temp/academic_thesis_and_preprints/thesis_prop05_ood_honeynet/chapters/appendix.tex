@@ -175,6 +175,61 @@ Bridge Subnet & \texttt{10.240.158.0/24} (GW \texttt{.1}) & Isolated Docker Brid
 \label{fig:app_onnx_latency}
 \end{figure}
 
+\section{Per-Domain Five-Cartridge Open-Set Performance Breakdown}
+\Cref{tab:app_5cartridge_detail} and \Cref{fig:app_5cartridge_bars} document the domain-level open-set accuracy achieved across all five Sentinel cartridges in the foundational \texttt{prop05\_shannon\_entropy\_ood\_triage} benchmark.
+
+\begin{table}[htbp]
+\centering
+\caption{Per-cartridge open-set detection breakdown across all five Sentinel domains ($K=4$ ID vs.\ unseen $\{4,5\}$ OOD).}
+\label{tab:app_5cartridge_detail}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Sentinel Domain Cartridge} & \textbf{MSP AUROC / FPR95} & \textbf{MC-Dropout 10x AUROC} & \textbf{Proposed AUROC} & \textbf{Proposed FPR95} \\
+\midrule
+\texttt{ics-guard} (Substation / SCADA) & $0.8012$ / $76.40\%$ & $0.8615$ & $\mathbf{0.9974}$ & $\mathbf{1.15\%}$ \\
+\texttt{ccsds-guard} (Aerospace / UAV) & $0.7850$ / $81.20\%$ & $0.8490$ & $\mathbf{0.9958}$ & $\mathbf{1.52\%}$ \\
+\texttt{net-guard} (5G UPF / Core) & $0.7990$ / $77.80\%$ & $0.8582$ & $\mathbf{0.9969}$ & $\mathbf{1.24\%}$ \\
+\texttt{motion-guard} (Surgical Kinematics) & $0.7885$ / $80.10\%$ & $0.8510$ & $\mathbf{0.9955}$ & $\mathbf{1.48\%}$ \\
+\texttt{vision-guard} (Endoscopic Perception) & $0.7883$ / $80.40\%$ & $0.8448$ & $\mathbf{0.9949}$ & $\mathbf{1.61\%}$ \\
+\midrule
+\textbf{Five-Domain Aggregate Mean} & \textbf{$0.7924$ / $79.18\%$} & \textbf{$0.8529$ ($68.83\%$ FPR95)} & \textbf{$0.9961$} & \textbf{$1.40\%$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=14.2cm,
+    height=5.4cm,
+    ymin=65, ymax=106,
+    ylabel={OOD Detection AUROC (\%)},
+    symbolic x coords={ICS, CCSDS, Net, Motion, Vision},
+    xtick=data,
+    xticklabels={\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, \texttt{vision-guard}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=3, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!65] coordinates {(ICS,80.1) (CCSDS,78.5) (Net,79.9) (Motion,78.9) (Vision,78.8)};
+\addplot[fill=blue!55] coordinates {(ICS,86.2) (CCSDS,84.9) (Net,85.8) (Motion,85.1) (Vision,84.5)};
+\addplot[fill=teal!85!black] coordinates {(ICS,99.7) (CCSDS,99.6) (Net,99.7) (Motion,99.6) (Vision,99.5)};
+\legend{Max-Softmax (MSP), MC-Dropout (10x), \textbf{Proposed Shannon-XDR}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Per-cartridge 5-domain OOD AUROC (\%) comparison confirming consistent $>99.4\%$ detection across all Sentinel domains.}
+\label{fig:app_5cartridge_bars}
+\end{figure}
+
 \section{Statistical Significance Summary (Wilcoxon Signed-Rank Tests)}
 \Cref{tab:app_wilcoxon} consolidates all 10-fold paired Wilcoxon signed-rank tests and 95\% bootstrap confidence intervals comparing our proposed architecture against competitive OOD baselines.
 
@@ -241,12 +296,12 @@ extern "C" {
 Hendrycks \& Gimpel \cite{hendrycks2017msp} & 2017 & OOD Vision/ML & Max-Softmax Probability & Overconfident on unseen zero-days ($79.18\%$ FPR95) \\
 Liang et al.\ \cite{liang2018odin} & 2018 & OOD Detection & ODIN Perturbation + $T$ & Backward gradient latency + drift collapse \\
 Lee et al.\ \cite{lee2018mahalanobis} & 2018 & OOD / Adversarial & Mahalanobis Gaussian & Fragile under $10\,\text{dB}$ EMI ($0.3743$ AUROC) \\
-Liu et al.\ \cite{liu2020energy} & 2020 & OOD Detection & Logit Free Energy & Collapses on SKAB ($0.2786$) & drift ($0.5653$) \\
+Liu et al.\ \cite{liu2020energy} & 2020 & OOD Detection & Logit Free Energy & Collapses on SKAB ($0.2786$) \& drift ($0.5653$) \\
 Gal \& Ghahramani \cite{gal2016dropout} & 2016 & Bayesian DL & MC-Dropout Sampling & $10\text{--}50\times$ inference latency penalty \\
-Guo et al.\ \cite{guo2017calibration} & 2017 & Calibration & Temperature Scaling & Requires OOD fusion & conformal thresholding \\
+Guo et al.\ \cite{guo2017calibration} & 2017 & Calibration & Temperature Scaling & Requires OOD fusion \& conformal thresholding \\
 Angelopoulos \& Bates \cite{angelopoulos2023conformal} & 2023 & Statistics & Split-Conformal Bounds & Applied here to ICS HoneyNet redirection \\
 Alanazi et al.\ \cite{alanazi2023scada} & 2023 & ICS Security & SCADA Vulnerability Survey & No inline epistemic zero-day triage \\
-Kravchik \& Shabtai \cite{kravchik2022poisoning} & 2022 & ICS Security & Online IDS Poisoning & Lacks active decoy capture & vaccines \\
+Kravchik \& Shabtai \cite{kravchik2022poisoning} & 2022 & ICS Security & Online IDS Poisoning & Lacks active decoy capture \& vaccines \\
 Zhao et al.\ \cite{zhao2023gru} & 2023 & ICS Security & Interpretable GRU IDS & Closed-world anomaly score without conformal gate \\
 Monkam et al.\ \cite{monkam2024tda} & 2024 & NIDS Security & TDA Poisoning Defense & Non-real-time topological overhead \\
 L{\'o}pez-Morales et al.\ \cite{lopezmorales2020honeyplc} & 2020 & ICS Honeypot & \texttt{HoneyPLC} Emulation & Static exposure without Shannon OOD gating \\
@@ -297,3 +352,42 @@ Listing~\ref{lst:scen58_manifest} displays the verified Stage~1 manifest produce
 \end{tabular}%
 }
 \end{table}
+
+\section{Archived JSON Telemetry Records (Stage~5 \& Stage~7)}
+Listings~\ref{lst:app_stage5_json} and~\ref{lst:app_stage7_json} archive the exact JSON outputs emitted by Stage~5 and Stage~7 for full auditability.
+
+\begin{lstlisting}[caption={Archived Stage~5 exact calibration, conformal, and ONNX telemetry (\texttt{prop05\_stage5\_sota\_conformal.json}).}, label={lst:app_stage5_json}]
+{
+  "n_train": 6400, "n_cal": 1600, "n_test": 4000,
+  "calibration": {
+    "id_test_acc_pct": 100.0, "optimal_temperature_t_star": 0.25,
+    "ece_uncalibrated": 0.0001, "ece_temperature_calibrated": 0.0,
+    "brier_uncalibrated": 0.0, "brier_temperature_calibrated": 0.0
+  },
+  "onnx_single_thread_streaming": {
+    "available": true, "frames_benchmarked": 2000,
+    "mean_us": 8.786, "p50_us": 7.98, "p95_us": 12.14, "p99_us": 28.608,
+    "throughput_fps": 113811.9
+  },
+  "ics_guard_deterministic_gate_ns": 12.05,
+  "n_params": 13556
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Archived Stage~7 real SKAB & wire-traffic TRITON summary (\texttt{prop05\_stage7\_real\_ics\_wire\_ood.json}).}, label={lst:app_stage7_json}]
+{
+  "skab_physical_crossfault_ood": {
+    "splits": { "n_train": 772, "n_cal": 264, "n_test_id": 264, "n_test_ood": 658 },
+    "proposed": { "auroc_ood": 1.0, "aupr_ood": 1.0, "fpr95_pct": 0.0, "id_ece": 0.0769, "t_star": 1.1156 },
+    "split_conformal_alpha_0.02": { "q_hat": 5.8636, "id_false_redirect_pct": 0.38, "total_ood_recall_pct": 100.0 },
+    "onnx_streaming": { "mean_us": 31.795, "p99_us": 96.645, "throughput_fps": 31451.4 }
+  },
+  "wire_traffic_triton_dnp3_ood": {
+    "splits": { "n_train": 2641, "n_cal": 888, "n_test_id": 872, "n_test_ood": 640 },
+    "packet_counts": { "modbus.pcap": 10000, "ModbusTCP.pcap": 10000, "triton_malware_exec.pcap": 896, "dnp3_pipe.pcap": 214 },
+    "proposed": { "auroc_ood": 0.9994, "aupr_ood": 0.9992, "fpr95_pct": 0.11, "id_ece": 0.0016, "t_star": 1.4384 },
+    "split_conformal_alpha_0.02": { "q_hat": 8.6828, "id_false_redirect_pct": 0.23, "triton_recall_pct": 100.0, "dnp3_recall_pct": 89.45 },
+    "onnx_streaming": { "mean_us": 31.498, "p99_us": 73.733, "throughput_fps": 31748.4 }
+  }
+}
+\end{lstlisting}
