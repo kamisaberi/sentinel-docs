@@ -2,7 +2,7 @@
 \label{app:deception_twins}
 
 \section{Comparative Empirical Visuals Across Domains}
-\Cref{fig:app_skab_vs_wire,fig:app_ece_brier} contrast temporal SOTA OOD models on real SKAB hydraulic/rotor faults and real wire \texttt{TRITON}/\texttt{DNP3} captures alongside calibration fidelity metrics.
+\Cref{fig:app_skab_vs_wire,fig:app_ece_brier,fig:app_spkg_latency} contrast temporal SOTA OOD models on real SKAB hydraulic/rotor faults and real wire \texttt{TRITON}/\texttt{DNP3} captures alongside calibration fidelity and sub-millisecond edge latency budgets.
 
 \begin{figure}[htbp]
 \centering
@@ -61,6 +61,33 @@
 \label{fig:app_ece_brier}
 \end{figure}
 
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    bar width=10pt,
+    width=13.0cm,
+    height=5.0cm,
+    xmin=0, xmax=38,
+    xlabel={Deterministic Latency ($\mu\text{s}$ — vs.\ $10{,}000\,\mu\text{s}$ PLC Scan Cycle)},
+    symbolic y coords={CBF, XDP, FrameONNX, WireONNX, SKABONNX},
+    ytick=data,
+    yticklabels={\texttt{ics-guard} CBF ($0.012\,\mu\text{s}$), \texttt{xdp\_drop.o} Kernel ($0.84\,\mu\text{s}$), Scen58 ONNX ($8.79\,\mu\text{s}$), Wire TRITON ONNX ($31.50\,\mu\text{s}$), SKAB ONNX ($31.80\,\mu\text{s}$)},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    xmajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!82!black] coordinates {(0.012,CBF) (0.84,XDP) (8.786,FrameONNX) (31.498,WireONNX) (31.795,SKABONNX)};
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Microsecond-scale execution budget across all Sentinel enforcement and ONNX inference layers ($<0.33\%$ of a $10\,\text{ms}$ PLC scan cycle).}
+\label{fig:app_spkg_latency}
+\end{figure}
+
 \section{16-Channel Substation \& 12-Channel SKAB Sensor Taxonomy}
 \Cref{tab:app_taxonomy} maps the 16 physical channels anchored in Scenario~58 and the 12 physical channels extracted from the WAICO SKAB hydraulic/mechanical loops.
 
@@ -81,6 +108,28 @@
 5 & Power Factor (\texttt{0.96}) & \texttt{Thermocouple} & Reactive load manipulation / Fluid thermal lag \\
 6--13 & Coupled Harmonic Cross-Channels & \texttt{Voltage}, \texttt{FlowRate}, $\nabla P$, $\nabla Q$, $P\cdot Q$, $I\cdot V$ & Stuxnet subspace ($-6.1$ ch7) / Hydraulic impedance \\
 14--15 & TriStation Proxy \& IEC-104 Jitter & --- & Triton firmware implant ($+5.4$ ch14) \& replay jitter \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{\texttt{mock\_plc} Stateful Register Map \& Forensic Schema}
+\Cref{tab:app_mock_plc_regs} specifies the holding registers and state variables emulated inside \texttt{ics-guard}'s \texttt{mock\_plc} sandbox when capturing zero-day \texttt{TRITON} and \texttt{Modbus/TCP} interactions.
+
+\begin{table}[htbp]
+\centering
+\caption{Modbus/TCP holding register map and physical emulation dynamics inside \texttt{mock\_plc}.}
+\label{tab:app_mock_plc_regs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Register Address} & \textbf{Physical Variable} & \textbf{Nominal Anchor} & \textbf{Stateful Emulation Law} \\
+\midrule
+\texttt{40001} (Offset 0) & Busbar Voltage ($0.01\,\text{kV}$/LSB) & $220.40\,\text{kV}$ (\texttt{22040}) & First-order damped tracking of coil/tap writes \\
+\texttt{40002} (Offset 1) & Grid Frequency ($0.01\,\text{Hz}$/LSB) & $50.00\,\text{Hz}$ (\texttt{5000}) & Swing-equation inertia response to load step \\
+\texttt{40003} (Offset 2) & Transformer Oil Temp ($0.01\,^\circ\text{C}$/LSB) & $64.20\,^\circ\text{C}$ (\texttt{6420}) & Joule heating $I^2 R$ minus Newton cooling \\
+\texttt{40004} (Offset 3) & Differential Phase Current & $610.0\,\text{A}$ & Coupled to tap-changer \& phase angle delta \\
+\texttt{00001--00008} & Safety Breaker Coils & \texttt{CLOSED (1)} & Logged to \texttt{.slab} v2; physical plant untouched \\
 \bottomrule
 \end{tabular}%
 }
@@ -209,8 +258,8 @@ class ProposedTemporalShannonAENet(nn.Module):
         return self.cls_head(z), self.dec(z).view(-1, self.seq_len, self.in_dim), z
 \end{lstlisting}
 
-\section{Annotated Listing: Hard Near-OOD Stress \& HoneyNet Campaign (\texttt{stage6})}
-Listing~\ref{lst:app_stage6} illustrates the stealthy mimicry, low-amplitude drift, replay-with-jitter, and industrial EMI stress workload generator plus closed-loop conformal deception campaign in \texttt{stage6\_hard\_near\_ood\_and\_honeynet\_ablation.py}.
+\section{Annotated Listing: Hard Near-OOD Stress \& Publication Compilers (\texttt{stage6} \& \texttt{stage8})}
+Listings~\ref{lst:app_stage6} and~\ref{lst:app_stage8} archive the five-regime Near-OOD stress generator (\texttt{stage6}) and the automated Stage~8 publication compiler (\texttt{stage8}).
 
 \begin{lstlisting}[language=Python, caption={Five-regime Near-OOD stress generator and closed-loop HoneyNet campaign (\texttt{stage6}).}, label={lst:app_stage6}]
 def _build_hard_near_ood_regimes(x_te_norm: np.ndarray, is_ood: np.ndarray, seed: int = 580):
@@ -228,4 +277,15 @@ def _build_hard_near_ood_regimes(x_te_norm: np.ndarray, is_ood: np.ndarray, seed
     replay = x_id[rng.choice(n_id, size=n_atk, replace=False)].copy()
     replay[:, 8:] = np.roll(replay, shift=37, axis=0)[:, 8:] + rng.normal(0.0, 0.35, size=(n_atk, replay.shape[1] - 8)).astype(np.float32)
     return mimic, drift, replay
+\end{lstlisting}
+
+\begin{lstlisting}[language=Python, caption={Automated Stage~8 Overleaf table and TikZ synthesizer (\texttt{stage8\_compile\_thesis\_tables\_and\_figures.py}).}, label={lst:app_stage8}]
+def run_stage8_compile_thesis_artifacts(base_dir: Path) -> None:
+    results_dir = base_dir / "results"
+    s5 = json.loads((results_dir / "prop05_stage5_sota_conformal.json").read_text(encoding="utf-8"))
+    s6 = json.loads((results_dir / "prop05_stage6_near_ood_ablation.json").read_text(encoding="utf-8"))
+    s7 = json.loads((results_dir / "prop05_stage7_real_ics_wire_ood.json").read_text(encoding="utf-8"))
+    sk_m = s7["skab_physical_crossfault_ood"]["models"]
+    wr_m = s7["wire_traffic_triton_dnp3_ood"]["models"]
+    # Emits prop05_thesis_sota_tables.tex, prop05_thesis_sota_tikz.tex, and prop05_thesis_sota_report.md
 \end{lstlisting}
