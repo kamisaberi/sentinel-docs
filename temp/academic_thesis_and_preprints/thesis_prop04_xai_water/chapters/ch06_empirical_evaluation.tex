@@ -7,7 +7,7 @@ This chapter presents the complete empirical evaluation of our Amortized Neural 
 \Cref{fig:ch6_domain_matrix_top1,fig:ch6_latency_pareto} and \Cref{tab:ch6_advantage_gains} establish the macro-level superiority of \textbf{Proposed Amortized Neural Shapley XAI} across all seven evaluation benchmarks:
 \begin{itemize}
     \item \textbf{Elimination of Coupled Attribution Smearing (\Cref{fig:ch6_domain_matrix_top1}):} While \texttt{Raw\_AE\_Residual}, \texttt{Grad\_x\_Input}, \texttt{IG-40}, \texttt{GradientSHAP}, \texttt{LIME-200}, \texttt{KernelSHAP-320}, \texttt{PatchTST}, and \texttt{Mamba} collapse to $1.02\%\text{--}46.67\%$ Top-1 accuracy under physical cross-channel coupling and $6.33\%\text{--}12.00\%$ under $1.4\sigma$ stealthy drift, our de-smearing explainer sustains $\mathbf{85.00\%\text{--}100.00\%}$ Top-1 ($\mathbf{91.67\%\text{--}100.00\%}$ Top-3) across every benchmark.
-    \item \textbf{Up to $4{,}809\times$ Coupled & $7{,}755\times$ SIMD Speedup (\Cref{fig:ch6_latency_pareto}):} On the 570-sensor plant, our explainer executes in $16.808\,\mu\text{s}$ batch ($54.483\,\mu\text{s}$ single-threaded ONNX) compared to $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) for \texttt{KernelSHAP-320}, uniquely occupying the sub-$55\,\mu\text{s}$, $\ge 85\%$ Top-1 Pareto optimality zone.
+    \item \textbf{Up to $4{,}809\times$ Coupled \& $7{,}755\times$ SIMD Speedup (\Cref{fig:ch6_latency_pareto}):} On the 570-sensor plant, our explainer executes in $16.808\,\mu\text{s}$ batch ($54.483\,\mu\text{s}$ single-threaded ONNX) compared to $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) for \texttt{KernelSHAP-320}, uniquely occupying the sub-$55\,\mu\text{s}$, $\ge 85\%$ Top-1 Pareto optimality zone.
 \end{itemize}
 
 \input{figures/fig_ch6_domain_matrix_top1}
@@ -97,7 +97,7 @@ KernelSHAP (320 Coalitions) & 43.00\% & 85.67\% & 0.6383 & 0.6835 & $194.661\,\m
     \item \textbf{Coupled Cascade Water Dosing:} Competing baselines score $35.67\%\text{--}42.67\%$ Top-1 ($\mathrm{SSR}=0.6222\text{--}0.7289$, Deletion Faithfulness $15.08\%\text{--}19.13\%$), whereas our explainer achieves $\mathbf{97.33\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $\mathbf{0.1144}$ SSR, and $\mathbf{30.15\%}$ Deletion Faithfulness ($p = 1.953\times 10^{-3}$).
     \item \textbf{Bottleneck-Canceling Coordinated Multi-Sensor Spoof ($k=3$):} Alternating-sign perturbations cancel inside the autoencoder bottleneck, trapping baselines at $39.67\%\text{--}45.67\%$ Top-1 while our explainer achieves $\mathbf{94.67\%}$ Top-1 and $\mathbf{100.00\%}$ Top-3 ($\mathrm{SSR}=0.1407$, $p = 1.953\times 10^{-3}$).
     \item \textbf{Stealthy Subtle Dosing Drift ($1.4\sigma$):} All six competing baselines collapse catastrophically ($6.33\%\text{--}12.00\%$ Top-1, $\mathrm{SSR}=0.8472\text{--}0.8876$), whereas our de-smearing head achieves $\mathbf{91.00\%}$ Top-1, $\mathbf{99.00\%}$ Top-3, $\mathbf{0.2190}$ SSR, and $\mathbf{27.74\%}$ Deletion Faithfulness ($+84.00$ percentage points over \texttt{KernelSHAP-320}, $p = 1.953\times 10^{-3}$).
-    \item \textbf{Industrial EMI ($20\,\text{dB}$ & $10\,\text{dB}$ SNR):} Sustains $\mathbf{96.67\%}$ Top-1 ($100.00\%$ Top-3) at $20\,\text{dB}$ and $\mathbf{85.67\%}$ Top-1 ($96.00\%$ Top-3) at $10\,\text{dB}$ EMI ($p = 1.953\times 10^{-3}$).
+    \item \textbf{Industrial EMI ($20\,\text{dB}$ \& $10\,\text{dB}$ SNR):} Sustains $\mathbf{96.67\%}$ Top-1 ($100.00\%$ Top-3) at $20\,\text{dB}$ and $\mathbf{85.67\%}$ Top-1 ($96.00\%$ Top-3) at $10\,\text{dB}$ EMI ($p = 1.953\times 10^{-3}$).
 \end{enumerate}
 
 \begin{table}[htbp]

@@ -50,7 +50,7 @@ As illustrated in \Cref{fig:sentinel_5tier_arch}, the Blackbox Sentinel stack is
 }
 \end{table}
 
-\section{Tier 1 & Tier 2: \texttt{libxinfer.so} ONNX Execution and $68.4\,\text{ns}$ SIMD Gate}
+\section{Tier 1 \& Tier 2: \texttt{libxinfer.so} ONNX Execution and $68.4\,\text{ns}$ SIMD Gate}
 Tier~1 and Tier~2 execute the two-stage inference pipeline depicted in \Cref{fig:xai_quarantine_fsm}:
 \begin{enumerate}
     \item \textbf{Single-Pass Dual-Head ONNX Inference:} \texttt{libxinfer.so} evaluates \texttt{AmortizedNeuralShapleyXAINet} in a single deterministic CPU thread ($9.972\,\mu\text{s}$ mean latency for $D=16$; $54.483\,\mu\text{s}$ for $D=570$), emitting both the clean reconstruction $\hat{\mathbf{x}}_t \in \mathbb{R}^D$ and the de-smeared root-cause attribution vector $\hat{\boldsymbol{\phi}}_t \in \mathbb{R}^D_+$.
@@ -63,8 +63,8 @@ Tier~1 and Tier~2 execute the two-stage inference pipeline depicted in \Cref{fig
 Unlike conventional safety interlocks that execute an abrupt binary trip (\texttt{Trip = 0}) whenever an anomaly is flagged, \texttt{ics-guard} leverages $S_{\text{quar}}$ to perform \textbf{Surgical Sensor Quarantine}:
 \begin{equation}
     \tilde{x}_{t,j} = \begin{cases}
-        \hat{x}_{t,j}, & \text{if } j \in S_{\text{quar}} \text{ (Compromised Sensor Quarantined)}, \\
-        x_{t,j}, & \text{if } j \notin S_{\text{quar}} \text{ (Healthy Sensor Retained)}.
+        \hat{x}_{t,j}, \& \text{if } j \in S_{\text{quar}} \text{ (Compromised Sensor Quarantined)}, \\
+        x_{t,j}, \& \text{if } j \notin S_{\text{quar}} \text{ (Healthy Sensor Retained)}.
     \end{cases}
 \end{equation}
 Immediately after substituting $\hat{x}_{t,j}$ on the quarantined channel(s), \texttt{ics-guard} evaluates the analytical water-dosing Control Barrier Function $h(\tilde{\mathbf{x}}_t) = \text{pH}_{\max} - \tilde{x}_{t,0} \ge 0$ in $12.05\,\text{ns}$. If the surgically healed state satisfies $h(\tilde{\mathbf{x}}_t) \ge 0$, the plant continues uninterrupted operation ($97.33\%$ verified continuity); if an unrecoverable multi-basin physical hazard remains, \texttt{ics-guard} triggers a deterministic fallback interlock ($0.00\%$ physical breaches).

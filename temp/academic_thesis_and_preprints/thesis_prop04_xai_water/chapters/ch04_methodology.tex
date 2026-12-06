@@ -7,7 +7,7 @@ This research adheres to Design Science Research Methodology (DSRM) coupled with
 \section{Dual-Head Neural Architectures for De-Smeared Attribution}
 We formulate two single-pass neural explainers sharing the tri-output interface $(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) = \mathcal{M}_{\theta,\psi}(\mathbf{x}_t)$:
 
-\subsection{Spatial Frame & 570-Sensor \texttt{AmortizedNeuralShapleyXAINet}}
+\subsection{Spatial Frame \& 570-Sensor \texttt{AmortizedNeuralShapleyXAINet}}
 To localize compromised sensors across both a 16-channel water-dosing bus ($D=16$, $30{,}264$ parameters) and a full 570-sensor municipal water plant ($D=570$, $271{,}066$ parameters):
 \begin{enumerate}
     \item \textbf{Head 1 (Coupled Reconstruction Autoencoder $f_\theta$):} Maps standardized telemetry $\mathbf{x}_t \in \mathbb{R}^D$ through a LayerNorm-SiLU encoder ($D \to H \to d_z$) into latent embedding $\mathbf{z}_t \in \mathbb{R}^{d_z}$ ($d_z=8$ for $D=16$; $d_z=48$ for $D=570$) and symmetric decoder $\hat{\mathbf{x}}_t \in \mathbb{R}^D$.
@@ -24,7 +24,7 @@ To localize compromised sensors across both a 16-channel water-dosing bus ($D=16
 For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ on real hardware (SKAB $W=12$, UCI 6-Axis Robot $W=15$, Wire PCAPs $W=16$), \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ parameters) combines:
 \begin{enumerate}
     \item \textbf{Dilated 1D-TCN + Multi-Head Self-Attention Backbone:} Two 1D convolutional layers (kernel $3$, dilations $1$ and $2$, $d_{\text{model}}=48$) followed by 4-head self-attention and residual LayerNorm pooling ($\mathbf{h}_{\text{pool}} = 0.5\mathbf{h}_W + 0.5\bar{\mathbf{h}}$) compress window dynamics into $\mathbf{z}_t \in \mathbb{R}^{16}$ and reconstruct $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times D}$.
-    \item \textbf{Fine-Tunable Inverse-Coupling & Channel-Gated Explainer:} Computes temporal mean signed residual $\bar{\mathbf{d}}_t = \frac{1}{W}\sum_{\tau=1}^W (\mathbf{X}_{t,\tau} - \hat{\mathbf{X}}_{t,\tau})$, absolute residual $\bar{\mathbf{r}}_t$, and input magnitude $\bar{\mathbf{a}}_t$, applying a learnable inverse-coupling operator $\mathbf{W}_{\text{inv}}$ modulated by channel gate $\mathbf{g}_c = \mathrm{Softplus}(\boldsymbol{\gamma}_c)$:
+    \item \textbf{Fine-Tunable Inverse-Coupling \& Channel-Gated Explainer:} Computes temporal mean signed residual $\bar{\mathbf{d}}_t = \frac{1}{W}\sum_{\tau=1}^W (\mathbf{X}_{t,\tau} - \hat{\mathbf{X}}_{t,\tau})$, absolute residual $\bar{\mathbf{r}}_t$, and input magnitude $\bar{\mathbf{a}}_t$, applying a learnable inverse-coupling operator $\mathbf{W}_{\text{inv}}$ modulated by channel gate $\mathbf{g}_c = \mathrm{Softplus}(\boldsymbol{\gamma}_c)$:
     \begin{equation}
         \mathbf{s}_{\text{de-smear}} = |\mathbf{W}_{\text{inv}}\bar{\mathbf{d}}_t| \odot \mathbf{g}_c, \qquad \hat{\boldsymbol{\phi}}_t = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{xai}}([\bar{\mathbf{a}}_t\,\|\,\bar{\mathbf{r}}_t\,\|\,\mathbf{s}_{\text{de-smear}}\,\|\,\mathbf{z}_t]) + 1.25\mathbf{s}_{\text{de-smear}} + 0.85\bar{\mathbf{a}}_t\odot\mathbf{g}_c\big).
     \end{equation}
@@ -34,7 +34,7 @@ For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ 
 Training proceeds in two decoupled phases:
 \begin{enumerate}
     \item \textbf{Phase 1 (Clean Operational Manifold Pre-Training):} The autoencoder backbone $f_\theta$ is trained exclusively on clean operational telemetry $\mathcal{D}_{\text{clean}}$ via mean squared error $\mathcal{L}_{\text{AE}}(\theta) = \mathbb{E}[\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2]$, after which $\theta$ is frozen and per-channel residual standard deviations $\boldsymbol{\sigma}_{\text{res}}$ are calibrated.
-    \item \textbf{Phase 2 (Amortized De-Smearing & Fine-Tuning):} The explainer head $g_\psi$ is trained (or fine-tuned on real SKAB, UCI Robot, and Wire fault splits) using a three-term composite objective:
+    \item \textbf{Phase 2 (Amortized De-Smearing \& Fine-Tuning):} The explainer head $g_\psi$ is trained (or fine-tuned on real SKAB, UCI Robot, and Wire fault splits) using a three-term composite objective:
     \begin{equation}
         \mathcal{L}_{\text{XAI}}(\psi) = \mathcal{L}_{\text{BCE}}(\mathbf{z}_\phi, \mathbf{m}^*_t; w_{\text{pos}}) + \lambda_{\text{smear}}\,\frac{1}{D}\sum_{i=1}^D \hat{\phi}_{t,i}(1 - m^*_{t,i}) + \lambda_{\text{comp}}\left(\sum_{i=1}^D \hat{\phi}_{t,i} - \sum_{i=1}^D m^*_{t,i}|x_{t,i}-\hat{x}_{t,i}|\right)^2,
     \end{equation}
@@ -45,10 +45,10 @@ Training proceeds in two decoupled phases:
 Every method is evaluated across six quantitative metrics:
 \begin{enumerate}
     \item \textbf{Top-1 and Top-3 Root-Cause Localization Accuracy (\%):} Fraction of fault events where the highest-ranked channel ($\arg\max_j \hat{\phi}_j$) or top-3 channels intersect the ground-truth root-cause set $S^*$.
-    \item \textbf{Mean Reciprocal Rank ($\mathrm{MRR}$) & $\mathrm{NDCG@3}$:} $\mathrm{MRR} = \frac{1}{N}\sum_{n=1}^N (\min_{i \in S^*_n} \mathrm{rank}_n(i))^{-1}$.
+    \item \textbf{Mean Reciprocal Rank ($\mathrm{MRR}$) \& $\mathrm{NDCG@3}$:} $\mathrm{MRR} = \frac{1}{N}\sum_{n=1}^N (\min_{i \in S^*_n} \mathrm{rank}_n(i))^{-1}$.
     \item \textbf{Cross-Sensor Smearing Ratio ($\mathrm{SSR} \downarrow$):} Defined in \eqref{eq:ssr}, measuring the fraction of attribution energy leaked onto unattacked channels $j \notin S^*$.
     \item \textbf{Deletion Faithfulness ($\Delta\text{Anomaly}\,\% \uparrow$):} Percentage reduction in anomaly score $\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2$ when the top-$k$ attributed sensors and their coupled cascade $(\mathbf{I}+\mathbf{C})^\top$ are surgically masked and healed.
-    \item \textbf{Single-Threaded ONNX Latency ($\mu\text{s}$) & SIMD Gate ($68.4\,\text{ns}$):} Un-clamped batch-1 CPU latency.
+    \item \textbf{Single-Threaded ONNX Latency ($\mu\text{s}$) \& SIMD Gate ($68.4\,\text{ns}$):} Un-clamped batch-1 CPU latency.
     \item \textbf{Closed-Loop Plant Continuity (\%):} Percentage of fault episodes maintained in safe continuous operation via surgical sensor quarantine (\Cref{alg:ch4_quarantine}) without whole-plant trips or physical CBF breaches.
 \end{enumerate}
 
