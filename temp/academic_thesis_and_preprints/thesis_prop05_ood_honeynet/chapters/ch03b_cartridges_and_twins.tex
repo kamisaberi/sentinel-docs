@@ -2,22 +2,68 @@
 \label{ch:cartridges}
 
 \section{Design Principles of Tier 3 Zero-Allocation Cartridges}
-To guarantee deterministic worst-case execution time (WCET) across mission-critical OT environments, all Tier~3 safety cartridges are implemented in freestanding C++20 without exceptions, RTTI, or dynamic heap allocation on the control path. Each cartridge exposes a uniform ABI accepting fixed-size sensor structs and returning a Boolean safety verdict alongside the analytical Control Barrier Function (CBF) margin $h(\mathbf{x}_t)$ in $11.90\text{--}26.73\,\text{ns}$.
+To guarantee deterministic worst-case execution time (WCET) across mission-critical OT environments, all Tier~3 safety cartridges are implemented in freestanding C++20 without exceptions, RTTI, or dynamic heap allocation on the control path. Each cartridge exposes a uniform ABI accepting fixed-size sensor structs and returning a Boolean safety verdict alongside the analytical Control Barrier Function (CBF) margin $h(\mathbf{x}_t)$ in $11.90\text{--}26.73\,\text{ns}$. By decoupling neural epistemic triage (Tier~1/2) from deterministic physical barrier verification (Tier~3), the Blackbox Sentinel Ecosystem ensures that even a novel zero-day probing right below the conformal threshold $\hat{q}_{1-\alpha}$ can never violate physical plant invariants.
 
 \section{\texttt{ics-guard}: Industrial SCADA, Substation, Water, and \texttt{mock\_plc}}
 In Proposition~05, \texttt{ics-guard} ($12.05\,\text{ns}$ verified mean CBF evaluation) anchors both physical safety and active deception:
 \begin{itemize}
-    \item \textbf{Substation Safety Invariants:} Enforces $220\,\text{kV}$ busbar over-voltage/under-voltage envelopes ($h_V(\mathbf{x}) = V_{\max} - |V_{\text{bus}} - 220.4|$), $50\,\text{Hz}$ grid frequency bounds, differential phase current limits, and transformer oil thermal thresholds ($T_{\text{oil}} \le 85\,^\circ\text{C}$).
-    \item \textbf{Physics-Consistent \texttt{mock\_plc} Decoy:} Rather than exposing a stateless socket responder easily detected by reconnaissance scripts, \texttt{mock\_plc} integrates an internal first-order electrical/thermal state updater. When \texttt{ModelRouter} diverts a suspicious \texttt{TRITON} or \texttt{Modbus} write sequence, \texttt{mock\_plc} returns physically plausible register acknowledgments while insulating physical switchgear.
+    \item \textbf{Substation Safety Invariants:} Enforces $220\,\text{kV}$ busbar over-voltage/under-voltage envelopes ($h_V(\mathbf{x}) = V_{\max} - |V_{\text{bus}} - 220.4|$), $50\,\text{Hz}$ grid frequency bounds ($h_f(\mathbf{x}) = \Delta f_{\max} - |f_{\text{grid}} - 50.0|$), differential phase current limits, and transformer oil thermal thresholds ($T_{\text{oil}} \le 85\,^\circ\text{C}$).
+    \item \textbf{Physics-Consistent \texttt{mock\_plc} Decoy:} Rather than exposing a stateless socket responder easily fingerprinted by reconnaissance scripts, \texttt{mock\_plc} integrates an internal first-order electrical/thermal state updater. When \texttt{ModelRouter} diverts a suspicious \texttt{TRITON} or \texttt{Modbus} write sequence, \texttt{mock\_plc} returns physically plausible register acknowledgments while insulating physical switchgear.
 \end{itemize}
 
 \section{\texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, and \texttt{vision-guard}}
 Across the broader 5-domain baseline workbench of Proposition~05, the remaining four cartridges supply domain-specific open-set telemetry and safety invariants:
 \begin{itemize}
-    \item \textbf{\texttt{ccsds-guard} ($26.73\,\text{ns}$):} Aerospace and UAV swarm telecontrol CBF bounds over CCSDS command frames and attitude slip telemetry.
-    \item \textbf{\texttt{net-guard} ($11.90\,\text{ns}$):} 5G UPF network-slicing and eBPF \texttt{.spkg} kernel vaccine enforcement across multi-tenant slices ($41.84\text{M EPS}$).
-    \item \textbf{\texttt{motion-guard} ($14.02\,\text{ns}$) \& \texttt{vision-guard} ($16.36\,\text{ns}$):} Cross-bus surgical manipulator torque/jerk envelopes coupled with stereo endoscopic visual integrity checks.
+    \item \textbf{\texttt{ccsds-guard} ($26.73\,\text{ns}$):} Aerospace and UAV swarm telecontrol CBF bounds over CCSDS command frames, attitude slip telemetry, and inter-agent collision corridors.
+    \item \textbf{\texttt{net-guard} ($11.90\,\text{ns}$):} 5G UPF network-slicing and eBPF \texttt{.spkg} kernel vaccine enforcement across multi-tenant slices sustaining $41.84\text{M EPS}$.
+    \item \textbf{\texttt{motion-guard} ($14.02\,\text{ns}$) \& \texttt{vision-guard} ($16.36\,\text{ns}$):} Cross-bus surgical manipulator torque/jerk envelopes coupled with stereo endoscopic visual consistency invariants.
 \end{itemize}
+
+\Cref{tab:ch3b_5domain_vectors} details the open-set class partitioning, physical CBF constraints, and unseen zero-day exploits across all five cartridges evaluated in Proposition~05.
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-cartridge open-set telemetry taxonomy, analytical CBF invariants, and zero-day attack classes across all five Sentinel domains.}
+\label{tab:ch3b_5domain_vectors}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cartridge (WCET)} & \textbf{Protected Infrastructure} & \textbf{CBF Invariant $h(\mathbf{x}_t) \ge 0$} & \textbf{Known ID Classes ($0..3$)} & \textbf{Unseen Zero-Day OOD ($4..5$)} \\
+\midrule
+\texttt{ics-guard} ($12.05\,\text{ns}$) & HV Substation, Water, BESS & Busbar kV, $50\,\text{Hz}$, $T_{\text{oil}}$, Valve Pressure & Benign, IEC-104 Trip, Spoof, Replay & \texttt{TRITON/TriStation}, \texttt{Stuxnet} \\
+\texttt{ccsds-guard} ($26.73\,\text{ns}$) & Aerospace, Satcom, UAV Swarms & Attitude quaternion, airspeed, separation & Nominal, Jamming, Spoof, Attitude Drift & Unseen RF Hijack, CCSDS Frame Subversion \\
+\texttt{net-guard} ($11.90\,\text{ns}$) & 5G UPF Slicing \& Core Routing & Slice bandwidth, queue depth, PPS cap & Normal, SYN Flood, BGP Flap, GTP Spoof & Zero-Day Slice Escalation, Polymorphic Flood \\
+\texttt{motion-guard} ($14.02\,\text{ns}$) & Surgical \& Collaborative Robotics & Joint torque $\tau_{\max}$, workspace boundary & Nominal, Velocity Spike, Torque Bias, Jitter & Unseen Kinematic Singularity Injection \\
+\texttt{vision-guard} ($16.36\,\text{ns}$) & Endoscopic \& Industrial Vision & Cross-bus cosine similarity $\Delta\text{sim}$ & Nominal, Blur, Occlusion, Frame Drop & Adversarial Patch / Latent Sensor Blinding \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Autonomous \texttt{.spkg} Vaccine Feedback Lifecycle}
+\Cref{fig:ch3b_spkg_loop} depicts how Proposition~05 closes the loop between epistemic zero-day isolation and line-rate kernel immunity without human intervention or PLC downtime.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.9cm,
+    blk/.style={draw, rounded corners=4pt, minimum width=3.3cm, minimum height=1.15cm, align=center, font=\footnotesize}
+]
+\node[blk, fill=red!12] (z1) {\textbf{1.\ Zero-Day Arrival}\\Unseen \texttt{TRITON} / \texttt{Stuxnet}\\($\mathcal{U}_{\text{OOD}} \ge \hat{q}_{1-\alpha}$)};
+\node[blk, fill=orange!12, right=of z1] (z2) {\textbf{2.\ \texttt{mock\_plc} Engagement}\\Stateful Decoy Responses\\Forensic Capture $\to$ \texttt{.slab}};
+\node[blk, fill=blue!10, right=of z2] (z3) {\textbf{3.\ \texttt{xinfer-forge} Distillation}\\Extract Byte/Timing Invariants\\Sign Ed25519 \texttt{.spkg} Bundle};
+\node[blk, fill=teal!12, below=0.85cm of z2] (z4) {\textbf{4.\ Fleet Kernel Immunization}\\Hot-Load into \texttt{xdp\_drop.o} Map\\Subsequent Packets Dropped in $<0.84\,\mu\text{s}$};
+
+\draw[-{Stealth}, thick] (z1) -- (z2);
+\draw[-{Stealth}, thick] (z2) -- (z3);
+\draw[-{Stealth}, thick] (z3.south) |- (z4.east);
+\draw[-{Stealth}, dashed, thick] (z4.west) -| node[pos=0.25, below, font=\scriptsize]{Zero-Reboot Fleet Update} (z1.south);
+\end{tikzpicture}%
+}
+\caption{Closed-loop \texttt{.spkg} vaccine lifecycle converting isolated \texttt{mock\_plc} HoneyNet sessions into $<0.84\,\mu\text{s}$ \texttt{xdp\_drop.o} kernel immunity.}
+\label{fig:ch3b_spkg_loop}
+\end{figure}
 
 \section{Live Digital-Twin Mesh (\texttt{Scenarios 51--63}) and Scenario~58 Isolation}
 Tier~4 (\texttt{sentinel-matrix}, \texttt{sentinel-lab}, \texttt{sentinel-nexus}) isolates each research proposition on a dedicated `/24` Docker bridge subnet inside \texttt{10.240.151.0/24}--\texttt{10.240.163.0/24}. \Cref{tab:ch3b_twins} situates \textbf{Scenario~58 (\texttt{prop05\_shannon\_ood\_honeynet\_scada})} within the verified live digital-twin fleet, highlighting how its zero-day HoneyNet triage complements neighboring neuro-symbolic, XAI, eBPF vaccine, and predictive CBF survival twins.
