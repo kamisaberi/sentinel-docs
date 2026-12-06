@@ -2,18 +2,24 @@
 \label{ch:intro}
 
 \section{Background: Explainable AI in High-Dimensional Cyber-Physical Infrastructure}
-Modern critical infrastructures—spanning 570-sensor municipal drinking-water treatment and chemical-dosing plants, collaborative 6-axis industrial robotics, transcontinental pipelines, and high-voltage substations—rely on dense arrays of physical sensors and actuators communicating over deterministic fieldbuses (Modbus/TCP, DNP3, IEC~60870-5-104, and EtherCAT) \cite{alanazi2023scada,saberifard2026sentinel}. Over the past decade, deep learning anomaly detectors based on isometric autoencoders, temporal convolutional networks (1D-TCN), Transformers (\texttt{PatchTST} \cite{nie2023patchtst}), and Selective State-Space Models (\texttt{Mamba} \cite{gu2023mamba}) have achieved high sensitivity in flagging abnormal plant states \cite{aldweesh2020kbs,zhao2023gru}.
+Modern critical infrastructures—spanning 570-sensor municipal drinking-water treatment and chemical-dosing facilities, collaborative 6-axis industrial robotics, transcontinental gas pipelines, and high-voltage IEC~61850 substations—rely on dense arrays of physical sensors and actuators communicating over deterministic fieldbuses (Modbus/TCP, DNP3, IEC~60870-5-104, and EtherCAT) \cite{alanazi2023scada,saberifard2026sentinel}. In these safety-critical environments, physical conservation laws tightly couple every control loop: sodium hydroxide (NaOH) caustic dosing regulates basin pH, which directly shifts electrical conductivity and oxidation-reduction potential (ORP); membrane filtration pressure governs intake flow and differential filter head; and robotic joint torques couple across all six Cartesian degrees of freedom.
 
-However, in mission-critical Operational Technology (OT), a binary anomaly alarm ($\mathcal{A}(\mathbf{x}_t) \ge \tau$) is operationally insufficient. When an alarm fires in a 570-sensor water treatment facility without pinpointing \emph{which specific sensor or actuator} ($j^* \in \{1,\dots,D\}$) was compromised, human Security Operations Center (SOC) analysts cannot diagnose the fault within a $10\,\text{ms}$ PLC scan cycle, and the automated Safety Instrumented System (SIS) is forced to execute a whole-plant emergency shutdown ($100\%$ loss of service continuity).
+Over the past decade, deep learning anomaly detectors based on isometric autoencoders, dilated causal temporal convolutional networks (1D-TCN), Transformers (\texttt{PatchTST} \cite{nie2023patchtst}), and Selective State-Space Models (\texttt{Mamba} \cite{gu2023mamba}) have demonstrated strong sensitivity in flagging abnormal plant states \cite{aldweesh2020kbs,zhao2023gru,adiban2023neucom}. However, real-world cyber-physical incidents—exemplified by Stuxnet's stealthy manipulation of centrifuge cascades \cite{falliere2011w32stuxnet}, the TRITON safety-instrumented PLC attack \cite{johnson2017triton}, and targeted chemical-overdosing intrusions against municipal water utilities—expose a critical operational gap between \emph{binary anomaly detection} and \emph{actionable forensic root-cause localization} \cite{gohar2024xaiics,hwang2024timeawarexai}.
+
+In an operational 570-sensor water treatment facility or a high-speed 6-axis robotic cell, a binary anomaly alarm ($\mathcal{A}(\mathbf{x}_t) \ge \tau$) without channel-level root-cause attribution creates an impossible dilemma for plant operators and automated Safety Instrumented Systems (SIS):
+\begin{itemize}
+    \item \textbf{Paralysis of Human SOC Triage:} A human operator cannot manually inspect 570 fluctuating sensor traces within a $10\,\text{ms}$ PLC scan cycle to determine whether a pH alarm originates from a spoofed pH probe, a stuck caustic dosing pump, or a downstream conductivity transient.
+    \item \textbf{Forced Whole-Plant Emergency Shutdowns:} Without knowing which exact sensor or actuator channel $j^* \in \{1,\dots,D\}$ is compromised, conventional Control Barrier Function (CBF) interlocks \cite{ames2017cbf} must trip the entire plant ($100\%$ loss of service continuity), inducing severe hydraulic water-hammer shock and halting municipal water supply.
+\end{itemize}
 
 \section{The Dual Crisis: Post-Hoc Latency Explosion and Coupled Attribution Smearing}
-Existing Explainable Artificial Intelligence (XAI) paradigms fail to bridge this gap in real-time cyber-physical systems due to two fundamental failures (\Cref{fig:smearing_geometry}):
+Existing Explainable Artificial Intelligence (XAI) paradigms fail to resolve this operational dilemma in real-time cyber-physical systems due to two fundamental failures (\Cref{fig:smearing_geometry}):
 
 \subsection{Combinatorial and Path-Integral Latency Explosion}
 Post-hoc perturbation and coalition-sampling explainers such as \texttt{KernelSHAP} \cite{lundberg2017shap} ($320$ coalitions) and \texttt{LIME} \cite{ribeiro2016lime} ($200$ perturbations), along with multi-step path-integral explainers such as \texttt{Integrated Gradients} (\texttt{IG-40}) \cite{sundararajan2017ig} and \texttt{GradientSHAP} \cite{shrikumar2017deeplift}, require $25\text{--}320$ forward or backward neural evaluations per single telemetry frame. On our 16-channel water-dosing bus, \texttt{KernelSHAP-320} requires $194.66\,\mu\text{s}$ ($329.38\,\mu\text{s}$ for \texttt{IG-40}); on our full 570-sensor municipal water plant, \texttt{KernelSHAP-320} explodes to $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) per frame—exceeding an entire $10\,\text{ms}$ PLC control cycle by $8\times$.
 
 \subsection{Cross-Sensor Attribution Smearing Under Coupled Physical Laws}
-Even more critically, post-hoc explainers and naive autoencoder residuals fail in accuracy whenever physical sensors are coupled. In a real water-dosing plant, primary sensors and actuators (e.g., NaOH basin pH, caustic dosing pumps, chlorine injectors, and membrane pressure) are coupled through conservation laws $(\mathbf{I}+\mathbf{C})$ to downstream secondary sensors (e.g., conductivity, ORP redox, filter differential head, and turbidity). When an attacker perturbs primary sensor $j \in S^*$, the deviation cascades physically into downstream sensors $i \notin S^*$, while the autoencoder's shared bottleneck $\mathbf{z} \in \mathbb{R}^{d_z}$ smears reconstruction error across all coupled channels. Because \texttt{KernelSHAP}, \texttt{LIME}, and \texttt{IG-40} explain the autoencoder's smeared scalar loss $\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2$, they attribute the anomaly to downstream symptom sensors—collapsing to $35.67\%\text{--}43.00\%$ Top-1 accuracy under coupled cascade propagation ($7.00\%\text{--}9.67\%$ under $1.4\sigma$ stealthy drift).
+Even more critically, post-hoc explainers and naive autoencoder residuals fail in accuracy whenever physical sensors are coupled. In a real water-dosing plant, primary sensors and actuators ($v_0..v_6$: NaOH basin pH, caustic dosing pumps, chlorine injectors, membrane pressure, intake flow, thermal drift, and shaft vibration) are coupled through physical conservation laws $(\mathbf{I}+\mathbf{C})$ to downstream secondary sensors ($v_7..v_{15}$: conductivity, valve torque, filter differential head, ORP redox, turbidity, bearing acoustics, tank head, and scan jitter). When an attacker perturbs primary sensor $j \in S^*$, the deviation cascades physically into downstream sensors $i \notin S^*$, while the autoencoder's shared bottleneck $\mathbf{z} \in \mathbb{R}^{d_z}$ smears reconstruction error across all coupled channels. Because \texttt{KernelSHAP}, \texttt{LIME}, and \texttt{IG-40} explain the autoencoder's smeared scalar loss $\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2$, they attribute the anomaly to downstream symptom sensors—collapsing to $35.67\%\text{--}43.00\%$ Top-1 accuracy under coupled cascade propagation ($6.33\%\text{--}12.00\%$ under $1.4\sigma$ stealthy drift).
 
 \input{figures/fig_smearing_geometry}
 
@@ -55,11 +61,34 @@ The empirical dominance in \Cref{tab:ch1_superiority} rests on five structural i
     \item \textbf{Closed-Loop Surgical Quarantine ($97.33\%$ Continuity):} Coupling Top-1 localization with \texttt{ics-guard} ($12.05\,\text{ns}$ CBF) replaces only the compromised sensor channel $x_{t,j^*} \leftarrow \hat{x}_{t,j^*}$, avoiding whole-plant shutdowns while guaranteeing $0.00\%$ physical safety breaches.
 \end{enumerate}
 
-\section{Research Questions, Hypotheses, and Contributions}
-This thesis addresses four formal research questions (\textbf{RQ1--RQ4}) and corresponding hypotheses (\textbf{H1--H4}):
+\section{Four-Tier Empirical Validation Overview}
+\Cref{tab:ch1_4tier_overview} summarizes the four experimental validation tiers executed across our nine-stage automated pipeline (\texttt{run\_enhanced\_prop04.sh}).
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of the four-tier empirical validation protocol executed in Proposition~04.}
+\label{tab:ch1_4tier_overview}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Validation Tier} & \textbf{Environment / Dataset} & \textbf{Dimensions \& Samples} & \textbf{Competing Baselines} & \textbf{Key Verified Outcome} \\
+\midrule
+Tier~1 (Workbench) & 5 Sentinel Cartridge Domains & $D=16$, $5$ Domains & IG-40, LIME-200, K-SHAP-320 & $100.0\%$ Top-1 at $68.4\,\text{ns}$ ($6{,}099\times$) \\
+Tier~2 (Live Twin 57) & \texttt{57\_dl\_xai\_water\_dosing} & $D=16$ \& $D=570$ ($7{,}000$ frames) & Raw AE, Grad$\times$In, IG, GSHAP, LIME, SHAP & $96.33\%$ ($16$ch) \& $85.00\%$ ($570$ch, $4{,}809\times$) \\
+Tier~3 (Stage~6 Stress) & 5 Coupled \& $10\,\text{dB}$ EMI Suites & $D=16$, $1{,}500$ Stress Events & 7 XAI Methods + 5 Ablations & $85.67\%\text{--}97.33\%$ Top-1, $97.33\%$ Continuity \\
+Tier~4 (Stage~7 Real) & Real SKAB, UCI Robot, \& TRITON & $W\in\{12,15,16\}, D=12$ ($11{,}600+$ win) & Raw AE, TCN-Grad, PatchTST, Mamba & $100\%$ SKAB, $88.4\%$ UCI, $100\%$ TRITON \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Research Questions, Hypotheses, and Monograph Organization}
+This thesis investigates four formal research questions (\textbf{RQ1--RQ4}) and corresponding hypotheses (\textbf{H1--H4}):
 \begin{itemize}
     \item \textbf{RQ1 / H1 (Coupled De-Smearing):} Does an amortized neural Shapley explainer invert physical cross-sensor coupling in one forward pass, improving Top-1 accuracy by $>50$ percentage points over \texttt{Raw\_AE\_Residual} and \texttt{KernelSHAP-320} ($p < 0.01$) while reducing $\mathrm{SSR} < 0.15$?
     \item \textbf{RQ2 / H2 (570-Sensor Scaling):} Does sub-basin weight folding achieve $\ge 85\%$ Top-1 localization across a 570-sensor plant at $>4{,}500\times$ lower latency than \texttt{KernelSHAP-320} ($<55\,\mu\text{s}$ single-threaded ONNX)?
     \item \textbf{RQ3 / H3 (Surgical Sensor Quarantine):} Does coupling Top-1 localization with \texttt{ics-guard} surgical channel replacement sustain $>95\%$ continuous plant operation with $0.0\%$ physical breaches?
     \item \textbf{RQ4 / H4 (Real Hardware \& Wire Generalization):} Does domain fine-tuning generalize to real SKAB physical faults, UCI 6-Axis Robot force/torque collisions, and \texttt{TRITON} wire captures with $>88\%\text{--}100\%$ Top-1 and $100\%$ Top-3 recall at $<50\,\mu\text{s}$ ONNX latency?
 \end{itemize}
+
+The remainder of this monograph is organized as follows: \Cref{ch:lit} establishes the game-theoretic Shapley foundations, smearing proofs, and PRISMA~2020 synthesis. \Cref{ch:ecosystem,ch:cartridges} detail the five-tier Blackbox Sentinel Ecosystem, deterministic cartridges, and surgical recovery loop. \Cref{ch:methodology} formulates \texttt{AmortizedNeuralShapleyXAINet}, sub-basin folding proofs, and surgical quarantine algorithms. \Cref{ch:impl} documents the Scenario~57 digital twin and nine-stage pipeline. \Cref{ch:eval} presents the four-tier empirical evaluation. \Cref{ch:conclusion} verifies hypotheses and threat-model coverage, and \Cref{ch:safety_case} presents the IEC~62443 GSN assurance case and operational economics, followed by four technical appendices.
