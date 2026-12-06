@@ -1,0 +1,40 @@
+\chapter{Industrial Safety Case, Edge Sizing, and Zero-Egress Economics}
+\label{ch:safety_case}
+
+\section{Goal Structuring Notation (GSN) Security Assurance Case}
+To facilitate formal OT cybersecurity audits under IEC~62443-4-2 and safety reviews under IEC~61508, \Cref{fig:gsn_assurance_case} organizes the empirical evidence of this thesis into a Goal Structuring Notation (GSN) assurance case. Top-level goal \textbf{G1} (*Unseen zero-day ICS payloads isolated without physical breach or production disruption*) is decomposed via strategy \textbf{S1} into three verifiable sub-goals:
+\begin{itemize}
+    \item \textbf{G2 (Bounded Benign Redirection $\le \alpha$):} Supported by \textbf{E1} ($0.38\%$ on SKAB and $0.23\%$ on wire \texttt{TRITON} at $\alpha = 0.02$).
+    \item \textbf{G3 (High Zero-Day Capture Recall):} Supported by \textbf{E2} ($100.0\%$ \texttt{TRITON} \texttt{pcapng} isolation and $99.97\%$ [$3{,}185/3{,}186$] closed-loop Scenario~58 isolation).
+    \item \textbf{G4 (Hard Physical Invariance $h(\mathbf{x}_t) \ge 0$):} Supported by \textbf{E3} ($12.05\,\text{ns}$ deterministic \texttt{ics-guard} CBF gate enforcing $0$ unauthorized physical actuations).
+\end{itemize}
+
+\input{figures/fig_gsn_assurance_case}
+
+\section{Edge Hardware Sizing and Deterministic Resource Envelope}
+\Cref{tab:ch8_hw} summarizes the exact parameter counts, ONNX binary footprints, single-threaded streaming latencies, and throughput measurements across all Proposition~05 artifacts. Every model fits effortlessly inside L1/L2 CPU caches ($21.77\text{--}124\,\text{KB}$) and completes inference in $<0.33\%$ of a standard $10\,\text{ms}$ PLC scan cycle on commodity fanless DIN-rail industrial gateways.
+
+\begin{table}[htbp]
+\centering
+\caption{Edge deployment footprint, ONNX binary sizing, and single-threaded CPU streaming envelope.}
+\label{tab:ch8_hw}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Artifact / Module} & \textbf{Parameters} & \textbf{Artifact Size} & \textbf{Mean Latency} & \textbf{p99 Latency} & \textbf{Throughput} \\
+\midrule
+\texttt{scada\_entropy\_net.onnx} (Stage~2) & $2{,}800$ & $21.77\,\text{KB}$ & $5.48\,\mu\text{s}$ batch & --- & $>180{,}000\,\text{fps}$ \\
+\texttt{prop05\_stage5\_calibrated\_ood.onnx} & $13{,}556$ & $65.00\,\text{KB}$ & $8.786\,\mu\text{s}$ & $28.608\,\mu\text{s}$ & $113{,}811.9\,\text{fps}$ \\
+\texttt{prop05\_stage7\_skab\_temporal\_ood.onnx} & $27{,}795$ & $124.0\,\text{KB}$ & $31.795\,\mu\text{s}$ & $96.645\,\mu\text{s}$ & $31{,}451.4\,\text{wps}$ \\
+\texttt{prop05\_stage7\_wire\_triton\_ood.onnx} & $26{,}410$ & $118.0\,\text{KB}$ & $31.498\,\mu\text{s}$ & $73.733\,\mu\text{s}$ & $31{,}748.4\,\text{wps}$ \\
+\texttt{ics-guard} CBF + \texttt{xdp\_drop.o} & $0\,\text{B}$ Heap & Native C++20/eBPF & $12.05\,\text{ns}$ / $<0.84\,\mu\text{s}$ & Deterministic & $10.25\text{--}41.84\text{M EPS}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Zero-Egress Operational Economics}
+Conventional cloud-assisted OT SIEMs ingesting $10{,}000\,\text{packets/s}$ across a 20-substation utility generate terabytes of monthly WAN egress and incur $50\text{--}500\,\text{ms}$ detection delays. By running Entropy-Gated XDR, \texttt{mock\_plc} HoneyNet capture, and \texttt{xinfer-forge} \texttt{.spkg} vaccine compilation locally inside TPM~2.0-attested edge nodes, utilities achieve $\mathbf{\$0.00}$ recurring cloud egress while cutting zero-day containment latency from weeks of manual SOC triage down to $<32\,\mu\text{s}$.
+
+\section{Unified Cross-Proposition Defense-in-Depth Pipeline}
+Within the broader Aryorithm / Blackbox Sentinel architecture, Proposition~05 acts as the epistemic perimeter gate complementing Proposition~17 (Conformalized Deep Survival Time-to-Barrier-Breach CBF mitigation). Incoming traffic first passes through \texttt{xdp\_drop.o} ($<0.84\,\mu\text{s}$) and Proposition~05's Entropy-Gated XDR router ($8.79\text{--}31.80\,\mu\text{s}$), isolating unseen exploits into \texttt{mock\_plc}; concurrently, physical plant dynamics passing through the control loop are safeguarded against stealthy accelerating drift by Proposition~17's $14.09\,\mu\text{s}$ TTB survival forecaster and smooth $3$-stage CBF clamping ($-84.8\%$ mechanical jerk). Together, they establish unified cyber-epistemic and physical-dynamic resilience.
