@@ -10,6 +10,39 @@ Our four-tier empirical findings directly resolve all four research questions an
     \item \textbf{RQ4 / H4 (Confirmed):} Fine-tuned temporal neural Shapley attribution achieved $\mathbf{100.00\%}$ Top-1 ($0.0285$ SSR) on real SKAB physical loops, $\mathbf{88.44\%}$ Top-1 ($\mathbf{100.00\%}$ Top-3, $0.1102$ SSR) on real UCI 6-Axis Robot collisions, and $\mathbf{100.00\%}$ Top-1 ($0.1309$ SSR) on genuine \texttt{TRITON} \texttt{pcapng} wire captures at $36.33\text{--}48.00\,\mu\text{s}$ single-threaded ONNX streaming.
 \end{itemize}
 
+\section{Stratified Multi-Sensor ($k \in \{1, 2, 3\}$) Localization Analysis}
+\Cref{tab:ch7_strata_k123} documents the stratified localization performance across single-sensor ($k=1$), dual-sensor ($k=2$), and triple-sensor ($k=3$) tampering strata from Scenario~57 (\texttt{prop04\_live\_xai\_results.json}), demonstrating $100.00\%$ Top-3 recall across every stratum.
+
+\begin{table}[htbp]
+\centering
+\caption{Stratified root-cause localization accuracy across simultaneously tampered sensor counts $k \in \{1, 2, 3\}$ (\texttt{prop04\_live\_xai\_results.json}).}
+\label{tab:ch7_strata_k123}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Tampered Sensor Stratum} & \textbf{Proposed XAI (Top-1 / Top-3 / MRR)} & \textbf{IG-40 (Top-1 / Top-3 / MRR)} & \textbf{LIME-200 (Top-1 / Top-3 / MRR)} & \textbf{KernelSHAP-320 (Top-1 / Top-3 / MRR)} \\
+\midrule
+$k = 1$ Single-Sensor Spoof ($100$ events) & \textbf{96.00\% / 100.00\% / 0.9783} & 89.00\% / 98.00\% / 0.9302 & 95.00\% / 98.00\% / 0.9680 & 94.00\% / 95.00\% / 0.9504 \\
+$k = 2$ Dual-Sensor Spoof ($100$ events) & \textbf{97.00\% / 100.00\% / 0.9833} & 99.00\% / 100.00\% / 0.9950 & 94.00\% / 99.00\% / 0.9664 & 99.00\% / 100.00\% / 0.9950 \\
+$k = 3$ Triple-Sensor Spoof ($100$ events) & \textbf{100.00\% / 100.00\% / 1.0000} & 100.00\% / 100.00\% / 1.0000 & 98.00\% / 99.00\% / 0.9861 & 100.00\% / 100.00\% / 1.0000 \\
+\midrule
+\textbf{Aggregate ($300$ Events, Mean Latency)} & \textbf{97.67\% / 100.00\% ($68.4\,\text{ns}$)} & 96.00\% / 99.33\% ($759.6\,\mu\text{s}$) & 95.67\% / 98.67\% ($463.0\,\mu\text{s}$) & 97.67\% / 98.33\% ($530.5\,\mu\text{s}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Mechanistic Root-Cause Failure Analysis of Competing Baselines}
+Comparing all eight competing baselines across Stages~5, 6, and~7 reveals why each paradigm fails under realistic cyber-physical coupling:
+\begin{enumerate}
+    \item \textbf{\texttt{Raw\_Isometric\_AE\_Residual}:} Ranks channels solely by $|x_i-\hat{x}_i|/\sigma_i$. Whenever a downstream symptom sensor $j \notin S^*$ has coupling gain $|C_{i^*,j}| > 1$ (or when bottleneck projection smears error across channels), symptom residual exceeds root-cause residual ($42.00\%$ Top-1 on water cascade; $1.02\%$ on UCI 6-Axis Robot).
+    \item \textbf{\texttt{Grad\_x\_Input} \& \texttt{TCN\_Grad\_x\_Input}:} Multiply input values by local gradients of the smeared MSE loss. Under $1.4\sigma$ stealthy drift, gradients flatten ($9.67\%$ Top-1), while on UCI Robot cross-torque channels dominate ($3.23\%$ Top-1).
+    \item \textbf{\texttt{Integrated\_Gradients\_40} (\texttt{IG-40}):} Integrates gradients along a linear ray from $\mathbf{0}$ to $\mathbf{x}_t$ that passes outside the coupled physical manifold, yielding high smearing ($\mathrm{SSR}=0.7069\text{--}0.9813$) at $329\text{--}621\,\mu\text{s}$ latency.
+    \item \textbf{\texttt{GradientSHAP\_DeepLIFT}:} Averages gradients across random Gaussian references that violate physical conservation laws, scoring $6.33\%$ Top-1 on stealthy drift and $33.33\%$ on 570 sensors ($851.19\,\mu\text{s}$).
+    \item \textbf{\texttt{LIME\_200} \& \texttt{KernelSHAP\_320}:} Perturb channels independently as if sensors were uncoupled. Because masking a downstream symptom channel reduces the autoencoder's scalar MSE more than masking the primary root-cause channel, coalition regressions faithfully attribute importance to the symptom ($41.00\%$ Top-1 on water cascade; $7.00\%$ on stealthy drift; $80.84\,\text{ms}$ on 570 sensors).
+    \item \textbf{\texttt{PatchTST\_Attention\_Rollout} \& \texttt{Selective\_SSM\_Mamba\_Saliency}:} Temporal self-attention and state-space gates mix energy across coupled product channels ($20.98\%$ and $28.43\%$ Top-1 on SKAB; $9.01\%$ and $11.39\%$ on UCI Robot).
+\end{enumerate}
+
 \section{Comparative Threat-Model Coverage Matrix}
 \Cref{tab:ch7_threat_coverage} synthesizes root-cause localization resilience across six adversarial ICS fault regimes, demonstrating that our architecture is the sole paradigm maintaining $>85\%\text{--}100\%$ Top-1 localization and sub-$55\,\mu\text{s}$ execution across all regimes.
 
