@@ -1,0 +1,26 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.95cm and 1.2cm,
+    state/.style={draw, rounded corners=5pt, minimum width=3.1cm, minimum height=1.15cm, align=center, font=\footnotesize},
+    gate/.style={draw, diamond, aspect=2.2, inner sep=2pt, align=center, font=\footnotesize, fill=teal!10}
+]
+\node[state, fill=gray!10] (in) {\textbf{Coupled Sensor Frame}\\$\mathbf{x}_t \in \mathbb{R}^D$ ($16$ or $570$ ch)};
+\node[state, fill=blue!10, right=of in] (onnx) {\textbf{Single-Pass Dual-Head ONNX}\\$(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) = \mathcal{M}_{\theta,\psi}(\mathbf{x}_t)$\\($9.97\text{--}54.48\,\mu\text{s}$)};
+\node[gate, right=of onnx] (anom) {$\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2 \ge \tau$?};
+\node[state, fill=orange!12, above right=0.55cm and 1.0cm of anom] (simd) {\textbf{SIMD Top-$k$ Gate ($68.4\,\text{ns}$)}\\Identify Root-Cause $S_{\text{quar}}$\\Quarantine \& Heal: $\tilde{x}_{j^*} \leftarrow \hat{x}_{j^*}$};
+\node[state, fill=green!12, below right=0.55cm and 1.0cm of anom] (pass) {\textbf{State 1: Nominal Pass}\\Forward $\mathbf{x}_t$ to PLC};
+\node[state, fill=purple!12, below=0.85cm of onnx] (cbf) {\textbf{\texttt{ics-guard} CBF Verification ($12.05\,\text{ns}$)}\\Verify $h(\tilde{\mathbf{x}}_t) \ge 0 \implies \mathbf{97.33\%}$ Plant Continuity ($0\%$ Breaches)};
+
+\draw[-{Stealth}, thick] (in) -- (onnx);
+\draw[-{Stealth}, thick] (onnx) -- (anom);
+\draw[-{Stealth}, thick] (anom.north) |- node[pos=0.25, left, font=\scriptsize]{Anomaly} (simd.west);
+\draw[-{Stealth}, thick] (anom.south) |- node[pos=0.25, left, font=\scriptsize]{Clean} (pass.west);
+\draw[-{Stealth}, thick] (simd.west) -| (cbf.north);
+\draw[-{Stealth}, dashed, thick] (pass.south) |- (cbf.east);
+\end{tikzpicture}%
+}
+\caption{Closed-loop Surgical Sensor Quarantine state machine linking single-pass Amortized Neural Shapley attribution, $68.4\,\text{ns}$ SIMD top-$k$ selection, and $12.05\,\text{ns}$ \texttt{ics-guard} CBF verification.}
+\label{fig:xai_quarantine_fsm}
+\end{figure}
