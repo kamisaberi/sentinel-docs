@@ -1,0 +1,263 @@
+\documentclass[3p,twocolumn]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[strings]{underscore}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\journal{Engineering Applications of Artificial Intelligence}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Sub-Microsecond Explainable AI for High-Dimensional Cyber-Physical Systems: Amortized Neural Shapley Attribution, Cross-Sensor De-Smearing, and Surgical Quarantine}
+
+\author[aryo,uva]{Kamran Saberifard\corref{cor1}}
+\ead{kamran@aryorithm.com}
+\author[aryo,tud]{Maarten van den Berg}
+\ead{maarten@aryorithm.com}
+
+\cortext[cor1]{Corresponding author. Research Artifact DOI: \href{https://doi.org/10.5281/zenodo.23598779}{\texttt{10.5281/zenodo.23598779}}.}
+\affiliation[aryo]{organization={Aryorithm Technologies B.V., Research Division}, addressline={Science Park 402}, city={Amsterdam}, postcode={1098 XH}, country={The Netherlands}}
+\affiliation[uva]{organization={Faculty of Science, Master of Science in Cybersecurity}, city={Amsterdam}, country={The Netherlands}}
+\affiliation[tud]{organization={Faculty of Mechanical, Maritime and Materials Engineering, TU Delft}, city={Delft}, country={The Netherlands}}
+
+\begin{abstract}
+Deep neural anomaly detectors protecting high-dimensional Industrial Control Systems (ICS)—spanning 570-sensor municipal water treatment facilities, robotic manufacturing cells, and electrical substations—routinely suffer from two operational bottlenecks when localizing compromised sensors: (i) iterative post-hoc explainers such as \texttt{KernelSHAP}, \texttt{LIME}, and \texttt{Integrated Gradients} require $40\text{--}320$ forward/backward passes ($194.66\,\mu\text{s}$ to $80.84\,\text{ms}$ per frame), violating microsecond PLC scan budgets; and (ii) in physically coupled plants, an attack on a primary sensor cascades through the physical Jacobian $(\mathbf{I}+\mathbf{C})$ while shared autoencoder bottlenecks smear reconstruction residuals across healthy neighbors, collapsing Top-1 localization of \texttt{Raw\_AE\_Residual} and \texttt{KernelSHAP} to $35.67\%\text{--}43.00\%$ ($7.00\%\text{--}9.67\%$ under $1.4\sigma$ stealthy drift).
+
+This paper introduces a **Dual-Head Amortized Neural Shapley and Jacobian De-Smearing XAI** framework deployed inside the five-tier Blackbox Sentinel Ecosystem (\texttt{libxinfer.so}, $68.4\,\text{ns}$ SIMD top-$k$ attribution gates, and $12.05\,\text{ns}$ \texttt{ics-guard} Control Barrier Functions). By coupling a residual autoencoder $f_\theta$ with a sub-basin folded de-smearing neural explainer head $g_\psi$ trained under root-cause supervision, axiomatic Shapley completeness, and off-target $\ell_1$ smearing suppression, our network inverts cross-sensor physical coupling in a single forward pass.
+
+We validate the architecture across four empirical tiers: (i) a five-domain baseline workbench ($100.0\%$ Top-1 at $68.4\,\text{ns}$ SIMD gate, $6{,}099\times\text{--}10{,}655\times$ faster than SHAP/IG); (ii) live Docker twin \texttt{Scenario 57} (\texttt{10.240.157.0/24}), achieving $\mathbf{96.33\%}$ Top-1 ($\mathbf{100.0\%}$ Top-3, $0.1200$ Smearing Ratio SSR, $9.972\,\mu\text{s}$ single-threaded ONNX) on 16 coupled channels and $\mathbf{85.00\%}$ Top-1 ($\mathbf{91.67\%}$ Top-3, $54.483\,\mu\text{s}$ ONNX, $\mathbf{4{,}809.3\times}$ faster than \texttt{KernelSHAP-320}) across a 570-sensor full water plant; (iii) five coupled-physics and $10\,\text{dB}$ EMI stress regimes, sustaining $85.67\%\text{--}97.33\%$ Top-1 ($p=1.953\times 10^{-3}$) and $\mathbf{97.33\%}$ continuous plant operation via surgical single-sensor quarantine ($0.0\%$ physical breaches); and (iv) fine-tuned temporal XAI validation across real **SKAB** physical loops ($\mathbf{100.0\%}$ Top-1, $0.0285$ SSR, $36.33\,\mu\text{s}$), real **UCI 6-Axis Robot** collisions ($\mathbf{88.44\%}$ Top-1, $\mathbf{100.0\%}$ Top-3, $48.00\,\mu\text{s}$), and genuine **\texttt{triton\_malware\_exec.pcap}** wire captures ($\mathbf{100.0\%}$ Top-1, $39.22\,\mu\text{s}$).
+\end{abstract}
+
+\begin{keyword}
+Explainable Artificial Intelligence (XAI) \sep Amortized Neural Shapley \sep Root-Cause Sensor Localization \sep Attribution De-Smearing \sep Surgical Sensor Quarantine \sep Control Barrier Functions \sep Industrial Control Systems.
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+Modern cyber-physical infrastructure—encompassing municipal drinking-water dosing plants, collaborative 6-axis industrial manipulators, and high-voltage substations—depends on hundreds of tightly coupled sensors and actuators communicating over deterministic fieldbuses \cite{alanazi2023scada,saberifard2026sentinel}. While deep autoencoders, temporal convolutional networks (1D-TCN), Transformers (\texttt{PatchTST} \cite{nie2023patchtst}), and State-Space Models (\texttt{Mamba} \cite{gu2023mamba}) excel at binary anomaly detection \cite{aldweesh2020kbs,zhao2023gru}, binary alarms are insufficient for autonomous recovery: if an intrusion detection system (IDS) cannot identify *which exact sensor or actuator* out of $D=570$ channels was compromised, the safety controller must execute a whole-plant emergency trip ($100\%$ process shutdown).
+
+\subsection{The Dual Crisis of Post-Hoc Latency and Coupled Attribution Smearing}
+Existing Explainable AI (XAI) approaches fail in real-time ICS environments due to two fundamental pathologies:
+\begin{enumerate}
+    \item \textbf{Combinatorial & Path-Integral Latency Explosion:} Post-hoc coalition explainers such as \texttt{KernelSHAP} \cite{lundberg2017shap} ($320$ coalitions) and \texttt{LIME} \cite{ribeiro2016lime} ($200$ perturbations), along with \texttt{Integrated Gradients} (\texttt{IG-40}) \cite{sundararajan2017ig} and \texttt{GradientSHAP} \cite{shrikumar2017deeplift}, require dozens to hundreds of network evaluations per frame. On our 570-sensor water plant, \texttt{KernelSHAP-320} consumes $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) per frame, exceeding a $10\,\text{ms}$ PLC scan cycle by $8\times$.
+    \item \textbf{Cross-Sensor Attribution Smearing (Reconstruction Bleeding):} In physical plants, sensors obey coupled conservation laws: perturbing a primary actuator or sensor $\delta_j$ propagates through the plant Jacobian $(\mathbf{I}+\mathbf{C})$ into downstream dependent sensors $i \neq j$. Furthermore, compressing $\mathbf{x}_t$ through a shared autoencoder bottleneck $\mathbf{z} \in \mathbb{R}^{d_z}$ smears reconstruction error across healthy channels. Because post-hoc explainers (\texttt{KernelSHAP}, \texttt{LIME}, \texttt{IG-40}) explain the *autoencoder's smeared scalar loss* $\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$, they attribute high importance to secondary symptom channels rather than the primary root-cause sensor—collapsing to $35.67\%\text{--}43.00\%$ Top-1 accuracy under coupled cascade faults and $7.00\%\text{--}9.67\%$ under $1.4\sigma$ stealthy drift.
+\end{enumerate}
+
+\subsection{Executive Summary of Comparative Superiority}
+\Cref{tab:head_to_head} contrasts our **Amortized Neural Shapley & De-Smearing XAI** architecture against raw autoencoder residuals, gradient saliency, path integrals, and coalition sampling across eight operational dimensions.
+
+\begin{table*}[t]
+\centering
+\caption{Executive head-to-head superiority comparison: Proposed Amortized Neural Shapley XAI vs.\ Raw AE Residuals, Gradient XAI, and Post-Hoc Coalition Sampling.}
+\label{tab:head_to_head}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Evaluation Dimension} & \textbf{Raw AE Residual} & \textbf{Grad $\times$ Input} & \textbf{IG-40 / GradSHAP} & \textbf{LIME-200 / K-SHAP-320} & \textbf{PatchTST / Mamba} & \textbf{Proposed Neural Shapley XAI} \\
+\midrule
+Passes per Frame & 1 Forward & 1 Fwd + 1 Bwd & $25\text{--}40$ Bwd Passes & $200\text{--}320$ Fwd Passes & 1 Fwd + 1 Bwd & \textbf{1 Deterministic Forward Pass} \\
+16-Ch Coupled Water Top-1 / SSR & $43.00\%$ / $0.7214$ & $46.67\%$ / $0.6113$ & $37.67\text{--}40.00\%$ & $43.00\text{--}44.33\%$ & --- & \textbf{$96.33\%$ Top-1 / $100\%$ Top-3 ($0.1200$ SSR)} \\
+570-Sensor Plant Top-1 / Latency & $46.67\%$ / $12.7\,\mu\text{s}$ & $37.50\%$ / $13.6\,\mu\text{s}$ & $30.83\text{--}33.33\%$ / $851\,\mu\text{s}$ & $25.00\text{--}30.00\%$ / $80.8\,\text{ms}$ & --- & \textbf{$85.00\%$ Top-1 / $16.8\,\mu\text{s}$ ($4{,}809\times$ vs.\ SHAP)} \\
+Stealthy $1.4\sigma$ Drift Top-1 & $8.67\%$ & $9.67\%$ & $6.33\text{--}9.67\%$ & $7.00\text{--}12.00\%$ & --- & \textbf{$91.00\%$ Top-1 / $99.0\%$ Top-3 ($p=1.95\times 10^{-3}$)} \\
+Real SKAB Physical Loops Top-1 & $40.20\%$ ($0.7929$ SSR) & $37.45\%$ (TCN) & --- & --- & $20.98\%\text{--}28.43\%$ & \textbf{$100.00\%$ Top-1 ($0.0285$ SSR, $36.33\,\mu\text{s}$ ONNX)} \\
+Real UCI 6-Axis Robot Top-1 / Top-3 & $1.02\%$ / $79.59\%$ & $3.23\%$ / $66.84\%$ & --- & --- & $9.01\%\text{--}11.39\%$ & \textbf{$88.44\%$ Top-1 / $100.00\%$ Top-3 ($48.00\,\mu\text{s}$ ONNX)} \\
+Real Wire \texttt{TRITON+DNP3} Top-1 & $87.95\%$ ($0.5351$ SSR) & $87.05\%$ (TCN) & --- & --- & $70.09\%\text{--}83.48\%$ & \textbf{$100.00\%$ Top-1 ($0.1309$ SSR, $39.22\,\mu\text{s}$ ONNX)} \\
+Closed-Loop Plant Continuity & $42.00\%$ ($58\%$ Trip) & $42.00\%$ & $35.67\%$ & $41.00\%$ ($620\,\mu\text{s}$) & Binary ($0\%$ Cont.) & \textbf{$97.33\%$ Continuity / $0.00\%$ Physical Breaches} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Theoretical Foundations and PRISMA 2020 Review}
+\label{sec:theory}
+
+\subsection{Axiomatic Shapley Attribution and Cross-Sensor Smearing}
+Given an anomaly scoring functional $\mathcal{A}(\mathbf{x}_t) = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$ over $D$ sensors, the exact game-theoretic Shapley value \cite{shapley1953value,lundberg2017shap} for sensor $i \in \{1,\dots,D\}$ is:
+\begin{equation}
+    \phi_i(\mathbf{x}_t) = \sum_{S \subseteq \{1,\dots,D\}\setminus\{i\}} \frac{|S|!(D-|S|-1)!}{D!} \big(\mathcal{A}(\mathbf{x}_{t,S\cup\{i\}}) - \mathcal{A}(\mathbf{x}_{t,S})\big).
+    \label{eq:shapley_def}
+\end{equation}
+Evaluating \eqref{eq:shapley_def} requires $2^D$ coalitions (approximated via $M=320$ regressions in \texttt{KernelSHAP}). Worse, in a physically coupled plant where a sparse root-cause vector $\boldsymbol{\delta}_{\text{root}}$ (supported on $S^* \subset \{1,\dots,D\}$) induces observed telemetry $\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$, downstream symptom channels $j \notin S^*$ carry non-zero physical deviations $(\mathbf{C}^\top \boldsymbol{\delta}_{\text{root}})_j \neq 0$.
+
+\begin{proposition}[Failure of Post-Hoc Explainers Under Physical Coupling]
+Let $\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$ with $\|(\mathbf{C}^\top \boldsymbol{\delta}_{\text{root}})_{j}\|_2 > \|\boldsymbol{\delta}_{\text{root},i}\|_2$ for some symptom channel $j \notin S^*$ and root-cause channel $i \in S^*$. Then both standardized residual attribution $r_k = |x_{t,k}-\hat{x}_{t,k}|/\sigma_k$ and exact post-hoc Shapley attribution $\phi_k(\mathcal{A})$ assign strictly higher attribution to symptom channel $j$ than to root-cause channel $i$, yielding $0\%$ Top-1 localization on channel $i$.
+\end{proposition}
+
+To quantify attribution leakage onto unattacked channels, we define the \emph{Cross-Sensor Smearing Ratio} ($\mathrm{SSR} \in [0, 1]$, lower is better):
+\begin{equation}
+    \mathrm{SSR}(\hat{\boldsymbol{\phi}}, S^*) = \frac{\sum_{j \notin S^*} \max(0, \hat{\phi}_j)}{\sum_{i \in S^*} \max(0, \hat{\phi}_i) + \sum_{j \notin S^*} \max(0, \hat{\phi}_j) + \epsilon}.
+    \label{eq:ssr}
+\end{equation}
+
+\subsection{Systematic Literature Synthesis (PRISMA 2020)}
+Following PRISMA~2020 guidelines \cite{page2021prisma}, \cref{tab:prisma_lit} contrasts prior XAI and ICS anomaly localization literature against our framework.
+
+\begin{table}[htbp]
+\centering
+\caption{PRISMA~2020 synthesis of XAI and ICS root-cause localization literature.}
+\label{tab:prisma_lit}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Study / Framework} & \textbf{Mechanism} & \textbf{Single-Pass?} & \textbf{De-Smears Coupling?} & \textbf{Surgical CBF?} \\
+\midrule
+Ribeiro et al.\ \cite{ribeiro2016lime} & \texttt{LIME} Local Linear & No ($200\times$) & No & No \\
+Lundberg \& Lee \cite{lundberg2017shap} & \texttt{KernelSHAP} & No ($320\times$) & No & No \\
+Sundararajan et al.\ \cite{sundararajan2017ig} & \texttt{Integrated Gradients} & No ($40\times$ Bwd) & No & No \\
+Shrikumar et al.\ \cite{shrikumar2017deeplift} & \texttt{DeepLIFT/GradSHAP} & No ($25\times$ Bwd) & No & No \\
+Jethani et al.\ \cite{jethani2022fastshap} & \texttt{FastSHAP} Classifier & Yes & No (No Physical C) & No \\
+Zhao et al.\ \cite{zhao2023gru} & GRU Attention ICS & Yes & No ($20.98\%$ SKAB) & No \\
+Hwang et al.\ \cite{hwang2024timeawarexai} & Time-Aware XAI ICS & No & Partial & No \\
+\textbf{Proposed Neural Shapley XAI} & \textbf{Sub-Basin De-Smear} & \textbf{Yes ($9.97\,\mu\text{s}$)} & \textbf{Yes ($\mathrm{SSR}=0.0285$)} & \textbf{Yes ($97.3\%$ Cont.)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.85cm,
+    box/.style={draw, rounded corners=4pt, minimum height=1.05cm, minimum width=2.8cm, align=center, font=\footnotesize},
+    gate/.style={draw, diamond, aspect=2.1, inner sep=2pt, align=center, font=\footnotesize, fill=teal!10}
+]
+\node[box, fill=gray!12] (in) {\textbf{Tier 1: Coupled Plant Telemetry}\\16-Ch Live Bus or 570-Sensor Array\\$\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$};
+\node[box, fill=blue!10, right=of in] (ae) {\textbf{Head 1: Coupled Autoencoder $f_\theta$}\\LayerNorm-SiLU Residual / TCN-Attn\\Emits $\hat{\mathbf{x}}_t, \mathbf{z}_t, \mathbf{r}_t = |\mathbf{x}_t-\hat{\mathbf{x}}_t|$};
+\node[box, fill=orange!12, right=of ae] (xai) {\textbf{Head 2: Sub-Basin De-Smearing $g_\psi$}\\$36\times 16$ Folded Precision $\mathbf{W}_{\text{inv}} + \text{MLP}$\\Emits Root-Cause $\hat{\boldsymbol{\phi}}_t \in \mathbb{R}^D_+$ ($9.97\,\mu\text{s}$)};
+\node[gate, right=of xai] (simd) {\textbf{\texttt{libxinfer.so} SIMD}\\Top-$k$ Gate ($68.4\,\text{ns}$)\\$j^* = \arg\max_j \hat{\phi}_{t,j}$};
+
+\node[box, fill=green!12, below=0.8cm of xai] (quar) {\textbf{Tier 3: \texttt{ics-guard} Surgical Sensor Quarantine ($12.05\,\text{ns}$ CBF)}\\Quarantine Compromised Channel $j^*$ Only $\to$ Substitute $x_{t,j^*} \leftarrow \hat{x}_{t,j^*}$\\Sustains \textbf{$97.33\%$ Continuous Plant Operation} ($0.00\%$ Physical Breaches)};
+
+\draw[-{Stealth}, thick] (in) -- (ae);
+\draw[-{Stealth}, thick] (ae) -- (xai);
+\draw[-{Stealth}, thick] (xai) -- (simd);
+\draw[-{Stealth}, thick] (simd.south) |- (quar.east);
+\draw[-{Stealth}, dashed, thick] (ae.south) |- node[pos=0.25, left, font=\scriptsize]{Reconstructed $\hat{x}_{t,j^*}$} (quar.west);
+\end{tikzpicture}%
+}
+\caption{End-to-end Amortized Neural Shapley XAI and Surgical Sensor Quarantine architecture inside the Blackbox Sentinel Ecosystem.}
+\label{fig:prop04_arch}
+\end{figure*}
+
+\section{Methodology: Amortized Neural Shapley & Sub-Basin De-Smearing}
+\label{sec:method}
+
+\subsection{Dual-Head Architecture and Sub-Basin Weight Folding}
+As illustrated in \cref{fig:prop04_arch}, we instantiate two single-pass neural architectures sharing the output contract $(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) = \mathcal{M}_{\theta,\psi}(\mathbf{x}_t)$:
+\begin{enumerate}
+    \item \textbf{Spatial Frame & 570-Sensor \texttt{AmortizedNeuralShapleyXAINet}:} Head~1 ($f_\theta$) maps $\mathbf{x}_t \in \mathbb{R}^D$ through a LayerNorm-SiLU encoder-decoder ($D \to H \to d_z \to H \to D$). To scale Head~2 ($g_\psi$) from $D=16$ ($30{,}264$ params) to $D=570$ ($271{,}066$ params) without parameter explosion or sample starvation, we fold $(\mathbf{x}_t, \mathbf{x}_t-\hat{\mathbf{x}}_t, |\mathbf{x}_t-\hat{\mathbf{x}}_t|)$ into $B_{\text{sub}} = \lceil D/16 \rceil = 36$ parallel 16-channel sub-basins $(\text{Batch}, 36, 48)$ conditioned on global latent context $\mathbf{z}_t$:
+    \begin{equation}
+        \mathbf{h}_{b} = \mathbf{W}_{\text{proj}}\big[\mathbf{x}_{t,b}\,\|\,(\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b})\,\|\,|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big] + \mathbf{W}_z \mathbf{z}_t,
+    \end{equation}
+    \begin{equation}
+        \hat{\boldsymbol{\phi}}_{t,b} = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{de-smear}}(\mathbf{h}_b) + \mathbf{W}_{\text{inv}}|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big).
+    \end{equation}
+    Because all 36 sub-basins share $(\mathbf{W}_{\text{proj}}, \mathrm{MLP}_{\text{de-smear}}, \mathbf{W}_{\text{inv}})$, every localized training fault updates all 36 sub-basins simultaneously ($36\times$ sample efficiency).
+    \item \textbf{Temporal Sequence \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ params):} Combines two dilated causal 1D convolutions (dilations $1,2$) with 4-head Multi-Head Self-Attention, sequence reconstruction $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times D}$, and a fine-tunable inverse-coupling de-smearing head with learnable channel gates.
+\end{enumerate}
+
+\subsection{Three-Term De-Smearing & Completeness Loss}
+Phase~1 trains $f_\theta$ on clean telemetry via MSE. Phase~2 freezes $f_\theta$ and optimizes $g_\psi$ using a three-term composite XAI objective:
+\begin{equation}
+    \mathcal{L}_{\text{XAI}}(\psi) = \mathcal{L}_{\text{BCE}}\big(\mathbf{z}_\phi, \mathbf{m}^*_t; w_{\text{pos}}\big) + \lambda_{\text{smear}}\,\frac{1}{D}\sum_{i=1}^D \hat{\phi}_{t,i}(1 - m^*_{t,i}) + \lambda_{\text{comp}}\left(\sum_{i=1}^D \hat{\phi}_{t,i} - \sum_{i=1}^D m^*_{t,i}|x_{t,i}-\hat{x}_{t,i}|\right)^2,
+\end{equation}
+where $(\lambda_{\text{smear}}, \lambda_{\text{comp}}) = (0.45, 0.05)$ suppresses attribution leakage onto unattacked coupled neighbors ($m^*_{t,i}=0$) while enforcing Shapley completeness.
+
+\subsection{Closed-Loop Surgical Sensor Quarantine Algorithm}
+\Cref{alg:surgical_quarantine} formalizes the closed-loop integration between \texttt{libxinfer.so} ($68.4\,\text{ns}$ SIMD top-$k$ selector) and \texttt{ics-guard} ($12.05\,\text{ns}$ CBF verifier).
+
+\begin{algorithm}[t]
+\caption{Amortized Neural Shapley XAI \& Surgical Sensor Quarantine}
+\label{alg:surgical_quarantine}
+\KwIn{Telemetry $\mathbf{x}_t \in \mathbb{R}^D$, ONNX XAI model $\mathcal{M}_{\theta,\psi}$, anomaly threshold $\tau_{\text{anom}}$, CBF $h(\cdot)$}
+\KwOut{Healed state $\tilde{\mathbf{x}}_t$ or emergency fallback trip}
+$(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) \leftarrow \text{ONNXRun}(\mathcal{M}_{\theta,\psi}, \mathbf{x}_t)$\;
+\If{$\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2 \ge \tau_{\text{anom}}$}{
+    Extract top-$k$ root-cause channels $S_{\text{quar}} \leftarrow \mathrm{TopK}(\hat{\boldsymbol{\phi}}_t, k)$ in $68.4\,\text{ns}$ SIMD\;
+    Surgically quarantine localized channels: $\tilde{x}_{t,j} \leftarrow \hat{x}_{t,j}$ for $j \in S_{\text{quar}}$, else $x_{t,j}$\;
+    Verify deterministic physical safety in \texttt{ics-guard} ($12.05\,\text{ns}$): $h(\tilde{\mathbf{x}}_t) \ge 0$\;
+    \If{$h(\tilde{\mathbf{x}}_t) \ge 0$}{
+        \Return{Continue Plant Operation with Healed State $\tilde{\mathbf{x}}_t$}\;
+    }
+    \Return{Execute Safe Fallback Interlock}\;
+}
+\Return{Nominal Operation $\mathbf{x}_t$}\;
+\end{algorithm}
+
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+\subsection{Tier 1 Baseline & Tier 2 Live Scenario 57 (16-Ch and 570-Sensor Scaling)}
+On the uncoupled five-domain baseline workbench (\texttt{prop04}), where isolated single-channel spikes are injected without cross-channel coupling, \texttt{Proposed\_Residual\_XAI}, \texttt{IG-40}, and \texttt{KernelSHAP-320} all achieve $100.0\%$ Top-1 accuracy ($96.17\%$ for \texttt{LIME-200}), with our $68.4\,\text{ns}$ C++20 SIMD residual gate running $6{,}099.2\times$ faster than \texttt{KernelSHAP-320} ($417.18\,\mu\text{s}$, Wilcoxon $p = 5.98\times 10^{-100}$) and $7{,}755.4\times$ faster on Scenario~57's uncoupled split ($97.67\%$ Top-1, $100.0\%$ Top-3, $p = 6.08\times 10^{-51}$).
+
+Once realistic physical coupling $(\mathbf{I}+\mathbf{C})$ is enforced in Stage~5 (\cref{tab:stage5_scales}), unamortized methods collapse:
+\begin{itemize}
+    \item \textbf{16-Channel Coupled Water ($30{,}264$ params, $126.4\,\text{KB}$ ONNX):} \texttt{Raw\_Isometric\_AE\_Residual} ($43.00\%$ Top-1, $\mathrm{SSR}=0.7214$), \texttt{Grad\_x\_Input} ($46.67\%$), \texttt{IG-40} ($37.67\%$, $329.38\,\mu\text{s}$), \texttt{GradientSHAP} ($40.00\%$, $348.90\,\mu\text{s}$), \texttt{LIME-200} ($44.33\%$, $168.58\,\mu\text{s}$), and \texttt{KernelSHAP-320} ($43.00\%$, $194.66\,\mu\text{s}$) all misattribute faults to downstream symptom sensors. \textbf{Proposed Amortized Neural Shapley XAI} achieves $\mathbf{96.33\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $\mathbf{0.9811}$ MRR, and $\mathbf{0.1200}$ SSR at $2.647\,\mu\text{s}$ batch latency ($73.5\times$ faster than KernelSHAP) and $\mathbf{9.972\,\mu\text{s}}$ single-threaded ONNX streaming ($100{,}283.8\,\text{fps}$).
+    \item \textbf{570-Sensor Full Municipal Water Plant ($271{,}066$ params, $1.10\,\text{MB}$ ONNX):} \texttt{KernelSHAP-320} drops to $30.00\%$ Top-1 at $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) and \texttt{LIME-200} drops to $25.00\%$ at $80.14\,\text{ms}$. Our sub-basin folded explainer achieves $\mathbf{85.00\%}$ Top-1 and $\mathbf{91.67\%}$ Top-3 ($\mathrm{MRR}=0.8864$) in $16.808\,\mu\text{s}$ batch ($\mathbf{4{,}809.3\times}$ faster than KernelSHAP) and $\mathbf{54.483\,\mu\text{s}}$ single-threaded ONNX streaming ($18{,}354.3\,\text{fps}$).
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Stage~5 Coupled Physical XAI Benchmark at 16-Channel Live Bus ($D=16$) and 570-Sensor Full Plant ($D=570$) Scales.}
+\label{tab:stage5_scales}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{16-Channel Coupled Water (1-Thread ONNX $9.97\,\mu\text{s}$)}} & \multicolumn{4}{c}{\textbf{570-Sensor Full Plant (1-Thread ONNX $54.48\,\mu\text{s}$)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{XAI Attribution Method} & \textbf{Top-1 ($\uparrow$)} & \textbf{Top-3 ($\uparrow$)} & \textbf{SSR ($\downarrow$)} & \textbf{Batch Lat.} & \textbf{Top-1 ($\uparrow$)} & \textbf{Top-3 ($\uparrow$)} & \textbf{MRR ($\uparrow$)} & \textbf{Batch Lat. (Speedup)} \\
+\midrule
+Raw Isometric AE Residual & 43.00\% & 90.33\% & 0.7214 & $1.98\,\mu\text{s}$ & 46.67\% & 87.50\% & 0.6602 & $12.71\,\mu\text{s}$ ($6{,}358\times$) \\
+Grad $\times$ Input & 46.67\% & 92.33\% & 0.6113 & $2.29\,\mu\text{s}$ & 37.50\% & 82.50\% & 0.5881 & $13.64\,\mu\text{s}$ ($5{,}929\times$) \\
+Integrated Gradients (40 Steps) & 37.67\% & 81.33\% & 0.7020 & $329.38\,\mu\text{s}$ & 30.83\% & 53.33\% & 0.4327 & $621.01\,\mu\text{s}$ ($130\times$) \\
+GradientSHAP / DeepLIFT & 40.00\% & 87.33\% & 0.6777 & $348.90\,\mu\text{s}$ & 33.33\% & 60.83\% & 0.4884 & $851.19\,\mu\text{s}$ ($95\times$) \\
+LIME (200 Perturbations) & 44.33\% & 81.00\% & 0.7144 & $168.58\,\mu\text{s}$ & 25.00\% & 41.67\% & 0.3566 & $80{,}144\,\mu\text{s}$ ($1.0\times$) \\
+KernelSHAP (320 Coalitions) & 43.00\% & 85.67\% & 0.6835 & $194.66\,\mu\text{s}$ & 30.00\% & 60.83\% & 0.4808 & $80{,}836\,\mu\text{s}$ ($1.0\times$) \\
+\textbf{Proposed Amortized Neural Shapley} & \textbf{96.33\%} & \textbf{100.00\%} & \textbf{0.1200} & \textbf{$2.65\,\mu\text{s}$ ($73.5\times$)} & \textbf{85.00\%} & \textbf{91.67\%} & \textbf{0.8864} & \textbf{$16.81\,\mu\text{s}$ ($4{,}809\times$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Stage 6: Coupled-Physics Smearing Stress, Ablation & Surgical Quarantine}
+\Cref{tab:stage6_stress} evaluates all seven XAI methods across five hard coupled-physics and EMI stress regimes ($10$-fold paired Wilcoxon signed-rank tests). Most notably, under stealthy $1.4\sigma$ dosing drift, every competing baseline collapses between $6.33\%$ and $12.00\%$ Top-1 ($\mathrm{SSR}=0.8472\text{--}0.8876$), whereas our model achieves $\mathbf{91.00\%}$ Top-1 ($\mathbf{99.00\%}$ Top-3, $27.74\%$ Deletion Faithfulness, $p = 1.953\times 10^{-3}$).
+
+\begin{table*}[t]
+\centering
+\caption{Stage~6 Coupled-Physics Smearing Stress Comparison across all seven XAI methods (\texttt{Scenario 57}, 10-Fold Paired Wilcoxon $p = 1.953\times 10^{-3}$ vs.\ Raw AE and KernelSHAP). Values denote Top-1 Accuracy / Smearing Ratio SSR.}
+\label{tab:stage6_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Coupled-Physics / EMI Regime} & \textbf{Raw AE} & \textbf{Grad$\times$In} & \textbf{IG-40} & \textbf{GradSHAP} & \textbf{LIME-200} & \textbf{KernelSHAP} & \textbf{Proposed Neural Shapley} \\
+\midrule
+Coupled Cascade Water Dosing & 42.00\% / 0.73 & 42.00\% / 0.62 & 35.67\% / 0.71 & 40.33\% / 0.69 & 42.67\% / 0.72 & 41.00\% / 0.69 & \textbf{97.33\% / 0.1144} \\
+Bottleneck-Canceling ($k=3$) & 42.67\% / 0.66 & 42.00\% / 0.58 & 39.67\% / 0.63 & 43.00\% / 0.62 & 45.67\% / 0.67 & 43.00\% / 0.61 & \textbf{94.67\% / 0.1407} \\
+Stealthy Subtle Drift ($1.4\sigma$) & 8.67\% / 0.86 & 9.6
