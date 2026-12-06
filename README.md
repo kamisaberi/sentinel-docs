@@ -1,70 +1,98 @@
-# Aryorithm Technologies B.V. — Master Documentation Portal (`sentinel-docs`)
+# Blackbox Sentinel Enterprise Documentation Portal (`sentinel-docs`)
 
-**Corporate Entity:** Aryorithm Technologies B.V. (Science Park 402, Amsterdam, The Netherlands | Besloten Vennootschap)  
-**Web Ecosystem:** [aryorithm.com](https://aryorithm.com) • [app.aryorithm.com](https://app.aryorithm.com) • [hub.aryorithm.com](https://hub.aryorithm.com) • [docs.aryorithm.com](https://docs.aryorithm.com)  
-**Permanent Research Lineage:** CERN / Zenodo Permanent DOI [`10.5281/zenodo.23598779`](https://doi.org/10.5281/zenodo.23598779)  
+**Corporate Entity:** Aryorithm Technologies B.V. (Science Park 402, 1098 XH Amsterdam, The Netherlands)  
+**Corporate Portals:** [aryorithm.com](https://aryorithm.com) • [app.aryorithm.com](https://app.aryorithm.com) • [hub.aryorithm.com](https://hub.aryorithm.com) • [docs.aryorithm.com](https://docs.aryorithm.com)  
 **Executive Founding Board:**
-* **Chief Executive Officer (CEO):** Dr. Maarten van den Berg (Ex-SVP Industrial Systems, ASML / Philips Healthcare; PhD TU Delft)
-* **Chief Technology Officer (CTO):** Kamran Saberifard (Founder & Chief Systems Architect; M.Sc. Cybersecurity Candidate; CERN/Zenodo Author)
-* **Chief Financial Officer (CFO):** Willem de Vries, CFA (Ex-MD Corporate Finance, ING Wholesale Banking; MSc Erasmus University Rotterdam)
-* **Chief Marketing Officer (CMO):** Elena Rostova (Ex-Global VP Enterprise GTM, Darktrace / Palo Alto Networks OT; MBA INSEAD)
+* **Dr. Maarten van den Berg** — Chief Executive Officer (Ex-SVP Industrial Systems, ASML / Philips Healthcare; PhD TU Delft)
+* **Kamran Saberifard** — Founder & Chief Technology Officer (Chief Systems Architect; M.Sc. Cybersecurity Candidate; Author of CERN/Zenodo DOI `10.5281/zenodo.23598779`)
+* **Willem de Vries, CFA** — Chief Financial Officer (Ex-MD Corporate Finance, ING Wholesale Banking; MSc Erasmus University Rotterdam)
+* **Elena Rostova** — Chief Marketing Officer (Ex-Global VP Enterprise GTM, Darktrace / Palo Alto Networks OT; MBA INSEAD)
+
+**Permanent Research Lineage:**
+* Preliminary v1 Preprint: CERN / Zenodo Permanent DOI `10.5281/zenodo.23598779`
+* Expanded v2 Monograph (`Sentinel-Bench v2`): Master's Thesis Monograph (102 Pages, December 2026)
 
 ---
 
-## 1. Enterprise Portal Architecture & UX Engine
+## 1. Portal Architectural Overview
+The `sentinel-docs` repository houses the unified enterprise documentation portal for the 15-component Blackbox Sentinel Ecosystem. Engineered as an instant, zero-refresh Single-Page Application (SPA) using MkDocs Material, the portal delivers a deterministic, low-latency technical reference for industrial asset owners, certification authorities, and academic research partners.
 
-The `sentinel-docs` repository houses the unified documentation and architectural governance portal for the 15-component **Blackbox Sentinel Ecosystem**. Built on MkDocs Material, the portal operates as a zero-refresh Single-Page Application (SPA) designed to meet institutional due diligence and academic defense standards:
-
-* **Zero-Refresh SPA Chrome:** Fully leverages `navigation.instant`, `navigation.instant.prefetch`, `navigation.tabs.sticky`, `navigation.prune`, and `overflow-x: clip` across all four edges (sticky glassmorphic header, top navigation bar, sticky dual sidebars, and pinned bottom footer).
-* **Production Design Tokens:** Exact synchronization with `aryorithm.com` dark mode palette (`#07090E` Void, `#0D111A` Panel, `#1A2232` Hairline, `#00E5FF` Active Cyan, `#00FFA3` Kernel Emerald, `#FF3366` Threat Crimson, `#FFB800` Telemetry Amber, `#F0F4F8` Ink, and `#8A99AD` Muted).
-* **Interactive Shadow-DOM Mermaid HUD:** Custom cyber-blueprint engine unlocking shadow DOMs across 155+ architectural diagrams with semantic node coloring, animated data-pulse edges, and an interactive HUD (`[ - ] [ + ] [ ↔ Fit Page ] [ ⛶ Fullscreen ]`).
-
----
-
-## 2. Comprehensive Volume Index ($1{,}250+$ Volumes)
-
-The portal indexes over **$1{,}250$ technical and operational volumes** structured across ten primary pillars:
-
-1. **Executive Governance & Corporate Identity:** Corporate charter, board governance, technical invariants, and enterprise risk controls.
-2. **Architecture & Invariants:** Sub-microsecond eBPF/XDP drops (`< 0.84 µs`), line-rate multi-queue `AF_XDP` RSS ingestion (`10.25M–41.84M EPS`), sub-$30\,\text{ns}$ zero-allocation CBF gates, and physical TPM 2.0 silicon roots (PCRs 0, 2, 10).
-3. **Core Platform Components (Tiers 1–2):** Architectural blueprints for `sentinel-fs` (immutable `.slab` vaults), `blackbox-essential` (eBPF core), `xinfer-essential` (`libxinfer.so` C++20 runtime), `blackbox-sentinel` (host XDR agent), and `xinfer-forge` (distillation & `.spkg` vaccines).
-4. **Deterministic Domain Safety Cartridges (Tier 3):** Nanosecond execution specifications for `ics-guard` ($12.05\,\text{ns}$), `ccsds-guard` ($26.73\,\text{ns}$), `net-guard` ($11.90\,\text{ns}$), `motion-guard` ($14.02\,\text{ns}$), and `vision-guard` ($16.36\,\text{ns}$).
-5. **Cyber-Range & Multi-Container Engines (Tier 4):** Documentation for `sentinel-matrix` (isolated `10.240.x.0/24` scenario engine), `sentinel-lab` (calibrated attack harness), and `sentinel-nexus` (fleet telemetry aggregator on port `:9443`).
-6. **Operational Runbooks & Production Deployment:** Turnkey installation, zero-downtime upgrades, hardware sizing (OpenVINO, TensorRT, RKNN), and network topologies.
-7. **Demonstration Playbooks (`7. Demos`):** Eight end-to-end turnkey playbooks demonstrating live cyber-attack containment across substations, water plants, UAV swarms, surgical robots, and 5G slices.
-8. **Empirical Benchmarks:** Complete regression records across the 30/30 installer, 125/125 scenario CLI, 95/95 sandbox CLI, and 55/55 full E2E test suites.
-9. **AI Research Atlas (`9. AI Research`):** 22 comprehensive volumes detailing the Master Research Atlas, 20 baseline deep-learning propositions, and the verified multi-container digital twins (`Scenarios 51–63`).
-10. **Strategic Product Roadmap (`10. Roadmap [PLANNED]`):** 100 numbered technical milestones spanning quantum-resistant TLS, SmartNIC hardware offload, and autonomous safety certificates.
+### Core UI/UX & Engine Invariants
+* **Zero-Refresh SPA Navigation:** Configured with `navigation.instant`, `navigation.instant.prefetch`, `navigation.tabs.sticky`, and `navigation.prune` to eliminate page-reload flashes and preserve client-side scroll state.
+* **Exact Production Design Tokens (`aryorithm.com` Palette):**
+  * `Void Dark Base`: `#07090E` | `Panel Background`: `#0D111A` | `Hairline Border`: `#1A2232`
+  * `Active Cyan`: `#00E5FF` | `Kernel Emerald`: `#00FFA3` | `Threat Crimson`: `#FF3366` | `Telemetry Amber`: `#FFB800`
+  * `High-Contrast Ink`: `#F0F4F8` | `Muted Slate`: `#8A99AD`
+* **Full-Width Sticky Chrome:** Unbroken four-edge sticky layout (`overflow-x: clip`, fixed glassmorphic top header, sticky tab bar, independent left navigation and right TOC sidebars, and pinned bottom footer).
+* **Interactive Mermaid Cyber-Blueprint Engine:** Over 155 native diagrams and 328 converted schematics rendered inside open Shadow DOM containers with semantic node coloring, animated data pulses, and interactive HUD controls (`[ - ] [ + ] [ ↔ Fit Page ] [ ⛶ Fullscreen ]`).
 
 ---
 
-## 3. Academic Thesis, Preprint & Journal Vault (`temp/`)
+## 2. Comprehensive Navigation Index ($1{,}250+$ Volumes)
+The portal is structured across ten primary technical hubs:
 
-Under `temp/academic_thesis_and_preprints/`, the repository preserves the complete, defense-ready scholarly deliverables for Proposition 17 (Track 54: Deep Survival Analysis & Time-to-Barrier-Breach $\text{TTB}$ Hazard Forecasting):
+```
+sentinel-docs/docs/
+├── 00-executive/          # Corporate governance, leadership, and industrial due diligence
+├── 01-architecture/       # 5-Tier topology, sub-microsecond eBPF/XDP, TPM 2.0 silicon roots
+├── 02-kernel-and-engine/  # sentinel-fs (.slab), blackbox-essential, xinfer-essential (libxinfer.so)
+├── 03-edge-and-forge/     # blackbox-sentinel XDR daemon, xinfer-forge model distillation (.spkg)
+├── 04-cartridges/         # 5 Tier-3 deterministic safety cartridges (ics, ccsds, net, motion, vision)
+├── 05-matrix-and-lab/     # sentinel-matrix (Docker twins), sentinel-lab (attack harness), nexus (:9443)
+├── 06-stack-cli/          # Unified 'aryo' master orchestrator, installer verification (30/30)
+├── 07-demos/              # 8 Turnkey industrial cyber-range demonstration playbooks
+├── 08-reference/          # C-ABI headers, gRPC protos, eBPF maps, binary .slab v2 specifications
+├── 09-ai-research/        # Master Research Atlas, Propositions 01-20, Live Docker Twins index
+└── 10-roadmap/            # 100 Strategic Commercial & Technological Pillars [PLANNED]
+```
 
-* **The 102-Page Master Monograph (`thesis_prop17_integrated_5scenarios/main.pdf`):** Nine chapters, four appendices, $20$ LaTeX tables, $16$ PGFPlots/TikZ figures, formal GSN safety case, and Stage 8 world-impact analysis proving **$100.0\%$ catastrophe prevention** ($480/480$ attacks), **$91.5\%$ empirical Split-Conformal coverage**, **$-84.8\%$ jerk reduction**, and **$0.0\%$ false trips**.
-* **Five Dedicated Scenario Theses (~87 pp each):**
-  * `thesis_prop17_sub1_robotics_jerk/`: Collaborative & Surgical Robotics Kinematic Jerk Guard (`Scenario 60`).
-  * `thesis_prop17_sub2_scada_pipeline/`: High-Pressure SCADA Pipeline & Valve Water-Hammer Guard (`Scenario 61`).
-  * `thesis_prop17_sub3_aerospace_uav/`: Autonomous UAV Swarm & Rover Attitude/Slip Guard (`Scenario 62`).
-  * `thesis_prop17_sub4_universal_cps/`: Universal Multi-Domain Heavy Machinery & Actuator Guard (`Scenario 63`).
-  * `thesis_prop17_bess_survival/`: Grid-Scale Li-Ion BESS Electro-Thermal Runaway Guard (`Scenario 59`).
-* **Companion Q1 Elsevier Journal Article (`journal_prop17_elsevier/main.pdf`):** 10-page camera-ready double-column manuscript formatted for *Reliability Engineering & System Safety* (`elsarticle.cls`).
-* **University Thesis Proposals:** Official M.Sc. proposal for Mehr Astan Institute (Form No. 2) in English (`proposal_prop17_english.pdf`) and formal academic Persian (`proposal_prop17_persian.pdf` / plain Word text).
-* **PRISMA 2020 Bibliographic Corpus:** 46 consecutively numbered peer-reviewed articles ([1]–[46], 2020–2026) across Elsevier and IEEE with active DOI links.
+### Highlights of Key Sections
+* **`7. Demos` (8 Turnkey Playbooks):** Step-by-step interactive playbooks covering substation busbar trips, synchrophasor grid stability, BESS thermal runaway, nuclear control rods, drinking water caustic overdosing, transcontinental gas pipeline line-breaks, 5G UPF slicing, and surgical Keep-Out-Zone enforcement.
+* **`9. AI Research` (22 Volumes):** Complete documentation of the 20 baseline deep learning workbenches (`prop01`–`prop20`) and `21_enhanced_live_docker_twins.md` indexing Scenarios 51–63.
+* **`10. Roadmap [PLANNED]` (100 Pillars):** Comprehensive strategic directions spanning European startup visa expansion, commercial shadow-pilots, and line-rate hardware SmartNIC synthesis.
 
 ---
 
-## 4. Local Deployment & Build Verification
+## 3. Academic Thesis & Preprint Vault (`temp/academic_thesis_and_preprints/`)
+The portal hosts an immutable academic research vault preserving the empirical foundations of Proposition 17 (Track 54: Deep Survival Analysis & Time-to-Barrier-Breach Forecasting):
 
-The documentation portal is served locally using Python 3 within the `.docs_venv` virtual environment:
+1. **Integrated 5-Scenario Master's Monograph (`thesis_prop17_integrated_5scenarios/main.pdf`):**
+   * **Scope:** 102 pages, 9 chapters, 4 appendices, 20 LaTeX tables, 16 TikZ figures.
+   * **Empirical Validation:** 120,000 frames across 5 live digital twins (`Scenarios 59–63`), 74,018 real hardware windows (UCI Robot, SKAB Valves/Rotors, NASA 18650 Battery), and 24,214 genuine DNP3/Modbus packets.
+   * **Key Metrics:** 100.0% catastrophe prevention (480/480 attacks intercepted), 91.5% empirical Split-Conformal coverage, -84.8% mechanical shock reduction (37.4 m/s³ vs. 245.0 m/s³), and 0.0% false trips.
+2. **Five Standalone Scenario Theses (~87 pp each):**
+   * `thesis_prop17_sub1_robotics_jerk/`: Collaborative & surgical robotics kinematic jerk guard.
+   * `thesis_prop17_sub2_scada_pipeline/`: High-pressure SCADA pipeline & valve water-hammer guard.
+   * `thesis_prop17_sub3_aerospace_uav/`: Autonomous UAV swarm & planetary rover attitude/slip guard.
+   * `thesis_prop17_sub4_universal_cps/`: Universal 5-domain heavy machinery & actuator guard.
+   * `thesis_prop17_bess_survival/`: Grid-scale lithium-ion BESS electro-thermal runaway guard.
+3. **Companion Q1 Elsevier Journal Manuscript (`journal_prop17_elsevier/main.pdf`):**
+   * 10 pages, camera-ready double-column format for *Reliability Engineering & System Safety* (`elsarticle.cls`), clean BibTeX resolution.
+4. **Formal University Proposals (Mehr Astan Form No. 2):**
+   * English proposal (`proposal_prop17_english.pdf`) and official Persian proposal (`proposal_prop17_persian.pdf` / clean Word text) with 46 verified peer-reviewed citations ([1]–[46], 2020–2026).
+
+---
+
+## 4. Ecosystem Verification Status
+The Blackbox Sentinel Ecosystem underlying this documentation portal has passed all four standardized regression suites:
+* **Installer Verification Suite:** `30 / 30 [PASS]`
+* **Individual Scenario-Backed CLI Suite:** `125 / 125 [PASS] (0 failures)`
+* **Fast Sandbox CLI Suite:** `95 / 95 [PASS]`
+* **Full End-to-End Integration Suite:** `55 / 55 [PASS]`
+
+---
+
+## 5. Local Server Execution
+To serve the enterprise documentation portal locally with live auto-reloading:
 
 ```bash
-# Launch the live zero-refresh documentation server on port 8008
+# Navigate to the documentation portal directory
 cd /home/kami/sentinel-docs
-source .docs_venv/bin/activate
-mkdocs serve -a 127.0.0.1:8008
 
-# Execute strict syntax and link verification
-mkdocs build --strict
+# Activate the dedicated virtual environment
+source .docs_venv/bin/activate
+
+# Launch the MkDocs development server
+mkdocs serve -a 127.0.0.1:8008
 ```
+Once launched, navigate to `http://127.0.0.1:8008` in your browser.
