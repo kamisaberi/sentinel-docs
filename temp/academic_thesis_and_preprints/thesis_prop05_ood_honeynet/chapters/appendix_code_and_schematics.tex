@@ -1,0 +1,158 @@
+\chapter{Annotated Reference Implementations: Calibration, Conformal Gating, and Wire Dissection}
+\label{app:code}
+
+\section{Reference Implementation: \texttt{CalibratedDualHeadOODNet} and NLL Calibration}
+Listing~\ref{lst:app_stage5_net} reproduces the exact PyTorch residual dual-head architecture, NLL-minimized Temperature Scaling solver, tied-covariance Mahalanobis estimator, and finite-sample Split-Conformal quantile routine from \texttt{stage5\_sota\_ood\_models\_and\_conformal.py}.
+
+\begin{lstlisting}[language=Python, caption={Residual dual-head network, exact NLL temperature scaling, and Split-Conformal quantile (\texttt{stage5}).}, label={lst:app_stage5_net}]
+class CalibratedDualHeadOODNet(nn.Module):
+    """Residual dual-head SCADA classifier + autoencoder exposing latent embeddings."""
+    def __init__(self, in_dim: int = 16, latent_dim: int = 32, n_classes: int = 4, dropout: float = 0.15):
+        super().__init__()
+        self.in_proj = nn.Sequential(nn.Linear(in_dim, 64), nn.LayerNorm(64), nn.SiLU())
+        self.res_block = nn.Sequential(
+            nn.Linear(64, 64), nn.LayerNorm(64), nn.SiLU(), nn.Dropout(dropout),
+            nn.Linear(64, 64), nn.LayerNorm(64),
+        )
+        self.to_latent = nn.Sequential(
+            nn.SiLU(), nn.Dropout(dropout), nn.Linear(64, latent_dim), nn.LayerNorm(latent_dim),
+        )
+        self.cls_head = nn.Linear(latent_dim, n_classes)
+        self.decoder = nn.Sequential(
+            nn.SiLU(), nn.Linear(latent_dim, 64), nn.LayerNorm(64), nn.SiLU(), nn.Linear(64, in_dim),
+        )
+
+    def forward(self, x: torch.Tensor):
+        h = self.in_proj(x)
+        h = h + self.res_block(h)
+        z = self.to_latent(h)
+        return self.cls_head(z), self.decoder(z), z
+
+def fit_temperature_scaling(cal_logits: np.ndarray, cal_labels: np.ndarray):
+    logits_t = torch.from_numpy(cal_logits.astype(np.float32))
+    labels_t = torch.from_numpy(cal_labels.astype(np.int64))
+    nll_before = float(F.cross_entropy(logits_t, labels_t).item())
+    best_t, best_nll = 1.0, nll_before
+    for t_val in np.linspace(0.25, 5.0, 476):
+        nll = float(F.cross_entropy(logits_t / float(t_val), labels_t).item())
+        if nll < best_nll:
+            best_nll, best_t = nll, float(t_val)
+    for t_val in np.linspace(max(0.05, best_t - 0.02), best_t + 0.02, 201):
+        nll = float(F.cross_entropy(logits_t / float(t_val), labels_t).item())
+        if nll < best_nll:
+            best_nll, best_t = nll, float(t_val)
+    return best_t, nll_before, best_nll
+
+def conformal_quantile(cal_scores: np.ndarray, alpha: float) -> float:
+    n = len(cal_scores)
+    q_level = min(1.0, math.ceil((n + 1) * (1.0 - alpha)) / float(n))
+    return float(np.quantile(cal_scores, q_level, method="higher"))
+\end{lstlisting}
+
+\section{Reference Implementation: Six-Method SOTA OOD Scoring Suite}
+Listing~\ref{lst:app_ood_scores} details the exact single-pass and multi-pass uncertainty computations for MSP, ODIN, Energy-OOD, 10-pass MC-Dropout, Deep Mahalanobis, and Proposed Tri-Modal Fusion.
+
+\begin{lstlisting}[language=Python, caption={Unified evaluation engine computing all six SOTA OOD uncertainty scores (\texttt{stage5}).}, label={lst:app_ood_scores}]
+def compute_all_ood_scores(model, x_norm, t_star, mah_means, mah_prec, cal_stats):
+    model.eval()
+    x_t = torch.from_numpy(x_norm.astype(np.float32))
+    with torch.no_grad():
+        logits_t, recon_t, z_t = model(x_t)
+        logits_np, recon_np, z_np = logits_t.numpy(), recon_t.numpy(), z_t.numpy()
+
+    probs_raw = softmax_np(logits_np, temperature=1.0)
+    score_msp = 1.0 - np.max(probs_raw, axis=1)
+    score_odin, _ = compute_odin_scores(model, x_norm, temp=100.0, eps=0.002)
+
+    shifted_e = logits_np - np.max(logits_np, axis=1, keepdims=True)
+    score_energy = -(np.max(logits_np, axis=1) + np.log(np.sum(np.exp(shifted_e), axis=1)))
+
+    model.train()
+    mc_probs = []
+    with torch.no_grad():
+        for _ in range(10):
+            lg_mc, _, _ = model(x_t)
+            mc_probs.append(softmax_np(lg_mc.numpy(), temperature=t_star))
+    model.eval()
+    mc_mean = np.mean(mc_probs, axis=0)
+    mc_var = np.mean(np.var(mc_probs, axis=0), axis=1)
+    score_mc = -np.sum(mc_mean * np.log(np.clip(mc_mean, 1e-12, 1.0)), axis=1) / math.log(4.0) + 2.0 * mc_var
+
+    score_mah = mahalanobis_scores(z_np, mah_means, mah_prec)
+    h_cal = normalized_shannon_entropy_np(logits_np, temperature=t_star)
+    ae_mse = np.mean((x_norm - recon_np) ** 2, axis=1)
+    ae_z = np.maximum(0.0, (ae_mse - cal_stats["ae_med"]) / cal_stats["ae_mad"])
+    mah_z = np.maximum(0.0, (score_mah - cal_stats["mah_med"]) / cal_stats["mah_mad"])
+    h_z = np.maximum(0.0, (h_cal - cal_stats["h_med"]) / cal_stats["h_mad"])
+    score_proposed = 0.40 * h_z + 0.35 * ae_z + 0.25 * mah_z
+    return {
+        "MSP_MaxSoftmax": score_msp, "ODIN_TempPerturb": score_odin, "Energy_OOD": score_energy,
+        "MC_Dropout_10Pass": score_mc, "Deep_Mahalanobis_OOD": score_mah,
+        "Proposed_Shannon_AE_Conformal_XDR": score_proposed,
+    }
+\end{lstlisting}
+
+\section{Reference Implementation: Dual \texttt{pcapng} & \texttt{libpcap} Dissector}
+Listing~\ref{lst:app_pcapng} presents the zero-dependency packet parser from \texttt{stage7\_real\_ics\_datasets\_and\_wire\_ood.py} supporting both \texttt{pcapng} (\texttt{0x0A0D0D0A}) and classic \texttt{libpcap} captures with strictly port-agnostic L4/L7 byte-entropy features.
+
+\begin{lstlisting}[language=Python, caption={Dual-format pure-Python \texttt{pcapng}/\texttt{libpcap} dissector with port-agnostic L7 Shannon byte-entropy.}, label={lst:app_pcapng}]
+def _extract_pkt_features(pkt: bytes, incl_len: int, dt_ms: float, link_type: int = 1):
+    if link_type == 1 and len(pkt) >= 14:
+        eth_type, l3_off = struct.unpack(">H", pkt[12:14])[0], 14
+    elif link_type == 113 and len(pkt) >= 16:
+        eth_type, l3_off = struct.unpack(">H", pkt[14:16])[0], 16
+    elif link_type in (101, 12):
+        eth_type, l3_off = 0x0800, 0
+    else:
+        return None
+    ip_proto, tcp_flags, payload_bytes = 0, 0, b""
+    if eth_type == 0x0800 and len(pkt) >= l3_off + 20:
+        ihl = (pkt[l3_off] & 0x0F) * 4
+        ip_proto, ip_off = pkt[l3_off + 9], l3_off + ihl
+        if ip_proto == 6 and len(pkt) >= ip_off + 20:
+            tcp_doff = ((pkt[ip_off + 12] >> 4) & 0x0F) * 4
+            tcp_flags = pkt[ip_off + 13]
+            payload_bytes = pkt[ip_off + tcp_doff :]
+        elif ip_proto == 17 and len(pkt) >= ip_off + 8:
+            payload_bytes = pkt[ip_off + 8 :]
+    plen = len(payload_bytes)
+    if plen > 0:
+        arr_b = np.frombuffer(payload_bytes, dtype=np.uint8)
+        counts = np.bincount(arr_b, minlength=256)
+        probs = counts[counts > 0] / float(plen)
+        ent = float(-np.sum(probs * np.log2(probs)))
+        bmean, bstd = float(np.mean(arr_b)) / 255.0, float(np.std(arr_b)) / 128.0
+    else:
+        ent, bmean, bstd = 0.0, 0.0, 0.0
+    return [float(incl_len), math.log1p(dt_ms), float(ip_proto) / 17.0,
+            float(tcp_flags) / 64.0, float(plen), ent, bmean, bstd]
+\end{lstlisting}
+
+\section{Reference Implementation: Exchangeable Non-Overlapping Block Splitter}
+Listing~\ref{lst:app_splitter} shows how sliding windows are partitioned into gap-separated blocks assigned $3:1:1$ across Train/Cal/Test to guarantee zero window-overlap leakage and valid Split-Conformal exchangeability.
+
+\begin{lstlisting}[language=Python, caption={Gap-separated non-overlapping block splitter preserving Split-Conformal exchangeability (\texttt{stage7}).}, label={lst:app_splitter}]
+def _split_nonoverlapping_blocks(arr: np.ndarray, cls_id: int, block_len: int = 8, gap_win: int = 7):
+    n = len(arr)
+    step = block_len + gap_win
+    tr_chunks, cal_chunks, te_chunks = [], [], []
+    blk_idx = 0
+    for start in range(0, n, step):
+        chunk = arr[start : min(n, start + block_len)]
+        if len(chunk) == 0:
+            continue
+        slot = blk_idx % 5
+        if slot in (0, 2, 4):
+            tr_chunks.append(chunk)
+        elif slot == 1:
+            cal_chunks.append(chunk)
+        else:
+            te_chunks.append(chunk)
+        blk_idx += 1
+    tr, cal, te = np.vstack(tr_chunks), np.vstack(cal_chunks), np.vstack(te_chunks)
+    return (
+        (tr, np.full(len(tr), cls_id, dtype=np.int64)),
+        (cal, np.full(len(cal), cls_id, dtype=np.int64)),
+        (te, np.full(len(te), cls_id, dtype=np.int64)),
+    )
+\end{lstlisting}
