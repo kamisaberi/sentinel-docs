@@ -1,0 +1,111 @@
+\chapter{The Blackbox Sentinel Ecosystem Architecture}
+\label{ch:ecosystem}
+
+\section{Architectural Philosophy and Core Technical Invariants}
+The empirical framework of this thesis does not operate as an isolated Python prototype; rather, it is natively embedded within the \textbf{Blackbox Sentinel Ecosystem} (Aryorithm Technologies B.V., Amsterdam; preliminary artifact permanently archived at CERN/Zenodo DOI~\texttt{10.5281/zenodo.23598779} \cite{saberifard2026sentinel}). Traditional enterprise Security Information and Event Management (SIEM) and cloud Extended Detection and Response (XDR) platforms fail in critical infrastructure settings because transmitting high-frequency industrial telemetry to remote cloud lakes incurs prohibitive egress bandwidth costs, introduces $50\text{--}500\,\text{ms}$ round-trip latency, and exposes sensitive operational schematics across untrusted WAN links.
+
+To overcome these structural limitations, the Blackbox Sentinel Ecosystem enforces four strict engineering invariants across all 15 production repositories:
+\begin{enumerate}
+    \item \textbf{Sub-Microsecond Kernel-Space Enforcement:} Known exploit flows and signature-matched attacks are intercepted directly inside the Linux network driver ring via \texttt{eBPF/XDP} (\texttt{xdp\_drop.o}) in $<0.84\,\mu\text{s}$, while unauthorized memory-execution attempts trigger hardware \texttt{W\textasciicircum X} \texttt{SIGKILL} traps in $<1.0\,\mu\text{s}$.
+    \item \textbf{Line-Rate Multi-Queue Ingestion:} Lock-free \texttt{AF\_XDP} Receive-Side Scaling (RSS) rings sustain verified ingestion throughput between $10.25\text{M}$ and $41.84\text{M}$ events per second (EPS) with zero userspace packet-copy overhead.
+    \item \textbf{Sub-30\,ns Deterministic Physical Backstops:} Independent of neural inference outcomes, Tier~3 domain cartridges evaluate analytical Control Barrier Functions (CBFs) $h(\mathbf{x}_t) \ge 0$ in $11.90\text{--}26.73\,\text{ns}$ mean execution time with exactly $0\,\text{B}$ dynamic heap allocation.
+    \item \textbf{Air-Gapped Sovereignty ($\mathbf{\$0.00}$ Cloud Egress):} All model inference, conformal gating, HoneyNet engagement, and \texttt{.slab} forensic sealing execute locally on edge silicon anchored in Trusted Platform Module (TPM~2.0) Platform Configuration Registers (PCRs~0, 2, 10), guaranteeing $\$0.00$ recurring cloud egress.
+\end{enumerate}
+
+\section{Five-Tier Ecosystem Topology (15 Core Repositories)}
+As illustrated in \Cref{fig:sentinel_5tier_arch}, the ecosystem is organized into five strictly decoupled architectural tiers spanning 15 repositories under \texttt{/home/kami/}:
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 5-tier, 15-repository inventory of the Blackbox Sentinel Ecosystem and its direct role in Proposition~05.}
+\label{tab:ecosystem_15repos}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Tier} & \textbf{Repository} & \textbf{Core Responsibility} & \textbf{Role in Proposition~05} \\
+\midrule
+1 & \texttt{sentinel-fs} & Immutable \texttt{.slab} v2 forensic vaults & Seals redirected zero-day sessions (\texttt{0x534C4142}) \\
+1 & \texttt{blackbox-essential} & \texttt{AF\_XDP} ring \& \texttt{xdp\_drop.o} eBPF engine & Executes $<0.84\,\mu\text{s}$ drops for known attacks \\
+1 & \texttt{xinfer-essential} & C++20 \texttt{libxinfer.so} ONNX inference engine & Computes Shannon entropy \& AE residual in $<15\,\mu\text{s}$ \\
+\midrule
+2 & \texttt{blackbox-sentinel} & Edge orchestrator \& \texttt{ModelRouter} & Routes across \texttt{PASS}, \texttt{DROP}, and \texttt{mock\_plc} \\
+2 & \texttt{xinfer-forge} & Offline model compiler \& vaccine packager & Distills captured OOD \texttt{.slab} into \texttt{.spkg} vaccines \\
+\midrule
+3 & \texttt{ics-guard} & SCADA/Modbus/BESS CBF + \texttt{mock\_plc} ($12.05\,\text{ns}$) & Hosts HoneyNet PLC decoy \& enforces $h(\mathbf{x}_t)\ge 0$ \\
+3 & \texttt{ccsds-guard} & Aerospace/Satcom telecontrol CBF ($26.73\,\text{ns}$) & Cross-domain telemetry validation \\
+3 & \texttt{net-guard} & 5G UPF slicing \& eBPF vaccine gate ($11.90\,\text{ns}$) & Deploys compiled \texttt{.spkg} network drops \\
+3 & \texttt{motion-guard} & Surgical/cobot kinematic CBF ($14.02\,\text{ns}$) & Cross-domain robotic safety validation \\
+3 & \texttt{vision-guard} & Real-time perception integrity gate ($16.36\,\text{ns}$) & Cross-domain visual consistency validation \\
+\midrule
+4 & \texttt{sentinel-matrix} & Multi-container Docker digital-twin orchestrator & Boots Scenario~58 (\texttt{10.240.158.0/24}) \\
+4 & \texttt{sentinel-lab} & Adversarial fuzzing & replay attack harness & Generates Triton, Stuxnet, mimicry, & replay probes \\
+4 & \texttt{sentinel-nexus} & Fleet gRPC/HTTP telemetry & live sensor plane & Exposes \texttt{:9443} live substation anchors \\
+\midrule
+5 & \texttt{sentinel-stack} & Unified \texttt{aryo} CLI & E2E verification harness & Orchestrates \texttt{aryo scenario up/down} & \texttt{aryo-ics} \\
+5 & \texttt{sentinel-docs} & Zero-refresh SPA documentation portal ($1{,}250+$ vols) & Indexes Proposition~05 models, reports, & demos \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Tier 1: Kernel-Space Telemetry, \texttt{AF\_XDP}, and \texttt{libxinfer.so}}
+Tier~1 provides the deterministic dataplane foundation. \texttt{blackbox-essential} attaches eBPF programs directly at the Network Interface Card (NIC) XDP hook (\texttt{XDP\_DRV} mode), bypassing the Linux \texttt{sk\_buff} kernel allocation path entirely. Packets matching active \texttt{.spkg} hash-map rules are dropped in $<0.84\,\mu\text{s}$ before reaching the TCP/IP stack. Unmatched frames are zero-copy steered into lock-free userspace \texttt{AF\_XDP} UMEM rings.
+
+Simultaneously, \texttt{xinfer-essential} exposes \texttt{libxinfer.so}, a C++20 shared library embedding single-threaded ONNX Runtime execution providers with pre-allocated scratchpad tensors ($0$ runtime \texttt{malloc}/\texttt{new} calls on the hot path). For Proposition~05, \texttt{libxinfer.so} computes the forward pass of \texttt{CalibratedDualHeadOODNet} (or \texttt{ProposedTemporalShannonAENet}), evaluates temperature-scaled Normalized Shannon Entropy $H(\mathbf{p}_t; T^*)$, computes reconstruction residual $e_{\text{rec}}$ and Mahalanobis distance $D_M(\mathbf{z})$, and compares $\mathcal{U}_{\text{OOD}}$ against the Split-Conformal threshold $\hat{q}_{1-\alpha}$ in $8.79\text{--}31.80\,\mu\text{s}$.
+
+\section{Tier 2: Edge Agent (\texttt{blackbox-sentinel}) and Model Forge (\texttt{xinfer-forge})}
+\texttt{blackbox-sentinel} hosts the autonomous \textbf{3-Way \texttt{ModelRouter}} (\Cref{fig:honeynet_fsm}). Rather than forcing a brittle binary allow/block decision, \texttt{ModelRouter} inspects the epistemic uncertainty score $\mathcal{U}_{\text{OOD}}(\mathbf{x}_t)$ returned by \texttt{libxinfer.so}:
+\begin{itemize}
+    \item \textbf{Path 1 (Confident Benign):} When $\mathcal{U}_{\text{OOD}} < \hat{q}_{1-\alpha}$ and $\hat{y}_t = 0$, the packet proceeds via \texttt{XDP\_PASS} to the physical PLC.
+    \item \textbf{Path 2 (Confident Known Attack):} When $\mathcal{U}_{\text{OOD}} < \hat{q}_{1-\alpha}$ and $\hat{y}_t \in \{1, \dots, K-1\}$, \texttt{blackbox-sentinel} inserts the flow tuple into the eBPF block map for immediate $<0.84\,\mu\text{s}$ \texttt{XDP\_DROP}.
+    \item \textbf{Path 3 (High Epistemic Uncertainty — Zero-Day OOD):} When $\mathcal{U}_{\text{OOD}} \ge \hat{q}_{1-\alpha}$, the connection is transparently NAT-steered to the physics-consistent \texttt{mock\_plc} decoy inside \texttt{ics-guard}, while \texttt{sentinel-fs} seals all session payloads into an immutable \texttt{.slab} v2 vault.
+\end{itemize}
+Offline or on a dedicated security core, \texttt{xinfer-forge} ingests sealed \texttt{.slab} zero-day captures, extracts L4/L7 byte signatures and updated Mahalanobis centroids, and compiles signed \texttt{.spkg} kernel vaccine packages that eliminate the newly discovered zero-day at wire speed across the entire fleet.
+
+\section{Tier 3: Deterministic Domain Cartridges and \texttt{mock\_plc}}
+Tier~3 isolates domain-specific physical safety invariants into five zero-allocation C++20 cartridges (\Cref{ch:cartridges}). Crucially for Proposition~05, \texttt{ics-guard} fulfills a dual role:
+\begin{enumerate}
+    \item \textbf{Analytical CBF Verification ($12.05\,\text{ns}$):} Enforces hard substation voltage, frequency, and thermal bounds ($h(\mathbf{x}_t) \ge 0$) independently of neural OOD classification, guaranteeing zero physical breaches even if an attacker probes right below $\hat{q}_{1-\alpha}$.
+    \item \textbf{Physics-Consistent \texttt{mock\_plc} Decoy:} Emulates authentic Modbus/TCP holding registers ($220.4\,\text{kV}$, $50.00\,\text{Hz}$, $64.20\,^\circ\text{C}$), IEC-104 ASDUs, and safety-PLC acknowledgments so attackers deploying \texttt{TRITON} or \texttt{Stuxnet}-style payloads believe their exploit succeeded while every step is forensically harvested.
+\end{enumerate}
+
+\section{Tier 4: Multi-Container Digital Twins (\texttt{Scenarios 51--63})}
+\texttt{sentinel-matrix}, \texttt{sentinel-lab}, and \texttt{sentinel-nexus} form the cyber-range orchestration tier. Rather than testing intrusion detectors solely on static offline CSV files, \texttt{sentinel-matrix} deploys isolated Docker bridge networks (\texttt{10.240.151.0/24} through \texttt{10.240.163.0/24}) hosting live PLC containers, telemetry generators, and gRPC sensors on port \texttt{:9443}. Proposition~05 anchors directly on \textbf{Scenario~58 (\texttt{58\_dl\_shannon\_ood\_honeynet} on \texttt{10.240.158.0/24})}, integrated within the broader 13-scenario live digital-twin fleet (\texttt{Scenarios 51--63}).
+
+\section{Tier 5: Unified CLI (\texttt{sentinel-stack}) and Knowledge Portal (\texttt{sentinel-docs})}
+Tier~5 unifies fleet lifecycle governance and engineering reproducibility. The \texttt{aryo} CLI (\texttt{sentinel-stack}) has passed verified suite checks across \texttt{30/30} installer checks, \texttt{125/125} scenario tests, \texttt{95/95} sandbox tests, and \texttt{55/55} end-to-end integration tests. Documentation and empirical artifacts are served air-gapped via \texttt{sentinel-docs} (\texttt{http://127.0.0.1:8008}), indexing over $1{,}250$ technical volumes across eight live demo playbooks, 20 baseline deep learning propositions, and 100 strategic research tracks.
+
+\section{Binary Vault (\texttt{.slab} v2) and Vaccine (\texttt{.spkg}) Specifications}
+Every open-set evaluation run in Scenario~58 exports an immutable \texttt{.slab} v2 binary archive (\texttt{openset\_scada\_corpus.slab}, $320{,}032\,\text{B}$ for $4{,}000$ 16-channel records):
+\begin{itemize}
+    \item \textbf{32-Byte Header:} Magic \texttt{0x534C4142} (\texttt{"SLAB"}), version \texttt{2}, \texttt{n\_records}, \texttt{n\_channels}, domain identifier, compression/integrity flags, and reserved fields.
+    \item \textbf{Per-Record Payload:} $64$-bit nanosecond timestamp, $32$-bit class label, $32$-bit byte length, and contiguous IEEE-754 \texttt{float32} telemetry vectors, enabling bit-exact offline replay into \texttt{xinfer-forge} and \texttt{.spkg} eBPF vaccine generation.
+\end{itemize}
+
+\section{The 20-Proposition Research Workbench and Alignment with Prop~05}
+Inside \texttt{/home/kami/sentinel-research-workbench/}, 20 baseline deep learning tracks (\texttt{prop01}--\texttt{prop20}) map 1-to-1 onto production Sentinel components. Proposition~05 (Track~23) serves as the ecosystem's \emph{epistemic zero-day triage layer}, sitting directly upstream of Proposition~01 (neuro-symbolic IEC-104 substation guard), Proposition~02 (continual drift adaptation), Proposition~04 (sub-microsecond 570-sensor XAI localization), and Proposition~17 (predictive conformal CBF survival control).
+
+\section{End-to-End Packet-to-Mitigation Timing Budget}
+\begin{table}[htbp]
+\centering
+\caption{Verified deterministic packet-to-mitigation latency budget across all five tiers for Proposition~05.}
+\label{tab:ch3_timing_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Pipeline Stage} & \textbf{Component} & \textbf{Measured Latency} & \textbf{Execution Tier} \\
+\midrule
+NIC Zero-Copy Ingress & \texttt{AF\_XDP} RSS Ring & $< 0.25\,\mu\text{s}$ ($41.84\text{M EPS}$) & Tier 1 Kernel \\
+Known Signature Fast Drop & \texttt{xdp\_drop.o} (\texttt{.spkg}) & $< 0.84\,\mu\text{s}$ & Tier 1 Kernel \\
+Frame OOD Scoring (1-Thread ONNX) & \texttt{libxinfer.so} (\texttt{Stage 5}) & $8.786\,\mu\text{s}$ mean / $28.608\,\mu\text{s}$ p99 & Tier 1/2 Userspace \\
+Temporal Window Scoring ($W=16$ PCAP) & \texttt{libxinfer.so} (\texttt{Stage 7}) & $31.498\,\mu\text{s}$ mean ($31{,}748\,\text{wps}$) & Tier 1/2 Userspace \\
+Conformal Gate \& 3-Way Dispatch & \texttt{ModelRouter} & $< 0.15\,\mu\text{s}$ & Tier 2 Agent \\
+Deterministic Physical Safety Gate & \texttt{ics-guard} CBF & $12.05\,\text{ns}$ ($0\,\text{B}$ Heap) & Tier 3 Cartridge \\
+Total End-to-End Cycle Budget & Full Stack vs.\ $10\,\text{ms}$ PLC Scan & $< 33\,\mu\text{s}$ ($<0.33\%$ of PLC cycle) & End-to-End \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{TPM 2.0 Silicon Root Attestation and Zero-Egress Guarantees}
+All \texttt{.onnx} models, Split-Conformal thresholds $\hat{q}_{1-\alpha}$, and \texttt{.spkg} vaccines are measured into hardware TPM~2.0 PCRs~0 (firmware), 2 (kernel/eBPF bytecode), and 10 (userspace \texttt{libxinfer.so} and ONNX weights). Because neither inference nor HoneyNet decoy emulation requires external cloud APIs, the complete XDR loop maintains cryptographic integrity under total WAN disconnection at $\$0.00$ cloud egress.
