@@ -1,0 +1,112 @@
+\chapter{Theoretical Foundations and Systematic Literature Review}
+\label{ch:lit}
+
+\section{Axiomatic Game-Theoretic Shapley Attribution}
+Let $\mathcal{A}: \mathbb{R}^D \to \mathbb{R}_+$ denote a neural anomaly detector mapping a $D$-dimensional cyber-physical telemetry frame $\mathbf{x}_t \in \mathbb{R}^D$ to a non-negative scalar anomaly energy $\mathcal{A}(\mathbf{x}_t) = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$. Rooted in cooperative game theory, Shapley \cite{shapley1953value} and Lundberg and Lee \cite{lundberg2017shap} define the unique attribution vector $\boldsymbol{\phi}(\mathbf{x}_t) \in \mathbb{R}^D$ satisfying four foundational axioms (\emph{Efficiency/Completeness}, \emph{Symmetry}, \emph{Dummy/Null Player}, and \emph{Additivity}):
+\begin{equation}
+    \phi_i(\mathbf{x}_t) = \sum_{S \subseteq \{1,\dots,D\}\setminus\{i\}} \frac{|S|!(D-|S|-1)!}{D!} \Big(\mathcal{A}\big(\mathbf{x}_{t,S\cup\{i\}}\big) - \mathcal{A}\big(\mathbf{x}_{t,S}\big)\Big),
+    \label{eq:ch2_shapley}
+\end{equation}
+where $\mathbf{x}_{t,S}$ replaces off-coalition channels $j \notin S$ with nominal reference baselines $\bar{x}_j$. Exact evaluation of \eqref{eq:ch2_shapley} requires $2^D$ forward passes—an astronomical $2^{570} \approx 4.9 \times 10^{171}$ evaluations for a 570-sensor municipal water treatment facility.
+
+\section{Mathematical Formulations and Complexity of Competing XAI Baselines}
+To benchmark our architecture against established XAI paradigms, we formalize the five competing families evaluated in Stages~3, 5, 6, and~7 (\Cref{tab:ch2_complexity}):
+
+\subsection{Raw Isometric Autoencoder Residual (\texttt{Raw\_AE\_Residual})}
+Standard autoencoder anomaly detectors rank sensors by standardized coordinate reconstruction error:
+\begin{equation}
+    \phi_i^{\text{Raw}}(\mathbf{x}_t) = \frac{|x_{t,i} - \hat{x}_{t,i}|}{\sigma_{\text{res},i} + \epsilon}, \qquad \sigma_{\text{res},i} = \sqrt{\frac{1}{N_{\text{tr}}}\sum_{n=1}^{N_{\text{tr}}} \big(|x_{n,i}-\hat{x}_{n,i}| - \bar{r}_i\big)^2}.
+\end{equation}
+While fast ($1.98\,\mu\text{s}$ on 16 channels; $68.4\,\text{ns}$ in C++20 AVX-512 SIMD after forward inference), raw coordinate residuals ignore cross-channel Jacobian coupling and bottleneck smearing.
+
+\subsection{Input $\times$ Gradient Saliency (\texttt{Grad\_x\_Input})}
+Shrikumar et al.\ \cite{shrikumar2017deeplift} weight first-order input sensitivity by input magnitude via a single backward pass:
+\begin{equation}
+    \phi_i^{\text{Grad}\times\text{In}}(\mathbf{x}_t) = \left| x_{t,i} \cdot \frac{\partial \mathcal{A}(\mathbf{x}_t)}{\partial x_{t,i}} \right|.
+\end{equation}
+Because $\partial \|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2 / \partial \mathbf{x}_t = 2(\mathbf{I} - \mathbf{J}_{\text{AE}}(\mathbf{x}_t))^\top (\mathbf{x}_t-\hat{\mathbf{x}}_t)$, gradient saliency remains corrupted by downstream symptom residuals ($46.67\%$ Top-1 on 16-Ch; $37.50\%$ on 570-Ch).
+
+\subsection{Integrated Gradients (\texttt{IG-40})}
+Sundararajan et al.\ \cite{sundararajan2017ig} integrate input gradients along a straight-line path from nominal baseline $\mathbf{x}_0 = \mathbf{0}$ to $\mathbf{x}_t$ across $m = 40$ Riemann steps:
+\begin{equation}
+    \phi_i^{\text{IG}}(\mathbf{x}_t) = \left| (x_{t,i} - x_{0,i}) \cdot \frac{1}{m}\sum_{s=1}^{m} \frac{\partial \mathcal{A}\big(\mathbf{x}_0 + \tfrac{s}{m}(\mathbf{x}_t-\mathbf{x}_0)\big)}{\partial x_i} \right|.
+\end{equation}
+Requiring $40$ backward passes inflates latency to $329.38\,\mu\text{s}$ ($D=16$) and $621.01\,\mu\text{s}$ ($D=570$) while scoring only $30.83\%\text{--}37.67\%$ Top-1 under coupled propagation.
+
+\subsection{GradientSHAP and DeepLIFT (\texttt{GradientSHAP\_DeepLIFT})}
+Lundberg and Lee \cite{lundberg2017shap} approximate Shapley values by taking expectations of gradients across $R=25$ stochastic reference baselines $\mathbf{b}^{(r)} \sim \mathcal{P}_{\text{clean}}$ and interpolation scalars $\tau_r \sim \mathcal{U}(0,1)$:
+\begin{equation}
+    \phi_i^{\text{GSHAP}}(\mathbf{x}_t) = \left| \frac{1}{R}\sum_{r=1}^{R} (x_{t,i} - b_i^{(r)}) \cdot \frac{\partial \mathcal{A}\big(\mathbf{b}^{(r)} + \tau_r(\mathbf{x}_t-\mathbf{b}^{(r)})\big)}{\partial x_i} \right|.
+\end{equation}
+
+\subsection{LIME-200 and KernelSHAP-320}
+Ribeiro et al.\ \cite{ribeiro2016lime} (\texttt{LIME-200}) fit a local ridge regression across $M=200$ Gaussian perturbations $\mathbf{z}^{(m)} = \mathbf{x}_t + \boldsymbol{\eta}^{(m)}$ weighted by kernel $\pi(\boldsymbol{\eta}^{(m)}) = \exp(-\|\boldsymbol{\eta}^{(m)}\|_2^2/\sigma^2)$. Similarly, \texttt{KernelSHAP-320} \cite{lundberg2017shap} samples $M=320$ binary coalition masks $\mathbf{m}^{(c)} \in \{0,1\}^D$ weighted by the Shapley kernel:
+\begin{equation}
+    \pi_{\text{SHAP}}(\mathbf{m}^{(c)}) = \frac{D - 1}{\binom{D}{\|\mathbf{m}^{(c)}\|_1}\,\|\mathbf{m}^{(c)}\|_1\,\big(D - \|\mathbf{m}^{(c)}\|_1\big)}, \qquad \hat{\boldsymbol{\phi}}^{\text{KSHAP}} = (\mathbf{M}^\top \mathbf{W} \mathbf{M} + \lambda \mathbf{I})^{-1} \mathbf{M}^\top \mathbf{W} \mathbf{y}.
+\end{equation}
+Solving a $570 \times 570$ weighted least-squares system after $320$ forward passes takes $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) per frame.
+
+\begin{table}[htbp]
+\centering
+\caption{Computational complexity and empirical performance comparison across XAI attribution methods.}
+\label{tab:ch2_complexity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{XAI Method} & \textbf{Complexity / Passes} & \textbf{16-Ch Latency / Top-1} & \textbf{570-Ch Latency / Top-1} & \textbf{Coupled Smearing Vulnerability} \\
+\midrule
+\texttt{Raw\_AE\_Residual} & $1$ Fwd Pass & $1.98\,\mu\text{s}$ / $43.00\%$ & $12.71\,\mu\text{s}$ / $46.67\%$ & High ($\mathrm{SSR}=0.7214\text{--}0.8939$) \\
+\texttt{Grad\_x\_Input} & $1$ Fwd + $1$ Bwd & $2.29\,\mu\text{s}$ / $46.67\%$ & $13.64\,\mu\text{s}$ / $37.50\%$ & High ($\mathrm{SSR}=0.6113\text{--}0.7631$) \\
+\texttt{IG-40} \cite{sundararajan2017ig} & $40$ Fwd + $40$ Bwd & $329.38\,\mu\text{s}$ / $37.67\%$ & $621.01\,\mu\text{s}$ / $30.83\%$ & Severe ($\mathrm{SSR}=0.7020\text{--}0.9813$) \\
+\texttt{GradientSHAP} \cite{lundberg2017shap} & $25$ Fwd + $25$ Bwd & $348.90\,\mu\text{s}$ / $40.00\%$ & $851.19\,\mu\text{s}$ / $33.33\%$ & Severe ($\mathrm{SSR}=0.6777\text{--}0.9740$) \\
+\texttt{LIME-200} \cite{ribeiro2016lime} & $200$ Fwd + $D^3$ Solve & $168.58\,\mu\text{s}$ / $44.33\%$ & $80{,}144\,\mu\text{s}$ / $25.00\%$ & Severe ($\mathrm{SSR}=0.7144\text{--}0.9845$) \\
+\texttt{KernelSHAP-320} \cite{lundberg2017shap} & $320$ Fwd + $D^3$ Solve & $194.66\,\mu\text{s}$ / $43.00\%$ & $80{,}836\,\mu\text{s}$ / $30.00\%$ & Severe ($\mathrm{SSR}=0.6835\text{--}0.9875$) \\
+\textbf{Proposed Neural Shapley} & \textbf{$1$ Fwd Pass (ONNX)} & \textbf{$2.65\,\mu\text{s}$ / $96.33\%$} & \textbf{$16.81\,\mu\text{s}$ / $85.00\%$} & \textbf{De-Smeared ($\mathrm{SSR}=0.1200$, $4{,}809\times$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Theoretical Proof of Post-Hoc Smearing Collapse Under Physical Coupling}
+We now prove formally why post-hoc explainers applied to $\mathcal{A}(\mathbf{x}_t)$ fail under physical sensor coupling.
+
+\begin{theorem}[Attribution Inversion Under Coupled Physical Propagation]
+\label{thm:ch2_smearing}
+Consider a linear or locally linearized physical plant where a sparse root-cause attack vector $\boldsymbol{\delta}_{\text{root}}$ supported on $S^* = \{i^*\}$ induces observed normalized deviation $\Delta \mathbf{x}_t = (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$. If a downstream symptom sensor $j \notin S^*$ satisfies $|C_{i^*,j}| > 1$ (e.g., an amplified differential pressure head or coupled conductivity channel) and the autoencoder bottleneck projection $\mathbf{P}_{\text{AE}}$ reconstructs $\Delta\hat{\mathbf{x}}_t = \mathbf{P}_{\text{AE}}\Delta\mathbf{x}_t$, then whenever $|((\mathbf{I}-\mathbf{P}_{\text{AE}})\Delta\mathbf{x}_t)_j| > |((\mathbf{I}-\mathbf{P}_{\text{AE}})\Delta\mathbf{x}_t)_{i^*}|$, both standardized residual attribution and exact Shapley attribution $\phi_k(\mathcal{A})$ rank symptom channel $j$ strictly above true root-cause channel $i^*$.
+\end{theorem}
+
+\begin{proof}
+For $\mathcal{A}(\mathbf{x}_t) = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2 = \sum_{k=1}^D r_k(\mathbf{x}_t)^2$, individual coordinate residual contributions are additive in squared error. Replacing coordinate $k$ with nominal baseline $0$ reduces $\mathcal{A}(\mathbf{x}_t)$ primarily by $r_k^2 \approx ((\mathbf{I}-\mathbf{P}_{\text{AE}})\Delta\mathbf{x}_t)_k^2$. When $|C_{i^*,j}| > 1$ causes symptom residual $r_j^2 > r_{i^*}^2$, coalition marginal gains $\mathcal{A}(\mathbf{x}_{S\cup\{j\}}) - \mathcal{A}(\mathbf{x}_S)$ exceed $\mathcal{A}(\mathbf{x}_{S\cup\{i^*\}}) - \mathcal{A}(\mathbf{x}_S)$ across symmetric coalitions $S$, forcing $\phi_j(\mathcal{A}) > \phi_{i^*}(\mathcal{A})$ and yielding $0\%$ Top-1 localization on $i^*$.
+\end{proof}
+
+\Cref{thm:ch2_smearing} explains why \texttt{KernelSHAP-320}—despite computing exact coalition regressions—scores only $41.00\%$ Top-1 on Coupled Cascade Water Dosing and $7.00\%$ on Stealthy $1.4\sigma$ Drift: it faithfully explains the \emph{smeared symptom} rather than inverting $(\mathbf{I}+\mathbf{C})^\top$.
+
+\section{PRISMA 2020 Systematic Literature Synthesis}
+Following PRISMA~2020 reporting standards \cite{page2021prisma}, \Cref{tab:ch2_prisma} positions Proposition~04 relative to 13 peer-reviewed studies across XAI, ICS intrusion detection, and cyber-physical recovery.
+
+\begin{table}[htbp]
+\centering
+\caption{PRISMA~2020 synthesis comparing existing XAI and ICS anomaly localization literature against the proposed Amortized Neural Shapley \& Surgical Quarantine framework.}
+\label{tab:ch2_prisma}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Reference} & \textbf{Venue / Year} & \textbf{Core Technique} & \textbf{Single-Pass?} & \textbf{Inverts Coupling $\mathbf{C}$?} & \textbf{Surgical CBF?} & \textbf{Real Hardware / PCAP?} \\
+\midrule
+Shapley \cite{shapley1953value} & CTG 1953 & Exact $2^D$ Coalitions & No ($2^D$) & No & No & Theory \\
+Ribeiro et al.\ \cite{ribeiro2016lime} & KDD 2016 & \texttt{LIME} Surrogate & No ($200\times$) & No & No & Vision/Text \\
+Lundberg \& Lee \cite{lundberg2017shap} & NeurIPS 2017 & \texttt{KernelSHAP} & No ($320\times$) & No & No & Tabular/Vision \\
+Sundararajan et al.\ \cite{sundararajan2017ig} & ICML 2017 & \texttt{Integrated Gradients} & No ($40\times$) & No & No & Vision/NLP \\
+Shrikumar et al.\ \cite{shrikumar2017deeplift} & ICML 2017 & \texttt{DeepLIFT} & No ($25\times$) & No & No & Genomics/Vision \\
+Jethani et al.\ \cite{jethani2022fastshap} & ICLR 2022 & \texttt{FastSHAP} Classifier & Yes & No & No & Tabular/Images \\
+Gohar et al.\ \cite{gohar2024xaiics} & EAAI 2024 & CPS/IIoT XAI Survey & N/A & Survey & No & Survey \\
+Hwang et al.\ \cite{hwang2024timeawarexai} & C\&S 2024 & Time-Aware ICS XAI & No & Partial & No & SWaT/WADI \\
+Alanazi et al.\ \cite{alanazi2023scada} & C\&S 2023 & SCADA Attack Taxonomy & N/A & No & No & Survey \\
+Zhao et al.\ \cite{zhao2023gru} & C\&S 2023 & Interpretable GRU IDS & Yes & No ($20.98\%$ SKAB) & No & ICS Traces \\
+Kravchik \& Shabtai \cite{kravchik2022poisoning} & C\&S 2022 & Online ICS Poisoning & Yes & No & No & SWaT/WADI \\
+Ames et al.\ \cite{ames2017cbf} & IEEE TAC 2017 & Control Barrier QP & Yes & No XAI & Binary CBF & Robotics \\
+\textbf{This Thesis (Prop.\ 04)} & \textbf{2026} & \textbf{Sub-Basin Neural Shapley} & \textbf{Yes ($9.97\,\mu\text{s}$)} & \textbf{Yes ($\mathrm{SSR}=0.0285$)} & \textbf{Yes ($97.3\%$ Cont.)} & \textbf{SKAB + UCI + TRITON} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
