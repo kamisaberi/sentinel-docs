@@ -1,0 +1,97 @@
+\chapter{Methodology: Entropy-Gated XDR and Conformal Routing}
+\label{ch:methodology}
+
+\section{Design Science Research Methodology (DSRM) and CRISP-ML(Q)}
+This thesis follows the Design Science Research Methodology (DSRM) integrated with the CRISP-ML(Q) quality-assured machine learning lifecycle. Rather than treating intrusion detection purely as an offline classification score, DSRM requires constructing and empirically validating an operational software artifact inside a realistic cyber-physical testbed. Across nine deterministic pipeline stages (\texttt{stage0} through \texttt{stage8}), our engineering methodology progresses sequentially from isolated digital-twin provisioning, live physical anchor polling, and dual-head neural training to strict calibration, non-saturated Near-OOD stress testing, real-world physical and wire-traffic validation, and automated publication artifact synthesis.
+
+\section{Neural Architectures for Single-Pass Epistemic Scoring}
+We design two complementary neural architectures sharing a common tri-output epistemic contract $(\mathbf{z}_L, \hat{\mathbf{x}}, \mathbf{z}) = f_\theta(\mathbf{x})$, ensuring seamless deployment inside \texttt{libxinfer.so} and single-threaded \texttt{onnxruntime} engines.
+
+\subsection{Frame-Level \texttt{CalibratedDualHeadOODNet}}
+For single-cycle 16-channel substation telemetry ($\Delta t = 10\,\text{ms}$), \texttt{CalibratedDualHeadOODNet} processes standardized inputs $\mathbf{x}_t \in \mathbb{R}^{16}$ through:
+\begin{enumerate}
+    \item \textbf{Input Projection & Residual Backbone:} A linear projection ($16 \to 64$) with \texttt{LayerNorm} and $\mathrm{SiLU}$ activation feeds a residual block ($\mathbf{h} + \mathcal{F}(\mathbf{h})$) incorporating $p = 0.15$ dropout for regularizing epistemic representation boundaries.
+    \item \textbf{Latent Bottleneck:} A projection compresses residual activations into an isometric $32$-dimensional embedding $\mathbf{z} \in \mathbb{R}^{32}$ normalized via \texttt{LayerNorm}.
+    \item \textbf{Dual Heads:} A linear classification head maps $\mathbf{z} \mapsto \mathbf{z}_L \in \mathbb{R}^K$ ($K=4$ known operational classes), while a symmetric nonlinear decoder maps $\mathbf{z} \mapsto \hat{\mathbf{x}}_t \in \mathbb{R}^{16}$.
+\end{enumerate}
+
+\subsection{Sequence-Level \texttt{ProposedTemporalShannonAENet}}
+For sliding physical sensor windows ($W=12$, $d=12$ SKAB channels) and wire-packet sequences ($W=16$, $d=8$ port-agnostic packet features), frame-level MLP backbones ignore critical temporal correlations such as inter-arrival burst cadence and mechanical inertia. Accordingly, \texttt{ProposedTemporalShannonAENet} combines:
+\begin{enumerate}
+    \item \textbf{Dilated Causal 1D Convolutions:} Two stacked 1D convolutional layers (kernel size $3$, dilations $1$ and $2$, $d_{\text{model}} = 48$) with $\mathrm{GELU}$ activations capture multi-scale local dynamics.
+    \item \textbf{Multi-Head Self-Attention Pooling:} A $4$-head self-attention block with residual \texttt{LayerNorm} aggregates global window dependencies, pooled equally between the terminal step and temporal mean ($\mathbf{h}_{\text{pool}} = 0.5\mathbf{h}_{W} + 0.5\bar{\mathbf{h}}$).
+    \item \textbf{Latent Bottleneck & Sequence Decoder:} Projects $\mathbf{h}_{\text{pool}}$ into $\mathbf{z} \in \mathbb{R}^{24}$, emitting $K$-class logits $\mathbf{z}_L$ and a full sequence reconstruction $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times d}$.
+\end{enumerate}
+
+\subsection{Multi-Task Composite Training Objective}
+Both architectures are trained using \texttt{AdamW} with cosine annealing and inverse-frequency class weights $w_c = N / (K \cdot N_c)$ to prevent majority-class bias:
+\begin{equation}
+    \mathcal{L}(\theta) = -\frac{1}{B} \sum_{i=1}^{B} w_{y_i} \ln p_{i,y_i}(1) + \lambda_{\text{rec}} \frac{1}{B} \sum_{i=1}^{B} \|\hat{\mathbf{x}}_i - \mathbf{x}_i\|_2^2,
+    \label{eq:ch4_loss}
+\end{equation}
+where $\lambda_{\text{rec}} = 0.50$ for frame telemetry and $\lambda_{\text{rec}} = 0.65$ for temporal sequence windows. Jointly optimizing cross-entropy and reconstruction forces $\mathbf{z}$ to preserve discriminative class separation while anchoring a tight generative manifold around In-Distribution (ID) dynamics.
+
+\section{Strict Data Splitting and Exchangeable Block Partitioning}
+A pervasive methodological flaw in industrial cybersecurity benchmarks is inadvertent temporal leakage between training, calibration, and test splits. When sliding windows of length $W$ are constructed with stride $s < W$ and shuffled randomly prior to splitting, near-identical overlapping windows populate both training and test sets, artificially inflating accuracy and invalidating calibration guarantees. Conversely, a single naive chronological cut at the end of a capture violates exchangeability whenever packet arrival rates shift across the session.
+
+To satisfy both zero-leakage rigor and Split-Conformal exchangeability on real SKAB and PCAP traces, we formalize \emph{Gap-Separated Non-Overlapping Block Partitioning} (\texttt{\_split\_nonoverlapping\_blocks}):
+\begin{enumerate}
+    \item Sliding windows are grouped into contiguous chunks of length $b = 8$ windows.
+    \item Adjacent chunks are separated by an explicit temporal buffer of $g \ge \lceil W / s \rceil$ dropped windows ($g \in \{6, 7, 8\}$), guaranteeing zero shared raw sensor timesteps or packets across chunk boundaries.
+    \item Isolated chunks are assigned deterministically round-robin in a $3:1:1$ ratio across Training ($60\%$), Calibration ($20\%$), and ID Testing ($20\%$).
+\end{enumerate}
+
+\section{Exact NLL Temperature Scaling and Tri-Modal Score Fusion}
+Following model convergence on $\mathcal{D}_{\text{train}}$, parameters $\theta$ are frozen. All calibration statistics are computed strictly on the held-out ID calibration split $\mathcal{D}_{\text{cal}}$:
+\begin{enumerate}
+    \item \textbf{Exact Temperature Optimization:} We perform a two-stage coarse-to-fine line search over $T \in [0.25, 5.0]$ minimizing negative log-likelihood on $\mathcal{D}_{\text{cal}}$, yielding $T^*$.
+    \item \textbf{Calibrated Normalized Shannon Entropy:} $H_i = H(\mathrm{Softmax}(\mathbf{z}_{L,i}/T^*)) \in [0, 1]$.
+    \item \textbf{Autoencoder Manifold Surprise:} $e_{\text{rec},i} = \|\mathbf{x}_i - \hat{\mathbf{x}}_i\|_2^2$ (mean squared reconstruction error across channels and timesteps).
+    \item \textbf{Latent Mahalanobis Distance:} Using training embeddings $\mathbf{z}_{\text{train}}$, we fit class centroids $\boldsymbol{\mu}_c$ and Tikhonov-regularized tied precision $\hat{\Sigma}^{-1} = (\Sigma_{\text{emp}} + 10^{-3} I)^{-1}$, evaluating $D_{M,i} = \min_{c} (\mathbf{z}_i - \boldsymbol{\mu}_c)^\top \hat{\Sigma}^{-1} (\mathbf{z}_i - \boldsymbol{\mu}_c)$.
+\end{enumerate}
+Because $H$, $e_{\text{rec}}$, and $D_M$ span incomparable numerical scales, we compute robust location and scale estimators exclusively from $\mathcal{D}_{\text{cal}}$:
+\begin{equation}
+    \mathrm{med}_u = \mathrm{Median}(\{u_i\}_{i \in \mathcal{D}_{\text{cal}}}), \qquad \mathrm{MAD}_u = \max\!\big(10^{-4},\ 1.4826 \cdot \mathrm{Median}(|u_i - \mathrm{med}_u|)\big),
+\end{equation}
+and form non-negative standardized exceedances $\tilde{u}(\mathbf{x}) = \max(0, (u(\mathbf{x}) - \mathrm{med}_u)/\mathrm{MAD}_u)$ combined via:
+\begin{equation}
+    \mathcal{U}_{\text{OOD}}(\mathbf{x}) = w_H \tilde{H}(\mathbf{x}) + w_{\text{AE}} \tilde{e}_{\text{rec}}(\mathbf{x}) + w_M \tilde{D}_M(\mathbf{x}).
+    \label{eq:ch4_fusion}
+\end{equation}
+Here $(w_H, w_{\text{AE}}, w_M) = (0.40, 0.35, 0.25)$ for single-frame substation telemetry and $(0.35, 0.40, 0.25)$ for sequence telemetry windows.
+
+\section{Split-Conformal HoneyNet Gate and 3-Way \texttt{ModelRouter}}
+Evaluating \eqref{eq:ch4_fusion} across $\mathcal{D}_{\text{cal}}$ yields the calibration nonconformity set $\{\mathcal{U}_{\text{OOD}}(\mathbf{x}_i)\}_{i=1}^{n_{\text{cal}}}$. For any operator-specified false-redirection budget $\alpha \in \{0.01, 0.02, 0.05\}$, \Cref{thm:ch2_conformal} specifies the exact threshold $\hat{q}_{1-\alpha}$. \Cref{alg:ch4_router} defines the complete 3-way runtime decision loop inside \texttt{blackbox-sentinel} and \texttt{ics-guard}.
+
+\begin{algorithm}[htbp]
+\caption{Entropy-Gated XDR: Single-Pass Epistemic Triage, HoneyNet Isolation, and CBF Backstop}
+\label{alg:ch4_router}
+\KwIn{Incoming vector/window $\mathbf{x}_t$, frozen ONNX model $f_\theta$, $T^*$, $(\boldsymbol{\mu}_c, \hat{\Sigma}^{-1})$, $\mathrm{med}/\mathrm{MAD}$, conformal threshold $\hat{q}_{1-\alpha}$, CBF evaluator $h(\cdot)$}
+\KwOut{Action $\in \{\texttt{XDP\_PASS}, \texttt{XDP\_DROP}, \texttt{HONEYNET\_MOCK\_PLC}\}$}
+Execute single-threaded ONNX forward pass: $(\mathbf{z}_L, \hat{\mathbf{x}}_t, \mathbf{z}) \leftarrow f_\theta(\mathbf{x}_t)$\;
+Compute calibrated entropy $H \leftarrow -\frac{1}{\ln K}\sum_k p_k(T^*) \ln p_k(T^*)$\;
+Compute reconstruction surprise $e_{\text{rec}} \leftarrow \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$\;
+Compute latent Mahalanobis $D_M \leftarrow \min_c (\mathbf{z} - \boldsymbol{\mu}_c)^\top \hat{\Sigma}^{-1} (\mathbf{z} - \boldsymbol{\mu}_c)$\;
+Standardize $\tilde{u} \leftarrow \max(0, (u - \mathrm{med}_u)/\mathrm{MAD}_u)$ and fuse $\mathcal{U}_{\text{OOD}} \leftarrow w_H \tilde{H} + w_{\text{AE}} \tilde{e}_{\text{rec}} + w_M \tilde{D}_M$\;
+\If{$\mathcal{U}_{\text{OOD}} \ge \hat{q}_{1-\alpha}$}{
+    Steer connection transparently to physics-consistent \texttt{mock\_plc} HoneyNet\;
+    Record raw payload and timestamp into immutable \texttt{.slab} v2 vault (\texttt{0x534C4142})\;
+    Trigger asynchronous \texttt{xinfer-forge} distillation $\to$ signed \texttt{.spkg} eBPF vaccine\;
+    \Return{\texttt{HONEYNET\_MOCK\_PLC}}\;
+}
+Determine known class $\hat{y}_t \leftarrow \arg\max_k z_{L,k}$\;
+Evaluate deterministic physical CBF invariant $h(\mathbf{x}_t)$ inside \texttt{ics-guard} ($12.05\,\text{ns}$)\;
+\If{$\hat{y}_t \neq 0$ \textbf{or} $h(\mathbf{x}_t) < 0$}{
+    Invoke $<0.84\,\mu\text{s}$ kernel drop via \texttt{xdp\_drop.o}\;
+    \Return{\texttt{XDP\_DROP}}\;
+}
+\Return{\texttt{XDP\_PASS}}\;
+\end{algorithm}
+
+\section{Non-Saturated Near-OOD and Real-World Evaluation Protocol}
+A critical contribution of our methodology is eliminating synthetic ceiling-effect saturation. Standard synthetic OOD benchmarks often place unseen zero-days far outside training variance, causing MSP, ODIN, Energy, and Entropy detectors to tie at $1.0000$ AUROC ($p = 1.0$). To establish rigorous scientific discrimination, our evaluation introduces:
+\begin{enumerate}
+    \item \textbf{Five Hard Near-OOD & EMI Stress Regimes (Stage~6):} Stealthy Coil Mimicry (perturbing coupled electrical channels while preserving marginal ranges), Low-Amplitude Sensor Drift, Protocol Replay with Jitter, and full open-set evaluation under $20\,\text{dB}$ and $10\,\text{dB}$ industrial AWGN EMI.
+    \item \textbf{Real Physical Cross-Fault OOD (SKAB, Stage~7):} Training exclusively on steady-state operation, Valve-1 cavitation, and Actuator Drift, while holding out completely unseen Valve-2 hydraulic surges and Rotor mechanical imbalance faults.
+    \item \textbf{Port-Agnostic Genuine Wire-Traffic OOD (\texttt{TRITON} + \texttt{DNP3}, Stage~7):} Training on $20{,}000$ real Modbus packets using 8 strictly port-agnostic L4/L7 features (packet length, $\log(1+\Delta t)$, IP protocol, TCP flags, payload length, payload Shannon byte-entropy, normalized byte mean, and normalized byte standard deviation) and testing against $896$ genuine \texttt{pcapng} packets from \texttt{triton\_malware\_exec.pcap} and $214$ packets from \texttt{dnp3\_pipe.pcap}.
+\end{enumerate}
