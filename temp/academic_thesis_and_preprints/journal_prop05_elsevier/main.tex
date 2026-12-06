@@ -202,7 +202,7 @@ To eliminate test-set leakage and heuristic calibration scaling, we partition ID
 
 Temperature $T^*$ is optimized by exact grid-and-fine NLL minimization on $\mathcal{D}_{\text{cal}}$. All reported Expected Calibration Errors (15-bin ECE) and Brier Scores are computed strictly unscaled. Using $\mathcal{D}_{\text{cal}}$ medians and scaled MADs, each signal is standardized strictly from calibration statistics:
 \begin{equation}
-    \mathrm{MAD}_u = \max\!\big(10^{-4},\ 1.4826 \cdot \mathrm{med}_{\text{cal}}(|u - \mathrm{med}_{\text{cal}}(u)|)\big),
+    \mathrm{MAD}_u = \max\!\big(10^{-4},\ 1.4826 \cdot \mathrm{med}(|u - \mathrm{med}(u)|)\big),
 \end{equation}
 \begin{equation}
     \tilde{u}(\mathbf{x}) = \max\!\left(0,\ \frac{u(\mathbf{x}) - \mathrm{med}_{\text{cal}}(u)}{\mathrm{MAD}_u}\right),
@@ -302,6 +302,39 @@ Real Wire \texttt{TRITON} & $+0.4530$ vs.\ TCN-MSP & $858\times$ vs.\ TCN-MSP & 
 \caption{Latency-vs-AUROC Pareto frontier showing Proposed XDR uniquely occupying the sub-$35\,\mu\text{s}$, $>99.6\%$ AUROC optimality zone.}
 \label{fig:pareto_journal}
 \end{figure}
+
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=6.5pt,
+    width=15.0cm,
+    height=5.2cm,
+    ymin=0, ymax=114,
+    ylabel={OOD Detection AUROC (\%)},
+    symbolic x coords={D5, Mimic, Drift, Replay, EMI10, SKAB, Triton},
+    xtick=data,
+    xticklabels={5-Domain Base, Coil Mimicry, Low-Amp Drift, Replay+Jitter, 10dB EMI, Real SKAB, Real TRITON},
+    legend style={at={(0.5,1.15)}, anchor=south, legend columns=4, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!65] coordinates {(D5,79.2) (Mimic,93.5) (Drift,60.2) (Replay,73.5) (EMI10,42.1) (SKAB,10.1) (Triton,54.6)};
+\addplot[fill=orange!75] coordinates {(D5,82.4) (Mimic,73.3) (Drift,56.5) (Replay,63.1) (EMI10,38.3) (SKAB,27.9) (Triton,36.9)};
+\addplot[fill=blue!55] coordinates {(D5,85.3) (Mimic,99.7) (Drift,94.0) (Replay,97.0) (EMI10,37.4) (SKAB,52.9) (Triton,99.3)};
+\addplot[fill=teal!85!black] coordinates {(D5,99.6) (Mimic,100.0) (Drift,100.0) (Replay,100.0) (EMI10,100.0) (SKAB,100.0) (Triton,99.9)};
+\legend{MSP / TCN-MSP, Energy / PatchTST, MC-Drop / Mahal / Mamba, \textbf{Proposed Entropy-Gated XDR}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Seven-benchmark AUROC (\%) superiority profile across synthetic, adversarial Near-OOD, $10\,\text{dB}$ EMI, real SKAB cross-faults, and genuine wire \texttt{TRITON} captures.}
+\label{fig:domain_matrix_journal}
+\end{figure*}
 
 \subsection{Baseline Five-Domain \& Live Scenario 58 Performance}
 Across the five-domain baseline workbench, \textbf{Proposed Shannon Entropy XDR} achieves $\mathbf{0.9961}$ OOD AUROC and slashes FPR95 to $\mathbf{1.40\%}$—compared with $79.18\%$ for Max-Softmax ($0.7924$ AUROC), $71.40\%$ for Energy-OOD ($0.8235$ AUROC), and $68.83\%$ for 10-pass MC-Dropout ($0.8529$ AUROC)—while reducing unscaled ECE to $0.0228$ (vs.\ $0.1328$ MSP) at $1.955\,\mu\text{s}$ inference ($3.5\times$ faster than MC-Dropout).
