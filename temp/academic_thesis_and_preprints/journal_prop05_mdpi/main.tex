@@ -207,9 +207,12 @@ As depicted in Figure~\ref{fig:prop05_arch}, Entropy-Gated XDR is embedded insid
 \subsection{Strict Exchangeable Block Partitioning and Tri-Modal Fusion}
 To eliminate overlapping-window leakage while preserving Split-Conformal exchangeability across non-stationary captures, sliding windows are grouped into gap-separated non-overlapping blocks ($b=8$, gap $\ge 6$ windows) assigned round-robin $3:1:1$ across Train ($60\%$), Calibration ($20\%$), and ID Test ($20\%$). Temperature $T^*$ is fitted strictly on $\mathcal{D}_{\text{cal}}$ via exact NLL minimization. Each modality $u \in \{H, e_{\text{rec}}, D_M\}$ is standardized using $\mathcal{D}_{\text{cal}}$ medians and scaled MADs:
 \begin{equation}
-    \mathrm{MAD}_u = \max\!\big(10^{-4},\ 1.4826 \cdot \mathrm{med}_{\text{cal}}(|u - \mathrm{med}_{\text{cal}}(u)|)\big), \qquad \tilde{u}(\mathbf{x}) = \max\!\left(0,\ \frac{u(\mathbf{x}) - \mathrm{med}_{\text{cal}}(u)}{\mathrm{MAD}_u}\right),
+    \mathrm{MAD}_u = \max\!\big(10^{-4},\ 1.4826 \cdot \mathrm{med}_{\text{cal}}(|u - \mathrm{med}_{\text{cal}}(u)|)\big),
 \end{equation}
-and combined into $\mathcal{U}_{\text{OOD}}(\mathbf{x}) = w_H \tilde{H}(\mathbf{p}; T^*) + w_{\text{AE}} \tilde{e}_{\text{rec}}(\mathbf{x}) + w_M \tilde{D}_M(\mathbf{z})$ with $(w_H, w_{\text{AE}}, w_M) = (0.40, 0.35, 0.25)$ for frames and $(0.35, 0.40, 0.25)$ for sequence windows (Algorithm~\ref{alg:xdr_router}).
+\begin{equation}
+    \tilde{u}(\mathbf{x}) = \max\!\left(0,\ \frac{u(\mathbf{x}) - \mathrm{med}_{\text{cal}}(u)}{\mathrm{MAD}_u}\right), \qquad \mathcal{U}_{\text{OOD}}(\mathbf{x}) = w_H \tilde{H} + w_{\text{AE}} \tilde{e}_{\text{rec}} + w_M \tilde{D}_M,
+\end{equation}
+with $(w_H, w_{\text{AE}}, w_M) = (0.40, 0.35, 0.25)$ for frames and $(0.35, 0.40, 0.25)$ for sequence windows (Algorithm~\ref{alg:xdr_router}).
 
 \begin{algorithm}[H]
 \caption{Entropy-Gated XDR 3-Way Runtime Router\label{alg:xdr_router}}
@@ -522,7 +525,7 @@ This paper presented \textbf{Entropy-Gated XDR}, unifying NLL-calibrated Normali
 
 \informedconsent{Not applicable.}
 
-\dataavailability{The preliminary Blackbox Sentinel Ecosystem research artifact is permanently archived at CERN/Zenodo under DOI \url{https://doi.org/10.5281/zenodo.23598779}. Public benchmark traces are available from the Skoltech Anomaly Benchmark (SKAB) and the ITI/Nozomi ICS security repositories.}
+\dataavailability{\sloppy The preliminary Blackbox Sentinel Ecosystem research artifact is permanently archived at CERN/Zenodo under DOI \url{https://doi.org/10.5281/zenodo.23598779}. Public benchmark traces are available from the Skoltech Anomaly Benchmark (SKAB) and the ITI/Nozomi ICS security repositories.}
 
 \acknowledgments{The authors acknowledge the open-source maintainers of the SKAB benchmark and the ICS packet capture repositories.}
 
