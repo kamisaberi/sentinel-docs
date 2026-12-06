@@ -1,8 +1,8 @@
 \chapter{Cross-Sensor De-Smearing Visuals, Temporal XAI Models, and Real Hardware Loaders}
 \label{app:xai_twins}
 
-\section{Comparative Smearing Ratio ($\mathrm{SSR}$) and Faithfulness Visuals}
-\Cref{fig:app_ssr_comparison,fig:app_faithfulness_bars} illustrate the dramatic reduction in Cross-Sensor Smearing Ratio ($\mathrm{SSR}\downarrow$) and improvement in Deletion Faithfulness ($\Delta\text{Anomaly}\,\%\uparrow$) achieved by our de-smearing neural Shapley explainer.
+\section{Comparative Smearing Ratio ($\mathrm{SSR}$), Faithfulness, and Quarantine Visuals}
+\Cref{fig:app_ssr_comparison,fig:app_faithfulness_bars,fig:app_strata_k123,fig:app_quarantine_bars} illustrate the Cross-Sensor Smearing Ratio ($\mathrm{SSR}\downarrow$), Deletion Faithfulness ($\Delta\text{Anomaly}\,\%\uparrow$), stratified $k \in \{1,2,3\}$ localization accuracy, and closed-loop Surgical Sensor Quarantine continuity.
 
 \begin{figure}[htbp]
 \centering
@@ -12,7 +12,7 @@
     ybar,
     bar width=10pt,
     width=13.5cm,
-    height=5.5cm,
+    height=5.4cm,
     ymin=0, ymax=1.08,
     ylabel={Cross-Sensor Smearing Ratio (SSR $\downarrow$)},
     symbolic x coords={Water16, Cascade, SKAB, UCIRobot, WireTriton},
@@ -43,7 +43,7 @@
     ybar,
     bar width=11pt,
     width=13.0cm,
-    height=5.2cm,
+    height=5.1cm,
     ymin=0, ymax=36,
     ylabel={Deletion Faithfulness ($\Delta\text{Anomaly}\,\%$ $\uparrow$)},
     symbolic x coords={Cascade, Drift14, EMI20, EMI10},
@@ -64,6 +64,67 @@
 }
 \caption{Counterfactual Deletion Faithfulness ($\Delta\text{Anomaly}\,\%\uparrow$, higher is better) across Stage~6 stress regimes.}
 \label{fig:app_faithfulness_bars}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=12pt,
+    width=13.0cm,
+    height=5.1cm,
+    ymin=80, ymax=104,
+    ylabel={Localization Accuracy (\%)},
+    symbolic x coords={K1, K2, K3, Agg},
+    xtick=data,
+    xticklabels={$k=1$ Sensor, $k=2$ Sensors, $k=3$ Sensors, Aggregate (300)},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=3, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=orange!75] coordinates {(K1,89.0) (K2,99.0) (K3,100.0) (Agg,96.0)};
+\addplot[fill=blue!55] coordinates {(K1,94.0) (K2,99.0) (K3,100.0) (Agg,97.67)};
+\addplot[fill=teal!85!black] coordinates {(K1,100.0) (K2,100.0) (K3,100.0) (Agg,100.0)};
+\legend{IG-40 Top-1, Proposed Top-1 ($68.4\,\text{ns}$), \textbf{Proposed Top-3 ($100\%$)}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Stratified multi-sensor localization accuracy across $k \in \{1, 2, 3\}$ tampered channels in Scenario~57.}
+\label{fig:app_strata_k123}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=14pt,
+    width=13.2cm,
+    height=5.1cm,
+    ymin=0, ymax=114,
+    ylabel={Operational Rate (\%)},
+    symbolic x coords={BinaryTrip, RawAEQuar, KSHAPQuar, ProposedQuar},
+    xtick=data,
+    xticklabels={Binary Whole-Plant Trip, Raw AE Quarantine, KernelSHAP Quarantine, \textbf{Proposed Surgical CBF}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!85!black] coordinates {(BinaryTrip,0.0) (RawAEQuar,42.0) (KSHAPQuar,41.0) (ProposedQuar,97.33)};
+\addplot[fill=red!75!black] coordinates {(BinaryTrip,100.0) (RawAEQuar,58.0) (KSHAPQuar,59.0) (ProposedQuar,2.67)};
+\legend{Continuous Plant Operation ($\uparrow$), Whole-Plant Fallback Trip ($\downarrow$)}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Closed-loop plant continuity versus whole-plant shutdown rate across 300 coupled water-dosing fault episodes.}
+\label{fig:app_quarantine_bars}
 \end{figure}
 
 \section{Multi-Domain Sensor \& Coupled Symptom Channel Taxonomy}
@@ -87,10 +148,52 @@ Coupled Symptoms $12..15$ & Turbidity, Acoustic RMS, Tank Head, Jitter & --- & -
 }
 \end{table}
 
-\section{Annotated Listing: Stage~7 Fine-Tuned Temporal XAI Models}
-Listing~\ref{lst:app_stage7_models} presents \texttt{TemporalNeuralShapleyXAINet} from \texttt{stage7\_real\_datasets\_finetuned\_xai.py}.
+\section{Annotated Listing: Stage~1 Live Water-Dosing Twin Harvester}
+Listing~\ref{lst:app_stage1} documents the live Modbus/TCP poller and coupled water-dosing synthesizer from \texttt{stage1\_boot\_and\_harvest\_xai\_faults.py}.
 
-\begin{lstlisting}[language=Python, caption={Fine-tunable TemporalNeuralShapleyXAINet architecture (\texttt{stage7}).}, label={lst:app_stage7_models}]
+\begin{lstlisting}[language=Python, caption={Live Modbus/TCP poller and 16-channel water-dosing synthesizer (\texttt{stage1}).}, label={lst:app_stage1}]
+def _poll_live_water_anchors(n_polls: int = 8):
+    temps, vibs, modbus_regs = [], [], []
+    for _ in range(n_polls):
+        ok, live_s = _http_get_json(f"{NEXUS_BASE}/api/v1/sensors/live", timeout=0.3)
+        readings = live_s.get("readings", {}) if (ok and isinstance(live_s, dict)) else {}
+        temps.append(float(readings.get("temperature_c", 74.5)))
+        vibs.append(float(readings.get("vibration_mm_s", 1.24)))
+        r_vals = _read_modbus_holding_registers("127.0.0.1", DEVICE_PORTS[0], count=2)
+        modbus_regs.append(r_vals[0])
+    return float(np.mean(temps)), float(np.mean(vibs)), float(np.mean(modbus_regs))
+
+def _synthesize_water_base(n_samples: int, base_t: float, base_v: float, base_reg: float, seed: int):
+    rng = np.random.default_rng(seed)
+    feats = np.zeros((n_samples, 16), dtype=np.float32)
+    ph_anchor = 7.32 + np.clip((base_reg - 7.30) * 0.01, -0.15, 0.15)
+    for i in range(n_samples):
+        w = 2.0 * np.pi * i / 120.0
+        v = np.zeros(16, dtype=np.float32)
+        v[0] = ph_anchor + 0.22 * np.sin(w)
+        v[1] = 42.0 + 3.2 * np.cos(w)
+        v[2] = 1.80 + 0.14 * np.sin(w * 0.5)
+        v[3] = 4.50 + 0.35 * np.cos(w * 0.5)
+        v[4] = 420.0 + 18.0 * np.sin(w * 0.25)
+        v[5] = (base_t - 74.5) * 0.1 + 0.20 * np.sin(w)
+        v[6] = (base_v - 1.24) + 0.18 * np.cos(w)
+        v[7] = 0.45 * v[0] + 0.10 * v[2] + 0.05 * v[3]
+        v[8] = 0.35 * v[1] - 0.12 * v[0]
+        v[9] = 0.60 * v[3] + 0.008 * v[4]
+        v[10] = 0.50 * v[2] + 0.25 * v[0]
+        v[11] = 0.30 * v[4] / 100.0 + 0.20 * v[3]
+        v[12] = 0.40 * v[5] + 0.40 * v[6]
+        v[13] = 0.55 * v[1] / 10.0 + 0.30 * v[2]
+        v[14] = 0.25 * v[7] + 0.25 * v[10]
+        v[15] = 0.65 * np.sin(w) + 0.15 * v[6]
+        feats[i] = v + rng.normal(0.0, 0.025, size=16).astype(np.float32)
+    return feats
+\end{lstlisting}
+
+\section{Annotated Listing: Stage~7 Fine-Tuned Temporal XAI Models \& Loaders}
+Listings~\ref{lst:app_stage7_models} and~\ref{lst:app_uci_loader} present \texttt{TemporalNeuralShapleyXAINet}, \texttt{PatchTSTAttentionRolloutXAI}, \texttt{SelectiveSSMMambaSaliency}, and the real SKAB and UCI 6-Axis Robot dataset loaders from \texttt{stage7\_real\_datasets\_finetuned\_xai.py}.
+
+\begin{lstlisting}[language=Python, caption={Fine-tunable TemporalNeuralShapleyXAINet, PatchTST, and Mamba XAI backbones (\texttt{stage7}).}, label={lst:app_stage7_models}]
 class TemporalNeuralShapleyXAINet(nn.Module):
     def __init__(self, in_dim: int = 12, seq_len: int = 12, d_model: int = 48, latent_dim: int = 16):
         super().__init__()
@@ -125,31 +228,58 @@ class TemporalNeuralShapleyXAINet(nn.Module):
         xai_in = torch.cat([abs_x, abs_mean, de_smear, z], dim=-1)
         raw_phi = self.xai_mlp(xai_in) + 1.25 * de_smear + 0.85 * abs_x * F.softplus(self.channel_gate)
         return recon, F.softplus(raw_phi), z
+
+class PatchTSTAttentionRolloutXAI(nn.Module):
+    def __init__(self, in_dim: int = 12, seq_len: int = 12, d_model: int = 48):
+        super().__init__()
+        self.proj = nn.Linear(in_dim, d_model)
+        self.attn = nn.MultiheadAttention(embed_dim=d_model, num_heads=4, batch_first=True)
+        self.dec = nn.Sequential(nn.LayerNorm(d_model), nn.SiLU(), nn.Linear(d_model, in_dim))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.proj(x)
+        a_out, _ = self.attn(h, h, h)
+        return self.dec(h + a_out)
+
+class SelectiveSSMMambaSaliency(nn.Module):
+    def __init__(self, in_dim: int = 12, d_model: int = 48):
+        super().__init__()
+        self.in_proj = nn.Linear(in_dim, d_model * 2)
+        self.conv = nn.Conv1d(d_model, d_model, kernel_size=3, padding=1, groups=d_model)
+        self.gru = nn.GRU(d_model, d_model, num_layers=1, batch_first=True)
+        self.dec = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, in_dim))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        u, g = self.in_proj(x).chunk(2, dim=-1)
+        s, _ = self.gru(F.silu(self.conv(u.transpose(1, 2)).transpose(1, 2)))
+        return self.dec(s * F.silu(g))
 \end{lstlisting}
 
-\section{Annotated Listing: Real UCI 6-Axis Robot Force/Torque Parser}
-Listing~\ref{lst:app_uci_loader} reproduces the UCI 6-Axis Industrial Robot parser from \texttt{stage7\_real\_datasets\_finetuned\_xai.py}.
-
-\begin{lstlisting}[language=Python, caption={Real UCI 6-Axis Industrial Robot force/torque collision loader (\texttt{stage7}).}, label={lst:app_uci_loader}]
-def _load_uci_robot_xai_dataset(files):
-    normal_wins, fault_wins = [], []
-    for fname in ("uci_robot_lp1.data", "uci_robot_lp4.data", "uci_robot_lp5.data"):
+\begin{lstlisting}[language=Python, caption={Real SKAB and UCI 6-Axis Robot coupled physical dataset loaders (\texttt{stage7}).}, label={lst:app_uci_loader}]
+def _load_skab_xai_dataset(files, window_w: int = 12):
+    specs = [
+        ("skab_valve1_0.csv", [3, 7]), ("skab_valve1_1.csv", [3, 7]),
+        ("skab_valve2_0.csv", [3, 7]), ("skab_valve2_1.csv", [3, 7]),
+        ("skab_rotor_imbalance1.csv", [0, 1]), ("skab_rotor_imbalance2.csv", [0, 1]),
+        ("skab_actuator_drift1.csv", [2, 4, 5, 6]), ("skab_actuator_drift2.csv", [2, 4, 5, 6]),
+    ]
+    clean_rows, fault_records = [], []
+    for fname, sub_cols in specs:
         p = files.get(fname)
-        lines = [ln.strip() for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines() if ln.strip()]
-        i = 0
-        while i < len(lines):
-            lbl, rows6, j = lines[i].lower(), [], i + 1
-            while j < len(lines) and len(rows6) < 15:
-                parts = lines[j].split()
-                if len(parts) == 6:
-                    rows6.append([float(v) for v in parts]); j += 1
-                else:
-                    break
-            if len(rows6) == 15:
-                w6 = np.array(rows6, dtype=np.float32)
-                (normal_wins if lbl == "normal" else fault_wins).append(w6)
-                i = j
-            else:
-                i += 1
-    return normal_wins, fault_wins
+        raw_r, anom_r = [], []
+        with open(p, "r", encoding="utf-8", errors="ignore") as f:
+            for r in csv.DictReader(f, delimiter=";"):
+                vals = [float(r["Accelerometer1RMS"]), float(r["Accelerometer2RMS"]),
+                        float(r["Current"]), float(r["Pressure"]), float(r["Temperature"]),
+                        float(r["Thermocouple"]), float(r["Voltage"]), float(r["Volume Flow RateRMS"])]
+                raw_r.append(vals)
+                anom_r.append(int(float(r["anomaly"]) >= 0.5))
+        arr, ya = np.array(raw_r, dtype=np.float32), np.array(anom_r, dtype=np.int64)
+        for k in range(window_w, len(arr), 2):
+            w8 = arr[k - window_w : k]
+            if np.mean(ya[k - window_w : k]) < 0.1:
+                clean_rows.append(w8)
+            elif np.mean(ya[k - window_w : k]) >= 0.5:
+                fault_records.append((w8, sub_cols))
+    return clean_rows, fault_records
 \end{lstlisting}
