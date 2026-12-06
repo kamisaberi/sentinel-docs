@@ -1,0 +1,94 @@
+\chapter{The Blackbox Sentinel Ecosystem Architecture}
+\label{ch:ecosystem}
+
+\section{Architectural Philosophy and Core Technical Invariants}
+The Explainable AI and Surgical Sensor Quarantine framework developed in this thesis is natively integrated within the \textbf{Blackbox Sentinel Ecosystem} (Aryorithm Technologies B.V., Amsterdam; preliminary research artifact permanently archived at CERN/Zenodo DOI~\texttt{10.5281/zenodo.23598779} \cite{saberifard2026sentinel}). Conventional cloud-connected OT SIEMs and post-hoc XAI dashboards fail in safety-critical industrial plants because streaming 570-channel telemetry at $100\,\text{Hz}$ to external cloud servers incurs $50\text{--}500\,\text{ms}$ WAN latency, violates air-gap sovereignty under NIS2 and IEC~62443, and cannot execute closed-loop sensor substitution inside a $10\,\text{ms}$ PLC scan cycle.
+
+To eliminate these barriers, the Blackbox Sentinel Ecosystem enforces four deterministic invariants across all 15 production repositories:
+\begin{enumerate}
+    \item \textbf{Sub-Microsecond Kernel \& SIMD Dataplane:} Known network attacks drop at the NIC driver hook via \texttt{eBPF/XDP} (\texttt{xdp\_drop.o}) in $<0.84\,\mu\text{s}$, while C++20 AVX2/AVX-512 SIMD routines inside \texttt{libxinfer.so} evaluate per-channel top-$k$ attribution ranking in $68.4\,\text{ns}$.
+    \item \textbf{Line-Rate Multi-Queue Ingestion:} Lock-free \texttt{AF\_XDP} Receive-Side Scaling (RSS) rings sustain verified ingestion throughput between $10.25\text{M}$ and $41.84\text{M}$ events per second (EPS) with zero userspace copy overhead.
+    \item \textbf{Sub-30\,ns Deterministic Physical Backstops \& Surgical Substitution:} Tier~3 domain cartridges (\texttt{ics-guard}) evaluate analytical Control Barrier Functions $h(\mathbf{x}_t) \ge 0$ and execute surgical single-sensor state replacement ($\tilde{x}_{t,j^*} \leftarrow \hat{x}_{t,j^*}$) in $12.05\,\text{ns}$ with $0\,\text{B}$ dynamic heap allocation.
+    \item \textbf{Air-Gapped Sovereignty ($\mathbf{\$0.00}$ Cloud Egress):} All ONNX neural attribution, surgical quarantine, and \texttt{.slab} forensic sealing execute locally on edge silicon anchored in Trusted Platform Module (TPM~2.0) Platform Configuration Registers (PCRs~0, 2, 10).
+\end{enumerate}
+
+\section{Five-Tier Ecosystem Topology (15 Core Repositories)}
+As illustrated in \Cref{fig:sentinel_5tier_arch}, the Blackbox Sentinel stack is partitioned into five decoupled tiers spanning 15 repositories under \texttt{/home/kami/}. \Cref{tab:ecosystem_15repos} maps each repository to its engineering function and its direct role in Proposition~04.
+
+\input{figures/fig_sentinel_5tier_arch}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 5-tier, 15-repository inventory of the Blackbox Sentinel Ecosystem and its direct role in Proposition~04.}
+\label{tab:ecosystem_15repos}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Tier} & \textbf{Repository} & \textbf{Core Responsibility} & \textbf{Role in Proposition~04} \\
+\midrule
+1 & \texttt{sentinel-fs} & Immutable \texttt{.slab} v2 forensic vaults & Seals localized fault frames (\texttt{0x534C4142}, $160\,\text{KB}$) \\
+1 & \texttt{blackbox-essential} & \texttt{AF\_XDP} ring \& \texttt{xdp\_drop.o} eBPF engine & Zero-copy telemetry ingestion \& $<0.84\,\mu\text{s}$ packet drops \\
+1 & \texttt{xinfer-essential} & C++20 \texttt{libxinfer.so} ONNX + SIMD engine & Runs Dual-Head ONNX ($9.97\,\mu\text{s}$) \& $68.4\,\text{ns}$ SIMD top-$k$ gate \\
+\midrule
+2 & \texttt{blackbox-sentinel} & Edge orchestrator \& XAI Quarantine Router & Dispatches localized root-cause sensor $j^*$ to \texttt{ics-guard} \\
+2 & \texttt{xinfer-forge} & Offline model compiler \& vaccine packager & Compiles fine-tuned de-smearing weights into \texttt{.spkg} bundles \\
+\midrule
+3 & \texttt{ics-guard} & Water/SCADA CBF + Surgical Quarantine ($12.05\,\text{ns}$) & Substitutes $\tilde{x}_{t,j^*} \leftarrow \hat{x}_{t,j^*}$ \& enforces $h(\tilde{\mathbf{x}}_t)\ge 0$ \\
+3 & \texttt{ccsds-guard} & Aerospace/Satcom telecontrol CBF ($26.73\,\text{ns}$) & Tier~1 aerospace XAI localization validation \\
+3 & \texttt{net-guard} & 5G UPF slicing \& eBPF vaccine gate ($11.90\,\text{ns}$) & Tier~1 network XAI localization validation \\
+3 & \texttt{motion-guard} & Surgical/robotic kinematic CBF ($14.02\,\text{ns}$) & Tier~1 \& Stage~7 UCI 6-Axis Robot XAI validation \\
+3 & \texttt{vision-guard} & Perception integrity CBF gate ($16.36\,\text{ns}$) & Tier~1 endoscopic vision XAI localization validation \\
+\midrule
+4 & \texttt{sentinel-matrix} & Multi-container Docker digital-twin orchestrator & Boots Scenario~57 (\texttt{57\_dl\_xai\_water\_dosing}, \texttt{.157.0/24}) \\
+4 & \texttt{sentinel-lab} & Multi-sensor fault & attack injection harness & Injects coupled $k\in\{1,2,3\}$ spoofing, drift, \& EMI \\
+4 & \texttt{sentinel-nexus} & Fleet gRPC/HTTP telemetry & \texttt{/api/v1/threats/xai} & Exposes live water anchors ($74.5\,^\circ\text{C}$, $1.24\,\text{mm/s}$) \\
+\midrule
+5 & \texttt{sentinel-stack} & Unified \texttt{aryo} CLI \& E2E verification harness & Orchestrates \texttt{aryo scenario up/down} \& \texttt{aryo-ics} \\
+5 & \texttt{sentinel-docs} & Zero-refresh SPA documentation portal ($1{,}250+$ vols) & Indexes Proposition~04 models, reports, \& playbooks \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Tier 1 & Tier 2: \texttt{libxinfer.so} ONNX Execution and $68.4\,\text{ns}$ SIMD Gate}
+Tier~1 and Tier~2 execute the two-stage inference pipeline depicted in \Cref{fig:xai_quarantine_fsm}:
+\begin{enumerate}
+    \item \textbf{Single-Pass Dual-Head ONNX Inference:} \texttt{libxinfer.so} evaluates \texttt{AmortizedNeuralShapleyXAINet} in a single deterministic CPU thread ($9.972\,\mu\text{s}$ mean latency for $D=16$; $54.483\,\mu\text{s}$ for $D=570$), emitting both the clean reconstruction $\hat{\mathbf{x}}_t \in \mathbb{R}^D$ and the de-smeared root-cause attribution vector $\hat{\boldsymbol{\phi}}_t \in \mathbb{R}^D_+$.
+    \item \textbf{Deterministic $68.4\,\text{ns}$ AVX2/AVX-512 SIMD Top-$k$ Gate:} Once $(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t)$ are in L1 cache, \texttt{libxinfer.so} executes vectorized 16-lane AVX-512 horizontal max-reduction and threshold comparison in $68.4\,\text{ns}$ with zero heap allocation, identifying the exact compromised channel indices $S_{\text{quar}} = \mathrm{TopK}(\hat{\boldsymbol{\phi}}_t, k)$.
+\end{enumerate}
+
+\input{figures/fig_xai_quarantine_fsm}
+
+\section{Tier 3: Surgical Sensor Quarantine Inside \texttt{ics-guard} ($12.05\,\text{ns}$)}
+Unlike conventional safety interlocks that execute an abrupt binary trip (\texttt{Trip = 0}) whenever an anomaly is flagged, \texttt{ics-guard} leverages $S_{\text{quar}}$ to perform \textbf{Surgical Sensor Quarantine}:
+\begin{equation}
+    \tilde{x}_{t,j} = \begin{cases}
+        \hat{x}_{t,j}, & \text{if } j \in S_{\text{quar}} \text{ (Compromised Sensor Quarantined)}, \\
+        x_{t,j}, & \text{if } j \notin S_{\text{quar}} \text{ (Healthy Sensor Retained)}.
+    \end{cases}
+\end{equation}
+Immediately after substituting $\hat{x}_{t,j}$ on the quarantined channel(s), \texttt{ics-guard} evaluates the analytical water-dosing Control Barrier Function $h(\tilde{\mathbf{x}}_t) = \text{pH}_{\max} - \tilde{x}_{t,0} \ge 0$ in $12.05\,\text{ns}$. If the surgically healed state satisfies $h(\tilde{\mathbf{x}}_t) \ge 0$, the plant continues uninterrupted operation ($97.33\%$ verified continuity); if an unrecoverable multi-basin physical hazard remains, \texttt{ics-guard} triggers a deterministic fallback interlock ($0.00\%$ physical breaches).
+
+\section{Binary Vault (\texttt{.slab} v2) and End-to-End Timing Budget}
+Every evaluation run in Scenario~57 seals its 2,000-frame open-set telemetry and ground-truth attack masks into an immutable \texttt{.slab} v2 binary archive (\texttt{xai\_water\_corpus.slab}, $160{,}032\,\text{B}$: 32-byte \texttt{0x534C4142} header plus $2{,}000 \times 80\,\text{B}$ records). \Cref{tab:ch3_timing} summarizes the verified packet-to-quarantine latency budget across all five tiers.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified deterministic packet-to-surgical-quarantine timing budget across the Blackbox Sentinel Ecosystem.}
+\label{tab:ch3_timing}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Pipeline Stage} & \textbf{Component} & \textbf{Measured Latency} & \textbf{Execution Tier} \\
+\midrule
+NIC Zero-Copy Ingress & \texttt{AF\_XDP} RSS Ring & $<0.25\,\mu\text{s}$ ($41.84\text{M EPS}$) & Tier 1 Kernel \\
+16-Ch Dual-Head XAI ONNX (1-Thread) & \texttt{libxinfer.so} (\texttt{Stage 5}) & $9.972\,\mu\text{s}$ mean / $11.112\,\mu\text{s}$ p99 & Tier 1/2 Userspace \\
+570-Sensor Full Plant ONNX (1-Thread) & \texttt{libxinfer.so} (\texttt{Stage 5}) & $54.483\,\mu\text{s}$ mean ($18{,}354.3\,\text{fps}$) & Tier 1/2 Userspace \\
+Real SKAB / UCI / Wire Temporal ONNX & \texttt{libxinfer.so} (\texttt{Stage 7}) & $36.33\text{--}48.00\,\mu\text{s}$ mean & Tier 1/2 Userspace \\
+SIMD Vector Top-$k$ Attribution Gate & \texttt{libxinfer.so} AVX-512 & $68.4\,\text{ns}$ ($7{,}755\times$ vs.\ SHAP) & Tier 1 C++20 SIMD \\
+Surgical Sensor Substitution \& CBF Gate & \texttt{ics-guard} & $12.05\,\text{ns}$ ($0\,\text{B}$ Heap) & Tier 3 Cartridge \\
+Total End-to-End Cycle Budget & Full Stack vs.\ $10\,\text{ms}$ PLC Scan & $<55\,\mu\text{s}$ ($<0.55\%$ of PLC cycle) & End-to-End \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
