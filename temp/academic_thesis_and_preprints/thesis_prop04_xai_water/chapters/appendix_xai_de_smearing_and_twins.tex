@@ -1,0 +1,155 @@
+\chapter{Cross-Sensor De-Smearing Visuals, Temporal XAI Models, and Real Hardware Loaders}
+\label{app:xai_twins}
+
+\section{Comparative Smearing Ratio ($\mathrm{SSR}$) and Faithfulness Visuals}
+\Cref{fig:app_ssr_comparison,fig:app_faithfulness_bars} illustrate the dramatic reduction in Cross-Sensor Smearing Ratio ($\mathrm{SSR}\downarrow$) and improvement in Deletion Faithfulness ($\Delta\text{Anomaly}\,\%\uparrow$) achieved by our de-smearing neural Shapley explainer.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=10pt,
+    width=13.5cm,
+    height=5.5cm,
+    ymin=0, ymax=1.08,
+    ylabel={Cross-Sensor Smearing Ratio (SSR $\downarrow$)},
+    symbolic x coords={Water16, Cascade, SKAB, UCIRobot, WireTriton},
+    xtick=data,
+    xticklabels={16-Ch Coupled Water, Coupled Cascade, Real SKAB Loops, Real UCI Robot, Real Wire TRITON},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=3, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=red!75!black] coordinates {(Water16,0.72) (Cascade,0.73) (SKAB,0.79) (UCIRobot,0.88) (WireTriton,0.54)};
+\addplot[fill=orange!80!black] coordinates {(Water16,0.70) (Cascade,0.71) (SKAB,0.76) (UCIRobot,0.92) (WireTriton,0.47)};
+\addplot[fill=teal!85!black] coordinates {(Water16,0.12) (Cascade,0.11) (SKAB,0.03) (UCIRobot,0.11) (WireTriton,0.13)};
+\legend{Raw AE Residual ($\downarrow$), IG-40 / PatchTST ($\downarrow$), \textbf{Proposed Neural Shapley ($\downarrow$)}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Cross-Sensor Smearing Ratio ($\mathrm{SSR}\downarrow$, lower is better) across synthetic coupled water and real hardware/wire datasets.}
+\label{fig:app_ssr_comparison}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=11pt,
+    width=13.0cm,
+    height=5.2cm,
+    ymin=0, ymax=36,
+    ylabel={Deletion Faithfulness ($\Delta\text{Anomaly}\,\%$ $\uparrow$)},
+    symbolic x coords={Cascade, Drift14, EMI20, EMI10},
+    xtick=data,
+    xticklabels={Coupled Cascade, Stealthy $1.4\sigma$ Drift, Industrial EMI (20dB), Severe EMI (10dB)},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=3, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!65] coordinates {(Cascade,16.7) (Drift14,9.5) (EMI20,17.7) (EMI10,10.9)};
+\addplot[fill=blue!55] coordinates {(Cascade,17.9) (Drift14,7.0) (EMI20,18.5) (EMI10,13.0)};
+\addplot[fill=teal!85!black] coordinates {(Cascade,30.2) (Drift14,27.7) (EMI20,29.7) (EMI10,21.9)};
+\legend{Raw AE Residual, KernelSHAP-320, \textbf{Proposed Neural Shapley XAI}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Counterfactual Deletion Faithfulness ($\Delta\text{Anomaly}\,\%\uparrow$, higher is better) across Stage~6 stress regimes.}
+\label{fig:app_faithfulness_bars}
+\end{figure}
+
+\section{Multi-Domain Sensor & Coupled Symptom Channel Taxonomy}
+\Cref{tab:app_taxonomy} maps the primary physical channels and coupled secondary symptom channels across Scenario~57 Water Dosing, WAICO SKAB, and UCI 6-Axis Industrial Robot.
+
+\begin{table}[htbp]
+\centering
+\caption{Primary root-cause channels and coupled secondary symptom channels across Scenario~57, SKAB, and UCI 6-Axis Robot.}
+\label{tab:app_taxonomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Channel Group} & \textbf{Scenario 57 Water Plant ($D=16/570$)} & \textbf{Real SKAB Physical ($D=12$)} & \textbf{Real UCI 6-Axis Robot ($D=12$)} \\
+\midrule
+Primary Channels $0..5$ & NaOH pH, Caustic Pump, $\text{Cl}_2$, Bar, Flow, Temp & \texttt{Accel1}, \texttt{Accel2}, \texttt{Current}, \texttt{Pressure}, \texttt{Temp}, \texttt{TC} & $F_x, F_y, F_z$ (Forces), $T_x, T_y, T_z$ (Torques) \\
+Primary Channels $6..7$ & Pump Shaft Vibration ($v_6$) & \texttt{Voltage} ($c_6$), \texttt{FlowRateRMS} ($c_7$) & --- (Coupled Channels Start at $c_6$) \\
+Coupled Symptoms $8..11$ & Conductivity, Valve Torque, Filter Head, ORP & Coupled $P+Q$, $I+V$, $\text{Acc}_1+\text{Acc}_2$, $P\cdot Q$ & Coupled $F_x+T_y$, $F_y+T_x$, $F_z+T_x$, Cross-Torque \\
+Coupled Symptoms $12..15$ & Turbidity, Acoustic RMS, Tank Head, Jitter & --- & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Annotated Listing: Stage~7 Fine-Tuned Temporal XAI Models}
+Listing~\ref{lst:app_stage7_models} presents \texttt{TemporalNeuralShapleyXAINet} from \texttt{stage7\_real\_datasets\_finetuned\_xai.py}.
+
+\begin{lstlisting}[language=Python, caption={Fine-tunable TemporalNeuralShapleyXAINet architecture (\texttt{stage7}).}, label={lst:app_stage7_models}]
+class TemporalNeuralShapleyXAINet(nn.Module):
+    def __init__(self, in_dim: int = 12, seq_len: int = 12, d_model: int = 48, latent_dim: int = 16):
+        super().__init__()
+        self.in_dim, self.seq_len = in_dim, seq_len
+        self.tcn1 = nn.Conv1d(in_dim, d_model, kernel_size=3, padding=1)
+        self.tcn2 = nn.Conv1d(d_model, d_model, kernel_size=3, padding=2, dilation=2)
+        self.attn = nn.MultiheadAttention(embed_dim=d_model, num_heads=4, batch_first=True)
+        self.norm = nn.LayerNorm(d_model)
+        self.to_z = nn.Sequential(nn.Linear(d_model, latent_dim), nn.LayerNorm(latent_dim))
+        self.decoder = nn.Sequential(
+            nn.SiLU(), nn.Linear(latent_dim, d_model), nn.SiLU(), nn.Linear(d_model, seq_len * in_dim),
+        )
+        self.inv_coupling = nn.Linear(in_dim, in_dim, bias=False)
+        nn.init.eye_(self.inv_coupling.weight)
+        self.channel_gate = nn.Parameter(torch.ones(1, in_dim))
+        self.xai_mlp = nn.Sequential(
+            nn.Linear(in_dim * 3 + latent_dim, 96), nn.LayerNorm(96), nn.SiLU(),
+            nn.Linear(96, 96), nn.LayerNorm(96), nn.SiLU(), nn.Linear(96, in_dim),
+        )
+
+    def forward(self, x: torch.Tensor):
+        h = F.gelu(self.tcn2(F.gelu(self.tcn1(x.transpose(1, 2))))).transpose(1, 2)
+        a_out, _ = self.attn(h, h, h)
+        h = self.norm(h + a_out)
+        pooled = 0.5 * h[:, -1, :] + 0.5 * torch.mean(h, dim=1)
+        z = self.to_z(pooled)
+        recon = self.decoder(z).view(-1, self.seq_len, self.in_dim)
+        diff_mean = torch.mean(x - recon, dim=1)
+        abs_mean = torch.mean(torch.abs(x - recon), dim=1)
+        abs_x = torch.mean(torch.abs(x), dim=1)
+        de_smear = torch.abs(self.inv_coupling(diff_mean)) * F.softplus(self.channel_gate)
+        xai_in = torch.cat([abs_x, abs_mean, de_smear, z], dim=-1)
+        raw_phi = self.xai_mlp(xai_in) + 1.25 * de_smear + 0.85 * abs_x * F.softplus(self.channel_gate)
+        return recon, F.softplus(raw_phi), z
+\end{lstlisting}
+
+\section{Annotated Listing: Real UCI 6-Axis Robot Force/Torque Parser}
+Listing~\ref{lst:app_uci_loader} reproduces the UCI 6-Axis Industrial Robot parser from \texttt{stage7\_real\_datasets\_finetuned\_xai.py}.
+
+\begin{lstlisting}[language=Python, caption={Real UCI 6-Axis Industrial Robot force/torque collision loader (\texttt{stage7}).}, label={lst:app_uci_loader}]
+def _load_uci_robot_xai_dataset(files):
+    normal_wins, fault_wins = [], []
+    for fname in ("uci_robot_lp1.data", "uci_robot_lp4.data", "uci_robot_lp5.data"):
+        p = files.get(fname)
+        lines = [ln.strip() for ln in p.read_text(encoding="utf-8", errors="ignore").splitlines() if ln.strip()]
+        i = 0
+        while i < len(lines):
+            lbl, rows6, j = lines[i].lower(), [], i + 1
+            while j < len(lines) and len(rows6) < 15:
+                parts = lines[j].split()
+                if len(parts) == 6:
+                    rows6.append([float(v) for v in parts]); j += 1
+                else:
+                    break
+            if len(rows6) == 15:
+                w6 = np.array(rows6, dtype=np.float32)
+                (normal_wins if lbl == "normal" else fault_wins).append(w6)
+                i = j
+            else:
+                i += 1
+    return normal_wins, fault_wins
+\end{lstlisting}
