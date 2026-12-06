@@ -1,0 +1,29 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.8cm,
+    blk/.style={draw, rounded corners=4pt, minimum width=4.2cm, minimum height=1.35cm, align=center, font=\footnotesize},
+    bad/.style={draw, rounded corners=3pt, minimum width=4.1cm, minimum height=1.1cm, align=center, font=\scriptsize, fill=red!10}
+]
+\node[blk, fill=gray!12] (p1) {\textbf{1.\ Physical Coupling $(\mathbf{I}+\mathbf{C})$}\\Primary Fault $\delta_j$ on Channel $j\in S^*$\\Cascades into Symptoms $i\notin S^*$};
+\node[blk, fill=orange!12, right=of p1] (p2) {\textbf{2.\ Bottleneck Smearing}\\Shared Autoencoder Latent $\mathbf{z}\in\mathbb{R}^{d_z}$\\Bleeds Residual $|x_i-\hat{x}_i|$ Across All $i$};
+\node[blk, fill=blue!10, right=of p2] (p3) {\textbf{3.\ Post-Hoc Coalition Sampling}\\ \texttt{KernelSHAP} / \texttt{LIME} / \texttt{IG-40}\\Explains Smeared Loss $\|\mathbf{x}-\hat{\mathbf{x}}\|_2^2$};
+
+\node[bad, below=0.75cm of p1] (b1) {\textbf{Raw AE Residual Fails:}\\Top-1 Drops to $42.0\%\text{--}43.0\%$\\Smearing $\mathrm{SSR} = 0.7214\text{--}0.8939$};
+\node[bad, below=0.75cm of p2] (b2) {\textbf{Stealthy $1.4\sigma$ Drift Collapse:}\\All Unamortized Baselines\\Drop to $6.33\%\text{--}12.00\%$ Top-1};
+\node[bad, below=0.75cm of p3] (b3) {\textbf{KernelSHAP-320 Fails:}\\Top-1 Drops to $30.0\%\text{--}41.0\%$\\Latency Explodes to $80.84\,\text{ms}$};
+
+\node[draw, rounded corners=5pt, fill=teal!12, minimum width=13.6cm, minimum height=1.05cm, align=center, font=\small, below=0.85cm of b2] (win) {\textbf{Proposed Sub-Basin Folded Amortized Neural Shapley \& De-Smearing Head $g_\psi$}\\Inverts $(\mathbf{I}+\mathbf{C})$ in One Forward Pass $\implies \mathbf{96.33\%\text{--}100.0\%}$ Top-1, $\mathrm{SSR}=0.0285\text{--}0.1200$, $\mathbf{4{,}809\times}$ Speedup};
+
+\draw[-{Stealth}, thick] (p1) -- (b1);
+\draw[-{Stealth}, thick] (p2) -- (b2);
+\draw[-{Stealth}, thick] (p3) -- (b3);
+\draw[-{Stealth}, thick] (b1.south) -- (win.north -| b1.south);
+\draw[-{Stealth}, thick] (b2.south) -- (win.north);
+\draw[-{Stealth}, thick] (b3.south) -- (win.north -| b3.south);
+\end{tikzpicture}%
+}
+\caption{Mechanistic explanation of cross-sensor attribution smearing under physical coupling $(\mathbf{I}+\mathbf{C})$ and why both raw residuals and post-hoc coalition explainers fail without our learned de-smearing head.}
+\label{fig:smearing_geometry}
+\end{figure}
