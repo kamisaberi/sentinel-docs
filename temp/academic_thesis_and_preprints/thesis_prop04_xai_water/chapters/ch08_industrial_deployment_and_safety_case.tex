@@ -1,0 +1,76 @@
+\chapter{Industrial Safety Case, Edge Sizing, and Zero-Egress Economics}
+\label{ch:safety_case}
+
+\section{Goal Structuring Notation (GSN) Assurance Case}
+To align with IEC~62443-4-2 cybersecurity audits and IEC~61508 functional safety certification, \Cref{fig:gsn_assurance_case} structures the empirical claims of this thesis into a formal Goal Structuring Notation (GSN) assurance tree. Top-level goal \textbf{G1} (\emph{Compromised ICS sensors localized and surgically quarantined within one PLC scan cycle}) decomposes via strategy \textbf{S1} into three verified sub-goals:
+\begin{itemize}
+    \item \textbf{G2 (De-Smeared Top-1 Localization $\ge 85\%$):} Supported by \textbf{E1} ($96.33\%$ on 16-Ch, $85.00\%$ on 570-Ch, $100.0\%$ on SKAB and \texttt{TRITON}, and $88.44\%$ Top-1 / $100.0\%$ Top-3 on UCI 6-Axis Robot).
+    \item \textbf{G3 (Microsecond PLC Scan Compliance $<55\,\mu\text{s}$):} Supported by \textbf{E2} ($9.972\text{--}54.483\,\mu\text{s}$ single-threaded ONNX streaming and $68.4\,\text{ns}$ SIMD top-$k$ gating).
+    \item \textbf{G4 (Continuous Operation With $0\%$ Physical Breaches):} Supported by \textbf{E3} ($97.33\%$ closed-loop surgical quarantine continuity and $0.00\%$ breaches enforced by \texttt{ics-guard} in $12.05\,\text{ns}$).
+\end{itemize}
+
+\input{figures/fig_gsn_assurance_case}
+
+\section{IEC~62443-4-2 Security Level Mapping and Edge Hardware Sizing}
+\Cref{tab:ch8_iec62443} maps Proposition~04 controls onto IEC~62443-4-2 Foundational Requirements (SL-3/SL-4), and \Cref{tab:ch8_hw} summarizes exact parameter counts, ONNX binary sizes ($126.43\,\text{KB}$ to $1{,}095.6\,\text{KB}$), and single-threaded CPU streaming latencies across all exported models.
+
+\begin{table}[htbp]
+\centering
+\caption{Alignment of Amortized Neural Shapley XAI \& Surgical Quarantine with IEC~62443-4-2 (SL-3/SL-4).}
+\label{tab:ch8_iec62443}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{IEC~62443 FR} & \textbf{Regulatory Requirement} & \textbf{Proposition~04 / Sentinel Enforcement Mechanism} \\
+\midrule
+FR~3 (System Integrity) & Sensor \& actuator integrity validation & Sub-basin de-smearing XAI ($\mathrm{SSR}=0.0285\text{--}0.1200$) + TPM~2.0 PCRs \\
+FR~6 (Timely Event Response) & Real-time forensic root-cause attribution & $9.97\text{--}54.48\,\mu\text{s}$ ONNX attribution + immutable \texttt{.slab} v2 sealing \\
+FR~7 (Resource Availability) & Prevention of whole-plant nuisance trips & \texttt{ics-guard} surgical sensor healing ($\tilde{x}_{j^*}\leftarrow\hat{x}_{j^*}$, $97.33\%$ continuity) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Edge deployment footprint, ONNX binary sizing, and single-threaded CPU streaming envelope.}
+\label{tab:ch8_hw}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Exported Artifact / Module} & \textbf{Parameters} & \textbf{Artifact Size} & \textbf{Mean Latency} & \textbf{p99 Latency} & \textbf{Throughput} \\
+\midrule
+\texttt{prop04\_stage5\_xai\_16ch.onnx} & $30{,}264$ & $126.43\,\text{KB}$ & $9.972\,\mu\text{s}$ & $11.112\,\mu\text{s}$ & $100{,}283.8\,\text{fps}$ \\
+\texttt{prop04\_stage5\_xai\_570ch.onnx} & $271{,}066$ & $1{,}095.62\,\text{KB}$ & $54.483\,\mu\text{s}$ & $167.389\,\mu\text{s}$ & $18{,}354.3\,\text{fps}$ \\
+\texttt{prop04\_stage7\_skab\_xai.onnx} ($W=12$) & $43{,}032$ & $190.40\,\text{KB}$ & $36.330\,\mu\text{s}$ & $88.050\,\mu\text{s}$ & $27{,}525.5\,\text{fps}$ \\
+\texttt{prop04\_stage7\_uci\_robot\_xai.onnx} ($W=15$) & $44{,}796$ & $197.45\,\text{KB}$ & $47.997\,\mu\text{s}$ & $172.755\,\mu\text{s}$ & $20{,}834.5\,\text{fps}$ \\
+\texttt{prop04\_stage7\_wire\_xai.onnx} ($W=16$) & $45{,}384$ & $199.81\,\text{KB}$ & $39.219\,\mu\text{s}$ & $70.539\,\mu\text{s}$ & $25{,}498.1\,\text{fps}$ \\
+\texttt{libxinfer.so} SIMD + \texttt{ics-guard} CBF & $0\,\text{B}$ Heap & Native C++20 & $68.4\,\text{ns}$ / $12.05\,\text{ns}$ & Deterministic & $>14\text{M EPS}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Unified Four-Pillar Defense-in-Depth Architecture}
+\Cref{fig:ch8_unified_defense} illustrates how Proposition~04 integrates with Proposition~20 (eBPF/XDP kernel vaccines), Proposition~05 (Entropy-Gated XDR HoneyNet routing), and Proposition~17 (Conformal TTB Survival CBF clamping) inside the Blackbox Sentinel Ecosystem.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.8cm,
+    box/.style={draw, rounded corners=4pt, minimum width=3.2cm, minimum height=1.15cm, align=center, font=\scriptsize}
+]
+\node[box, fill=gray!12] (p20) {\textbf{Pillar 1 (Prop~20)}\\ \texttt{xdp\_drop.o} (\texttt{.spkg})\\$<0.84\,\mu\text{s}$ Kernel Drop};
+\node[box, fill=orange!12, right=of p20] (p05) {\textbf{Pillar 2 (Prop~05)}\\Entropy-Gated XDR ($8.8\,\mu\text{s}$)\\Zero-Days $\to$ \texttt{mock\_plc}};
+\node[box, fill=teal!12, right=of p05] (p04) {\textbf{Pillar 3 (Prop~04)}\\Neural Shapley XAI ($9.97\,\mu\text{s}$)\\Surgical Quarantine ($97.3\%$ Cont.)};
+\node[box, fill=blue!10, right=of p04] (p17) {\textbf{Pillar 4 (Prop~17)}\\Conformal Survival TTB ($14.1\,\mu\text{s}$)\\3-Stage CBF ($-84.8\%$ Jerk)};
+
+\draw[-{Stealth}, thick] (p20) -- (p05);
+\draw[-{Stealth}, thick] (p05) -- (p04);
+\draw[-{Stealth}, thick] (p04) -- (p17);
+\end{tikzpicture}%
+}
+\caption{Four-pillar defense-in-depth pipeline uniting eBPF kernel drops, conformal HoneyNet deception, surgical XAI sensor quarantine, and survival CBF clamping.}
+\label{fig:ch8_unified_defense}
+\end{figure}
