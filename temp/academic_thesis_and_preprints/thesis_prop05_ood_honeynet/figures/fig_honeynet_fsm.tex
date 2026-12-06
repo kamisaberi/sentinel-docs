@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.1cm and 1.4cm,
+    state/.style={draw, rounded corners=5pt, minimum width=3.1cm, minimum height=1.15cm, align=center, font=\footnotesize},
+    gate/.style={draw, diamond, aspect=2.3, inner sep=2pt, align=center, font=\footnotesize, fill=teal!10}
+]
+\node[state, fill=gray!10] (in) {\textbf{Ingress Frame / Window}\\$\mathbf{x}_t$ via \texttt{AF\_XDP} Ring};
+\node[state, fill=blue!10, right=of in] (inf) {\textbf{Single-Pass Inference}\\Logits $\mathbf{z}_L$, Latent $\mathbf{z}$, Recon $\hat{\mathbf{x}}_t$\\($8.79\text{--}31.80\,\mu\text{s}$ ONNX)};
+\node[gate, right=of inf] (ood) {$\mathcal{U}_{\text{OOD}}(\mathbf{x}_t) \ge \hat{q}_{1-\alpha}$?};
+\node[state, fill=red!14, above right=0.6cm and 1.2cm of ood] (hn) {\textbf{State 3: HONEYNET}\\Mirror to \texttt{mock\_plc}\\Seal \texttt{.slab} $\to$ Forge \texttt{.spkg}};
+\node[gate, below right=0.6cm and 1.2cm of ood] (cls) {$\arg\max \mathbf{z}_L = 0$?};
+\node[state, fill=green!12, right=of cls] (pass) {\textbf{State 1: \texttt{XDP\_PASS}}\\Forward to Plant PLC};
+\node[state, fill=orange!14, below=0.8cm of cls] (drop) {\textbf{State 2: \texttt{XDP\_DROP}}\\Kernel Drop ($<0.84\,\mu\text{s}$)};
+\node[state, fill=purple!12, below=0.85cm of inf] (cbf) {\textbf{Deterministic Physical Backstop}\\ \texttt{ics-guard} CBF ($12.05\,\text{ns}$): $h(\mathbf{x}_t) \ge 0$};
+
+\draw[-{Stealth}, thick] (in) -- (inf);
+\draw[-{Stealth}, thick] (inf) -- (ood);
+\draw[-{Stealth}, thick] (ood.north) |- node[pos=0.25, left, font=\scriptsize]{Yes (Zero-Day)} (hn.west);
+\draw[-{Stealth}, thick] (ood.south) |- node[pos=0.25, left, font=\scriptsize]{No (Known ID)} (cls.west);
+\draw[-{Stealth}, thick] (cls) -- node[above, font=\scriptsize]{Benign} (pass);
+\draw[-{Stealth}, thick] (cls) -- node[right, font=\scriptsize]{Known Attack} (drop);
+\draw[-{Stealth}, dashed, thick] (pass.south) |- (cbf.east);
+\draw[-{Stealth}, dashed, thick] (hn.west) -- ++(-0.3,0) |- (cbf.north);
+\end{tikzpicture}%
+}
+\caption{Three-way \texttt{ModelRouter} finite-state transition diagram integrating Split-Conformal HoneyNet redirection, kernel \texttt{XDP\_DROP}, and deterministic \texttt{ics-guard} CBF verification.}
+\label{fig:honeynet_fsm}
+\end{figure}
