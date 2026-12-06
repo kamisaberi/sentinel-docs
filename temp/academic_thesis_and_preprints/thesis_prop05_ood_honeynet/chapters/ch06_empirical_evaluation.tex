@@ -1,0 +1,137 @@
+\chapter{Empirical Evaluation and Multi-Tier Validation}
+\label{ch:eval}
+
+This chapter presents the complete empirical evaluation of Entropy-Gated XDR across all four validation tiers: (1) five-domain baseline workbench, (2) live digital twin \texttt{Scenario 58} calibration and streaming, (3) non-saturated Near-OOD, $10\,\text{dB}$ EMI, ablation, and closed-loop HoneyNet deception, and (4) real physical \textbf{SKAB} cross-faults plus port-agnostic wire-level \textbf{\texttt{TRITON}} and \textbf{\texttt{DNP3}} captures.
+
+\section{Tier 1: Five-Domain Open-Set Workbench Baseline}
+Across the foundational five-domain Hendrycks-Gimpel open-set suite (\texttt{prop05\_shannon\_entropy\_ood\_triage}), where classifiers are trained on four known In-Distribution (ID) classes $\{0,1,2,3\}$ and challenged with unseen zero-days $\{4,5\}$, raw logit baselines exhibit severe overconfidence:
+\begin{itemize}
+    \item \textbf{Max-Softmax (MSP):} $0.7924$ AUROC, $79.18\%$ FPR95, and $0.1328$ unscaled ECE.
+    \item \textbf{Energy-OOD:} $0.8235$ AUROC and $71.40\%$ FPR95.
+    \item \textbf{MC-Dropout (10 Passes):} $0.8529$ AUROC and $68.83\%$ FPR95 at $3.5\times$ higher latency.
+    \item \textbf{Proposed Shannon Entropy XDR:} Achieves $\mathbf{0.9961}$ OOD AUROC, slashes FPR95 down to $\mathbf{1.40\%}$ ($56\times$ reduction vs.\ MSP), and cuts ECE to $\mathbf{0.0228}$ in $1.955\,\mu\text{s}$ per frame.
+\end{itemize}
+
+\section{Tier 2: Live \texttt{Scenario 58} Triage, Exact Calibration, and ONNX Streaming}
+Inside live containerized substation twin \texttt{58\_dl\_shannon\_ood\_honeynet} (\Cref{fig:prop05_live_ood_bars}), Stage~3 isolates $100.00\%$ ($786/786$) of unseen Triton/Stuxnet zero-day frames at $1.53\%$ benign redirection and $5.480\,\mu\text{s}$ batch latency. However, because clean synthetic splits saturate all four detectors at $1.0000$ AUROC ($p = 1.000$), Stage~5 introduces a strict 80/20 train/calibration split ($6{,}400$/$1{,}600$) with zero heuristic ECE scaling.
+
+\input{figures/prop05_live_ood_tikz}
+
+As detailed in \Cref{tab:ch6_stage5}, \texttt{CalibratedDualHeadOODNet} ($13{,}556$ parameters) optimizes NLL temperature $T^* = 0.250$, maintaining $100.00\%$ ID test accuracy with strictly unscaled $\mathrm{ECE} = 0.0000$ and $\mathrm{Brier} = 0.0000$. Single-threaded \texttt{onnxruntime} streaming executes in $\mathbf{8.786\,\mu\text{s}}$ mean latency ($p_{50} = 7.98\,\mu\text{s}$, $p_{99} = 28.608\,\mu\text{s}$, $\mathbf{113{,}811.9\,\text{fps}}$) alongside the $12.05\,\text{ns}$ \texttt{ics-guard} CBF gate.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~5 Live \texttt{Scenario 58} SOTA OOD Comparison, Exact Calibration, and Single-Threaded ONNX Streaming.}
+\label{tab:ch6_stage5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Uncertainty Method} & \textbf{OOD AUROC} & \textbf{OOD AUPR} & \textbf{FPR95} & \textbf{Batch Lat.} & \textbf{Exact Unscaled ECE} & \textbf{1-Thread ONNX} \\
+\midrule
+MSP\_MaxSoftmax & 1.0000 & 1.0000 & 0.00\% & $0.491\,\mu\text{s}$ & 0.0001 (uncal) & --- \\
+ODIN\_TempPerturb & 1.0000 & 1.0000 & 0.00\% & $1.688\,\mu\text{s}$ & --- & --- \\
+Energy\_OOD & 1.0000 & 0.9999 & 0.00\% & $0.572\,\mu\text{s}$ & --- & --- \\
+MC\_Dropout\_10Pass & 0.9999 & 0.9996 & 0.06\% & $12.254\,\mu\text{s}$ & --- & --- \\
+Deep\_Mahalanobis\_OOD & 1.0000 & 1.0000 & 0.00\% & $4.331\,\mu\text{s}$ & --- & --- \\
+\textbf{Proposed Shannon-AE-Conformal XDR} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.00\%} & \textbf{$0.607\,\mu\text{s}$} & \textbf{0.0000 ($T^*=0.250$)} & \textbf{$8.786\,\mu\text{s}$ ($113.8\text{k fps}$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Stage 6: Hard Near-OOD and Industrial EMI Stress Analysis}
+\Cref{tab:ch6_near_ood} summarizes our non-saturated stress evaluation across five stealthy Near-OOD and EMI regimes over 10 stratified folds. Two striking failure modes emerge among competing baselines:
+\begin{enumerate}
+    \item \textbf{Stealthy Drift & Replay Collapse:} Logit-only detectors fail to flag manifold-adjacent deviations, with MSP dropping to $0.6024$ on Low-Amplitude Sensor Drift ($0.7347$ on Protocol Replay) and Energy-OOD dropping even lower to $0.5653$ and $0.6307$.
+    \item \textbf{EMI Fragility of Pure Latent Distance:} Under $20\,\text{dB}$ and $10\,\text{dB}$ industrial AWGN EMI, MSP ($0.4212$), Energy ($0.3831$), and even standalone Deep Mahalanobis ($0.3743$) degrade below random guessing ($<0.50$).
+\end{enumerate}
+Conversely, \textbf{Proposed Shannon-AE-Conformal XDR} sustains $\mathbf{0.9996\text{--}1.0000}$ AUROC with $\mathbf{0.00\%\text{--}0.03\%}$ FPR95 across all five regimes, achieving consistent statistical significance ($p = 1.95 \times 10^{-3}$, 10-fold paired Wilcoxon signed-rank test vs.\ MSP and Energy).
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~6 Hard Near-OOD \& Industrial EMI Stress Comparison (\texttt{Scenario 58}, 10-Fold Paired Wilcoxon vs.\ MSP).}
+\label{tab:ch6_near_ood}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Hard Near-OOD / EMI Regime} & \textbf{MSP} & \textbf{ODIN} & \textbf{Energy} & \textbf{Mahalanobis} & \textbf{Proposed AUROC} & \textbf{Prop.\ FPR95} & \textbf{Wilcoxon $p$} \\
+\midrule
+Stealthy Coil Mimicry & 0.9345 & 0.9329 & 0.7327 & 0.9971 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Low-Amplitude Sensor Drift & 0.6024 & 0.6251 & 0.5653 & 0.9404 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Protocol Replay with Jitter & 0.7347 & 0.7130 & 0.6307 & 0.9700 & \textbf{0.9996} & \textbf{0.03\%} & $1.95\times 10^{-3}$ \\
+Industrial EMI ($\text{SNR}=20\,\text{dB}$) & 0.4371 & 0.4534 & 0.4022 & 0.4182 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Severe EMI ($\text{SNR}=10\,\text{dB}$) & 0.4212 & 0.4408 & 0.3831 & 0.3743 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Component Ablation & Closed-Loop Shadow-Honeynet Campaign}
+To quantify the causal contribution of each modality in $\mathcal{U}_{\text{OOD}}$, \Cref{tab:ch6_ablation} evaluates five architectural variants on the combined Mimicry + Drift workload alongside closed-loop HoneyNet isolation across $3{,}186$ unseen zero-day frames. Normalized Shannon Entropy alone reaches $0.8022$ AUROC ($85.25\%$ FPR95) and Mahalanobis alone reaches $0.9679$ ($19.17\%$ FPR95), whereas autoencoder reconstruction closes coordinate-level mimicry completely ($1.0000$ AUROC, $0.00\%$ FPR95). Under Split-Conformal gating at $\alpha = 0.02$ ($\hat{q}=2.0650$), the Shadow-Honeynet isolates $\mathbf{3{,}185/3{,}186}$ zero-days ($\mathbf{99.97\%}$) at $2.89\%$ benign redirection and $\mathbf{0}$ unauthorized physical breaches.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~6 Component Ablation (Mimicry + Drift) and Closed-Loop Shadow-Honeynet Deception Campaign ($3{,}186$ Zero-Days).}
+\label{tab:ch6_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Ablation Variant} & \textbf{AUROC ($\uparrow$)} & \textbf{AUPR ($\uparrow$)} & \textbf{FPR95 ($\downarrow$)} & \textbf{Observation} \\
+\midrule
+1.\ Normalized Shannon Entropy Only & 0.8022 & 0.7222 & 85.25\% & Vulnerable to boundary-aligned mimicry \\
+2.\ Autoencoder Residual Only & 1.0000 & 1.0000 & 0.00\% & Strong geometric off-manifold sensitivity \\
+3.\ Latent Mahalanobis Only & 0.9679 & 0.9227 & 19.17\% & High discrimination, sensitive to severe EMI \\
+4.\ Shannon + Autoencoder Dual & 1.0000 & 1.0000 & 0.00\% & Captures both semantic & geometric shifts \\
+\textbf{5.\ Proposed Tri-Modal + Conformal} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.00\%} & \textbf{Complete tri-modal coverage + bounds} \\
+\midrule
+\textbf{Conformal Gate Operating Point} & \textbf{Zero-Days Isolated} & \textbf{Capture Recall} & \textbf{Benign False Redir.} & \textbf{Physical Breaches (\texttt{ics-guard})} \\
+\midrule
+$\alpha = 0.01$ ($\hat{q}=2.4596$) & $3{,}181 / 3{,}186$ & $99.84\%$ & $1.74\%$ & $0$ ($100\%$ Safe) \\
+$\alpha = 0.02$ ($\hat{q}=2.0650$) & $3{,}185 / 3{,}186$ & $99.97\%$ & $2.89\%$ & $0$ ($100\%$ Safe) \\
+$\alpha = 0.05$ ($\hat{q}=1.4766$) & $3{,}185 / 3{,}186$ & $99.97\%$ & $6.00\%$ & $0$ ($100\%$ Safe) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Tier 3 & Tier 4: Real Physical SKAB Cross-Faults and Genuine Wire \texttt{TRITON} Validation}
+Real-world industrial data strips away synthetic simplifications. Using gap-separated exchangeable block splits ($W=12$ for SKAB, $W=16$ for wire PCAPs), Stage~7 benchmarks four temporal SOTA architectures (\texttt{TCN\_MSP\_Baseline}, \texttt{PatchTST\_Energy\_OOD}, \texttt{Selective\_SSM\_Mamba\_OOD}, and \texttt{Proposed\_Temporal\_Shannon\_AE\_Conformal}) across both domains (\Cref{tab:ch6_real_ics,fig:prop05_thesis_sota_auroc,fig:conformal_calibration}).
+
+\subsection{Real Physical SKAB Cross-Fault OOD}
+Trained exclusively on SKAB steady-state, Valve-1 cavitation, and Actuator Drift windows ($772$ train / $264$ cal / $264$ ID test) and challenged with $658$ completely unseen \textbf{Valve-2 hydraulic} and \textbf{Rotor Imbalance} fault windows:
+\begin{itemize}
+    \item \texttt{TCN\_MSP\_Baseline} ($0.1011$ AUROC, $99.62\%$ FPR95) and \texttt{PatchTST\_Energy\_OOD} ($0.2786$ AUROC, $80.30\%$ FPR95) suffer catastrophic overconfidence—scoring well below $0.50$ random chance because unseen physical faults trigger sharper logit magnitudes than steady-state operation.
+    \item \texttt{Selective\_SSM\_Mamba\_OOD} improves to $0.5289$ AUROC ($56.82\%$ FPR95), still unusable in production.
+    \item \textbf{Proposed Temporal Shannon-AE-Conformal} achieves $\mathbf{1.0000}$ AUROC, $\mathbf{1.0000}$ AUPR, and $\mathbf{0.00\%}$ FPR95 ($p = 1.953 \times 10^{-3}$ vs.\ TCN-MSP and PatchTST-Energy), calibrating $T^*=1.1156$ (ECE $0.0806 \to 0.0769$) and isolating $\mathbf{100.0\%}$ of both unseen Valve-2 and Rotor faults at just $\mathbf{0.38\%}$ empirical benign redirection ($\alpha = 0.02$, well below the $2\%$ bound) while streaming at $31.795\,\mu\text{s}$/window ($31{,}451.4\,\text{wps}$).
+\end{itemize}
+
+\subsection{Real Port-Agnostic Wire \texttt{TRITON} (\texttt{pcapng}) + \texttt{DNP3} PCAPs}
+Trained on $20{,}000$ authentic Modbus packets (\texttt{modbus.pcap} and \texttt{ModbusTCP.pcap}; $2{,}641$ train / $888$ cal / $872$ ID test) and evaluated against $896$ genuine \texttt{pcapng} packets of \texttt{triton\_malware\_exec.pcap} ($441$ windows) and $214$ packets of \texttt{dnp3\_pipe.pcap} ($199$ windows) without port features:
+\begin{itemize}
+    \item \texttt{TCN\_MSP\_Baseline} ($0.5464$ AUROC, $94.38\%$ FPR95) and \texttt{PatchTST\_Energy\_OOD} ($0.3687$ AUROC, $87.96\%$ FPR95) fail on unseen wire protocols.
+    \item \texttt{Selective\_SSM\_Mamba\_OOD} reaches $0.9933$ AUROC ($3.56\%$ FPR95), while \textbf{Proposed Temporal Shannon-AE-Conformal} achieves $\mathbf{0.9994}$ AUROC, $\mathbf{0.9992}$ AUPR, and $\mathbf{0.11\%}$ FPR95 ($p = 1.953 \times 10^{-3}$), with $100.0\%$ ID accuracy and $0.0016$ unscaled ECE ($T^*=1.4384$).
+    \item At Split-Conformal risk budget $\alpha = 0.02$ ($\hat{q}=8.6828$), it captures $\mathbf{100.0\%}$ of genuine \texttt{TRITON} windows ($89.45\%$ DNP3; $96.72\%$ combined) at only $\mathbf{0.23\%}$ benign false redirection—and reaches $\mathbf{100.0\%}$ across both Triton and DNP3 at $\alpha = 0.05$ ($3.10\%$ false redirection)—streaming at $\mathbf{31.498\,\mu\text{s}}$/window ($31{,}748.4\,\text{wps}$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~7 Real-World Physical Cross-Fault (\textbf{SKAB}) and Port-Agnostic Wire-Traffic \texttt{TRITON} + \texttt{DNP3} Benchmark ($p = 1.953 \times 10^{-3}$).}
+\label{tab:ch6_real_ics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Real SKAB Physical Cross-Fault ($31.80\,\mu\text{s}$ ONNX)}} & \multicolumn{4}{c}{\textbf{Real Wire \texttt{TRITON} + \texttt{DNP3} ($31.50\,\mu\text{s}$ ONNX)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{Temporal Architecture} & \textbf{AUROC} & \textbf{AUPR} & \textbf{FPR95} & \textbf{ID ECE} & \textbf{AUROC} & \textbf{AUPR} & \textbf{FPR95} & \textbf{ID ECE} \\
+\midrule
+1D-TCN + Max-Softmax (MSP) & 0.1011 & 0.5208 & 99.62\% & 0.0690 & 0.5464 & 0.5800 & 94.38\% & 0.0000 \\
+PatchTST + Energy-OOD & 0.2786 & 0.5679 & 80.30\% & 0.0976 & 0.3687 & 0.5077 & 87.96\% & 0.0000 \\
+Selective-SSM (Mamba) & 0.5289 & 0.6585 & 56.82\% & 0.0907 & 0.9933 & 0.9896 & 3.56\% & 0.0000 \\
+\textbf{Proposed Temporal Shannon-AE-Conformal} & \textbf{1.0000} & \textbf{1.0000} & \textbf{0.00\%} & \textbf{0.0769} & \textbf{0.9994} & \textbf{0.9992} & \textbf{0.11\%} & \textbf{0.0016} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\input{figures/prop05_thesis_sota_tikz}
+\input{figures/fig_conformal_calibration}
