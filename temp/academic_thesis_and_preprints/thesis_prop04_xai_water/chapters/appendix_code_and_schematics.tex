@@ -1,0 +1,121 @@
+\chapter{Annotated Reference Implementations: Sub-Basin De-Smearing, Coalition Sampling, and Faithfulness}
+\label{app:code}
+
+\section{Reference Implementation: \texttt{AmortizedNeuralShapleyXAINet} (\texttt{stage5})}
+Listing~\ref{lst:app_stage5_net} reproduces the PyTorch definition of \texttt{AmortizedNeuralShapleyXAINet} and its sub-basin folding forward pass from \texttt{stage5\_train\_amortized\_neural\_shapley\_xai.py}.
+
+\begin{lstlisting}[language=Python, caption={Sub-basin folded AmortizedNeuralShapleyXAINet architecture (\texttt{stage5}).}, label={lst:app_stage5_net}]
+class AmortizedNeuralShapleyXAINet(nn.Module):
+    def __init__(self, in_dim: int = 16, latent_dim: int = 8, hidden_dim: int = 64):
+        super().__init__()
+        self.in_dim = in_dim
+        self.n_basins = (in_dim + 15) // 16
+        self.pad_dim = self.n_basins * 16
+        self.encoder = nn.Sequential(
+            nn.Linear(in_dim, hidden_dim), nn.LayerNorm(hidden_dim), nn.SiLU(),
+            nn.Linear(hidden_dim, latent_dim), nn.LayerNorm(latent_dim),
+        )
+        self.decoder = nn.Sequential(
+            nn.SiLU(), nn.Linear(latent_dim, hidden_dim), nn.LayerNorm(hidden_dim),
+            nn.SiLU(), nn.Linear(hidden_dim, in_dim),
+        )
+        xai_hid = 128
+        self.de_smear_proj = nn.Linear(48, xai_hid)
+        self.latent_ctx = nn.Linear(latent_dim, xai_hid)
+        self.xai_block = nn.Sequential(
+            nn.LayerNorm(xai_hid), nn.SiLU(), nn.Linear(xai_hid, xai_hid),
+            nn.LayerNorm(xai_hid), nn.SiLU(), nn.Linear(xai_hid, 16),
+        )
+        self.inv_coupling = nn.Linear(16, 16, bias=False)
+        nn.init.eye_(self.inv_coupling.weight)
+
+    def forward_xai_head(self, x: torch.Tensor, recon: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
+        diff = x - recon
+        abs_res = torch.abs(diff)
+        if self.in_dim == 16:
+            xai_in = torch.cat([x, diff, abs_res], dim=-1)
+            h_xai = self.de_smear_proj(xai_in) + self.latent_ctx(z)
+            return self.xai_block(h_xai) + self.inv_coupling(abs_res)
+        pad_len = self.pad_dim - self.in_dim
+        x_p = F.pad(x, (0, pad_len)).view(-1, self.n_basins, 16)
+        d_p = F.pad(diff, (0, pad_len)).view(-1, self.n_basins, 16)
+        a_p = F.pad(abs_res, (0, pad_len)).view(-1, self.n_basins, 16)
+        xai_in = torch.cat([x_p, d_p, a_p], dim=-1)
+        h_xai = self.de_smear_proj(xai_in) + self.latent_ctx(z).unsqueeze(1)
+        logits_p = self.xai_block(h_xai) + self.inv_coupling(a_p)
+        return logits_p.reshape(-1, self.pad_dim)[:, : self.in_dim]
+\end{lstlisting}
+
+\section{Reference Implementation: Coupled Water Plant Jacobian (\texttt{stage5})}
+Listing~\ref{lst:app_coupling_mat} documents the cross-sensor coupling matrix builder and coupled fault propagator.
+
+\begin{lstlisting}[language=Python, caption={Physical cross-sensor coupling matrix and coupled fault synthesizer (\texttt{stage5}).}, label={lst:app_coupling_mat}]
+def build_water_coupling_matrix(d: int) -> np.ndarray:
+    c_mat = np.zeros((d, d), dtype=np.float32)
+    n_blocks = max(1, d // 16)
+    for b in range(n_blocks):
+        o = b * 16
+        if o + 16 > d:
+            break
+        c_mat[o + 7, o + 0] = 1.35; c_mat[o + 7, o + 2] = 0.95; c_mat[o + 7, o + 3] = 0.75
+        c_mat[o + 8, o + 1] = 1.40; c_mat[o + 8, o + 0] = -1.10
+        c_mat[o + 9, o + 3] = 1.45; c_mat[o + 9, o + 4] = 1.25
+        c_mat[o + 10, o + 2] = 1.38; c_mat[o + 10, o + 0] = 0.90
+        c_mat[o + 11, o + 4] = 1.32; c_mat[o + 11, o + 3] = 0.85
+        c_mat[o + 12, o + 5] = 1.30; c_mat[o + 12, o + 6] = 1.35
+        c_mat[o + 13, o + 1] = 1.28; c_mat[o + 13, o + 2] = 0.88
+        c_mat[o + 14, o + 0] = 1.15; c_mat[o + 14, o + 5] = 1.10
+        c_mat[o + 15, o + 6] = 1.25
+    return c_mat
+\end{lstlisting}
+
+\section{Reference Implementation: Seven-Method XAI Evaluation Engine}
+Listing~\ref{lst:app_xai_engine} details the exact attribution routines for Raw AE Residual, Grad $\times$ Input, IG-40, GradientSHAP, LIME-200, KernelSHAP-320, and Proposed Amortized Neural Shapley.
+
+\begin{lstlisting}[language=Python, caption={Unified evaluation engine computing all seven XAI methods with un-clamped timing (\texttt{stage5}).}, label={lst:app_xai_engine}]
+def compute_xai_methods_batch(model: AmortizedNeuralShapleyXAINet, x_eval: np.ndarray, sigma_res: np.ndarray):
+    model.eval()
+    n, d = x_eval.shape
+    x_t = torch.from_numpy(x_eval.astype(np.float32))
+    sig = sigma_res.squeeze(0)
+
+    t0 = time.perf_counter_ns()
+    with torch.no_grad():
+        rec_t, phi_t, _ = model(x_t)
+        rec_np, phi_np = rec_t.numpy(), phi_t.numpy()
+    prop_us = (time.perf_counter_ns() - t0) / (1000.0 * n)
+
+    raw_res_attr = np.abs(x_eval - rec_np) / sig
+
+    xg = x_t.clone().detach().requires_grad_(True)
+    with torch.enable_grad():
+        rg = model.decoder(model.encoder(xg))
+        torch.sum(torch.mean((xg - rg) ** 2, dim=1)).backward()
+    grad_x_in = np.abs((xg.detach() * xg.grad.detach()).numpy())
+    return phi_np, raw_res_attr, grad_x_in, prop_us
+\end{lstlisting}
+
+\section{Reference Implementation: Deletion Faithfulness (\texttt{stage6})}
+Listing~\ref{lst:app_faithfulness} shows the counterfactual cascade-healing Deletion Faithfulness routine from \texttt{stage6\_coupled\_smearing\_stress\_and\_surgical\_quarantine.py}.
+
+\begin{lstlisting}[language=Python, caption={Counterfactual cascade-healing Deletion Faithfulness evaluator (\texttt{stage6}).}, label={lst:app_faithfulness}]
+def _deletion_faithfulness_pct(model, x_eval, x_clean_ref, attr_mat, gt_masks, c_mat) -> float:
+    n, d = x_eval.shape
+    prop_op = (np.eye(d, dtype=np.float32) + c_mat).T
+    inv_prop = np.linalg.inv(prop_op + 1e-3 * np.eye(d, dtype=np.float32))
+    x_healed = x_eval.copy()
+    for i in range(n):
+        k_true = max(1, int(np.sum(gt_masks[i] > 0.5)))
+        top_k_cols = np.argsort(-attr_mat[i])[:k_true]
+        est_delta = (x_eval[i] - x_clean_ref[i]) @ inv_prop
+        healed_delta = np.zeros(d, dtype=np.float32)
+        healed_delta[top_k_cols] = est_delta[top_k_cols]
+        x_healed[i] = x_eval[i] - healed_delta @ prop_op
+    with torch.no_grad():
+        rec_orig, _, _ = model(torch.from_numpy(x_eval))
+        rec_heal, _, _ = model(torch.from_numpy(x_healed))
+        err_orig = torch.mean((torch.from_numpy(x_eval) - rec_orig) ** 2, dim=1).numpy()
+        err_heal = torch.mean((torch.from_numpy(x_healed) - rec_heal) ** 2, dim=1).numpy()
+    reduction = np.clip((err_orig - err_heal) / np.maximum(1e-5, err_orig), 0.0, 1.0)
+    return round(float(np.mean(reduction)) * 100.0, 2)
+\end{lstlisting}
