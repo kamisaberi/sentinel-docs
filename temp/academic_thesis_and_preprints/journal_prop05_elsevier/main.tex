@@ -116,7 +116,7 @@ Purely logit-based detectors—including MSP \cite{hendrycks2017msp}, ODIN \cite
 \subsection{Distribution-Free Split-Conformal Routing}
 Heuristically setting a honeynet redirection threshold invites either missed zero-days or excessive diversion of legitimate SCADA traffic. Under Split-Conformal Prediction \cite{angelopoulos2023conformal,romano2019conformalized}, any nonconformity score $\mathcal{U}_{\text{OOD}}(\mathbf{x})$ evaluated on exchangeable ID calibration samples $\{\mathbf{x}_i\}_{i=1}^{n_{\text{cal}}}$ defines a finite-sample quantile threshold:
 \begin{equation}
-    \resizebox{0.96\columnwidth}{!}{$\displaystyle \hat{q}_{1-\alpha} = \mathrm{Quantile}\!\left(\{\mathcal{U}_{\text{OOD}}(\mathbf{x}_i)\}_{i=1}^{n_{\text{cal}}}; \frac{\lceil (n_{\text{cal}}+1)(1-\alpha) \rceil}{n_{\text{cal}}}\right).$}
+    \resizebox{0.88\columnwidth}{!}{$\displaystyle \hat{q}_{1-\alpha} = \mathrm{Quantile}\!\left(\{\mathcal{U}_{\text{OOD}}(\mathbf{x}_i)\}_{i=1}^{n_{\text{cal}}}; \frac{\lceil (n_{\text{cal}}+1)(1-\alpha) \rceil}{n_{\text{cal}}}\right).$}
     \label{eq:conformal_q}
 \end{equation}
 By exchangeability, any future benign frame satisfies $\mathbb{P}(\mathcal{U}_{\text{OOD}}(\mathbf{x}_{n+1}) \ge \hat{q}_{1-\alpha}) \le \alpha$, providing a mathematically rigorous false-redirection ceiling.
@@ -200,7 +200,14 @@ Both architectures optimize the composite multi-task objective using AdamW with 
 \subsection{Strict Split Calibration and Robust Tri-Modal Fusion}
 To eliminate test-set leakage and heuristic calibration scaling, we partition ID data into strict disjoint Train ($60\%\text{--}80\%$) and Calibration ($20\%$) subsets. On real temporal streams (SKAB and wire PCAPs), contiguous windows are grouped into gap-separated non-overlapping blocks ($b=8$, gap $\ge 6$ windows) assigned round-robin $3:1:1$ across Train/Cal/Test—simultaneously eliminating window-overlap leakage and preserving Split-Conformal exchangeability.
 
-Temperature $T^*$ is optimized by exact grid-and-fine NLL minimization on $\mathcal{D}_{\text{cal}}$. All reported Expected Calibration Errors (15-bin ECE) and Brier Scores are computed strictly unscaled. Using $\mathcal{D}_{\text{cal}}$ medians and scaled MADs ($\text{MAD}_{\text{cal}} = 1.4826 \cdot \text{med}(|u - \text{med}(u)|)$), we standardize each signal $\tilde{u} = \max(0, (u - \text{med}_{\text{cal}}(u))/\max(10^{-4}, \text{MAD}_{\text{cal}}(u)))$ and compute:
+Temperature $T^*$ is optimized by exact grid-and-fine NLL minimization on $\mathcal{D}_{\text{cal}}$. All reported Expected Calibration Errors (15-bin ECE) and Brier Scores are computed strictly unscaled. Using $\mathcal{D}_{\text{cal}}$ medians and scaled MADs, each signal is standardized strictly from calibration statistics:
+\begin{equation}
+    \mathrm{MAD}_u = \max\!\big(10^{-4},\ 1.4826 \cdot \mathrm{med}_{\text{cal}}(|u - \mathrm{med}_{\text{cal}}(u)|)\big),
+\end{equation}
+\begin{equation}
+    \tilde{u}(\mathbf{x}) = \max\!\left(0,\ \frac{u(\mathbf{x}) - \mathrm{med}_{\text{cal}}(u)}{\mathrm{MAD}_u}\right),
+\end{equation}
+and fused into the unified tri-modal epistemic uncertainty score:
 \begin{equation}
     \mathcal{U}_{\text{OOD}}(\mathbf{x}) = w_H \tilde{H}(\mathbf{p}; T^*) + w_{\text{AE}} \tilde{e}_{\text{rec}}(\mathbf{x}) + w_M \tilde{D}_M(\mathbf{z}),
     \label{eq:trimodal}
@@ -243,6 +250,58 @@ Our nine-stage automated experimental harness executes deterministically across 
     \item \textbf{Tier 3 (Real Physical \textbf{SKAB} Cross-Faults \cite{katser2020skab}):} Authentic hydraulic and mechanical traces (\texttt{valve1}, \texttt{actuator\_drift}, \texttt{valve2}, \texttt{rotor\_imbalance}) using ground-truth \texttt{anomaly} labels ($W=12$, $772$ train / $264$ cal / $264$ ID test), holding out Valve-2 and Rotor Imbalance faults ($658$ windows) as unseen zero-days.
     \item \textbf{Tier 4 (Real Wire \texttt{TRITON} \& \texttt{DNP3} PCAPs):} Port-agnostic L4/L7 payload-entropy and timing windows ($W=16$, 8 features excluding TCP/UDP ports) trained on $20{,}000$ authentic Modbus packets (\texttt{modbus.pcap}, \texttt{ModbusTCP.pcap}; $2{,}641$ train / $888$ cal / $872$ ID test) and evaluated against $896$ real \texttt{pcapng} packets from \texttt{triton\_malware\_exec.pcap} ($441$ windows) and $214$ packets from \texttt{dnp3\_pipe.pcap} ($199$ windows).
 \end{enumerate}
+
+\subsection{Why Our Solution Dominates: Quantified Gain Matrix}
+\Cref{tab:gain_matrix,fig:pareto_journal} explicitly demonstrate why Entropy-Gated XDR dominates competing paradigms across accuracy, false-alarm suppression, and sub-$35\,\mu\text{s}$ latency.
+
+\begin{table}[htbp]
+\centering
+\caption{Quantified AUROC gains and FPR95 reduction factors over the strongest competing baselines.}
+\label{tab:gain_matrix}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Benchmark} & \textbf{$\Delta\text{AUROC}$ Gain} & \textbf{FPR95 Reduction} & \textbf{Wilcoxon $p$} \\
+\midrule
+5-Domain Open-Set & $+0.1432$ vs.\ MC-Drop & $56.6\times$ vs.\ MSP & $<10^{-3}$ \\
+Low-Amp Drift & $+0.3976$ vs.\ MSP & $0.00\%$ (Eliminated) & $1.95\times 10^{-3}$ \\
+Severe $10\,\text{dB}$ EMI & $+0.5788$ vs.\ MSP & $0.00\%$ (Eliminated) & $1.95\times 10^{-3}$ \\
+Real SKAB Cross-Fault & $+0.4711$ vs.\ Mamba & $0.00\%$ ($99.6\%$ TCN) & $1.95\times 10^{-3}$ \\
+Real Wire \texttt{TRITON} & $+0.4530$ vs.\ TCN-MSP & $858\times$ vs.\ TCN-MSP & $1.95\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\columnwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    width=9.8cm,
+    height=4.8cm,
+    xlabel={Inference Latency per Frame / Window ($\mu\text{s}$ — Lower Better)},
+    ylabel={OOD Detection AUROC (\%)},
+    xmin=0, xmax=42,
+    ymin=5, ymax=108,
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style=dashed,
+    legend pos=south east,
+    legend style={font=\scriptsize}
+]
+\fill[teal!10] (axis cs:0,95) rectangle (axis cs:35,105);
+\addplot[only marks, mark=square*, mark size=3pt, color=teal!85!black] coordinates {(1.955,99.61) (8.786,100.0) (31.498,99.94) (31.795,100.0)};
+\addplot[only marks, mark=triangle*, mark size=3pt, color=red!75!black] coordinates {(1.85,79.24) (4.865,10.11) (18.614,54.64)};
+\addplot[only marks, mark=diamond*, mark size=3pt, color=orange!85!black] coordinates {(1.92,82.35) (10.711,27.86) (39.569,36.87)};
+\addplot[only marks, mark=o, mark size=3pt, color=blue!75!black] coordinates {(6.84,85.29) (12.254,42.12) (18.439,99.33)};
+\legend{\textbf{Proposed XDR}, MSP / TCN, Energy / PatchTST, MC-Drop / Mamba}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Latency-vs-AUROC Pareto frontier showing Proposed XDR uniquely occupying the sub-$35\,\mu\text{s}$, $>99.6\%$ AUROC optimality zone.}
+\label{fig:pareto_journal}
+\end{figure}
 
 \subsection{Baseline Five-Domain \& Live Scenario 58 Performance}
 Across the five-domain baseline workbench, \textbf{Proposed Shannon Entropy XDR} achieves $\mathbf{0.9961}$ OOD AUROC and slashes FPR95 to $\mathbf{1.40\%}$—compared with $79.18\%$ for Max-Softmax ($0.7924$ AUROC), $71.40\%$ for Energy-OOD ($0.8235$ AUROC), and $68.83\%$ for 10-pass MC-Dropout ($0.8529$ AUROC)—while reducing unscaled ECE to $0.0228$ (vs.\ $0.1328$ MSP) at $1.955\,\mu\text{s}$ inference ($3.5\times$ faster than MC-Dropout).
@@ -449,7 +508,7 @@ To align with IEC~62443 industrial certification workflows, \cref{fig:gsn_prop05
 \label{fig:gsn_prop05}
 \end{figure}
 
-\subsection{Edge Hardware Sizing & Deterministic Timing Budget}
+\subsection{Edge Hardware Sizing \& Deterministic Timing Budget}
 \Cref{tab:hw_sizing} summarizes the memory footprint and single-threaded CPU execution profile measured across our exported ONNX artifacts, confirming full compliance with $10\,\text{ms}$ industrial PLC scan cycles and $\$0.00$ cloud egress. All inference and forensic sealing (\texttt{.slab}) execute air-gapped on standard industrial x86/ARM DIN-rail gateways anchored by TPM~2.0 platform configuration registers (PCRs 0, 2, 10).
 
 \begin{table}[htbp]
@@ -471,7 +530,7 @@ Temporal Wire PCAP ($W=16$) & $26{,}410$ & $118\,\text{KB}$ & $31.50 / 73.73\,\m
 }
 \end{table}
 
-\subsection{Zero-Egress Operational Economics & Limitations}
+\subsection{Zero-Egress Operational Economics \& Limitations}
 By distilling captured zero-day \texttt{.slab} sessions locally via \texttt{xinfer-forge} into signed \texttt{.spkg} kernel vaccines, plant operators eliminate recurring cloud SOC egress fees ($\mathbf{\$0.00}$ external telemetry egress) while shrinking mean time to signature deployment from weeks to milliseconds. Two operational boundaries merit continued investigation: (i) Split-Conformal false-redirection bounds rely on block exchangeability, meaning pronounced seasonal plant schedule changes require periodic online quantile refresh; and (ii) multi-day APT dwell campaigns inside \texttt{mock\_plc} depend on stateful ladder-logic register emulation fidelity.
 
 \FloatBarrier
