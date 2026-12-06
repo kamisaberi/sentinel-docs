@@ -2,22 +2,58 @@
 \label{ch:lit}
 
 \section{Axiomatic Game-Theoretic Shapley Attribution}
-Let $\mathcal{A}: \mathbb{R}^D \to \mathbb{R}_+$ denote a neural anomaly detector mapping a $D$-dimensional cyber-physical telemetry frame $\mathbf{x}_t \in \mathbb{R}^D$ to a non-negative scalar anomaly energy $\mathcal{A}(\mathbf{x}_t) = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$. Rooted in cooperative game theory, Shapley \cite{shapley1953value} and Lundberg and Lee \cite{lundberg2017shap} define the unique attribution vector $\boldsymbol{\phi}(\mathbf{x}_t) \in \mathbb{R}^D$ satisfying four foundational axioms (\emph{Efficiency/Completeness}, \emph{Symmetry}, \emph{Dummy/Null Player}, and \emph{Additivity}):
+Let $\mathcal{A}: \mathbb{R}^D \to \mathbb{R}_+$ denote a neural anomaly detector mapping a $D$-dimensional cyber-physical telemetry frame $\mathbf{x}_t \in \mathbb{R}^D$ to a non-negative scalar anomaly energy $\mathcal{A}(\mathbf{x}_t) = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$. Rooted in cooperative game theory, Shapley \cite{shapley1953value} and Lundberg and Lee \cite{lundberg2017shap} define the unique attribution vector $\boldsymbol{\phi}(\mathbf{x}_t) \in \mathbb{R}^D$ satisfying four foundational axioms:
+\begin{enumerate}
+    \item \textbf{Efficiency (Completeness):} The sum of sensor attributions equals the total anomaly energy above nominal baseline $\mathbf{x}_0$: $\sum_{i=1}^D \phi_i(\mathbf{x}_t) = \mathcal{A}(\mathbf{x}_t) - \mathcal{A}(\mathbf{x}_0)$.
+    \item \textbf{Symmetry:} If two sensors $i, j$ contribute identically to all coalitions $S \subseteq \{1,\dots,D\}\setminus\{i,j\}$, then $\phi_i(\mathbf{x}_t) = \phi_j(\mathbf{x}_t)$.
+    \item \textbf{Dummy (Null Player):} If sensor $i$ does not alter $\mathcal{A}(\mathbf{x}_{t,S\cup\{i\}}) = \mathcal{A}(\mathbf{x}_{t,S})$ for any coalition $S$, then $\phi_i(\mathbf{x}_t) = 0$.
+    \item \textbf{Additivity:} For two combined anomaly functionals $\mathcal{A}_1 + \mathcal{A}_2$, $\phi_i(\mathcal{A}_1 + \mathcal{A}_2) = \phi_i(\mathcal{A}_1) + \phi_i(\mathcal{A}_2)$.
+\end{enumerate}
+
+\begin{definition}[Exact Game-Theoretic Shapley Attribution]
+The unique attribution satisfying Efficiency, Symmetry, Dummy, and Additivity is given by the coalition average:
 \begin{equation}
     \phi_i(\mathbf{x}_t) = \sum_{S \subseteq \{1,\dots,D\}\setminus\{i\}} \frac{|S|!(D-|S|-1)!}{D!} \Big(\mathcal{A}\big(\mathbf{x}_{t,S\cup\{i\}}\big) - \mathcal{A}\big(\mathbf{x}_{t,S}\big)\Big),
     \label{eq:ch2_shapley}
 \end{equation}
-where $\mathbf{x}_{t,S}$ replaces off-coalition channels $j \notin S$ with nominal reference baselines $\bar{x}_j$. Exact evaluation of \eqref{eq:ch2_shapley} requires $2^D$ forward passes—an astronomical $2^{570} \approx 4.9 \times 10^{171}$ evaluations for a 570-sensor municipal water treatment facility.
+where $\mathbf{x}_{t,S}$ replaces off-coalition channels $j \notin S$ with nominal reference baselines $\bar{x}_j$.
+\end{definition}
+
+Exact evaluation of \eqref{eq:ch2_shapley} requires $2^D$ forward passes—an intractable $2^{570} \approx 4.9 \times 10^{171}$ evaluations for a 570-sensor municipal water treatment facility.
+
+\section{Formal Metrics for Coupled Attribution Quality}
+To rigorously quantify attribution leakage and causal explanation fidelity in physically coupled industrial systems, we formalize two domain-specific XAI metrics used throughout this monograph.
+
+\begin{definition}[Cross-Sensor Smearing Ratio (SSR)]
+Given ground-truth compromised root-cause sensor indices $S^* \subset \{1,\dots,D\}$ and non-negative attribution scores $\hat{\boldsymbol{\phi}} \in \mathbb{R}^D_+$, the \emph{Cross-Sensor Smearing Ratio} ($\mathrm{SSR} \in [0, 1]$, lower is better) measures the fraction of total attribution energy erroneously leaked onto healthy unattacked sensors $j \notin S^*$:
+\begin{equation}
+    \mathrm{SSR}(\hat{\boldsymbol{\phi}}, S^*) = \frac{\sum_{j \notin S^*} \max(0, \hat{\phi}_j)}{\sum_{i \in S^*} \max(0, \hat{\phi}_i) + \sum_{j \notin S^*} \max(0, \hat{\phi}_j) + \epsilon}.
+    \label{eq:ssr}
+\end{equation}
+An ideal root-cause localizer concentrating $100\%$ of attribution mass onto $S^*$ achieves $\mathrm{SSR} = 0.0$.
+\end{definition}
+
+\begin{definition}[Counterfactual Cascade-Healing Deletion Faithfulness]
+Let $\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$ denote a fault frame with $|S^*| = k$ compromised root-cause sensors, and let $\hat{S}_k = \mathrm{TopK}(\hat{\boldsymbol{\phi}}_t, k)$ denote the top-$k$ channels selected by an XAI method. Inverting the estimated root perturbation on $\hat{S}_k$ produces the counterfactually healed telemetry vector:
+\begin{equation}
+    \tilde{\mathbf{x}}_t^{\text{heal}} = \mathbf{x}_t - \big(\mathbf{P}_{\hat{S}_k} (\mathbf{I}+\mathbf{C})^{-\top} (\mathbf{x}_t - \mathbf{x}_{\text{clean}})\big)^\top (\mathbf{I}+\mathbf{C})^\top,
+\end{equation}
+where $\mathbf{P}_{\hat{S}_k}$ projects onto coordinates $\hat{S}_k$. The \emph{Deletion Faithfulness} ($\Delta\text{Anomaly}\,\% \in [0, 100\%]$, higher is better) is the relative reduction in autoencoder anomaly energy:
+\begin{equation}
+    \mathrm{Faithfulness}(\hat{\boldsymbol{\phi}}_t) = 100\% \times \max\!\left(0,\ \frac{\mathcal{A}(\mathbf{x}_t) - \mathcal{A}(\tilde{\mathbf{x}}_t^{\text{heal}})}{\mathcal{A}(\mathbf{x}_t) + \epsilon}\right).
+    \label{eq:faithfulness}
+\end{equation}
+\end{definition}
 
 \section{Mathematical Formulations and Complexity of Competing XAI Baselines}
-To benchmark our architecture against established XAI paradigms, we formalize the five competing families evaluated in Stages~3, 5, 6, and~7 (\Cref{tab:ch2_complexity}):
+To benchmark our architecture against established XAI paradigms, we formalize the six competing families evaluated in Stages~3, 5, 6, and~7 (\Cref{tab:ch2_complexity}):
 
 \subsection{Raw Isometric Autoencoder Residual (\texttt{Raw\_AE\_Residual})}
 Standard autoencoder anomaly detectors rank sensors by standardized coordinate reconstruction error:
 \begin{equation}
     \phi_i^{\text{Raw}}(\mathbf{x}_t) = \frac{|x_{t,i} - \hat{x}_{t,i}|}{\sigma_{\text{res},i} + \epsilon}, \qquad \sigma_{\text{res},i} = \sqrt{\frac{1}{N_{\text{tr}}}\sum_{n=1}^{N_{\text{tr}}} \big(|x_{n,i}-\hat{x}_{n,i}| - \bar{r}_i\big)^2}.
 \end{equation}
-While fast ($1.98\,\mu\text{s}$ on 16 channels; $68.4\,\text{ns}$ in C++20 AVX-512 SIMD after forward inference), raw coordinate residuals ignore cross-channel Jacobian coupling and bottleneck smearing.
+While fast ($1.98\,\mu\text{s}$ on 16 channels; $68.4\,\text{ns}$ in C++20 AVX-512 SIMD after forward inference), raw coordinate residuals ignore cross-channel Jacobian coupling and bottleneck smearing ($\mathrm{SSR}=0.7214\text{--}0.8939$).
 
 \subsection{Input $\times$ Gradient Saliency (\texttt{Grad\_x\_Input})}
 Shrikumar et al.\ \cite{shrikumar2017deeplift} weight first-order input sensitivity by input magnitude via a single backward pass:
@@ -45,6 +81,9 @@ Ribeiro et al.\ \cite{ribeiro2016lime} (\texttt{LIME-200}) fit a local ridge reg
     \pi_{\text{SHAP}}(\mathbf{m}^{(c)}) = \frac{D - 1}{\binom{D}{\|\mathbf{m}^{(c)}\|_1}\,\|\mathbf{m}^{(c)}\|_1\,\big(D - \|\mathbf{m}^{(c)}\|_1\big)}, \qquad \hat{\boldsymbol{\phi}}^{\text{KSHAP}} = (\mathbf{M}^\top \mathbf{W} \mathbf{M} + \lambda \mathbf{I})^{-1} \mathbf{M}^\top \mathbf{W} \mathbf{y}.
 \end{equation}
 Solving a $570 \times 570$ weighted least-squares system after $320$ forward passes takes $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) per frame.
+
+\subsection{Temporal Sequence Saliency: \texttt{PatchTST} Attention-Rollout and \texttt{Mamba} Saliency}
+In temporal sequence models (\texttt{PatchTST} \cite{nie2023patchtst} and \texttt{Selective-SSM Mamba} \cite{gu2023mamba}), temporal self-attention matrices mix features across all $W$ timesteps and $D$ channels. When cross-channel physical products (e.g., hydraulic power $P \cdot Q$ or robotic cross-torque $F_x T_y - F_y T_x$) spike during a fault, attention weights concentrate on the high-variance product channels rather than the underlying primary physical sensor, yielding only $9.01\%\text{--}28.43\%$ Top-1 localization on real SKAB and UCI Robot datasets.
 
 \begin{table}[htbp]
 \centering
