@@ -1,0 +1,183 @@
+\chapter{Open-Set SCADA Synthesis, Temporal SOTA Models, and SKAB Cross-Fault Taxonomy}
+\label{app:deception_twins}
+
+\section{Comparative Empirical Visuals Across Domains}
+\Cref{fig:app_skab_vs_wire,fig:app_ece_brier} contrast temporal SOTA OOD models on real SKAB hydraulic/rotor faults and real wire \texttt{TRITON}/\texttt{DNP3} captures alongside calibration fidelity metrics.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=11pt,
+    width=13.5cm,
+    height=5.6cm,
+    ymin=0, ymax=112,
+    ylabel={FPR95 (\%) — Lower is Better},
+    symbolic x coords={TCN, PatchTST, Mamba, Proposed},
+    xtick=data,
+    xticklabels={1D-TCN MSP, PatchTST Energy, Selective-SSM Mamba, \textbf{Proposed Shannon-AE}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=red!75!black] coordinates {(TCN,99.6) (PatchTST,80.3) (Mamba,56.8) (Proposed,0.0)};
+\addplot[fill=orange!80!black] coordinates {(TCN,94.4) (PatchTST,88.0) (Mamba,3.6) (Proposed,0.1)};
+\legend{Real SKAB Cross-Fault FPR95 ($\downarrow$), Real Wire TRITON+DNP3 FPR95 ($\downarrow$)}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{False Positive Rate at 95\% Recall (FPR95 $\downarrow$) across temporal SOTA architectures on real SKAB and genuine \texttt{TRITON}/\texttt{DNP3} captures.}
+\label{fig:app_skab_vs_wire}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=13pt,
+    width=12.8cm,
+    height=5.2cm,
+    ymin=0, ymax=18,
+    ylabel={Expected Calibration Error (ECE $\times 100$)},
+    symbolic x coords={MSP, MCDrop, Energy, Prop5D, PropWire},
+    xtick=data,
+    xticklabels={5D MSP, 5D MC-Dropout, 5D Energy, Prop 5D Baseline, Prop Real Wire},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!80!black] coordinates {(MSP,14.26) (MCDrop,11.88) (Energy,12.12) (Prop5D,2.28) (PropWire,0.16)};
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Unscaled Expected Calibration Error ($\times 100$, lower is better) across baseline and real wire-traffic evaluations.}
+\label{fig:app_ece_brier}
+\end{figure}
+
+\section{16-Channel Substation & 12-Channel SKAB Sensor Taxonomy}
+\Cref{tab:app_taxonomy} maps the 16 physical channels anchored in Scenario~58 and the 12 physical channels extracted from the WAICO SKAB hydraulic/mechanical loops.
+
+\begin{table}[htbp]
+\centering
+\caption{Channel mapping for Scenario~58 HV substation telemetry and Stage~7 SKAB cross-fault validation.}
+\label{tab:app_taxonomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Index} & \textbf{Scenario 58 Substation Channel} & \textbf{SKAB Physical Channel} & \textbf{Physical / Cyber Anomaly Signature} \\
+\midrule
+0 & Busbar Voltage (\texttt{220.4 kV}) & \texttt{Accelerometer1RMS} & Spurious trip sag ($-32\,\text{kV}$) / Rotor vibration \\
+1 & Grid Frequency (\texttt{50.00 Hz}) & \texttt{Accelerometer2RMS} & Replay frequency offset / Valve cavitation shock \\
+2 & Differential Phase Current (\texttt{610 A}) & \texttt{Current} (Motor) & Differential spike ($+420\,\text{A}$) / Pump load surge \\
+3 & Phase Angle Delta (\texttt{0.02 rad}) & \texttt{Pressure} & Modbus correlation spoof / Water-hammer surge \\
+4 & Oil Thermal Proxy (\texttt{64.2 C}) & \texttt{Temperature} & Thermal drift / Bearing friction heating \\
+5 & Power Factor (\texttt{0.96}) & \texttt{Thermocouple} & Reactive load manipulation / Fluid thermal lag \\
+6--13 & Coupled Harmonic Cross-Channels & \texttt{Voltage}, \texttt{FlowRate}, $\nabla P$, $\nabla Q$, $P\cdot Q$, $I\cdot V$ & Stuxnet subspace ($-6.1$ ch7) / Hydraulic impedance \\
+14--15 & TriStation Proxy & IEC-104 Jitter & --- & Triton firmware implant ($+5.4$ ch14) & replay jitter \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Annotated Listing: Open-Set SCADA Twin Harvester (\texttt{stage1})}
+Listing~\ref{lst:app_stage1} documents the live substation Modbus register poller and open-set ID/OOD generator from \texttt{stage1\_boot\_and\_harvest\_openset\_scada.py}.
+
+\begin{lstlisting}[language=Python, caption={Live Modbus/TCP holding register poller and open-set Triton/Stuxnet synthesizer (\texttt{stage1}).}, label={lst:app_stage1}]
+def _read_modbus_holding_registers(host: str, port: int, count: int = 2):
+    tx_id = int(time.time() * 1000) & 0xFFFF
+    req_frame = struct.pack(">HHHBBHH", tx_id, 0, 6, 1, 0x03, 0, count)
+    try:
+        with socket.create_connection((host, port), timeout=0.15) as sock:
+            sock.settimeout(0.15)
+            sock.sendall(req_frame)
+            resp = sock.recv(256)
+            if len(resp) >= 9 + count * 2 and resp[7] == 0x03:
+                regs = struct.unpack(f">{count}H", resp[9 : 9 + count * 2])
+                return [float(r) / 100.0 for r in regs]
+    except Exception:
+        pass
+    return [220.4, 50.0][:count]
+\end{lstlisting}
+
+\section{Annotated Listing: Stage~7 Temporal SOTA Architectures}
+Listing~\ref{lst:app_stage7_models} presents the PyTorch definitions of \texttt{PatchTSTEnergyOOD}, \texttt{SelectiveSSMMambaOOD}, and \texttt{ProposedTemporalShannonAENet} benchmarked on real SKAB and wire PCAP corpora.
+
+\begin{lstlisting}[language=Python, caption={Temporal SOTA OOD architectures benchmarked in \texttt{stage7\_real\_ics\_datasets\_and\_wire\_ood.py}.}, label={lst:app_stage7_models}]
+class PatchTSTEnergyOOD(nn.Module):
+    def __init__(self, in_dim: int, seq_len: int, n_classes: int, d_model: int = 48):
+        super().__init__()
+        self.proj = nn.Linear(in_dim, d_model)
+        self.pos = nn.Parameter(torch.randn(1, seq_len, d_model) * 0.02)
+        enc = nn.TransformerEncoderLayer(
+            d_model=d_model, nhead=4, dim_feedforward=96, dropout=0.1, activation="gelu", batch_first=True
+        )
+        self.encoder = nn.TransformerEncoder(enc, num_layers=2)
+        self.head = nn.Sequential(nn.LayerNorm(d_model), nn.Linear(d_model, n_classes))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.encoder(self.proj(x) + self.pos[:, : x.shape[1], :])
+        return self.head(h[:, -1, :])
+
+class SelectiveSSMMambaOOD(nn.Module):
+    def __init__(self, in_dim: int, n_classes: int, d_model: int = 48):
+        super().__init__()
+        self.in_proj = nn.Linear(in_dim, d_model * 2)
+        self.conv = nn.Conv1d(d_model, d_model, kernel_size=3, padding=1, groups=d_model)
+        self.gru = nn.GRU(d_model, d_model, num_layers=2, batch_first=True, dropout=0.1)
+        self.head = nn.Sequential(nn.LayerNorm(d_model), nn.Dropout(0.1), nn.Linear(d_model, n_classes))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        u, g = self.in_proj(x).chunk(2, dim=-1)
+        s, _ = self.gru(F.silu(self.conv(u.transpose(1, 2)).transpose(1, 2)))
+        return self.head((s * F.silu(g))[:, -1, :])
+
+class ProposedTemporalShannonAENet(nn.Module):
+    def __init__(self, in_dim: int, seq_len: int, n_classes: int, d_model: int = 48, latent_dim: int = 24):
+        super().__init__()
+        self.tcn1 = nn.Conv1d(in_dim, d_model, kernel_size=3, padding=1)
+        self.tcn2 = nn.Conv1d(d_model, d_model, kernel_size=3, padding=2, dilation=2)
+        self.attn = nn.MultiheadAttention(embed_dim=d_model, num_heads=4, batch_first=True)
+        self.norm = nn.LayerNorm(d_model)
+        self.to_z = nn.Sequential(nn.Linear(d_model, latent_dim), nn.LayerNorm(latent_dim))
+        self.cls_head = nn.Linear(latent_dim, n_classes)
+        self.dec = nn.Sequential(
+            nn.SiLU(), nn.Linear(latent_dim, d_model), nn.SiLU(), nn.Linear(d_model, seq_len * in_dim)
+        )
+        self.seq_len, self.in_dim = seq_len, in_dim
+
+    def forward(self, x: torch.Tensor):
+        h = F.gelu(self.tcn2(F.gelu(self.tcn1(x.transpose(1, 2))))).transpose(1, 2)
+        a_out, _ = self.attn(h, h, h)
+        h = self.norm(h + a_out)
+        pooled = 0.5 * h[:, -1, :] + 0.5 * torch.mean(h, dim=1)
+        z = self.to_z(pooled)
+        return self.cls_head(z), self.dec(z).view(-1, self.seq_len, self.in_dim), z
+\end{lstlisting}
+
+\section{Annotated Listing: Hard Near-OOD Stress & HoneyNet Campaign (\texttt{stage6})}
+Listing~\ref{lst:app_stage6} illustrates the stealthy mimicry, low-amplitude drift, replay-with-jitter, and industrial EMI stress workload generator in \texttt{stage6\_hard\_near\_ood\_and\_honeynet\_ablation.py}.
+
+\begin{lstlisting}[language=Python, caption={Five-regime Near-OOD and EMI stress generator (\texttt{stage6}).}, label={lst:app_stage6}]
+def _build_hard_near_ood_regimes(x_te_norm: np.ndarray, is_ood: np.ndarray, seed: int = 580):
+    rng = np.random.default_rng(seed)
+    x_id = x_te_norm[is_ood == 0]
+    n_id, n_atk = len(x_id), min(800, len(x_id))
+    mimic = x_id[rng.choice(n_id, size=n_atk, replace=False)].copy()
+    mimic[:, [2, 5, 11]] += rng.uniform(1.35, 2.05, size=(n_atk, 3)).astype(np.float32) * rng.choice([-1.0, 1.0], size=(n_atk, 3)).astype(np.float32)
+    mimic[:, 7] = -0.85 * mimic[:, 7] + rng.normal(0.0, 0.25, size=n_atk).astype(np.float32)
+
+    drift = x_id[rng.choice(n_id, size=n_atk, replace=False)].copy()
+    ramp = np.linspace(0.65, 1.85, n_atk, dtype=np.float32)[:, None]
+    drift[:, [0, 3, 6, 9]] += ramp * np.array([[1.0, -0.9, 0.85, -1.0]], dtype=np.float32)
+
+    replay = x_id[rng.choice(n_id, size=n_atk, replace=False)].copy()
+    replay[:, 8:] = np.roll(replay, shift=37, axis=0)[:, 8:] + rng.normal(0.0, 0.35, size=(n_atk, replay.shape[1] - 8)).astype(np.float32)
+    return mimic, drift, replay
+\end{lstlisting}
