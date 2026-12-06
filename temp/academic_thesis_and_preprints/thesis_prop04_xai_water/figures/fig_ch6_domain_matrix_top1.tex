@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=6.5pt,
+    width=15.5cm,
+    height=6.5cm,
+    ymin=0, ymax=115,
+    ylabel={Top-1 Root-Cause Localization (\%) — Higher is Better},
+    symbolic x coords={Water16, Plant570, Drift14, EMI10, SKAB, UCIRobot, WireTriton},
+    xtick=data,
+    xticklabels={16-Ch Water, 570-Ch Plant, $1.4\sigma$ Drift, 10dB EMI, Real SKAB, UCI 6-Axis Robot, Wire TRITON},
+    legend style={at={(0.5,1.13)}, anchor=south, legend columns=4, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!65] coordinates {(Water16,43.0) (Plant570,46.7) (Drift14,8.7) (EMI10,39.0) (SKAB,40.2) (UCIRobot,1.0) (WireTriton,88.0)};
+\addplot[fill=orange!75] coordinates {(Water16,37.7) (Plant570,30.8) (Drift14,9.7) (EMI10,39.3) (SKAB,21.0) (UCIRobot,9.0) (WireTriton,83.5)};
+\addplot[fill=blue!55] coordinates {(Water16,43.0) (Plant570,30.0) (Drift14,7.0) (EMI10,41.0) (SKAB,28.4) (UCIRobot,11.4) (WireTriton,70.1)};
+\addplot[fill=teal!85!black] coordinates {(Water16,96.3) (Plant570,85.0) (Drift14,91.0) (EMI10,85.7) (SKAB,100.0) (UCIRobot,88.4) (WireTriton,100.0)};
+\legend{Raw AE Residual, IG-40 / PatchTST, KernelSHAP / Mamba, \textbf{Proposed Neural Shapley XAI}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Seven-benchmark Top-1 localization superiority matrix comparing Proposed Amortized Neural Shapley XAI against Raw AE Residuals, IG-40/PatchTST, and KernelSHAP/Mamba.}
+\label{fig:ch6_domain_matrix_top1}
+\end{figure}
