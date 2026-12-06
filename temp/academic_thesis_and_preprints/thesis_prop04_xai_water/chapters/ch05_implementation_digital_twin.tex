@@ -54,18 +54,42 @@ During Stage~1 (\texttt{stage1\_boot\_and\_harvest\_xai\_faults.py}), the harnes
 }
 \end{table}
 
-\section{Physical Cross-Sensor Coupling Equations in Scenario 57}
-In Scenario~57, channels $v_0, \dots, v_6$ represent primary physical sensors and actuators (NaOH Basin pH, Caustic Dosing Pump, Residual $\text{Cl}_2$, Membrane Pressure, Intake Flow, Thermal Drift, and Shaft Vibration), whereas channels $v_7, \dots, v_{15}$ obey coupled physical conservation laws:
-\begin{align}
-    v_7 &= 0.45 v_0 + 0.10 v_2 + 0.05 v_3 \quad (\text{Coupled Conductivity}), \\
-    v_8 &= 0.35 v_1 - 0.12 v_0 \quad (\text{Dosing Valve Torque}), \\
-    v_9 &= 0.60 v_3 + 0.008 v_4 \quad (\text{Differential Filter Head}), \\
-    v_{10} &= 0.50 v_2 + 0.25 v_0 \quad (\text{ORP Redox Potential}).
-\end{align}
-In Stage~5 and Stage~6, \texttt{build\_water\_coupling\_matrix(d)} encodes these exact cross-channel physical couplings into $\mathbf{C} \in \mathbb{R}^{D \times D}$ for both $D=16$ and $D=570$ ($35$ coupled 16-sensor sub-basins plus $10$ plant-wide headers), propagating root-cause perturbations via $\mathbf{x}_{\text{obs}} = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$.
+\section{16-Channel Water-Dosing Physical Coupling Specification}
+\Cref{tab:ch5_16ch_water_spec} documents all 16 physical channels of the drinking-water dosing sub-basin (`_synthesize_water_base`), distinguishing the seven primary actuators/sensors ($v_0..v_6$) from the nine downstream physically coupled sensors ($v_7..v_{15}$). In our 570-sensor full plant model ($D=570$), 35 coupled 16-sensor sub-basins ($560$ channels) are interconnected via 10 plant-wide header and effluent channels.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 16-channel drinking-water dosing sub-basin specification, physical units, nominal anchors, and cross-channel coupling equations.}
+\label{tab:ch5_16ch_water_spec}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\textbf{Ch.} & \textbf{Physical Sensor / Actuator} & \textbf{Role} & \textbf{Nominal Anchor / Wave} & \textbf{Physical Coupling Law} \\
+\midrule
+$v_0$ & NaOH Basin pH Sensor & Primary & $7.32 + 0.22\sin(\omega t)$ & Independent primary pH state ($h = 8.50 - v_0 \ge 0$) \\
+$v_1$ & Caustic Dosing Pump Flow & Primary & $42.0 + 3.2\cos(\omega t)\,\text{mL/s}$ & Independent primary dosing actuator \\
+$v_2$ & Residual Chlorine ($\text{Cl}_2$) & Primary & $1.80 + 0.14\sin(0.5\omega t)\,\text{ppm}$ & Independent primary disinfection state \\
+$v_3$ & Membrane Filtration Pressure & Primary & $4.50 + 0.35\cos(0.5\omega t)\,\text{bar}$ & Independent primary hydraulic pressure \\
+$v_4$ & Intake Raw Water Flow & Primary & $420.0 + 18.0\sin(0.25\omega t)\,\text{LPM}$ & Independent primary intake flow \\
+$v_5$ & Thermal Drift Proxy & Primary & $(T_{\text{anchor}}-74.5)\cdot 0.1 + 0.2\sin(\omega t)$ & Independent thermal state \\
+$v_6$ & Pump Shaft Vibration & Primary & $(v_{\text{anchor}}-1.24) + 0.18\cos(\omega t)$ & Independent mechanical vibration \\
+\midrule
+$v_7$ & Basin Electrical Conductivity & Coupled & $\mu\text{S/cm}$ proxy & $0.45 v_0 + 0.10 v_2 + 0.05 v_3$ ($C_{0,7}=1.35, C_{2,7}=0.95$) \\
+$v_8$ & Dosing Valve Actuator Torque & Coupled & $\text{N}\cdot\text{m}$ proxy & $0.35 v_1 - 0.12 v_0$ ($C_{1,8}=1.40, C_{0,8}=-1.10$) \\
+$v_9$ & Differential Filter Head & Coupled & $\Delta\text{bar}$ proxy & $0.60 v_3 + 0.008 v_4$ ($C_{3,9}=1.45, C_{4,9}=1.25$) \\
+$v_{10}$ & ORP Redox Potential & Coupled & $\text{mV}$ proxy & $0.50 v_2 + 0.25 v_0$ ($C_{2,10}=1.38, C_{0,10}=0.90$) \\
+$v_{11}$ & Effluent Turbidity (NTU) & Coupled & NTU proxy & $0.003 v_4 + 0.20 v_3$ ($C_{4,11}=1.32, C_{3,11}=0.85$) \\
+$v_{12}$ & Bearing Acoustic RMS & Coupled & dB proxy & $0.40 v_5 + 0.40 v_6$ ($C_{5,12}=1.30, C_{6,12}=1.35$) \\
+$v_{13}$ & Clearwell Tank Level Head & Coupled & meters proxy & $0.055 v_1 + 0.30 v_2$ ($C_{1,13}=1.28, C_{2,13}=0.88$) \\
+$v_{14}$ & Effluent Quality Index & Coupled & composite index & $0.25 v_7 + 0.25 v_{10}$ ($C_{0,14}=1.15, C_{5,14}=1.10$) \\
+$v_{15}$ & PLC Scan-Cycle Jitter & Coupled & ms jitter proxy & $0.65\sin(\omega t) + 0.15 v_6$ ($C_{6,15}=1.25$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 \section{Nine-Stage Automated Software Pipeline (\texttt{run\_enhanced\_prop04.sh})}
-All nine stages execute deterministically under \texttt{/opt/sentinel-stack/venv/bin/python3} (\Cref{tab:ch5_stages}).
+All nine stages execute deterministically under \texttt{/opt/sentinel-stack/venv/bin/python3} (\Cref{tab:ch5_stages}). In Stage~7, our dual-format pure-Python wire dissector (\texttt{\_parse\_dual\_pcap}) natively parses both Next-Generation \texttt{pcapng} (\texttt{0x0A0D0D0A}, extracting all $896$ Enhanced Packet Blocks from \texttt{triton\_malware\_exec.pcap}) and classic \texttt{libpcap} (\texttt{0xA1B2C3D4}) captures into 12-channel sliding windows ($W=16$).
 
 \begin{table}[htbp]
 \centering
