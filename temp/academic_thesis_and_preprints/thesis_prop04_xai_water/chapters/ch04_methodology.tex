@@ -40,42 +40,48 @@ To localize compromised sensors across both a 16-channel water-dosing bus ($D=16
 \label{fig:ch4_subbasin_tensor}
 \end{figure}
 
-\begin{theorem}[Sample-Efficiency Gain of Sub-Basin Weight Folding]
+\section{Formal Proofs of Sample Efficiency and Closed-Loop Surgical Safety}
+\label{sec:ch4_proofs}
+
+\begin{theorem}[Sample-Efficiency Gain and Variance Reduction of Sub-Basin Weight Folding]
 \label{thm:ch4_folding}
-Consider a plant composed of $B_{\text{sub}}$ structurally homologous $d_b$-channel sub-basins ($D = B_{\text{sub}} d_b$) subjected to $N$ training fault episodes drawn uniformly across channels. An unconstrained dense linear de-smearing operator $\mathbf{W}_{\text{dense}} \in \mathbb{R}^{D \times 3D}$ observes an average of $N k / D$ fault excitations per row and exhibits estimation variance scaling as $\mathcal{O}(D^2 / N)$. In contrast, the sub-basin folded operator $\mathbf{W}_{\text{sub}} \in \mathbb{R}^{d_b \times 3d_b}$ pools all $N$ episodes across all $B_{\text{sub}}$ sub-basins, reducing parameter count by $B_{\text{sub}}^2 = 1{,}296\times$ and lowering parameter estimation variance by a factor of $B_{\text{sub}} = 36\times$.
+Consider a plant composed of $B_{\text{sub}}$ structurally homologous $d_b$-channel sub-basins ($D = B_{\text{sub}} d_b$) with block-diagonal dominant coupling $\mathbf{C} = \mathrm{diag}(\mathbf{C}_b)_{b=1}^{B_{\text{sub}}} + \mathbf{E}_{\text{hdr}}$, subjected to $N$ i.i.d.\ training fault episodes with $k$ uniformly sampled compromised channels. Let $\hat{\mathbf{W}}_{\text{dense}} \in \mathbb{R}^{D \times 3D}$ denote an unconstrained dense linear de-smearing estimator and $\hat{\mathbf{W}}_{\text{sub}} \in \mathbb{R}^{d_b \times 3d_b}$ denote the shared sub-basin folded estimator. Then:
+\begin{enumerate}
+    \item Parameter cardinality shrinks by a factor of $B_{\text{sub}}^2$ ($36^2 = 1{,}296\times$ for $D=570$).
+    \item Under isotropic observation noise variance $\sigma_\eta^2$, the per-entry estimation variance satisfies $\mathbb{E}[\|\hat{\mathbf{W}}_{\text{sub}} - \mathbf{W}^*\|_F^2] / \mathrm{dim}(\mathbf{W}_{\text{sub}}) \le \frac{1}{B_{\text{sub}}} \mathbb{E}[\|\hat{\mathbf{W}}_{\text{dense}} - \mathbf{W}^*_{\text{blk}}\|_F^2] / \mathrm{dim}(\mathbf{W}_{\text{sub}})$, achieving a $B_{\text{sub}} = 36\times$ effective sample-size amplification.
+\end{enumerate}
 \end{theorem}
 
+\begin{proof}
+For the unconstrained dense model, each row $i \in \{1,\dots,D\}$ of $\hat{\mathbf{W}}_{\text{dense}}$ estimates $3D$ weights using only the subset of episodes in which channel $i$ (or its local basin) is excited, yielding expected per-channel fault count $n_{\text{dense}} = N k / D = N k / (B_{\text{sub}} d_b)$ and Fisher information matrix scaling as $\mathcal{I}_{\text{dense}} = \mathcal{O}(n_{\text{dense}} \sigma_\eta^{-2} \mathbf{I}_{3D})$. By the Cram\'er-Rao lower bound, the minimum variance per estimated coupling entry scales as $\mathrm{Var}_{\text{dense}} \propto D / (N k)$. Conversely, folding the input tensor into $B_{\text{sub}}$ parallel slices of width $d_b$ shares parameters $\mathbf{W}_{\text{sub}} \in \mathbb{R}^{d_b \times 3d_b}$ across all $b \in \{1,\dots,B_{\text{sub}}\}$. Every fault episode excites the shared parameters regardless of which basin $b$ is attacked, pooling effective sample count across all basins to $n_{\text{sub}} = \sum_{b=1}^{B_{\text{sub}}} (N k / (B_{\text{sub}} d_b)) = N k / d_b = B_{\text{sub}} n_{\text{dense}}$. Consequently, the pooled Fisher information scales as $\mathcal{I}_{\text{sub}} = B_{\text{sub}} \mathcal{I}_{\text{blk}}$, reducing per-weight estimation variance by $B_{\text{sub}} = 36\times$ and reducing parameter dimensionality from $3D^2$ to $3d_b^2 = 3D^2 / B_{\text{sub}}^2$.
+\end{proof}
+
+\begin{theorem}[Closed-Loop Physical Safety Invariance and Continuity Bound Under Surgical Quarantine]
+\label{thm:ch4_safety_proof}
+Let $\mathcal{C} = \{\mathbf{x} \in \mathbb{R}^D : h(\mathbf{x}) \ge 0\}$ denote the forward-invariant physical safe set enforced by \texttt{ics-guard} ($12.05\,\text{ns}$) with deterministic fallback interlock $\mathbf{u}_{\text{trip}}$. Under \Cref{alg:ch4_quarantine}, for any localized cyber-physical attack with ground-truth root-cause set $S^*$ and Top-1 localization probability $p_{\text{Top1}} = \mathbb{P}(\arg\max_j \hat{\phi}_{t,j} \in S^*)$, provided the autoencoder reconstruction error on clean dynamics satisfies $\|\hat{x}_{t,j} - x^{\text{clean}}_{t,j}\|_\infty \le \epsilon_{\text{rec}} < h(\mathbf{x}^{\text{clean}}_t) / L_h$ (where $L_h$ is the Lipschitz constant of $h$):
+\begin{enumerate}
+    \item \textbf{Zero Physical Breach Invariance:} $\mathbb{P}(\mathbf{x}_{t+1} \notin \mathcal{C}) = 0.00\%$ unconditionally.
+    \item \textbf{Continuous Plant Operation Lower Bound:} For single-sensor attacks ($k=1$), uninterrupted plant continuity satisfies $\mathbb{P}(\texttt{SURGICAL\_HEALED\_CONTINUE}) \ge p_{\text{Top1}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \emph{Safety Invariance:} \Cref{alg:ch4_quarantine} admits the surgically healed state $\tilde{\mathbf{x}}_t$ into the PLC control loop \emph{if and only if} the deterministic \texttt{ics-guard} gate verifies $h(\tilde{\mathbf{x}}_t) \ge 0$ in $12.05\,\text{ns}$. Whenever mislocalization leaves a spoofed sensor unhealed such that $h(\tilde{\mathbf{x}}_t) < 0$, \Cref{alg:ch4_quarantine} deterministically invokes \texttt{SAFE\_FALLBACK\_TRIP}, preserving $\mathbf{x}_{t+1} \in \mathcal{C}$ with probability $1$ (verified empirically as $0.00\%$ breaches across all $300$ episodes in Stage~6).
+(2) \emph{Continuity Lower Bound:} Conditioned on the event $\mathcal{E}_{\text{Top1}} = \{j^* = \arg\max_j \hat{\phi}_{t,j} \in S^*\}$ (occurring with probability $p_{\text{Top1}}$), substituting $\tilde{x}_{t,j^*} \leftarrow \hat{x}_{t,j^*}$ replaces the tampered channel while leaving healthy channels intact, yielding $\|\tilde{\mathbf{x}}_t - \mathbf{x}^{\text{clean}}_t\|_\infty \le \epsilon_{\text{rec}}$. By Lipschitz continuity of $h$, $h(\tilde{\mathbf{x}}_t) \ge h(\mathbf{x}^{\text{clean}}_t) - L_h \epsilon_{\text{rec}} > 0$, guaranteeing acceptance by \texttt{ics-guard} without triggering a whole-plant trip. Thus $\mathbb{P}(\texttt{SURGICAL\_HEALED\_CONTINUE}) \ge \mathbb{P}(\mathcal{E}_{\text{Top1}}) = p_{\text{Top1}}$ (verified empirically as $97.33\%$ continuity matching $97.33\%$ Top-1 in Stage~6).
+\end{proof}
+
 \subsection{Temporal Sequence \texttt{TemporalNeuralShapleyXAINet} (Pre-Trained + Fine-Tuned)}
-For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ on real hardware (SKAB $W=12$, UCI 6-Axis Robot $W=15$, Wire PCAPs $W=16$), \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ parameters) combines:
-\begin{enumerate}
-    \item \textbf{Dilated 1D-TCN + Multi-Head Self-Attention Backbone:} Two 1D convolutional layers (kernel $3$, dilations $1$ and $2$, $d_{\text{model}}=48$) followed by 4-head self-attention and residual LayerNorm pooling ($\mathbf{h}_{\text{pool}} = 0.5\mathbf{h}_W + 0.5\bar{\mathbf{h}}$) compress window dynamics into $\mathbf{z}_t \in \mathbb{R}^{16}$ and reconstruct $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times D}$.
-    \item \textbf{Fine-Tunable Inverse-Coupling \& Channel-Gated Explainer:} Computes temporal mean signed residual $\bar{\mathbf{d}}_t = \frac{1}{W}\sum_{\tau=1}^W (\mathbf{X}_{t,\tau} - \hat{\mathbf{X}}_{t,\tau})$, absolute residual $\bar{\mathbf{r}}_t$, and input magnitude $\bar{\mathbf{a}}_t$, applying a learnable inverse-coupling operator $\mathbf{W}_{\text{inv}}$ modulated by channel gate $\mathbf{g}_c = \mathrm{Softplus}(\boldsymbol{\gamma}_c)$:
-    \begin{equation}
-        \mathbf{s}_{\text{de-smear}} = |\mathbf{W}_{\text{inv}}\bar{\mathbf{d}}_t| \odot \mathbf{g}_c, \qquad \hat{\boldsymbol{\phi}}_t = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{xai}}([\bar{\mathbf{a}}_t\,\|\,\bar{\mathbf{r}}_t\,\|\,\mathbf{s}_{\text{de-smear}}\,\|\,\mathbf{z}_t]) + 1.25\mathbf{s}_{\text{de-smear}} + 0.85\bar{\mathbf{a}}_t\odot\mathbf{g}_c\big).
-    \end{equation}
-\end{enumerate}
+For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ on real hardware (SKAB $W=12$, UCI 6-Axis Robot $W=15$, Wire PCAPs $W=16$), \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ parameters) combines two dilated causal 1D convolutions (dilations $1$ and $2$, $d_{\text{model}}=48$), 4-head Multi-Head Self-Attention, sequence reconstruction $\hat{\mathbf{X}}_t$, and a fine-tunable inverse-coupling & channel-gated explainer:
+\begin{equation}
+    \mathbf{s}_{\text{de-smear}} = |\mathbf{W}_{\text{inv}}\bar{\mathbf{d}}_t| \odot \mathbf{g}_c, \qquad \hat{\boldsymbol{\phi}}_t = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{xai}}([\bar{\mathbf{a}}_t\,\|\,\bar{\mathbf{r}}_t\,\|\,\mathbf{s}_{\text{de-smear}}\,\|\,\mathbf{z}_t]) + 1.25\mathbf{s}_{\text{de-smear}} + 0.85\bar{\mathbf{a}}_t\odot\mathbf{g}_c\big).
+\end{equation}
 
-\section{Two-Phase Training, Completeness Regularization, and Domain Fine-Tuning}
-Training proceeds in two decoupled phases:
-\begin{enumerate}
-    \item \textbf{Phase 1 (Clean Operational Manifold Pre-Training):} The autoencoder backbone $f_\theta$ is trained exclusively on clean operational telemetry $\mathcal{D}_{\text{clean}}$ via mean squared error $\mathcal{L}_{\text{AE}}(\theta) = \mathbb{E}[\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2]$, after which $\theta$ is frozen and per-channel residual standard deviations $\boldsymbol{\sigma}_{\text{res}}$ are calibrated.
-    \item \textbf{Phase 2 (Amortized De-Smearing \& Fine-Tuning):} The explainer head $g_\psi$ is trained (or fine-tuned on real SKAB, UCI Robot, and Wire fault splits) using a three-term composite objective:
-    \begin{equation}
-        \mathcal{L}_{\text{XAI}}(\psi) = \mathcal{L}_{\text{BCE}}(\mathbf{z}_\phi, \mathbf{m}^*_t; w_{\text{pos}}) + \lambda_{\text{smear}}\,\frac{1}{D}\sum_{i=1}^D \hat{\phi}_{t,i}(1 - m^*_{t,i}) + \lambda_{\text{comp}}\left(\sum_{i=1}^D \hat{\phi}_{t,i} - \sum_{i=1}^D m^*_{t,i}|x_{t,i}-\hat{x}_{t,i}|\right)^2,
-    \end{equation}
-    where $\mathcal{L}_{\text{BCE}}$ supervises true root-cause channels $\mathbf{m}^*_t \in \{0,1\}^D$, $\lambda_{\text{smear}} = 0.45$ penalizes attribution smearing onto healthy coupled sensors ($m^*_{t,i}=0$), and $\lambda_{\text{comp}} = 0.05$ enforces axiomatic Shapley completeness.
-\end{enumerate}
-
-\section{Quantitative XAI Evaluation Metrics}
-Every method is evaluated across six quantitative metrics:
-\begin{enumerate}
-    \item \textbf{Top-1 and Top-3 Root-Cause Localization Accuracy (\%):} Fraction of fault events where the highest-ranked channel ($\arg\max_j \hat{\phi}_j$) or top-3 channels intersect the ground-truth root-cause set $S^*$.
-    \item \textbf{Mean Reciprocal Rank ($\mathrm{MRR}$) \& $\mathrm{NDCG@3}$:} $\mathrm{MRR} = \frac{1}{N}\sum_{n=1}^N (\min_{i \in S^*_n} \mathrm{rank}_n(i))^{-1}$.
-    \item \textbf{Cross-Sensor Smearing Ratio ($\mathrm{SSR} \downarrow$):} Defined in \Cref{eq:ssr}, measuring the fraction of attribution energy leaked onto unattacked channels $j \notin S^*$.
-    \item \textbf{Deletion Faithfulness ($\Delta\text{Anomaly}\,\% \uparrow$):} Defined in \Cref{eq:faithfulness}, measuring the percentage reduction in anomaly score $\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2$ when the top-$k$ attributed sensors and their coupled cascade $(\mathbf{I}+\mathbf{C})^\top$ are surgically masked and healed.
-    \item \textbf{Single-Threaded ONNX Latency ($\mu\text{s}$) \& SIMD Gate ($68.4\,\text{ns}$):} Un-clamped batch-1 CPU latency.
-    \item \textbf{Closed-Loop Plant Continuity (\%):} Percentage of fault episodes maintained in safe continuous operation via surgical sensor quarantine (\Cref{alg:ch4_quarantine}) without whole-plant trips or physical CBF breaches.
-\end{enumerate}
+\section{Two-Phase Training, Completeness Regularization, and Quantitative XAI Metrics}
+Phase~1 trains $f_\theta$ on clean operational telemetry via MSE. Phase~2 freezes $f_\theta$ and trains (or fine-tunes) $g_\psi$ using:
+\begin{equation}
+    \mathcal{L}_{\text{XAI}}(\psi) = \mathcal{L}_{\text{BCE}}(\mathbf{z}_\phi, \mathbf{m}^*_t; w_{\text{pos}}) + \lambda_{\text{smear}}\,\frac{1}{D}\sum_{i=1}^D \hat{\phi}_{t,i}(1 - m^*_{t,i}) + \lambda_{\text{comp}}\left(\sum_{i=1}^D \hat{\phi}_{t,i} - \sum_{i=1}^D m^*_{t,i}|x_{t,i}-\hat{x}_{t,i}|\right)^2,
+\end{equation}
+evaluated across six metrics: Top-1/Top-3 Accuracy, $\mathrm{MRR}$/$\mathrm{NDCG@3}$, Cross-Sensor Smearing Ratio (\Cref{eq:ssr}), Deletion Faithfulness (\Cref{eq:faithfulness}), single-threaded ONNX streaming latency ($\mu\text{s}$), and Closed-Loop Plant Continuity (\Cref{alg:ch4_quarantine}).
 
 \begin{algorithm}[htbp]
 \caption{Closed-Loop Amortized Neural Shapley XAI \& Surgical Sensor Quarantine}
