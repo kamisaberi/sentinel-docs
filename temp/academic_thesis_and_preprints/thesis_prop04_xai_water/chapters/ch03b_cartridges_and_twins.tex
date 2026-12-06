@@ -1,0 +1,85 @@
+\chapter{Deterministic Domain Safety Cartridges and Cyber-Range Orchestration}
+\label{ch:cartridges}
+
+\section{Design Principles of Tier 3 Zero-Allocation Cartridges}
+To guarantee deterministic worst-case execution time (WCET) across mission-critical OT environments, all five Tier~3 safety cartridges are implemented in freestanding C++20 without exceptions, RTTI, or dynamic heap allocation on the control path. Each cartridge accepts a fixed-size telemetry struct and evaluates analytical Control Barrier Function (CBF) margins $h(\mathbf{x}_t) \ge 0$ in $11.90\text{--}26.73\,\text{ns}$. In Proposition~04, coupling Tier~1/2 Amortized Neural Shapley root-cause localization with Tier~3 cartridge state substitution transforms reactive binary shutoffs into surgical single-sensor self-healing.
+
+\section{\texttt{ics-guard}: Municipal Water Dosing, SCADA, and Surgical Quarantine}
+Within Proposition~04, \texttt{ics-guard} ($12.05\,\text{ns}$ verified mean CBF evaluation) protects the 16-channel live drinking-water dosing loop and scales to the 570-sensor municipal plant:
+\begin{itemize}
+    \item \textbf{Chemical-Dosing Safety Invariants:} Enforces NaOH basin pH boundaries ($6.5 \le \text{pH} \le 8.5 \implies h_{\text{pH}}(\mathbf{x}_t) = 8.50 - x_{t,0} \ge 0$), residual chlorine concentration envelopes ($\text{Cl}_2 \in [0.5, 4.0]\,\text{ppm}$), membrane filtration pressure limits ($\le 6.5\,\text{bar}$), and pump shaft vibration limits.
+    \item \textbf{Surgical Sensor State Substitution:} When \texttt{libxinfer.so}'s $68.4\,\text{ns}$ SIMD top-$k$ gate flags compromised channels $S_{\text{quar}} = \mathrm{TopK}(\hat{\boldsymbol{\phi}}_t, k)$, \texttt{ics-guard} substitutes the autoencoder's physics-consistent reconstruction $\tilde{x}_{t,j^*} \leftarrow \hat{x}_{t,j^*}$ exclusively on $j^* \in S_{\text{quar}}$, retaining live sensor readings on all healthy channels $j \notin S_{\text{quar}}$ and verifying $h_{\text{pH}}(\tilde{\mathbf{x}}_t) \ge 0$ before releasing commands to the PLC.
+\end{itemize}
+
+\section{\texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, and \texttt{vision-guard}}
+Across the five-domain Tier~1 baseline workbench (\texttt{prop04}) and Stage~7 real-hardware benchmarks, the remaining four cartridges validate cross-domain XAI root-cause attribution (\Cref{tab:ch3b_5domain_xai}):
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-cartridge sensor taxonomy, CBF invariants, and localized fault targets across all five Sentinel domains.}
+\label{tab:ch3b_5domain_xai}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cartridge (WCET)} & \textbf{Protected Infrastructure} & \textbf{CBF Invariant $h(\mathbf{x}_t) \ge 0$} & \textbf{Primary Physical Channels} & \textbf{Localized XAI Root-Cause Target} \\
+\midrule
+\texttt{ics-guard} ($12.05\,\text{ns}$) & Water Dosing, SCADA, SKAB & Basin pH, $\text{Cl}_2$, Membrane Bar & pH, Pump Flow, Pressure, Temp & Spoofed Dosing / Cavitation Valve \\
+\texttt{ccsds-guard} ($26.73\,\text{ns}$) & Aerospace \& Satcom Swarms & Attitude quaternion, separation & Roll/Pitch/Yaw Gyros, Thrusters & Tampered IMU Axis / Thruster Valve \\
+\texttt{net-guard} ($11.90\,\text{ns}$) & 5G UPF Slicing \& OT Wire & Slice bandwidth, PPS, payload ent. & L4/L7 Length, $\Delta t$, Byte Entropy & Anomalous \texttt{TRITON} L7 Payload Field \\
+\texttt{motion-guard} ($14.02\,\text{ns}$) & 6-Axis Industrial \& Surgical Robot & Joint torque $\tau_{\max}$, force limit & $F_x, F_y, F_z, T_x, T_y, T_z$ (UCI Robot) & Exact Collision Force/Torque Axis \\
+\texttt{vision-guard} ($16.36\,\text{ns}$) & Endoscopic \& Industrial Vision & Cross-bus cosine similarity $\Delta\text{sim}$ & Multi-spectral ROI feature planes & Corrupted Optical Sensor / ROI Channel \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Closed-Loop Surgical Recovery Lifecycle}
+\Cref{fig:ch3b_recovery_loop} illustrates how Proposition~04 closes the loop between sub-$55\,\mu\text{s}$ neural Shapley attribution, surgical sensor healing, and forensic \texttt{.slab} archival without interrupting plant production.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.9cm,
+    blk/.style={draw, rounded corners=4pt, minimum width=3.3cm, minimum height=1.15cm, align=center, font=\footnotesize}
+]
+\node[blk, fill=red!12] (s1) {\textbf{1.\ Coupled Sensor Spoof}\\Primary Channel $j^*\in S^*$ Attacked\\Cascades Through $(\mathbf{I}+\mathbf{C})$};
+\node[blk, fill=blue!10, right=of s1] (s2) {\textbf{2.\ De-Smearing Neural Shapley}\\Inverts Coupling ($\mathrm{SSR}=0.1144$)\\Pinpoints $j^*$ ($97.33\%$ Top-1)};
+\node[blk, fill=orange!12, right=of s2] (s3) {\textbf{3.\ Surgical Quarantine}\\ \texttt{ics-guard} ($12.05\,\text{ns}$)\\Heals $\tilde{x}_{t,j^*} \leftarrow \hat{x}_{t,j^*}$ Only};
+\node[blk, fill=teal!12, below=0.85cm of s2] (s4) {\textbf{4.\ Uninterrupted Plant Operation + Forensic Seal}\\Verifies $h(\tilde{\mathbf{x}}_t)\ge 0 \implies \mathbf{97.33\%}$ Continuity ($0\%$ Breaches) \& Seals \texttt{.slab}};
+
+\draw[-{Stealth}, thick] (s1) -- (s2);
+\draw[-{Stealth}, thick] (s2) -- (s3);
+\draw[-{Stealth}, thick] (s3.south) |- (s4.east);
+\draw[-{Stealth}, dashed, thick] (s4.west) -| node[pos=0.25, below, font=\scriptsize]{Zero Whole-Plant Shutdown} (s1.south);
+\end{tikzpicture}%
+}
+\caption{Closed-loop surgical recovery lifecycle converting sub-$10\,\mu\text{s}$ Amortized Neural Shapley root-cause localization into $97.33\%$ continuous plant operation.}
+\label{fig:ch3b_recovery_loop}
+\end{figure}
+
+\section{Live Digital-Twin Mesh (\texttt{Scenarios 51--63}) and Scenario~57 Isolation}
+Tier~4 (\texttt{sentinel-matrix}, \texttt{sentinel-lab}, \texttt{sentinel-nexus}) isolates each research proposition on a dedicated `/24` Docker bridge subnet inside \texttt{10.240.151.0/24}--\texttt{10.240.163.0/24}. \Cref{tab:ch3b_twins} situates \textbf{Scenario~57 (\texttt{prop04\_xai\_570\_sensor\_water})} within the verified 13-scenario digital-twin fleet.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified live multi-container Docker digital twins (\texttt{Scenarios 51--63}) across the Blackbox Sentinel Ecosystem.}
+\label{tab:ch3b_twins}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Scenario} & \textbf{Twin Slug \& Subnet} & \textbf{Cartridge} & \textbf{Primary Empirical Verification} \\
+\midrule
+51 & \texttt{prop01\_neuro\_symbolic\_substation} (\texttt{.151.0/24}) & \texttt{ics-guard} & $1.0000$ $F_1$, $0$ breaches ($p=1.95\times 10^{-3}$) \\
+52 & \texttt{prop02\_continual\_drift\_water} (\texttt{.152.0/24}) & \texttt{ics-guard} & $0.9832$ Mean $F_1$ vs.\ $0.5299$ Static \\
+53 & \texttt{prop06\_gnn\_9node\_synchrophasor} (\texttt{.153.0/24}) & \texttt{ics-guard} & $1.0000$ $F_1$ vs.\ $0.5395$ Node-MLP \\
+54 & \texttt{prop10\_saferl\_uav\_swarm\_shield} (\texttt{.154.0/24}) & \texttt{ccsds-guard} & $0$ collisions vs.\ $2{,}178$ Lagrangian RL \\
+55 & \texttt{prop09\_crossbus\_surgical\_vision} (\texttt{.155.0/24}) & \texttt{motion/vision} & $0.9956$ $F_1$, $\Delta\text{sim}=0.687$ \\
+56 & \texttt{prop20\_ebpf\_vaccine\_5g\_slicing} (\texttt{.156.0/24}) & \texttt{net-guard} & $1.0000$ $F_1$, $41.84\text{M EPS}$ ($0.84\,\mu\text{s}$) \\
+\textbf{57} & \textbf{\texttt{prop04\_xai\_570\_sensor\_water} (\texttt{.157.0/24})} & \textbf{\texttt{ics-guard}} & \textbf{$96.33\%$ (16ch), $85.0\%$ (570ch), $100\%$ SKAB/Triton} \\
+58 & \texttt{prop05\_shannon\_ood\_honeynet\_scada} (\texttt{.158.0/24}) & \texttt{ics-guard} + \texttt{mock\_plc} & $1.0000$ Near-OOD, $0.9994$ Wire TRITON, $100\%$ SKAB \\
+59--63 & \texttt{prop17} Survival TTB Suite (\texttt{.159}--\texttt{.163.0/24}) & All 5 Cartridges & $3.88\text{--}9.94\,\text{ms}$ MAE, $-84.8\%$ Jerk, $100\%$ Safe \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
