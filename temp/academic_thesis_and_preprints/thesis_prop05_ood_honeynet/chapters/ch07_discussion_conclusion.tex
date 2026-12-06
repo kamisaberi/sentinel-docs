@@ -4,14 +4,14 @@
 \section{Verification of Research Questions and Hypotheses}
 Our multi-tier empirical evidence directly resolves all four research questions and confirms Hypotheses \textbf{H1--H4}:
 \begin{itemize}
-    \item \textbf{RQ1 / H1 (Confirmed):} On five-domain open-set telemetry, Normalized Shannon Entropy XDR elevated OOD AUROC from $0.7924$ (MSP) and $0.8529$ (10-pass MC-Dropout) to $\mathbf{0.9961}$, slashing FPR95 from $79.18\%$ down to $\mathbf{1.40\%}$ at $1.955\,\mu\text{s}$ ($3.5\times$ faster than MC-Dropout).
-    \item \textbf{RQ2 / H2 (Confirmed):} Eliminating heuristic calibration scaling and fitting NLL Temperature Scaling ($T^*$) strictly on held-out calibration splits achieved $0.0000$ unscaled ECE on Scenario~58 and $0.0016$ ECE on real wire captures, while Split-Conformal gating at $\alpha = 0.02$ bounded empirical benign redirection to $0.38\%$ (SKAB) and $0.23\%$ (Wire PCAPs).
-    \item \textbf{RQ3 / H3 (Confirmed):} Under five non-saturated Near-OOD mimicry and $10\,\text{dB}$ EMI workloads, MSP ($0.4212\text{--}0.9345$), Energy ($0.3831\text{--}0.7327$), and standalone Mahalanobis ($0.3743$ at $10\,\text{dB}$) degraded substantially, whereas tri-modal fusion sustained $\mathbf{0.9996\text{--}1.0000}$ AUROC ($p = 1.95 \times 10^{-3}$).
+    \item \textbf{RQ1 / H1 (Confirmed):} On five-domain open-set telemetry, Normalized Shannon Entropy XDR elevated OOD AUROC from $0.7924$ (MSP), $0.8235$ (Energy), and $0.8529$ (10-pass MC-Dropout) to $\mathbf{0.9961}$, slashing FPR95 from $79.18\%$ (MSP) and $68.83\%$ (MC-Dropout) down to $\mathbf{1.40\%}$ at $1.955\,\mu\text{s}$ ($3.52\times$ faster than MC-Dropout's $6.890\,\mu\text{s}$).
+    \item \textbf{RQ2 / H2 (Confirmed):} Eliminating heuristic calibration scaling and fitting NLL Temperature Scaling ($T^*$) strictly on held-out calibration splits achieved $0.0000$ unscaled ECE on Scenario~58 ($T^*=0.250$) and $0.0016$ ECE on real wire captures ($T^*=1.4384$), while Split-Conformal gating at $\alpha = 0.02$ bounded empirical benign redirection to $0.38\%$ (SKAB) and $0.23\%$ (Wire PCAPs).
+    \item \textbf{RQ3 / H3 (Confirmed):} Under five non-saturated Near-OOD mimicry and $10\,\text{dB}$ EMI workloads, MSP ($0.4212\text{--}0.9345$), ODIN ($0.4730\text{--}0.7565$), Energy ($0.3831\text{--}0.7327$), 10-pass MC-Dropout ($0.4630\text{--}0.9178$), and standalone Mahalanobis ($0.3743$ at $10\,\text{dB}$) degraded substantially, whereas tri-modal fusion sustained $\mathbf{0.9996\text{--}1.0000}$ AUROC ($p = 1.953 \times 10^{-3}$).
     \item \textbf{RQ4 / H4 (Confirmed):} On real physical SKAB cross-faults ($1.0000$ AUROC) and port-agnostic real wire \texttt{TRITON} \texttt{pcapng} captures ($0.9994$ AUROC, $100.0\%$ Triton isolation), \texttt{Proposed\_Temporal\_Shannon\_AE\_Conformal} outperformed \texttt{1D-TCN}, \texttt{PatchTST}, and \texttt{Mamba-SSM} ($p = 1.953 \times 10^{-3}$) at $31.50\text{--}31.80\,\mu\text{s}$ single-threaded ONNX streaming latency.
 \end{itemize}
 
 \section{Comparative Threat-Model Coverage Matrix}
-\Cref{tab:ch7_threat_coverage} synthesizes threat-model resilience across six adversarial ICS vectors, showing that \textbf{Entropy-Gated XDR} is the sole architecture delivering complete coverage across known signatures, stealthy near-manifold mimicry, severe EMI, and genuine wire-level zero-days without violating PLC scan budgets.
+\Cref{tab:ch7_threat_coverage} synthesizes threat-model resilience across six adversarial ICS vectors, confirming that \textbf{Entropy-Gated XDR} is the sole architecture delivering uniform coverage across known signatures, stealthy near-manifold mimicry, severe EMI, and genuine wire-level zero-days without violating PLC scan budgets.
 
 \begin{table}[htbp]
 \centering
@@ -20,14 +20,14 @@ Our multi-tier empirical evidence directly resolves all four research questions 
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Adversarial Threat Vector} & \textbf{Static Firewall / Decoy} & \textbf{MSP / TCN-MSP} & \textbf{Energy / PatchTST} & \textbf{MC-Drop / Mahal} & \textbf{Proposed Entropy-Gated XDR} \\
+\textbf{Adversarial Threat Vector} & \textbf{Static Firewall / Decoy} & \textbf{MSP / TCN-MSP} & \textbf{ODIN / Energy} & \textbf{MC-Drop / Mahal / Mamba} & \textbf{Proposed Entropy-Gated XDR} \\
 \midrule
 Known IEC-104 / Modbus Spoof & Partial (Static Rules) & High ID Acc & High ID Acc & High ID Acc & \textbf{$100.0\%$ ID + $<0.84\,\mu\text{s}$ Drop} \\
-Stealthy Coil Mimicry & Bypassed & $0.9345$ AUROC & $0.7327$ AUROC & $0.9971$ AUROC & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
-Low-Amplitude Sensor Drift & Bypassed & $0.6024$ AUROC & $0.5653$ AUROC & $0.9404$ AUROC & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
-Protocol Replay with Jitter & Bypassed & $0.7347$ AUROC & $0.6307$ AUROC & $0.9700$ AUROC & \textbf{$0.9996$ AUROC ($0.03\%$ FPR95)} \\
-Severe Industrial EMI ($10\,\text{dB}$) & Unprotected & $0.4212$ (Fails) & $0.3831$ (Fails) & $0.3743$ (Fails) & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
-Unseen \texttt{TRITON} / SKAB Faults & Unbounded Risk & $0.1011\text{--}0.5464$ & $0.2786\text{--}0.3687$ & $0.5289\text{--}0.9933$ & \textbf{$0.9994\text{--}1.0000$ ($100\%$ Triton)} \\
+Stealthy Coil Mimicry & Bypassed & $0.9345$ ($43.7\%$ FPR) & $0.7327\text{--}0.7565$ & $0.9178$ (MC) / $0.9971$ (Mah) & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
+Low-Amplitude Sensor Drift & Bypassed & $0.6024$ ($86.3\%$ FPR) & $0.5411\text{--}0.5653$ & $0.6148$ (MC) / $0.9404$ (Mah) & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
+Protocol Replay with Jitter & Bypassed & $0.7347$ ($87.6\%$ FPR) & $0.6307\text{--}0.6427$ & $0.7451$ (MC) / $0.9700$ (Mah) & \textbf{$0.9996$ AUROC ($0.03\%$ FPR95)} \\
+Severe Industrial EMI ($10\,\text{dB}$) & Unprotected & $0.4212$ ($75.4\%$ FPR) & $0.3831\text{--}0.4730$ & $0.3743$ (Mah) / $0.4630$ (MC) & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
+Unseen \texttt{TRITON} / SKAB Faults & Unbounded Risk & $0.1011\text{--}0.5464$ & $0.2786\text{--}0.3687$ & $0.5289$ (SKAB) / $0.9933$ (Wire) & \textbf{$0.9994\text{--}1.0000$ ($100\%$ Triton)} \\
 \bottomrule
 \end{tabular}%
 }
@@ -38,7 +38,7 @@ A central theoretical finding of this monograph is the systematic inversion ($0.
 \begin{equation}
     \|\mathbf{h}(\mathbf{x}_{\text{OOD}})\|_2 > \|\mathbf{h}(\mathbf{x}_{\text{ID}})\|_2 \implies \max_k z_{L,k}(\mathbf{x}_{\text{OOD}}) \gg \max_k z_{L,k}(\mathbf{x}_{\text{ID}}).
 \end{equation}
-Consequently, raw softmax entropy drops and Helmholtz free energy appears artificially confident—inverting the ROC curve below $0.50$. Fusing temperature-scaled Shannon entropy with input-space autoencoder reconstruction surprise ($e_{\text{rec}}$) and latent Mahalanobis density ($D_M$) eliminates this fundamental geometric pathology.
+Consequently, raw softmax entropy drops and Helmholtz free energy appears artificially confident—inverting the ROC curve below $0.50$. Similarly, recurrent state-space filters (\texttt{Mamba-SSM}) track discrete packet-burst syntax well ($0.9933$ on wire captures) yet struggle when unseen mechanical faults shift continuous sensor baselines without changing local transition cadence ($0.5289$ on SKAB). Fusing temperature-scaled Shannon entropy with input-space autoencoder reconstruction surprise ($e_{\text{rec}}$) and latent Mahalanobis density ($D_M$) eliminates both pathologies simultaneously.
 
 \section{Limitations and Operational Boundaries}
 Three engineering boundaries guide real-world deployment:
