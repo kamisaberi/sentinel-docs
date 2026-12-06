@@ -138,6 +138,8 @@ Below is the verified corpus of **50 peer-reviewed articles published between 20
 | **49** | 2025 | *Reliability Engineering & System Safety* (Elsevier) | Addressing data scarcity in industrial reliability assessment with Physically Informed Echo State Networks | L. Sánchez, N. Costa, I. Couso | [10.1016/j.ress.2025.111135](https://doi.org/10.1016/j.ress.2025.111135) |
 | **50** | 2025 | *Reliability Engineering & System Safety* (Elsevier) | Foundation models knowledge distillation for battery capacity degradation forecast | J. Chan, Z. Chen, E. Pan | [10.1016/j.ress.2025.112139](https://doi.org/10.1016/j.ress.2025.112139) |
 
+
+
 ---
 
 ### Part 3: PRISMA 2020 Screening and Synthesis Guidance
