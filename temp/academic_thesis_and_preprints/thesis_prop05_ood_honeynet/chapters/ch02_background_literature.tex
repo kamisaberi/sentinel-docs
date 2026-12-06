@@ -1,0 +1,106 @@
+\chapter{Theoretical Foundations and Systematic Literature Review}
+\label{ch:lit}
+
+\section{Information-Theoretic Epistemic Uncertainty}
+In statistical learning theory, predictive uncertainty decomposes into \emph{aleatoric uncertainty} (irreducible sensor noise inherent to the data-generating distribution $p(\mathbf{x}, y)$) and \emph{epistemic uncertainty} (model ignorance caused by encountering samples outside the support of the training distribution $\mathcal{D}_{\text{train}}$). For zero-day intrusion detection in Industrial Control Systems (ICS), separating epistemic novelty from aleatoric plant jitter is paramount.
+
+\begin{definition}[Normalized Shannon Softmax Entropy]
+Given a $K$-class categorical probability distribution $\mathbf{p}_t = (p_{t,1}, \dots, p_{t,K}) \in \Delta^{K-1}$ produced by a temperature-scaled softmax layer $\mathbf{p}_t(T) = \mathrm{Softmax}(\mathbf{z}_{L,t} / T)$, the \emph{Normalized Shannon Entropy} is defined as:
+\begin{equation}
+    H(\mathbf{p}_t; T) = -\frac{1}{\ln K} \sum_{k=1}^{K} p_{t,k}(T)\,\ln\!\big(\max(\epsilon, p_{t,k}(T))\big) \in [0, 1].
+    \label{eq:ch2_shannon}
+\end{equation}
+\end{definition}
+
+Normalization by $\ln K$ ensures scale invariance across heterogeneous monitoring domains (e.g., $K=2$ operational Modbus modes, $K=3$ SKAB hydraulic states, or $K=4$ HV substation telemetry regimes). When $\mathbf{p}_t$ collapses onto a Dirac delta $(1, 0, \dots, 0)$, $H(\mathbf{p}_t; T) = 0$; when logits approach uniform ignorance $\mathbf{p}_t = (1/K, \dots, 1/K)$, $H(\mathbf{p}_t; T) = 1$.
+
+\section{Neural Calibration and Temperature Scaling}
+Modern deep neural networks with batch normalization, residual connections, and weight decay routinely exhibit severe \emph{miscalibration}, producing overconfident softmax probabilities even when classification accuracy stagnates \cite{guo2017calibration}.
+
+\begin{definition}[Expected Calibration Error (ECE)]
+Partition predictions into $M$ uniform confidence bins $B_m = \{i : \hat{p}_i \in (\frac{m-1}{M}, \frac{m}{M}]\}$ ($M=15$). With within-bin accuracy $\mathrm{acc}(B_m) = \frac{1}{|B_m|}\sum_{i \in B_m} \mathbb{I}(\hat{y}_i = y_i)$ and average confidence $\mathrm{conf}(B_m) = \frac{1}{|B_m|}\sum_{i \in B_m} \hat{p}_i$, the unscaled Expected Calibration Error is:
+\begin{equation}
+    \mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n} \big|\mathrm{acc}(B_m) - \mathrm{conf}(B_m)\big|.
+\end{equation}
+\end{definition}
+
+Similarly, the proper scoring multiclass Brier Score measures mean squared probability deviation:
+\begin{equation}
+    \mathrm{BS} = \frac{1}{n} \sum_{i=1}^{n} \sum_{k=1}^{K} \big(p_{i,k} - \mathbb{I}(y_i = k)\big)^2.
+\end{equation}
+To calibrate posteriors without altering top-1 accuracy ($\arg\max_k z_{L,k}/T = \arg\max_k z_{L,k}$ for all $T > 0$) and without introducing test-set leakage, Guo et al.\ \cite{guo2017calibration} optimize a single scalar temperature $T^* > 0$ on a strictly held-out calibration split $\mathcal{D}_{\text{cal}}$ by minimizing negative log-likelihood (NLL):
+\begin{equation}
+    T^* = \arg\min_{T > 0} \left( -\frac{1}{|\mathcal{D}_{\text{cal}}|} \sum_{i \in \mathcal{D}_{\text{cal}}} \ln \frac{\exp(z_{L,i,y_i} / T)}{\sum_{k=1}^K \exp(z_{L,i,k} / T)} \right).
+\end{equation}
+In our evaluation protocol, every reported ECE and Brier metric is computed strictly unscaled, eliminating post-hoc heuristic rescaling factors.
+
+\section{Comparative Taxonomy of Deep OOD Detection Paradigms}
+We review the five principal families of OOD detection relevant to high-speed CPS telemetry:
+\begin{enumerate}
+    \item \textbf{Maximum Softmax Probability (MSP) \cite{hendrycks2017msp}:} Uses $S_{\text{MSP}}(\mathbf{x}) = 1 - \max_k p_k$. Extremely fast ($0.49\text{--}0.51\,\mu\text{s}$), yet vulnerable to high-confidence extrapolation along decision rays far from training data.
+    \item \textbf{ODIN (Out-of-Distribution Detector for Neural Networks) \cite{liang2018odin}:} Combines high-temperature scaling ($T=100$) with an FGSM-style input gradient perturbation $\tilde{\mathbf{x}} = \mathbf{x} - \varepsilon\,\mathrm{sign}(-\nabla_{\mathbf{x}} \log S_{\hat{y}}(\mathbf{x}; T))$. Requiring a backward pass doubles or triples inference latency ($1.69\text{--}4.33\,\mu\text{s}$) and remains sensitive to low-amplitude sensor drift ($0.6251$ AUROC).
+    \item \textbf{Energy-Based OOD Detection \cite{liu2020energy}:} Replaces softmax probabilities with the Helmholtz free energy of logits $E(\mathbf{x}; T) = -T \ln \sum_{k=1}^K \exp(z_{L,k}/T)$. While theoretically aligned with unnormalized log-density $p(\mathbf{x})$ under closed-world training, Energy-OOD still fails when stealthy attacks produce large logit norms on arbitrary classes ($0.3831\text{--}0.5653$ AUROC under drift and EMI; $0.2786$ on SKAB).
+    \item \textbf{Monte-Carlo Dropout \cite{gal2016dropout}:} Keeps dropout active at test time across $M=10$ stochastic passes, summing predictive entropy and epistemic variance. Latency inflates by $10\text{--}20\times$ ($10.26\text{--}12.25\,\mu\text{s}$), making wire-rate deployment impractical.
+    \item \textbf{Class-Conditional Mahalanobis Distance \cite{lee2018mahalanobis}:} Models hidden embeddings $\mathbf{z} \in \mathbb{R}^{d_z}$ as tied-covariance class Gaussians $\mathcal{N}(\boldsymbol{\mu}_c, \hat{\Sigma})$, scoring $D_M(\mathbf{z}) = \min_c (\mathbf{z}-\boldsymbol{\mu}_c)^\top \hat{\Sigma}^{-1}(\mathbf{z}-\boldsymbol{\mu}_c)$. Mahalanobis excels on clean latent shifts ($0.9971$ on coil mimicry) but degrades under severe additive white Gaussian noise ($0.3743$ at $10\,\text{dB}$ EMI) unless fused with input-space autoencoder reconstruction surprise.
+\end{enumerate}
+
+\section{Distribution-Free Split-Conformal Prediction}
+Even an accurate OOD ranker requires a principled decision threshold $\tau$ to trigger HoneyNet redirection. Split-Conformal Prediction \cite{angelopoulos2023conformal,romano2019conformalized} transforms any scalar nonconformity score $\mathcal{U}(\mathbf{x})$ into a finite-sample hypothesis test requiring no distributional assumptions beyond exchangeability.
+
+\begin{theorem}[Finite-Sample Marginal Validity of Split-Conformal OOD Gating]
+\label{thm:ch2_conformal}
+Suppose calibration samples $\{\mathbf{x}_i\}_{i=1}^{n_{\text{cal}}}$ and a future benign production sample $\mathbf{x}_{n+1}$ are exchangeable draws from the In-Distribution operational law $\mathcal{P}_{\text{ID}}$. Let $U_i = \mathcal{U}_{\text{OOD}}(\mathbf{x}_i)$ and define the finite-sample quantile:
+\begin{equation}
+    \hat{q}_{1-\alpha} = \mathrm{Quantile}\!\left(\{U_1, \dots, U_{n_{\text{cal}}}\};\ \min\!\left(1, \frac{\lceil (n_{\text{cal}} + 1)(1 - \alpha) \rceil}{n_{\text{cal}}}\right)\right).
+\end{equation}
+Then the probability that a benign production frame triggers an erroneous HoneyNet redirection is strictly upper-bounded:
+\begin{equation}
+    \mathbb{P}_{\mathcal{P}_{\text{ID}}}\!\big(\mathcal{U}_{\text{OOD}}(\mathbf{x}_{n+1}) \ge \hat{q}_{1-\alpha}\big) \le \alpha.
+\end{equation}
+\end{theorem}
+
+\begin{remark}[Temporal Exchangeability via Gap-Separated Block Splitting]
+In real-world time-series telemetry (e.g., SKAB hydraulic loops) and industrial packet captures (\texttt{modbus.pcap}), naive chronological end-of-capture splits violate exchangeability whenever session rates drift over time, inflating empirical false-redirection rates ($6.59\%\text{--}10.09\%$ at $\alpha=0.02$). Partitioning sliding windows into gap-separated non-overlapping contiguous blocks distributed uniformly across Train, Calibration, and Test eliminates overlapping-window leakage while restoring block-level exchangeability ($0.23\%\text{--}0.38\%$ empirical false redirection at $\alpha=0.02$).
+\end{remark}
+
+\section{ICS Threat Landscape, Temporal Backbones, and Active Honeynets}
+\subsection{Evolution of Cyber-Physical ICS Attacks}
+The \texttt{W32.Stuxnet} campaign \cite{falliere2011w32stuxnet} demonstrated that attackers can subtly perturb PLC frequency converters while replaying benign telemetry to HMI consoles. Subsequently, \texttt{TRITON} (also known as \texttt{Trisis}) \cite{johnson2017triton} targeted Schneider Electric Triconex safety-instrumented PLCs over the proprietary TriStation UDP protocol, attempting to inject malicious in-memory ladder logic capable of disabling emergency shutdowns. Recent reviews by Alanazi et al.\ \cite{alanazi2023scada} and empirical poisoning studies by Kravchik and Shabtai \cite{kravchik2022poisoning} and Monkam et al.\ \cite{monkam2024tda} confirm that ICS networks remain acutely vulnerable to stealthy zero-days, drift mimicry, and model evasion.
+
+\subsection{Modern Temporal Sequence Architectures}
+To capture long-range temporal dependencies across packet bursts and physical sensor inertia, recent benchmarks utilize three competitive sequence families: (i) \textbf{Dilated Causal Temporal Convolutional Networks (1D-TCN)}, providing parallelizable fixed receptive fields; (ii) \textbf{PatchTST Transformers} \cite{nie2023patchtst}, leveraging Multi-Head Self-Attention across temporal tokens; and (iii) \textbf{Selective State-Space Models (Mamba)} \cite{gu2023mamba}, achieving linear-time sequence filtering via input-gated convolutions and recurrent state projections. In \Cref{ch:eval}, we benchmark all three temporal backbones directly on real SKAB physical faults \cite{katser2020skab} and authentic wire captures.
+
+\subsection{Industrial Decoys and Active Deception}
+Industrial honeypot research has progressed from low-interaction protocol emulators (\texttt{Conpot}) to high-interaction PLC decoys such as \texttt{HoneyPLC} \cite{lopezmorales2020honeyplc} (supporting S7comm, ENIP, and Modbus ladder-logic interactions), \texttt{ICSNet} \cite{salazar2024icsnet} (hybrid physical-network honeynets), and adaptive LLM-assisted decoys such as \texttt{DecoyPot} \cite{sezgin2025decoypot}. However, existing honeynet deployments lack a sub-$10\,\mu\text{s}$ epistemic gate capable of distinguishing known exploits (which should be dropped immediately at the NIC) from unseen zero-days (which must be redirected into decoys under conformal risk bounds).
+
+\section{PRISMA 2020 Systematic Literature Synthesis}
+Following PRISMA~2020 reporting standards \cite{page2021prisma}, \Cref{tab:ch2_prisma} positions this thesis relative to 13 landmark peer-reviewed studies across OOD uncertainty, ICS intrusion detection, and active cyber deception.
+
+\begin{table}[htbp]
+\centering
+\caption{PRISMA~2020 synthesis comparing existing OOD, ICS IDS, and honeypot literature against the proposed Entropy-Gated XDR framework.}
+\label{tab:ch2_prisma}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Reference} & \textbf{Venue / Year} & \textbf{Core Technique} & \textbf{Single-Pass?} & \textbf{Conformal?} & \textbf{Active Decoy?} & \textbf{Real ICS / PCAP?} \\
+\midrule
+Hendrycks \& Gimpel \cite{hendrycks2017msp} & ICLR 2017 & Max-Softmax Probability & Yes & No & No & No \\
+Liang et al.\ \cite{liang2018odin} & ICLR 2018 & ODIN Perturbation + $T$ & No ($2\times$) & No & No & No \\
+Lee et al.\ \cite{lee2018mahalanobis} & NeurIPS 2018 & Latent Mahalanobis & Yes & No & No & No \\
+Liu et al.\ \cite{liu2020energy} & NeurIPS 2020 & Logit Helmholtz Energy & Yes & No & No & No \\
+Gal \& Ghahramani \cite{gal2016dropout} & ICML 2016 & MC-Dropout Bayesian & No ($10\text{--}50\times$) & No & No & No \\
+Guo et al.\ \cite{guo2017calibration} & ICML 2017 & NLL Temperature Scaling & Yes & No & No & No \\
+Angelopoulos \& Bates \cite{angelopoulos2023conformal} & FnT ML 2023 & Split-Conformal Sets & Yes & Yes & No & No \\
+Aldweesh et al.\ \cite{aldweesh2020kbs} & KBS 2020 & Deep IDS Taxonomy & N/A & No & No & Survey \\
+Kravchik \& Shabtai \cite{kravchik2022poisoning} & C\&S 2022 & Online ICS Poisoning & Yes & No & No & SWaT/WADI \\
+Zhao et al.\ \cite{zhao2023gru} & C\&S 2023 & Interpretable GRU IDS & Yes & No & No & ICS Traces \\
+Monkam et al.\ \cite{monkam2024tda} & C\&S 2024 & TDA Poisoning Defense & No & No & No & NIDS \\
+L{\'o}pez-Morales et al.\ \cite{lopezmorales2020honeyplc} & ACM CCS 2020 & \texttt{HoneyPLC} High-Int. & N/A & No & Static & S7comm/Modbus \\
+Salazar et al.\ \cite{salazar2024icsnet} & CPS\&IoT 2024 & \texttt{ICSNet} Hybrid Decoy & N/A & No & Static & ICS Testbed \\
+Sezgin \& Boyac{\i} \cite{sezgin2025decoypot} & C\&S 2025 & LLM \texttt{DecoyPot} & No & No & Web/API & API Logs \\
+\textbf{This Thesis (Prop.\ 05)} & \textbf{2026} & \textbf{Shannon+AE+Mahal+CQR} & \textbf{Yes} & \textbf{Yes ($\le\alpha$)} & \textbf{\texttt{mock\_plc}} & \textbf{SKAB + TRITON} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
