@@ -1,0 +1,33 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    xmode=log,
+    width=13.5cm,
+    height=6.0cm,
+    xlabel={Attribution Latency per Frame ($\mu\text{s}$, Log Scale — Lower is Better)},
+    ylabel={Top-1 Root-Cause Accuracy (\%) — Higher is Better},
+    xmin=1, xmax=150000,
+    ymin=15, ymax=108,
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style=dashed,
+    legend pos=south west,
+    legend style={font=\footnotesize}
+]
+\fill[teal!10] (axis cs:1,80) rectangle (axis cs:60,105);
+\node[font=\scriptsize\bfseries, text=teal!70!black] at (axis cs:14,102.5) {Optimal Sub-$55\,\mu\text{s}$ Real-Time XAI Zone ($\ge 85\%$ Top-1)};
+
+\addplot[only marks, mark=square*, mark size=3.5pt, color=teal!85!black] coordinates {(2.647,96.33) (9.972,96.33) (16.808,85.0) (54.483,85.0) (36.33,100.0) (39.219,100.0) (47.997,88.44)};
+\addplot[only marks, mark=triangle*, mark size=3.5pt, color=gray!75!black] coordinates {(1.978,43.0) (12.714,46.67) (6.088,40.2)};
+\addplot[only marks, mark=diamond*, mark size=3.5pt, color=orange!85!black] coordinates {(329.382,37.67) (621.012,30.83) (851.187,33.33)};
+\addplot[only marks, mark=o, mark size=3.5pt, color=red!80!black] coordinates {(168.583,44.33) (194.661,43.0) (80144.4,25.0) (80835.8,30.0)};
+
+\legend{\textbf{Proposed Neural Shapley XAI}, Raw AE Residual, IG-40 / GradSHAP, LIME-200 / KernelSHAP-320}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Log-latency versus Top-1 accuracy Pareto frontier demonstrating that Proposed Amortized Neural Shapley XAI uniquely occupies the sub-$55\,\mu\text{s}$, $85.0\%\text{--}100.0\%$ Top-1 optimality region.}
+\label{fig:ch6_latency_pareto}
+\end{figure}
