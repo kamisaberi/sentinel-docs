@@ -1,0 +1,117 @@
+\chapter{Visual Pipeline Schematics, Conformal Geometry, and Provisioning Code}
+\label{app:visual_pipeline}
+
+\section{Nine-Stage Artifact Dependency and Dataflow Graph}
+\Cref{fig:app_9stage_dag} depicts the complete end-to-end execution graph executed by \texttt{run\_enhanced\_prop05.sh}, linking live Scenario~58 Docker harvesting with Stage~5 calibration, Stage~6 Near-OOD stress tests, Stage~7 real SKAB/TRITON validation, and Stage~8 LaTeX synthesis.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.6cm,
+    st/.style={draw, rounded corners=3pt, minimum width=3.1cm, minimum height=0.95cm, align=center, font=\scriptsize, fill=blue!7}
+]
+\node[st] (s0) {\textbf{Stage 0}: Provision\\ \texttt{58\_dl\_shannon\_ood\_honeynet}\\Subnet \texttt{10.240.158.0/24}};
+\node[st, right=of s0] (s1) {\textbf{Stage 1}: Boot Twin\\Poll Modbus \texttt{:15502} & \texttt{:9443}\\Export \texttt{.npz/.slab/.pcap}};
+\node[st, right=of s1] (s2) {\textbf{Stage 2--4}: Baseline\\Train DualEntropyNet\\Live Triage & Table};
+\node[st, below=0.75cm of s0] (s5) {\textbf{Stage 5}: SOTA + CQR\\80/20 NLL $T^*$ & Conformal\\Export \texttt{stage5.onnx} ($8.79\,\mu\text{s}$)};
+\node[st, right=of s5] (s6) {\textbf{Stage 6}: Hard Near-OOD\\5 Regimes + 10-Fold Wilcoxon\\Ablation & 3,186 HoneyNet};
+\node[st, right=of s6] (s7) {\textbf{Stage 7}: Real ICS & PCAPs\\SKAB Cross-Fault + \texttt{pcapng}\\TRITON ($31.50\,\mu\text{s}$ ONNX)};
+\node[st, below=0.7cm of s6, fill=teal!10] (s8) {\textbf{Stage 8}: Publication Artifact Compiler\\Overleaf \texttt{.tex} Tables, TikZ Figures & Consolidated Empirical Report};
+
+\draw[-{Stealth}, thick] (s0) -- (s1);
+\draw[-{Stealth}, thick] (s1) -- (s2);
+\draw[-{Stealth}, thick] (s1.south) -- ++(0,-0.35) -| (s5.north);
+\draw[-{Stealth}, thick] (s5) -- (s6);
+\draw[-{Stealth}, thick] (s6) -- (s7);
+\draw[-{Stealth}, thick] (s5.south) |- (s8.west);
+\draw[-{Stealth}, thick] (s6.south) -- (s8.north);
+\draw[-{Stealth}, thick] (s7.south) |- (s8.east);
+\end{tikzpicture}%
+}
+\caption{Nine-stage reproducible artifact dependency graph implemented by \texttt{run\_enhanced\_prop05.sh}.}
+\label{fig:app_9stage_dag}
+\end{figure}
+
+\section{Split-Conformal Epistemic Density Separation Geometry}
+\Cref{fig:app_conf_geom} illustrates the score geometry of $\mathcal{U}_{\text{OOD}}$ separating the exchangeable In-Distribution calibration bulk (right tail bounded at $\hat{q}_{1-\alpha}$ guaranteeing $\mathbb{P}(\text{Benign Redirect}) \le \alpha$) from unseen zero-day exploits such as \texttt{TRITON} and unseen SKAB mechanical faults.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.8cm,
+    height=5.2cm,
+    xlabel={Tri-Modal Epistemic Uncertainty Score $\mathcal{U}_{\text{OOD}}(\mathbf{x}_t)$},
+    ylabel={Relative Density},
+    xmin=0, xmax=12,
+    ymin=0, ymax=0.85,
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[domain=0:5.5, samples=100, thick, teal!80!black, fill=teal!15, fill opacity=0.5] {0.75*exp(-((x-1.2)^2)/0.65)} \closedcycle;
+\addplot[domain=5.0:12, samples=100, thick, red!80!black, fill=red!18, fill opacity=0.5] {0.65*exp(-((x-8.8)^2)/1.45)} \closedcycle;
+\draw[dashed, ultra thick, blue!75!black] (axis cs:3.0,0) -- (axis cs:3.0,0.82) node[above, font=\scriptsize]{$\hat{q}_{1-\alpha}$ (Conformal Gate)};
+\legend{Exchangeable ID Calibration Law (Tail $\le \alpha$), Unseen Zero-Day OOD (\texttt{TRITON} / \texttt{SKAB})}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Geometric separation between ID calibration scores (bounded by Split-Conformal quantile $\hat{q}_{1-\alpha}$) and unseen zero-day OOD exploits.}
+\label{fig:app_conf_geom}
+\end{figure}
+
+\section{Styled Reference Listing: Scenario~58 Provisioner (\texttt{stage0})}
+\begin{lstlisting}[language=Python, caption={Deterministic Scenario~58 isolation provisioner (\texttt{stage0\_provision\_scenario58.py}).}, label={lst:app_stage0}]
+def provision_scenario_58() -> Path:
+    if NEW_SCEN_DIR.exists():
+        shutil.rmtree(NEW_SCEN_DIR)
+    shutil.copytree(TEMPLATE_SCEN, NEW_SCEN_DIR)
+    yaml_path = NEW_SCEN_DIR / "scenario.yaml"
+    yaml_text = yaml_path.read_text(encoding="utf-8")
+    yaml_text = yaml_text.replace("01_substation_busbar_trip", NEW_SCEN_NAME)
+    yaml_text = yaml_text.replace("10.240.101.", "10.240.158.")
+    yaml_path.write_text(yaml_text, encoding="utf-8")
+    return NEW_SCEN_DIR
+\end{lstlisting}
+
+\section{Styled Reference Listing: Single-Threaded ONNX Streaming Profiler}
+\begin{lstlisting}[language=Python, caption={Single-threaded \texttt{onnxruntime} batch=1 streaming profiler (\texttt{stage5}).}, label={lst:app_onnx_prof}]
+def benchmark_onnx_streaming(onnx_path: Path, x_sample: np.ndarray, n_frames: int = 2000) -> Dict:
+    import onnxruntime as ort
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = 1
+    opts.inter_op_num_threads = 1
+    sess = ort.InferenceSession(str(onnx_path), sess_options=opts, providers=["CPUExecutionProvider"])
+    in_name = sess.get_inputs()[0].name
+    n_run = min(n_frames, len(x_sample))
+    for i in range(min(50, n_run)):
+        sess.run(None, {in_name: x_sample[i : i + 1]})
+    lats_us = np.empty(n_run, dtype=np.float64)
+    for i in range(n_run):
+        t0 = time.perf_counter_ns()
+        sess.run(None, {in_name: x_sample[i : i + 1]})
+        lats_us[i] = (time.perf_counter_ns() - t0) / 1000.0
+    mean_us = float(np.mean(lats_us))
+    return {"mean_us": round(mean_us, 3), "p99_us": round(float(np.percentile(lats_us, 99)), 3),
+            "throughput_fps": round(1e6 / max(1e-6, mean_us), 1)}
+\end{lstlisting}
+
+\section{Styled Reference Listing: Unified Nine-Stage Pipeline Runner}
+\begin{lstlisting}[language=bash, caption={Authoritative nine-stage execution script (\texttt{run\_enhanced\_prop05.sh}).}, label={lst:app_runner}]
+#!/usr/bin/env bash
+set -euo pipefail
+WB_ROOT="/home/kami/sentinel-research-workbench"
+PROP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY_BIN="/opt/sentinel-stack/venv/bin/python3"
+export PYTHONPATH="${WB_ROOT}:${PYTHONPATH:-}"
+
+for st in stage0_provision_scenario58.py stage1_boot_and_harvest_openset_scada.py \
+          stage2_train_dual_entropy_net.py stage3_evaluate_ood_and_honeynet_triage.py \
+          stage4_compile_latex_and_figures.py stage5_sota_ood_models_and_conformal.py \
+          stage6_hard_near_ood_and_honeynet_ablation.py stage7_real_ics_datasets_and_wire_ood.py \
+          stage8_compile_thesis_tables_and_figures.py; do
+    "${PY_BIN}" "${PROP_DIR}/${st}"
+done
+\end{lstlisting}
