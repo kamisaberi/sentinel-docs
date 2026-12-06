@@ -68,10 +68,3 @@ mkdocs serve -a 127.0.0.1:8008
 # Execute strict syntax and link verification
 mkdocs build --strict
 ```
-```
-
----
-
-### Step 2: Content for `/home/kami/sentinel-research-workbench/README.md`
-
-Save the complete standalone markdown below into `/home/kami/sentinel-research-workbench/README.md`.
