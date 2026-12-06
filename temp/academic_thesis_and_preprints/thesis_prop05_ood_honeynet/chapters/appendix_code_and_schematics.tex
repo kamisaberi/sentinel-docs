@@ -156,3 +156,52 @@ def _split_nonoverlapping_blocks(arr: np.ndarray, cls_id: int, block_len: int = 
         (te, np.full(len(te), cls_id, dtype=np.int64)),
     )
 \end{lstlisting}
+
+\section{Reference Implementation: Scenario~58 Open-Set Triage (\texttt{stage3})}
+Listing~\ref{lst:app_stage3} reproduces the 10-fold open-set HoneyNet redirection evaluation from \texttt{stage3\_evaluate\_ood\_and\_honeynet\_triage.py}.
+
+\begin{lstlisting}[language=Python, caption={Scenario~58 live open-set HoneyNet triage and paired Wilcoxon evaluator (\texttt{stage3}).}, label={lst:app_stage3}]
+n_folds = 10
+fold_size = len(is_ood) // n_folds
+fold_metrics = {m: {"auroc": [], "aupr": [], "fpr95": []} for m in METHODS}
+for f_i in range(n_folds):
+    s_idx, e_idx = f_i * fold_size, (f_i + 1) * fold_size
+    y_f = is_ood[s_idx:e_idx]
+    for m_name in METHODS:
+        sc_f = scores_map[m_name][0][s_idx:e_idx]
+        auroc_f, aupr_f, fpr95_f = compute_roc_auroc_fpr95(y_f, sc_f)
+        fold_metrics[m_name]["auroc"].append(auroc_f)
+        fold_metrics[m_name]["aupr"].append(aupr_f)
+        fold_metrics[m_name]["fpr95"].append(fpr95_f * 100.0)
+
+id_benign_scores = score_proposed[y_test == 0]
+honeynet_thresh = float(np.percentile(id_benign_scores, 98.5))
+redirected = score_proposed >= honeynet_thresh
+tp_ood = int(np.sum(redirected & (is_ood == 1)))
+fn_ood = int(np.sum((~redirected) & (is_ood == 1)))
+fp_benign = int(np.sum(redirected & (y_test == 0)))
+\end{lstlisting}
+
+\section{Reference Implementation: Stage~7 Temporal Evaluation Loop}
+Listing~\ref{lst:app_stage7_eval} documents the unified training, NLL temperature calibration, Split-Conformal capture evaluation, and dynamic ONNX export loop executed across both real SKAB and genuine wire PCAP corpora.
+
+\begin{lstlisting}[language=Python, caption={Unified Stage~7 temporal calibration, conformal capture, and ONNX export loop.}, label={lst:app_stage7_eval}]
+t_star, nll_before, nll_after = fit_temperature_scaling(cal_lg_np, y_cal)
+mah_means, mah_prec = fit_mahalanobis_params(tr_z_np, y_tr, n_classes=n_classes)
+cal_h = normalized_shannon_entropy_np(cal_lg_np, temperature=t_star)
+cal_ae = np.mean((x_cal - cal_rec_np) ** 2, axis=(1, 2))
+cal_mah = mahalanobis_scores(cal_z_np, mah_means, mah_prec)
+cal_sc = (
+    0.35 * np.maximum(0.0, (cal_h - h_med) / h_mad)
+    + 0.40 * np.maximum(0.0, (cal_ae - ae_med) / ae_mad)
+    + 0.25 * np.maximum(0.0, (cal_mah - mah_med) / mah_mad)
+)
+q02 = conformal_quantile(cal_sc, 0.02)
+red = prop_sc >= q02
+torch.onnx.export(
+    prop.cpu().eval(), torch.randn(1, seq_len, in_dim), str(onnx_path),
+    input_names=["window_telemetry"],
+    output_names=["class_logits", "reconstructed_window", "latent_embedding"],
+    opset_version=17, dynamo=False,
+)
+\end{lstlisting}
