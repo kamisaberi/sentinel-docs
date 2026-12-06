@@ -2,7 +2,7 @@
 \label{ch:methodology}
 
 \section{Design Science Research Methodology (DSRM) and CRISP-ML(Q)}
-This research adheres to Design Science Research Methodology (DSRM) coupled with the CRISP-ML(Q) quality-assured machine learning lifecycle. Across nine automated stages (\texttt{stage0} through \texttt{stage8}), we progress from live multi-container digital-twin provisioning (\texttt{57\_dl_xai\_water\_dosing}) and physical anchor harvesting to dual-head neural Shapley training, 570-sensor sub-basin scaling, coupled-physics smearing stress testing, closed-loop surgical quarantine, domain fine-tuning on real hardware and wire corpora, and automated LaTeX/TikZ synthesis.
+This research adheres to Design Science Research Methodology (DSRM) coupled with the CRISP-ML(Q) quality-assured machine learning lifecycle. Across nine automated stages (\texttt{stage0} through \texttt{stage8}), we progress from live multi-container digital-twin provisioning (\texttt{57\_dl\_xai\_water\_dosing}) and physical anchor harvesting to dual-head neural Shapley training, 570-sensor sub-basin scaling, coupled-physics smearing stress testing, closed-loop surgical quarantine, domain fine-tuning on real hardware and wire corpora, and automated LaTeX/TikZ synthesis.
 
 \section{Dual-Head Neural Architectures for De-Smeared Attribution}
 We formulate two single-pass neural explainers sharing the tri-output interface $(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) = \mathcal{M}_{\theta,\psi}(\mathbf{x}_t)$:
@@ -11,14 +11,39 @@ We formulate two single-pass neural explainers sharing the tri-output interface 
 To localize compromised sensors across both a 16-channel water-dosing bus ($D=16$, $30{,}264$ parameters) and a full 570-sensor municipal water plant ($D=570$, $271{,}066$ parameters):
 \begin{enumerate}
     \item \textbf{Head 1 (Coupled Reconstruction Autoencoder $f_\theta$):} Maps standardized telemetry $\mathbf{x}_t \in \mathbb{R}^D$ through a LayerNorm-SiLU encoder ($D \to H \to d_z$) into latent embedding $\mathbf{z}_t \in \mathbb{R}^{d_z}$ ($d_z=8$ for $D=16$; $d_z=48$ for $D=570$) and symmetric decoder $\hat{\mathbf{x}}_t \in \mathbb{R}^D$.
-    \item \textbf{Head 2 (Sub-Basin Folded De-Smearing Explainer $g_\psi$):} A naive dense explainer mapping $3D \to H_{\text{xai}} \to D$ for $D=570$ requires $>1.1\text{M}$ parameters and suffers severe sample starvation when individual channels are attacked sparsely. Because physical water treatment plants are modularly organized into coupled 16-channel sub-basins ($B_{\text{sub}} = \lceil D/16 \rceil = 36$, padded to $576$ and sliced back to $570$), we fold $(\mathbf{x}_t,\ \mathbf{x}_t-\hat{\mathbf{x}}_t,\ |\mathbf{x}_t-\hat{\mathbf{x}}_t|)$ into parallel sub-basin tensors of shape $(\text{Batch}, B_{\text{sub}}, 48)$ conditioned on global latent context $\mathbf{z}_t$:
+    \item \textbf{Head 2 (Sub-Basin Folded De-Smearing Explainer $g_\psi$):} A naive dense explainer mapping $3D \to H_{\text{xai}} \to D$ for $D=570$ requires $>1.1\text{M}$ parameters and suffers severe sample starvation when individual channels are attacked sparsely. Because physical water treatment plants are modularly organized into coupled 16-channel sub-basins ($B_{\text{sub}} = \lceil D/16 \rceil = 36$, padded to $576$ and sliced back to $570$), we fold $(\mathbf{x}_t,\ \mathbf{x}_t-\hat{\mathbf{x}}_t,\ |\mathbf{x}_t-\hat{\mathbf{x}}_t|)$ into parallel sub-basin tensors of shape $(\text{Batch}, B_{\text{sub}}, 48)$ conditioned on global latent context $\mathbf{z}_t$ (\Cref{fig:ch4_subbasin_tensor}):
     \begin{align}
         \mathbf{h}_{t,b} &= \mathbf{W}_{\text{proj}}\big[\mathbf{x}_{t,b}\,\|\,(\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b})\,\|\,|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big] + \mathbf{W}_{\text{ctx}}\mathbf{z}_t, \\
         \mathbf{z}_{\phi,t,b} &= \mathrm{MLP}_{\text{de-smear}}(\mathbf{h}_{t,b}) + \mathbf{W}_{\text{inv}}|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|, \\
         \hat{\boldsymbol{\phi}}_{t,b} &= \mathrm{Softplus}(\mathbf{z}_{\phi,t,b}) \in \mathbb{R}^{16}_+.
     \end{align}
-    Sharing $(\mathbf{W}_{\text{proj}}, \mathrm{MLP}_{\text{de-smear}}, \mathbf{W}_{\text{inv}})$ across all $B_{\text{sub}}=36$ sub-basins yields a $36\times$ increase in training sample efficiency per sensor channel while keeping the 570-sensor ONNX graph compact ($1.10\,\text{MB}$) and fast ($16.81\,\mu\text{s}$ batch, $54.48\,\mu\text{s}$ single-threaded ONNX).
 \end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.8cm,
+    box/.style={draw, rounded corners=4pt, minimum width=3.2cm, minimum height=1.1cm, align=center, font=\footnotesize}
+]
+\node[box, fill=gray!12] (in) {\textbf{570-Sensor Input}\\$\mathbf{x}_t, \mathbf{d}_t, |\mathbf{d}_t| \in \mathbb{R}^{B\times 570}$};
+\node[box, fill=blue!10, right=of in] (fold) {\textbf{Sub-Basin Folding}\\Zero-Pad to $576 = 36\times 16$\\Reshape $\to (B, 36, 48)$};
+\node[box, fill=orange!12, right=of fold] (mlp) {\textbf{Shared De-Smearing $g_\psi$}\\$\mathbf{W}_{\text{proj}} + \mathbf{W}_{\text{ctx}}\mathbf{z}_t + \mathbf{W}_{\text{inv}}$\\Parallel Across $36$ Basins};
+\node[box, fill=teal!12, right=of mlp] (unfold) {\textbf{Unfold \& Slice}\\Flatten $(B, 576)[:, :570]$\\$\hat{\boldsymbol{\phi}}_t \in \mathbb{R}^{B\times 570}_+$ ($54.48\,\mu\text{s}$)};
+
+\draw[-{Stealth}, thick] (in) -- (fold);
+\draw[-{Stealth}, thick] (fold) -- (mlp);
+\draw[-{Stealth}, thick] (mlp) -- (unfold);
+\end{tikzpicture}%
+}
+\caption{Sub-basin tensor folding architecture scaling single-pass de-smearing attribution from $D=16$ to $D=570$ sensors with $36\times$ parameter sample efficiency.}
+\label{fig:ch4_subbasin_tensor}
+\end{figure}
+
+\begin{theorem}[Sample-Efficiency Gain of Sub-Basin Weight Folding]
+\label{thm:ch4_folding}
+Consider a plant composed of $B_{\text{sub}}$ structurally homologous $d_b$-channel sub-basins ($D = B_{\text{sub}} d_b$) subjected to $N$ training fault episodes drawn uniformly across channels. An unconstrained dense linear de-smearing operator $\mathbf{W}_{\text{dense}} \in \mathbb{R}^{D \times 3D}$ observes an average of $N k / D$ fault excitations per row and exhibits estimation variance scaling as $\mathcal{O}(D^2 / N)$. In contrast, the sub-basin folded operator $\mathbf{W}_{\text{sub}} \in \mathbb{R}^{d_b \times 3d_b}$ pools all $N$ episodes across all $B_{\text{sub}}$ sub-basins, reducing parameter count by $B_{\text{sub}}^2 = 1{,}296\times$ and lowering parameter estimation variance by a factor of $B_{\text{sub}} = 36\times$.
+\end{theorem}
 
 \subsection{Temporal Sequence \texttt{TemporalNeuralShapleyXAINet} (Pre-Trained + Fine-Tuned)}
 For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ on real hardware (SKAB $W=12$, UCI 6-Axis Robot $W=15$, Wire PCAPs $W=16$), \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ parameters) combines:
@@ -46,8 +71,8 @@ Every method is evaluated across six quantitative metrics:
 \begin{enumerate}
     \item \textbf{Top-1 and Top-3 Root-Cause Localization Accuracy (\%):} Fraction of fault events where the highest-ranked channel ($\arg\max_j \hat{\phi}_j$) or top-3 channels intersect the ground-truth root-cause set $S^*$.
     \item \textbf{Mean Reciprocal Rank ($\mathrm{MRR}$) \& $\mathrm{NDCG@3}$:} $\mathrm{MRR} = \frac{1}{N}\sum_{n=1}^N (\min_{i \in S^*_n} \mathrm{rank}_n(i))^{-1}$.
-    \item \textbf{Cross-Sensor Smearing Ratio ($\mathrm{SSR} \downarrow$):} Defined in \eqref{eq:ssr}, measuring the fraction of attribution energy leaked onto unattacked channels $j \notin S^*$.
-    \item \textbf{Deletion Faithfulness ($\Delta\text{Anomaly}\,\% \uparrow$):} Percentage reduction in anomaly score $\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2$ when the top-$k$ attributed sensors and their coupled cascade $(\mathbf{I}+\mathbf{C})^\top$ are surgically masked and healed.
+    \item \textbf{Cross-Sensor Smearing Ratio ($\mathrm{SSR} \downarrow$):} Defined in \Cref{eq:ssr}, measuring the fraction of attribution energy leaked onto unattacked channels $j \notin S^*$.
+    \item \textbf{Deletion Faithfulness ($\Delta\text{Anomaly}\,\% \uparrow$):} Defined in \Cref{eq:faithfulness}, measuring the percentage reduction in anomaly score $\|\mathbf{x}_t-\hat{\mathbf{x}}_t\|_2^2$ when the top-$k$ attributed sensors and their coupled cascade $(\mathbf{I}+\mathbf{C})^\top$ are surgically masked and healed.
     \item \textbf{Single-Threaded ONNX Latency ($\mu\text{s}$) \& SIMD Gate ($68.4\,\text{ns}$):} Un-clamped batch-1 CPU latency.
     \item \textbf{Closed-Loop Plant Continuity (\%):} Percentage of fault episodes maintained in safe continuous operation via surgical sensor quarantine (\Cref{alg:ch4_quarantine}) without whole-plant trips or physical CBF breaches.
 \end{enumerate}
