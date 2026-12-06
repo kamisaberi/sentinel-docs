@@ -6,7 +6,7 @@ The Explainable AI and Surgical Sensor Quarantine framework developed in this th
 \begin{enumerate}
     \item \textbf{Violation of Deterministic Control Deadlines:} Streaming 570-channel plant telemetry at $100\,\text{Hz}$ to external cloud analytics clusters incurs $50\text{--}500\,\text{ms}$ WAN round-trip jitter, whereas executing \texttt{KernelSHAP-320} locally requires $80.84\,\text{ms}$ per frame—both exceeding a $10\,\text{ms}$ PLC scan cycle.
     \item \textbf{Prohibitive Egress Bandwidth Economics:} Continuous high-dimensional sensor streaming across 20 municipal water treatment plants generates over $15\,\text{TB/month}$ of external WAN traffic, creating recurring cloud ingestion fees.
-    \item \textbf{Air-Gap Sovereignty Under NIS2 & IEC~62443:} Exporting live PLC register maps and actuator states outside the physical facility perimeter violates regulatory air-gap requirements.
+    \item \textbf{Air-Gap Sovereignty Under NIS2 \& IEC~62443:} Exporting live PLC register maps and actuator states outside the physical facility perimeter violates regulatory air-gap requirements.
 \end{enumerate}
 
 To eliminate these barriers, the Blackbox Sentinel Ecosystem enforces four deterministic invariants across all 15 production repositories:
@@ -68,8 +68,8 @@ Tier~1 and Tier~2 execute the two-stage inference pipeline depicted in \Cref{fig
 Unlike conventional safety interlocks that execute an abrupt binary trip (\texttt{Trip = 0}) whenever an anomaly is flagged, \texttt{ics-guard} leverages $S_{\text{quar}}$ to perform \textbf{Surgical Sensor Quarantine}:
 \begin{equation}
     \tilde{x}_{t,j} = \begin{cases}
-        \hat{x}_{t,j}, & \text{if } j \in S_{\text{quar}} \text{ (Compromised Sensor Quarantined)}, \\
-        x_{t,j}, & \text{if } j \notin S_{\text{quar}} \text{ (Healthy Sensor Retained)}.
+        \hat{x}_{t,j}, \& \text{if } j \in S_{\text{quar}} \text{ (Compromised Sensor Quarantined)}, \\
+        x_{t,j}, \& \text{if } j \notin S_{\text{quar}} \text{ (Healthy Sensor Retained)}.
     \end{cases}
 \end{equation}
 Immediately after substituting $\hat{x}_{t,j}$ on the quarantined channel(s), \texttt{ics-guard} evaluates the analytical water-dosing Control Barrier Function $h(\tilde{\mathbf{x}}_t) = \text{pH}_{\max} - \tilde{x}_{t,0} \ge 0$ in $12.05\,\text{ns}$. If the surgically healed state satisfies $h(\tilde{\mathbf{x}}_t) \ge 0$, the plant continues uninterrupted operation ($97.33\%$ verified continuity); if an unrecoverable multi-basin physical hazard remains, \texttt{ics-guard} triggers a deterministic fallback interlock ($0.00\%$ physical breaches).
