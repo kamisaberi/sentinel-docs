@@ -1,0 +1,28 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    width=12.5cm,
+    height=6.2cm,
+    xlabel={Conformal Risk Budget $\alpha$ (\%)},
+    ylabel={Operational Rate (\%)},
+    xmin=0.5, xmax=5.5,
+    ymin=0, ymax=108,
+    xtick={1,2,5},
+    xticklabels={$\alpha=1\%$, $\alpha=2\%$, $\alpha=5\%$},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=teal!85!black, mark=square*, thick] coordinates {(1,99.84) (2,99.97) (5,99.97)};
+\addplot[color=blue!75!black, mark=triangle*, thick] coordinates {(2,96.72) (5,100.0)};
+\addplot[color=red!75!black, mark=o, dashed, thick] coordinates {(1,1.74) (2,2.89) (5,6.00)};
+\addplot[color=orange!80!black, mark=diamond*, dashed, thick] coordinates {(2,0.23) (5,3.10)};
+\legend{Scenario 58 Campaign Zero-Day Recall, Real Wire Triton+DNP3 Recall, Scenario 58 Benign False Redirect, Real Wire Benign False Redirect}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Split-Conformal zero-day isolation recall versus empirical benign false-redirection rate across $\alpha \in \{1\%, 2\%, 5\%\}$ on Scenario~58 and genuine wire PCAP captures.}
+\label{fig:conformal_calibration}
+\end{figure}
