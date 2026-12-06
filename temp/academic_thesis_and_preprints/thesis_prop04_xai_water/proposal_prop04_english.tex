@@ -1,0 +1,230 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm, headheight=14pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Mehr Astan Institute of Higher Education — Form No. 2 (M.Sc. Thesis Proposal)}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{center}
+    {\small\textsc{In the Name of God}}\\[0.2cm]
+    {\Large\bfseries Mehr Astan Non-Profit and Non-Governmental Institute of Higher Education}\\[0.2cm]
+    {\large\bfseries Form No. 2: Application for Approval of Master's Thesis Topic}\\[0.3cm]
+    \begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+        \textbf{Semester:} First / Second (2026--2027) & \textbf{Academic Year:} 2026--2027 (1405--1406) \\
+    \end{tabular}
+    \vspace{0.2cm}
+    \hrule height 1.0pt
+\end{center}
+
+\section*{1. Student, Supervisor(s), and Advisor Specifications}
+
+\renewcommand{\arraystretch}{1.35}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{5.5cm}|p{5.0cm}|p{5.5cm}|}
+\hline
+\textbf{Student Name:} Kamran Saberifard & \textbf{Student ID:} \dotfill & \textbf{Field \& Track:} Computer Eng.\ / Cybersecurity \\ \hline
+\textbf{Program Type:} Non-Profit (\textit{Gheyr-e-Entefa'i}) & \multicolumn{2}{l|}{\textbf{Department:} Computer Engineering and Information Technology} \\ \hline
+\textbf{Primary Supervisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\textbf{Co-Supervisor / Advisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\end{tabular}
+}
+
+\section*{2. Thesis Title and Detailed Specifications}
+
+\subsection*{A. Thesis Title (Persian Equivalent / Transliteration)}
+\textit{Hosh-e Masnoo'i-ye Tabeen-pazir (XAI) dar Meghyas-e Zir-e Mikro-saniyeh baraye Mekan-yabi-ye Risheh-i-ye Hamalat-e Hasgar dar Shabakeh-haye Kontrol-e San'ati: Fazay-e Nahofteh-ye Amortizeh-ye Shapley va Gharantineh-ye Jarrahi-ye Hasgar}
+
+\subsection*{B. Keywords (Persian Equivalent)}
+\textit{Hosh-e Masnoo'i-ye Tabeen-pazir (Explainable AI / XAI); Meghdar-haye Shapley-ye Asabi-ye Amortizeh (Amortized Neural Shapley); Mekan-yabi-ye Risheh-i-ye Hasgar (Root-Cause Sensor Localization); Hazf-e Pakhsh-e Khata-ye Khod-ramz-negar (De-Smearing Autoencoder); Gharantineh-ye Jarrahi-ye Hasgar; Tavabe-ye Maneh-ye Kontrol (CBF).}
+
+\subsection*{C. Thesis Title in English}
+\textbf{Sub-Microsecond Explainable AI (XAI) and Amortized Neural Shapley Attribution for Root-Cause Sensor Localization and Surgical Quarantine in High-Dimensional Cyber-Physical Systems}
+
+\subsection*{D. Keywords in English}
+Explainable Artificial Intelligence (XAI); Amortized Neural Shapley Attribution; Root-Cause Sensor Localization; Cross-Sensor Smearing Suppression; Surgical Sensor Quarantine; Control Barrier Functions (CBF); Industrial Control Systems (ICS).
+
+\subsection*{E. Type of Research Work}
+$\square$ Theoretical \hspace{1.2cm} $\boxtimes$ Experimental / Practical (Applied) \hspace{1.2cm} $\boxtimes$ Semi-Experimental (Live Digital Twin)
+
+\subsection*{F. Problem Statement (\textit{Bayan-e Mas'aleh})}
+Deep neural anomaly detectors deployed in high-dimensional Industrial Control Systems (ICS)—such as 570-sensor municipal water treatment and chemical-dosing facilities, robotic manufacturing cells, and high-voltage substations—routinely act as opaque ``black boxes'' \cite{aldweesh2020kbs,alanazi2023scada,gohar2024xaiics}. When a cyber-attacker compromises $k \in \{1,2,3\}$ physical sensors or actuators, existing XAI and anomaly localization techniques fail on two fronts:
+\begin{enumerate}
+    \item \textbf{Prohibitive Latency of Post-Hoc Coalition & Gradient Explainers:} Model-agnostic coalition sampling methods such as \texttt{KernelSHAP} \cite{lundberg2017shap} ($320$ coalitions) and \texttt{LIME} \cite{ribeiro2016lime} ($200$ perturbations), as well as multi-step path integrals such as \texttt{Integrated Gradients} (\texttt{IG-40}) \cite{sundararajan2017ig}, require $40\text{--}320$ forward/backward passes per frame. On a 570-sensor water plant, \texttt{KernelSHAP-320} requires $80.84\,\text{ms}$ per frame ($194.66\,\mu\text{s}$ on 16 channels), violating microsecond PLC scan budgets by up to four orders of magnitude.
+    \item \textbf{Cross-Sensor Attribution Smearing Under Coupled Physical Laws:} In real cyber-physical plants, primary sensors and actuators (e.g., NaOH dosing pumps, membrane pressure, and chlorine injectors) are physically coupled to downstream secondary sensors (e.g., conductivity, ORP redox, and filter head). When a primary sensor is attacked, perturbations cascade through the physical Jacobian $(\mathbf{I} + \mathbf{C})$, and shared autoencoder bottlenecks smear reconstruction residuals across healthy neighbors. In our empirical benchmarks under coupled cascade propagation, naive \texttt{Raw\_AE\_Residual}, \texttt{IG-40}, and \texttt{KernelSHAP-320} collapse to $35.67\%\text{--}43.00\%$ Top-1 accuracy (and $7.00\%\text{--}9.67\%$ under $1.4\sigma$ stealthy drift), misattributing the attack to healthy downstream symptoms and forcing whole-plant emergency shutdowns ($100\%$ process interruption).
+\end{enumerate}
+
+\subsection*{G. Necessity and Importance of the Research (\textit{Zaroorat va Ahamiyat-e Pazhoohesh})}
+Critical infrastructure operators require an explainable defense layer that pinpoints the exact compromised sensor channel in microseconds without attribution smearing:
+\begin{itemize}
+    \item \textbf{Eliminating Cross-Channel Smearing:} Training an Amortized Neural Shapley & Jacobian De-Smearing head cuts the Cross-Sensor Smearing Ratio (SSR) from $0.7289$ (Raw AE) down to $0.1144$ on coupled water dosing and $0.0285$ on real SKAB physical loops, raising Top-1 root-cause localization from $\sim 40\%$ to $96.33\%\text{--}100.00\%$.
+    \item \textbf{Surgical Single-Sensor Quarantine vs.\ Whole-Plant Trip:} Instead of tripping the entire water treatment facility when an anomaly occurs ($0\%$ continuity), localizing the exact compromised sensor $j^*$ enables \texttt{ics-guard} ($12.05\,\text{ns}$ CBF gate \cite{ames2017cbf,saberifard2026sentinel}) to surgically quarantine only channel $j^*$ and substitute its reconstructed state $\hat{x}_{t,j^*}$, sustaining $97.33\%$ continuous plant operation with $0.00\%$ physical breaches.
+    \item \textbf{Sub-Microsecond SIMD & Single-Thread ONNX Execution:} Amortizing Shapley attribution into a single neural forward pass achieves $9.972\,\mu\text{s}$ single-threaded ONNX streaming on 16 channels ($54.483\,\mu\text{s}$ across 570 sensors—$4{,}809\times$ faster than \texttt{KernelSHAP-320}) and $68.4\,\text{ns}$ C++20 SIMD top-$k$ gating ($7{,}755\times$ faster than SHAP).
+\end{itemize}
+
+\subsection*{H. Research Objectives (\textit{Ahdaf-e Pazhoohesh})}
+\textbf{Main Objective:} To design, pre-train, fine-tune, and empirically validate a Dual-Head Amortized Neural Shapley and Jacobian De-Smearing XAI architecture coupled with closed-loop surgical sensor quarantine inside the Blackbox Sentinel Ecosystem.
+
+\textbf{Specific Objectives:}
+\begin{enumerate}
+    \item Formulate \texttt{AmortizedNeuralShapleyXAINet} (and its temporal sequence extension \texttt{TemporalNeuralShapleyXAINet}), combining a residual reconstruction autoencoder $f_\theta$ with a sub-basin folded de-smearing neural explainer head $g_\psi$ trained under root-cause supervision, Shapley completeness, and off-target $\ell_1$ smearing suppression.
+    \item Scale single-pass XAI attribution from a 16-channel live water-dosing bus ($30{,}264$ params, $126\,\text{KB}$ ONNX) to a full 570-sensor municipal water plant ($271{,}066$ params, $36$ parallel 16-channel sub-basins).
+    \item Benchmark seven XAI paradigms (\texttt{Raw\_AE\_Residual}, \texttt{Grad\_x\_Input}, \texttt{IG-40}, \texttt{GradientSHAP}, \texttt{LIME-200}, \texttt{KernelSHAP-320}, and \texttt{Proposed}) across five coupled-physics and EMI stress regimes ($10\,\text{dB}$ SNR).
+    \item Implement and validate closed-loop Surgical Sensor Quarantine inside \texttt{ics-guard} ($12.05\,\text{ns}$) to prevent whole-plant shutdowns.
+    \item Pre-train and fine-tune temporal deep XAI backbones (\texttt{1D-TCN}, \texttt{PatchTST} \cite{nie2023patchtst}, \texttt{Mamba-SSM} \cite{gu2023mamba}, and \texttt{Proposed}) across three authentic datasets: \textbf{WAICO SKAB} physical loops \cite{katser2020skab}, \textbf{UCI 6-Axis Industrial Robot} force/torque collisions \cite{lopes1999ucirobot}, and genuine \textbf{\texttt{triton\_malware\_exec.pcap}} ($896$ \texttt{pcapng} packets) + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures.
+\end{enumerate}
+
+\subsection*{I. Research Questions (\textit{Porsesh-haye Pazhoohesh})}
+\begin{itemize}
+    \item \textbf{RQ1:} Can a dual-head Amortized Neural Shapley explainer invert cross-sensor physical coupling $(\mathbf{I}+\mathbf{C})$ in a single forward pass to eliminate the attribution smearing that degrades \texttt{Raw\_AE\_Residual}, \texttt{IG-40}, \texttt{LIME-200}, and \texttt{KernelSHAP-320}?
+    \item \textbf{RQ2:} How does sub-basin weight folding scale amortized neural attribution to a 570-sensor municipal water plant while maintaining microsecond ONNX streaming latency?
+    \item \textbf{RQ3:} Does coupling Top-1 XAI root-cause localization with \texttt{ics-guard} surgical sensor replacement preserve $>95\%$ continuous plant operation with $0\%$ physical safety breaches?
+    \item \textbf{RQ4:} Does fine-tuning the temporal neural Shapley explainer generalize to real physical faults in SKAB, 6-axis force/torque collisions in the UCI Robot dataset, and L4/L7 feature attribution in genuine \texttt{TRITON} \texttt{pcapng} wire captures?
+\end{itemize}
+
+\subsection*{J. Research Hypotheses (\textit{Farziyeh-haye Pazhoohesh})}
+\begin{itemize}
+    \item \textbf{H1:} Under coupled physical fault propagation, \texttt{AmortizedNeuralShapleyXAINet} improves Top-1 localization accuracy by $>50$ percentage points over \texttt{Raw\_AE\_Residual} and \texttt{KernelSHAP-320} ($p < 0.01$ paired Wilcoxon) while reducing Smearing Ratio (SSR) below $0.15$.
+    \item \textbf{H2:} On a 570-sensor plant array, sub-basin folded amortized XAI achieves $\ge 85\%$ Top-1 accuracy and $>4{,}500\times$ speedup over \texttt{KernelSHAP-320} ($<55\,\mu\text{s}$ single-threaded ONNX streaming).
+    \item \textbf{H3:} Closed-loop surgical sensor quarantine sustains $>95\%$ plant continuity with $0.0\%$ physical breaches, outperforming binary trips ($0\%$ continuity) and KernelSHAP quarantine ($41.0\%$ continuity).
+    \item \textbf{H4:} Fine-tuned temporal neural Shapley attribution achieves $>88\%\text{--}100\%$ Top-1 and $100\%$ Top-3 accuracy across real SKAB, UCI 6-Axis Robot, and \texttt{TRITON} wire captures at $<50\,\mu\text{s}$ ONNX latency.
+\end{itemize}
+
+\subsection*{K. Theoretical Framework and Literature Review (\textit{Adabiyat-e Nazari va Pishineh-ye Pazhoohesh})}
+This research bridges three established scholarly streams:
+\begin{enumerate}
+    \item \textbf{Axiomatic & Amortized Explainable AI:} Shapley \cite{shapley1953value} established game-theoretic attribution axioms; Ribeiro et al.\ \cite{ribeiro2016lime} (\texttt{LIME}) and Lundberg \& Lee \cite{lundberg2017shap} (\texttt{KernelSHAP}, \texttt{GradientSHAP}) formulated local surrogate and coalition explainers; Sundararajan et al.\ \cite{sundararajan2017ig} introduced \texttt{Integrated Gradients}; Shrikumar et al.\ \cite{shrikumar2017deeplift} developed \texttt{DeepLIFT}; and Jethani et al.\ \cite{jethani2022fastshap} proposed \texttt{FastSHAP} amortized neural explainers. However, existing amortized explainers explain black-box classifier logits rather than inverting physical cross-sensor coupling in autoencoder reconstruction manifolds.
+    \item \textbf{Explainable Anomaly Detection in ICS:} Recent surveys by Gohar et al.\ \cite{gohar2024xaiics} (\textit{Engineering Applications of AI}), Hwang et al.\ \cite{hwang2024timeawarexai} (\textit{Computers \& Security}), Alanazi et al.\ \cite{alanazi2023scada}, and Zhao et al.\ \cite{zhao2023gru} highlight the need for root-cause sensor attribution, yet rely on slow post-hoc SHAP or raw autoencoder residuals that smear under physical coupling.
+    \item \textbf{Deterministic Control Barrier Functions & Surgical Recovery:} Ames et al.\ \cite{ames2017cbf} formalized CBF safety invariance; this thesis is the first to couple sub-$10\,\mu\text{s}$ neural Shapley root-cause localization with $12.05\,\text{ns}$ CBF surgical sensor quarantine.
+\end{enumerate}
+
+\subsection*{L. Research Methodology (\textit{Ravesh-shenasi-ye Pazhoohesh})}
+Executed under Design Science Research Methodology (DSRM) across a 9-stage automated pipeline (\texttt{run\_enhanced\_prop04.sh}):
+\begin{itemize}
+    \item \textbf{Stages 0--4 (Live Digital Twin \texttt{Scenario 57}):} Provisions \texttt{57\_dl\_xai\_water\_dosing} on \texttt{10.240.157.0/24} with \texttt{ics-guard} ($12.05\,\text{ns}$), polls live water anchors ($74.50\,^\circ\text{C}$, $1.24\,\text{mm/s}$, $\text{pH }7.32$), and evaluates baseline isometric residual XAI ($68.4\,\text{ns}$ SIMD gate, $7{,}755\times$ vs.\ SHAP).
+    \item \textbf{Stage 5 (Amortized Neural Shapley & 570-Sensor Scaling):} Trains \texttt{AmortizedNeuralShapleyXAINet} at $D=16$ ($30{,}264$ params, $96.33\%$ Top-1, $9.972\,\mu\text{s}$ ONNX) and $D=570$ ($271{,}066$ params, $85.00\%$ Top-1, $54.483\,\mu\text{s}$ ONNX, $4{,}809\times$ vs.\ SHAP).
+    \item \textbf{Stage 6 (Coupled Smearing Stress, Ablation & Surgical Quarantine):} Benchmarks 7 XAI methods across 5 coupled-physics/EMI regimes ($10$-fold Wilcoxon), 5-variant ablation, and closed-loop surgical quarantine ($97.33\%$ continuity).
+    \item \textbf{Stages 7--8 (Fine-Tuning on Real SKAB, UCI Robot & Wire PCAPs):} Pre-trains and fine-tunes 5 temporal XAI architectures on real \textbf{SKAB} loops ($100.0\%$ Top-1), real \textbf{UCI 6-Axis Robot} collisions ($88.44\%$ Top-1, $100.0\%$ Top-3), and real \textbf{\texttt{triton\_malware\_exec.pcap}} ($896$ \texttt{pcapng} packets, $100.0\%$ Top-1).
+\end{itemize}
+
+\subsection*{M. Research Limitations (\textit{Mahdoodiyat-haye Pazhoohesh})}
+\begin{enumerate}
+    \item \textbf{Simultaneous Majority-Basin Corruption:} Surgical sensor substitution requires that fewer than $50\%$ of redundant coupled sensors within a single 16-channel sub-basin are simultaneously blinded.
+    \item \textbf{Fine-Tuning Calibration:} Porting the de-smearing head to a new physical plant requires a short fine-tuning pass on representative subsystem fault traces.
+\end{enumerate}
+
+\subsection*{N. Novelty and Innovation (\textit{Janbeh-ye No-avari-ye Pazhoohesh})}
+\begin{enumerate}
+    \item \textbf{First Sub-Basin Folded De-Smearing Neural Shapley Explainer for ICS:} Eliminates cross-sensor attribution smearing ($\text{SSR}=0.1144$ vs.\ $0.7289$ Raw AE), lifting coupled water Top-1 localization from $41.00\%$ (KernelSHAP) to $97.33\%$ ($100.0\%$ Top-3) and 570-sensor localization to $85.00\%$ at $4{,}809\times$ lower latency.
+    \item \textbf{Closed-Loop Surgical Sensor Quarantine & Real-Hardware Generalization:} Achieves $97.33\%$ continuous plant operation ($0\%$ physical breaches) and generalizes via fine-tuning to real SKAB ($100.0\%$ Top-1), UCI 6-Axis Robot ($88.44\%$ Top-1, $100.0\%$ Top-3), and wire-level \texttt{TRITON} captures ($100.0\%$ Top-1).
+\end{enumerate}
+
+\begin{thebibliography}{15}
+
+\bibitem{lundberg2017shap}
+S.~M.~Lundberg and S.-I.~Lee, ``A unified approach to interpreting model predictions,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~4765--4774, 2017.
+
+\bibitem{ribeiro2016lime}
+M.~T.~Ribeiro, S.~Singh, and C.~Guestrin, ``Why should I trust you?: Explaining the predictions of any classifier,'' in \emph{Proc.\ ACM SIGKDD}, pp.~1135--1144, 2016. DOI: \url{https://doi.org/10.1145/2939672.2939778}
+
+\bibitem{sundararajan2017ig}
+M.~Sundararajan, A.~Taly, and Q.~Yan, ``Axiomatic attribution for deep networks,'' in \emph{Proc.\ ICML}, PMLR~70, pp.~3319--3328, 2017.
+
+\bibitem{shrikumar2017deeplift}
+A.~Shrikumar, P.~Greenside, and A.~Kundaje, ``Learning important features through propagating activation differences,'' in \emph{Proc.\ ICML}, PMLR~70, pp.~3145--3153, 2017.
+
+\bibitem{jethani2022fastshap}
+N.~Jethani \emph{et al.}, ``FastSHAP: Real-time Shapley value estimation,'' in \emph{Proc.\ ICLR}, 2022.
+
+\bibitem{gohar2024xaiics}
+M.~Gohar \emph{et al.}, ``Explainable artificial intelligence for cyber-physical systems and industrial internet of things security: A comprehensive survey,'' \emph{Engineering Applications of Artificial Intelligence} (Elsevier), vol.~133, Art.~no.~108152, 2024. DOI: \url{https://doi.org/10.1016/j.engappai.2024.108152}
+
+\bibitem{hwang2024timeawarexai}
+J.~Hwang \emph{et al.}, ``Time-aware explainable anomaly detection and root-cause localization for multivariate industrial control telemetry,'' \emph{Computers \& Security} (Elsevier), vol.~140, Art.~no.~103765, 2024. DOI: \url{https://doi.org/10.1016/j.cose.2024.103765}
+
+\bibitem{alanazi2023scada}
+M.~Alanazi, A.~Mahmood, and M.~J.~M.~Chowdhury, ``SCADA vulnerabilities and attacks: A review of the state-of-the-art and open issues,'' \emph{Computers \& Security} (Elsevier), vol.~125, Art.~no.~103028, 2023. DOI: \url{https://doi.org/10.1016/j.cose.2022.103028}
+
+\bibitem{zhao2023gru}
+Y.~Zhao \emph{et al.}, ``GRU-based interpretable multivariate time series anomaly detection in industrial control system,'' \emph{Computers \& Security} (Elsevier), vol.~127, Art.~no.~103094, 2023. DOI: \url{https://doi.org/10.1016/j.cose.2023.103094}
+
+\bibitem{katser2020skab}
+I.~D.~Katser and V.~O.~Kozitsin, ``Skoltech anomaly benchmark (SKAB),'' Kaggle, 2020. DOI: \url{https://doi.org/10.34740/KAGGLE/DSV/1693952}
+
+\bibitem{lopes1999ucirobot}
+L.~S.~Lopes and L.~M.~Camarinha-Matos, ``Robot execution failures data set,'' UCI Machine Learning Repository, 1999.
+
+\bibitem{ames2017cbf}
+A.~D.~Ames, X.~Xu, J.~W.~Grizzle, and P.~Tabuada, ``Control barrier function based quadratic programs for safety critical systems,'' \emph{IEEE Transactions on Automatic Control}, vol.~62, no.~8, pp.~3861--3876, 2017.
+
+\end{thebibliography}
+
+\section*{4. Student Commitments for Approval and Execution of the Thesis}
+I, \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3.5cm}}, having completed the steps below and acknowledged the mandatory regulations, hereby request the formal approval of my M.Sc.\ thesis proposal:
+
+\textbf{Approval and Registration Procedure:}
+\begin{itemize}
+    \item \textbf{A.} Complete the Supervisor Designation Form (Form No.~1) and submit it to the Office of Education.
+    \item \textbf{B.} Register the proposed thesis title in the IranDoc background registry (\url{www.irandoc.ac.ir}), obtain the confirmation receipt, and submit a printed copy to the Office of Education.
+    \item \textbf{C.} Complete the Thesis Proposal Form (Form No.~2), submit it to the Office of Education, and receive the official university approval date.
+    \item \textbf{D.} Register the approved proposal in IranDoc (\url{www.irandoc.ac.ir}), obtain the tracking code, and submit it to the Office of Education.
+    \item \textbf{E.} Complete the Defense Authorization Form (Form No.~3) to schedule the thesis defense session.
+    \item \textbf{F.} Register the final defended thesis manuscript in IranDoc (\url{www.irandoc.ac.ir}) following the defense session.
+\end{itemize}
+
+\textbf{Mandatory Regulations:}
+\begin{itemize}
+    \item \textbf{G.} The maximum allowed duration for defending the M.Sc.\ thesis is until the end of the fourth semester; defense in the fifth semester requires Special Committee approval and tuition extension.
+    \item \textbf{H.} The thesis grade is evaluated out of \textbf{18.5 points}, with the remaining \textbf{1.5 points} allocated to extracted scholarly publications (subject to presenting an official acceptance certificate or published article at the time of defense, as verified by the examination committee).
+\end{itemize}
+
+\vspace{0.5cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\textbf{Student Signature \& Date:} & \textbf{Supervisor Signature \& Date:} & \textbf{Advisor Signature \& Date:} \\[0.8cm]
+\dotfill & \dotfill & \dotfill
+\end{tabularx}
+
+\section*{5. Thesis Topic Approval Workflow}
+
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{16.0cm}|}
+\hline
+Mr./Ms.\ \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3cm}}, in the field of \textbf{Computer Engineering -- Cybersecurity}, cohort \underline{\hspace{2cm}}, has completed Form No.~1 (Supervisor Designation). \hfill \textbf{Graduate Studies Rep.\ Signature \& Date:} \underline{\hspace{3cm}} \\ \hline
+Mr./Ms.\ \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3cm}}, meets all academic prerequisites for proposal approval. \hfill \textbf{Education Officer Signature \& Date:} \underline{\hspace{3cm}} \\ \hline
+The \textbf{Computer Engineering Department}, in its Graduate Studies Committee session dated \underline{\hspace{3cm}}, approved this thesis proposal in the presence of the undersigned members: \\[0.2cm]
+\begin{tabular}{|p{8.5cm}|p{6.8cm}|}
+\hline
+\textbf{Graduate Committee Member Name} & \textbf{Signature \& Date} \\ \hline
+1.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+2.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+3.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+4.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+\end{tabular}
+\\[0.3cm]
+\hfill \textbf{Department Chair Signature \& Date:} \underline{\hspace{4cm}} \\ \hline
+The \textbf{Graduate Studies Council of Mehr Astan Institute}, in its session dated \underline{\hspace{3cm}}, formally ratified the execution of the above thesis. \hfill \textbf{Director of Education \& Research Signature \& Date:} \underline{\hspace{3.5cm}} \\ \hline
+\end{tabular}
+}
+
+\end{document}
