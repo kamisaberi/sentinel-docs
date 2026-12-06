@@ -10,6 +10,29 @@ Our multi-tier empirical evidence directly resolves all four research questions 
     \item \textbf{RQ4 / H4 (Confirmed):} On real physical SKAB cross-faults ($1.0000$ AUROC) and port-agnostic real wire \texttt{TRITON} \texttt{pcapng} captures ($0.9994$ AUROC, $100.0\%$ Triton isolation), \texttt{Proposed\_Temporal\_Shannon\_AE\_Conformal} outperformed \texttt{1D-TCN}, \texttt{PatchTST}, and \texttt{Mamba-SSM} ($p = 1.953 \times 10^{-3}$) at $31.50\text{--}31.80\,\mu\text{s}$ single-threaded ONNX streaming latency.
 \end{itemize}
 
+\section{Comparative Threat-Model Coverage Matrix}
+\Cref{tab:ch7_threat_coverage} synthesizes threat-model resilience across six adversarial ICS vectors, showing that \textbf{Entropy-Gated XDR} is the sole architecture delivering complete coverage across known signatures, stealthy near-manifold mimicry, severe EMI, and genuine wire-level zero-days without violating PLC scan budgets.
+
+\begin{table}[htbp]
+\centering
+\caption{Threat-model coverage matrix across six adversarial ICS attack vectors and competing detection paradigms.}
+\label{tab:ch7_threat_coverage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Adversarial Threat Vector} & \textbf{Static Firewall / Decoy} & \textbf{MSP / TCN-MSP} & \textbf{Energy / PatchTST} & \textbf{MC-Drop / Mahal} & \textbf{Proposed Entropy-Gated XDR} \\
+\midrule
+Known IEC-104 / Modbus Spoof & Partial (Static Rules) & High ID Acc & High ID Acc & High ID Acc & \textbf{$100.0\%$ ID + $<0.84\,\mu\text{s}$ Drop} \\
+Stealthy Coil Mimicry & Bypassed & $0.9345$ AUROC & $0.7327$ AUROC & $0.9971$ AUROC & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
+Low-Amplitude Sensor Drift & Bypassed & $0.6024$ AUROC & $0.5653$ AUROC & $0.9404$ AUROC & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
+Protocol Replay with Jitter & Bypassed & $0.7347$ AUROC & $0.6307$ AUROC & $0.9700$ AUROC & \textbf{$0.9996$ AUROC ($0.03\%$ FPR95)} \\
+Severe Industrial EMI ($10\,\text{dB}$) & Unprotected & $0.4212$ (Fails) & $0.3831$ (Fails) & $0.3743$ (Fails) & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
+Unseen \texttt{TRITON} / SKAB Faults & Unbounded Risk & $0.1011\text{--}0.5464$ & $0.2786\text{--}0.3687$ & $0.5289\text{--}0.9933$ & \textbf{$0.9994\text{--}1.0000$ ($100\%$ Triton)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \section{Theoretical Insight: Why Logit-Only SOTA Collapses on Real ICS}
 A central theoretical finding of this monograph is the systematic inversion ($0.1011\text{--}0.3687$ AUROC) exhibited by logit-only temporal baselines (\texttt{TCN-MSP} and \texttt{PatchTST-Energy}) on unseen SKAB Valve-2/Rotor faults and wire \texttt{DNP3}/\texttt{TRITON} traffic. Because ReLU/GELU feature norms scale monotonically with abnormal sensor excursions (such as hydraulic pressure surges or elevated payload byte entropy), logits along a dominant known class ray grow larger in magnitude than during steady-state operation:
 \begin{equation}
