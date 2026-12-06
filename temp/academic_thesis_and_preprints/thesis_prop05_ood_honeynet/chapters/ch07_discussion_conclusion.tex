@@ -11,12 +11,16 @@ Our multi-tier empirical evidence directly resolves all four research questions 
 \end{itemize}
 
 \section{Theoretical Insight: Why Logit-Only SOTA Collapses on Real ICS}
-A central theoretical finding of this monograph is the systematic inversion ($0.1011\text{--}0.3687$ AUROC) exhibited by logit-only temporal baselines (\texttt{TCN-MSP} and \texttt{PatchTST-Energy}) on unseen SKAB Valve-2/Rotor faults and wire \texttt{DNP3}/\texttt{TRITON} traffic. Because ReLU/GELU feature norms scale monotonically with abnormal sensor excursions (e.g., severe cavitation pressure spikes or burst packet entropy), logits along a dominant known class ray grow larger in magnitude than during steady-state operation, driving softmax entropy downward and energy scores lower. Fusing temperature-scaled Shannon entropy with input-space autoencoder reconstruction surprise and latent Mahalanobis density resolves this fundamental geometric pathology.
+A central theoretical finding of this monograph is the systematic inversion ($0.1011\text{--}0.3687$ AUROC) exhibited by logit-only temporal baselines (\texttt{TCN-MSP} and \texttt{PatchTST-Energy}) on unseen SKAB Valve-2/Rotor faults and wire \texttt{DNP3}/\texttt{TRITON} traffic. Because ReLU/GELU feature norms scale monotonically with abnormal sensor excursions (such as hydraulic pressure surges or elevated payload byte entropy), logits along a dominant known class ray grow larger in magnitude than during steady-state operation:
+\begin{equation}
+    \|\mathbf{h}(\mathbf{x}_{\text{OOD}})\|_2 > \|\mathbf{h}(\mathbf{x}_{\text{ID}})\|_2 \implies \max_k z_{L,k}(\mathbf{x}_{\text{OOD}}) \gg \max_k z_{L,k}(\mathbf{x}_{\text{ID}}).
+\end{equation}
+Consequently, raw softmax entropy drops and Helmholtz free energy appears artificially confident—inverting the ROC curve below $0.50$. Fusing temperature-scaled Shannon entropy with input-space autoencoder reconstruction surprise ($e_{\text{rec}}$) and latent Mahalanobis density ($D_M$) eliminates this fundamental geometric pathology.
 
 \section{Limitations and Operational Boundaries}
 Three engineering boundaries guide real-world deployment:
 \begin{enumerate}
-    \item \textbf{Exchangeability Under Seasonal Process Drift:} Split-Conformal bounds hold whenever calibration and production blocks remain exchangeable; major plant turnarounds or seasonal load transitions require periodic online quantile recalibration (e.g., sliding-window Adaptive Conformal Inference).
+    \item \textbf{Exchangeability Under Seasonal Process Drift:} Split-Conformal bounds hold whenever calibration and production blocks remain exchangeable; major plant turnarounds or seasonal load transitions require periodic online quantile recalibration via Adaptive Conformal Inference (ACI).
     \item \textbf{Decoy Interaction Depth:} Extended multi-day adversary engagement inside \texttt{mock\_plc} depends on maintaining realistic stateful ladder-logic register responses across diverse vendor dialects.
     \item \textbf{Physical Observability Boundaries:} As corroborated by complementary Proposition~17 findings, complete blinding of primary current/voltage sensors necessitates cooperative Physics-Informed Neural Network (PINN) state reconstruction (\texttt{prop11}).
 \end{enumerate}
