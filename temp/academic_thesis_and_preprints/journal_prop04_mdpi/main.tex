@@ -329,7 +329,7 @@ Policy: KernelSHAP-320 Quarantine & 41.00\% Continuity & 59.00\% Trip & 0.00\% B
 
 
 \subsection{Cross-Sensor Smearing, Deletion Faithfulness \& Mechanistic Failure Analysis}
-Table/Figure~\ref{tab:stage6_faith,fig:ssr_bars,fig:quarantine_bars} quantify explanation faithfulness and closed-loop plant continuity. Across all five coupled stress regimes, our explainer slashes Cross-Sensor Smearing Ratio ($\mathrm{SSR}$) by $2.3\times\text{--}6.4\times$ while doubling Counterfactual Deletion Faithfulness ($30.15\%$ vs.\ $16.74\%$ Raw AE on Coupled Cascade; $27.74\%$ vs.\ $7.02\%$ KernelSHAP on $1.4\sigma$ Drift). Mechanistically, four distinct failure modes explain competing collapses:
+Table~\ref{tab:stage6_faith} and Figures~\ref{fig:ssr_bars} and~\ref{fig:quarantine_bars} quantify explanation faithfulness and closed-loop plant continuity. Across all five coupled stress regimes, our explainer slashes Cross-Sensor Smearing Ratio ($\mathrm{SSR}$) by $2.3\times\text{--}6.4\times$ while doubling Counterfactual Deletion Faithfulness ($30.15\%$ vs.\ $16.74\%$ Raw AE on Coupled Cascade; $27.74\%$ vs.\ $7.02\%$ KernelSHAP on $1.4\sigma$ Drift). Mechanistically, four distinct failure modes explain competing collapses:
 \begin{enumerate}
     \item \textbf{Autoencoder Residual Bleeding:} Shared latent bottlenecks spread reconstruction error across healthy coupled neighbors ($\mathrm{SSR}=0.7289\text{--}0.8939$).
     \item \textbf{Gradient Saturation \& Off-Manifold Rays:} \texttt{Grad$\times$In}, \texttt{IG-40}, and \texttt{GradientSHAP} integrate along linear rays violating physical conservation laws ($6.33\%\text{--}9.67\%$ Top-1 on $1.4\sigma$ drift).
@@ -584,12 +584,12 @@ Plant Continuity Under Spoof & $0.00\%$ (Binary Trip) & $\mathbf{97.33\%}$ ($0.0
 \toprule
 \textbf{Artifact} & \textbf{Filename} & \textbf{Size} & \textbf{SHA-256 Prefix} \\
 \midrule
-Stage 1 Forensic Vault & \texttt{xai_water_corpus.slab} & 160,032\,B & \texttt{ae2f420ab4b58882...} \\
-Stage 5 16-Ch XAI ONNX & \texttt{prop04_stage5_xai_16ch.onnx} & 126,427\,B & \texttt{b1e5a41ebb3db3c9...} \\
-Stage 5 570-Ch XAI ONNX & \texttt{prop04_stage5_xai_570ch.onnx} & 1,095,621\,B & \texttt{443ea235be32ed38...} \\
-Stage 7 SKAB XAI ONNX & \texttt{prop04_stage7_skab_xai.onnx} & 190,398\,B & \texttt{75c1745433db8e20...} \\
-Stage 7 UCI Robot ONNX & \texttt{prop04_stage7_uci_robot_xai.onnx} & 197,454\,B & \texttt{4e9bd781cf5119c1...} \\
-Stage 7 Wire TRITON ONNX & \texttt{prop04_stage7_wire_xai.onnx} & 199,806\,B & \texttt{c76235063757b575...} \\
+Stage 1 Forensic Vault & \texttt{xai\_water\_corpus.slab} & 160,032\,B & \texttt{ae2f420ab4b58882...} \\
+Stage 5 16-Ch XAI ONNX & \texttt{prop04\_stage5\_xai\_16ch.onnx} & 126,427\,B & \texttt{b1e5a41ebb3db3c9...} \\
+Stage 5 570-Ch XAI ONNX & \texttt{prop04\_stage5\_xai\_570ch.onnx} & 1,095,621\,B & \texttt{443ea235be32ed38...} \\
+Stage 7 SKAB XAI ONNX & \texttt{prop04\_stage7\_skab\_xai.onnx} & 190,398\,B & \texttt{75c1745433db8e20...} \\
+Stage 7 UCI Robot ONNX & \texttt{prop04\_stage7\_uci\_robot\_xai.onnx} & 197,454\,B & \texttt{4e9bd781cf5119c1...} \\
+Stage 7 Wire TRITON ONNX & \texttt{prop04\_stage7\_wire\_xai.onnx} & 199,806\,B & \texttt{c76235063757b575...} \\
 \bottomrule
 \end{tabular}%
 }

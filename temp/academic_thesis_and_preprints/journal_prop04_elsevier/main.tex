@@ -534,6 +534,62 @@ Selective-SSM (Mamba) Saliency & 28.43\% & 59.41\% & 0.7490 & 11.39\% & 72.96\% 
 \label{fig:pareto_journal}
 \end{figure}
 
+
+\subsection{High-Dimensional Scaling ($D=16$ vs.\ $D=570$) \& $\mathrm{NDCG@3}$ Fidelity}
+\Cref{fig:els_16_vs_570} illustrates how unamortized explainers degrade sharply as plant dimensionality expands from $D=16$ to $D=570$ sensors (\texttt{KernelSHAP-320} falls from $43.00\%$ to $30.00\%$ Top-1 while latency explodes to $80.84\,\text{ms}$), whereas sub-basin weight folding preserves $85.00\%$ Top-1 ($91.67\%$ Top-3) at $54.483\,\mu\text{s}$ ONNX latency. \Cref{tab:els_ndcg_matrix} confirms consistent $\mathrm{NDCG@3}$ ranking dominance ($0.7963\text{--}1.0000$) across every benchmark.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\columnwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=6.5pt,
+    width=10.2cm,
+    height=4.7cm,
+    ymin=0, ymax=112,
+    ylabel={Top-1 Accuracy (\%)},
+    symbolic x coords={Raw, Grad, IG, GSHAP, LIME, SHAP, Prop},
+    xtick=data,
+    xticklabels={Raw AE, Grad, IG-40, GSHAP, LIME, SHAP, \textbf{Prop.}},
+    legend style={at={(0.5,1.16)}, anchor=south, legend columns=2, font=\scriptsize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=cyan!65!black] coordinates {(Raw,43.0) (Grad,46.7) (IG,37.7) (GSHAP,40.0) (LIME,44.3) (SHAP,43.0) (Prop,96.3)};
+\addplot[fill=teal!85!black] coordinates {(Raw,46.7) (Grad,37.5) (IG,30.8) (GSHAP,33.3) (LIME,25.0) (SHAP,30.0) (Prop,85.0)};
+\legend{16-Ch Coupled Water ($D=16$), 570-Sensor Plant ($D=570$)}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{High-dimensional Top-1 scaling comparison from $D=16$ channels to $D=570$ coupled sensors.}
+\label{fig:els_16_vs_570}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Information-retrieval ranking quality ($\mathrm{NDCG@3}\uparrow$) across all synthetic, stress, and real benchmarks.}
+\label{tab:els_ndcg_matrix}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Benchmark / Regime} & \textbf{Raw AE} & \textbf{IG / PatchTST} & \textbf{SHAP / Mamba} & \textbf{Proposed} \\
+\midrule
+16-Ch Coupled Water & 0.5686 & 0.4921 & 0.5414 & \textbf{0.9587} \\
+570-Sensor Full Plant & 0.5979 & 0.3096 & 0.3471 & \textbf{0.7963} \\
+Coupled Cascade Dosing & 0.5525 & 0.4935 & 0.5299 & \textbf{0.9609} \\
+Stealthy $1.4\sigma$ Drift & 0.2907 & 0.1928 & 0.2517 & \textbf{0.9260} \\
+Severe $10\,\text{dB}$ EMI & 0.4853 & 0.4797 & 0.5222 & \textbf{0.8370} \\
+Real SKAB Physical & 0.3620 & 0.2661 & 0.3195 & \textbf{0.9973} \\
+Real UCI 6-Axis Robot & 0.3713 & 0.3566 & 0.3840 & \textbf{0.9540} \\
+Real Wire TRITON+DNP3 & 0.9482 & 0.9160 & 0.7019 & \textbf{1.0000} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \section{Industrial Assurance Case, Edge Sizing, and Operational Economics}
 \label{sec:assurance}
 
@@ -592,6 +648,47 @@ Temporal Wire PCAP ($W=16$, Stage~7) & $45{,}384$ & $199.81\,\text{KB}$ & $39.22
 }
 \end{table}
 
+
+
+\subsection{IEC~62443 Compliance \& Four-Pillar Defense-in-Depth Integration}
+\Cref{tab:els_iec62443} maps our controls onto IEC~62443-4-2 SL-3/SL-4 requirements, while \cref{fig:els_4pillar} positions Proposition~04 within the Blackbox Sentinel four-pillar pipeline alongside eBPF kernel vaccines ($<0.84\,\mu\text{s}$), conformal HoneyNet redirection ($8.79\,\mu\text{s}$), and predictive survival CBF clamping ($-84.8\%$ jerk).
+
+\begin{table}[htbp]
+\centering
+\caption{Alignment of Amortized Neural Shapley XAI \& Surgical Quarantine with IEC~62443-4-2 (SL-3/SL-4).}
+\label{tab:els_iec62443}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{IEC~62443 FR} & \textbf{Requirement} & \textbf{Proposition~04 Enforcement} \\
+\midrule
+FR~3 Integrity & Sensor/model integrity & De-smearing XAI + TPM~2.0 PCRs 0, 2, 10 \\
+FR~6 Response & Real-time forensics & $9.97\text{--}54.48\,\mu\text{s}$ ONNX + \texttt{.slab} v2 \\
+FR~7 Availability & Prevent false trips & Surgical healing ($97.33\%$ continuity, $0\%$ breach) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\columnwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.35cm and 0.35cm,
+    box/.style={draw, rounded corners=3pt, minimum width=2.1cm, minimum height=0.85cm, align=center, font=\tiny}
+]
+\node[box, fill=gray!12] (p20) {\textbf{Pillar 1}\\eBPF Drop\\$<0.84\,\mu\text{s}$};
+\node[box, fill=orange!12, right=of p20] (p05) {\textbf{Pillar 2}\\Entropy XDR\\Zero-Day Decoy};
+\node[box, fill=teal!12, right=of p05] (p04) {\textbf{Pillar 3 (This)}\\Neural Shapley\\$97.3\%$ Cont.};
+\node[box, fill=blue!10, right=of p04] (p17) {\textbf{Pillar 4}\\Survival CBF\\$-84.8\%$ Jerk};
+\draw[-{Stealth}, thick] (p20) -- (p05);
+\draw[-{Stealth}, thick] (p05) -- (p04);
+\draw[-{Stealth}, thick] (p04) -- (p17);
+\end{tikzpicture}%
+}
+\caption{Four-pillar Blackbox Sentinel defense-in-depth integration.}
+\label{fig:els_4pillar}
+\end{figure}
 
 \subsection{Zero-Egress Operational Economics \& Artifact Provenance}
 Streaming raw IEEE-754 \texttt{float32} telemetry from 20 municipal water facilities (570 sensors each at $100\,\text{Hz}$ over $2.592\times 10^6\,\text{s/month}$) generates $11.82\,\text{TB/month}$ of raw WAN payload prior to TLS/JSON overhead. Executing Amortized Neural Shapley XAI and surgical quarantine locally on TPM~2.0-attested edge nodes eliminates cloud egress ($\mathbf{\$0.00}$) while preserving $97.33\%$ plant continuity (\cref{tab:utility_economics}). \Cref{tab:artifact_provenance} records live SHA-256 cryptographic prefixes and exact byte sizes of every executed binary artifact.

@@ -363,3 +363,57 @@ Stage 7 Wire TRITON XAI ONNX & \texttt{prop04_stage7_wire_xai.onnx} & 199,806\,B
 }
 \end{table}
 
+\section{Stage 7 Real-World Mean Reciprocal Rank ($\mathrm{MRR}$) \& Full ONNX Latency Distribution}
+\Cref{fig:app_stage7_mrr_bars} and \Cref{tab:app_stage7_onnx_ci} summarize the complete Mean Reciprocal Rank ($\mathrm{MRR}$) gains and exact single-threaded \texttt{onnxruntime} latency percentiles ($p_{50}, p_{95}, p_{99}$) across all three real-world datasets from \texttt{prop04\_stage7\_real\_datasets\_xai.json}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=11pt,
+    width=13.2cm,
+    height=5.2cm,
+    ymin=0, ymax=1.14,
+    ylabel={Mean Reciprocal Rank (MRR $\uparrow$)},
+    symbolic x coords={SKAB, UCIRobot, WireTriton},
+    xtick=data,
+    xticklabels={Real SKAB Physical Loops, Real UCI 6-Axis Robot, Real Wire TRITON+DNP3},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=4, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!65] coordinates {(SKAB,0.544) (UCIRobot,0.356) (WireTriton,0.939)};
+\addplot[fill=orange!75] coordinates {(SKAB,0.424) (UCIRobot,0.388) (WireTriton,0.911)};
+\addplot[fill=blue!55] coordinates {(SKAB,0.490) (UCIRobot,0.418) (WireTriton,0.753)};
+\addplot[fill=teal!85!black] coordinates {(SKAB,1.000) (UCIRobot,0.942) (WireTriton,1.000)};
+\legend{Raw AE Residual, PatchTST Rollout, Mamba Saliency, \textbf{Proposed Fine-Tuned XAI}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Mean Reciprocal Rank ($\mathrm{MRR}\uparrow$) across real SKAB, UCI 6-Axis Robot, and Wire \texttt{TRITON+DNP3} benchmarks.}
+\label{fig:app_stage7_mrr_bars}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Stage~5 and Stage~7 single-threaded ONNX streaming latency percentile distribution (\texttt{batch=1}, CPUExecutionProvider).}
+\label{tab:app_stage7_onnx_ci}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Exported ONNX Model} & \textbf{Params / Size} & \textbf{Mean ($\mu\text{s}$)} & \textbf{p50 ($\mu\text{s}$)} & \textbf{p95 ($\mu\text{s}$)} & \textbf{p99 ($\mu\text{s}$)} & \textbf{Throughput (fps)} \\
+\midrule
+\texttt{prop04\_stage5\_xai\_16ch.onnx} & $30{,}264$ / $126.4\,\text{KB}$ & $9.972$ & $9.552$ & $10.163$ & $11.112$ & $100{,}283.8$ \\
+\texttt{prop04\_stage5\_xai\_570ch.onnx} & $271{,}066$ / $1{,}095.6\,\text{KB}$ & $54.483$ & $49.075$ & $78.054$ & $167.389$ & $18{,}354.3$ \\
+\texttt{prop04\_stage7\_skab\_xai.onnx} & $43{,}032$ / $190.4\,\text{KB}$ & $36.330$ & $34.364$ & $50.255$ & $88.050$ & $27{,}525.5$ \\
+\texttt{prop04\_stage7\_uci\_robot\_xai.onnx} & $44{,}796$ / $197.5\,\text{KB}$ & $47.997$ & $38.076$ & $99.970$ & $172.755$ & $20{,}834.5$ \\
+\texttt{prop04\_stage7\_wire\_xai.onnx} & $45{,}384$ / $199.8\,\text{KB}$ & $39.219$ & $36.769$ & $52.115$ & $70.539$ & $25{,}498.1$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
