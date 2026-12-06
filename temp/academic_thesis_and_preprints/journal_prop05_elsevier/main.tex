@@ -84,7 +84,7 @@ To contextualize our contribution, \cref{tab:head_to_head} compares \textbf{Entr
 \textbf{Architectural Dimension} & \textbf{Max-Softmax (MSP)} & \textbf{ODIN / Energy-OOD} & \textbf{MC-Dropout (10x)} & \textbf{Static Honeypot} & \textbf{Proposed Entropy-Gated XDR} \\
 \midrule
 Inference Passes per Frame & Single Pass & $1\text{--}2$ Passes (Grad) & 10 Stochastic Passes & N/A (Passive) & \textbf{Single Deterministic Pass} \\
-5-Domain OOD AUROC / FPR95 & $0.7924$ / $79.18\%$ & $0.8235$ / $71.40\%$ & $0.8529$ / $68.83\%$ & None (Reactive) & \textbf{$0.9961$ / $1.40\%$} \\
+5-Domain OOD AUROC / FPR95 & $0.7924$ / $79.18\%$ & $0.8235$ / $73.29\%$ & $0.8529$ / $68.83\%$ & None (Reactive) & \textbf{$0.9961$ / $1.40\%$} \\
 $10\,\text{dB}$ EMI \& Drift Resilience & $0.421\text{--}0.602$ AUROC & $0.383\text{--}0.565$ AUROC & $0.51\text{--}0.64$ AUROC & Unprotected & \textbf{$1.0000$ AUROC ($0.00\%$ FPR95)} \\
 Real SKAB Cross-Fault AUROC & $0.1011$ (TCN-MSP) & $0.2786$ (PatchTST) & $0.5289$ (Mamba) & None & \textbf{$1.0000$ ($0.38\%$ False Redir.)} \\
 Real Wire \texttt{TRITON} Recall & $54.64\%$ AUROC & $36.87\%$ AUROC & $99.33\%$ AUROC & Static Exposure & \textbf{$0.9994$ AUROC / $100.0\%$ Recall} \\
@@ -263,7 +263,7 @@ Our nine-stage automated experimental harness executes deterministically across 
 \toprule
 \textbf{Benchmark} & \textbf{$\Delta\text{AUROC}$ Gain} & \textbf{FPR95 Reduction} & \textbf{Wilcoxon $p$} \\
 \midrule
-5-Domain Open-Set & $+0.1432$ vs.\ MC-Drop & $56.6\times$ vs.\ MSP & $<10^{-3}$ \\
+5-Domain Open-Set & $+0.1432$ vs.\ MC-Drop & $56.6\times$ vs.\ MSP & $0.0625 ($n=5$)$ \\
 Low-Amp Drift & $+0.3976$ vs.\ MSP & $0.00\%$ (Eliminated) & $1.95\times 10^{-3}$ \\
 Severe $10\,\text{dB}$ EMI & $+0.5788$ vs.\ MSP & $0.00\%$ (Eliminated) & $1.95\times 10^{-3}$ \\
 Real SKAB Cross-Fault & $+0.4711$ vs.\ Mamba & $0.00\%$ ($99.6\%$ TCN) & $1.95\times 10^{-3}$ \\
@@ -292,9 +292,9 @@ Real Wire \texttt{TRITON} & $+0.4530$ vs.\ TCN-MSP & $858\times$ vs.\ TCN-MSP & 
 ]
 \fill[teal!10] (axis cs:0,95) rectangle (axis cs:35,105);
 \addplot[only marks, mark=square*, mark size=3pt, color=teal!85!black] coordinates {(1.955,99.61) (8.786,100.0) (31.498,99.94) (31.795,100.0)};
-\addplot[only marks, mark=triangle*, mark size=3pt, color=red!75!black] coordinates {(1.85,79.24) (4.865,10.11) (18.614,54.64)};
-\addplot[only marks, mark=diamond*, mark size=3pt, color=orange!85!black] coordinates {(1.92,82.35) (10.711,27.86) (39.569,36.87)};
-\addplot[only marks, mark=o, mark size=3pt, color=blue!75!black] coordinates {(6.84,85.29) (12.254,42.12) (18.439,99.33)};
+\addplot[only marks, mark=triangle*, mark size=3pt, color=red!75!black] coordinates {(1.955,79.24) (4.865,10.11) (18.614,54.64)};
+\addplot[only marks, mark=diamond*, mark size=3pt, color=orange!85!black] coordinates {(2.052,82.35) (10.711,27.86) (39.569,36.87)};
+\addplot[only marks, mark=o, mark size=3pt, color=blue!75!black] coordinates {(6.890,85.29) (12.254,42.12) (18.439,99.33)};
 \legend{\textbf{Proposed XDR}, MSP / TCN, Energy / PatchTST, MC-Drop / Mamba}
 \end{axis}
 \end{tikzpicture}%
@@ -337,7 +337,7 @@ Real Wire \texttt{TRITON} & $+0.4530$ vs.\ TCN-MSP & $858\times$ vs.\ TCN-MSP & 
 \end{figure*}
 
 \subsection{Baseline Five-Domain \& Live Scenario 58 Performance}
-Across the five-domain baseline workbench, \textbf{Proposed Shannon Entropy XDR} achieves $\mathbf{0.9961}$ OOD AUROC and slashes FPR95 to $\mathbf{1.40\%}$—compared with $79.18\%$ for Max-Softmax ($0.7924$ AUROC), $71.40\%$ for Energy-OOD ($0.8235$ AUROC), and $68.83\%$ for 10-pass MC-Dropout ($0.8529$ AUROC)—while reducing unscaled ECE to $0.0228$ (vs.\ $0.1328$ MSP) at $1.955\,\mu\text{s}$ inference ($3.5\times$ faster than MC-Dropout).
+Across the five-domain baseline workbench, \textbf{Proposed Shannon Entropy XDR} achieves $\mathbf{0.9961}$ OOD AUROC and slashes FPR95 to $\mathbf{1.40\%}$—compared with $79.18\%$ for Max-Softmax ($0.7924$ AUROC), $73.29\%$ for Energy-OOD ($0.8235$ AUROC), and $68.83\%$ for 10-pass MC-Dropout ($0.8529$ AUROC)—while reducing unscaled ECE to $0.0228$ (vs.\ $0.1328$ MSP) at $1.955\,\mu\text{s}$ inference ($3.5\times$ faster than MC-Dropout).
 
 Inside live digital twin \texttt{Scenario 58} (\cref{tab:stage5_cal}), \texttt{DualEntropyClassifierAutoencoder} isolates $100.00\%$ ($786/786$) of Triton/Stuxnet frames at $1.53\%$ benign redirection. Under Stage~5's strict 80/20 calibration split ($T^*=0.250$), \texttt{CalibratedDualHeadOODNet} attains $100.00\%$ ID test accuracy with strictly unscaled $\text{ECE} = 0.0000$ and $\text{Brier} = 0.0000$, while single-threaded \texttt{onnxruntime} batch-1 streaming measures $\mathbf{8.786\,\mu\text{s}}$ mean latency ($\mathbf{28.608\,\mu\text{s}}$ p99, $113{,}811.9\,\text{fps}$) paired with the $12.05\,\text{ns}$ \texttt{ics-guard} CBF gate.
 
@@ -375,11 +375,11 @@ Because clean synthetic splits saturate all detectors at $1.0000$ AUROC ($p=1.0$
 \toprule
 \textbf{Hard Near-OOD / EMI Stress Regime} & \textbf{MSP} & \textbf{ODIN} & \textbf{Energy} & \textbf{Mahalanobis} & \textbf{Proposed AUROC} & \textbf{Prop.\ FPR95} & \textbf{Wilcoxon $p$} \\
 \midrule
-Stealthy Coil Mimicry & 0.9345 & 0.9329 & 0.7327 & 0.9971 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
-Low-Amplitude Sensor Drift & 0.6024 & 0.6251 & 0.5653 & 0.9404 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
-Protocol Replay with Jitter & 0.7347 & 0.7130 & 0.6307 & 0.9700 & \textbf{0.9996} & \textbf{0.03\%} & $1.95\times 10^{-3}$ \\
-Industrial EMI ($\text{SNR} = 20\,\text{dB}$) & 0.4371 & 0.4534 & 0.4022 & 0.4182 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
-Severe EMI ($\text{SNR} = 10\,\text{dB}$) & 0.4212 & 0.4408 & 0.3831 & 0.3743 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Stealthy Coil Mimicry & 0.9345 & 0.7565 & 0.7327 & 0.9971 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Low-Amplitude Sensor Drift & 0.6024 & 0.5411 & 0.5653 & 0.9404 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Protocol Replay with Jitter & 0.7347 & 0.6427 & 0.6307 & 0.9700 & \textbf{0.9996} & \textbf{0.03\%} & $1.95\times 10^{-3}$ \\
+Industrial EMI ($\text{SNR} = 20\,\text{dB}$) & 0.4371 & 0.4961 & 0.4022 & 0.4182 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Severe EMI ($\text{SNR} = 10\,\text{dB}$) & 0.4212 & 0.4730 & 0.3831 & 0.3743 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -553,8 +553,8 @@ To align with IEC~62443 industrial certification workflows, \cref{fig:gsn_prop05
 \toprule
 \textbf{Deployed Artifact} & \textbf{Params} & \textbf{ONNX Size} & \textbf{Mean / p99 Lat.} & \textbf{Throughput} \\
 \midrule
-Frame \texttt{DualEntropyNet} & $2{,}800$ & $21.77\,\text{KB}$ & $5.48\,\mu\text{s}$ batch & $>180{,}000\,\text{fps}$ \\
-Frame \texttt{CalibratedDualHead} & $13{,}556$ & $65.00\,\text{KB}$ & $8.79 / 28.61\,\mu\text{s}$ & $113{,}812\,\text{fps}$ \\
+Frame \texttt{DualEntropyNet} & $4{,}220$ & $21.77\,\text{KB}$ & $5.48\,\mu\text{s}$ batch & $>180{,}000\,\text{fps}$ \\
+Frame \texttt{CalibratedDualHead} & $15{,}348$ & $65.00\,\text{KB}$ & $8.79 / 28.61\,\mu\text{s}$ & $113{,}812\,\text{fps}$ \\
 Temporal SKAB ($W=12$) & $27{,}795$ & $124\,\text{KB}$ & $31.80 / 96.65\,\mu\text{s}$ & $31{,}451\,\text{wps}$ \\
 Temporal Wire PCAP ($W=16$) & $26{,}410$ & $118\,\text{KB}$ & $31.50 / 73.73\,\mu\text{s}$ & $31{,}748\,\text{wps}$ \\
 \texttt{ics-guard} + \texttt{xdp\_drop.o} & 0\,B Heap & Native C++20 & $12.05\,\text{ns}$ / $<0.84\,\mu\text{s}$ & $10.25\text{--}41.84\text{M EPS}$ \\

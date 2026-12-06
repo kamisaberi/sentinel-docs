@@ -7,8 +7,8 @@ This chapter presents the complete empirical evaluation of Entropy-Gated XDR acr
 Before examining individual experimental tiers, \Cref{fig:ch6_domain_matrix_auroc,fig:ch6_fpr95_reduction,fig:ch6_latency_vs_auroc_pareto} establish the macro-level empirical dominance of \textbf{Proposed Entropy-Gated XDR} across all seven evaluation regimes:
 \begin{itemize}
     \item \textbf{Uniform $99.6\%\text{--}100.0\%$ AUROC Stability (\Cref{fig:ch6_domain_matrix_auroc}):} While Max-Softmax, Energy-OOD, Mahalanobis, 1D-TCN, and PatchTST exhibit catastrophic collapses down to $10.1\%\text{--}60.2\%$ AUROC under low-amplitude drift, $10\,\text{dB}$ EMI, real SKAB cross-faults, and wire-level \texttt{TRITON}/\texttt{DNP3}, our router maintains $99.61\%\text{--}100.00\%$ AUROC universally.
-    \item \textbf{$56\times\text{--}858\times$ False-Alarm Reduction (\Cref{fig:ch6_fpr95_reduction}):} At $95\%$ zero-day recall, competing logit-based baselines suffer $71.40\%\text{--}99.62\%$ FPR95 (rendering automated mitigation unusable due to false alarms), whereas our framework slashes FPR95 to $1.40\%$ on 5-domain telemetry, $0.00\%$ on SKAB, and $0.11\%$ on real wire \texttt{TRITON}.
-    \item \textbf{Strict Pareto Optimality (\Cref{fig:ch6_latency_vs_auroc_pareto}):} Our router uniquely occupies the sub-$35\,\mu\text{s}$, $>99.6\%$ AUROC corner—running $3.5\times$ faster than 10-pass MC-Dropout in PyTorch ($1.955\,\mu\text{s}$ vs.\ $6.84\,\mu\text{s}$) and $8.786\,\mu\text{s}$ in single-threaded ONNX streaming.
+    \item \textbf{$56\times\text{--}858\times$ False-Alarm Reduction (\Cref{fig:ch6_fpr95_reduction}):} At $95\%$ zero-day recall, competing logit-based baselines suffer $73.29\%\text{--}99.62\%$ FPR95 (rendering automated mitigation unusable due to false alarms), whereas our framework slashes FPR95 to $1.40\%$ on 5-domain telemetry, $0.00\%$ on SKAB, and $0.11\%$ on real wire \texttt{TRITON}.
+    \item \textbf{Strict Pareto Optimality (\Cref{fig:ch6_latency_vs_auroc_pareto}):} Our router uniquely occupies the sub-$35\,\mu\text{s}$, $>99.6\%$ AUROC corner—running $3.5\times$ faster than 10-pass MC-Dropout in PyTorch ($1.955\,\mu\text{s}$ vs.\ $6.890\,\mu\text{s}$) and $8.786\,\mu\text{s}$ in single-threaded ONNX streaming.
 \end{itemize}
 
 \input{figures/fig_ch6_domain_matrix_auroc}
@@ -27,11 +27,11 @@ Before examining individual experimental tiers, \Cref{fig:ch6_domain_matrix_auro
 \toprule
 \textbf{Evaluation Tier / Benchmark} & \textbf{Best Competing Baseline} & \textbf{Proposed Result} & \textbf{$\Delta\text{AUROC}$ Gain} & \textbf{FPR95 Reduction} & \textbf{Wilcoxon $p$} \\
 \midrule
-Tier~1: 5-Domain Baseline & MC-Dropout ($0.8529$ / $68.83\%$) & \textbf{$0.9961$ / $1.40\%$} & $+0.1432$ ($+16.8\%$) & $49.2\times$ ($56.6\times$ vs.\ MSP) & $< 10^{-3}$ \\
+Tier~1: 5-Domain Baseline & MC-Dropout ($0.8529$ / $68.83\%$) & \textbf{$0.9961$ / $1.40\%$} & $+0.1432$ ($+16.8\%$) & $49.2\times$ ($56.6\times$ vs.\ MSP) & $0.0625 ($n=5$)$ \\
 Stage~6: Stealthy Coil Mimicry & Mahalanobis ($0.9971$) / MSP ($0.9345$) & \textbf{$1.0000$ / $0.00\%$} & $+0.0655$ vs.\ MSP & Eliminated ($0.00\%$) & $1.953 \times 10^{-3}$ \\
 Stage~6: Low-Amplitude Sensor Drift & Mahalanobis ($0.9404$) / MSP ($0.6024$) & \textbf{$1.0000$ / $0.00\%$} & $+0.3976$ vs.\ MSP & Eliminated ($0.00\%$) & $1.953 \times 10^{-3}$ \\
 Stage~6: Protocol Replay + Jitter & Mahalanobis ($0.9700$) / MSP ($0.7347$) & \textbf{$0.9996$ / $0.03\%$} & $+0.2649$ vs.\ MSP & $>1{,}000\times$ vs.\ MSP & $1.953 \times 10^{-3}$ \\
-Stage~6: Severe Industrial EMI ($10\,\text{dB}$) & ODIN ($0.4408$) / MSP ($0.4212$) & \textbf{$1.0000$ / $0.00\%$} & $+0.5788$ vs.\ MSP & Eliminated ($0.00\%$) & $1.953 \times 10^{-3}$ \\
+Stage~6: Severe Industrial EMI ($10\,\text{dB}$) & ODIN ($0.4730$) / MSP ($0.4212$) & \textbf{$1.0000$ / $0.00\%$} & $+0.5788$ vs.\ MSP & Eliminated ($0.00\%$) & $1.953 \times 10^{-3}$ \\
 Stage~7: Real SKAB Cross-Fault & Mamba-SSM ($0.5289$ / $56.82\%$) & \textbf{$1.0000$ / $0.00\%$} & $+0.4711$ ($+0.8989$ vs.\ TCN) & Eliminated ($0.00\%$) & $1.953 \times 10^{-3}$ \\
 Stage~7: Real Wire \texttt{TRITON} + \texttt{DNP3} & Mamba-SSM ($0.9933$ / $3.56\%$) & \textbf{$0.9994$ / $0.11\%$} & $+0.4530$ vs.\ TCN-MSP & $32.4\times$ vs.\ Mamba ($858\times$ vs.\ TCN) & $1.953 \times 10^{-3}$ \\
 \bottomrule
@@ -51,9 +51,9 @@ Across the foundational five-domain Hendrycks-Gimpel open-set suite (\texttt{pro
 \toprule
 \textbf{Uncertainty Method (5-Domain Aggregate)} & \textbf{OOD AUROC ($\uparrow$)} & \textbf{FPR95 ($\downarrow$)} & \textbf{ECE ($\downarrow$)} & \textbf{Latency / Frame} \\
 \midrule
-Max-Softmax Probability (MSP) & 0.7924 & 79.18\% & 0.1328 & $1.85\,\mu\text{s}$ \\
-Energy-Based OOD Score & 0.8235 & 71.40\% & 0.1190 & $1.92\,\mu\text{s}$ \\
-Monte-Carlo Dropout (10 Stochastic Passes) & 0.8529 & 68.83\% & 0.1045 & $6.84\,\mu\text{s}$ ($3.5\times$ slower) \\
+Max-Softmax Probability (MSP) & 0.7924 & 79.18\% & 0.1328 & $1.955\,\mu\text{s}$ \\
+Energy-Based OOD Score & 0.8235 & 73.29\% & 0.1129 & $2.052\,\mu\text{s}$ \\
+Monte-Carlo Dropout (10 Stochastic Passes) & 0.8529 & 68.83\% & 0.1165 & $6.890\,\mu\text{s}$ ($3.52\times$ slower) \\
 \textbf{Proposed Normalized Shannon Entropy XDR} & \textbf{0.9961} & \textbf{1.40\%} & \textbf{0.0228} & \textbf{$1.955\,\mu\text{s}$} \\
 \bottomrule
 \end{tabular}%
@@ -65,7 +65,7 @@ Inside live containerized substation twin \texttt{58\_dl\_shannon\_ood\_honeynet
 
 \input{figures/prop05_live_ood_tikz}
 
-As detailed in \Cref{tab:ch6_stage5}, \texttt{CalibratedDualHeadOODNet} ($13{,}556$ parameters) optimizes NLL temperature $T^* = 0.250$, maintaining $100.00\%$ ID test accuracy with strictly unscaled $\mathrm{ECE} = 0.0000$ and $\mathrm{Brier} = 0.0000$. Single-threaded \texttt{onnxruntime} streaming executes in $\mathbf{8.786\,\mu\text{s}}$ mean latency ($p_{50} = 7.98\,\mu\text{s}$, $p_{99} = 28.608\,\mu\text{s}$, $\mathbf{113{,}811.9\,\text{fps}}$) alongside the $12.05\,\text{ns}$ \texttt{ics-guard} CBF gate. \Cref{tab:ch6_stage5_conf} records the corresponding Split-Conformal threshold calibration across $\alpha \in \{0.01, 0.02, 0.05\}$.
+As detailed in \Cref{tab:ch6_stage5}, \texttt{CalibratedDualHeadOODNet} ($15{,}348$ parameters) optimizes NLL temperature $T^* = 0.250$, maintaining $100.00\%$ ID test accuracy with strictly unscaled $\mathrm{ECE} = 0.0000$ and $\mathrm{Brier} = 0.0000$. Single-threaded \texttt{onnxruntime} streaming executes in $\mathbf{8.786\,\mu\text{s}}$ mean latency ($p_{50} = 7.98\,\mu\text{s}$, $p_{99} = 28.608\,\mu\text{s}$, $\mathbf{113{,}811.9\,\text{fps}}$) alongside the $12.05\,\text{ns}$ \texttt{ics-guard} CBF gate. \Cref{tab:ch6_stage5_conf} records the corresponding Split-Conformal threshold calibration across $\alpha \in \{0.01, 0.02, 0.05\}$.
 
 \begin{table}[htbp]
 \centering
@@ -121,11 +121,11 @@ Conversely, \textbf{Proposed Shannon-AE-Conformal XDR} sustains $\mathbf{0.9996\
 \toprule
 \textbf{Hard Near-OOD / EMI Regime} & \textbf{MSP} & \textbf{ODIN} & \textbf{Energy} & \textbf{Mahalanobis} & \textbf{Proposed AUROC} & \textbf{Prop.\ FPR95} & \textbf{Wilcoxon $p$} \\
 \midrule
-Stealthy Coil Mimicry & 0.9345 & 0.9329 & 0.7327 & 0.9971 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
-Low-Amplitude Sensor Drift & 0.6024 & 0.6251 & 0.5653 & 0.9404 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
-Protocol Replay with Jitter & 0.7347 & 0.7130 & 0.6307 & 0.9700 & \textbf{0.9996} & \textbf{0.03\%} & $1.95\times 10^{-3}$ \\
-Industrial EMI ($\text{SNR}=20\,\text{dB}$) & 0.4371 & 0.4534 & 0.4022 & 0.4182 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
-Severe EMI ($\text{SNR}=10\,\text{dB}$) & 0.4212 & 0.4408 & 0.3831 & 0.3743 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Stealthy Coil Mimicry & 0.9345 & 0.7565 & 0.7327 & 0.9971 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Low-Amplitude Sensor Drift & 0.6024 & 0.5411 & 0.5653 & 0.9404 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Protocol Replay with Jitter & 0.7347 & 0.6427 & 0.6307 & 0.9700 & \textbf{0.9996} & \textbf{0.03\%} & $1.95\times 10^{-3}$ \\
+Industrial EMI ($\text{SNR}=20\,\text{dB}$) & 0.4371 & 0.4961 & 0.4022 & 0.4182 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
+Severe EMI ($\text{SNR}=10\,\text{dB}$) & 0.4212 & 0.4730 & 0.3831 & 0.3743 & \textbf{1.0000} & \textbf{0.00\%} & $1.95\times 10^{-3}$ \\
 \bottomrule
 \end{tabular}%
 }
@@ -172,7 +172,7 @@ $\alpha = 0.05$ ($\hat{q}=1.4766$) & $3{,}185 / 3{,}186$ & $99.97\%$ & $6.00\%$ 
 \midrule
 Static Honeypot (\texttt{Conpot}/\texttt{HoneyPLC}) & Opportunistic Scan Only & Unbounded if Inline & None (No XDP Drop) & None \\
 MSP-Gated Decoy Router & Poor ($0.42\text{--}0.60$ AUROC) & High ($79.2\%\text{--}99.6\%$ FPR95) & Uncalibrated & None \\
-Energy-Gated Decoy Router & Poor ($0.28\text{--}0.57$ AUROC) & High ($71.4\%\text{--}88.0\%$ FPR95) & Uncalibrated & None \\
+Energy-Gated Decoy Router & Poor ($0.28\text{--}0.57$ AUROC) & High ($73.3\%\text{--}87.5\%$ FPR95) & Uncalibrated & None \\
 \textbf{Proposed Conformal Shannon-XDR} & \textbf{$99.97\%$ Campaign / $100\%$ Triton} & \textbf{Bounded $\le \alpha$ ($0.23\%\text{--}0.38\%$)} & \textbf{$<0.84\,\mu\text{s}$ \texttt{xdp\_drop.o}} & \textbf{\texttt{ics-guard} $12.05\,\text{ns}$} \\
 \bottomrule
 \end{tabular}%

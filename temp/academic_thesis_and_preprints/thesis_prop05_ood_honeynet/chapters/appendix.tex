@@ -165,7 +165,7 @@ Bridge Subnet & \texttt{10.240.158.0/24} (GW \texttt{.1}) & Isolated Docker Brid
     grid style=dashed
 ]
 \addplot[fill=teal!80!black] coordinates {(Scen58,8.8) (SKAB,31.8) (WirePCAP,31.5)};
-\addplot[fill=blue!60!black] coordinates {(Scen58,12.1) (SKAB,42.6) (WirePCAP,35.7)};
+\addplot[fill=blue!60!black] coordinates {(Scen58,10.4) (SKAB,42.6) (WirePCAP,35.7)};
 \addplot[fill=orange!80!black] coordinates {(Scen58,28.6) (SKAB,96.6) (WirePCAP,73.7)};
 \legend{Mean Latency, p95 Latency, p99 Tail Latency}
 \end{axis}
@@ -187,11 +187,11 @@ Bridge Subnet & \texttt{10.240.158.0/24} (GW \texttt{.1}) & Isolated Docker Brid
 \toprule
 \textbf{Sentinel Domain Cartridge} & \textbf{MSP AUROC / FPR95} & \textbf{MC-Dropout 10x AUROC} & \textbf{Proposed AUROC} & \textbf{Proposed FPR95} \\
 \midrule
-\texttt{ics-guard} (Substation / SCADA) & $0.8012$ / $76.40\%$ & $0.8615$ & $\mathbf{0.9974}$ & $\mathbf{1.15\%}$ \\
-\texttt{ccsds-guard} (Aerospace / UAV) & $0.7850$ / $81.20\%$ & $0.8490$ & $\mathbf{0.9958}$ & $\mathbf{1.52\%}$ \\
-\texttt{net-guard} (5G UPF / Core) & $0.7990$ / $77.80\%$ & $0.8582$ & $\mathbf{0.9969}$ & $\mathbf{1.24\%}$ \\
-\texttt{motion-guard} (Surgical Kinematics) & $0.7885$ / $80.10\%$ & $0.8510$ & $\mathbf{0.9955}$ & $\mathbf{1.48\%}$ \\
-\texttt{vision-guard} (Endoscopic Perception) & $0.7883$ / $80.40\%$ & $0.8448$ & $\mathbf{0.9949}$ & $\mathbf{1.61\%}$ \\
+\texttt{ics-guard} (Substation / SCADA) & $0.8116$ / $68.49\%$ & $0.8733$ & $\mathbf{0.9972}$ & $\mathbf{1.37\%}$ \\
+\texttt{ccsds-guard} (Aerospace / UAV) & $0.8248$ / $82.47\%$ & $0.8943$ & $\mathbf{0.9988}$ & $\mathbf{0.63\%}$ \\
+\texttt{net-guard} (5G UPF / Core) & $0.7642$ / $85.14\%$ & $0.8045$ & $\mathbf{0.9946}$ & $\mathbf{2.94\%}$ \\
+\texttt{motion-guard} (Surgical Kinematics) & $0.7531$ / $76.40\%$ & $0.8230$ & $\mathbf{0.9948}$ & $\mathbf{0.99\%}$ \\
+\texttt{vision-guard} (Endoscopic Perception) & $0.8081$ / $83.38\%$ & $0.8695$ & $\mathbf{0.9951}$ & $\mathbf{1.08\%}$ \\
 \midrule
 \textbf{Five-Domain Aggregate Mean} & \textbf{$0.7924$ / $79.18\%$} & \textbf{$0.8529$ ($68.83\%$ FPR95)} & \textbf{$0.9961$} & \textbf{$1.40\%$} \\
 \bottomrule
@@ -219,9 +219,9 @@ Bridge Subnet & \texttt{10.240.158.0/24} (GW \texttt{.1}) & Isolated Docker Brid
     ymajorgrids=true,
     grid style=dashed
 ]
-\addplot[fill=gray!65] coordinates {(ICS,80.1) (CCSDS,78.5) (Net,79.9) (Motion,78.9) (Vision,78.8)};
-\addplot[fill=blue!55] coordinates {(ICS,86.2) (CCSDS,84.9) (Net,85.8) (Motion,85.1) (Vision,84.5)};
-\addplot[fill=teal!85!black] coordinates {(ICS,99.7) (CCSDS,99.6) (Net,99.7) (Motion,99.6) (Vision,99.5)};
+\addplot[fill=gray!65] coordinates {(ICS,81.2) (CCSDS,82.5) (Net,76.4) (Motion,75.3) (Vision,80.8)};
+\addplot[fill=blue!55] coordinates {(ICS,87.3) (CCSDS,89.4) (Net,80.5) (Motion,82.3) (Vision,87.0)};
+\addplot[fill=teal!85!black] coordinates {(ICS,99.7) (CCSDS,99.9) (Net,99.5) (Motion,99.5) (Vision,99.5)};
 \legend{Max-Softmax (MSP), MC-Dropout (10x), \textbf{Proposed Shannon-XDR}}
 \end{axis}
 \end{tikzpicture}%
@@ -242,11 +242,11 @@ Bridge Subnet & \texttt{10.240.158.0/24} (GW \texttt{.1}) & Isolated Docker Brid
 \toprule
 \textbf{Benchmark / Regime} & \textbf{Comparator Baseline} & \textbf{Proposed Mean} & \textbf{Baseline Mean} & \textbf{Mean Diff} & \textbf{95\% CI} & \textbf{Wilcoxon $p$} \\
 \midrule
-Stage~6: Stealthy Coil Mimicry & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.9355 & +0.0645 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
-Stage~6: Low-Amplitude Drift & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.6020 & +0.3980 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
-Stage~6: Protocol Replay + Jitter & \texttt{MSP\_MaxSoftmax} & 0.9996 & 0.7350 & +0.2646 & [0.9991, 1.0000] & $1.953 \times 10^{-3}$ \\
-Stage~6: Industrial EMI ($20\,\text{dB}$) & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.4375 & +0.5625 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
-Stage~6: Severe EMI ($10\,\text{dB}$) & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.4215 & +0.5785 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
+Stage~6: Stealthy Coil Mimicry & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.9343 & +0.0657 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
+Stage~6: Low-Amplitude Drift & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.6041 & +0.3959 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
+Stage~6: Protocol Replay + Jitter & \texttt{MSP\_MaxSoftmax} & 0.9997 & 0.7367 & +0.2630 & [0.9994, 0.9999] & $1.953 \times 10^{-3}$ \\
+Stage~6: Industrial EMI ($20\,\text{dB}$) & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.4371 & +0.5629 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
+Stage~6: Severe EMI ($10\,\text{dB}$) & \texttt{MSP\_MaxSoftmax} & 1.0000 & 0.4223 & +0.5777 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
 Stage~7: Real SKAB Cross-Fault & \texttt{TCN\_MSP\_Baseline} & 1.0000 & 0.0917 & +0.9083 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
 Stage~7: Real SKAB Cross-Fault & \texttt{PatchTST\_Energy\_OOD} & 1.0000 & 0.2725 & +0.7275 & [1.0000, 1.0000] & $1.953 \times 10^{-3}$ \\
 Stage~7: Real Wire \texttt{TRITON+DNP3} & \texttt{TCN\_MSP\_Baseline} & 0.9994 & 0.5426 & +0.4567 & [0.9989, 0.9998] & $1.953 \times 10^{-3}$ \\
@@ -366,11 +366,11 @@ Listings~\ref{lst:app_stage5_json} and~\ref{lst:app_stage7_json} archive the exa
   },
   "onnx_single_thread_streaming": {
     "available": true, "frames_benchmarked": 2000,
-    "mean_us": 8.786, "p50_us": 7.98, "p95_us": 12.14, "p99_us": 28.608,
+    "mean_us": 8.786, "p50_us": 8.075, "p95_us": 10.449, "p99_us": 28.608,
     "throughput_fps": 113811.9
   },
   "ics_guard_deterministic_gate_ns": 12.05,
-  "n_params": 13556
+  "n_params": 15348
 }
 \end{lstlisting}
 

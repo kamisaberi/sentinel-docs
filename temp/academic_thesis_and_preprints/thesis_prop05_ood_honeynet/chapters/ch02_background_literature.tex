@@ -50,7 +50,7 @@ Liang et al.\ \cite{liang2018odin} attempt to widen the softmax gap between ID a
 \begin{equation}
     \tilde{\mathbf{x}} = \mathbf{x} - \varepsilon\,\mathrm{sign}\!\left(-\nabla_{\mathbf{x}} \ln \max_k p_k(\mathbf{x}; T)\right), \qquad S_{\text{ODIN}}(\mathbf{x}) = 1 - \max_k p_k(\tilde{\mathbf{x}}; T).
 \end{equation}
-ODIN requires a full forward pass, backpropagation through the entire network to obtain $\nabla_{\mathbf{x}}$, and a second forward pass—tripling runtime latency ($1.69\text{--}4.33\,\mu\text{s}$ batch) and collapsing to $0.4408\text{--}0.6251$ AUROC under EMI and sensor drift.
+ODIN requires a full forward pass, backpropagation through the entire network to obtain $\nabla_{\mathbf{x}}$, and a second forward pass—tripling runtime latency ($1.69\text{--}4.33\,\mu\text{s}$ batch) and collapsing to $0.4730\text{--}0.5411$ AUROC under EMI and sensor drift.
 
 \subsection{Helmholtz Free Energy-OOD}
 Liu et al.\ \cite{liu2020energy} discard softmax normalization entirely, interpreting the negative log-partition function as a Helmholtz free energy over logits:
@@ -83,7 +83,7 @@ Although Mahalanobis excels on clean latent shifts ($0.9971$ on coil mimicry), i
 \textbf{Method} & \textbf{Forward Passes} & \textbf{Backward Pass?} & \textbf{Observed Space} & \textbf{Primary Empirical Blind Spot} \\
 \midrule
 MSP \cite{hendrycks2017msp} & $1$ & No & Simplex ratios $\mathbf{p}$ & ReLU logit-norm inflation ($0.1011$ SKAB) \\
-ODIN \cite{liang2018odin} & $2$ & Yes ($\nabla_{\mathbf{x}}$) & Perturbed logits & Gradient overhead + drift collapse ($0.6251$) \\
+ODIN \cite{liang2018odin} & $2$ & Yes ($\nabla_{\mathbf{x}}$) & Perturbed logits & Gradient overhead + drift collapse ($0.5411$) \\
 Energy-OOD \cite{liu2020energy} & $1$ & No & Logit log-sum-exp & High-norm OOD spikes ($0.2786$ SKAB) \\
 MC-Dropout \cite{gal2016dropout} & $M=10$ & No & Posterior variance & $10\times$ latency penalty + $68.83\%$ FPR95 \\
 Mahalanobis \cite{lee2018mahalanobis} & $1$ & No & Latent $\mathbf{z} \in \mathbb{R}^{d_z}$ & Severe $10\,\text{dB}$ EMI ($0.3743$ AUROC) \\
