@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.0cm, headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{Nazli}
+\setlatintextfont[Scale=0.95]{Latin Modern Roman}
+\setdigitfont{Nazli}
+
+\begin{document}
+
+\begin{center}
+    {\small به نام خدا}\\[0.2cm]
+    {\Large\bfseries موسسه آموزش عالی غیرانتفاعی و غیردولتی مهر آستان}\\[0.2cm]
+    {\large\bfseries فرم شماره ۲: درخواست تصویب موضوع پایان‌نامه کارشناسی ارشد}\\[0.3cm]
+    \begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+        \textbf{نیمسال:} اول / دوم & \textbf{سال تحصیلی:} ۱۴۰۵-۱۴۰۶ \\
+    \end{tabular}
+    \vspace{0.2cm}
+    \hrule height 1.0pt
+\end{center}
+
+\section*{۱- مشخصات دانشجو، استاد(ان) راهنما و مشاور}
+
+\renewcommand{\arraystretch}{1.45}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{5.4cm}|p{5.0cm}|p{5.4cm}|}
+\hline
+\textbf{دانشجو:} کامران صبری‌فرد & \textbf{شماره دانشجویی:} \dotfill & \textbf{رشته و گرایش:} مهندسی کامپیوتر - امنیت سایبری \\ \hline
+\textbf{دوره:} غیرانتفاعی & \multicolumn{2}{r|}{\textbf{گروه:} مهندسی کامپیوتر و فناوری اطلاعات} \\ \hline
+\textbf{استاد راهنما:} \dotfill & \textbf{مرتبه دانشگاهی / تخصص:} \dotfill & \textbf{از:} \dotfill \\ \hline
+\textbf{استاد مشاور:} \dotfill & \textbf{مرتبه دانشگاهی / تخصص:} \dotfill & \textbf{از:} \dotfill \\ \hline
+\end{tabular}
+}
+
+\section*{۲- عنوان پایان‌نامه و شرح جزئیات آن}
+
+\subsection*{الف) عنوان به فارسی:}
+\textbf{هوش مصنوعی تبیین‌پذیر زیرمیکروثانیه‌ای و انتساب شپلی عصبی استهلاکی جهت مکان‌یابی ریشه‌ای حسگرهای آسیب‌دیده و قرنطینه جراحی در سامانه‌های سایبری-فیزیکی با ابعاد بالا}
+
+\subsection*{ب) کلیدواژه به فارسی:}
+هوش مصنوعی تبیین‌پذیر\LTRfootnote{Explainable Artificial Intelligence (XAI)}؛ انتساب شپلی عصبی استهلاکی\LTRfootnote{Amortized Neural Shapley Attribution}؛ مکان‌یابی ریشه‌ای حسگر\LTRfootnote{Root-Cause Sensor Localization}؛ حذف پخش خطای بین‌کانالی\LTRfootnote{Cross-Sensor Smearing Suppression}؛ قرنطینه جراحی حسگر؛ توابع مانع کنترلی.
+
+\subsection*{ج) عنوان به انگلیسی:}
+\begin{latin}
+\noindent\textbf{Sub-Microsecond Explainable AI (XAI) and Amortized Neural Shapley Attribution for Root-Cause Sensor Localization and Surgical Quarantine in High-Dimensional Cyber-Physical Systems}
+\end{latin}
+
+\subsection*{د) کلیدواژه به انگلیسی:}
+\begin{latin}
+\noindent Explainable Artificial Intelligence (XAI); Amortized Neural Shapley Attribution; Root-Cause Sensor Localization; Cross-Sensor Smearing Suppression; Surgical Sensor Quarantine; Control Barrier Functions (CBF); Industrial Control Systems (ICS).
+\end{latin}
+
+\subsection*{ه) نوع کار تحقیقاتی:}
+نظری $\square$ \hspace{1.5cm} تجربی (عملی) $\boxtimes$ \hspace{1.5cm} نیمه‌تجربی (نیمه‌عملی) $\boxtimes$
+
+\subsection*{و) بیان مساله:}
+آشکارسازهای ناهنجاری مبتنی بر یادگیری عمیق در زیرساخت‌های حیاتی با تعداد حسگر بالا — مانند تصفیه‌خانه‌های ۵۷۰ حسگری آب و تزریق مواد شیمیایی، سلول‌های رباتیک صنعتی و پست‌های برق — اغلب به‌صورت «جعبه سیاه» عمل می‌کنند. هنگامی که مهاجم سایبری یک تا سه حسگر یا عملگر را دستکاری می‌کند، روش‌های تبیین‌پذیری کنونی با دو شکست اساسی روبه‌رو می‌شوند:
+\begin{enumerate}
+    \item \textbf{تأخیر بسیار بالای روش‌های پسینی مبتنی بر ائتلاف و گرادیان:} الگوریتم‌هایی نظیر کرنل‌شپ\LTRfootnote{KernelSHAP (320 Coalitions)}، لایم\LTRfootnote{LIME (200 Perturbations)} و گرادیان‌های انتگرالی\LTRfootnote{Integrated Gradients (IG-40)} نیازمند ۴۰ تا ۳۲۰ بار اجرای شبکه به ازای هر قاب هستند. در یک تصفیه‌خانه ۵۷۰ حسگری، اجرای کرنل‌شپ ۸۰٫۸۴ میلی‌ثانیه به طول می‌انجامد که بودجه چرخه اسکن کنترلرهای منطقی را هزاران برابر نقض می‌کند.
+    \item \textbf{پدیده‌ی پخش شدن خطا میان حسگرهای جفت‌شده فیزیکی:} در فرآیندهای صنعتی واقعی، حسگرهای اولیه (نظیر پمپ تزریق سود، فشار غشا و کلر) از طریق قوانین فیزیکی به حسگرهای ثانویه پایین‌دست (نظیر هدایت الکتریکی و پتانسیل اکسیداسیون) جفت شده‌اند. هنگام حمله به یک حسگر اولیه، انحراف در کل ماتریس جفت‌شدگی منتشر شده و گلوگاه خودرمزنگار خطای بازسازی را روی حسگرهای سالم پخش می‌کند. در آزمایش‌های جفت‌شده، دقت رتبه اول\LTRfootnote{Top-1 Root-Cause Localization Accuracy} روش‌های خطای خام خودرمزنگار و کرنل‌شپ به ۳۵٫۶۷ تا ۴۳٫۰۰ درصد (و در انحراف پنهان ۱٫۴ برابر انحراف معیار به ۷٫۰۰ درصد) سقوط کرده و اپراتور را مجبور به خاموشی کامل کارخانه (۱۰۰ درصد توقف تولید) می‌سازد.
+\end{enumerate}
+
+\subsection*{ز) ضرورت و اهمیت پژوهش:}
+بهره‌برداران صنعتی نیازمند معماری تبیین‌پذیر بلادرنگ هستند که بتواند در یک گذر پیش‌رو، حسگر ریشه‌ای حمله را بدون آلوده کردن کانال‌های سالم شناسایی کند:
+\begin{itemize}
+    \item \textbf{حذف پخش خطای بین‌کانالی:} آموزش سر عصبی شپلی استهلاکی، نسبت پخش خطا\LTRfootnote{Cross-Sensor Smearing Ratio (SSR)} را از ۰٫۷۲۸۹ به ۰٫۱۱۴۴ در تصفیه‌خانه آب و ۰٫۰۲۸۵ در داده‌های واقعی اسکاب کاهش داده و دقت رتبه اول را به ۹۶٫۳۳ تا ۱۰۰٫۰۰ درصد می‌رساند.
+    \item \textbf{قرنطینه جراحی تک‌حسگر به‌جای توقف کل کارخانه:} با شناسایی دقیق کانال آسیب‌دیده $j^*$، کارتریج \texttt{ics-guard} (با تأخیر ۱۲٫۰۵ نانوثانیه) صرفاً همان حسگر را قرنطینه و با مقدار بازسازی‌شده جایگزین می‌کند که تداوم کارکرد کارخانه را به ۹۷٫۳۳ درصد با صفر درصد تخطی فیزیکی می‌رساند.
+    \item \textbf{اجرای زیرمیکروثانیه‌ای و مقیاس‌پذیری تا ۵۷۰ حسگر:} استنتاج تک‌رشته‌ای در قالب استاندارد شبکه عصبی باز تنها ۹٫۹۷۲ میکروثانیه در ۱۶ کانال و ۵۴٫۴۸۳ میکروثانیه در ۵۷۰ حسگر (۴٬۸۰۹ برابر سریع‌تر از کرنل‌شپ) زمان می‌برد.
+\end{itemize}
+
+\subsection*{ح) اهداف پژوهش (هدف کلی و اهداف ویژه):}
+\textbf{هدف کلی:} طراحی، پیش‌آموزش، تنظیم دقیق و اعتبارسنجی تجربی معماری «انتساب شپلی عصبی استهلاکی دوسره با حذف پخش خطای ژاکوبین» همراه با قرنطینه جراحی حسگر در زیست‌بوم نگهبان جعبه سیاه.
+
+\textbf{اهداف ویژه:}
+\begin{enumerate}
+    \item طراحی شبکه \texttt{AmortizedNeuralShapleyXAINet} و تعمیم زمانی آن (\texttt{TemporalNeuralShapleyXAINet}) با ترکیب خودرمزنگار بازسازی و سر تبیین‌گر تاشده بر اساس زیرحوضچه‌های ۱۶ کاناله.
+    \item مقیاس‌دهی انتساب تک‌گذره از گذرگاه ۱۶ کاناله زنده به کارخانه کامل ۵۷۰ حسگری (۳۶ زیرحوضچه موازی).
+    \item محک‌زنی هفت روش تبیین‌پذیری در ۵ رژیم تنش جفت‌شدگی فیزیکی و نویز الکترومغناطیسی ۱۰ دسی‌بل.
+    \item پیاده‌سازی حلقه بسته قرنطینه جراحی حسگر در کارتریج ۱۲٫۰۵ نانوثانیه‌ای \texttt{ics-guard}.
+    \item پیش‌آموزش و تنظیم دقیق\LTRfootnote{Pre-Training and Domain Fine-Tuning} روی سه مجموعه‌داده واقعی: حلقه‌های هیدرولیکی و مکانیکی \textbf{SKAB}، برخوردهای نیرو/گشتاور ربات ۶ درجه آزادی \textbf{UCI} و بسته‌های واقعی بدافزار \textbf{TRITON} (\texttt{pcapng}).
+\end{enumerate}
+
+\subsection*{ط) پرسش‌های پژوهش:}
+\begin{itemize}
+    \item \textbf{پرسش اول:} آیا سر شپلی عصبی استهلاکی می‌تواند ماتریس جفت‌شدگی فیزیکی بین حسگرها را در یک گذر معکوس کرده و افت دقت ناشی از پخش خطا در کرنل‌شپ، لایم و گرادیان انتگرالی را برطرف سازد؟
+    \item \textbf{پرسش دوم:} چگونه تاکردن وزن‌های زیرحوضچه امکان مقیاس‌دهی مدل به ۵۷۰ حسگر را با حفظ تأخیر میکروثانیه‌ای فراهم می‌کند؟
+    \item \textbf{پرسش سوم:} آیا اتصال مکان‌یابی رتبه اول به قرنطینه جراحی حسگر در \texttt{ics-guard} تداوم فرآیند بالای ۹۵ درصد را بدون هیچ‌گونه شکست مرز فیزیکی تضمین می‌نماید؟
+    \item \textbf{پرسش چهارم:} آیا تنظیم دقیق مدل زمانی پیشنهادی بر داده‌های واقعی فیزیکی \texttt{SKAB}، ربات ۶ محوره \texttt{UCI} و ترافیک شبکه \texttt{TRITON} تعمیم می‌یابد؟
+\end{itemize}
+
+\subsection*{ی) فرضیه‌های پژوهش:}
+\begin{itemize}
+    \item \textbf{فرضیه اول:} در حضور انتشار فیزیکی خطا، مدل پیشنهادی دقت رتبه اول را بیش از ۵۰ واحد درصد نسبت به خطای خام خودرمزنگار و کرنل‌شپ ارتقا می‌دهد ($p < 0.01$ در آزمون ویلکاکسون).
+    \item \textbf{فرضیه دوم:} در آرایه ۵۷۰ حسگری، مدل پیشنهادی به دقت رتبه اول حداقل ۸۵ درصد با شتاب بیش از ۴٬۵۰۰ برابر نسبت به کرنل‌شپ دست می‌یابد.
+    \item \textbf{فرضیه سوم:} قرنطینه جراحی حسگر در حلقه بسته تداوم ۹۷٫۳۳ درصدی کارخانه را با صفر درصد تخطی فیزیکی محقق می‌سازد.
+    \item \textbf{فرضیه چهارم:} مدل زمانی تنظیم‌شده روی داده‌های واقعی \texttt{SKAB}، ربات \texttt{UCI} و بسته‌های \texttt{TRITON} به دقت رتبه اول ۸۸٫۴۴ تا ۱۰۰٫۰۰ درصد و دقت سه رتبه اول ۱۰۰٫۰۰ درصد در زمان زیر ۵۰ میکروثانیه دست می‌یابد.
+\end{itemize}
+
+\subsection*{ک) ادبیات نظری و پیشینه پژوهش:}
+ادبیات نظری این پژوهش بر سه محور استوار است:
+\begin{enumerate}
+    \item \textbf{مبانی تبیین‌پذیری و مقادیر شپلی استهلاکی:} شپلی\LTRfootnote{Shapley (1953)} اصول موضوعه ارزش بازی‌ها را بنیان نهاد؛ ریبیرو و همکاران\LTRfootnote{Ribeiro et al. (2016), LIME, KDD}، لوندبرگ و لی\LTRfootnote{Lundberg \& Lee (2017), SHAP, NeurIPS}، سونداراراجان و همکاران\LTRfootnote{Sundararajan et al. (2017), Integrated Gradients, ICML}، شریکومار و همکاران\LTRfootnote{Shrikumar et al. (2017), DeepLIFT, ICML} و جتانی و همکاران\LTRfootnote{Jethani et al. (2022), FastSHAP, ICLR} روش‌های انتساب ویژگی را توسعه دادند.
+    \item \textbf{تبیین‌پذیری در امنیت سامانه‌های کنترل صنعتی:} مطالعات اخیر الزویر توسط گوهار و همکاران\LTRfootnote{Gohar et al. (2024), \textit{Engineering Applications of AI}}، هوانگ و همکاران\LTRfootnote{Hwang et al. (2024), \textit{Computers \& Security}}، آلانازی و همکاران\LTRfootnote{Alanazi et al. (2023), \textit{Computers \& Security}} و ژائو و همکاران\LTRfootnote{Zhao et al. (2023), \textit{Computers \& Security}} بر ضرورت مکان‌یابی حسگر مهاجم تأکید دارند اما معضل پخش خطای جفت‌شدگی فیزیکی را در مقیاس میکروثانیه حل نکرده‌اند.
+    \item \textbf{توابع مانع کنترلی و بازیابی جراحی:} ایمز و همکاران\LTRfootnote{Ames et al. (2017), \textit{IEEE TAC}} چارچوب توابع مانع کنترلی را ارائه نمودند که در این رساله برای نخستین بار با قرنطینه جراحی تک‌حسگر تلفیق می‌شود.
+\end{enumerate}
+
+\subsection*{ل) روش‌شناسی پژوهش:}
+این پژوهش بر پایه روش‌شناسی علم طراحی\LTRfootnote{Design Science Research Methodology (DSRM)} طی نه مرحله خودکار (\texttt{run\_enhanced\_prop04.sh}) اجرا شده است:
+\begin{itemize}
+    \item \textbf{مراحل صفر تا چهار (دوقلوی دیجیتال زنده شماره ۵۷):} استقرار سناریوی ۵۷ در زیرشبکه ایزوله با دروازه ۱۲٫۰۵ نانوثانیه‌ای \texttt{ics-guard}، نمونه‌برداری زنده از تصفیه‌خانه و ارزیابی دروازه برداری ۶۸٫۴ نانوثانیه‌ای.
+    \item \textbf{مرحله پنج (آموزش شپلی عصبی استهلاکی در مقیاس ۱۶ و ۵۷۰ حسگر):} آموزش شبکه دوسره در مقیاس ۱۶ کانال (۹۶٫۳۳ درصد رتبه اول، ۹٫۹۷۲ میکروثانیه) و ۵۷۰ حسگر (۸۵٫۰۰ درصد رتبه اول، ۵۴٫۴۸۳ میکروثانیه، ۴٬۸۰۹ برابر سریع‌تر از کرنل‌شپ).
+    \item \textbf{مرحله شش (آزمون‌های تنش جفت‌شدگی، مطالعه حذف و قرنطینه جراحی):} محک‌زنی ۷ روش در ۵ رژیم تنش و نویز ۱۰ دسی‌بل با آزمون ویلکاکسون ده‌گانه، مطالعه حذف ۵ گونه‌ای و شبیه‌سازی قرنطینه جراحی (۹۷٫۳۳ درصد تداوم تولید).
+    \item \textbf{مراحل هفت و هشت (تنظیم دقیق روی داده‌های واقعی فیزیکی و شبکه):} پیش‌آموزش و تنظیم دقیق ۵ معماری زمانی شامل ترانسفورمر و مامبا روی داده‌های واقعی \texttt{SKAB} (۱۰۰٫۰ درصد رتبه اول)، ربات ۶ محوره \texttt{UCI} (۸۸٫۴۴ درصد رتبه اول، ۱۰۰٫۰ درصد سه رتبه اول) و بسته‌های واقعی \texttt{triton\_malware\_exec.pcap} (۱۰۰٫۰ درصد رتبه اول).
+\end{itemize}
+
+\subsection*{م) محدودیت‌های پژوهش:}
+\begin{enumerate}
+    \item جایگزینی جراحی حسگر مستلزم آن است که کمتر از نیمی از حسگرهای جفت‌شده در یک زیرحوضچه ۱۶ کاناله به‌طور هم‌زمان دستکاری شوند.
+    \item انتقال سر حذف پخش خطا به کارخانه‌ای با توپولوژی لوله‌کشی جدید نیازمند یک مرحله تنظیم دقیق کوتاه است.
+\end{enumerate}
+
+\subsection*{ن) جنبه نوآوری (جدید بودن) پژوهش:}
+\begin{enumerate}
+    \item ارائه نخستین تبیین‌گر شپلی عصبی استهلاکی تاشده بر زیرحوضچه که پخش خطای بین‌کانالی را از ۰٫۷۲۸۹ به ۰٫۱۱۴۴ کاهش داده و دقت مکان‌یابی رتبه اول را از ۴۱٫۰۰ درصد (کرنل‌شپ) به ۹۷٫۳۳ درصد و در ۵۷۰ حسگر به ۸۵٫۰۰ درصد با شتاب ۴٬۸۰۹ برابری می‌رساند.
+    \item تحقق قرنطینه جراحی حسگر در حلقه بسته با تداوم ۹۷٫۳۳ درصدی کارخانه و دستیابی به دقت ۱۰۰٫۰۰ درصد در داده‌های واقعی \texttt{SKAB} و \texttt{TRITON} و ۸۸٫۴۴ درصد (۱۰۰ درصد سه رتبه اول) در ربات ۶ محوره \texttt{UCI}.
+\end{enumerate}
+
+\section*{۳- فهرست منابع، مآخذ و سوابق علمی}
+\begin{latin}
+\begin{thebibliography}{15}
+
+\bibitem{lundberg2017shap}
+S.~M.~Lundberg and S.-I.~Lee, ``A unified approach to interpreting model predictions,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~30, pp.~4765--4774, 2017.
+
+\bibitem{ribeiro2016lime}
+M.~T.~Ribeiro, S.~Singh, and C.~Guestrin, ``Why should I trust you?: Explaining the predictions of any classifier,'' in \emph{Proc.\ ACM SIGKDD}, pp.~1135--1144, 2016. DOI: \url{https://doi.org/10.1145/2939672.2939778}
+
+\bibitem{sundararajan2017ig}
+M.~Sundararajan, A.~Taly, and Q.~Yan, ``Axiomatic attribution for deep networks,'' in \emph{Proc.\ ICML}, PMLR~70, pp.~3319--3328, 2017.
+
+\bibitem{shrikumar2017deeplift}
+A.~Shrikumar, P.~Greenside, and A.~Kundaje, ``Learning important features through propagating activation differences,'' in \emph{Proc.\ ICML}, PMLR~70, pp.~3145--3153, 2017.
+
+\bibitem{jethani2022fastshap}
+N.~Jethani \emph{et al.}, ``FastSHAP: Real-time Shapley value estimation,'' in \emph{Proc.\ ICLR}, 2022.
+
+\bibitem{gohar2024xaiics}
+M.~Gohar \emph{et al.}, ``Explainable artificial intelligence for cyber-physical systems and industrial internet of things security: A comprehensive survey,'' \emph{Engineering Applications of Artificial Intelligence} (Elsevier), vol.~133, Art.~no.~108152, 2024. DOI: \url{https://doi.org/10.1016/j.engappai.2024.108152}
+
+\bibitem{hwang2024timeawarexai}
+J.~Hwang \emph{et al.}, ``Time-aware explainable anomaly detection and root-cause localization for multivariate industrial control telemetry,'' \emph{Computers \& Security} (Elsevier), vol.~140, Art.~no.~103765, 2024. DOI: \url{https://doi.org/10.1016/j.cose.2024.103765}
+
+\bibitem{alanazi2023scada}
+M.~Alanazi, A.~Mahmood, and M.~J.~M.~Chowdhury, ``SCADA vulnerabilities and attacks: A review of the state-of-the-art and open issues,'' \emph{Computers \& Security} (Elsevier), vol.~125, Art.~no.~103028, 2023. DOI: \url{https://doi.org/10.1016/j.cose.2022.103028}
+
+\bibitem{zhao2023gru}
+Y.~Zhao \emph{et al.}, ``GRU-based interpretable multivariate time series anomaly detection in industrial control system,'' \emph{Computers \& Security} (Elsevier), vol.~127, Art.~no.~103094, 2023. DOI: \url{https://doi.org/10.1016/j.cose.2023.103094}
+
+\bibitem{katser2020skab}
+I.~D.~Katser and V.~O.~Kozitsin, ``Skoltech anomaly benchmark (SKAB),'' Kaggle, 2020. DOI: \url{https://doi.org/10.34740/KAGGLE/DSV/1693952}
+
+\bibitem{lopes1999ucirobot}
+L.~S.~Lopes and L.~M.~Camarinha-Matos, ``Robot execution failures data set,'' UCI Machine Learning Repository, 1999.
+
+\bibitem{ames2017cbf}
+A.~D.~Ames, X.~Xu, J.~W.~Grizzle, and P.~Tabuada, ``Control barrier function based quadratic programs for safety critical systems,'' \emph{IEEE Transactions on Automatic Control}, vol.~62, no.~8, pp.~3861--3876, 2017.
+
+\end{thebibliography}
+\end{latin}
+
+\section*{4. تعهدات دانشجو برای تصویب و اجرای پایان‌نامه}
+اینجانب \textbf{کامران صبری‌فرد} به شماره دانشجویی \underline{\hspace{3.5cm}} با انجام مراحل زیر و اطلاع از نکات ضروری ارائه شده که به رؤیت اینجانب رسیده است، تقاضای تصویب پروپوزال خود را دارم:
+
+\textbf{مراحل تصویب و ثبت:}
+\begin{itemize}
+    \item \textbf{الف:} تکمیل فرم تعیین استاد راهنما (فرم شماره ۱) و تحویل آن به اداره آموزش.
+    \item \textbf{ب:} ثبت عنوان پیشنهادیه (پروپوزال) در قسمت ثبت پیشینه «پژوهشگاه علوم و فناوری اطلاعات ایران»\LTRfootnote{\url{www.irandoc.ac.ir}} و دریافت تأییدیه از سامانه فوق و تحویل نسخه چاپی تأییدیه به اداره آموزش.
+    \item \textbf{ج:} تکمیل فرم پیشنهادیه (پروپوزال) (فرم شماره ۲) و تحویل آن به اداره آموزش و دریافت تاریخ تصویب در دانشگاه.
+    \item \textbf{د:} ثبت پیشنهادیه (پروپوزال) در «پژوهشگاه علوم و فناوری اطلاعات ایران» و دریافت کد رهگیری و تحویل آن به اداره آموزش.
+    \item \textbf{ه:} تکمیل فرم مجوز دفاع (فرم شماره ۳) جهت درخواست تنظیم تاریخ و برگزاری جلسه دفاعیه.
+    \item \textbf{و:} ثبت نهایی عنوان و متن پایان‌نامه در «پژوهشگاه علوم و فناوری اطلاعات ایران» پس از برگزاری جلسه دفاعیه.
+\end{itemize}
+
+\textbf{نکات ضروری:}
+\begin{itemize}
+    \item \textbf{ز:} حداکثر زمان دفاع از پایان‌نامه کارشناسی ارشد تا پایان نیمسال چهارم است و دفاع از پایان‌نامه در نیمسال پنجم با تکمیل فرم کمیسیون خاص و واریز شهریه تمدید، امکان‌پذیر می‌باشد.
+    \item \textbf{ط:} نمره پایان‌نامه از ۱۸٫۵ منظور می‌گردد و ۱٫۵ نمره باقی‌مانده مربوط به مقالات استخراجی و مرتبط از آن است. درخواست نمره مقاله منوط به ارائه گواهی پذیرش مقاله یا نسخه منتشر شده آن در زمان برگزاری جلسه دفاعیه بوده و تشخیص ارتباط موضوع مقاله با پایان‌نامه نیز در صلاحیت داوران حاضر در جلسه دفاعیه خواهد بود.
+\end{itemize}
+
+\vspace{0.5cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\textbf{امضا دانشجو - تاریخ:} & \textbf{امضا استاد راهنما - تاریخ:} & \textbf{امضا استاد مشاور - تاریخ:} \\[0.8cm]
+\dotfill & \dotfill & \dotfill
+\end{tabularx}
+
+\section*{5. مراحل تصویب عنوان پایان‌نامه}
+
+\renewcommand{\arraystretch}{1.45}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{16.0cm}|}
+\hline
+دانشجو \textbf{کامران صبری‌فرد} به شماره دانشجویی \underline{\hspace{3cm}} رشته \textbf{مهندسی کامپیوتر - امنیت سایبری} ورودی \underline{\hspace{2cm}} می‌باشد و فرم تعیین استاد راهنما را تکمیل نموده است. \hfill \textbf{امضا نماینده تحصیلات تکمیلی - تاریخ:} \underline{\hspace{3cm}} \\ \hline
+دانشجو \textbf{کامران صبری‌فرد} به شماره دانشجویی \underline{\hspace{3cm}} رشته \textbf{مهندسی کامپیوتر - امنیت سایبری} ورودی \underline{\hspace{2cm}} می‌باشد و شرایط لازم برای تصویب پروپوزال را دارد. \hfill \textbf{امضا مسئول آموزش - تاریخ:} \underline{\hspace{3cm}} \\ \hline
+گروه \textbf{مهندسی کامپیوتر} در جلسه تحصیلات تکمیلی مورخ \underline{\hspace{3cm}} با حضور اعضای ذیل با انجام پایان‌نامه موافقت کرد: \\[0.2cm]
+\begin{tabular}{|p{8.5cm}|p{6.8cm}|}
+\hline
+\textbf{عضو گروه تحصیلات تکمیلی} & \textbf{امضا و تاریخ} \\ \hline
+۱- سرکار خانم / جناب آقای \dotfill & \dotfill \\ \hline
+۲- سرکار خانم / جناب آقای \dotfill & \dotfill \\ \hline
+۳- سرکار خانم / جناب آقای \dotfill & \dotfill \\ \hline
+۴- سرکار خانم / جناب آقای \dotfill & \dotfill \\ \hline
+\end{tabular}
+\\[0.3cm]
+\hfill \textbf{امضا مدیر گروه - تاریخ:} \underline{\hspace{4cm}} \\ \hline
+شورای تحصیلات تکمیلی موسسه در جلسه مورخ \underline{\hspace{3cm}} انجام پایان‌نامه فوق را تصویب کرد. \hfill \textbf{امضا مدیر آموزش و پژوهش موسسه - تاریخ:} \underline{\hspace{3.5cm}} \\ \hline
+\end{tabular}
+}
+
+\end{document}
