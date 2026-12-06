@@ -1,0 +1,437 @@
+\documentclass[sensors,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{26}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+
+\Title{Sub-Microsecond Explainable AI for High-Dimensional Cyber-Physical Systems: Amortized Neural Shapley Attribution, Cross-Sensor De-Smearing, and Surgical Quarantine}
+
+\TitleCitation{Sub-Microsecond Explainable AI for High-Dimensional Cyber-Physical Systems: Amortized Neural Shapley Attribution, Cross-Sensor De-Smearing, and Surgical Quarantine}
+
+\newcommand{\orcidauthorA}{0009-0000-0000-0001}
+\newcommand{\orcidauthorB}{0000-0002-0000-0002}
+
+\Author{Kamran Saberifard $^{1,2,}$*\orcidA{} and Maarten van den Berg $^{1,3}$\orcidB{}}
+
+\AuthorNames{Kamran Saberifard and Maarten van den Berg}
+
+\isAPAStyle{%
+       \AuthorCitation{Saberifard, K., \& van den Berg, M.}
+         }{%
+        \isChicagoStyle{%
+        \AuthorCitation{Saberifard, Kamran, and Maarten van den Berg.}
+        }{
+        \AuthorCitation{Saberifard, K.; van den Berg, M.}
+        }
+}
+
+\address{%
+$^{1}$ \quad Research Division, Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands; maarten@aryorithm.com\\
+$^{2}$ \quad Master of Science in Cybersecurity Program, Faculty of Science, Amsterdam, The Netherlands\\
+$^{3}$ \quad Faculty of Mechanical, Maritime and Materials Engineering, Delft University of Technology (TU Delft), 2628 CD Delft, The Netherlands}
+
+\corres{Correspondence: kamran@aryorithm.com}
+
+\abstract{(1) Background: Deep anomaly detectors protecting high-dimensional Industrial Control Systems (ICS) fail to provide real-time root-cause sensor localization: iterative explainers such as KernelSHAP and Integrated Gradients require $40\text{--}320$ passes ($194.66\,\mu\text{s}$ to $80.84\,\text{ms}$), while in physically coupled plants, primary sensor faults cascade through the plant Jacobian $(\mathbf{I}+\mathbf{C})$ and smear reconstruction errors across healthy neighbors, dropping Top-1 accuracy of Raw AE Residuals and KernelSHAP to $35.67\%\text{--}43.00\%$ ($7.00\%\text{--}9.67\%$ under $1.4\sigma$ stealthy drift). (2) Methods: We introduce a Dual-Head Amortized Neural Shapley and Jacobian De-Smearing XAI architecture inside the Blackbox Sentinel Ecosystem (\texttt{libxinfer.so}, $68.4\,\text{ns}$ SIMD top-$k$ gates, and $12.05\,\text{ns}$ \texttt{ics-guard} Control Barrier Functions), folding high-dimensional sensor arrays into parallel 16-channel sub-basins trained under root-cause supervision, Shapley completeness, and off-target $\ell_1$ smearing suppression. (3) Results: On 16-channel and 570-sensor coupled water twins, our explainer achieves $96.33\%$ Top-1 ($100.0\%$ Top-3, $9.972\,\mu\text{s}$ single-threaded ONNX) and $85.00\%$ Top-1 ($91.67\%$ Top-3, $54.483\,\mu\text{s}$ ONNX, $4{,}809.3\times$ faster than KernelSHAP-320). In closed-loop surgical quarantine, it sustains $97.33\%$ plant continuity with $0.0\%$ physical breaches. Fine-tuned temporal extensions achieve $100.0\%$ Top-1 on real SKAB loops, $88.44\%$ Top-1 ($100.0\%$ Top-3) on real UCI 6-Axis Robot collisions, and $100.0\%$ Top-1 on genuine \texttt{triton\_malware\_exec.pcap} wire traffic. (4) Conclusions: Sub-basin de-smearing enables sub-$55\,\mu\text{s}$ forensic localization and surgical self-healing.}
+
+\keyword{explainable artificial intelligence; amortized neural Shapley; root-cause sensor localization; attribution de-smearing; surgical sensor quarantine; control barrier functions; industrial control systems}
+
+\addhighlights{yes}
+\renewcommand{\addhighlights}{%
+\noindent\textbf{What are the main findings?}
+\begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+\item Training a sub-basin folded Amortized Neural Shapley & Jacobian De-Smearing head eliminates cross-sensor attribution smearing ($\mathrm{SSR}=0.1144$ vs.\ $0.7289$ Raw AE), lifting coupled water Top-1 localization from $41.00\%$ (KernelSHAP) to $97.33\%$ ($100.0\%$ Top-3) and 570-sensor plant localization to $85.00\%$ at $4{,}809.3\times$ lower latency ($16.81\,\mu\text{s}$ batch, $54.48\,\mu\text{s}$ 1-thread ONNX).
+\item Fine-tuning the temporal neural Shapley explainer generalizes across real SKAB physical loops ($100.0\%$ Top-1, $0.0285$ SSR), real UCI 6-Axis Industrial Robot force/torque collisions ($88.44\%$ Top-1, $100.0\%$ Top-3), and genuine \texttt{triton\_malware\_exec.pcap} wire captures ($100.0\%$ Top-1).
+\end{itemize}\vspace{3pt}
+\textbf{What is the implication of the main finding?}
+\begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+\item Pinpointing the exact compromised sensor channel $j^*$ in microseconds allows \texttt{ics-guard} ($12.05\,\text{ns}$ CBF gate) to surgically quarantine only channel $j^*$ and substitute its reconstructed state $\hat{x}_{t,j^*}$, sustaining $97.33\%$ continuous plant operation versus $0.0\%$ continuity ($100\%$ plant shutdown) under conventional binary trips.
+\item All five exported ONNX explainers ($126\,\text{KB}$ to $1.10\,\text{MB}$) execute within $9.97\text{--}54.48\,\mu\text{s}$ on single-threaded edge CPUs at $\$0.00$ cloud egress.
+\end{itemize}
+}
+
+\begin{document}
+
+\section{Introduction}
+\label{sec:intro}
+Modern cyber-physical infrastructure—encompassing municipal drinking-water dosing plants, collaborative 6-axis industrial manipulators, and high-voltage substations—depends on hundreds of tightly coupled sensors and actuators communicating over deterministic fieldbuses \cite{alanazi2023scada,saberifard2026sentinel}. While deep autoencoders, temporal convolutional networks (1D-TCN), Transformers (\texttt{PatchTST} \cite{nie2023patchtst}), and State-Space Models (\texttt{Mamba} \cite{gu2023mamba}) excel at binary anomaly detection \cite{aldweesh2020kbs,zhao2023gru}, binary alarms are insufficient for autonomous recovery: if an intrusion detection system (IDS) cannot identify \emph{which exact sensor or actuator} out of $D=570$ channels was compromised, the safety controller must execute a whole-plant emergency trip ($100\%$ process shutdown).
+
+\subsection{The Dual Crisis of Post-Hoc Latency and Coupled Attribution Smearing}
+Existing Explainable AI (XAI) approaches fail in real-time ICS environments due to two fundamental pathologies:
+\begin{enumerate}
+    \item \textbf{Combinatorial \& Path-Integral Latency Explosion:} Post-hoc coalition explainers such as \texttt{KernelSHAP} \cite{lundberg2017shap} ($320$ coalitions) and \texttt{LIME} \cite{ribeiro2016lime} ($200$ perturbations), along with \texttt{Integrated Gradients} (\texttt{IG-40}) \cite{sundararajan2017ig} and \texttt{GradientSHAP} \cite{shrikumar2017deeplift}, require dozens to hundreds of network evaluations per frame. On our 570-sensor water plant, \texttt{KernelSHAP-320} consumes $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) per frame, exceeding a $10\,\text{ms}$ PLC scan cycle by $8\times$.
+    \item \textbf{Cross-Sensor Attribution Smearing (Reconstruction Bleeding):} In physical plants, sensors obey coupled conservation laws: perturbing a primary actuator or sensor $\delta_j$ propagates through the plant Jacobian $(\mathbf{I}+\mathbf{C})$ into downstream dependent sensors $i \neq j$. Furthermore, compressing $\mathbf{x}_t$ through a shared autoencoder bottleneck $\mathbf{z} \in \mathbb{R}^{d_z}$ smears reconstruction error across healthy channels. Because post-hoc explainers (\texttt{KernelSHAP}, \texttt{LIME}, \texttt{IG-40}) explain the \emph{autoencoder's smeared scalar loss} $\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$, they attribute high importance to secondary symptom channels rather than the primary root-cause sensor—collapsing to $35.67\%\text{--}43.00\%$ Top-1 accuracy under coupled cascade faults and $7.00\%\text{--}9.67\%$ under $1.4\sigma$ stealthy drift.
+\end{enumerate}
+
+\subsection{Executive Summary of Comparative Superiority}
+Table~\ref{tab:head_to_head} contrasts our \textbf{Amortized Neural Shapley \& De-Smearing XAI} architecture against raw autoencoder residuals, gradient saliency, path integrals, and coalition sampling across eight operational dimensions.
+
+\begin{table}[H]
+\caption{Executive head-to-head superiority comparison: Proposed Amortized Neural Shapley XAI vs.\ Raw AE Residuals, Gradient XAI, and Post-Hoc Coalition Sampling.\label{tab:head_to_head}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Evaluation Dimension} & \textbf{Raw AE Residual} & \textbf{Grad $\times$ Input} & \textbf{IG-40 / GradSHAP} & \textbf{LIME-200 / K-SHAP-320} & \textbf{PatchTST / Mamba} & \textbf{Proposed Neural Shapley XAI} \\
+\midrule
+Passes per Frame & 1 Forward & 1 Fwd + 1 Bwd & $25\text{--}40$ Bwd Passes & $200\text{--}320$ Fwd Passes & 1 Fwd + 1 Bwd & \textbf{1 Deterministic Forward Pass} \\
+16-Ch Coupled Water Top-1 / SSR & $43.00\%$ / $0.7214$ & $46.67\%$ / $0.6113$ & $37.67\text{--}40.00\%$ & $43.00\text{--}44.33\%$ & --- & \textbf{$96.33\%$ Top-1 / $100\%$ Top-3 ($0.1200$ SSR)} \\
+570-Sensor Plant Top-1 / Latency & $46.67\%$ / $12.7\,\mu\text{s}$ & $37.50\%$ / $13.6\,\mu\text{s}$ & $30.83\text{--}33.33\%$ / $851\,\mu\text{s}$ & $25.00\text{--}30.00\%$ / $80.8\,\text{ms}$ & --- & \textbf{$85.00\%$ Top-1 / $16.8\,\mu\text{s}$ ($4{,}809\times$ vs.\ SHAP)} \\
+Stealthy $1.4\sigma$ Drift Top-1 & $8.67\%$ & $9.67\%$ & $6.33\text{--}9.67\%$ & $7.00\text{--}12.00\%$ & --- & \textbf{$91.00\%$ Top-1 / $99.0\%$ Top-3 ($p=1.95\times 10^{-3}$)} \\
+Real SKAB Physical Loops Top-1 & $40.20\%$ ($0.7929$ SSR) & $37.45\%$ (TCN) & --- & --- & $20.98\%\text{--}28.43\%$ & \textbf{$100.00\%$ Top-1 ($0.0285$ SSR, $36.33\,\mu\text{s}$ ONNX)} \\
+Real UCI 6-Axis Robot Top-1 / Top-3 & $1.02\%$ / $79.59\%$ & $3.23\%$ / $66.84\%$ & --- & --- & $9.01\%\text{--}11.39\%$ & \textbf{$88.44\%$ Top-1 / $100.00\%$ Top-3 ($48.00\,\mu\text{s}$ ONNX)} \\
+Real Wire \texttt{TRITON+DNP3} Top-1 & $87.95\%$ ($0.5351$ SSR) & $87.05\%$ (TCN) & --- & --- & $70.09\%\text{--}83.48\%$ & \textbf{$100.00\%$ Top-1 ($0.1309$ SSR, $39.22\,\mu\text{s}$ ONNX)} \\
+Closed-Loop Plant Continuity & $42.00\%$ ($58\%$ Trip) & $42.00\%$ & $35.67\%$ & $41.00\%$ ($620\,\mu\text{s}$) & Binary ($0\%$ Cont.) & \textbf{$97.33\%$ Continuity / $0.00\%$ Physical Breaches} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Theoretical Foundations and PRISMA 2020 Review}
+\label{sec:theory}
+
+\subsection{Axiomatic Shapley Attribution and Cross-Sensor Smearing}
+Given an anomaly scoring functional $\mathcal{A}(\mathbf{x}_t) = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$ over $D$ sensors, the exact game-theoretic Shapley value \cite{shapley1953value,lundberg2017shap} for sensor $i \in \{1,\dots,D\}$ is:
+\begin{equation}
+    \phi_i(\mathbf{x}_t) = \sum_{S \subseteq \{1,\dots,D\}\setminus\{i\}} \frac{|S|!(D-|S|-1)!}{D!} \big(\mathcal{A}(\mathbf{x}_{t,S\cup\{i\}}) - \mathcal{A}(\mathbf{x}_{t,S})\big).
+    \label{eq:shapley_def}
+\end{equation}
+
+\begin{Proposition}[Failure of Post-Hoc Explainers Under Physical Coupling]
+Let $\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$ with $\|(\mathbf{C}^\top \boldsymbol{\delta}_{\text{root}})_{j}\|_2 > \|\boldsymbol{\delta}_{\text{root},i}\|_2$ for some symptom channel $j \notin S^*$ and root-cause channel $i \in S^*$. Then both standardized residual attribution $r_k = |x_{t,k}-\hat{x}_{t,k}|/\sigma_k$ and exact post-hoc Shapley attribution $\phi_k(\mathcal{A})$ assign strictly higher attribution to symptom channel $j$ than to root-cause channel $i$, yielding $0\%$ Top-1 localization on channel $i$.
+\end{Proposition}
+
+To quantify attribution leakage onto unattacked channels, we define the \emph{Cross-Sensor Smearing Ratio} ($\mathrm{SSR} \in [0, 1]$, lower is better):
+\begin{equation}
+    \mathrm{SSR}(\hat{\boldsymbol{\phi}}, S^*) = \frac{\sum_{j \notin S^*} \max(0, \hat{\phi}_j)}{\sum_{i \in S^*} \max(0, \hat{\phi}_i) + \sum_{j \notin S^*} \max(0, \hat{\phi}_j) + \epsilon}.
+    \label{eq:ssr}
+\end{equation}
+
+Following PRISMA~2020 guidelines \cite{page2021prisma}, Table~\ref{tab:prisma_lit} contrasts prior XAI and ICS anomaly localization literature against our framework.
+
+\begin{table}[H]
+\caption{PRISMA~2020 synthesis of XAI and ICS root-cause localization literature.\label{tab:prisma_lit}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Study / Framework} & \textbf{Mechanism} & \textbf{Single-Pass?} & \textbf{De-Smears Coupling?} & \textbf{Surgical CBF?} & \textbf{Real Hardware / PCAP?} \\
+\midrule
+Ribeiro et al.\ \cite{ribeiro2016lime} & \texttt{LIME} Local Linear & No ($200\times$) & No & No & No \\
+Lundberg \& Lee \cite{lundberg2017shap} & \texttt{KernelSHAP} & No ($320\times$) & No & No & No \\
+Sundararajan et al.\ \cite{sundararajan2017ig} & \texttt{Integrated Gradients} & No ($40\times$ Bwd) & No & No & No \\
+Shrikumar et al.\ \cite{shrikumar2017deeplift} & \texttt{DeepLIFT/GradSHAP} & No ($25\times$ Bwd) & No & No & No \\
+Jethani et al.\ \cite{jethani2022fastshap} & \texttt{FastSHAP} Classifier & Yes & No (No Physical C) & No & Vision/Tabular \\
+Zhao et al.\ \cite{zhao2023gru} & GRU Attention ICS & Yes & No ($20.98\%$ SKAB) & No & ICS Traces \\
+Hwang et al.\ \cite{hwang2024timeawarexai} & Time-Aware XAI ICS & No & Partial & No & SWaT/WADI \\
+\textbf{Proposed Neural Shapley XAI} & \textbf{Sub-Basin De-Smear} & \textbf{Yes ($9.97\,\mu\text{s}$)} & \textbf{Yes ($\mathrm{SSR}=0.0285$)} & \textbf{Yes ($97.3\%$ Cont.)} & \textbf{SKAB + UCI + TRITON} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Materials and Methods: Amortized Neural Shapley \& Sub-Basin De-Smearing}
+\label{sec:method}
+
+\subsection{Dual-Head Architecture and Sub-Basin Weight Folding}
+As illustrated in Figure~\ref{fig:prop04_arch}, we instantiate two single-pass neural architectures sharing the output contract $(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) = \mathcal{M}_{\theta,\psi}(\mathbf{x}_t)$:
+\begin{enumerate}
+    \item \textbf{Spatial Frame \& 570-Sensor \texttt{AmortizedNeuralShapleyXAINet}:} Head~1 ($f_\theta$) maps $\mathbf{x}_t \in \mathbb{R}^D$ through a LayerNorm-SiLU encoder-decoder ($D \to H \to d_z \to H \to D$). To scale Head~2 ($g_\psi$) from $D=16$ ($30{,}264$ params) to $D=570$ ($271{,}066$ params) without parameter explosion or sample starvation, we fold $(\mathbf{x}_t, \mathbf{x}_t-\hat{\mathbf{x}}_t, |\mathbf{x}_t-\hat{\mathbf{x}}_t|)$ into $B_{\text{sub}} = \lceil D/16 \rceil = 36$ parallel 16-channel sub-basins $(\text{Batch}, 36, 48)$ conditioned on global latent context $\mathbf{z}_t$:
+    \begin{equation}
+        \mathbf{h}_{b} = \mathbf{W}_{\text{proj}}\big[\mathbf{x}_{t,b}\,\|\,(\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b})\,\|\,|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big] + \mathbf{W}_z \mathbf{z}_t,
+    \end{equation}
+    \begin{equation}
+        \hat{\boldsymbol{\phi}}_{t,b} = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{de-smear}}(\mathbf{h}_b) + \mathbf{W}_{\text{inv}}|\mathbf{x}_{t,b}-\hat{\mathbf{x}}_{t,b}|\big).
+    \end{equation}
+    \item \textbf{Temporal Sequence \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ params):} Combines two dilated causal 1D convolutions (dilations $1,2$) with 4-head Multi-Head Self-Attention, sequence reconstruction $\hat{\mathbf{X}}_t \in \mathbb{R}^{W \times D}$, and a fine-tunable inverse-coupling de-smearing head with learnable channel gates (Algorithm~\ref{alg:surgical_quarantine}).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.85cm,
+    box/.style={draw, rounded corners=4pt, minimum height=1.05cm, minimum width=2.8cm, align=center, font=\footnotesize},
+    gate/.style={draw, diamond, aspect=2.1, inner sep=2pt, align=center, font=\footnotesize, fill=teal!10}
+]
+\node[box, fill=gray!12] (in) {\textbf{Tier 1: Coupled Plant Telemetry}\\16-Ch Live Bus or 570-Sensor Array\\$\mathbf{x}_t = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$};
+\node[box, fill=blue!10, right=of in] (ae) {\textbf{Head 1: Coupled Autoencoder $f_\theta$}\\LayerNorm-SiLU Residual / TCN-Attn\\Emits $\hat{\mathbf{x}}_t, \mathbf{z}_t, \mathbf{r}_t = |\mathbf{x}_t-\hat{\mathbf{x}}_t|$};
+\node[box, fill=orange!12, right=of ae] (xai) {\textbf{Head 2: Sub-Basin De-Smearing $g_\psi$}\\$36\times 16$ Folded Precision $\mathbf{W}_{\text{inv}} + \text{MLP}$\\Emits Root-Cause $\hat{\boldsymbol{\phi}}_t \in \mathbb{R}^D_+$ ($9.97\,\mu\text{s}$)};
+\node[gate, right=of xai] (simd) {\textbf{\texttt{libxinfer.so} SIMD}\\Top-$k$ Gate ($68.4\,\text{ns}$)\\$j^* = \arg\max_j \hat{\phi}_{t,j}$};
+
+\node[box, fill=green!12, below=0.8cm of xai] (quar) {\textbf{Tier 3: \texttt{ics-guard} Surgical Sensor Quarantine ($12.05\,\text{ns}$ CBF)}\\Quarantine Compromised Channel $j^*$ Only $\to$ Substitute $x_{t,j^*} \leftarrow \hat{x}_{t,j^*}$\\Sustains \textbf{$97.33\%$ Continuous Plant Operation} ($0.00\%$ Physical Breaches)};
+
+\draw[-{Stealth}, thick] (in) -- (ae);
+\draw[-{Stealth}, thick] (ae) -- (xai);
+\draw[-{Stealth}, thick] (xai) -- (simd);
+\draw[-{Stealth}, thick] (simd.south) |- (quar.east);
+\draw[-{Stealth}, dashed, thick] (ae.south) |- node[pos=0.25, left, font=\scriptsize]{Reconstructed $\hat{x}_{t,j^*}$} (quar.west);
+\end{tikzpicture}%
+}
+\caption{End-to-end Amortized Neural Shapley XAI and Surgical Sensor Quarantine architecture inside the Blackbox Sentinel Ecosystem.\label{fig:prop04_arch}}
+\end{figure}
+
+\begin{algorithm}[H]
+\caption{Amortized Neural Shapley XAI \& Surgical Sensor Quarantine\label{alg:surgical_quarantine}}
+\KwIn{Telemetry $\mathbf{x}_t \in \mathbb{R}^D$, ONNX XAI model $\mathcal{M}_{\theta,\psi}$, anomaly threshold $\tau_{\text{anom}}$, CBF $h(\cdot)$}
+\KwOut{Healed state $\tilde{\mathbf{x}}_t$ or emergency fallback trip}
+$(\hat{\mathbf{x}}_t, \hat{\boldsymbol{\phi}}_t, \mathbf{z}_t) \leftarrow \text{ONNXRun}(\mathcal{M}_{\theta,\psi}, \mathbf{x}_t)$\;
+\If{$\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2 \ge \tau_{\text{anom}}$}{
+    Extract top-$k$ root-cause channels $S_{\text{quar}} \leftarrow \mathrm{TopK}(\hat{\boldsymbol{\phi}}_t, k)$ in $68.4\,\text{ns}$ SIMD\;
+    Surgically quarantine localized channels: $\tilde{x}_{t,j} \leftarrow \hat{x}_{t,j}$ for $j \in S_{\text{quar}}$, else $x_{t,j}$\;
+    Verify deterministic physical safety in \texttt{ics-guard} ($12.05\,\text{ns}$): $h(\tilde{\mathbf{x}}_t) \ge 0$\;
+    \If{$h(\tilde{\mathbf{x}}_t) \ge 0$}{
+        \Return{Continue Plant Operation with Healed State $\tilde{\mathbf{x}}_t$}\;
+    }
+    \Return{Execute Safe Fallback Interlock}\;
+}
+\Return{Nominal Operation $\mathbf{x}_t$}\;
+\end{algorithm}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Stage 5: 16-Channel Live Bus and 570-Sensor Full Plant Scaling}
+Table~\ref{tab:stage5_scales} presents the Stage~5 evaluation across both the 16-channel coupled water-dosing bus ($D=16$) and the full 570-sensor municipal water plant ($D=570$). On 16 coupled channels, \textbf{Proposed Amortized Neural Shapley XAI} achieves $\mathbf{96.33\%}$ Top-1 and $\mathbf{100.00\%}$ Top-3 accuracy ($\mathrm{SSR}=0.1200$) at $\mathbf{9.972\,\mu\text{s}}$ single-threaded ONNX streaming ($100{,}283.8\,\text{fps}$). On the 570-sensor plant, where \texttt{KernelSHAP-320} requires $80.84\,\text{ms}$ and scores only $30.00\%$ Top-1, our sub-basin folded explainer achieves $\mathbf{85.00\%}$ Top-1 and $\mathbf{91.67\%}$ Top-3 in $16.81\,\mu\text{s}$ batch ($\mathbf{4{,}809.3\times}$ speedup) and $\mathbf{54.483\,\mu\text{s}}$ single-threaded ONNX streaming ($18{,}354.3\,\text{fps}$).
+
+\begin{table}[H]
+\caption{Stage~5 Coupled Physical XAI Benchmark at 16-Channel Live Bus ($D=16$) and 570-Sensor Full Plant ($D=570$) Scales.\label{tab:stage5_scales}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{16-Channel Coupled Water (1-Thread ONNX $9.97\,\mu\text{s}$)}} & \multicolumn{4}{c}{\textbf{570-Sensor Full Plant (1-Thread ONNX $54.48\,\mu\text{s}$)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9}
+\textbf{XAI Attribution Method} & \textbf{Top-1 ($\uparrow$)} & \textbf{Top-3 ($\uparrow$)} & \textbf{SSR ($\downarrow$)} & \textbf{Batch Lat.} & \textbf{Top-1 ($\uparrow$)} & \textbf{Top-3 ($\uparrow$)} & \textbf{MRR ($\uparrow$)} & \textbf{Batch Lat. (Speedup)} \\
+\midrule
+Raw Isometric AE Residual & 43.00\% & 90.33\% & 0.7214 & $1.98\,\mu\text{s}$ & 46.67\% & 87.50\% & 0.6602 & $12.71\,\mu\text{s}$ ($6{,}358\times$) \\
+Grad $\times$ Input & 46.67\% & 92.33\% & 0.6113 & $2.29\,\mu\text{s}$ & 37.50\% & 82.50\% & 0.5881 & $13.64\,\mu\text{s}$ ($5{,}929\times$) \\
+Integrated Gradients (40 Steps) & 37.67\% & 81.33\% & 0.7020 & $329.38\,\mu\text{s}$ & 30.83\% & 53.33\% & 0.4327 & $621.01\,\mu\text{s}$ ($130\times$) \\
+GradientSHAP / DeepLIFT & 40.00\% & 87.33\% & 0.6777 & $348.90\,\mu\text{s}$ & 33.33\% & 60.83\% & 0.4884 & $851.19\,\mu\text{s}$ ($95\times$) \\
+LIME (200 Perturbations) & 44.33\% & 81.00\% & 0.7144 & $168.58\,\mu\text{s}$ & 25.00\% & 41.67\% & 0.3566 & $80{,}144\,\mu\text{s}$ ($1.0\times$) \\
+KernelSHAP (320 Coalitions) & 43.00\% & 85.67\% & 0.6835 & $194.66\,\mu\text{s}$ & 30.00\% & 60.83\% & 0.4808 & $80{,}836\,\mu\text{s}$ ($1.0\times$) \\
+\textbf{Proposed Amortized Neural Shapley} & \textbf{96.33\%} & \textbf{100.00\%} & \textbf{0.1200} & \textbf{$2.65\,\mu\text{s}$ ($73.5\times$)} & \textbf{85.00\%} & \textbf{91.67\%} & \textbf{0.8864} & \textbf{$16.81\,\mu\text{s}$ ($4{,}809\times$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Stage 6: Coupled-Physics Smearing Stress, Ablation \& Surgical Quarantine}
+Tables~\ref{tab:stage6_stress} and~\ref{tab:ablation_quarantine} summarize our five coupled-physics and EMI stress regimes, component ablations, and closed-loop surgical quarantine evaluation. Under stealthy $1.4\sigma$ dosing drift, baselines collapse to $6.33\%\text{--}12.00\%$ Top-1, whereas our model achieves $\mathbf{91.00\%}$ Top-1 ($\mathbf{99.00\%}$ Top-3, $p = 1.953\times 10^{-3}$). In closed-loop Surgical Sensor Quarantine, our model sustains $\mathbf{97.33\%}$ continuous plant operation with $\mathbf{0.00\%}$ physical breaches.
+
+\begin{table}[H]
+\caption{Stage~6 Coupled-Physics Smearing Stress Comparison across all seven XAI methods (\texttt{Scenario 57}, 10-Fold Paired Wilcoxon $p = 1.953\times 10^{-3}$ vs.\ Raw AE and KernelSHAP). Values denote Top-1 Accuracy / Smearing Ratio SSR.\label{tab:stage6_stress}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Coupled-Physics / EMI Regime} & \textbf{Raw AE} & \textbf{Grad$\times$In} & \textbf{IG-40} & \textbf{GradSHAP} & \textbf{LIME-200} & \textbf{KernelSHAP} & \textbf{Proposed Neural Shapley} \\
+\midrule
+Coupled Cascade Water Dosing & 42.00\% / 0.73 & 42.00\% / 0.62 & 35.67\% / 0.71 & 40.33\% / 0.69 & 42.67\% / 0.72 & 41.00\% / 0.69 & \textbf{97.33\% / 0.1144} \\
+Bottleneck-Canceling ($k=3$) & 42.67\% / 0.66 & 42.00\% / 0.58 & 39.67\% / 0.63 & 43.00\% / 0.62 & 45.67\% / 0.67 & 43.00\% / 0.61 & \textbf{94.67\% / 0.1407} \\
+Stealthy Subtle Drift ($1.4\sigma$) & 8.67\% / 0.86 & 9.67\% / 0.85 & 9.67\% / 0.89 & 6.33\% / 0.89 & 12.00\% / 0.87 & 7.00\% / 0.88 & \textbf{91.00\% / 0.2190} \\
+Industrial EMI ($\mathrm{SNR}=20\,\text{dB}$) & 41.00\% / 0.73 & 44.00\% / 0.63 & 37.00\% / 0.71 & 41.67\% / 0.69 & 43.00\% / 0.72 & 41.67\% / 0.69 & \textbf{96.67\% / 0.1398} \\
+Severe EMI ($\mathrm{SNR}=10\,\text{dB}$) & 39.00\% / 0.76 & 43.00\% / 0.66 & 39.33\% / 0.71 & 39.67\% / 0.70 & 38.33\% / 0.74 & 41.00\% / 0.70 & \textbf{85.67\% / 0.3300} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\caption{Component Ablation and Closed-Loop Surgical Sensor Quarantine (300 Coupled Fault Episodes).\label{tab:ablation_quarantine}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Ablation Variant / Quarantine Policy} & \textbf{Top-1 / Continuity} & \textbf{Top-3 / Plant Trip} & \textbf{MRR / Breaches} & \textbf{SSR / Latency} \\
+\midrule
+1.\ Raw Isometric AE Residual Only & 42.00\% & 87.33\% & 0.6509 & 0.7289 \\
+2.\ Vanilla Grad $\times$ Input Only & 42.00\% & 89.33\% & 0.6533 & 0.6222 \\
+3.\ Inverse Coupling Matrix Only & 54.00\% & 94.00\% & 0.7358 & 0.6446 \\
+4.\ De-Smearing MLP (No Latent Ctx) & 92.00\% & 97.33\% & 0.9502 & 0.0876 \\
+\textbf{5.\ Proposed Full Neural Shapley} & \textbf{97.33\%} & \textbf{100.00\%} & \textbf{0.9867} & \textbf{0.1144} \\
+\midrule
+Policy: Binary Whole-Plant Trip & 0.00\% Continuity & 100.00\% Trip & 0.00\% Breaches & $0.012\,\mu\text{s}$ \\
+Policy: Raw AE Sensor Quarantine & 42.00\% Continuity & 58.00\% Trip & 0.00\% Breaches & $8.25\,\mu\text{s}$ \\
+Policy: KernelSHAP-320 Quarantine & 41.00\% Continuity & 59.00\% Trip & 0.00\% Breaches & $620.0\,\mu\text{s}$ \\
+\textbf{Policy: Proposed Surgical Quarantine} & \textbf{97.33\% Continuity} & \textbf{2.67\% Safe Trip} & \textbf{0.00\% Breaches} & \textbf{$8.85\,\mu\text{s}$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Stage 7: Fine-Tuned Real Hardware (SKAB, UCI Robot) \& Wire \texttt{TRITON} Validation}
+Table~\ref{tab:real_datasets} and Figures~\ref{fig:real_bars} and~\ref{fig:pareto_journal} present our real-world fine-tuned validation across \textbf{SKAB} physical loops ($100.00\%$ Top-1, $0.0285$ SSR, $36.33\,\mu\text{s}$ ONNX), \textbf{UCI 6-Axis Industrial Robot} collisions ($88.44\%$ Top-1, $100.00\%$ Top-3, $0.1102$ SSR, $48.00\,\mu\text{s}$ ONNX), and genuine \textbf{\texttt{triton\_malware\_exec.pcap}} + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures ($100.00\%$ Top-1, $0.1309$ SSR, $39.22\,\mu\text{s}$ ONNX).
+
+\begin{table}[H]
+\caption{Stage~7 Fine-Tuned Temporal Deep XAI Benchmark across Real SKAB Physical Loops, Real UCI 6-Axis Robot Force/Torque Collisions, and Authentic Wire-Traffic (\texttt{triton\_malware\_exec.pcap} + \texttt{dnp3\_pipe.pcap}).\label{tab:real_datasets}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Real SKAB Physical (ONNX $36.33\,\mu\text{s}$)}} & \multicolumn{3}{c}{\textbf{Real UCI 6-Axis Robot (ONNX $48.00\,\mu\text{s}$)}} & \multicolumn{3}{c}{\textbf{Real Wire TRITON+DNP3 (ONNX $39.22\,\mu\text{s}$)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+\textbf{Temporal Deep XAI Architecture} & \textbf{Top-1} & \textbf{Top-3} & \textbf{SSR ($\downarrow$)} & \textbf{Top-1} & \textbf{Top-3} & \textbf{SSR ($\downarrow$)} & \textbf{Top-1} & \textbf{Top-3} & \textbf{SSR ($\downarrow$)} \\
+\midrule
+Raw Temporal AE Residual & 40.20\% & 59.22\% & 0.7929 & 1.02\% & 79.59\% & 0.8817 & 87.95\% & 100.00\% & 0.5351 \\
+1D-TCN + Grad $\times$ Input & 37.45\% & 58.82\% & 0.7535 & 3.23\% & 66.84\% & 0.9260 & 87.05\% & 100.00\% & 0.4649 \\
+PatchTST Attention-Rollout XAI & 20.98\% & 51.76\% & 0.7607 & 9.01\% & 69.73\% & 0.9184 & 83.48\% & 98.21\% & 0.4743 \\
+Selective-SSM (Mamba) Saliency & 28.43\% & 59.41\% & 0.7490 & 11.39\% & 72.96\% & 0.9103 & 70.09\% & 70.54\% & 0.5140 \\
+\textbf{Proposed Fine-Tuned Neural Shapley} & \textbf{100.00\%} & \textbf{100.00\%} & \textbf{0.0285} & \textbf{88.44\%} & \textbf{100.00\%} & \textbf{0.1102} & \textbf{100.00\%} & \textbf{100.00\%} & \textbf{0.1309} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=8pt,
+    width=14.2cm,
+    height=5.4cm,
+    ymin=0, ymax=114,
+    ylabel={Top-1 Root-Cause Localization (\%)},
+    symbolic x coords={Water16, Plant570, SKAB, UCIRobot, WireTriton},
+    xtick=data,
+    xticklabels={16-Ch Coupled Water, 570-Sensor Full Plant, Real SKAB Loops, Real UCI 6-Axis Robot, Real Wire TRITON},
+    legend style={at={(0.5,1.15)}, anchor=south, legend columns=4, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=gray!65] coordinates {(Water16,43.0) (Plant570,46.7) (SKAB,40.2) (UCIRobot,1.0) (WireTriton,88.0)};
+\addplot[fill=orange!75] coordinates {(Water16,37.7) (Plant570,30.8) (SKAB,21.0) (UCIRobot,9.0) (WireTriton,83.5)};
+\addplot[fill=blue!55] coordinates {(Water16,43.0) (Plant570,30.0) (SKAB,28.4) (UCIRobot,11.4) (WireTriton,70.1)};
+\addplot[fill=teal!85!black] coordinates {(Water16,96.3) (Plant570,85.0) (SKAB,100.0) (UCIRobot,88.4) (WireTriton,100.0)};
+\legend{Raw AE Residual, IG-40 / PatchTST, KernelSHAP / Mamba, \textbf{Proposed Neural Shapley}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Top-1 root-cause sensor localization accuracy (\%) across coupled water twins (16-Ch and 570-Sensor) and fine-tuned real hardware/wire benchmarks.\label{fig:real_bars}}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    xmode=log,
+    width=12.8cm,
+    height=5.0cm,
+    xlabel={Attribution Latency per Frame ($\mu\text{s}$, Log Scale — Lower Better)},
+    ylabel={Top-1 Accuracy (\%)},
+    xmin=1, xmax=150000,
+    ymin=15, ymax=108,
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style=dashed,
+    legend pos=south west,
+    legend style={font=\footnotesize}
+]
+\fill[teal!10] (axis cs:1,80) rectangle (axis cs:60,105);
+\addplot[only marks, mark=square*, mark size=3.5pt, color=teal!85!black] coordinates {(2.647,96.33) (9.972,96.33) (16.808,85.0) (54.483,85.0)};
+\addplot[only marks, mark=triangle*, mark size=3.5pt, color=gray!75!black] coordinates {(1.978,43.0) (12.714,46.67)};
+\addplot[only marks, mark=diamond*, mark size=3.5pt, color=orange!85!black] coordinates {(329.382,37.67) (621.012,30.83) (851.187,33.33)};
+\addplot[only marks, mark=o, mark size=3.5pt, color=red!80!black] coordinates {(168.583,44.33) (194.661,43.0) (80144.4,25.0) (80835.8,30.0)};
+\legend{\textbf{Proposed Neural Shapley XAI}, Raw AE, IG-40 / GradSHAP, LIME / KernelSHAP}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Log-latency vs.\ Top-1 localization Pareto frontier across 16-channel and 570-sensor water plant benchmarks.\label{fig:pareto_journal}}
+\end{figure}
+
+\section{Discussion: Industrial Assurance Case and Edge Sizing}
+\label{sec:assurance}
+
+Figure~\ref{fig:gsn_prop04} presents the IEC~62443 Goal Structuring Notation (GSN) assurance case, and Table~\ref{tab:hw_sizing} summarizes edge deployment footprints across all five exported ONNX models ($126.43\,\text{KB}$ to $1{,}095.6\,\text{KB}$).
+
+\begin{figure}[H]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.65cm and 0.45cm,
+    goal/.style={draw, rectangle, fill=blue!7, minimum width=3.1cm, minimum height=0.8cm, align=center, font=\scriptsize},
+    strat/.style={draw, trapezium, trapezium left angle=72, trapezium right angle=108, fill=orange!10, minimum width=3.6cm, align=center, font=\scriptsize},
+    evid/.style={draw, ellipse, fill=green!10, minimum width=2.6cm, align=center, font=\tiny}
+]
+\node[goal] (g0) {\textbf{G1:} Compromised ICS Sensors Localized\\\& Surgically Quarantined in $<55\,\mu\text{s}$};
+\node[strat, below=0.55cm of g0] (s1) {\textbf{S1:} Sub-Basin De-Smearing Neural Shapley +\\SIMD Gate + \texttt{ics-guard} CBF Substitution};
+\node[goal, below left=0.6cm and 0.8cm of s1] (g1) {\textbf{G2:} De-Smeared Top-1\\Accuracy ($\ge 85\%$)};
+\node[goal, below=0.6cm of s1] (g2) {\textbf{G3:} Real-Time Scan\\Compliance ($<55\,\mu\text{s}$)};
+\node[goal, below right=0.6cm and 0.8cm of s1] (g3) {\textbf{G4:} Surgical Continuity\\Without Breaches};
+
+\node[evid, below=0.5cm of g1] (e1) {\textbf{E1:} $96.3\%$ (16ch), $85.0\%$ (570ch)\\$100\%$ SKAB \& Triton};
+\node[evid, below=0.5cm of g2] (e2) {\textbf{E2:} $9.97\text{--}54.48\,\mu\text{s}$ ONNX\\$68.4\,\text{ns}$ SIMD ($4{,}809\times$)};
+\node[evid, below=0.5cm of g3] (e3) {\textbf{E3:} $97.33\%$ Continuity\\$0.00\%$ Breaches ($12.05\,\text{ns}$)};
+
+\draw[-{Stealth}] (g0) -- (s1);
+\draw[-{Stealth}] (s1) -- (g1);
+\draw[-{Stealth}] (s1) -- (g2);
+\draw[-{Stealth}] (s1) -- (g3);
+\draw[-{Stealth}] (g1) -- (e1);
+\draw[-{Stealth}] (g2) -- (e2);
+\draw[-{Stealth}] (g3) -- (e3);
+\end{tikzpicture}%
+}
+\caption{GSN assurance case linking de-smeared root-cause localization, microsecond ONNX execution, and surgical sensor quarantine.\label{fig:gsn_prop04}}
+\end{figure}
+
+\begin{table}[H]
+\caption{Edge Deployment Footprint and Single-Threaded ONNX Runtime Streaming Budget.\label{tab:hw_sizing}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Exported ONNX Artifact} & \textbf{Params} & \textbf{ONNX Size} & \textbf{Mean / p99 Lat.} & \textbf{Throughput} \\
+\midrule
+16-Ch Coupled Water (Stage~5) & $30{,}264$ & $126.43\,\text{KB}$ & $9.97 / 11.11\,\mu\text{s}$ & $100{,}284\,\text{fps}$ \\
+570-Sensor Full Plant (Stage~5) & $271{,}066$ & $1{,}095.6\,\text{KB}$ & $54.48 / 167.39\,\mu\text{s}$ & $18{,}354\,\text{fps}$ \\
+Temporal SKAB ($W=12$, Stage~7) & $43{,}032$ & $190.40\,\text{KB}$ & $36.33 / 88.05\,\mu\text{s}$ & $27{,}526\,\text{fps}$ \\
+Temporal UCI Robot ($W=15$, Stage~7) & $44{,}796$ & $197.45\,\text{KB}$ & $48.00 / 172.76\,\mu\text{s}$ & $20{,}835\,\text{fps}$ \\
+Temporal Wire PCAP ($W=16$, Stage~7) & $45{,}384$ & $199.81\,\text{KB}$ & $39.22 / 70.54\,\mu\text{s}$ & $25{,}498\,\text{fps}$ \\
+\texttt{libxinfer.so} SIMD + \texttt{ics-guard} & 0\,B Heap & Native C++20 & $68.4\,\text{ns}$ / $12.05\,\text{ns}$ & $>14\text{M EPS}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Conclusions}
+\label{sec:conclusion}
+This paper presented a Dual-Head Amortized Neural Shapley and Jacobian De-Smearing XAI architecture that resolves both the combinatorial latency of post-hoc explainers and the cross-sensor attribution smearing of autoencoders in physically coupled plants. Validated across a five-domain baseline, a live 16-channel and 570-sensor municipal water twin ($96.33\%$ and $85.00\%$ Top-1 at up to $4{,}809.3\times$ lower latency than \texttt{KernelSHAP-320}), five coupled-physics and $10\,\text{dB}$ EMI stress regimes ($97.33\%$ closed-loop surgical quarantine continuity), and fine-tuned real hardware/wire benchmarks (\textbf{SKAB} $100.0\%$ Top-1, \textbf{UCI 6-Axis Robot} $88.44\%$ Top-1 / $100.0\%$ Top-3, and \textbf{\texttt{triton\_\allowbreak malware\_\allowbreak exec.pcap}} $100.0\%$ Top-1), the framework enables sub-$55\,\mu\text{s}$ forensic root-cause localization and surgical self-healing at $\$0.00$ cloud egress.
+
+\vspace{6pt}
+
+\authorcontributions{Conceptualization, K.S.; methodology, K.S.; software, K.S.; validation, K.S. and M.v.d.B.; formal analysis, K.S.; investigation, K.S.; resources, K.S. and M.v.d.B.; data curation, K.S.; writing---original draft preparation, K.S.; writing---review and editing, K.S. and M.v.d.B.; visualization, K.S.; supervision, M.v.d.B. All authors have read and agreed to the published version of the manuscript.}
+
+\funding{This research received no external funding and was conducted within the Blackbox Sentinel Ecosystem research testbed at Aryorithm Technologies B.V. (Amsterdam, The Netherlands).}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{\sloppy The preliminary Blackbox Sentinel Ecosystem research artifact is permanently archived at CERN/Zenodo under DOI \url{https://doi.org/10.5281/zenodo.23598779}. Public benchmark traces are available from the Skoltech Anomaly Benchmark (SKAB), the UCI Machine Learning Repository, and the ITI/Nozomi ICS security repositories.}
+
+\acknowledgments{The authors acknowledge the open-source maintainers of the SKAB benchmark, the UCI Robot Execution Failures repository, and the ICS packet capture repositories.}
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\externalbibliography{yes}
+\bibliography{references}
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}
