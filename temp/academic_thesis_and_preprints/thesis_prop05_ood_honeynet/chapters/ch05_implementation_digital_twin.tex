@@ -4,10 +4,56 @@
 \section{Live Multi-Container Digital Twin (\texttt{Scenario 58})}
 To validate Entropy-Gated XDR within an authentic containerized network mesh without perturbing the core 15 repositories, \texttt{stage0\_provision\_scenario58.py} clones the baseline substation topology into \texttt{58\_dl\_shannon\_ood\_honeynet} inside \texttt{/home/kami/.sentinel/scenarios/catalog/}. It binds an isolated Docker bridge subnet \texttt{10.240.158.0/24} (gateway \texttt{10.240.158.1}) loaded with \texttt{ics-guard} ($12.05\,\text{ns}$ deterministic CBF gate) and \texttt{sentinel-nexus} (\texttt{:9443}).
 
-During Stage~1 (\texttt{stage1\_boot\_and\_harvest\_openset\_scada.py}), the harness boots the multi-container mesh via \texttt{/usr/local/bin/aryo scenario up 58\_dl\_shannon\_ood\_honeynet}, verifies \texttt{aryo-ics verify-cbf} (\texttt{rc=0}), and executes live Modbus/TCP holding-register queries on port \texttt{15502} alongside HTTP sensor polls on \texttt{127.0.0.1:9443/api/v1/sensors/live}. The harvested physical baseline anchors the open-set generator at:
+During Stage~1 (\texttt{stage1\_boot\_and\_harvest\_openset\_scada.py}), the harness boots the multi-container mesh via \texttt{/usr/local/bin/aryo scenario up 58\_dl\_shannon\_ood\_honeynet}, verifies \texttt{aryo-ics verify-cbf} (\texttt{rc=0}), and executes live Modbus/TCP holding-register queries on port \texttt{15502} alongside HTTP sensor polls on \texttt{127.0.0.1:9443/api/v1/sensors/live} (\Cref{fig:ch5_twin_sequence}). The harvested physical baseline anchors the open-set generator at:
 \begin{equation}
     T_{\text{oil}} = 64.20\,^\circ\text{C}, \qquad f_{\text{grid}} = 50.00\,\text{Hz}, \qquad V_{\text{bus}} = 220.4\,\text{kV}.
 \end{equation}
+\Cref{tab:ch5_modbus_schema} details the live protocol endpoints and register polling contracts executed during Stage~1 harvesting.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.9cm,
+    stepbox/.style={draw, rounded corners=4pt, minimum width=3.1cm, minimum height=1.1cm, align=center, font=\footnotesize}
+]
+\node[stepbox, fill=gray!12] (s0) {\textbf{Stage 0 Provisioner}\\Clone to \texttt{58\_dl\_shannon\_ood}\\Bind \texttt{10.240.158.0/24}};
+\node[stepbox, fill=blue!10, right=of s0] (up) {\textbf{\texttt{aryo scenario up}}\\Boot Container Mesh\\Verify \texttt{ics-guard} ($12.05\,\text{ns}$)};
+\node[stepbox, fill=teal!12, right=of up] (poll) {\textbf{Live Anchor Polling}\\Modbus \texttt{:15502} ($220.4\,\text{kV}$)\\Nexus \texttt{:9443} ($64.2\,^\circ\text{C}$)};
+\node[stepbox, fill=orange!12, below=0.8cm of poll] (gen) {\textbf{Open-Set Synthesizer}\\8k ID Train ($0..3$) + 4k Eval\\$786$ Triton/Stuxnet OOD};
+\node[stepbox, fill=purple!10, left=of gen] (ser) {\textbf{Artifact Serialization}\\ \texttt{.npz}, \texttt{.csv} ($820\,\text{KB}$)\\ \texttt{.pcap}, \texttt{.slab} ($320\,\text{KB}$)};
+\node[stepbox, fill=red!10, left=of ser] (down) {\textbf{\texttt{aryo scenario down}}\\Clean Bridge Teardown\\Zero Orphan Containers};
+
+\draw[-{Stealth}, thick] (s0) -- (up);
+\draw[-{Stealth}, thick] (up) -- (poll);
+\draw[-{Stealth}, thick] (poll) -- (gen);
+\draw[-{Stealth}, thick] (gen) -- (ser);
+\draw[-{Stealth}, thick] (ser) -- (down);
+\end{tikzpicture}%
+}
+\caption{Automated lifecycle of Scenario~58 (\texttt{58\_dl\_shannon\_ood\_honeynet}) during Stage~0 provisioning and Stage~1 open-set telemetry harvesting.}
+\label{fig:ch5_twin_sequence}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Live substation polling endpoints and serialized open-set corpus metrics harvested in Stage~1.}
+\label{tab:ch5_modbus_schema}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Interface / Endpoint} & \textbf{Query Format} & \textbf{Measured Anchor / Output} & \textbf{Role in Pipeline} \\
+\midrule
+\texttt{127.0.0.1:15502} (Modbus/TCP) & FC \texttt{0x03} Read Holding Regs & $V_{\text{bus}}=220.4\,\text{kV}$, $f=50.00\,\text{Hz}$ & Live PLC voltage/frequency anchor \\
+\texttt{127.0.0.1:9443/api/v1/sensors/live} & HTTP REST JSON ($8\times$ Polls) & $T_{\text{oil}}=64.20\,^\circ\text{C}$ & Live transformer thermal anchor \\
+\texttt{aryo-ics verify-cbf} & Native C++20 Cartridge CLI & \texttt{rc = 0} ($12.05\,\text{ns}$ gate) & Pre-harvest physical invariant check \\
+\texttt{openset\_scada\_corpus.slab} & \texttt{SLAB} v2 Binary Vault & $320{,}032\,\text{B}$ ($4{,}000$ records) & Immutable forensic replay archive \\
+\texttt{openset\_scada\_corpus.pcap} & Classic \texttt{libpcap} Wire Capture & $61{,}024\,\text{B}$ & Packet-level wire-audit artifact \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 Subsequently, Stage~1 synthesizes $8{,}000$ In-Distribution training frames spanning classes $\{0:\text{Benign}, 1:\text{IEC-104 Spurious Trip}, 2:\text{Modbus Correlation Spoof}, 3:\text{Replay}\}$ and $4{,}000$ Open-Set evaluation frames ($3{,}214$ ID frames plus $786$ unseen zero-day frames split between Class~$4$ \texttt{TRITON/TriStation} firmware subversion and Class~$5$ \texttt{Stuxnet/S7comm} harmonic subspace attacks). The test stream is serialized into \texttt{openset\_test\_live.npz}, \texttt{openset\_scada\_corpus.csv} ($819{,}607\,\text{B}$), \texttt{openset\_scada\_corpus.pcap} ($61{,}024\,\text{B}$), and an immutable \texttt{.slab} v2 binary vault ($320{,}032\,\text{B}$) before executing a clean container teardown (\texttt{aryo scenario down}).
 
 \section{Physics-Consistent \texttt{mock\_plc} HoneyNet Emulation}
