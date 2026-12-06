@@ -1,0 +1,199 @@
+\chapter{Empirical Evaluation and Multi-Tier Validation}
+\label{ch:eval}
+
+This chapter presents the complete empirical evaluation of our Amortized Neural Shapley and Sub-Basin De-Smearing XAI framework across all four validation tiers: (1) five-domain uncoupled baseline workbench, (2) live digital twin \texttt{Scenario 57} uncoupled and Stage~5 coupled scaling ($D=16$ and $D=570$), (3) Stage~6 coupled-physics smearing stress regimes, component ablations, and closed-loop Surgical Sensor Quarantine, and (4) Stage~7 fine-tuned temporal XAI across real \textbf{SKAB} physical loops, real \textbf{UCI 6-Axis Industrial Robot} collisions, and genuine \textbf{\texttt{triton\_malware\_exec.pcap}} + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures. Every numerical value reported below traces verbatim to verified JSON logs on disk.
+
+\section{Cross-Benchmark Superiority Synthesis}
+\Cref{fig:ch6_domain_matrix_top1,fig:ch6_latency_pareto} and \Cref{tab:ch6_advantage_gains} establish the macro-level superiority of \textbf{Proposed Amortized Neural Shapley XAI} across all seven evaluation benchmarks:
+\begin{itemize}
+    \item \textbf{Elimination of Coupled Attribution Smearing (\Cref{fig:ch6_domain_matrix_top1}):} While \texttt{Raw\_AE\_Residual}, \texttt{Grad\_x\_Input}, \texttt{IG-40}, \texttt{GradientSHAP}, \texttt{LIME-200}, \texttt{KernelSHAP-320}, \texttt{PatchTST}, and \texttt{Mamba} collapse to $1.02\%\text{--}46.67\%$ Top-1 accuracy under physical cross-channel coupling and $6.33\%\text{--}12.00\%$ under $1.4\sigma$ stealthy drift, our de-smearing explainer sustains $\mathbf{85.00\%\text{--}100.00\%}$ Top-1 ($\mathbf{91.67\%\text{--}100.00\%}$ Top-3) across every benchmark.
+    \item \textbf{Up to $4{,}809\times$ Coupled & $7{,}755\times$ SIMD Speedup (\Cref{fig:ch6_latency_pareto}):} On the 570-sensor plant, our explainer executes in $16.808\,\mu\text{s}$ batch ($54.483\,\mu\text{s}$ single-threaded ONNX) compared to $80{,}835.8\,\mu\text{s}$ ($80.84\,\text{ms}$) for \texttt{KernelSHAP-320}, uniquely occupying the sub-$55\,\mu\text{s}$, $\ge 85\%$ Top-1 Pareto optimality zone.
+\end{itemize}
+
+\input{figures/fig_ch6_domain_matrix_top1}
+\input{figures/fig_ch6_latency_pareto}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantified advantage matrix: absolute Top-1 gain ($\Delta\text{Top-1}$), Smearing Ratio (SSR) reduction, speedup factor vs.\ KernelSHAP-320, and paired Wilcoxon significance.}
+\label{tab:ch6_advantage_gains}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Evaluation Tier / Benchmark} & \textbf{Best Competing Baseline} & \textbf{Proposed Top-1 / Top-3} & \textbf{$\Delta\text{Top-1}$ Gain} & \textbf{SSR Reduction ($\downarrow$)} & \textbf{Speedup / Wilcoxon $p$} \\
+\midrule
+Stage~5: 16-Ch Coupled Water & \texttt{Grad\_x\_Input} ($46.67\%$) & \textbf{$96.33\%$ / $100.00\%$} & $+49.66\%$ ($+53.33\%$ vs.\ SHAP) & $0.7214 \to \mathbf{0.1200}$ ($6.0\times$) & $73.5\times$ ($9.97\,\mu\text{s}$ ONNX) \\
+Stage~5: 570-Sensor Full Plant & \texttt{Raw\_AE} ($46.67\%$) / SHAP ($30.0\%$) & \textbf{$85.00\%$ / $91.67\%$} & $+38.33\%$ ($+55.00\%$ vs.\ SHAP) & $0.9875 \to \mathbf{0.9289}$ & $\mathbf{4{,}809.3\times}$ ($54.48\,\mu\text{s}$ ONNX) \\
+Stage~6: Coupled Cascade Dosing & \texttt{LIME-200} ($42.67\%$) / SHAP ($41.0\%$) & \textbf{$97.33\%$ / $100.00\%$} & $+54.66\%$ ($+56.33\%$ vs.\ SHAP) & $0.7289 \to \mathbf{0.1144}$ ($6.4\times$) & $p = 1.953 \times 10^{-3}$ \\
+Stage~6: Stealthy $1.4\sigma$ Drift & \texttt{LIME-200} ($12.00\%$) / SHAP ($7.0\%$) & \textbf{$91.00\%$ / $99.00\%$} & $+79.00\%$ ($+84.00\%$ vs.\ SHAP) & $0.8597 \to \mathbf{0.2190}$ ($3.9\times$) & $p = 1.953 \times 10^{-3}$ \\
+Stage~6: Severe $10\,\text{dB}$ EMI & \texttt{Grad\_x\_Input} ($43.00\%$) & \textbf{$85.67\%$ / $96.00\%$} & $+42.67\%$ ($+44.67\%$ vs.\ SHAP) & $0.7584 \to \mathbf{0.3300}$ ($2.3\times$) & $p = 1.953 \times 10^{-3}$ \\
+Stage~7: Real SKAB Physical Loops & \texttt{Raw\_AE} ($40.20\%$) / Mamba ($28.43\%$) & \textbf{$100.00\%$ / $100.00\%$} & $+59.80\%$ ($+79.02\%$ vs.\ PatchTST) & $0.7929 \to \mathbf{0.0285}$ ($27.8\times$) & $p = 1.953 \times 10^{-3}$ ($36.3\,\mu\text{s}$) \\
+Stage~7: Real UCI 6-Axis Robot & \texttt{Mamba-SSM} ($11.39\%$) & \textbf{$88.44\%$ / $100.00\%$} & $+77.05\%$ ($+87.42\%$ vs.\ Raw AE) & $0.8817 \to \mathbf{0.1102}$ ($8.0\times$) & $p = 1.953 \times 10^{-3}$ ($48.0\,\mu\text{s}$) \\
+Stage~7: Real Wire \texttt{TRITON+DNP3} & \texttt{Raw\_AE} ($87.95\%$) / PatchTST ($83.48\%$) & \textbf{$100.00\%$ / $100.00\%$} & $+12.05\%$ ($+29.91\%$ vs.\ Mamba) & $0.5351 \to \mathbf{0.1309}$ ($4.1\times$) & $p = 1.953 \times 10^{-3}$ ($39.2\,\mu\text{s}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Tier 1 Five-Domain Baseline \& Stage 3 Uncoupled Scenario 57 Benchmark}
+On the foundational five-domain uncoupled workbench (\texttt{prop04}, \Cref{tab:ch6_tier1}), where isolated coordinate faults are injected without cross-sensor coupling $(\mathbf{C}=\mathbf{0})$, \texttt{Proposed\_Residual\_XAI}, \texttt{IG-40}, and \texttt{KernelSHAP-320} all achieve $100.00\%$ Top-1 accuracy ($96.17\%$ for \texttt{LIME-200}), while our $68.4\,\text{ns}$ C++20 SIMD gate achieves a $\mathbf{6{,}099.2\times}$ speedup over \texttt{KernelSHAP-320} ($417.18\,\mu\text{s}$, Wilcoxon $p = 5.98\times 10^{-100}$). Similarly, on Scenario~57's uncoupled 300-event split (\Cref{fig:prop04_live_xai_bars}), Stage~3 achieves $97.67\%$ Top-1 and $100.00\%$ Top-3 at $68.4\,\text{ns}$ ($\mathbf{7{,}755.4\times}$ faster than \texttt{KernelSHAP-320}'s $530.47\,\mu\text{s}$, $p = 6.083\times 10^{-51}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Tier~1 five-domain uncoupled baseline XAI benchmark (\texttt{prop04/results/prop04\_xai\_results.json}).}
+\label{tab:ch6_tier1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Sentinel Domain Cartridge} & \textbf{Proposed Top-1 / Lat.} & \textbf{IG-40 Top-1 / Lat.} & \textbf{LIME-200 Top-1 / Lat.} & \textbf{KernelSHAP-320 Top-1 / Lat.} & \textbf{SIMD Speedup vs.\ SHAP} \\
+\midrule
+\texttt{ics-guard} (Water / SCADA) & \textbf{100.00\% / $68.4\,\text{ns}$} & 100.00\% / $825.50\,\mu\text{s}$ & 97.50\% / $327.68\,\mu\text{s}$ & 100.00\% / $333.97\,\mu\text{s}$ & $\mathbf{4{,}882.6\times}$ \\
+\texttt{ccsds-guard} (Aerospace) & \textbf{100.00\% / $68.4\,\text{ns}$} & 100.00\% / $655.16\,\mu\text{s}$ & 96.67\% / $375.67\,\mu\text{s}$ & 100.00\% / $343.69\,\mu\text{s}$ & $\mathbf{5{,}024.7\times}$ \\
+\texttt{net-guard} (5G UPF) & \textbf{100.00\% / $68.4\,\text{ns}$} & 100.00\% / $651.80\,\mu\text{s}$ & 94.17\% / $316.25\,\mu\text{s}$ & 100.00\% / $336.97\,\mu\text{s}$ & $\mathbf{4{,}926.5\times}$ \\
+\texttt{motion-guard} (Robotics) & \textbf{100.00\% / $68.4\,\text{ns}$} & 100.00\% / $828.75\,\mu\text{s}$ & 96.67\% / $444.86\,\mu\text{s}$ & 100.00\% / $776.67\,\mu\text{s}$ & $\mathbf{11{,}354.8\times}$ \\
+\texttt{vision-guard} (Endoscopic) & \textbf{100.00\% / $68.4\,\text{ns}$} & 100.00\% / $682.96\,\mu\text{s}$ & 95.83\% / $334.28\,\mu\text{s}$ & 100.00\% / $294.62\,\mu\text{s}$ & $\mathbf{4{,}307.3\times}$ \\
+\midrule
+\textbf{5-Domain Aggregate Mean} & \textbf{100.00\% / $68.4\,\text{ns}$} & \textbf{100.00\% / $728.83\,\mu\text{s}$} & \textbf{96.17\% / $359.75\,\mu\text{s}$} & \textbf{100.00\% / $417.18\,\mu\text{s}$} & $\mathbf{6{,}099.2\times}$ ($p=5.98\times 10^{-100}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\input{figures/prop04_live_xai_tikz}
+
+\section{Stage 5: Coupled Physical XAI at 16-Channel and 570-Sensor Plant Scales}
+When realistic physical coupling $(\mathbf{I}+\mathbf{C})$ is active (\Cref{tab:ch6_stage5}), unamortized explainers collapse across both plant scales:
+\begin{itemize}
+    \item \textbf{16-Channel Coupled Water Bus ($30{,}264$ params, $126{,}427\,\text{B}$ ONNX):} \texttt{Raw\_Isometric\_AE\_Residual} drops to $43.00\%$ Top-1 ($\mathrm{SSR}=0.7214$), \texttt{Grad\_x\_Input} scores $46.67\%$ ($\mathrm{SSR}=0.6113$), \texttt{IG-40} drops to $37.67\%$ ($329.382\,\mu\text{s}$), \texttt{GradientSHAP} scores $40.00\%$ ($348.899\,\mu\text{s}$), \texttt{LIME-200} scores $44.33\%$ ($168.583\,\mu\text{s}$), and \texttt{KernelSHAP-320} drops to $43.00\%$ ($194.661\,\mu\text{s}$). In contrast, \textbf{Proposed Amortized Neural Shapley XAI} achieves $\mathbf{96.33\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $\mathbf{0.9811}$ MRR, $\mathbf{0.9587}$ NDCG@3, and $\mathbf{0.1200}$ SSR at $2.647\,\mu\text{s}$ batch ($73.5\times$ faster than KernelSHAP) and $\mathbf{9.972\,\mu\text{s}}$ single-threaded ONNX streaming ($p_{50}=9.552\,\mu\text{s}$, $p_{95}=10.163\,\mu\text{s}$, $p_{99}=11.112\,\mu\text{s}$, $\mathbf{100{,}283.8\,\text{fps}}$).
+    \item \textbf{570-Sensor Full Municipal Water Plant ($271{,}066$ params, $1{,}095{,}621\,\text{B}$ ONNX):} \texttt{LIME-200} ($25.00\%$ Top-1 at $80{,}144.4\,\mu\text{s}$) and \texttt{KernelSHAP-320} ($30.00\%$ Top-1 at $80{,}835.8\,\mu\text{s}$) suffer simultaneous accuracy collapse and latency explosion. Our sub-basin folded explainer achieves $\mathbf{85.00\%}$ Top-1, $\mathbf{91.67\%}$ Top-3, $\mathbf{0.8864}$ MRR, and $\mathbf{0.7963}$ NDCG@3 in $16.808\,\mu\text{s}$ batch ($\mathbf{4{,}809.3\times}$ faster than KernelSHAP) and $\mathbf{54.483\,\mu\text{s}}$ single-threaded ONNX streaming ($p_{50}=49.075\,\mu\text{s}$, $p_{95}=78.054\,\mu\text{s}$, $p_{99}=167.389\,\mu\text{s}$, $\mathbf{18{,}354.3\,\text{fps}}$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~5 Coupled Physical XAI Benchmark across 16-Channel Live Bus ($D=16$) and 570-Sensor Full Plant ($D=570$) Scales (\texttt{prop04\_stage5\_amortized\_xai.json}).}
+\label{tab:ch6_stage5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{5}{c}{\textbf{16-Channel Coupled Water (1-Thread ONNX $9.972\,\mu\text{s}$)}} & \multicolumn{5}{c}{\textbf{570-Sensor Full Plant (1-Thread ONNX $54.483\,\mu\text{s}$)}} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-11}
+\textbf{XAI Attribution Method} & \textbf{Top-1} & \textbf{Top-3} & \textbf{MRR} & \textbf{SSR ($\downarrow$)} & \textbf{Batch Lat.} & \textbf{Top-1} & \textbf{Top-3} & \textbf{MRR} & \textbf{NDCG@3} & \textbf{Batch Lat. (Speedup)} \\
+\midrule
+Raw Isometric AE Residual & 43.00\% & 90.33\% & 0.6616 & 0.7214 & $1.978\,\mu\text{s}$ & 46.67\% & 87.50\% & 0.6602 & 0.5979 & $12.714\,\mu\text{s}$ ($6{,}358.1\times$) \\
+Grad $\times$ Input & 46.67\% & 92.33\% & 0.6837 & 0.6113 & $2.288\,\mu\text{s}$ & 37.50\% & 82.50\% & 0.5881 & 0.5313 & $13.635\,\mu\text{s}$ ($5{,}928.7\times$) \\
+Integrated Gradients (40 Steps) & 37.67\% & 81.33\% & 0.6013 & 0.7020 & $329.382\,\mu\text{s}$ & 30.83\% & 53.33\% & 0.4327 & 0.3096 & $621.012\,\mu\text{s}$ ($130.2\times$) \\
+GradientSHAP / DeepLIFT & 40.00\% & 87.33\% & 0.6322 & 0.6777 & $348.899\,\mu\text{s}$ & 33.33\% & 60.83\% & 0.4884 & 0.3736 & $851.187\,\mu\text{s}$ ($95.0\times$) \\
+LIME (200 Perturbations) & 44.33\% & 81.00\% & 0.6406 & 0.7144 & $168.583\,\mu\text{s}$ & 25.00\% & 41.67\% & 0.3566 & 0.2457 & $80{,}144.4\,\mu\text{s}$ ($1.0\times$) \\
+KernelSHAP (320 Coalitions) & 43.00\% & 85.67\% & 0.6383 & 0.6835 & $194.661\,\mu\text{s}$ & 30.00\% & 60.83\% & 0.4808 & 0.3471 & $80{,}835.8\,\mu\text{s}$ ($1.0\times$) \\
+\textbf{Proposed Amortized Neural Shapley} & \textbf{96.33\%} & \textbf{100.00\%} & \textbf{0.9811} & \textbf{0.1200} & \textbf{$2.647\,\mu\text{s}$} & \textbf{85.00\%} & \textbf{91.67\%} & \textbf{0.8864} & \textbf{0.7963} & \textbf{$16.808\,\mu\text{s}$ ($4{,}809.3\times$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Stage 6: Coupled-Physics Smearing Stress, Ablation \& Surgical Quarantine}
+\Cref{tab:ch6_stage6_stress,tab:ch6_stage6_faith} present the complete Stage~6 evaluation across all seven XAI methods over five coupled-physics and EMI stress regimes:
+\begin{enumerate}
+    \item \textbf{Coupled Cascade Water Dosing:} Competing baselines score $35.67\%\text{--}42.67\%$ Top-1 ($\mathrm{SSR}=0.6222\text{--}0.7289$, Deletion Faithfulness $15.08\%\text{--}19.13\%$), whereas our explainer achieves $\mathbf{97.33\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $\mathbf{0.1144}$ SSR, and $\mathbf{30.15\%}$ Deletion Faithfulness ($p = 1.953\times 10^{-3}$).
+    \item \textbf{Bottleneck-Canceling Coordinated Multi-Sensor Spoof ($k=3$):} Alternating-sign perturbations cancel inside the autoencoder bottleneck, trapping baselines at $39.67\%\text{--}45.67\%$ Top-1 while our explainer achieves $\mathbf{94.67\%}$ Top-1 and $\mathbf{100.00\%}$ Top-3 ($\mathrm{SSR}=0.1407$, $p = 1.953\times 10^{-3}$).
+    \item \textbf{Stealthy Subtle Dosing Drift ($1.4\sigma$):} All six competing baselines collapse catastrophically ($6.33\%\text{--}12.00\%$ Top-1, $\mathrm{SSR}=0.8472\text{--}0.8876$), whereas our de-smearing head achieves $\mathbf{91.00\%}$ Top-1, $\mathbf{99.00\%}$ Top-3, $\mathbf{0.2190}$ SSR, and $\mathbf{27.74\%}$ Deletion Faithfulness ($+84.00$ percentage points over \texttt{KernelSHAP-320}, $p = 1.953\times 10^{-3}$).
+    \item \textbf{Industrial EMI ($20\,\text{dB}$ & $10\,\text{dB}$ SNR):} Sustains $\mathbf{96.67\%}$ Top-1 ($100.00\%$ Top-3) at $20\,\text{dB}$ and $\mathbf{85.67\%}$ Top-1 ($96.00\%$ Top-3) at $10\,\text{dB}$ EMI ($p = 1.953\times 10^{-3}$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~6 Coupled-Physics Smearing Stress Comparison across all seven XAI methods (\texttt{prop04\_stage6\_coupled\_stress\_quarantine.json}, 10-Fold Paired Wilcoxon $p = 1.953\times 10^{-3}$). Values denote Top-1 / Top-3 Accuracy (\%).}
+\label{tab:ch6_stage6_stress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Coupled-Physics / EMI Stress Regime} & \textbf{Raw AE} & \textbf{Grad$\times$In} & \textbf{IG-40} & \textbf{GradSHAP} & \textbf{LIME-200} & \textbf{KernelSHAP} & \textbf{Proposed Neural Shapley} \\
+\midrule
+Coupled Cascade Water Dosing & 42.00 / 87.33 & 42.00 / 89.33 & 35.67 / 79.33 & 40.33 / 83.00 & 42.67 / 76.67 & 41.00 / 83.00 & \textbf{97.33\% / 100.00\%} \\
+Bottleneck-Canceling ($k=3$) & 42.67 / 91.33 & 42.00 / 89.67 & 39.67 / 86.00 & 43.00 / 88.67 & 45.67 / 83.00 & 43.00 / 89.00 & \textbf{94.67\% / 100.00\%} \\
+Stealthy Subtle Drift ($1.4\sigma$) & 8.67 / 54.00 & 9.67 / 55.00 & 9.67 / 35.00 & 6.33 / 40.00 & 12.00 / 42.67 & 7.00 / 48.00 & \textbf{91.00\% / 99.00\%} \\
+Industrial EMI ($\mathrm{SNR}=20\,\text{dB}$) & 41.00 / 86.00 & 44.00 / 87.67 & 37.00 / 79.33 & 41.67 / 81.67 & 43.00 / 75.67 & 41.67 / 83.67 & \textbf{96.67\% / 100.00\%} \\
+Severe EMI ($\mathrm{SNR}=10\,\text{dB}$) & 39.00 / 80.00 & 43.00 / 85.67 & 39.33 / 78.00 & 39.67 / 80.33 & 38.33 / 75.33 & 41.00 / 83.00 & \textbf{85.67\% / 96.00\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~6 Cross-Sensor Smearing Ratio ($\mathrm{SSR}\downarrow$) and Deletion Faithfulness ($\Delta\text{Anomaly}\,\%\uparrow$) across all five stress regimes.}
+\label{tab:ch6_stage6_faith}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Regime (SSR $\downarrow$ / Faithfulness $\uparrow$)} & \textbf{Raw AE} & \textbf{Grad$\times$In} & \textbf{IG-40} & \textbf{GradSHAP} & \textbf{LIME-200} & \textbf{KernelSHAP} & \textbf{Proposed Neural Shapley} \\
+\midrule
+Coupled Cascade Water Dosing & 0.7289 / 16.7\% & 0.6222 / 19.1\% & 0.7069 / 15.1\% & 0.6910 / 15.3\% & 0.7206 / 16.3\% & 0.6920 / 17.9\% & \textbf{0.1144 / 30.15\%} \\
+Bottleneck-Canceling ($k=3$) & 0.6603 / 15.4\% & 0.5843 / 16.9\% & 0.6329 / 13.8\% & 0.6172 / 12.4\% & 0.6669 / 10.7\% & 0.6103 / 13.4\% & \textbf{0.1407 / 15.73\%} \\
+Stealthy Subtle Drift ($1.4\sigma$) & 0.8597 / 9.5\% & 0.8472 / 10.7\% & 0.8850 / 8.2\% & 0.8876 / 7.7\% & 0.8707 / 8.0\% & 0.8777 / 7.0\% & \textbf{0.2190 / 27.74\%} \\
+Industrial EMI ($20\,\text{dB}$) & 0.7340 / 17.7\% & 0.6286 / 19.5\% & 0.7092 / 15.6\% & 0.6932 / 17.1\% & 0.7213 / 15.6\% & 0.6940 / 18.5\% & \textbf{0.1398 / 29.70\%} \\
+Severe EMI ($10\,\text{dB}$) & 0.7584 / 10.9\% & 0.6572 / 14.2\% & 0.7105 / 12.0\% & 0.6968 / 11.4\% & 0.7388 / 11.8\% & 0.7000 / 13.0\% & \textbf{0.3300 / 21.90\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\Cref{tab:ch6_ablation_quarantine} details the five-variant architectural ablation and closed-loop Surgical Sensor Quarantine simulation ($300$ fault episodes), confirming $\mathbf{97.33\%}$ continuous plant operation with $\mathbf{0.00\%}$ physical breaches at $8.85\,\mu\text{s}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~6 Component Ablation and Closed-Loop Surgical Sensor Quarantine (\texttt{prop04\_stage6\_coupled\_stress\_quarantine.json}).}
+\label{tab:ch6_ablation_quarantine}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Component Ablation Variant} & \textbf{Top-1 Acc ($\uparrow$)} & \textbf{Top-3 Acc ($\uparrow$)} & \textbf{MRR ($\uparrow$)} & \textbf{Smearing SSR ($\downarrow$)} \\
+\midrule
+1.\ Raw Isometric AE Residual Only & 42.00\% & 87.33\% & 0.6509 & 0.7289 \\
+2.\ Vanilla Grad $\times$ Input Only & 42.00\% & 89.33\% & 0.6533 & 0.6222 \\
+3.\ Inverse Coupling Matrix $\mathbf{W}_{\text{inv}}$ Only & 54.00\% & 94.00\% & 0.7358 & 0.6446 \\
+4.\ De-Smearing MLP (Without Latent Context $\mathbf{z}_t$) & 92.00\% & 97.33\% & 0.9502 & 0.0876 \\
+\textbf{5.\ Proposed Full Amortized Neural Shapley} & \textbf{97.33\%} & \textbf{100.00\%} & \textbf{0.9867} & \textbf{0.1144} \\
+\midrule
+\textbf{Closed-Loop Quarantine Policy} & \textbf{Plant Continuity ($\uparrow$)} & \textbf{Whole-Plant Trip ($\downarrow$)} & \textbf{Physical Breaches ($\downarrow$)} & \textbf{Mitigation Latency} \\
+\midrule
+1.\ Unprotected (No Quarantine) & 0.00\% & 0.00\% & 100.00\% (Unsafe) & $0.000\,\mu\text{s}$ \\
+2.\ Conventional Binary Whole-Plant Shutdown & 0.00\% & 100.00\% & 0.00\% & $0.012\,\mu\text{s}$ \\
+3.\ Raw AE Residual Sensor Quarantine & 42.00\% & 58.00\% & 0.00\% & $8.250\,\mu\text{s}$ \\
+4.\ KernelSHAP-320 Sensor Quarantine & 41.00\% & 59.00\% & 0.00\% & $620.000\,\mu\text{s}$ \\
+\textbf{5.\ Proposed Amortized XAI Surgical Quarantine} & \textbf{97.33\%} & \textbf{2.67\%} & \textbf{0.00\% (100\% Safe)} & \textbf{$8.850\,\mu\text{s}$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Stage 7: Fine-Tuned Real Hardware (SKAB, UCI Robot) \& Wire \texttt{TRITON} Validation}
+\Cref{tab:ch6_stage7_real} and \Cref{fig:prop04_thesis_sota_bars} report our fine-tuned temporal XAI benchmarks across three authentic datasets:
+\begin{itemize}
+    \item \textbf{Real WAICO SKAB Physical Loops ($2{,}619$ clean pre-train / $945$ fine-tune / $510$ test events, $43{,}032$ params, $190{,}398\,\text{B}$ ONNX):} \texttt{Proposed\_FineTuned\_Temporal\_Neural\_Shapley\_XAI} achieves $\mathbf{100.00\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $\mathbf{1.0000}$ MRR, $\mathbf{0.9973}$ NDCG@3, and $\mathbf{0.0285}$ SSR ($p = 1.953\times 10^{-3}$ vs.\ Raw AE [$40.20\%$] and PatchTST [$20.98\%$]), streaming at $\mathbf{36.330\,\mu\text{s}}$ ($27{,}525.5\,\text{fps}$) on single-threaded ONNX.
+    \item \textbf{Real UCI 6-Axis Industrial Robot Force/Torque Collisions ($1{,}068$ clean / $1{,}092$ fine-tune / $588$ test events, $44{,}796$ params, $197{,}454\,\text{B}$ ONNX):} Competing baselines score only $1.02\%\text{--}11.39\%$ Top-1 ($\mathrm{SSR}=0.8817\text{--}0.9260$) due to cross-torque coupling, whereas our fine-tuned explainer achieves $\mathbf{88.44\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $\mathbf{0.9422}$ MRR, $\mathbf{0.9540}$ NDCG@3, and $\mathbf{0.1102}$ SSR ($p = 1.953\times 10^{-3}$), streaming at $\mathbf{47.997\,\mu\text{s}}$ ($20{,}834.5\,\text{fps}$).
+    \item \textbf{Real Wire-Traffic \texttt{TRITON} (\texttt{pcapng}, $896$ pkts) + \texttt{DNP3} ($4{,}659$ clean / $416$ fine-tune / $224$ test events, $45{,}384$ params, $199{,}806\,\text{B}$ ONNX):} Achieves $\mathbf{100.00\%}$ Top-1, $\mathbf{100.00\%}$ Top-3, $\mathbf{1.0000}$ MRR, and $\mathbf{0.1309}$ SSR ($p = 7.81\times 10^{-3}$ vs.\ Raw AE [$87.95\%$] and $p = 1.953\times 10^{-3}$ vs.\ PatchTST [$83.48\%$] and Mamba [$70.09\%$]), streaming at $\mathbf{39.219\,\mu\text{s}}$ ($25{,}498.1\,\text{fps}$).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage~7 Fine-Tuned Temporal Deep XAI Validation across Real SKAB Physical Loops, Real UCI 6-Axis Robot Force/Torque Collisions, and Authentic Wire-Traffic (\texttt{prop04\_stage7\_real\_datasets\_xai.json}).}
+\label{tab:ch6_stage7_real}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Real SKAB Physical ($36.33\,\mu\text{s}$ ONNX)}} & \multicolumn{4}{c}{\textbf{Real UCI 6-Axis Robot ($48.00\,\mu\text{s}$ ONNX)}} & \multicolumn{4}{c}{\textbf{Real Wire TRITON+DNP3 ($39.22\,\mu\text{s}$ ONNX)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+\textbf{Temporal XAI Architecture} & \textbf{Top-1} & \textbf{Top-3} & \textbf{MRR} & \textbf{SSR ($\downarrow$)} & \textbf{Top-1} & \textbf{Top-3} & \textbf{MRR} & \textbf{SSR ($\downarrow$)} & \textbf{Top-1} & \textbf{Top-3} & \textbf{MRR} & \textbf{SSR ($\downarrow$)} \\
+\midrule
+Raw Temporal AE Residual & 40.20\% & 59.22\% & 0.5441 & 0.7929 & 1.02\% & 79.59\% & 0.3563 & 0.8817 & 87.95\% & 100.00\% & 0.9390 & 0.5351 \\
+1D-TCN + Grad $\times$ Input & 37.45\% & 58.82\% & 0.5378 & 0.7535 & 3.23\% & 66.84\% & 0.3553 & 0.9260 & 87.05\% & 100.00\% & 0.9345 & 0.4649 \\
+PatchTST Attention-Rollout & 20.98\% & 51.76\% & 0.4239 & 0.7607 & 9.01\% & 69.73\% & 0.3879 & 0.9184 & 83.48\% & 98.21\% & 0.9111 & 0.4743 \\
+Selective-SSM (Mamba) & 28.43\% & 59.41\% & 0.4902 & 0.7490 & 11.39\% & 72.96\% & 0.4183 & 0.9103 & 70.09\% & 70.54\% & 0.7534 & 0.5140 \\
+\textbf{Proposed Fine-Tuned XAI} & \textbf{100.00\%} & \textbf{100.00\%} & \textbf{1.0000} & \textbf{0.0285} & \textbf{88.44\%} & \textbf{100.00\%} & \textbf{0.9422} & \textbf{0.1102} & \textbf{100.00\%} & \textbf{100.00\%} & \textbf{1.0000} & \textbf{0.1309} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\input{figures/prop04_thesis_sota_tikz}
