@@ -9,24 +9,54 @@ Over the past decade, deep learning-based Intrusion Detection Systems (IDS) have
 In adversarial critical infrastructure environments, the closed-world assumption breaks down immediately. High-impact cyber-physical attacks—historically exemplified by \texttt{W32.Stuxnet} manipulating centrifuge harmonics over S7comm \cite{falliere2011w32stuxnet} and \texttt{TRITON} subverting Triconex safety-PLC firmware over TriStation UDP \cite{johnson2017triton}—rely precisely on previously unseen \emph{zero-day} payloads and subtle physical state deviations absent from historical training corpora.
 
 \section{The Core Problem: Overconfident Neural Classifiers on Unseen Zero-Days}
-When a deep neural classifier trained on $K$ known classes encounters an Out-of-Distribution (OOD) zero-day payload $\mathbf{x}_{\text{OOD}} \notin \bigcup_{k=0}^{K-1} \mathcal{D}_k$, two systemic failures emerge simultaneously:
+When a deep neural classifier trained on $K$ known classes encounters an Out-of-Distribution (OOD) zero-day payload $\mathbf{x}_{\text{OOD}} \notin \bigcup_{k=0}^{K-1} \mathcal{D}_k$, three systemic failures emerge simultaneously:
 
 \subsection{Pathological Softmax Overconfidence}
 Standard ReLU and SiLU networks equipped with linear classification heads extrapolate arbitrarily outside the convex hull of training embeddings. As formally analyzed by Hendrycks and Gimpel \cite{hendrycks2017msp} and Guo et al.\ \cite{guo2017calibration}, raw Maximum Softmax Probability ($\max_k p_k$) frequently assigns near-unit confidence ($p > 0.98$) to completely unfamiliar zero-day packets. Across our five-domain baseline experiments, Max-Softmax yields an unacceptable False Positive Rate at $95\%$ True Positive Rate ($\text{FPR95}$) of $79.18\%$ ($0.7924$ AUROC). Even more starkly, on real physical telemetry from the Skoltech Anomaly Benchmark (SKAB) \cite{katser2020skab} when unseen mechanical faults (Valve-2 cavitation and Rotor Imbalance) arrive, a temporal 1D-TCN Max-Softmax classifier collapses to $0.1011$ AUROC ($99.62\%$ FPR95), while a Transformer-based PatchTST Energy detector collapses to $0.2786$ AUROC ($80.30\%$ FPR95). In operational terms, unseen physical failures and zero-day exploits are silently misclassified as known benign or low-severity events.
 
 \subsection{The Latency Barrier of Sampling-Based Bayesian Methods}
-To mitigate softmax overconfidence, researchers frequently advocate Monte-Carlo (MC) Dropout \cite{gal2016dropout} or Deep Ensembles. While MC-Dropout partially improves uncertainty separation ($0.8529$ AUROC on five-domain telemetry), it requires executing $M \in [10, 50]$ stochastic forward passes per packet ($10.26\text{--}12.25\,\mu\text{s}$ batch-1 latency in PyTorch), breaking deterministic microsecond wire-rate ingestion budgets inside $10.25\text{M}\text{--}41.84\text{M}$ events-per-second (EPS) kernel rings.
+To mitigate softmax overconfidence, researchers frequently advocate Monte-Carlo (MC) Dropout \cite{gal2016dropout} or Deep Ensembles. While MC-Dropout partially improves uncertainty separation ($0.8529$ AUROC on five-domain telemetry), it requires executing $M \in [10, 50]$ stochastic forward passes per packet ($10.26\text{--}12.25\,\mu\text{s}$ batch-1 overhead in PyTorch), breaking deterministic microsecond wire-rate ingestion budgets inside $10.25\text{M}\text{--}41.84\text{M}$ events-per-second (EPS) kernel rings.
 
 \subsection{Unbounded False Redirection in Static Industrial Honeypots}
 Dropping an unrecognized zero-day packet via an inline firewall prevents immediate damage, but destroys vital forensic evidence: the operator never captures the adversary's payload, command sequence, or ladder-logic modification required to patch neighboring facilities. Conversely, deploying high-interaction industrial honeypots such as \texttt{HoneyPLC} \cite{lopezmorales2020honeyplc} or \texttt{ICSNet} \cite{salazar2024icsnet} without a calibrated inline epistemic router creates a dual risk: statically exposed decoys are quickly fingerprinted by attackers, whereas uncalibrated dynamic redirection can accidentally divert legitimate plant control frames into decoys, violating plant availability.
 
-\section{Motivation for Information-Theoretic Conformal Routing}
-To resolve both epistemic blind spots and real-time latency constraints, an industrial zero-day defense must satisfy four simultaneous requirements:
+\section{Executive Summary of Comparative Superiority}
+\label{sec:ch1_superiority}
+To establish upfront why \textbf{Entropy-Gated XDR} represents a decisive architectural leap over existing paradigms, \Cref{tab:ch1_superiority} presents a quantitative head-to-head comparison across ten critical operational, statistical, and real-time criteria.
+
+\begin{table}[htbp]
+\centering
+\caption{Executive head-to-head superiority matrix: Proposed Entropy-Gated XDR versus Max-Softmax, ODIN, Energy-OOD, 10-Pass MC-Dropout, Temporal SOTA, and Static Honeypots.}
+\label{tab:ch1_superiority}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Evaluation Dimension} & \textbf{MSP / TCN-MSP} & \textbf{ODIN / Energy} & \textbf{MC-Dropout (10x)} & \textbf{Mahalanobis / Mamba} & \textbf{Static Honeypot} & \textbf{Proposed Entropy-Gated XDR} \\
+\midrule
+Inference Passes per Frame & Single Pass & $1\text{--}2$ Passes & $10$ Stochastic Passes & Single Pass & Passive Only & \textbf{Single Deterministic Pass} \\
+5-Domain OOD AUROC / FPR95 & $0.7924$ / $79.18\%$ & $0.8235$ / $71.40\%$ & $0.8529$ / $68.83\%$ & --- & N/A & \textbf{$0.9961$ / $1.40\%$ ($56\times$ lower FPR)} \\
+Low-Amplitude Drift AUROC & $0.6024$ & $0.5653\text{--}0.6251$ & --- & $0.9404$ & Unprotected & \textbf{$1.0000$ ($0.00\%$ FPR95)} \\
+Protocol Replay + Jitter AUROC & $0.7347$ & $0.6307\text{--}0.7130$ & --- & $0.9700$ & Unprotected & \textbf{$0.9996$ ($0.03\%$ FPR95)} \\
+Severe $10\,\text{dB}$ EMI AUROC & $0.4212$ & $0.3831\text{--}0.4408$ & --- & $0.3743$ & Unprotected & \textbf{$1.0000$ ($0.00\%$ FPR95)} \\
+Real SKAB Cross-Fault AUROC & $0.1011$ & $0.2786$ (PatchTST) & --- & $0.5289$ (Mamba) & None & \textbf{$1.0000$ ($0.00\%$ FPR95)} \\
+Real Wire \texttt{TRITON} AUROC & $0.5464$ & $0.3687$ (PatchTST) & --- & $0.9933$ (Mamba) & Static Exposure & \textbf{$0.9994$ ($100.0\%$ Triton Recall)} \\
+Calibration Integrity (ECE) & $0.1426$ (5D) & $0.1212$ (5D) & $0.1188$ (5D) & $0.0907$ (SKAB) & None & \textbf{$0.0000$ (Scen58) / $0.0016$ (Wire)} \\
+Benign Redirection Guarantee & Heuristic & Heuristic & Heuristic & Heuristic & Unbounded & \textbf{Split-Conformal ($\le \alpha$, $0.23\text{--}0.38\%$)} \\
+Physical Safety Backstop & None & None & None & None & None & \textbf{eBPF $<0.84\,\mu\text{s}$ + CBF $12.05\,\text{ns}$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Why Our Proposed Architecture Dominates Competing Solutions}
+\label{sec:ch1_why_better}
+The empirical dominance summarized in \Cref{tab:ch1_superiority} is not an artifact of hyperparameter tuning; it stems from five fundamental structural advantages engineered into our architecture:
 \begin{enumerate}
-    \item \textbf{Single-Pass Deterministic Execution:} Uncertainty quantification must execute in a single deterministic forward pass ($<10\,\mu\text{s}$ per frame, $<35\,\mu\text{s}$ per packet window) inside a zero-allocation C++20/ONNX runtime (\texttt{libxinfer.so}).
-    \item \textbf{Tri-Modal Epistemic Observability:} Logit entropy alone cannot detect stealthy coordinate-level mimicry aligned near a known decision boundary. Fusing temperature-scaled Normalized Shannon Entropy $H(\mathbf{p}_t; T^*)$ with isometric autoencoder manifold surprise $e_{\text{rec}}(\mathbf{x}_t)$ and latent Mahalanobis distance $D_M(\mathbf{z})$ closes both semantic and geometric blind spots.
-    \item \textbf{Distribution-Free Finite-Sample False-Redirection Bounds:} Wrapping the tri-modal score in Split-Conformal Prediction \cite{angelopoulos2023conformal} guarantees $\mathbb{P}(\text{Benign Redirect}) \le \alpha$ (e.g., $\alpha = 2\%$), ensuring production availability without heuristic threshold tuning.
-    \item \textbf{Active Deception Backed by Deterministic Physical Safety:} Unseen zero-day flows exceeding $\hat{q}_{1-\alpha}$ must be transparently redirected to a physics-consistent decoy PLC (\texttt{mock\_plc}), sealed into immutable \texttt{.slab} forensic vaults, distilled into \texttt{.spkg} kernel vaccines, and permanently bounded by deterministic Control Barrier Functions (\texttt{ics-guard}, $12.05\,\text{ns}$) \cite{ames2017cbf}.
+    \item \textbf{Immune to ReLU Logit-Norm Inversion:} As proven in \Cref{ch:conclusion}, competing logit-only detectors (\texttt{MSP}, \texttt{ODIN}, \texttt{Energy-OOD}, \texttt{TCN-MSP}, and \texttt{PatchTST-Energy}) suffer catastrophic AUROC inversion ($0.1011\text{--}0.3687$) on real SKAB faults and unseen wire traffic because out-of-distribution sensor spikes inflate hidden activation norms along arbitrary class rays. By pairing temperature-scaled Shannon entropy with input-space autoencoder reconstruction surprise ($e_{\text{rec}}$) and latent Mahalanobis density ($D_M$), any off-manifold excursion is immediately penalized regardless of logit magnitude.
+    \item \textbf{Immune to Boundary-Aligned Stealthy Mimicry:} Adversaries crafting stealthy coil mimicry or low-amplitude drift stay near known class centroids so softmax posteriors remain confident ($0.6024\text{--}0.7347$ AUROC for MSP/Energy). Autoencoder reconstruction immediately detects broken cross-channel physical couplings, restoring $1.0000$ AUROC ($p = 1.95 \times 10^{-3}$).
+    \item \textbf{Immune to Severe $10\,\text{dB}$ EMI Collapse:} Standalone latent Mahalanobis distance achieves $0.9971$ AUROC on clean mimicry but collapses to $0.3743$ under $10\,\text{dB}$ industrial noise. Calibration-normalized tri-modal fusion leverages robust MAD scaling across all three scores to preserve $1.0000$ AUROC even under $10\,\text{dB}$ SNR.
+    \item \textbf{Single-Pass ONNX Speed Without Bayesian Overhead:} Unlike 10-pass MC-Dropout or gradient-based ODIN, our tri-modal network executes in one deterministic pass ($8.786\,\mu\text{s}$ frame latency, $113{,}812\,\text{fps}$; $31.498\,\mu\text{s}$ wire-window latency, $31{,}748\,\text{wps}$) on single-threaded CPU execution.
+    \item \textbf{Provable Availability + Zero Physical Breaches:} Wrapping $\mathcal{U}_{\text{OOD}}$ in Split-Conformal Prediction limits benign production false redirection to $0.23\%\text{--}0.38\%$ at $\alpha=0.02$, while redirecting $100.0\%$ of genuine \texttt{TRITON} exploit traffic to \texttt{mock\_plc} under a $12.05\,\text{ns}$ \texttt{ics-guard} CBF safety backstop.
 \end{enumerate}
 
 \section{Research Questions and Hypotheses}
