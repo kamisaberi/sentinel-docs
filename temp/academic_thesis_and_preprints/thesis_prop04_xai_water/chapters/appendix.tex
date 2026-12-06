@@ -305,3 +305,61 @@ Stage 7 Wire TRITON XAI ONNX & \texttt{prop04_stage7_wire_xai.onnx} & 199,806\,B
 }
 \end{table}
 
+\section{High-Dimensional Scaling Analysis: 16-Channel Bus vs.\ 570-Sensor Full Plant}
+\Cref{fig:app_16_vs_570_scaling} contrasts Top-1 localization degradation across all seven XAI paradigms when scaling from $D=16$ channels to $D=570$ coupled sensors, highlighting why post-hoc coalition and gradient explainers degrade to $25.0\%\text{--}33.3\%$ while sub-basin weight folding preserves $85.0\%$ Top-1 at $4{,}809.3\times$ lower latency.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=13.8cm,
+    height=5.6cm,
+    ymin=0, ymax=112,
+    ylabel={Top-1 Root-Cause Localization (\%)},
+    symbolic x coords={RawAE, GradIn, IG40, GSHAP, LIME, KSHAP, Prop},
+    xtick=data,
+    xticklabels={Raw AE, Grad$\times$In, IG-40, GradSHAP, LIME-200, KernelSHAP, \textbf{Proposed XAI}},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=2, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=cyan!65!black] coordinates {(RawAE,43.0) (GradIn,46.7) (IG40,37.7) (GSHAP,40.0) (LIME,44.3) (KSHAP,43.0) (Prop,96.3)};
+\addplot[fill=teal!85!black] coordinates {(RawAE,46.7) (GradIn,37.5) (IG40,30.8) (GSHAP,33.3) (LIME,25.0) (KSHAP,30.0) (Prop,85.0)};
+\legend{16-Channel Coupled Water Bus ($D=16$), 570-Sensor Full Municipal Water Plant ($D=570$)}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Scaling comparison from $D=16$ channels to $D=570$ coupled sensors across all seven evaluated XAI methods.}
+\label{fig:app_16_vs_570_scaling}
+\end{figure}
+
+\section{Stage 7 External Real-World Artifact Inventory}
+\Cref{tab:app_stage7_ext_files} catalogs all 15 authentic external files resolved from local cache during Stage~7 real-hardware and wire-traffic fine-tuning.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Stage~7 external physical hardware and authentic wire-traffic capture inventory.}
+\label{tab:app_stage7_ext_files}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{Artifact / File} & \textbf{Source Domain} & \textbf{Exact Size} & \textbf{Stage 7 XAI Role} \\
+\midrule
+\texttt{skab\_valve1\_0.csv, \_1.csv} & WAICO SKAB (8 Sensors) & $220{,}676\,\text{B}$ & Hydraulic Pressure/Flow root-cause attribution \\
+\texttt{skab\_valve2\_0.csv, \_1.csv} & WAICO SKAB (8 Sensors) & $211{,}836\,\text{B}$ & Hydraulic valve cavitation root-cause attribution \\
+\texttt{skab\_rotor\_imbalance1.csv, \_2.csv} & WAICO SKAB (8 Sensors) & $143{,}987\,\text{B}$ & Vibration Accel1/Accel2 root-cause attribution \\
+\texttt{skab\_actuator\_drift1.csv, \_2.csv} & WAICO SKAB (8 Sensors) & $220{,}676\,\text{B}$ & Electro-thermal Current/Voltage/Temp attribution \\
+\texttt{uci\_robot\_lp1, lp4, lp5.data} & UCI 6-Axis Robot ($W=15$) & $110{,}122\,\text{B}$ & 6-axis force/torque collision axis localization \\
+\texttt{modbus.pcap, ModbusTCP.pcap} & Authentic \texttt{libpcap} OT & $10.78\,\text{MB}$ & Clean operational Modbus/TCP manifold ($4{,}659$ win) \\
+\texttt{triton\_malware\_exec.pcap} & Authentic \texttt{pcapng} Exploit & $174{,}052\,\text{B}$ & $896$ TriStation packets L4/L7 forensic attribution \\
+\texttt{dnp3\_pipe.pcap} & Authentic \texttt{libpcap} DNP3 & $18{,}790\,\text{B}$ & $214$ outstation SCADA packets L4/L7 attribution \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+

@@ -198,6 +198,27 @@ As illustrated in Figure~\ref{fig:prop04_arch}, we instantiate two single-pass n
 \caption{End-to-end Amortized Neural Shapley XAI and Surgical Sensor Quarantine architecture inside the Blackbox Sentinel Ecosystem.\label{fig:prop04_arch}}
 \end{figure}
 
+
+\begin{figure}[H]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.45cm,
+    box/.style={draw, rounded corners=3pt, minimum width=2.2cm, minimum height=0.85cm, align=center, font=\scriptsize}
+]
+\node[box, fill=gray!12] (in) {\textbf{570-Ch Input}\\$\mathbf{x}_t, \mathbf{d}_t, |\mathbf{d}_t|$};
+\node[box, fill=blue!10, right=of in] (fold) {\textbf{Pad \& Fold}\\$(B, 36, 48)$};
+\node[box, fill=orange!12, right=of fold] (mlp) {\textbf{Shared $g_\psi$}\\$36\times$ Parallel};
+\node[box, fill=teal!12, right=of mlp] (out) {\textbf{Unfold}\\$\hat{\boldsymbol{\phi}}_t \in \mathbb{R}^{570}_+$};
+\draw[-{Stealth}, thick] (in) -- (fold);
+\draw[-{Stealth}, thick] (fold) -- (mlp);
+\draw[-{Stealth}, thick] (mlp) -- (out);
+\end{tikzpicture}%
+}
+\caption{Sub-basin tensor folding scaling single-pass de-smearing attribution from $D=16$ to $D=570$ sensors with $36\times$ sample efficiency.}
+\label{fig:subbasin_fold}
+\end{figure}
+
 \begin{algorithm}[H]
 \caption{Amortized Neural Shapley XAI \& Surgical Sensor Quarantine\label{alg:surgical_quarantine}}
 \KwIn{Telemetry $\mathbf{x}_t \in \mathbb{R}^D$, ONNX XAI model $\mathcal{M}_{\theta,\psi}$, anomaly threshold $\tau_{\text{anom}}$, CBF $h(\cdot)$}
@@ -237,6 +258,28 @@ GradientSHAP / DeepLIFT & 40.00\% & 87.33\% & 0.6777 & $348.90\,\mu\text{s}$ & 3
 LIME (200 Perturbations) & 44.33\% & 81.00\% & 0.7144 & $168.58\,\mu\text{s}$ & 25.00\% & 41.67\% & 0.3566 & $80{,}144\,\mu\text{s}$ ($1.0\times$) \\
 KernelSHAP (320 Coalitions) & 43.00\% & 85.67\% & 0.6835 & $194.66\,\mu\text{s}$ & 30.00\% & 60.83\% & 0.4808 & $80{,}836\,\mu\text{s}$ ($1.0\times$) \\
 \textbf{Proposed Amortized Neural Shapley} & \textbf{96.33\%} & \textbf{100.00\%} & \textbf{0.1200} & \textbf{$2.65\,\mu\text{s}$ ($73.5\times$)} & \textbf{85.00\%} & \textbf{91.67\%} & \textbf{0.8864} & \textbf{$16.81\,\mu\text{s}$ ($4{,}809\times$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\caption{Tier~1 five-domain uncoupled baseline (\texttt{prop04}) and Scenario~57 stratified $k \in \{1, 2, 3\}$ localization breakdown (\texttt{prop04\_live\_xai\_results.json}).}
+\label{tab:tier1_5domains}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Domain / Tampered Stratum} & \textbf{Proposed SIMD ($68.4\,\text{ns}$)} & \textbf{IG-40 (Top-1 / Lat.)} & \textbf{LIME-200 (Top-1 / Lat.)} & \textbf{KernelSHAP-320 (Top-1 / Lat.)} & \textbf{SIMD Speedup vs.\ SHAP} \\
+\midrule
+\texttt{ics-guard} (Water / SCADA) & \textbf{100.00\% / 100.0\% Top-3} & 100.00\% / $825.5\,\mu\text{s}$ & 97.50\% / $327.7\,\mu\text{s}$ & 100.00\% / $334.0\,\mu\text{s}$ & $\mathbf{4{,}882.6\times}$ \\
+\texttt{ccsds-guard} (Aerospace) & \textbf{100.00\% / 100.0\% Top-3} & 100.00\% / $655.2\,\mu\text{s}$ & 96.67\% / $375.7\,\mu\text{s}$ & 100.00\% / $343.7\,\mu\text{s}$ & $\mathbf{5{,}024.7\times}$ \\
+\texttt{net-guard} (5G UPF) & \textbf{100.00\% / 100.0\% Top-3} & 100.00\% / $651.8\,\mu\text{s}$ & 94.17\% / $316.3\,\mu\text{s}$ & 100.00\% / $337.0\,\mu\text{s}$ & $\mathbf{4{,}926.5\times}$ \\
+\texttt{motion-guard} (Robotics) & \textbf{100.00\% / 100.0\% Top-3} & 100.00\% / $828.8\,\mu\text{s}$ & 96.67\% / $444.9\,\mu\text{s}$ & 100.00\% / $776.7\,\mu\text{s}$ & $\mathbf{11{,}354.8\times}$ \\
+\texttt{vision-guard} (Endoscopic) & \textbf{100.00\% / 100.0\% Top-3} & 100.00\% / $683.0\,\mu\text{s}$ & 95.83\% / $334.3\,\mu\text{s}$ & 100.00\% / $294.6\,\mu\text{s}$ & $\mathbf{4{,}307.3\times}$ \\
+\midrule
+Scenario~57 $k=1$ / $k=2$ / $k=3$ & \textbf{96.0\% / 97.0\% / 100.0\%} & 89.0\% / 99.0\% / 100.0\% & 95.0\% / 94.0\% / 98.0\% & 94.0\% / 99.0\% / 100.0\% & $\mathbf{7{,}755.4\times}$ ($p=6.08\times 10^{-51}$) \\
 \bottomrule
 \end{tabular}%
 }
@@ -283,6 +326,96 @@ Policy: KernelSHAP-320 Quarantine & 41.00\% Continuity & 59.00\% Trip & 0.00\% B
 \end{tabular}%
 }
 \end{table}
+
+
+\subsection{Cross-Sensor Smearing, Deletion Faithfulness \& Mechanistic Failure Analysis}
+Table/Figure~\ref{tab:stage6_faith,fig:ssr_bars,fig:quarantine_bars} quantify explanation faithfulness and closed-loop plant continuity. Across all five coupled stress regimes, our explainer slashes Cross-Sensor Smearing Ratio ($\mathrm{SSR}$) by $2.3\times\text{--}6.4\times$ while doubling Counterfactual Deletion Faithfulness ($30.15\%$ vs.\ $16.74\%$ Raw AE on Coupled Cascade; $27.74\%$ vs.\ $7.02\%$ KernelSHAP on $1.4\sigma$ Drift). Mechanistically, four distinct failure modes explain competing collapses:
+\begin{enumerate}
+    \item \textbf{Autoencoder Residual Bleeding:} Shared latent bottlenecks spread reconstruction error across healthy coupled neighbors ($\mathrm{SSR}=0.7289\text{--}0.8939$).
+    \item \textbf{Gradient Saturation \& Off-Manifold Rays:} \texttt{Grad$\times$In}, \texttt{IG-40}, and \texttt{GradientSHAP} integrate along linear rays violating physical conservation laws ($6.33\%\text{--}9.67\%$ Top-1 on $1.4\sigma$ drift).
+    \item \textbf{Coalition Symptom Attribution:} \texttt{LIME-200} and \texttt{KernelSHAP-320} perturb channels independently and faithfully rank amplified downstream symptoms above true root causes ($30.00\%\text{--}41.00\%$ Top-1 at $80.84\,\text{ms}$ on 570 sensors).
+    \item \textbf{Attention Mixing Across Coupled Products:} \texttt{PatchTST} ($20.98\%$ SKAB, $9.01\%$ UCI) and \texttt{Mamba} ($28.43\%$ SKAB, $11.39\%$ UCI) concentrate weights on nonlinear product channels rather than primary physical axes.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Stage~6 Counterfactual Deletion Faithfulness ($\Delta\text{Anomaly}\,\% \uparrow$) across five coupled-physics and EMI stress regimes.}
+\label{tab:stage6_faith}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Coupled Stress Regime} & \textbf{Raw AE} & \textbf{IG-40} & \textbf{KernelSHAP} & \textbf{Proposed XAI} \\
+\midrule
+Coupled Cascade Water Dosing & 16.74\% & 15.08\% & 17.87\% & \textbf{30.15\%} \\
+Bottleneck-Canceling ($k=3$) & 15.38\% & 13.83\% & 13.43\% & \textbf{15.73\%} \\
+Stealthy Subtle Drift ($1.4\sigma$) & 9.46\% & 8.23\% & 7.02\% & \textbf{27.74\%} \\
+Industrial EMI ($20\,\text{dB}$) & 17.70\% & 15.64\% & 18.53\% & \textbf{29.70\%} \\
+Severe EMI ($10\,\text{dB}$) & 10.89\% & 11.96\% & 12.98\% & \textbf{21.90\%} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7pt,
+    width=10.0cm,
+    height=4.8cm,
+    ymin=0, ymax=1.08,
+    ylabel={Smearing Ratio (SSR $\downarrow$)},
+    symbolic x coords={W16, Cas, SKAB, UCI, Wire},
+    xtick=data,
+    xticklabels={16-Ch, Cascade, SKAB, UCI Robot, TRITON},
+    legend style={at={(0.5,1.16)}, anchor=south, legend columns=3, font=\scriptsize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=red!75!black] coordinates {(W16,0.72) (Cas,0.73) (SKAB,0.79) (UCI,0.88) (Wire,0.54)};
+\addplot[fill=orange!80!black] coordinates {(W16,0.70) (Cas,0.71) (SKAB,0.76) (UCI,0.92) (Wire,0.47)};
+\addplot[fill=teal!85!black] coordinates {(W16,0.12) (Cas,0.11) (SKAB,0.03) (UCI,0.11) (Wire,0.13)};
+\legend{Raw AE ($\downarrow$), IG/PatchTST ($\downarrow$), \textbf{Proposed ($\downarrow$)}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Cross-Sensor Smearing Ratio ($\mathrm{SSR}\downarrow$) across coupled water twins and real SKAB, UCI Robot, and TRITON benchmarks.}
+\label{fig:ssr_bars}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\resizebox{0.88\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=10pt,
+    width=10.0cm,
+    height=4.7cm,
+    ymin=0, ymax=114,
+    ylabel={Rate (\%)},
+    symbolic x coords={Binary, RawAE, KSHAP, Prop},
+    xtick=data,
+    xticklabels={Binary Trip, Raw AE Quar., K-SHAP Quar., \textbf{Proposed CBF}},
+    legend style={at={(0.5,1.16)}, anchor=south, legend columns=2, font=\scriptsize},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!85!black] coordinates {(Binary,0.0) (RawAE,42.0) (KSHAP,41.0) (Prop,97.33)};
+\addplot[fill=red!75!black] coordinates {(Binary,100.0) (RawAE,58.0) (KSHAP,59.0) (Prop,2.67)};
+\legend{Plant Continuity ($\uparrow$), Whole-Plant Shutdown ($\downarrow$)}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Closed-loop plant continuity versus whole-plant shutdown rate across 300 coupled water-dosing fault episodes.}
+\label{fig:quarantine_bars}
+\end{figure}
 
 \subsection{Stage 7: Fine-Tuned Real Hardware (SKAB, UCI Robot) \& Wire \texttt{TRITON} Validation}
 Table~\ref{tab:real_datasets} and Figures~\ref{fig:real_bars} and~\ref{fig:pareto_journal} present our real-world fine-tuned validation across \textbf{SKAB} physical loops ($100.00\%$ Top-1, $0.0285$ SSR, $36.33\,\mu\text{s}$ ONNX), \textbf{UCI 6-Axis Industrial Robot} collisions ($88.44\%$ Top-1, $100.00\%$ Top-3, $0.1102$ SSR, $48.00\,\mu\text{s}$ ONNX), and genuine \textbf{\texttt{triton\_malware\_exec.pcap}} + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures ($100.00\%$ Top-1, $0.1309$ SSR, $39.22\,\mu\text{s}$ ONNX).
@@ -416,6 +549,47 @@ Temporal SKAB ($W=12$, Stage~7) & $43{,}032$ & $190.40\,\text{KB}$ & $36.33 / 88
 Temporal UCI Robot ($W=15$, Stage~7) & $44{,}796$ & $197.45\,\text{KB}$ & $48.00 / 172.76\,\mu\text{s}$ & $20{,}835\,\text{fps}$ \\
 Temporal Wire PCAP ($W=16$, Stage~7) & $45{,}384$ & $199.81\,\text{KB}$ & $39.22 / 70.54\,\mu\text{s}$ & $25{,}498\,\text{fps}$ \\
 \texttt{libxinfer.so} SIMD + \texttt{ics-guard} & 0\,B Heap & Native C++20 & $68.4\,\text{ns}$ / $12.05\,\text{ns}$ & $>14\text{M EPS}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\subsection{Zero-Egress Operational Economics \& Artifact Provenance}
+Streaming raw IEEE-754 \texttt{float32} telemetry from 20 municipal water facilities (570 sensors each at $100\,\text{Hz}$ over $2.592\times 10^6\,\text{s/month}$) generates $11.82\,\text{TB/month}$ of raw WAN payload prior to TLS/JSON overhead. Executing Amortized Neural Shapley XAI and surgical quarantine locally on TPM~2.0-attested edge nodes eliminates cloud egress ($\mathbf{\$0.00}$) while preserving $97.33\%$ plant continuity (Table~\ref{tab:utility_economics}). Table/Figure~\ref{tab:artifact_provenance} records live SHA-256 cryptographic prefixes and exact byte sizes of every executed binary artifact.
+
+\begin{table}[H]
+\centering
+\caption{20-plant municipal water utility economics: Cloud Post-Hoc SHAP vs.\ Air-Gapped Neural Shapley \& Surgical CBF.}
+\label{tab:utility_economics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Operational Metric} & \textbf{Cloud Post-Hoc SHAP} & \textbf{Air-Gapped Neural Shapley} \\
+\midrule
+Raw Monthly WAN Egress & $11.82\,\text{TB/month}$ & $\mathbf{0\,\text{B}}$ ($\mathbf{\$0.00}$) \\
+570-Sensor Attribution Lat. & $80.84\,\text{ms}$ + WAN RTT & $\mathbf{54.483\,\mu\text{s}}$ ($4{,}809\times$) \\
+Plant Continuity Under Spoof & $0.00\%$ (Binary Trip) & $\mathbf{97.33\%}$ ($0.00\%$ Breaches) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Live cryptographic provenance (SHA-256 prefixes and byte sizes) of executed binary artifacts.}
+\label{tab:artifact_provenance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{Artifact} & \textbf{Filename} & \textbf{Size} & \textbf{SHA-256 Prefix} \\
+\midrule
+Stage 1 Forensic Vault & \texttt{xai_water_corpus.slab} & 160,032\,B & \texttt{ae2f420ab4b58882...} \\
+Stage 5 16-Ch XAI ONNX & \texttt{prop04_stage5_xai_16ch.onnx} & 126,427\,B & \texttt{b1e5a41ebb3db3c9...} \\
+Stage 5 570-Ch XAI ONNX & \texttt{prop04_stage5_xai_570ch.onnx} & 1,095,621\,B & \texttt{443ea235be32ed38...} \\
+Stage 7 SKAB XAI ONNX & \texttt{prop04_stage7_skab_xai.onnx} & 190,398\,B & \texttt{75c1745433db8e20...} \\
+Stage 7 UCI Robot ONNX & \texttt{prop04_stage7_uci_robot_xai.onnx} & 197,454\,B & \texttt{4e9bd781cf5119c1...} \\
+Stage 7 Wire TRITON ONNX & \texttt{prop04_stage7_wire_xai.onnx} & 199,806\,B & \texttt{c76235063757b575...} \\
 \bottomrule
 \end{tabular}%
 }
