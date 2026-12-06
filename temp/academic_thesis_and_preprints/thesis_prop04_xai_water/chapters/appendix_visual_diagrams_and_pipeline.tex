@@ -1,0 +1,118 @@
+\chapter{Visual Pipeline Schematics, Sub-Basin Folding Geometry, and Provisioning Code}
+\label{app:visual_pipeline}
+
+\section{Nine-Stage Artifact Dependency and Dataflow Graph}
+\Cref{fig:app_9stage_dag} depicts the end-to-end execution graph orchestrated by \texttt{run\_enhanced\_prop04.sh}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.6cm and 0.6cm,
+    st/.style={draw, rounded corners=3pt, minimum width=3.1cm, minimum height=0.95cm, align=center, font=\scriptsize, fill=blue!7}
+]
+\node[st] (s0) {\textbf{Stage 0}: Provision\\ \texttt{57\_dl\_xai\_water\_dosing}\\Subnet \texttt{10.240.157.0/24}};
+\node[st, right=of s0] (s1) {\textbf{Stage 1}: Boot Twin\\Poll Modbus \texttt{:15701} \& \texttt{:9443}\\Export \texttt{.npz/.slab/.pcap}};
+\node[st, right=of s1] (s2) {\textbf{Stage 2--4}: Baseline\\Isometric AE ($68.4\,\text{ns}$)\\$7{,}755\times$ vs.\ SHAP};
+\node[st, below=0.75cm of s0] (s5) {\textbf{Stage 5}: Neural Shapley\\16-Ch ($96.3\%$) \& 570-Ch ($85.0\%$)\\Export ONNX ($9.97\text{--}54.5\,\mu\text{s}$)};
+\node[st, right=of s5] (s6) {\textbf{Stage 6}: Coupled Stress\\5 Regimes + 10-Fold Wilcoxon\\Surgical Quarantine ($97.3\%$ Cont.)};
+\node[st, right=of s6] (s7) {\textbf{Stage 7}: Fine-Tuned Real XAI\\SKAB ($100\%$), UCI Robot ($88.4\%$)\\Wire TRITON ($100\%$ Top-1)};
+\node[st, below=0.7cm of s6, fill=teal!10] (s8) {\textbf{Stage 8}: Publication Artifact Compiler\\Overleaf \texttt{.tex} Tables, TikZ Figures \& Consolidated Empirical Report};
+
+\draw[-{Stealth}, thick] (s0) -- (s1);
+\draw[-{Stealth}, thick] (s1) -- (s2);
+\draw[-{Stealth}, thick] (s1.south) -- ++(0,-0.35) -| (s5.north);
+\draw[-{Stealth}, thick] (s5) -- (s6);
+\draw[-{Stealth}, thick] (s6) -- (s7);
+\draw[-{Stealth}, thick] (s5.south) |- (s8.west);
+\draw[-{Stealth}, thick] (s6.south) -- (s8.north);
+\draw[-{Stealth}, thick] (s7.south) |- (s8.east);
+\end{tikzpicture}%
+}
+\caption{Nine-stage reproducible artifact dependency graph implemented by \texttt{run\_enhanced\_prop04.sh}.}
+\label{fig:app_9stage_dag}
+\end{figure}
+
+\section{Single-Threaded ONNX Runtime Streaming Throughput}
+\Cref{fig:app_throughput_bar} compares single-threaded CPU ONNX Runtime streaming throughput across all five exported Proposition~04 models.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=16pt,
+    width=13.2cm,
+    height=5.2cm,
+    ymin=0, ymax=118,
+    ylabel={Single-Thread ONNX Throughput ($\times 10^3$ fps)},
+    symbolic x coords={Plant570, UCIRobot, WirePCAP, SKAB, Water16},
+    xtick=data,
+    xticklabels={570-Sensor Plant, Real UCI Robot, Real Wire TRITON, Real SKAB Loops, 16-Ch Water Bus},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!82!black] coordinates {(Plant570,18.4) (UCIRobot,20.8) (WirePCAP,25.5) (SKAB,27.5) (Water16,100.3)};
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Measured single-threaded CPU ONNX Runtime throughput ($\times 10^3$ frames or windows/sec) across all five exported XAI models.}
+\label{fig:app_throughput_bar}
+\end{figure}
+
+\section{Styled Reference Listing: Scenario~57 Provisioner (\texttt{stage0})}
+\begin{lstlisting}[language=Python, caption={Deterministic Scenario~57 isolation provisioner (\texttt{stage0\_provision\_scenario57.py}).}, label={lst:app_stage0}]
+def provision_scenario_57() -> Path:
+    if NEW_SCEN_DIR.exists():
+        shutil.rmtree(NEW_SCEN_DIR)
+    shutil.copytree(TEMPLATE_SCEN, NEW_SCEN_DIR)
+    yaml_path = NEW_SCEN_DIR / "scenario.yaml"
+    yaml_text = yaml_path.read_text(encoding="utf-8")
+    yaml_text = yaml_text.replace("05_drinking_water_dosing_guard", NEW_SCEN_NAME)
+    yaml_text = yaml_text.replace("10.240.105.", "10.240.157.")
+    yaml_path.write_text(yaml_text, encoding="utf-8")
+    return NEW_SCEN_DIR
+\end{lstlisting}
+
+\section{Styled Reference Listing: Single-Threaded ONNX Streaming Profiler}
+\begin{lstlisting}[language=Python, caption={Single-threaded \texttt{onnxruntime} batch=1 streaming profiler (\texttt{stage5}).}, label={lst:app_onnx_prof}]
+def benchmark_onnx_xai_streaming(onnx_path: Path, x_sample: np.ndarray, n_frames: int = 1500) -> Dict:
+    import onnxruntime as ort
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = 1
+    opts.inter_op_num_threads = 1
+    sess = ort.InferenceSession(str(onnx_path), sess_options=opts, providers=["CPUExecutionProvider"])
+    in_name = sess.get_inputs()[0].name
+    n_run = min(n_frames, len(x_sample))
+    for i in range(min(40, n_run)):
+        sess.run(None, {in_name: x_sample[i % len(x_sample) : (i % len(x_sample)) + 1]})
+    lats_us = np.empty(n_run, dtype=np.float64)
+    for i in range(n_run):
+        t0 = time.perf_counter_ns()
+        sess.run(None, {in_name: x_sample[i % len(x_sample) : (i % len(x_sample)) + 1]})
+        lats_us[i] = (time.perf_counter_ns() - t0) / 1000.0
+    mean_us = float(np.mean(lats_us))
+    return {"mean_us": round(mean_us, 3), "p99_us": round(float(np.percentile(lats_us, 99)), 3),
+            "throughput_fps": round(1e6 / max(1e-6, mean_us), 1)}
+\end{lstlisting}
+
+\section{Styled Reference Listing: Unified Nine-Stage Pipeline Runner}
+\begin{lstlisting}[language=bash, caption={Authoritative nine-stage execution script (\texttt{run\_enhanced\_prop04.sh}).}, label={lst:app_runner}]
+#!/usr/bin/env bash
+set -euo pipefail
+WB_ROOT="/home/kami/sentinel-research-workbench"
+PROP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PY_BIN="/opt/sentinel-stack/venv/bin/python3"
+export PYTHONPATH="${WB_ROOT}:${PYTHONPATH:-}"
+
+for st in stage0_provision_scenario57.py stage1_boot_and_harvest_xai_faults.py \
+          stage2_train_isometric_xai_ae.py stage3_benchmark_live_xai_vs_baselines.py \
+          stage4_compile_latex_and_figures.py stage5_train_amortized_neural_shapley_xai.py \
+          stage6_coupled_smearing_stress_and_surgical_quarantine.py \
+          stage7_real_datasets_finetuned_xai.py stage8_compile_prop04_thesis_artifacts.py; do
+    "${PY_BIN}" "${PROP_DIR}/${st}"
+done
+\end{lstlisting}
