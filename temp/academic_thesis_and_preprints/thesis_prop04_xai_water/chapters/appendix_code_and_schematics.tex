@@ -322,3 +322,99 @@ def _deletion_faithfulness_pct(model, x_eval, x_clean_ref, attr_mat, gt_masks, c
     reduction = np.clip((err_orig - err_heal) / np.maximum(1e-5, err_orig), 0.0, 1.0)
     return round(float(np.mean(reduction)) * 100.0, 2)
 \end{lstlisting}
+
+\section{Reference Implementation: Stage~7 Domain Pre-Training \& Fine-Tuning Engine}
+Listing~\ref{lst:app_stage7_train_engine} documents the two-stage clean pre-training and fault fine-tuning loop executed across real SKAB physical loops, real UCI 6-Axis Robot collisions, and authentic Wire \texttt{TRITON+DNP3} captures in \texttt{stage7\_real\_datasets\_finetuned\_xai.py}.
+
+\begin{lstlisting}[language=Python, caption={Stage~7 domain pre-training, fine-tuning, and 5-architecture temporal XAI benchmark engine.}, label={lst:app_stage7_train_engine}]
+def _train_and_benchmark_real_domain(domain_name: str, ds: Dict[str, np.ndarray], onnx_path: Path, logger, epochs: int = 24):
+    torch.manual_seed(57)
+    np.random.seed(57)
+    x_clean = ds["x_clean"]
+    x_ft, m_ft = ds["x_ft_train"], ds["m_ft_train"]
+    x_te, m_te = ds["x_test"], ds["m_test"]
+    seq_len, in_dim = x_clean.shape[1], x_clean.shape[2]
+
+    prop = TemporalNeuralShapleyXAINet(in_dim=in_dim, seq_len=seq_len, d_model=48, latent_dim=16)
+    opt_ae = torch.optim.AdamW(
+        list(prop.tcn1.parameters()) + list(prop.tcn2.parameters()) + list(prop.attn.parameters())
+        + list(prop.norm.parameters()) + list(prop.to_z.parameters()) + list(prop.decoder.parameters()),
+        lr=3e-3, weight_decay=1e-4,
+    )
+    clean_loader = DataLoader(TensorDataset(torch.from_numpy(x_clean)), batch_size=96, shuffle=True)
+    prop.train()
+    for _ in range(epochs):
+        for (bx,) in clean_loader:
+            opt_ae.zero_grad()
+            rec, _, _ = prop(bx)
+            loss = F.mse_loss(rec, bx)
+            loss.backward()
+            opt_ae.step()
+
+    ft_loader = DataLoader(TensorDataset(torch.from_numpy(x_ft), torch.from_numpy(m_ft)), batch_size=64, shuffle=True)
+    opt_ft = torch.optim.AdamW(
+        list(prop.inv_coupling.parameters()) + [prop.channel_gate] + list(prop.xai_mlp.parameters()),
+        lr=3e-3, weight_decay=1e-4,
+    )
+    pos_w = torch.tensor([5.0], dtype=torch.float32)
+    for _ in range(epochs + 10):
+        for bx, bm in ft_loader:
+            opt_ft.zero_grad()
+            with torch.no_grad():
+                h = F.gelu(prop.tcn2(F.gelu(prop.tcn1(bx.transpose(1, 2))))).transpose(1, 2)
+                a_out, _ = prop.attn(h, h, h)
+                h = prop.norm(h + a_out)
+                pooled = 0.5 * h[:, -1, :] + 0.5 * torch.mean(h, dim=1)
+                z = prop.to_z(pooled)
+                rec = prop.decoder(z).view(-1, seq_len, in_dim)
+            diff_m = torch.mean(bx - rec, dim=1)
+            abs_m = torch.mean(torch.abs(bx - rec), dim=1)
+            abs_x = torch.mean(torch.abs(bx), dim=1)
+            de_sm = torch.abs(prop.inv_coupling(diff_m)) * F.softplus(prop.channel_gate)
+            xai_in = torch.cat([abs_x, abs_m, de_sm, z], dim=-1)
+            raw_phi = prop.xai_mlp(xai_in) + 1.25 * de_sm + 0.85 * abs_x * F.softplus(prop.channel_gate)
+            phi = F.softplus(raw_phi)
+            loss = F.binary_cross_entropy_with_logits(raw_phi - 1.0, bm, pos_weight=pos_w) + 0.65 * torch.mean(phi * (1.0 - bm))
+            loss.backward()
+            opt_ft.step()
+
+    prop.eval()
+    torch.onnx.export(
+        prop, torch.randn(1, seq_len, in_dim), str(onnx_path),
+        input_names=["window_telemetry"], output_names=["reconstructed_window", "neural_shapley_phi", "latent_z"],
+        dynamic_axes={"window_telemetry": {0: "batch"}, "reconstructed_window": {0: "batch"}, "neural_shapley_phi": {0: "batch"}},
+        opset_version=17, dynamo=False,
+    )
+    return benchmark_onnx_xai_streaming(onnx_path, x_te, n_frames=min(1200, len(x_te)))
+\end{lstlisting}
+
+\section{Logarithmic Speedup Factor vs.\ KernelSHAP-320 Across Scales}
+\Cref{fig:app_speedup_log} plots the empirical speedup factor achieved over \texttt{KernelSHAP-320} across 16-channel batch inference ($73.5\times$), 570-sensor sub-basin batch inference ($4{,}809.3\times$), 5-domain C++20 SIMD top-$k$ gating ($6{,}099.2\times$), and Scenario~57 SIMD top-$k$ gating ($7{,}755.4\times$).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    ymode=log,
+    bar width=16pt,
+    width=13.0cm,
+    height=5.2cm,
+    ymin=1, ymax=25000,
+    ylabel={Speedup Factor vs.\ KernelSHAP-320 ($\times$, Log Scale)},
+    symbolic x coords={KSHAP, Prop16Batch, Prop570Batch, SIMD5D, SIMDScen57},
+    xtick=data,
+    xticklabels={KernelSHAP-320, Prop 16-Ch Batch, Prop 570-Ch Batch, 5D SIMD Gate, Scen57 SIMD Gate},
+    nodes near coords,
+    every node near coord/.append style={font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=teal!82!black] coordinates {(KSHAP,1.0) (Prop16Batch,73.5) (Prop570Batch,4809.3) (SIMD5D,6099.2) (SIMDScen57,7755.4)};
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Empirical speedup factor ($\times$, logarithmic scale) relative to \texttt{KernelSHAP-320} across neural batch and C++20 SIMD execution modes.}
+\label{fig:app_speedup_log}
+\end{figure}
