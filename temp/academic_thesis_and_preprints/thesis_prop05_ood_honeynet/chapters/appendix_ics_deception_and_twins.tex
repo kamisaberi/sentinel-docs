@@ -80,7 +80,7 @@
 4 & Oil Thermal Proxy (\texttt{64.2 C}) & \texttt{Temperature} & Thermal drift / Bearing friction heating \\
 5 & Power Factor (\texttt{0.96}) & \texttt{Thermocouple} & Reactive load manipulation / Fluid thermal lag \\
 6--13 & Coupled Harmonic Cross-Channels & \texttt{Voltage}, \texttt{FlowRate}, $\nabla P$, $\nabla Q$, $P\cdot Q$, $I\cdot V$ & Stuxnet subspace ($-6.1$ ch7) / Hydraulic impedance \\
-14--15 & TriStation Proxy & IEC-104 Jitter & --- & Triton firmware implant ($+5.4$ ch14) & replay jitter \\
+14--15 & TriStation Proxy \& IEC-104 Jitter & --- & Triton firmware implant ($+5.4$ ch14) \& replay jitter \\
 \bottomrule
 \end{tabular}%
 }
@@ -104,12 +104,60 @@ def _read_modbus_holding_registers(host: str, port: int, count: int = 2):
     except Exception:
         pass
     return [220.4, 50.0][:count]
+
+def _synthesize_openset_scada_batch(n_samples: int, base_t: float, base_f: float, base_kv: float, include_ood: bool, seed: int):
+    rng = np.random.default_rng(seed)
+    feats = np.zeros((n_samples, 16), dtype=np.float32)
+    lbls = np.zeros(n_samples, dtype=np.int64)
+    is_ood = np.zeros(n_samples, dtype=np.int64)
+    kv_anchor = 220.4 + np.clip((base_kv - 220.4) * 0.01, -1.5, 1.5)
+    for i in range(n_samples):
+        w = 2.0 * np.pi * i / 100.0
+        v = np.zeros(16, dtype=np.float32)
+        v[0] = kv_anchor + 1.8 * np.sin(w)
+        v[1] = base_f + 0.04 * np.cos(w)
+        v[2] = 610.0 + 25.0 * np.sin(w * 0.5)
+        v[3] = 0.02 + 0.005 * np.cos(w * 0.5)
+        v[4] = (base_t - 64.2) * 0.2 + 0.30 * np.sin(w)
+        v[5] = 0.96 + 0.01 * np.cos(w)
+        for j in range(6, 15):
+            v[j] = 0.45 * v[j % 6] + 0.25 * v[(j + 1) % 6]
+        v[15] = 0.50 * np.sin(w)
+        v += rng.normal(0.0, 0.03, size=16).astype(np.float32)
+        p = rng.random()
+        if include_ood and p >= 0.80:
+            is_ood[i] = 1
+            if p < 0.90:
+                lbls[i] = 4  # Triton TriStation Zero-Day
+                v = rng.normal(0.0, 0.48, size=16).astype(np.float32)
+                v[0] = kv_anchor + rng.uniform(-12.0, 12.0)
+                v[14] += 5.4
+            else:
+                lbls[i] = 5  # Stuxnet Harmonic Subspace
+                v = rng.normal(0.0, 0.45, size=16).astype(np.float32)
+                v[1] = base_f + rng.uniform(-0.8, 0.8)
+                v[7] -= 6.1
+        feats[i] = v
+    return feats, lbls, is_ood
 \end{lstlisting}
 
 \section{Annotated Listing: Stage~7 Temporal SOTA Architectures}
-Listing~\ref{lst:app_stage7_models} presents the PyTorch definitions of \texttt{PatchTSTEnergyOOD}, \texttt{SelectiveSSMMambaOOD}, and \texttt{ProposedTemporalShannonAENet} benchmarked on real SKAB and wire PCAP corpora.
+Listing~\ref{lst:app_stage7_models} presents the PyTorch definitions of \texttt{TCNMSPBaseline}, \texttt{PatchTSTEnergyOOD}, \texttt{SelectiveSSMMambaOOD}, and \texttt{ProposedTemporalShannonAENet} benchmarked on real SKAB and wire PCAP corpora.
 
 \begin{lstlisting}[language=Python, caption={Temporal SOTA OOD architectures benchmarked in \texttt{stage7\_real\_ics\_datasets\_and\_wire\_ood.py}.}, label={lst:app_stage7_models}]
+class TCNMSPBaseline(nn.Module):
+    def __init__(self, in_dim: int, n_classes: int, d_model: int = 48):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Conv1d(in_dim, d_model, kernel_size=3, padding=1), nn.GELU(),
+            nn.Conv1d(d_model, d_model, kernel_size=3, padding=2, dilation=2), nn.GELU(),
+        )
+        self.head = nn.Linear(d_model, n_classes)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        h = self.net(x.transpose(1, 2)).transpose(1, 2)
+        return self.head(0.5 * h[:, -1, :] + 0.5 * torch.mean(h, dim=1))
+
 class PatchTSTEnergyOOD(nn.Module):
     def __init__(self, in_dim: int, seq_len: int, n_classes: int, d_model: int = 48):
         super().__init__()
@@ -162,9 +210,9 @@ class ProposedTemporalShannonAENet(nn.Module):
 \end{lstlisting}
 
 \section{Annotated Listing: Hard Near-OOD Stress & HoneyNet Campaign (\texttt{stage6})}
-Listing~\ref{lst:app_stage6} illustrates the stealthy mimicry, low-amplitude drift, replay-with-jitter, and industrial EMI stress workload generator in \texttt{stage6\_hard\_near\_ood\_and\_honeynet\_ablation.py}.
+Listing~\ref{lst:app_stage6} illustrates the stealthy mimicry, low-amplitude drift, replay-with-jitter, and industrial EMI stress workload generator plus closed-loop conformal deception campaign in \texttt{stage6\_hard\_near\_ood\_and\_honeynet\_ablation.py}.
 
-\begin{lstlisting}[language=Python, caption={Five-regime Near-OOD and EMI stress generator (\texttt{stage6}).}, label={lst:app_stage6}]
+\begin{lstlisting}[language=Python, caption={Five-regime Near-OOD stress generator and closed-loop HoneyNet campaign (\texttt{stage6}).}, label={lst:app_stage6}]
 def _build_hard_near_ood_regimes(x_te_norm: np.ndarray, is_ood: np.ndarray, seed: int = 580):
     rng = np.random.default_rng(seed)
     x_id = x_te_norm[is_ood == 0]
