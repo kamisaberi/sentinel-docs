@@ -12,7 +12,7 @@ To align with IEC~62443-4-2 cybersecurity audits and IEC~61508 functional safety
 \input{figures/fig_gsn_assurance_case}
 
 \section{IEC~62443-4-2 Security Level Mapping and Edge Hardware Sizing}
-\Cref{tab:ch8_iec62443} maps Proposition~04 controls onto IEC~62443-4-2 Foundational Requirements (SL-3/SL-4), and \Cref{tab:ch8_hw} summarizes exact parameter counts, ONNX binary sizes ($126.43\,\text{KB}$ to $1{,}095.6\,\text{KB}$), and single-threaded CPU streaming latencies across all exported models.
+\Cref{tab:ch8_iec62443} maps Proposition~04 controls onto IEC~62443-4-2 Foundational Requirements (SL-3/SL-4), and \Cref{tab:ch8_hw} summarizes exact parameter counts, ONNX binary sizes ($126.43\,\text{KB}$ to $1{,}095.62\,\text{KB}$), and single-threaded CPU streaming latencies measured directly from our executed ONNX binaries.
 
 \begin{table}[htbp]
 \centering
@@ -52,19 +52,19 @@ FR~7 (Resource Availability) & Prevention of whole-plant nuisance trips & \textt
 \end{table}
 
 \section{Zero-Egress Operational Economics and Downtime Avoidance}
-\Cref{tab:ch8_economics} compares a conventional cloud-connected OT SIEM + post-hoc SHAP workflow against air-gapped on-premises Amortized Neural Shapley XAI + Surgical Sensor Quarantine across a 20-plant municipal water utility ($570$ sensors per plant, $100\,\text{Hz}$ polling). By replacing whole-plant trips ($100\%$ service interruption) with surgical single-sensor substitution ($97.33\%$ continuity), utilities eliminate both cloud egress costs ($\mathbf{\$0.00}$) and costly municipal water service outages.
+Streaming raw IEEE-754 \texttt{float32} telemetry from $20$ municipal water plants ($570$ sensors each at $100\,\text{Hz}$ over $2.592\times 10^6\,\text{s/month}$) generates exactly $20 \times 570 \times 4\,\text{B} \times 100 \times 2.592\times 10^6 = 11.82\,\text{TB/month}$ of raw sensor payload prior to JSON/TLS encapsulation. \Cref{tab:ch8_economics} contrasts a cloud-connected post-hoc SHAP workflow against air-gapped on-premises Amortized Neural Shapley XAI + Surgical Sensor Quarantine.
 
 \begin{table}[htbp]
 \centering
-\caption{Operational economics across a 20-plant municipal water utility ($570$ sensors/plant): Cloud Post-Hoc SHAP vs.\ Air-Gapped Neural Shapley \& Surgical Quarantine.}
+\caption{Operational economics across a 20-plant municipal water utility ($570$ sensors/plant at $100\,\text{Hz}$): Cloud Post-Hoc SHAP vs.\ Air-Gapped Neural Shapley \& Surgical Quarantine.}
 \label{tab:ch8_economics}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcc@{}}
 \toprule
 \textbf{Operational / Economic Metric} & \textbf{Cloud SIEM + Post-Hoc KernelSHAP} & \textbf{Air-Gapped Neural Shapley + Surgical CBF} \\
 \midrule
-Monthly WAN Telemetry Egress ($20$ Plants) & $>110\,\text{TB/month}$ & $\mathbf{0\,\text{B}}$ ($\mathbf{\$0.00}$ cloud egress) \\
-570-Sensor Attribution Latency per Frame & $80.84\,\text{ms}$ local + $50\text{--}500\,\text{ms}$ WAN & $\mathbf{54.483\,\mu\text{s}}$ ONNX ($4{,}809\times$ speedup) \\
+Monthly Raw WAN Telemetry Egress ($20$ Plants) & $11.82\,\text{TB/month}$ (raw \texttt{float32}) & $\mathbf{0\,\text{B}}$ ($\mathbf{\$0.00}$ cloud egress) \\
+570-Sensor Attribution Latency per Frame & $80.84\,\text{ms}$ local + WAN RTT & $\mathbf{54.483\,\mu\text{s}}$ ONNX ($4{,}809.3\times$ speedup) \\
 Coupled Water-Dosing Root-Cause Top-1 & $41.00\%$ (Smeared Symptoms) & $\mathbf{97.33\%}$ Top-1 / $\mathbf{100.00\%}$ Top-3 \\
 Plant Service Continuity Under Sensor Spoof & $0.00\%$ (Binary Whole-Plant Trip) & $\mathbf{97.33\%}$ Continuity ($2.67\%$ Safe Fallback) \\
 Unmitigated Physical Safety Breaches & Risk of Delayed Trip & $\mathbf{0.00\%}$ ($12.05\,\text{ns}$ \texttt{ics-guard} CBF) \\
