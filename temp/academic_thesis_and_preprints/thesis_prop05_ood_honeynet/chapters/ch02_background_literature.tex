@@ -28,21 +28,70 @@ Similarly, the proper scoring multiclass Brier Score measures mean squared proba
 \begin{equation}
     \mathrm{BS} = \frac{1}{n} \sum_{i=1}^{n} \sum_{k=1}^{K} \big(p_{i,k} - \mathbb{I}(y_i = k)\big)^2.
 \end{equation}
-To calibrate posteriors without altering top-1 accuracy ($\arg\max_k z_{L,k}/T = \arg\max_k z_{L,k}$ for all $T > 0$) and without introducing test-set leakage, Guo et al.\ \cite{guo2017calibration} optimize a single scalar temperature $T^* > 0$ on a strictly held-out calibration split $\mathcal{D}_{\text{cal}}$ by minimizing negative log-likelihood (NLL):
+To calibrate posteriors without altering top-1 accuracy ($\arg\max_k z_{L,k}/T = \arg\max_k z_{L,k}$ for all $T > 0$) and without introducing test-set leakage, Guo et al.\ \cite{guo2017calibration} optimize a single scalar temperature $T^* > 0$ on a strictly held-out ID calibration split $\mathcal{D}_{\text{cal}}$ by minimizing negative log-likelihood (NLL):
 \begin{equation}
     T^* = \arg\min_{T > 0} \left( -\frac{1}{|\mathcal{D}_{\text{cal}}|} \sum_{i \in \mathcal{D}_{\text{cal}}} \ln \frac{\exp(z_{L,i,y_i} / T)}{\sum_{k=1}^K \exp(z_{L,i,k} / T)} \right).
 \end{equation}
 In our evaluation protocol, every reported ECE and Brier metric is computed strictly unscaled, eliminating post-hoc heuristic rescaling factors.
 
-\section{Comparative Taxonomy of Deep OOD Detection Paradigms}
-We review the five principal families of OOD detection relevant to high-speed CPS telemetry:
-\begin{enumerate}
-    \item \textbf{Maximum Softmax Probability (MSP) \cite{hendrycks2017msp}:} Uses $S_{\text{MSP}}(\mathbf{x}) = 1 - \max_k p_k$. Extremely fast ($0.49\text{--}0.51\,\mu\text{s}$), yet vulnerable to high-confidence extrapolation along decision rays far from training data.
-    \item \textbf{ODIN (Out-of-Distribution Detector for Neural Networks) \cite{liang2018odin}:} Combines high-temperature scaling ($T=100$) with an FGSM-style input gradient perturbation $\tilde{\mathbf{x}} = \mathbf{x} - \varepsilon\,\mathrm{sign}(-\nabla_{\mathbf{x}} \log S_{\hat{y}}(\mathbf{x}; T))$. Requiring a backward pass doubles or triples inference latency ($1.69\text{--}4.33\,\mu\text{s}$) and remains sensitive to low-amplitude sensor drift ($0.6251$ AUROC).
-    \item \textbf{Energy-Based OOD Detection \cite{liu2020energy}:} Replaces softmax probabilities with the Helmholtz free energy of logits $E(\mathbf{x}; T) = -T \ln \sum_{k=1}^K \exp(z_{L,k}/T)$. While theoretically aligned with unnormalized log-density $p(\mathbf{x})$ under closed-world training, Energy-OOD still fails when stealthy attacks produce large logit norms on arbitrary classes ($0.3831\text{--}0.5653$ AUROC under drift and EMI; $0.2786$ on SKAB).
-    \item \textbf{Monte-Carlo Dropout \cite{gal2016dropout}:} Keeps dropout active at test time across $M=10$ stochastic passes, summing predictive entropy and epistemic variance. Latency inflates by $10\text{--}20\times$ ($10.26\text{--}12.25\,\mu\text{s}$), making wire-rate deployment impractical.
-    \item \textbf{Class-Conditional Mahalanobis Distance \cite{lee2018mahalanobis}:} Models hidden embeddings $\mathbf{z} \in \mathbb{R}^{d_z}$ as tied-covariance class Gaussians $\mathcal{N}(\boldsymbol{\mu}_c, \hat{\Sigma})$, scoring $D_M(\mathbf{z}) = \min_c (\mathbf{z}-\boldsymbol{\mu}_c)^\top \hat{\Sigma}^{-1}(\mathbf{z}-\boldsymbol{\mu}_c)$. Mahalanobis excels on clean latent shifts ($0.9971$ on coil mimicry) but degrades under severe additive white Gaussian noise ($0.3743$ at $10\,\text{dB}$ EMI) unless fused with input-space autoencoder reconstruction surprise.
-\end{enumerate}
+\section{Formal Formulations and Complexity of Competing OOD Baselines}
+\label{sec:ch2_competing_math}
+To contextualize why competing OOD paradigms fail in real-time ICS settings, we formalize each baseline mathematically and analyze its computational cost and blind spots (\Cref{tab:ch2_math_complexity}).
+
+\subsection{Maximum Softmax Probability (MSP)}
+Hendrycks and Gimpel \cite{hendrycks2017msp} define epistemic uncertainty solely via the complement of the winning softmax probability:
+\begin{equation}
+    S_{\text{MSP}}(\mathbf{x}) = 1 - \max_{k \in \{1,\dots,K\}} \frac{\exp(z_{L,k}(\mathbf{x}))}{\sum_{j=1}^K \exp(z_{L,j}(\mathbf{x}))}.
+\end{equation}
+Because softmax depends purely on logit differences $z_{L,k^*} - z_{L,j}$, any OOD input inflating activations along a dominant weight vector drives $S_{\text{MSP}}(\mathbf{x}) \to 0$.
+
+\subsection{ODIN Input Perturbation and Temperature Scaling}
+Liang et al.\ \cite{liang2018odin} attempt to widen the softmax gap between ID and OOD inputs by applying an adversarial FGSM-like gradient step prior to high-temperature inference ($T = 100$):
+\begin{equation}
+    \tilde{\mathbf{x}} = \mathbf{x} - \varepsilon\,\mathrm{sign}\!\left(-\nabla_{\mathbf{x}} \ln \max_k p_k(\mathbf{x}; T)\right), \qquad S_{\text{ODIN}}(\mathbf{x}) = 1 - \max_k p_k(\tilde{\mathbf{x}}; T).
+\end{equation}
+ODIN requires a full forward pass, backpropagation through the entire network to obtain $\nabla_{\mathbf{x}}$, and a second forward pass—tripling runtime latency ($1.69\text{--}4.33\,\mu\text{s}$ batch) and collapsing to $0.4408\text{--}0.6251$ AUROC under EMI and sensor drift.
+
+\subsection{Helmholtz Free Energy-OOD}
+Liu et al.\ \cite{liu2020energy} discard softmax normalization entirely, interpreting the negative log-partition function as a Helmholtz free energy over logits:
+\begin{equation}
+    S_{\text{Energy}}(\mathbf{x}; T) = -T \ln \sum_{k=1}^{K} \exp\!\left(\frac{z_{L,k}(\mathbf{x})}{T}\right).
+\end{equation}
+While free energy avoids shift-invariance collapse, it remains blind to orthogonal manifold perturbations ($\boldsymbol{\delta}_\perp \neq \mathbf{0}$) that leave logit magnitudes unchanged or elevated ($0.2786$ AUROC on SKAB; $0.3687$ on Wire PCAPs).
+
+\subsection{Monte-Carlo Dropout Epistemic Variance}
+Gal and Ghahramani \cite{gal2016dropout} approximate variational Bayesian inference by retaining Bernoulli dropout masks $\mathbf{m}^{(m)} \sim \mathrm{Bernoulli}(1-p)$ across $M=10$ stochastic forward passes, combining predictive entropy with mutual-information variance:
+\begin{equation}
+    \bar{\mathbf{p}} = \frac{1}{M}\sum_{m=1}^{M} \mathbf{p}^{(m)}, \qquad S_{\text{MC}}(\mathbf{x}) = H(\bar{\mathbf{p}}) + \lambda_{\text{var}} \frac{1}{K}\sum_{k=1}^{K} \mathrm{Var}_{m}\!\left(p_k^{(m)}\right).
+\end{equation}
+Executing $M=10$ passes multiplies latency by an order of magnitude ($10.26\text{--}12.25\,\mu\text{s}$ batch), violating line-rate budgets while achieving only $0.8529$ AUROC ($68.83\%$ FPR95) on 5-domain telemetry.
+
+\subsection{Class-Conditional Tied-Precision Mahalanobis Distance}
+Lee et al.\ \cite{lee2018mahalanobis} model penultimate latent representations $\mathbf{z}(\mathbf{x}) \in \mathbb{R}^{d_z}$ as tied-covariance class Gaussians $\mathcal{N}(\boldsymbol{\mu}_c, \hat{\Sigma})$:
+\begin{equation}
+    D_M(\mathbf{z}) = \min_{c \in \{0,\dots,K-1\}} (\mathbf{z} - \boldsymbol{\mu}_c)^\top \hat{\Sigma}^{-1} (\mathbf{z} - \boldsymbol{\mu}_c).
+\end{equation}
+Although Mahalanobis excels on clean latent shifts ($0.9971$ on coil mimicry), isotropic $10\,\text{dB}$ industrial EMI disperses ID and OOD embeddings uniformly in latent space, collapsing standalone $D_M$ to $0.3743$ AUROC.
+
+\begin{table}[htbp]
+\centering
+\caption{Mathematical and computational complexity comparison across OOD uncertainty baselines.}
+\label{tab:ch2_math_complexity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Method} & \textbf{Forward Passes} & \textbf{Backward Pass?} & \textbf{Observed Space} & \textbf{Primary Empirical Blind Spot} \\
+\midrule
+MSP \cite{hendrycks2017msp} & $1$ & No & Simplex ratios $\mathbf{p}$ & ReLU logit-norm inflation ($0.1011$ SKAB) \\
+ODIN \cite{liang2018odin} & $2$ & Yes ($\nabla_{\mathbf{x}}$) & Perturbed logits & Gradient overhead + drift collapse ($0.6251$) \\
+Energy-OOD \cite{liu2020energy} & $1$ & No & Logit log-sum-exp & High-norm OOD spikes ($0.2786$ SKAB) \\
+MC-Dropout \cite{gal2016dropout} & $M=10$ & No & Posterior variance & $10\times$ latency penalty + $68.83\%$ FPR95 \\
+Mahalanobis \cite{lee2018mahalanobis} & $1$ & No & Latent $\mathbf{z} \in \mathbb{R}^{d_z}$ & Severe $10\,\text{dB}$ EMI ($0.3743$ AUROC) \\
+\textbf{Proposed XDR} & \textbf{$1$ (ONNX)} & \textbf{No} & \textbf{$H(\mathbf{p};T^*) + e_{\text{rec}} + D_M(\mathbf{z})$} & \textbf{None across 7 benchmarks ($0.9961\text{--}1.0000$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 \section{Distribution-Free Split-Conformal Prediction}
 Even an accurate OOD ranker requires a principled decision threshold $\tau$ to trigger HoneyNet redirection. Split-Conformal Prediction \cite{angelopoulos2023conformal,romano2019conformalized} transforms any scalar nonconformity score $\mathcal{U}(\mathbf{x})$ into a finite-sample hypothesis test requiring no distributional assumptions beyond exchangeability.
@@ -74,7 +123,7 @@ To capture long-range temporal dependencies across packet bursts and physical se
 Industrial honeypot research has progressed from low-interaction protocol emulators (\texttt{Conpot}) to high-interaction PLC decoys such as \texttt{HoneyPLC} \cite{lopezmorales2020honeyplc} (supporting S7comm, ENIP, and Modbus ladder-logic interactions), \texttt{ICSNet} \cite{salazar2024icsnet} (hybrid physical-network honeynets), and adaptive LLM-assisted decoys such as \texttt{DecoyPot} \cite{sezgin2025decoypot}. However, existing honeynet deployments lack a sub-$10\,\mu\text{s}$ epistemic gate capable of distinguishing known exploits (which should be dropped immediately at the NIC) from unseen zero-days (which must be redirected into decoys under conformal risk bounds).
 
 \section{PRISMA 2020 Systematic Literature Synthesis}
-Following PRISMA~2020 reporting standards \cite{page2021prisma}, \Cref{tab:ch2_prisma} positions this thesis relative to 13 landmark peer-reviewed studies across OOD uncertainty, ICS intrusion detection, and active cyber deception.
+Following PRISMA~2020 reporting standards \cite{page2021prisma}, \Cref{tab:ch2_prisma} positions this thesis relative to 14 landmark peer-reviewed studies across OOD uncertainty, ICS intrusion detection, and active cyber deception.
 
 \begin{table}[htbp]
 \centering
