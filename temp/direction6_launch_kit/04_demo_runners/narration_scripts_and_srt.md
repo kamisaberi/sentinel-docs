@@ -17,6 +17,7 @@
 ## Recording Command (1080p MP4 via `ffmpeg` on X11 Desktop)
 ```bash
 ffmpeg -f x11grab -framerate 30 -video_size 1920x1080 -i :0.0 -c:v libx264 -preset fast -crf 18 aryo_demo_capture.mp4
+```
 ---
 
 ### Exact Verification & Launch Commands
