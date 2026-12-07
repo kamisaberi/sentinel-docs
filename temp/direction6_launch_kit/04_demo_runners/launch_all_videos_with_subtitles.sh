@@ -75,33 +75,23 @@ record_one_demo() {
     local final_mp4="${OUT_DIR}/${name}_subtitled.mp4"
 
     echo "[STEP] Launching ${name}..."
-    # Start tmux detached, then open a maximized terminal attached to it if GUI terminal exists
-    bash -c "
-        tmux kill-session -t '${session}' 2>/dev/null || true
-        if [[ '${MODE}' == '--live' ]]; then
-            sed 's/tmux attach-session/# detached/' '${script}' | bash -s -- --live
-        else
-            sed 's/tmux attach-session/# detached/' '${script}' | bash
-        fi
-    " || true
-
-    if command -v gnome-terminal >/dev/null 2>&1; then
-        DISPLAY="${DISPLAY_ID}" gnome-terminal --maximize -- bash -c "tmux attach-session -t '${session}'" &
-        TERM_PID=$!
-    elif command -v xterm >/dev/null 2>&1; then
-        DISPLAY="${DISPLAY_ID}" xterm -fullscreen -e "tmux attach-session -t '${session}'" &
-        TERM_PID=$!
+    tmux kill-session -t "${session}" 2>/dev/null || true
+    if [[ "${MODE}" == "--live" ]]; then
+        sed 's/tmux attach-session/# detached/' "${script}" | bash -s -- --live
     else
-        echo "[WARN] No gnome-terminal/xterm found; capturing current desktop."
-        TERM_PID=""
+        sed 's/tmux attach-session/# detached/' "${script}" | bash
     fi
 
-    sleep 3
+    # Start screen capture in background, then attach visibly in current terminal
     ffmpeg -y -f x11grab -framerate 30 -video_size "${RES}" -i "${DISPLAY_ID}" \
-        -t "${CLIP_SECONDS}" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p "${raw_mp4}" >/dev/null 2>&1
+        -t "${CLIP_SECONDS}" -c:v libx264 -preset fast -crf 18 -pix_fmt yuv420p "${raw_mp4}" >/dev/null 2>&1 &
+    FF_PID=$!
+
+    (sleep "${CLIP_SECONDS}" && tmux detach-client -s "${session}" 2>/dev/null || true) &
+    tmux attach-session -t "${session}" || true
+    wait "${FF_PID}" || true
 
     tmux kill-session -t "${session}" 2>/dev/null || true
-    [[ -n "${TERM_PID}" ]] && kill "${TERM_PID}" 2>/dev/null || true
 
     echo "[STEP] Burning narration subtitles onto ${final_mp4}..."
     ffmpeg -y -i "${raw_mp4}" \
@@ -111,6 +101,8 @@ record_one_demo() {
     rm -f "${raw_mp4}"
     echo "[PASS] Generated ${final_mp4}"
 }
+
+
 
 record_one_demo "demo1_prop05_honeynet" "${BASE_DIR}/run_demo1_prop05_honeynet.sh" "${OUT_DIR}/demo1_prop05.srt" "aryo_demo1_prop05"
 record_one_demo "demo2_prop04_quarantine" "${BASE_DIR}/run_demo2_prop04_quarantine.sh" "${OUT_DIR}/demo2_prop04.srt" "aryo_demo2_prop04"
