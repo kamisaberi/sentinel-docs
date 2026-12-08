@@ -213,12 +213,17 @@ def synthesize_ambient_music(total_dur: float) -> np.ndarray:
     return (stereo / peak) * 0.18
 
 
+EDGE_TTS_PY = "/home/kami/.aryo_tts_venv/bin/python3"
+
+
 def detect_tts_backend() -> str:
-    try:
-        subprocess.run([PY_BIN, "-c", "import edge_tts"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        return "edge_tts"
-    except Exception:
-        pass
+    for py_cand in [EDGE_TTS_PY, "/home/kami/sentinel-docs/.docs_venv/bin/python3", PY_BIN]:
+        if Path(py_cand).exists():
+            try:
+                subprocess.run([py_cand, "-c", "import edge_tts"], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                return f"edge_tts:{py_cand}"
+            except Exception:
+                pass
     if shutil.which("espeak-ng"):
         return "espeak-ng"
     return "none"
@@ -226,11 +231,12 @@ def detect_tts_backend() -> str:
 
 def tts_to_pcm_mono(text: str, backend: str, tmp_base: Path) -> np.ndarray:
     wav_path = tmp_base.with_suffix(".wav")
-    if backend == "edge_tts":
+    if backend.startswith("edge_tts:"):
+        tts_py = backend.split(":", 1)[1]
         mp3_path = tmp_base.with_suffix(".mp3")
         clean_txt = text.replace("$0.00", "zero dollars").replace("µs", "microseconds").replace("us ", "microseconds ")
         subprocess.run(
-            [PY_BIN, "-m", "edge_tts", "--voice", "en-US-AndrewNeural", "--rate=+6%",
+            [tts_py, "-m", "edge_tts", "--voice", "en-US-AndrewNeural", "--rate=+6%",
              "--text", clean_txt, "--write-media", str(mp3_path)],
             check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         )
@@ -250,7 +256,6 @@ def tts_to_pcm_mono(text: str, backend: str, tmp_base: Path) -> np.ndarray:
     with wave.open(str(wav_path), "rb") as wf:
         pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     return pcm
-
 
 def build_master_audio_wav(cues: list, total_dur: float, out_wav: Path, tts_backend: str):
     n_samples = int(total_dur * SR)
