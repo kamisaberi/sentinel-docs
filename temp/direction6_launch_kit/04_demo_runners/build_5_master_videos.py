@@ -202,7 +202,7 @@ def synthesize_ambient_music(total_dur: float) -> np.ndarray:
         if i1 <= i0:
             break
         tb = t[i0:i1] - t[i0]
-        env = np.sin(np.pi * np.clip(tb / bar_len, 0.0, 1.0)) ** 0.7
+        env = np.maximum(0.0, np.sin(np.pi * np.clip(tb / bar_len, 0.0, 1.0))) ** 0.7
         freqs = chords[b % len(chords)]
         pad_l = np.zeros_like(tb)
         pad_r = np.zeros_like(tb)
@@ -224,7 +224,7 @@ def synthesize_ambient_music(total_dur: float) -> np.ndarray:
     left[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
     right[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
 
-    stereo = np.stack([left, right], axis=1)
+    stereo = np.nan_to_num(np.stack([left, right], axis=1), nan=0.0, posinf=0.0, neginf=0.0)
     peak = np.max(np.abs(stereo)) + 1e-6
     return (stereo / peak) * 0.18
 
@@ -354,7 +354,7 @@ def assemble_video_speech_driven(slide_builders: list, segment_lines: list, out_
     speech_norm = np.clip(speech_env * 12.0, 0.0, 1.0)
     duck_gain = (1.0 - 0.65 * speech_norm)[:, None]
 
-    mix = music * duck_gain + np.stack([voice, voice], axis=1) * 0.88
+    mix = np.nan_to_num(music * duck_gain + np.stack([voice, voice], axis=1) * 0.88, nan=0.0, posinf=0.0, neginf=0.0)
     peak = np.max(np.abs(mix))
     if peak > 0.95:
         mix = mix * (0.92 / peak)
