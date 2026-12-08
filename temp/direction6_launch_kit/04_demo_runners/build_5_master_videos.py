@@ -15,6 +15,7 @@ import subprocess
 import time
 import wave
 from pathlib import Path
+import hashlib
 
 import numpy as np
 from scipy.ndimage import uniform_filter1d
@@ -242,36 +243,62 @@ def detect_tts_backend() -> str:
 
 
 def tts_to_pcm_mono(text: str, backend: str, tmp_base: Path) -> np.ndarray:
-    wav_path = tmp_base.with_suffix(".wav")
-    if backend.startswith("edge_tts:"):
-        tts_py = backend.split(":", 1)[1]
-        mp3_path = tmp_base.with_suffix(".mp3")
-        clean_txt = text.replace("$0.00", "zero dollars").replace("µs", "microseconds").replace("us ", "microseconds ")
-        subprocess.run(
-            [tts_py, "-m", "edge_tts", "--voice", "en-US-AndrewNeural", "--rate=+0%",
-             "--text", clean_txt, "--write-media", str(mp3_path)],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        subprocess.run(
-            ["ffmpeg", "-y", "-i", str(mp3_path), "-ar", str(SR), "-ac", "1", str(wav_path)],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-    elif backend == "espeak-ng":
-        raw_wav = tmp_base.with_name(tmp_base.name + "_raw.wav")
-        subprocess.run(["espeak-ng", "-s", "152", "-p", "44", "-w", str(raw_wav), text],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run(["ffmpeg", "-y", "-i", str(raw_wav), "-ar", str(SR), "-ac", "1", str(wav_path)],
-                       check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    else:
-        return np.zeros(0, dtype=np.float32)
+    cache_dir = OUT_DIR / "_tts_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    key = hashlib.sha256(f"{backend}:{text}".encode("utf-8")).hexdigest()[:16]
+    cached_wav = cache_dir / f"{key}.wav"
 
-    with wave.open(str(wav_path), "rb") as wf:
+    if not cached_wav.exists():
+        if backend.startswith("edge_tts:"):
+            tts_py = backend.split(":", 1)[1]
+            mp3_path = tmp_base.with_suffix(".mp3")
+            clean_txt = (
+                text.replace("$0.00", "zero dollars")
+                    .replace("µs", "microseconds")
+                    .replace("us ", "microseconds ")
+            )
+            last_err = None
+            for attempt in range(1, 5):
+                try:
+                    time.sleep(0.25 if attempt == 1 else 1.5 * attempt)
+                    subprocess.run(
+                        [tts_py, "-m", "edge_tts", "--voice", "en-US-AndrewNeural",
+                         "--rate=+0%", "--text", clean_txt, "--write-media", str(mp3_path)],
+                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30,
+                    )
+                    subprocess.run(
+                        ["ffmpeg", "-y", "-i", str(mp3_path), "-ar", str(SR), "-ac", "1", str(cached_wav)],
+                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20,
+                    )
+                    last_err = None
+                    break
+                except Exception as exc:
+                    last_err = exc
+            if last_err is not None:
+                print(f"[WARN] edge-tts failed after 4 attempts ({last_err}); trying fallback.")
+                if shutil.which("espeak-ng"):
+                    raw_wav = tmp_base.with_name(tmp_base.name + "_raw.wav")
+                    subprocess.run(["espeak-ng", "-s", "152", "-p", "44", "-w", str(raw_wav), text],
+                                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                    subprocess.run(["ffmpeg", "-y", "-i", str(raw_wav), "-ar", str(SR), "-ac", "1", str(cached_wav)],
+                                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                else:
+                    return np.zeros(0, dtype=np.float32)
+        elif backend == "espeak-ng":
+            raw_wav = tmp_base.with_name(tmp_base.name + "_raw.wav")
+            subprocess.run(["espeak-ng", "-s", "152", "-p", "44", "-w", str(raw_wav), text],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["ffmpeg", "-y", "-i", str(raw_wav), "-ar", str(SR), "-ac", "1", str(cached_wav)],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            return np.zeros(0, dtype=np.float32)
+
+    with wave.open(str(cached_wav), "rb") as wf:
         pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     nz = np.where(np.abs(pcm) > 0.005)[0]
     if len(nz) > 0:
         pcm = pcm[max(0, nz[0] - 800) : min(len(pcm), nz[-1] + 1000)]
     return pcm
-
 
 def synthesize_speech_driven_timeline(segment_lines_list: list, tts_backend: str):
     cue_pcms = []
