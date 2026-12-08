@@ -99,7 +99,7 @@ def main():
         ext_dir = src_data / "external"
         if ext_dir.exists():
             for fp in sorted(ext_dir.iterdir()):
-                if fp.is_file() and fp.suffix.lower() in (".csv", ".pcap", ".pcapng"):
+                if fp.is_file() and fp.suffix.lower() in (".csv", ".pcap", ".pcapng") and verify_magic(fp) in ("LIBPCAP_OK", "PCAPNG_OK", "CSV_UTF8"):
                     digest = sha256_file(fp)
                     if digest not in seen_ext:
                         dst = ext_out / fp.name
