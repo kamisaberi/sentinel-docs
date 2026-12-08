@@ -17,6 +17,8 @@ size_categories:
 - 10M<n<100M
 ---
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24987223.svg)](https://doi.org/10.5281/zenodo.24987223)
+
 # Sentinel-50-CPS: Multi-Domain Cyber-Physical Security & Safety Benchmark Suite
 
 **Maintained by:** [Aryorithm Technologies B.V.](https://aryorithm.com) (Science Park 402, Amsterdam, The Netherlands)  
