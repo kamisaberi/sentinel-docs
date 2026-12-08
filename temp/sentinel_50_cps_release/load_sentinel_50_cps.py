@@ -1,8 +1,3 @@
----
-
-#### File 4: `/home/kami/sentinel-docs/temp/sentinel_50_cps_release/load_sentinel_50_cps.py`
-
-```python
 #!/usr/bin/env python3
 """Zero-dependency loader & self-test verifier for Sentinel-50-CPS."""
 import argparse
