@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 5-Video Master Production Suite for Aryorithm Technologies B.V.
-Uses Google Chrome (--headless=new) + Live CLI/Scenario Execution + Timed SRT Subtitles via ffmpeg.
+Uses Google Chrome (--headless=new) + Live CLI/Scenario Execution + Exact 1920x1080 ASS Subtitles.
 """
 import html
 import os
@@ -93,10 +93,10 @@ def make_split_ide_html(badge: str, title: str, file_label: str, code_html: str,
 <html><head><meta charset="utf-8"><style>
 * {{ box-sizing:border-box; margin:0; padding:0; font-family:'DejaVu Sans',sans-serif; }}
 body {{ width:1920px; height:1080px; background:#090d16; color:#e2e8f0; overflow:hidden; position:relative; }}
-.topbar {{ position:fixed; top:0; left:0; width:1920px; height:60px; background:#0f172a; border-bottom:2px solid #06b6d4; display:flex; align-items:center; justify-content:space-between; padding:0 30px; z-index:10; }}
-.brand {{ font-size:21px; font-weight:700; color:#38bdf8; letter-spacing:0.5px; }}
+.topbar {{ position:fixed; top:0; left:0; width:1920px; height:64px; background:#0f172a; border-bottom:2px solid #06b6d4; display:flex; align-items:center; justify-content:space-between; padding:6px 32px; z-index:10; }}
+.brand {{ font-size:20px; font-weight:700; color:#38bdf8; letter-spacing:0.4px; }}
 .badge {{ background:#064e3b; color:#6ee7b7; border:1px solid #10b981; padding:5px 15px; border-radius:20px; font-size:14px; font-weight:700; }}
-.grid {{ position:fixed; top:60px; bottom:116px; left:0; width:1920px; display:grid; grid-template-columns:1.05fr 0.95fr; grid-template-rows:minmax(0,1fr); gap:18px; padding:16px 24px; }}
+.grid {{ position:fixed; top:64px; bottom:116px; left:0; width:1920px; display:grid; grid-template-columns:1.05fr 0.95fr; grid-template-rows:minmax(0,1fr); gap:18px; padding:14px 24px; }}
 .pane {{ background:#0d1117; border:1px solid #30363d; border-radius:10px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }}
 .pane-hdr {{ background:#161b22; padding:10px 18px; font-family:'DejaVu Sans Mono',monospace; font-size:14px; font-weight:700; color:#7dd3fc; border-bottom:1px solid #30363d; display:flex; justify-content:space-between; flex-shrink:0; }}
 .code-box {{ padding:12px 16px; font-family:'DejaVu Sans Mono',monospace; font-size:15px; line-height:1.45; color:#e6edf3; overflow:hidden; flex:1; }}
@@ -106,9 +106,9 @@ body {{ width:1920px; height:1080px; background:#090d16; color:#e2e8f0; overflow
 .cm {{ color:#8b949e; font-style:italic; }}
 .term-box {{ padding:12px 18px; font-family:'DejaVu Sans Mono',monospace; font-size:14px; line-height:1.42; color:#a7f3d0; white-space:pre-wrap; word-break:break-word; overflow:hidden; flex:1; }}
 .cmd {{ color:#38bdf8; font-weight:700; margin-bottom:8px; }}
-.narr {{ position:fixed; bottom:0; left:0; width:1920px; height:116px; background:linear-gradient(90deg,#0b1120,#172554); border-top:3px solid #10b981; padding:12px 28px; display:flex; align-items:flex-start; justify-content:space-between; z-index:999; }}
+.narr {{ position:fixed; bottom:0; left:0; width:1920px; height:116px; background:linear-gradient(90deg,#0b1120,#172554); border-top:3px solid #10b981; padding:12px 32px; display:flex; align-items:flex-start; justify-content:space-between; z-index:999; }}
 .narr-tag {{ font-size:13px; font-weight:700; color:#10b981; letter-spacing:1px; text-transform:uppercase; }}
-.step-pill {{ background:#1e3a8a; color:#bfdbfe; padding:6px 14px; border-radius:8px; font-family:'DejaVu Sans Mono',monospace; font-size:15px; font-weight:700; }}
+.step-pill {{ background:#1e3a8a; color:#bfdbfe; padding:7px 16px; border-radius:8px; font-family:'DejaVu Sans Mono',monospace; font-size:15px; font-weight:700; }}
 </style></head><body>
 <div class="topbar"><div class="brand">ARYORITHM TECHNOLOGIES B.V. — {html.escape(title)}</div><div class="badge">{html.escape(badge)}</div></div>
 <div class="grid">
@@ -124,14 +124,14 @@ def make_web_frame_html(raw_png: Path, title: str, badge: str, step_str: str) ->
 <html><head><meta charset="utf-8"><style>
 * {{ box-sizing:border-box; margin:0; padding:0; font-family:'DejaVu Sans',sans-serif; }}
 body {{ width:1920px; height:1080px; background:#090d16; color:#f8fafc; overflow:hidden; position:relative; }}
-.topbar {{ position:fixed; top:0; left:0; width:1920px; height:60px; background:#0f172a; border-bottom:2px solid #38bdf8; display:flex; align-items:center; justify-content:space-between; padding:0 28px; z-index:10; }}
+.topbar {{ position:fixed; top:0; left:0; width:1920px; height:64px; background:#0f172a; border-bottom:2px solid #38bdf8; display:flex; align-items:center; justify-content:space-between; padding:6px 32px; z-index:10; }}
 .brand {{ font-size:20px; font-weight:700; color:#38bdf8; }}
 .badge {{ background:#064e3b; color:#6ee7b7; border:1px solid #10b981; padding:5px 14px; border-radius:16px; font-size:14px; font-weight:700; }}
-.shot-wrap {{ position:fixed; top:60px; bottom:116px; left:0; width:1920px; padding:12px 24px; display:flex; align-items:center; justify-content:center; }}
+.shot-wrap {{ position:fixed; top:64px; bottom:116px; left:0; width:1920px; padding:12px 24px; display:flex; align-items:center; justify-content:center; }}
 .shot-wrap img {{ max-width:100%; max-height:100%; object-fit:contain; border:1px solid #334155; border-radius:8px; box-shadow:0 10px 30px rgba(0,0,0,0.6); }}
-.narr {{ position:fixed; bottom:0; left:0; width:1920px; height:116px; background:linear-gradient(90deg,#0b1120,#172554); border-top:3px solid #10b981; padding:12px 28px; display:flex; align-items:flex-start; justify-content:space-between; z-index:999; }}
+.narr {{ position:fixed; bottom:0; left:0; width:1920px; height:116px; background:linear-gradient(90deg,#0b1120,#172554); border-top:3px solid #10b981; padding:12px 32px; display:flex; align-items:flex-start; justify-content:space-between; z-index:999; }}
 .narr-tag {{ font-size:13px; font-weight:700; color:#10b981; letter-spacing:1px; text-transform:uppercase; }}
-.step-pill {{ background:#1e3a8a; color:#bfdbfe; padding:6px 14px; border-radius:8px; font-family:'DejaVu Sans Mono',monospace; font-size:15px; font-weight:700; }}
+.step-pill {{ background:#1e3a8a; color:#bfdbfe; padding:7px 16px; border-radius:8px; font-family:'DejaVu Sans Mono',monospace; font-size:15px; font-weight:700; }}
 </style></head><body>
 <div class="topbar"><div class="brand">{html.escape(title)}</div><div class="badge">{html.escape(badge)}</div></div>
 <div class="shot-wrap"><img src="file://{raw_png}"></div>
@@ -139,47 +139,61 @@ body {{ width:1920px; height:1080px; background:#090d16; color:#f8fafc; overflow
 </body></html>"""
 
 
-def fmt_srt_time(seconds: float) -> str:
-    ms = int(round((seconds % 1.0) * 1000))
-    total = int(seconds)
-    h, rem = divmod(total, 3600)
-    m, s = divmod(rem, 60)
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+def fmt_ass_time(seconds: float) -> str:
+    h = int(seconds // 3600)
+    m = int((seconds % 3600) // 60)
+    s = seconds % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def write_srt(srt_path: Path, cues: list):
-    blocks = []
-    for idx, (t0, t1, text) in enumerate(cues, start=1):
-        blocks.append(f"{idx}\n{fmt_srt_time(t0)} --> {fmt_srt_time(t1)}\n{text}\n\n")
-    srt_path.write_text("".join(blocks), encoding="utf-8")
+def write_ass_subtitles(ass_path: Path, cues: list):
+    # Explicit PlayResX=1920, PlayResY=1080 locks Fontsize=25 to true 25px inside the 116px bottom bar
+    header = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: LowerThird,DejaVu Sans,25,&H00F8FAFC,&H000000FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,1,0,1,32,260,24,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+    lines = [header]
+    for t0, t1, text in cues:
+        clean = text.replace("{", "(").replace("}", ")")
+        lines.append(
+            f"Dialogue: 0,{fmt_ass_time(t0)},{fmt_ass_time(t1)},LowerThird,,0,0,0,,{clean}\n"
+        )
+    ass_path.write_text("".join(lines), encoding="utf-8")
 
 
-def assemble_video(slide_specs: list, srt_cues: list, out_mp4: Path):
+def assemble_video(slide_specs: list, ass_cues: list, out_mp4: Path):
     concat_file = WORK_DIR / f"{out_mp4.stem}_concat.txt"
-    srt_file = WORK_DIR / f"{out_mp4.stem}.srt"
-    write_srt(srt_file, srt_cues)
+    ass_file = WORK_DIR / f"{out_mp4.stem}.ass"
+    write_ass_subtitles(ass_file, ass_cues)
 
+    total_dur = sum(d for _, d in slide_specs)
     lines = []
     for png, dur in slide_specs:
         lines.append(f"file '{png}'\n")
         lines.append(f"duration {dur:.2f}\n")
     lines.append(f"file '{slide_specs[-1][0]}'\n")
+    lines.append("duration 0.04\n")
     concat_file.write_text("".join(lines), encoding="utf-8")
 
-    vf = (
-        f"fps=30,format=yuv420p,"
-        f"subtitles={srt_file}:force_style='FontName=DejaVu Sans,FontSize=20,Bold=1,"
-        f"PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,BackColour=&H00000000,"
-        f"BorderStyle=1,Outline=2,Shadow=1,Alignment=2,MarginV=18,MarginL=40,MarginR=220'"
-    )
+    vf = f"fps=30,format=yuv420p,ass={ass_file}"
     subprocess.run(
         [
             "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-            "-vf", vf, "-c:v", "libx264", "-preset", "fast", "-crf", "18", str(out_mp4),
+            "-t", f"{total_dur:.2f}", "-vf", vf,
+            "-c:v", "libx264", "-preset", "fast", "-crf", "18", str(out_mp4),
         ],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
-    print(f"[PASS] Built {out_mp4.name} ({out_mp4.stat().st_size // 1024} KB)")
+    print(f"[PASS] Built {out_mp4.name} ({total_dur:.0f}s, {out_mp4.stat().st_size // 1024} KB)")
 
 
 def build_video1_ecosystem_5min():
@@ -224,7 +238,7 @@ def build_video1_ecosystem_5min():
         cues = [
             (0.5, 20.0, "Welcome to Aryorithm Technologies B.V. in Amsterdam — creator of the sovereign Blackbox Sentinel Ecosystem."),
             (20.5, 40.0, "Our 5-tier architecture spans 15 compiled repositories, delivering $0.00 cloud egress anchored in TPM 2.0 silicon."),
-            (40.5, 60.0, "Legacy cloud SIEMs require 50 to 200 ms round-trips—far slower than the <40 ms destruction window of a grid busbar."),
+            (40.5, 60.0, "Legacy cloud SIEMs require 50 to 200 ms round-trips — far slower than the <40 ms destruction window of a grid busbar."),
             (60.5, 80.0, "Blackbox Sentinel drops hostile frames in-kernel via eBPF/XDP in <0.84 microseconds across 4 physical buses."),
             (80.5, 100.0, "Five zero-allocation C++20 cartridges deliver 100% coverage across 50 industrial, defense, 5G, and robotics products."),
             (100.5, 120.0, "Every product is backed by reproducible multi-container digital twins for instant customer proof-of-value."),
@@ -237,7 +251,7 @@ def build_video1_ecosystem_5min():
             (230.5, 248.0, "net-guard inspects 5G GTP-U, L2 GOOSE, and ML-KEM TLS in 11.90 ns; motion-guard runs EtherCAT/CAN-FD in 14.02 ns."),
             (248.5, 265.0, "vision-guard protects 4K RTSP and HIPAA RAM-only surgical streams in 16.36 ns with zero bytes written to disk."),
             (265.5, 282.5, "Tier-0 SSFS maintains content-addressable SHA-256 forensic integrity across all captured .slab and .pcap vaults."),
-            (283.0, 299.5, "All 50 scenario recipes are ready for immediate deployment—backed by CERN/Zenodo DOI 10.5281/zenodo.23598779."),
+            (283.0, 299.5, "All 50 scenario recipes are ready for immediate deployment — backed by CERN/Zenodo DOI 10.5281/zenodo.23598779."),
         ]
         assemble_video(slides, cues, OUT_DIR / "01_ecosystem_5min_master_intro.mp4")
     finally:
@@ -318,7 +332,7 @@ def build_video5_live_scenario_webapp():
         (90.5, 105.0, "Switching to lab.html displays the 14-dimensional Sentinel-Lab hardware PMU and WCET evaluation console."),
         (105.5, 120.0, "Formal Control Barrier Function bounds and cache-miss telemetry confirm deterministic real-time safety."),
         (120.5, 135.0, "Step 4: Generating automated CMMC / EU NIS2 / IEC 62443 compliance reports via nexus-ctl."),
-        (135.5, 149.5, "Finally, aryo scenario down releases all containers and bridges cleanly—ready for the next pilot."),
+        (135.5, 149.5, "Finally, aryo scenario down releases all containers and bridges cleanly — ready for the next pilot."),
     ]
     assemble_video(slides, cues, OUT_DIR / "05_live_scenario_and_airgapped_webapp.mp4")
 
@@ -345,7 +359,7 @@ def main():
             (40.5, 60.0, "Stage 6 Code: Closed-loop Conformal CBF controller modulates actuator velocity ahead of barrier breach."),
             (60.5, 80.0, "Live output confirms -84.8% peak mechanical/hydraulic jerk reduction and 0.0% false recovery trips."),
             (80.5, 100.0, "Stage 7 Code: Streaming validation on 74,018 real hardware windows (UCI Robot, SKAB, NASA 18650)."),
-            (100.5, 119.5, "Single-threaded ONNX inference runs in 12.75-14.09 microseconds—under 0.15% of a 10 ms PLC scan cycle."),
+            (100.5, 119.5, "Single-threaded ONNX inference runs in 12.75-14.09 microseconds — under 0.15% of a 10 ms PLC scan cycle."),
         ],
     )
 
@@ -381,7 +395,7 @@ def main():
         ],
         [
             (0.5, 20.0, "Thesis Pillar 3 (Prop #04): Stage 5 AmortizedNeuralShapleyXAINet folds 570 plant sensors into 36x16 sub-basins."),
-            (20.5, 40.0, "Live ONNX output runs in 54.483 us—4,809.3x faster than KernelSHAP-320 (80.84 ms) with 85.00% Top-1 accuracy."),
+            (20.5, 40.0, "Live ONNX output runs in 54.483 us — 4,809.3x faster than KernelSHAP-320 (80.84 ms) with 85.00% Top-1 accuracy."),
             (40.5, 60.0, "Stage 6 Code: Closed-loop Surgical Sensor Quarantine isolates only compromised channels under coupled cascades."),
             (60.5, 80.0, "Live output sustains 97.33% continuous plant operation with 0.00% breaches, vs. 0.00% uptime under binary trips."),
             (80.5, 100.0, "Stage 7 Code: Fine-tuning temporal XAI across SKAB physical loops, UCI 6-Axis Robot, and wire TRITON+DNP3."),
