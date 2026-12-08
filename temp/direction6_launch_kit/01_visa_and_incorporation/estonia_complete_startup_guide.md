@@ -8,7 +8,7 @@
 
 ## 2. Step-by-Step Execution Sequence
 1. **Step 1 — Submit to the Estonian Startup Committee (Online):**
-   * Complete the official **Startup Estonia** portal form (10-working-day SLA). Attach your Pitch Deck, CERN/Zenodo DOI `10.5281/zenodo.23598779`, and links to your subtitled demo videos (`demo1_prop05_honeynet_subtitled.mp4`, `demo2_prop04_quarantine_subtitled.mp4`).
+   * Complete the official **Startup Estonia** portal form (10-working-day SLA). Attach your Pitch Deck, CERN/Zenodo DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821, and links to your subtitled demo videos (`demo1_prop05_honeynet_subtitled.mp4`, `demo2_prop04_quarantine_subtitled.mp4`).
    * Highlight **dual-use sovereign defense** alignment with **NATO DIANA (Tallinn Hub at Tehnopol)**, **CR14 Cyber Range**, and **TalTech (Centre for Digital Forensics and Cyber Security)**.
 2. **Step 2 — Obtain Approval Code & File Visa / TRP (PPA):**
    * Receive the unique Startup Committee approval code. Submit your D-Visa or Startup TRP application to the **Police and Border Guard Board (PPA)** via an Estonian embassy/VFS.

@@ -21,5 +21,5 @@ If entering directly without waiting 12 months on a European parent entity, targ
 Keep the following assets ready to file the moment IRCC announces the replacement pilot criteria:
 * [ ] European B.V. incorporation & active commercial revenue / pilot LOIs.
 * [ ] Subtitled live cyber-range demo videos (`04_demo_runners/output/*_subtitled.mp4`).
-* [ ] CERN/Zenodo DOI `10.5281/zenodo.23598779` & Tri-Pillar Q1 journal manuscripts.
+* [ ] CERN/Zenodo DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821 & Tri-Pillar Q1 journal manuscripts.
 * [ ] Intel Liftoff / NVIDIA Inception membership confirmations.

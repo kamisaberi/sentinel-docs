@@ -1,6 +1,6 @@
 # Aryorithm Technologies B.V. — RVO Facilitator Brief
 **Sovereign Sub-Microsecond Active Defense for European Critical Infrastructure**
-**Location:** Science Park 402, Amsterdam | **Web:** https://aryorithm.com | **Research DOI:** `10.5281/zenodo.23598779`
+**Location:** Science Park 402, Amsterdam | **Web:** https://aryorithm.com | **Research DOI:** `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821
 
 ---
 

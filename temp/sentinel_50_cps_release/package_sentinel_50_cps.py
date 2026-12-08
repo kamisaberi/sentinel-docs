@@ -124,6 +124,7 @@ def main():
         "license": "CC-BY-4.0",
         "publisher": "Aryorithm Technologies B.V. (Science Park 402, Amsterdam, The Netherlands)",
         "parent_doi": "10.5281/zenodo.23598779",
+        "ssrn_14d_sentinel_doi": "https://dx.doi.org/10.2139/ssrn.7753821",
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "total_files": len(manifest_files),
         "total_bytes": total_bytes,

@@ -20,7 +20,7 @@ size_categories:
 # Sentinel-50-CPS: Multi-Domain Cyber-Physical Security & Safety Benchmark Suite
 
 **Maintained by:** [Aryorithm Technologies B.V.](https://aryorithm.com) (Science Park 402, Amsterdam, The Netherlands)  
-**Parent Research Preprint:** CERN / Zenodo DOI `10.5281/zenodo.23598779`  
+**Parent Research Preprint:** CERN / Zenodo DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821  
 **License:** `CC-BY-4.0`
 
 ## Overview

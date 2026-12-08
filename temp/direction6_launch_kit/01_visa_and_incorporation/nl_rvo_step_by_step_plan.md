@@ -2,7 +2,7 @@
 **Enterprise:** Aryorithm Technologies B.V. (in formation / B.V.)
 **Registered Seat:** Science Park 402, 1098 XH Amsterdam, The Netherlands
 **Primary Websites:** https://aryorithm.com | https://docs.aryorithm.com
-**Permanent Research Anchor:** CERN / Zenodo DOI `10.5281/zenodo.23598779`
+**Permanent Research Anchor:** CERN / Zenodo DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821
 **Date:** December 7, 2026
 
 ---

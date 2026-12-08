@@ -1,6 +1,6 @@
 # Empirically Verified Benchmarks & Peer-Reviewed Research
 
-**Permanent Research Preprint DOI:** CERN / Zenodo `10.5281/zenodo.23598779`  
+**Permanent Research Preprint DOI:** CERN / Zenodo `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821  
 **Benchmarking Harness:** `sentinel-lab` (14-Dimensional Invariant Testbed)  
 **Hardware Reference Configuration:** Bare-Metal Intel Core Ultra / Xeon Scalable + Mellanox ConnectX-5 (10GbE/40GbE) + Physical Infineon TPM 2.0.
 

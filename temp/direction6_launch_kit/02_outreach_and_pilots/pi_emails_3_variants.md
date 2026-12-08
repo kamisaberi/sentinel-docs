@@ -11,7 +11,7 @@ Two recent breakthroughs may interest your research group:
 1. **570-Sensor Surgical Quarantine (`prop04`):** `AmortizedNeuralShapleyXAINet` localizes spoofed sensors in `54.483 µs` ONNX (`4,809.3×` faster than KernelSHAP), sustaining **`97.33%` plant continuity** (`0%` breaches) instead of whole-plant trips.
 2. **Autonomous SCADA HoneyNet (`prop05`):** `CalibratedDualHeadOODNet` (`8.786 µs` ONNX, unscaled `ECE = 0.0000`) achieves **`99.97%` isolation** (`0` breaches) and **`100.0%` capture** of authentic `TRITON` malware (`896` `pcapng` packets, `0.9994` AUROC).
 
-We would be honoured to share our reproducible `sentinel-lab` schemas (DOI: `10.5281/zenodo.23598779`) for your PhD/M.Sc. students and explore joint benchmark evaluation. Would you have 15 minutes next week?
+We would be honoured to share our reproducible `sentinel-lab` schemas (DOI: `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821) for your PhD/M.Sc. students and explore joint benchmark evaluation. Would you have 15 minutes next week?
 
 Best regards,
 Kamran Saberifard — Founder & CTO | Aryorithm Technologies B.V.

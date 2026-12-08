@@ -5,7 +5,7 @@
 
 ## 1. Motivation
 * **Purpose:** `Sentinel-50-CPS` was created to bridge the "Reality Gap" in cyber-physical systems (CPS) and industrial control systems (ICS) security research, where models are traditionally benchmarked on static offline tables rather than coupled physical differential equations and wire-level protocols.
-* **Creators & Funding:** Engineered and curated by **Kamran Saberifard** (CTO) and **Aryorithm Technologies B.V.** (Science Park 402, 1098 XH Amsterdam, The Netherlands), anchored to foundational preprint DOI `10.5281/zenodo.23598779`.
+* **Creators & Funding:** Engineered and curated by **Kamran Saberifard** (CTO) and **Aryorithm Technologies B.V.** (Science Park 402, 1098 XH Amsterdam, The Netherlands), anchored to foundational preprint DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821.
 * **Open-Benchmarks / Closed-Enforcement Boundary:** This release publishes **only** reproducible benchmark traces, physical telemetry tables, and binary `.slab` / `.pcap` evaluation corpora. Proprietary C++20/eBPF kernel enforcement cartridges (`ics-guard`, `ccsds-guard`, `net-guard`, `motion-guard`, `vision-guard`) remain closed-source commercial IP.
 
 ---

@@ -10,7 +10,7 @@
 
 ## 2. Step-by-Step Execution Sequence
 1. **Step 1 — Prepare the Business Finland Dossier:**
-   * Upload: (a) Pitch Deck (10–12 slides covering the 5-tier Blackbox Sentinel architecture, `41.84M EPS` / `0.84 µs` XDP, sub-30 ns cartridges, and Propositions #04/#05/#17); (b) 4-Founder CV pack (Dr. Maarten van den Berg, Kamran Saberifard, Willem de Vries, Elena Rostova); (c) Equity split confirming `≥ 60%` founder ownership; and (d) Proof of CERN/Zenodo DOI `10.5281/zenodo.23598779` + Academic Collaboration Letter to **Aalto University**.
+   * Upload: (a) Pitch Deck (10–12 slides covering the 5-tier Blackbox Sentinel architecture, `41.84M EPS` / `0.84 µs` XDP, sub-30 ns cartridges, and Propositions #04/#05/#17); (b) 4-Founder CV pack (Dr. Maarten van den Berg, Kamran Saberifard, Willem de Vries, Elena Rostova); (c) Equity split confirming `≥ 60%` founder ownership; and (d) Proof of CERN/Zenodo DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821 + Academic Collaboration Letter to **Aalto University**.
 2. **Step 2 — Submit via Business Finland Online Portal:**
    * Emphasize **international scalability** (EU NIS2 & IEC 62443 compliance across Nordic energy, maritime, and water utilities) and **Intel OpenVINO / NVIDIA TensorRT** edge-AI hardware efficiency.
 3. **Step 3 — File Migri Startup Residence Permit (*Enter Finland*):**
