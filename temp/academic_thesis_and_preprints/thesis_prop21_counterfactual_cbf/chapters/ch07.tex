@@ -1,0 +1,32 @@
+\chapter{Real-World Physical Hardware Validation (SKAB, UCI Robotics, NASA 18650)}
+\section{Cross-Domain Hardware Benchmarks}
+To eliminate simulation-only bias, Stage~7 evaluates fine-tuned temporal ISS-CBF networks across three authentic physical corpora: SKAB motorized water loops~\cite{katser2020skab}, UCI 6-axis industrial robot force/torque collisions, and NASA Ames 18650 Li-Ion discharge cycles~\cite{saha2007nasa}.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Real-World Physical Hardware Counterfactual Recourse Benchmarks (Stage~7).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+\textbf{Real Corpus} & \textbf{Windows} & \textbf{Attacks} & \textbf{Prop.\ CBF} & \textbf{Prop.\ Uptime} & \textbf{Wachter} & \textbf{Unc-MLP} & \textbf{ONNX} & \textbf{$p$-val} \\\midrule
+SKAB\_Water\_Loops & 2,054 & 744 & \textbf{100.00\%} & \textbf{100.00\%} & 68.58\% & 82.76\% & 19.02~$\mu$s & $1.95e-03$ \\
+UCI\_6Axis\_Robot & 369 & 280 & \textbf{62.75\%} & \textbf{70.77\%} & 45.10\% & 58.82\% & 21.70~$\mu$s & $7.81e-03$ \\
+NASA\_18650\_LiIon & 3,537 & 826 & \textbf{93.44\%} & \textbf{98.38\%} & 32.46\% & 43.28\% & 24.18~$\mu$s & $1.95e-03$ \\
+\bottomrule\end{tabular}}
+\end{table}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=0.88\textwidth, height=6.2cm, bar width=14pt,
+  ylabel={Physical CBF Feasibility (\%)}, ymin=0, ymax=115,
+  symbolic x coords={SKAB, UCI-Robot, NASA-18650}, xtick=data,
+  legend style={at={(0.5,1.03)}, anchor=south, legend columns=3},
+  nodes near coords, every node near coord/.append style={font=\footnotesize}
+]
+\addplot[fill=teal!70] coordinates {(SKAB,100.0) (UCI-Robot,62.75) (NASA-18650,93.44)};
+\addplot[fill=blue!45] coordinates {(SKAB,82.76) (UCI-Robot,58.82) (NASA-18650,43.28)};
+\addplot[fill=orange!70] coordinates {(SKAB,68.58) (UCI-Robot,45.1) (NASA-18650,32.46)};
+\legend{Proposed ISS-CBF, Unconstrained MLP, Wachter-2017}
+\end{axis}
+\end{tikzpicture}
+\caption{Physical CBF feasibility (\%) across SKAB, UCI 6-Axis Robotics, and NASA 18650 hardware datasets.}
+\end{figure}

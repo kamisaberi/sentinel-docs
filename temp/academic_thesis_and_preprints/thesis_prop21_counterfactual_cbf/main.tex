@@ -1,0 +1,106 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm, headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{remark}{Remark}[chapter]
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{listings}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\emergencystretch=2em
+\sloppy
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{gray!5},
+  keywordstyle=\color{blue!75!black}\bfseries,
+  commentstyle=\color{teal!65!black}\itshape,
+  stringstyle=\color{orange!70!black},
+  showstringspaces=false,
+  tabsize=4,
+  literate={µ}{{$\mu$}}1 {×}{{$\times$}}1 {≥}{{$\ge$}}1 {≤}{{$\le$}}1 {α}{{$\alpha$}}1 {γ}{{$\gamma$}}1 {Δ}{{$\Delta$}}1
+}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\Large\bfseries MASTER OF SCIENCE THESIS MONOGRAPH}\\[0.6cm]
+{\large Department of Computer Engineering \& Cybersecurity}\\[1.6cm]
+\rule{\textwidth}{1.2pt}\\[0.5cm]
+{\LARGE\bfseries Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}\\[0.4cm]
+{\large\itshape Real-Time Temporal Deep Learning, Differentiable Nagumo Control Barrier Functions, and Sovereign Edge Integration inside Blackbox Sentinel}\\[0.5cm]
+\rule{\textwidth}{1.2pt}\\[2.2cm]
+{\large\bfseries Author:}\\
+{\Large Kamran Saberifard}\\[0.4cm]
+{\normalsize Founder \& Chief Technology Officer, Aryorithm Technologies B.V., Amsterdam}\\
+{\normalsize CERN / Zenodo DOI: \texttt{10.5281/zenodo.23598779} \quad|\quad SSRN DOI: \texttt{10.2139/ssrn.7753821}}\\[2.0cm]
+{\large\bfseries Technical Advisor \& Co-Author:}\\
+{\large Dr.\ Maarten van den Berg (Ph.D., TU Delft)}\\[2.2cm]
+\vfill
+{\large December 2026}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Critical cyber-physical infrastructures—spanning municipal water distribution plants, high-voltage power substations, grid-scale battery energy storage systems (BESS), and collaborative industrial robotics—face escalating physics-aware cyberattacks capable of breaching irreversible damage envelopes within milliseconds. Existing Intrusion Detection Systems (IDS) and post-hoc Explainable Artificial Intelligence (XAI) frameworks identify anomalous frames or compromised sensors yet force plant operators into a disruptive binary choice: tolerate stealthy drift or trip plant-wide emergency interlocks that reduce operational availability to zero. Conversely, established algorithmic counterfactual recourse solvers (Wachter et al., DiCE, REVISE, and C-CHVAE) depend on slow iterative test-time optimization that breaches 10~ms Programmable Logic Controller (PLC) scan budgets and remains blind to coupled differential equations, actuator saturation, and multiplicative actuator degradation.
+
+This thesis introduces \texttt{DeepTemporalCounterfactualCBFNet} (\texttt{DTC-CBFNet}), a 267,577-parameter multi-scale dilated Temporal Convolutional Network (TCN) and 2-layer Multi-Head Self-Attention Transformer embedding a differentiable two-step Input-to-State Stable (ISS) Projected Nagumo Control Barrier Function (CBF) layer calibrated via finite-sample Split-Conformal prediction. Integrated directly into the sovereign Blackbox Sentinel ecosystem (\texttt{75\_dl\_counterfactual\_cbf}, subnet \texttt{10.240.175.0/24}) alongside our 12.05~ns C++20 \texttt{ics-guard} hardware interlock, the exported 375.09~KB \texttt{opset 18} ONNX model streams on single-threaded CPU in 172.61~$\mu$s (5,793.5~fps; parity error $6.26\times 10^{-7}$)—delivering 66.0$\times$ to 191.4$\times$ speedups over iterative SOTA baselines. Across five non-saturated stress regimes on a 64-sensor, 8-actuator coupled plant (including 30\% actuator degradation and 10~dB EMI), our architecture achieves 100.00\% physical CBF feasibility and 100.00\% operational uptime at 1.98$\times$ lower $L_1$ control cost than Wachter ($p=1.95\times 10^{-3}$). On three authentic real-world physical hardware corpora, fine-tuned models achieve 100.00\% CBF feasibility on SKAB water loops (19.02~$\mu$s), 93.44\% on NASA 18650 Li-Ion discharge cycles (vs.\ 32.46\% Wachter), and 62.75\% on UCI 6-axis industrial robotics (vs.\ 45.10\% Wachter), fully backed by cryptographic SHA-256 artifact provenance.
+
+\tableofcontents
+\listoftables
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/ch01}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+\input{chapters/ch07}
+\input{chapters/ch08}
+
+\appendix
+\input{appendices/appA}
+\input{appendices/appB}
+\input{appendices/appC}
+\input{appendices/appD}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

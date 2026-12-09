@@ -1,0 +1,25 @@
+\chapter{Mathematical Foundations of ISS-Conformal Counterfactual Recourse}
+\section{Coupled Nonlinear Cyber-Physical Plant Model}
+Let $x_t \in \mathbb{R}^D$ ($D=64$) denote the multi-basin sensor state and $\Delta u_t \in \mathcal{U} = [-u_{\max}, u_{\max}]^M$ ($M=8$, $u_{\max}=4.0$) denote bounded actuator interventions. Under multiplicative actuator degradation $\gamma \in [\gamma_{\min}, 1]$ ($\gamma_{\min}=0.70$) and bounded disturbance $w_t$, the critical barrier monitor subset $\mathcal{I}$ evolves via:
+\begin{equation}
+x_{t+1,\mathcal{I}} = x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u_t + w_t, \qquad h(x) = \mathbf{h}_{\lim} - x_{\mathcal{I}} \ge \mathbf{0}.
+\end{equation}
+
+\section{Formal Safety and Coverage Theorems}
+\begin{theorem}[ISS-Robust Nagumo CBF Forward Invariance]
+Under full row-rank $B_{\mathcal{I}}$ and controllability margin $\max_m(x_{t,\mathcal{I},m} - h_{\lim,m} + q) \le \gamma_{\min}\sigma_{\min}(B_{\mathcal{I}})u_{\max}$, the differentiable ISS-projected recourse operator
+\begin{equation}
+\begin{aligned}
+v(\Delta u) &= \left[\, x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta u - (\mathbf{h}_{\lim} - q\mathbf{1}) \,\right]_+, \\
+\Pi_{\mathrm{ISS}}(\Delta u) &= \operatorname{clip}_{\mathcal{U}}\!\left(\Delta u - \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger v(\Delta u)\right)
+\end{aligned}
+\end{equation}
+guarantees $h(x_{t+1}) \ge \mathbf{0}$ for every $\gamma \in [\gamma_{\min}, 1]$ and $\|w_t\|_\infty \le q$.
+\end{theorem}
+\begin{proof}
+Whenever $v(\Delta u^{(0)}) > \mathbf{0}$, controllability guarantees $\Delta u^* = \Delta u^{(0)} - \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger v(\Delta u^{(0)}) \in \mathcal{U}$. Multiplying by $\gamma B_{\mathcal{I}}$ yields $x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^* = x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^{(0)} - (\gamma/\gamma_{\min})v \le \mathbf{h}_{\lim} - q\mathbf{1}$ because $\gamma / \gamma_{\min} \ge 1$. Adding $\|w_t\|_\infty \le q$ establishes $x_{t+1,\mathcal{I}} \le \mathbf{h}_{\lim}$, proving $h(x_{t+1}) \ge \mathbf{0}$.
+\end{proof}
+
+\begin{theorem}[Finite-Sample Split-Conformal Coverage]
+Given $n_{\mathrm{cal}}=1080$ exchangeable held-out calibration trajectories with nonconformity scores $s_i = \max_m(x_{i,\mathcal{I},m} + \gamma_{\min}(B_{\mathcal{I}}\Delta u_i)_m - h_{\lim,m})$, setting $q_{1-\alpha}$ to the $\lceil(n_{\mathrm{cal}}+1)(1-\alpha)\rceil/n_{\mathrm{cal}}$ empirical quantile ensures $\mathbb{P}[h(x_{n+1}')\ge \mathbf{0}] \ge 1-\alpha$~\cite{vovk2005conformal}.
+\end{theorem}

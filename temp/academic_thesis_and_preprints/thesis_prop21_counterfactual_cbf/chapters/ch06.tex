@@ -1,0 +1,19 @@
+\chapter{64-Sensor Plant Stress Regimes and 6-Baseline SOTA Evaluation}
+\section{Experimental Setup and Fair \texttt{batch=1} Streaming Protocol}
+Every SOTA baseline (Wachter-2017, DiCE-2020, REVISE-2019, C-CHVAE-2020, Unconstrained MLP, and Legacy Binary Trip) is evaluated on identical held-out test partitions under five stress regimes and timed single-threaded on \texttt{batch=1} to match deterministic PLC scan execution.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Physical CBF Feasibility (\%) and ($L_1$ Cost) across Five Non-Saturated Stress Regimes.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}\toprule
+\textbf{Stress Regime} & \textbf{Proposed (ISS)} & \textbf{Wachter-2017} & \textbf{DiCE-2020} & \textbf{REVISE-2019} & \textbf{C-CHVAE} & \textbf{$p$-val} \\\midrule
+Nominal\_MultiSensor\_Spoof & \textbf{100.00\%} (8.83) & 99.08\% (17.47) & 99.08\% & 100.00\% & 44.85\% & $1.25e-01$ \\
+Actuator\_30pct\_Degraded & \textbf{100.00\%} (8.83) & 89.34\% (17.47) & 88.79\% & 98.90\% & 41.91\% & $1.95e-03$ \\
+Hydraulic\_Transport\_Lag & \textbf{100.00\%} (8.39) & 98.71\% (16.86) & 98.35\% & 100.00\% & 50.18\% & $6.25e-02$ \\
+EMI\_20dB\_Noise & \textbf{100.00\%} (8.86) & 99.45\% (17.46) & 99.26\% & 100.00\% & 48.35\% & $2.50e-01$ \\
+EMI\_10dB\_Noise & \textbf{100.00\%} (9.02) & 95.96\% (17.44) & 94.85\% & 99.45\% & 44.67\% & $1.95e-03$ \\
+\bottomrule\end{tabular}}
+\end{table}
+
+\section{Real-Time Streaming Speedups and Sparsity Analysis}
+Wachter (11.398~ms), REVISE (12.802~ms), and DiCE (33.033~ms) all violate a 10~ms PLC control deadline. \texttt{DTC-CBFNet} runs in 172.61~$\mu$s—\textbf{66.0$\times$ faster} than Wachter, \textbf{74.2$\times$ faster} than REVISE, and \textbf{191.4$\times$ faster} than DiCE—while cutting $L_1$ actuation cost nearly in half (8.831 vs.\ 17.468).

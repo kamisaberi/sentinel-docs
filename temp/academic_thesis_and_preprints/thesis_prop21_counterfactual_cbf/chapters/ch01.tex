@@ -1,0 +1,16 @@
+\chapter{Introduction}
+\section{Background and Motivation}
+Industrial Control Systems (ICS) and Cyber-Physical Systems (CPS) govern essential societal lifelines, including municipal drinking-water dosing, high-voltage electrical transmission, battery energy storage systems (BESS), and robotic manufacturing~\cite{saberifard2026zenodo,saberifard2026ssrn}. Unlike enterprise IT environments where confidentiality is the paramount concern, OT environments prioritize continuous physical safety and uninterrupted availability under sub-50~ms physical clearing times.
+
+\section{Problem Statement: The Binary Trip Dilemma}
+When a stealthy adversary injects coordinated multi-sensor setpoints across an operational plant, legacy perimeter firewalls fail because the packets are syntactically valid. Modern AI-based anomaly detectors and post-hoc XAI attributors identify the compromise, yet still leave operators with a binary choice: ignore the excursion and risk catastrophic rupture, or trigger a plant-wide Emergency Shutdown (ESD) that drives operational continuity to 0\%.
+
+\section{Research Questions}
+\begin{enumerate}
+    \item \textbf{RQ1 (Amortized Real-Time Recourse):} Can counterfactual actuator recourse be amortized into a single-pass temporal ONNX network executing well inside a 10~ms PLC scan cycle?
+    \item \textbf{RQ2 (Input-to-State Physical Safety):} How can differentiable Nagumo Control Barrier Functions and Split-Conformal margins guarantee 100\% physical invariance under up to 30\% actuator degradation and 10~dB EMI?
+    \item \textbf{RQ3 (Real-World Hardware Generalization):} Does amortized ISS-CBF recourse decisively outperform Wachter, DiCE, REVISE, and C-CHVAE on authentic SKAB, UCI 6-Axis Robot, and NASA 18650 physical telemetry?
+\end{enumerate}
+
+\section{Summary of Contributions}
+This monograph presents \texttt{DTC-CBFNet} (267,577 parameters, 375.09~KB ONNX, 172.61~$\mu$s single-threaded streaming), delivering 66.0$\times$--191.4$\times$ speedups over iterative SOTA baselines, 1.98$\times$ lower $L_1$ control effort, 100.00\% physical CBF feasibility across all five stress regimes, and up to +60.98~pp gains on authentic real-world hardware benchmarks.

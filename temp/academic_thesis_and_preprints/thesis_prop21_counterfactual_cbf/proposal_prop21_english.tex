@@ -1,0 +1,22 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{parskip,booktabs,hyperref,xcolor}
+\hypersetup{colorlinks=true,urlcolor=blue!70!black}
+\begin{document}
+\begin{center}
+{\Large\bfseries M.Sc.\ THESIS PROPOSAL — FORM NO.\ 2 (ENGLISH)}\\[6pt]
+{\large Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}\\[4pt]
+{\normalsize Candidate: Kamran Saberifard \quad|\quad Advisor: Dr.\ Maarten van den Berg \quad|\quad December 2026}
+\end{center}
+\hrule\vspace{8pt}
+\section{Problem Statement \& Scientific Gap}
+Conventional XAI methods in Industrial Control Systems (ICS) detect anomalies without providing physically safe actuator recovery, forcing binary emergency shutdowns (0\% attack continuity). Meanwhile, iterative counterfactual optimizers (Wachter, DiCE, REVISE, C-CHVAE) incur 11--33~ms per frame, violating 10~ms PLC scan cycles and failing under 30\% actuator degradation.
+\section{Proposed Methodology (Proposition \#21 — Scenario 75)}
+We propose \texttt{DTC-CBFNet} (267,577 parameters, 375.09~KB ONNX): a multi-scale dilated 1D TCN and 2-layer Transformer embedding a differentiable 2-step ISS-Robust Nagumo CBF projection layer ($\gamma_{\min}=0.70$) calibrated via Split-Conformal prediction ($q(0.02)=0.250$) and enforced by our 12.05~ns \texttt{ics-guard} hardware interlock inside Blackbox Sentinel (DOI \texttt{10.5281/zenodo.23598779}, SSRN \texttt{10.2139/ssrn.7753821}).
+\section{Verified Empirical Milestones}
+\begin{itemize}
+    \item \textbf{Latency:} 172.61~$\mu$s single-threaded ONNX (66.0$\times$--191.4$\times$ faster than Wachter/DiCE).
+    \item \textbf{Stress Regimes:} 100.00\% physical CBF feasibility and 100.00\% uptime across all 5 stress regimes (including 30\% actuator degradation and 10~dB EMI) at 1.98$\times$ lower $L_1$ cost ($p=1.95\times 10^{-3}$).
+    \item \textbf{Real Corpora:} SKAB 100.00\% (19.02~$\mu$s), NASA 18650 93.44\% (vs.\ 32.46\% Wachter), UCI Robot 62.75\% (vs.\ 45.10\% Wachter).
+\end{itemize}
+\end{document}

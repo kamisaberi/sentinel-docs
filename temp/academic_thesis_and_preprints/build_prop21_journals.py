@@ -199,7 +199,7 @@ x_{{t+1,\mathcal{{I}}}} = x_{{t,\mathcal{{I}}}} + \gamma B_{{\mathcal{{I}}}} \De
 where $w_t \in \mathbb{{R}}^M$ captures unmodeled coupling, lag, and EMI disturbances. The safe operating manifold is $\mathcal{{C}} = \{{x \in \mathbb{{R}}^D : h(x) = \mathbf{{h}}_{{\lim}} - x_{{\mathcal{{I}}}} \ge \mathbf{{0}}\}}$ with $h_{{\lim,m}} = 3.0$.
 
 \subsection{{Formal Theoretical Proofs}}
-\begin{{theorem}}[ISS-Robust Nagumo CBF Forward Invariance]
+\begin{{proptheorem}}[ISS-Robust Nagumo CBF Forward Invariance]
 \label{{thm:iss}}
 Assume $B_{{\mathcal{{I}}}}$ has full row rank with Moore-Penrose pseudoinverse $B_{{\mathcal{{I}}}}^\dagger$, and let every controllable attack state satisfy $\max_m (x_{{t,\mathcal{{I}},m}} - h_{{\lim,m}} + q) \le \gamma_{{\min}} \sigma_{{\min}}(B_{{\mathcal{{I}}}}) u_{{\max}}$. Define the differentiable ISS-projected recourse operator:
 \begin{{equation}}
@@ -210,27 +210,29 @@ v(\Delta u) &= \left[\, x_{{t,\mathcal{{I}}}} + \gamma_{{\min}} B_{{\mathcal{{I}
 \end{{aligned}}
 \end{{equation}}
 Then for every multiplicative actuator gain $\gamma \in [\gamma_{{\min}}, 1]$ and bounded disturbance $\|w_t\|_\infty \le q$, applying $\Delta u^* = \Pi_{{\mathrm{{ISS}}}}(\Delta u^{{(0)}})$ guarantees $h(x_{{t+1}}) \ge \mathbf{{0}}$.
-\end{{theorem}}
+\end{{proptheorem}}
 \begin{{proof}}
 If $v(\Delta u^{{(0)}}) = \mathbf{{0}}$, then $x_{{t,\mathcal{{I}}}} + \gamma_{{\min}} B_{{\mathcal{{I}}}} \Delta u^{{(0)}} \le \mathbf{{h}}_{{\lim}} - q\mathbf{{1}}$; since recourse actions reduce positive excess ($B_{{\mathcal{{I}}}}\Delta u^{{(0)}} \le \mathbf{{0}}$ on breached channels) and $\gamma \ge \gamma_{{\min}}$, we immediately have $x_{{t,\mathcal{{I}}}} + \gamma B_{{\mathcal{{I}}}} \Delta u^{{(0)}} \le \mathbf{{h}}_{{\lim}} - q\mathbf{{1}}$. When $v(\Delta u^{{(0)}}) > \mathbf{{0}}$, the controllability margin ensures $\Delta u^* = \Delta u^{{(0)}} - \gamma_{{\min}}^{{-1}} B_{{\mathcal{{I}}}}^\dagger v(\Delta u^{{(0)}}) \in \mathcal{{U}}$ without clipping. Multiplying by $\gamma B_{{\mathcal{{I}}}}$ gives:
 \begin{{equation}}
 \begin{{aligned}}
-x_{{t,\mathcal{{I}}}} + \gamma B_{{\mathcal{{I}}}} \Delta u^* &= x_{{t,\mathcal{{I}}}} + \gamma B_{{\mathcal{{I}}}} \Delta u^{{(0)}} - \frac{{\gamma}}{{\gamma_{{\min}}}} v(\Delta u^{{(0)}}) \\
-&\le x_{{t,\mathcal{{I}}}} + \gamma_{{\min}} B_{{\mathcal{{I}}}} \Delta u^{{(0)}} - v(\Delta u^{{(0)}}) \le \mathbf{{h}}_{{\lim}} - q\mathbf{{1}},
+x_{{t,\mathcal{{I}}}} + \gamma B_{{\mathcal{{I}}}} \Delta u^* &= x_{{t,\mathcal{{I}}}} + \gamma B_{{\mathcal{{I}}}} \Delta u^{{(0)}} \\
+&\quad - (\gamma/\gamma_{{\min}})\, v(\Delta u^{{(0)}}) \\
+&\le x_{{t,\mathcal{{I}}}} + \gamma_{{\min}} B_{{\mathcal{{I}}}} \Delta u^{{(0)}} - v(\Delta u^{{(0)}}) \\
+&\le \mathbf{{h}}_{{\lim}} - q\mathbf{{1}},
 \end{{aligned}}
 \end{{equation}}
 because $\gamma / \gamma_{{\min}} \ge 1$ and $v(\Delta u^{{(0)}}) \ge \mathbf{{0}}$. Adding any disturbance $\|w_t\|_\infty \le q$ yields $x_{{t+1,\mathcal{{I}}}} \le \mathbf{{h}}_{{\lim}}$, completing the proof of $h(x_{{t+1}}) \ge \mathbf{{0}}$.
 \end{{proof}}
 
-\begin{{theorem}}[Finite-Sample Split-Conformal Coverage]
+\begin{{proptheorem}}[Finite-Sample Split-Conformal Coverage]
 \label{{thm:conformal}}
 Let $\mathcal{{D}}_{{\mathrm{{cal}}}}$ ($n_{{\mathrm{{cal}}}} = 1080$) be an exchangeable held-out calibration set disjoint from training data, with scalar nonconformity scores $s_i = \max_m \big(x_{{i,\mathcal{{I}},m}} + \gamma_{{\min}}(B_{{\mathcal{{I}}}}\Delta u_i)_m - h_{{\lim,m}}\big)$. Setting $q_{{1-\alpha}}$ to the $\lceil(n_{{\mathrm{{cal}}}}+1)(1-\alpha)\rceil / n_{{\mathrm{{cal}}}}$ quantile of $\{{s_i\}}$ yields $\mathbb{{P}}\big[h(x_{{n+1}}') \ge \mathbf{{0}}\big] \ge 1 - \alpha$ for any exchangeable test trajectory $x_{{n+1}}$~\cite{{vovk2005conformal}}.
-\end{{theorem}}
+\end{{proptheorem}}
 
-\begin{{theorem}}[Constant-Time Amortized Complexity]
+\begin{{proptheorem}}[Constant-Time Amortized Complexity]
 \label{{thm:complexity}}
 Whereas iterative recourse methods incur $\mathcal{{O}}(K \cdot T_{{\mathrm{{opt}}}} \cdot C_{{\mathrm{{fwd+bwd}}}})$ test-time complexity ($K$ candidates, $T_{{\mathrm{{opt}}}}$ gradient steps), \texttt{{DTC-CBFNet}} executes in deterministic $\mathcal{{O}}(L D d + L^2 d + 2 M^2)$ time with zero test-time backpropagation and zero dynamic heap allocation inside the \texttt{{ics-guard}} hardware gate.
-\end{{theorem}}
+\end{{proptheorem}}
 
 \section{{Architecture and Blackbox Sentinel Integration}}
 Figure~\ref{{fig:arch}} depicts our two-plane architecture running inside live Docker digital twin \texttt{{75\_dl\_counterfactual\_cbf}} (\texttt{{10.240.175.0/24}}). Standardized temporal windows $\tilde{{X}}_{{t-15:t}} \in \mathbb{{R}}^{{16\times 64}}$ are projected to $d_{{\mathrm{{model}}}}=80$ channels and processed by three dilated residual 1D TCN blocks (dilations $1,2,4$, GroupNorm, GELU) to capture multi-scale hydraulic and thermal lags. A 2-layer, 4-head Self-Attention Transformer fuses long-range temporal dependencies into a context vector $c_t = h_L + 0.5\,\bar{{h}}$, feeding both an attack-classification head and a residual recourse decoder.
@@ -419,8 +421,10 @@ def main():
 \usepackage{{placeins}}
 \usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{{hyperref}}
 
-\emergencystretch=1.8em
-\newtheorem{{theorem}}{{Theorem}}
+\emergencystretch=2.4em
+\sloppy
+\newtheorem{{proptheorem}}{{Theorem}}
+
 \newtheorem{{definition}}{{Definition}}
 \newtheorem{{lemma}}{{Lemma}}
 
@@ -483,7 +487,9 @@ Counterfactual Recourse \sep Control Barrier Functions \sep Input-to-State Stabi
 \pgfplotsset{{compat=1.18}}
 \usetikzlibrary{{arrows.meta,positioning,shapes.geometric}}
 \usepackage[ruled,vlined,linesnumbered]{{algorithm2e}}
-\emergencystretch=1.8em
+\emergencystretch=2.4em
+\sloppy
+\newtheorem{{proptheorem}}{{Theorem}}
 
 \Title{{Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}}
 \TitleCitation{{Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}}

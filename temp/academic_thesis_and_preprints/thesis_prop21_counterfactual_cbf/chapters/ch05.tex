@@ -1,0 +1,6 @@
+\chapter{Architecture and Implementation of \texttt{DTC-CBFNet}}
+\section{Multi-Scale Dilated TCN and Self-Attention Backbone}
+\texttt{DeepTemporalCounterfactualCBFNet} (267,577 parameters) processes normalized sliding windows $\tilde{X}_{t-15:t} \in \mathbb{R}^{16\times 64}$ via three residual dilated 1D convolutions ($d \in \{1,2,4\}$, $d_{\mathrm{model}}=80$, GroupNorm, GELU) followed by a 2-layer, 4-head Self-Attention Transformer Encoder. The fused context $c_t = h_L + 0.5\,\bar{h}$ drives a bounded actuator decoder ($\Delta u^{(0)} \in [-4,4]^8$) refined by two unrolled iterations of the differentiable ISS-CBF projection layer.
+
+\section{ONNX \texttt{opset 18} Export and Parity Verification}
+Exporting the calibrated inference wrapper ($q(0.02)=0.250$) produces a 375.09~KB ONNX graph with maximum numerical deviation 6.26e-07 against PyTorch, streaming on single-threaded CPU in \textbf{172.61~$\mu$s} (p99: 333.84~$\mu$s, 5,793.5~fps).
