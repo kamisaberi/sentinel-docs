@@ -70,3 +70,35 @@ Re-substituting $\boldsymbol{\lambda}^*$ into the expression for $\boldsymbol{\d
 \boldsymbol{\delta}^* = -\frac{1}{\gamma_{\min}} B_{\mathcal{I}}^T \left( B_{\mathcal{I}} B_{\mathcal{I}}^T \right)^{-1} \mathbf{v} = -\frac{1}{\gamma_{\min}} B_{\mathcal{I}}^\dagger \mathbf{v}.
 \end{equation}
 Thus, the two-step unrolled projection layer embedded in \texttt{DTC-CBFNet} computes the exact analytical KKT-optimal minimal recourse intervention in closed form, requiring zero test-time iterations.
+
+\section{KKT Optimality of the Multi-Basin Pseudoinverse Projector}
+We establish here the formal derivation showing that the two-step unrolled projection layer in \texttt{DTC-CBFNet} computes the exact analytical minimum-norm physical intervention in closed form.
+
+Let $B_{\mathcal{I}} \in \mathbb{R}^{M \times M}$ denote the full-rank barrier submatrix, and let $\mathbf{v} = [\mathbf{x}_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta \mathbf{u}^{(0)} - (\mathbf{h}_{\lim} - q\mathbf{1})]_+ \ge \mathbf{0}$ represent the vector of barrier violations under the worst-case degradation factor $\gamma_{\min}$. We consider the equality-constrained quadratic program:
+\begin{equation}
+\min_{\boldsymbol{\delta} \in \mathbb{R}^M} \frac{1}{2} \|\boldsymbol{\delta}\|_2^2 \quad \text{subject to} \quad \gamma_{\min} B_{\mathcal{I}} \boldsymbol{\delta} + \mathbf{v} = \mathbf{0}.
+\end{equation}
+Defining the Lagrangian with Lagrange multiplier vector $\boldsymbol{\lambda} \in \mathbb{R}^M$:
+\begin{equation}
+\mathcal{L}(\boldsymbol{\delta}, \boldsymbol{\lambda}) = \frac{1}{2} \boldsymbol{\delta}^T \boldsymbol{\delta} + \boldsymbol{\lambda}^T \left( \gamma_{\min} B_{\mathcal{I}} \boldsymbol{\delta} + \mathbf{v} \right).
+\end{equation}
+The Karush-Kuhn-Tucker (KKT) first-order stationarity condition requires:
+\begin{equation}
+\nabla_{\boldsymbol{\delta}} \mathcal{L} = \boldsymbol{\delta} + \gamma_{\min} B_{\mathcal{I}}^T \boldsymbol{\lambda} = \mathbf{0} \implies \boldsymbol{\delta}^* = -\gamma_{\min} B_{\mathcal{I}}^T \boldsymbol{\lambda}.
+\end{equation}
+Substituting $\boldsymbol{\delta}^*$ into the linear feasibility constraint yields:
+\begin{equation}
+-\gamma_{\min}^2 B_{\mathcal{I}} B_{\mathcal{I}}^T \boldsymbol{\lambda} + \mathbf{v} = \mathbf{0} \implies \boldsymbol{\lambda}^* = \frac{1}{\gamma_{\min}^2} \left( B_{\mathcal{I}} B_{\mathcal{I}}^T \right)^{-1} \mathbf{v}.
+\end{equation}
+Multiplying by $-\gamma_{\min} B_{\mathcal{I}}^T$ yields the closed-form optimal recourse perturbation:
+\begin{equation}
+\boldsymbol{\delta}^* = -\frac{1}{\gamma_{\min}} B_{\mathcal{I}}^T \left( B_{\mathcal{I}} B_{\mathcal{I}}^T \right)^{-1} \mathbf{v} = -\frac{1}{\gamma_{\min}} B_{\mathcal{I}}^\dagger \mathbf{v}.
+\end{equation}
+Hence, adding $\boldsymbol{\delta}^*$ to $\Delta \mathbf{u}^{(0)}$ directly yields the analytical minimum-energy counterfactual action resolving the physical violation in $\mathcal{O}(M^2)$ time without iterative numerical optimization.
+
+\section{Lipschitz Regularity of the Closed-Loop Projected Operator}
+Because the hypercube clipping operator $\operatorname{clip}_{\mathcal{U}}(\cdot)$ and the vector positive-part operator $[\cdot]_+$ are non-expansive projections (1-Lipschitz continuous in Euclidean norm), the composite mapping $\Pi_{\mathrm{ISS}}(\mathbf{x}_t)$ satisfies:
+\begin{equation}
+\|\Pi_{\mathrm{ISS}}(\mathbf{x}_a) - \Pi_{\mathrm{ISS}}(\mathbf{x}_b)\|_2 \le \frac{1}{\gamma_{\min} \sigma_{\min}(B_{\mathcal{I}})} \|\mathbf{x}_a - \mathbf{x}_b\|_2, \quad \forall \mathbf{x}_a, \mathbf{x}_b \in \mathbb{R}^D.
+\end{equation}
+This mathematical property guarantees that continuous sensor measurement drift or bounded EMI noise induces strictly smooth, bounded actuator adjustments without discrete chattering or high-frequency limit cycles.

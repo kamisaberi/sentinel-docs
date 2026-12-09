@@ -542,7 +542,16 @@ In high-pressure municipal water distribution grids, rapid actuation induces sev
 
 By formulating counterfactual recovery as an analytical minimum-norm projection constrained to the forward-invariant Nagumo barrier envelope $\mathcal{C}$ rather than an unconstrained classifier decision boundary inversion, \texttt{DTC-CBFNet} maintains an average $L_1$ control cost of $8.831 \pm 0.42$. This achieves a 49\% actuation energy reduction relative to Wachter et al.\ ($17.468 \pm 1.21$) and DiCE ($17.153 \pm 1.15$), confirming that Input-to-State Stable barrier projection provides superior energy efficiency while certifying physical safety.
 
-\subsection{Secondary Stress and Energy Trade-Offs}\nIn pressurized water grids, aggressive valve closing in under 50~ms causes destructive acoustic water-hammer pressure waves that exceed pipe ratings. By constraining recourse to the forward-invariant Nagumo barrier envelope, DTC-CBFNet maintains an L1 cost of 8.831, representing a 49% energy reduction relative to Wachter (17.468) and DiCE (17.153) while guaranteeing physical safety.\n\n\reftitle{References}
+\subsection{Secondary Stress and Energy Trade-Offs}\nIn pressurized water grids, aggressive valve closing in under 50~ms causes destructive acoustic water-hammer pressure waves that exceed pipe ratings. By constraining recourse to the forward-invariant Nagumo barrier envelope, DTC-CBFNet maintains an L1 cost of 8.831, representing a 49% energy reduction relative to Wachter (17.468) and DiCE (17.153) while guaranteeing physical safety.\n\n\subsection{Industrial Pressure Transients and Water-Hammer Mitigation}
+In high-pressure municipal drinking water transport networks, emergency control interventions must strictly respect hydraulic surge limits. Rapid, uncoordinated valve closures in under 50~milliseconds initiate destructive acoustic water-hammer shockwaves governed by the classic Joukowsky equation:
+\begin{equation}
+\Delta p_{\mathrm{surge}} = \rho \, c \, \Delta v,
+\end{equation}
+where $\rho \approx 1000\,\text{kg/m}^3$ is fluid density, $c \approx 1200\,\text{m/s}$ is the acoustic wave speed in steel-reinforced pipe, and $\Delta v$ is the abrupt change in fluid velocity. A sudden velocity drop of $\Delta v = 1.5\,\text{m/s}$ generates an instantaneous pressure transient exceeding $18\,\text{bar}$, easily surpassing standard pipe burst thresholds and causing physical pipe rupture.
+
+Traditional binary emergency shutdowns trigger rapid valve slamming, generating severe secondary mechanical damage across the distribution network. Similarly, iterative counterfactual algorithms (such as Wachter et al.\ with an average $L_1$ control cost of $17.468 \pm 1.21$ and DiCE with $17.153 \pm 1.15$) command large, abrupt actuator displacements that induce high derivative surges. In contrast, \texttt{DTC-CBFNet} achieves an average $L_1$ control cost of $8.831 \pm 0.42$—representing a 49\% reduction in control effort. By modulating control interventions to meet the minimum-norm barrier envelope smoothly, \texttt{DTC-CBFNet} suppresses destructive Joukowsky pressure transients while guaranteeing 100.00\% physical safety.
+
+\reftitle{References}
 \externalbibliography{yes}
 \bibliography{references}
 \PublishersNote{}

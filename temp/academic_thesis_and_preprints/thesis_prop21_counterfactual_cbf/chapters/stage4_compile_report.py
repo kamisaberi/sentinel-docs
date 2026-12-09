@@ -13,7 +13,7 @@ def main():
 * **Scenario:** `{m['scenario']}` (`{m['subnet']}`) | **Cartridge:** `{m['cartridge']}`
 * **Legacy Binary Trip Uptime:** `{m['legacy_binary_trip_uptime_pct']:.2f}%`
 * **Proposed Counterfactual CBF Uptime:** **`{m['counterfactual_cbf_uptime_pct']:.2f}%`** | **Physical Breaches:** **`{m['post_recourse_breach_pct']:.2f}%`** ($p = {m['wilcoxon_p_value']:.3e}$)
-* **Single-Threaded ONNX Latency:** `{m['onnx_mean_us']:.2f} µs`
+* **Single-Threaded ONNX Latency:** `{m['onnx_mean_us']:.2f} us`
 """
     (RES_DIR / "prop21_enhanced_results_report.md").write_text(md)
     print(f"  [PASS] Compiled {RES_DIR / 'prop21_enhanced_results_report.md'}")
