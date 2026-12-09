@@ -1,0 +1,31 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.6cm,
+    goal/.style={draw, rectangle, fill=blue!7, minimum width=3.5cm, minimum height=0.9cm, align=center, font=\footnotesize},
+    strat/.style={draw, trapezium, trapezium left angle=72, trapezium right angle=108, fill=orange!10, minimum width=4.2cm, align=center, font=\footnotesize},
+    evid/.style={draw, ellipse, fill=green!10, minimum width=3.1cm, align=center, font=\scriptsize}
+]
+\node[goal] (g0) {\textbf{G1:} Unseen Zero-Day ICS Payloads Isolated\\Without Physical Breach or Production Disruption};
+\node[strat, below=0.65cm of g0] (s1) {\textbf{S1:} Tri-Modal Shannon-AE-Mahalanobis Routing +\\Split-Conformal Gate + Deterministic CBF Backstop};
+\node[goal, below left=0.8cm and 1.1cm of s1] (g1) {\textbf{G2:} Provably Bounded\\Benign Redirection ($\le \alpha$)};
+\node[goal, below=0.8cm of s1] (g2) {\textbf{G3:} High Zero-Day\\Capture Recall ($\ge 96\%$)};
+\node[goal, below right=0.8cm and 1.1cm of s1] (g3) {\textbf{G4:} Hard Physical Safety\\Invariance $h(\mathbf{x}_t) \ge 0$};
+
+\node[evid, below=0.6cm of g1] (e1) {\textbf{E1:} SKAB $0.38\%$ FPR\\Wire Triton $0.23\%$ ($\alpha{=}0.02$)};
+\node[evid, below=0.6cm of g2] (e2) {\textbf{E2:} $100\%$ Triton \texttt{pcapng}\\$99.97\%$ Campaign ($3{,}185/3{,}186$)};
+\node[evid, below=0.6cm of g3] (e3) {\textbf{E3:} \texttt{ics-guard} $12.05\,\text{ns}$\\$0$ Physical Breaches};
+
+\draw[-{Stealth}, thick] (g0) -- (s1);
+\draw[-{Stealth}, thick] (s1) -- (g1);
+\draw[-{Stealth}, thick] (s1) -- (g2);
+\draw[-{Stealth}, thick] (s1) -- (g3);
+\draw[-{Stealth}, thick] (g1) -- (e1);
+\draw[-{Stealth}, thick] (g2) -- (e2);
+\draw[-{Stealth}, thick] (g3) -- (e3);
+\end{tikzpicture}%
+}
+\caption{Goal Structuring Notation (GSN) security assurance case linking bounded false redirection, zero-day payload capture, and deterministic CBF invariance.}
+\label{fig:gsn_assurance_case}
+\end{figure}

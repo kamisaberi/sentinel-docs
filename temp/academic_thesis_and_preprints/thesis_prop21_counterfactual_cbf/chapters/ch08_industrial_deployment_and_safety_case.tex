@@ -1,0 +1,103 @@
+\chapter{Industrial Safety Case, Edge Sizing, and Zero-Egress Economics}
+\label{ch:safety_case}
+
+\section{Goal Structuring Notation (GSN) Security Assurance Case}
+To facilitate formal OT cybersecurity audits under IEC~62443-4-2 and safety reviews under IEC~61508, \Cref{fig:gsn_assurance_case} organizes the empirical evidence of this thesis into a Goal Structuring Notation (GSN) assurance case. Top-level goal \textbf{G1} (\emph{Unseen zero-day ICS payloads isolated without physical breach or production disruption}) is decomposed via strategy \textbf{S1} into three verifiable sub-goals:
+\begin{itemize}
+    \item \textbf{G2 (Bounded Benign Redirection $\le \alpha$):} Supported by \textbf{E1} ($0.38\%$ on SKAB and $0.23\%$ on wire \texttt{TRITON} at $\alpha = 0.02$).
+    \item \textbf{G3 (High Zero-Day Capture Recall):} Supported by \textbf{E2} ($100.0\%$ \texttt{TRITON} \texttt{pcapng} isolation and $99.97\%$ [$3{,}185/3{,}186$] closed-loop Scenario~58 isolation).
+    \item \textbf{G4 (Hard Physical Invariance $h(\mathbf{x}_t) \ge 0$):} Supported by \textbf{E3} ($12.05\,\text{ns}$ deterministic \texttt{ics-guard} CBF gate enforcing $0$ unauthorized physical actuations).
+\end{itemize}
+
+\input{figures/fig_gsn_assurance_case}
+
+\section{IEC~62443-4-2 Security Level Mapping}
+\Cref{tab:ch8_iec62443} maps the architectural controls of DTC-CBFNet Counterfactual Recourse onto core Foundational Requirements (FRs) of IEC~62443-4-2 for Security Levels~3 and~4 (SL-3/SL-4).
+
+\begin{table}[htbp]
+\centering
+\caption{Alignment of DTC-CBFNet Counterfactual Recourse controls with IEC~62443-4-2 Foundational Requirements (SL-3/SL-4).}
+\label{tab:ch8_iec62443}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{IEC~62443 FR} & \textbf{Regulatory Requirement} & \textbf{Proposition~21 / Sentinel Enforcement Mechanism} \\
+\midrule
+FR~3 (System Integrity) & Code, model, \& firmware integrity & TPM~2.0 PCRs 0, 2, 10 + Ed25519-signed \texttt{.spkg} vaccines \\
+FR~5 (Restricted Data Flow) & Network segmentation & 3-way \texttt{ModelRouter} steering unknown flows to isolated \texttt{mock\_plc} \\
+FR~6 (Timely Event Response) & Continuous auditability \& logging & Immutable \texttt{.slab} v2 (\texttt{0x534C4142}) nanosecond forensic sealing \\
+FR~7 (Resource Availability) & Protection against DoS / false trips & $<0.84\,\mu\text{s}$ \texttt{xdp\_drop.o} + Split-Conformal $\le \alpha$ false-redirection bound \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Edge Hardware Sizing and Deterministic Resource Envelope}
+\Cref{tab:ch8_hw} summarizes the exact parameter counts, ONNX binary footprints, single-threaded streaming latencies, and throughput measurements across all Proposition~21 artifacts. Every model fits effortlessly inside L1/L2 CPU caches ($21.77\text{--}124\,\text{KB}$) and completes inference in $<0.33\%$ of a standard $10\,\text{ms}$ PLC scan cycle on commodity fanless DIN-rail industrial gateways.
+
+\begin{table}[htbp]
+\centering
+\caption{Edge deployment footprint, ONNX binary sizing, and single-threaded CPU streaming envelope.}
+\label{tab:ch8_hw}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Artifact / Module} & \textbf{Parameters} & \textbf{Artifact Size} & \textbf{Mean Latency} & \textbf{p99 Latency} & \textbf{Throughput} \\
+\midrule
+\texttt{scada\_entropy\_net.onnx} (Stage~2) & $4{,}220$ & $21.77\,\text{KB}$ & $5.48\,\mu\text{s}$ batch & --- & $>180{,}000\,\text{fps}$ \\
+\texttt{prop05\_stage5\_calibrated\_ood.onnx} & $15{,}348$ & $65.00\,\text{KB}$ & $8.786\,\mu\text{s}$ & $28.608\,\mu\text{s}$ & $113{,}811.9\,\text{fps}$ \\
+\texttt{prop05\_stage7\_skab\_temporal\_ood.onnx} & $27{,}795$ & $124.0\,\text{KB}$ & $31.795\,\mu\text{s}$ & $96.645\,\mu\text{s}$ & $31{,}451.4\,\text{wps}$ \\
+\texttt{prop05\_stage7\_wire\_triton\_ood.onnx} & $26{,}410$ & $118.0\,\text{KB}$ & $31.498\,\mu\text{s}$ & $73.733\,\mu\text{s}$ & $31{,}748.4\,\text{wps}$ \\
+\texttt{ics-guard} CBF + \texttt{xdp\_drop.o} & $0\,\text{B}$ Heap & Native C++20/eBPF & $12.05\,\text{ns}$ / $<0.84\,\mu\text{s}$ & Deterministic & $10.25\text{--}41.84\text{M EPS}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Zero-Egress Operational Economics}
+Conventional cloud-assisted OT SIEMs ingesting $10{,}000\,\text{packets/s}$ across a 20-substation utility generate terabytes of monthly WAN egress and incur $50\text{--}500\,\text{ms}$ detection delays. \Cref{tab:ch8_economics} contrasts a traditional cloud SOC telemetry architecture against air-gapped on-premises DTC-CBFNet Counterfactual Recourse across WAN utilization, zero-day containment latency, and recurring egress cost.
+
+\begin{table}[htbp]
+\centering
+\caption{Operational economics across a 20-substation regional grid: Cloud OT SIEM vs.\ Air-Gapped DTC-CBFNet Counterfactual Recourse.}
+\label{tab:ch8_economics}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Operational Metric} & \textbf{Cloud OT SIEM / SOC} & \textbf{Air-Gapped DTC-CBFNet Counterfactual Recourse} \\
+\midrule
+Monthly WAN Telemetry Egress & $>45\,\text{TB/month}$ & $\mathbf{0\,\text{B}}$ ($\mathbf{\$0.00}$ cloud egress) \\
+Zero-Day Detection-to-Isolation Latency & Hours to Weeks (Manual SOC) & $\mathbf{8.79\text{--}31.80\,\mu\text{s}}$ (Autonomous \texttt{mock\_plc}) \\
+Known-Attack Kernel Drop Latency & $50\text{--}500\,\text{ms}$ WAN + Firewall & $\mathbf{<0.84\,\mu\text{s}}$ (\texttt{xdp\_drop.o}) \\
+Benign Production Disruption Bound & Unbounded Heuristic Alerts & \textbf{Provably Bounded $\le \alpha$ ($0.23\%\text{--}0.38\%$)} \\
+Physical Safety Guarantee During Exploit & None (Software IDS Only) & \textbf{$12.05\,\text{ns}$ \texttt{ics-guard} CBF ($0$ Breaches)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Unified Cross-Proposition Defense-in-Depth Pipeline}
+Within the broader Aryorithm / Blackbox Sentinel architecture, Proposition~21 acts as the epistemic perimeter gate complementing Proposition~17 (Conformalized Deep Survival Time-to-Barrier-Breach CBF mitigation). As depicted in \Cref{fig:ch8_unified_defense}, incoming network traffic first traverses \texttt{xdp\_drop.o} ($<0.84\,\mu\text{s}$) and Proposition~21's DTC-CBFNet Counterfactual Recourse router ($8.79\text{--}31.80\,\mu\text{s}$), isolating unseen zero-day payloads into \texttt{mock\_plc}; concurrently, physical plant dynamics passing through the control loop are guarded against stealthy nonlinear drift by Proposition~17's $14.09\,\mu\text{s}$ TTB survival forecaster and smooth 3-stage CBF clamping ($-84.8\%$ mechanical jerk). Together, they form a unified cyber-epistemic and physical-dynamic defense-in-depth shield.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.9cm,
+    box/.style={draw, rounded corners=4pt, minimum width=3.5cm, minimum height=1.2cm, align=center, font=\footnotesize}
+]
+\node[box, fill=gray!12] (p0) {\textbf{Layer 1: Kernel Fast Path}\\ \texttt{xdp\_drop.o} (\texttt{.spkg})\\Drops Known Exploits in $<0.84\,\mu\text{s}$};
+\node[box, fill=teal!12, right=of p0] (p5) {\textbf{Layer 2: Prop~05 Epistemic Gate}\\DTC-CBFNet Counterfactual Recourse ($8.8\text{--}31.8\,\mu\text{s}$)\\Zero-Days $\to$ \texttt{mock\_plc} ($100\%$ Triton)};
+\node[box, fill=blue!10, right=of p5] (p17) {\textbf{Layer 3: Prop~17 Survival CBF}\\Conformal TTB Forecaster ($14.1\,\mu\text{s}$)\\3-Stage Mitigation ($-84.8\%$ Jerk)};
+\node[box, fill=purple!12, below=0.8cm of p5] (hw) {\textbf{Layer 4: Deterministic Silicon \& Hardware Safety Backstop}\\ \texttt{ics-guard} CBF ($12.05\,\text{ns}$) + TPM~2.0 PCRs 0, 2, 10 ($0$ Physical Breaches)};
+
+\draw[-{Stealth}, thick] (p0) -- (p5);
+\draw[-{Stealth}, thick] (p5) -- (p17);
+\draw[-{Stealth}, dashed, thick] (p0.south) |- (hw.west);
+\draw[-{Stealth}, thick] (p5.south) -- (hw.north);
+\draw[-{Stealth}, dashed, thick] (p17.south) |- (hw.east);
+\end{tikzpicture}%
+}
+\caption{Unified cross-proposition defense-in-depth pipeline integrating Proposition~21 epistemic zero-day isolation with Proposition~17 conformal survival CBF mitigation.}
+\label{fig:ch8_unified_defense}
+\end{figure}

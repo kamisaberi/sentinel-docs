@@ -1,0 +1,103 @@
+\chapter{Implementation: Scenario 75 Digital Twin and Real-World Ingestion}
+\label{ch:impl}
+
+\section{Live Multi-Container Digital Twin (\texttt{Scenario 75})}
+To validate DTC-CBFNet Counterfactual Recourse within an authentic containerized network mesh without perturbing the core 15 repositories, \texttt{stage0\_provision\_scenario58.py} clones the baseline substation topology into \texttt{58\_dl\_shannon\_ood\_honeynet} inside \texttt{/home/kami/.sentinel/scenarios/catalog/}. It binds an isolated Docker bridge subnet \texttt{10.240.175.0/24} (gateway \texttt{10.240.158.1}) loaded with \texttt{ics-guard} ($12.05\,\text{ns}$ deterministic CBF gate) and \texttt{sentinel-nexus} (\texttt{:9443}).
+
+During Stage~1 (\texttt{stage1\_boot\_and\_harvest\_openset\_scada.py}), the harness boots the multi-container mesh via \texttt{/usr/local/bin/aryo scenario up 58\_dl\_shannon\_ood\_honeynet}, verifies \texttt{aryo-ics verify-cbf} (\texttt{rc=0}), and executes live Modbus/TCP holding-register queries on port \texttt{15502} alongside HTTP sensor polls on \texttt{127.0.0.1:9443/api/v1/sensors/live} (\Cref{fig:ch5_twin_sequence}). The harvested physical baseline anchors the open-set generator at:
+\begin{equation}
+    T_{\text{oil}} = 64.20\,^\circ\text{C}, \qquad f_{\text{grid}} = 50.00\,\text{Hz}, \qquad V_{\text{bus}} = 220.4\,\text{kV}.
+\end{equation}
+\Cref{tab:ch5_modbus_schema} details the live protocol endpoints and register polling contracts executed during Stage~1 harvesting.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.9cm,
+    stepbox/.style={draw, rounded corners=4pt, minimum width=3.1cm, minimum height=1.1cm, align=center, font=\footnotesize}
+]
+\node[stepbox, fill=gray!12] (s0) {\textbf{Stage 0 Provisioner}\\Clone to \texttt{58\_dl\_shannon\_ood}\\Bind \texttt{10.240.175.0/24}};
+\node[stepbox, fill=blue!10, right=of s0] (up) {\textbf{\texttt{aryo scenario up}}\\Boot Container Mesh\\Verify \texttt{ics-guard} ($12.05\,\text{ns}$)};
+\node[stepbox, fill=teal!12, right=of up] (poll) {\textbf{Live Anchor Polling}\\Modbus \texttt{:15502} ($220.4\,\text{kV}$)\\Nexus \texttt{:9443} ($64.2\,^\circ\text{C}$)};
+\node[stepbox, fill=orange!12, below=0.8cm of poll] (gen) {\textbf{Open-Set Synthesizer}\\8k ID Train ($0..3$) + 4k Eval\\$786$ Triton/Stuxnet OOD};
+\node[stepbox, fill=purple!10, left=of gen] (ser) {\textbf{Artifact Serialization}\\ \texttt{.npz}, \texttt{.csv} ($820\,\text{KB}$)\\ \texttt{.pcap}, \texttt{.slab} ($320\,\text{KB}$)};
+\node[stepbox, fill=red!10, left=of ser] (down) {\textbf{\texttt{aryo scenario down}}\\Clean Bridge Teardown\\Zero Orphan Containers};
+
+\draw[-{Stealth}, thick] (s0) -- (up);
+\draw[-{Stealth}, thick] (up) -- (poll);
+\draw[-{Stealth}, thick] (poll) -- (gen);
+\draw[-{Stealth}, thick] (gen) -- (ser);
+\draw[-{Stealth}, thick] (ser) -- (down);
+\end{tikzpicture}%
+}
+\caption{Automated lifecycle of Scenario~58 (\texttt{58\_dl\_shannon\_ood\_honeynet}) during Stage~0 provisioning and Stage~1 open-set telemetry harvesting.}
+\label{fig:ch5_twin_sequence}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Live substation polling endpoints and serialized open-set corpus metrics harvested in Stage~1.}
+\label{tab:ch5_modbus_schema}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Interface / Endpoint} & \textbf{Query Format} & \textbf{Measured Anchor / Output} & \textbf{Role in Pipeline} \\
+\midrule
+\texttt{127.0.0.1:15502} (Modbus/TCP) & FC \texttt{0x03} Read Holding Regs & $V_{\text{bus}}=220.4\,\text{kV}$, $f=50.00\,\text{Hz}$ & Live PLC voltage/frequency anchor \\
+\texttt{127.0.0.1:9443/api/v1/sensors/live} & HTTP REST JSON ($8\times$ Polls) & $T_{\text{oil}}=64.20\,^\circ\text{C}$ & Live transformer thermal anchor \\
+\texttt{aryo-ics verify-cbf} & Native C++20 Cartridge CLI & \texttt{rc = 0} ($12.05\,\text{ns}$ gate) & Pre-harvest physical invariant check \\
+\texttt{openset\_scada\_corpus.slab} & \texttt{SLAB} v2 Binary Vault & $320{,}032\,\text{B}$ ($4{,}000$ records) & Immutable forensic replay archive \\
+\texttt{openset\_scada\_corpus.pcap} & Classic \texttt{libpcap} Wire Capture & $61{,}024\,\text{B}$ & Packet-level wire-audit artifact \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Subsequently, Stage~1 synthesizes $8{,}000$ In-Distribution training frames spanning classes $\{0:\text{Benign}, 1:\text{IEC-104 Spurious Trip}, 2:\text{Modbus Correlation Spoof}, 3:\text{Replay}\}$ and $4{,}000$ Open-Set evaluation frames ($3{,}214$ ID frames plus $786$ unseen zero-day frames split between Class~$4$ \texttt{TRITON/TriStation} firmware subversion and Class~$5$ \texttt{Stuxnet/S7comm} harmonic subspace attacks). The test stream is serialized into \texttt{openset\_test\_live.npz}, \texttt{openset\_scada\_corpus.csv} ($819{,}607\,\text{B}$), \texttt{openset\_scada\_corpus.pcap} ($61{,}024\,\text{B}$), and an immutable \texttt{.slab} v2 binary vault ($320{,}032\,\text{B}$) before executing a clean container teardown (\texttt{aryo scenario down}).
+
+\section{Physics-Consistent \texttt{mock\_plc} HoneyNet Emulation}
+Inside \texttt{ics-guard}, the \texttt{mock\_plc} HoneyNet endpoint maintains a stateful electrical-thermal plant emulator rather than a static socket banner. When \texttt{ModelRouter} steers an unseen \texttt{TRITON} or \texttt{Modbus/TCP} write session into \texttt{mock\_plc}, holding registers respond dynamically to attacker coil writes according to a damped discrete-time substation state model:
+\begin{align}
+    V_{\text{bus}}^{(k+1)} &= V_{\text{bus}}^{(k)} + \Delta t \big(0.15(V_{\text{cmd}}^{(k)} - V_{\text{bus}}^{(k)}) - 0.02 I_{\text{diff}}^{(k)}\big), \\
+    T_{\text{oil}}^{(k+1)} &= T_{\text{oil}}^{(k)} + \Delta t \big(1.8\times 10^{-4} (I_{\text{diff}}^{(k)})^2 - 0.04(T_{\text{oil}}^{(k)} - 64.2)\big).
+\end{align}
+Because register responses obey physical continuity, adversarial reconnaissance scripts observe realistic feedback, extending attacker dwell time inside the sandbox while \texttt{sentinel-fs} seals complete exploit payloads into \texttt{.slab} for \texttt{xinfer-forge} \texttt{.spkg} distillation.
+
+\section{Nine-Stage Automated Software Pipeline (\texttt{run\_enhanced\_prop05.sh})}
+All experiments execute deterministically under \texttt{/opt/sentinel-stack/venv/bin/python3} via \texttt{run\_enhanced\_prop05.sh}. \Cref{tab:ch5_stages} summarizes the inputs, core computations, and serialized outputs across all nine pipeline stages.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete stage-by-stage software engineering architecture of \texttt{prop05\_shannon\_ood\_honeynet\_scada}.}
+\label{tab:ch5_stages}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Stage} & \textbf{Script Name} & \textbf{Primary Inputs} & \textbf{Verified Outputs} \\
+\midrule
+0 & \texttt{stage0\_provision\_scenario58.py} & \texttt{01\_substation\_busbar\_trip} & Scenario~58 catalog \& \texttt{10.240.175.0/24} \\
+1 & \texttt{stage1\_boot\_and\_harvest\_openset\_scada.py} & Live Modbus \texttt{:15502} \& \texttt{:9443} & \texttt{id\_train\_live.npz}, \texttt{openset\_test\_live.npz}, \texttt{.slab} \\
+2 & \texttt{stage2\_train\_dual\_entropy\_net.py} & \texttt{id\_train\_live.npz} ($8{,}000$) & \texttt{entropy\_net\_live.pt}, \texttt{scada\_entropy\_net.onnx} \\
+3 & \texttt{stage3\_evaluate\_ood\_and\_honeynet\_triage.py} & \texttt{openset\_test\_live.npz} ($4{,}000$) & \texttt{prop05\_live\_ood\_results.json} ($100\%$ recall) \\
+4 & \texttt{stage4\_compile\_latex\_and\_figures.py} & Stage~3 JSON & Baseline \texttt{.tex} table, TikZ, \& Markdown report \\
+5 & \texttt{stage5\_sota\_ood\_models\_and\_conformal.py} & 80/20 Train/Cal + Test & \texttt{prop05\_stage5\_calibrated\_ood.onnx}, unscaled ECE \& CQR \\
+6 & \texttt{stage6\_hard\_near\_ood\_and\_honeynet\_ablation.py} & Stage~5 checkpoint + 5 stress suites & \texttt{prop05\_stage6\_near\_ood\_ablation.json} (Wilcoxon) \\
+7 & \texttt{stage7\_real\_ics\_datasets\_and\_wire\_ood.py} & SKAB CSVs + \texttt{triton/modbus/dnp3} PCAPs & \texttt{prop05\_stage7\_real\_ics\_wire\_ood.json} + 2 ONNX \\
+8 & \texttt{stage8\_compile\_thesis\_tables\_and\_figures.py} & Stages 5--7 JSONs & \texttt{prop05\_thesis\_sota\_tables.tex}, TikZ \& Report \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Dual-Format Pure-Python Wire Dissector (\texttt{pcapng} and \texttt{libpcap})}
+During Stage~7 engineering, inspecting \texttt{triton\_malware\_exec.pcap} ($174{,}052\,\text{B}$) revealed a critical container-format pitfall: unlike classic \texttt{libpcap} captures (\texttt{0xA1B2C3D4}), authentic \texttt{tricotools} captures use the \textbf{\texttt{pcapng}} Next-Generation format starting with Section Header Block magic \texttt{0x0A0D0D0A}. A naive \texttt{libpcap}-only parser aborts after reading one malformed record, silently discarding $895$ packets.
+
+To guarantee complete fidelity across heterogeneous OT captures, \texttt{\_parse\_pure\_payload\_pcap} implements a zero-dependency dual-format dissector supporting both \texttt{pcapng} (parsing Interface Description Blocks \texttt{0x00000001}, Enhanced Packet Blocks \texttt{0x00000006}, and Simple Packet Blocks \texttt{0x00000003}) and classic big/little-endian \texttt{libpcap} across Ethernet (\texttt{link\_type=1}), Linux Cooked SLL (\texttt{113}), and Raw IP (\texttt{101}). Crucially, the extractor intentionally discards TCP/UDP port numbers, outputting eight purely behavioral L4/L7 features per packet:
+\begin{equation}
+    \mathbf{f}_{\text{pkt}} = \big[\ell_{\text{cap}},\ \ln(1 + \Delta t_{\text{ms}}),\ \tfrac{\text{proto}}{17},\ \tfrac{\text{flags}}{64},\ \ell_{\text{L7}},\ H_{\text{byte}}(\text{L7}),\ \bar{b}_{\text{L7}},\ \sigma_{b,\text{L7}}\big]^\top \in \mathbb{R}^8,
+\end{equation}
+where $H_{\text{byte}}(\text{L7}) = -\sum_{v=0}^{255} q_v \log_2 q_v$ measures the Shannon entropy of raw application-layer payload bytes. This guarantees that zero-day \texttt{TRITON} detection relies on genuine payload structure and timing cadence rather than trivial port-number memorization.
+
+\section{Single-Threaded ONNX Runtime Streaming Profiling}
+Because batched GPU throughput masks per-packet control-loop latency, all ONNX models are benchmarked strictly under single-threaded CPU execution (\texttt{intra\_op\_num\_threads=1}, \texttt{inter\_op\_num\_threads=1}, \texttt{CPUExecutionProvider}) with \texttt{batch=1} sequential calls after $50$ warm-up iterations, recording exact nanosecond-resolution distributions ($\text{mean}$, $p_{50}$, $p_{95}$, $p_{99}$, and windows/sec).

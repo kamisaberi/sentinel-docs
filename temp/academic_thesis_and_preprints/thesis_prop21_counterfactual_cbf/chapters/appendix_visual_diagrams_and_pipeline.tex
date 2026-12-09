@@ -1,0 +1,72 @@
+\chapter{Mathematical Proofs, Controllability Margin Derivations, and Extended Figures}
+\label{app:extended_proofs}
+
+\section{Detailed Proof of Theorem~\ref{thm:thesis_iss}: Forward Invariance Under Actuator Degradation}
+We provide here the complete expanded proof of Theorem~\ref{thm:thesis_iss} concerning the forward invariance of the safe set $\mathcal{C}$ under multiplicative actuator authority degradation $\gamma \in [\gamma_{\min}, 1]$.
+
+Recall the discrete-time state transition equation for the barrier monitor subset $\mathcal{I}$:
+\begin{equation}
+\mathbf{x}_{t+1, \mathcal{I}} = \mathbf{x}_{t, \mathcal{I}} + \gamma B_{\mathcal{I}} \Delta \mathbf{u}_t + \mathbf{w}_t,
+\end{equation}
+where $B_{\mathcal{I}} \in \mathbb{R}^{M \times M}$ has full rank with singular value decomposition $B_{\mathcal{I}} = U \Sigma V^T$, where $\sigma_{\min}(B_{\mathcal{I}}) > 0$. The safe set is defined by the superlevel set of the vector Nagumo barrier function:
+\begin{equation}
+\mathbf{h}(\mathbf{x}) = \mathbf{h}_{\lim} - \mathbf{x}_{\mathcal{I}} \ge \mathbf{0}, \quad \text{with } h_{\lim, m} = 3.0.
+\end{equation}
+
+Let $\Delta \mathbf{u}^{(0)} \in \mathcal{U} = [-u_{\max}, u_{\max}]^M$ be an unprojected counterfactual recourse candidate produced by the feedforward neural decoder. We evaluate the candidate against the worst-case degraded authority bound $\gamma_{\min}$:
+\begin{equation}
+\mathbf{x}_{\mathrm{worst}} = \mathbf{x}_{t, \mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta \mathbf{u}^{(0)}.
+\end{equation}
+The vector of barrier violations relative to the tightened conformal boundary $\mathbf{h}_{\lim} - q\mathbf{1}$ is:
+\begin{equation}
+\mathbf{v} = \left[\, \mathbf{x}_{\mathrm{worst}} - (\mathbf{h}_{\lim} - q\mathbf{1}) \,\right]_+ = \max\left(\mathbf{0}, \, \mathbf{x}_{t, \mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta \mathbf{u}^{(0)} - (\mathbf{h}_{\lim} - q\mathbf{1})\right).
+\end{equation}
+
+When $\mathbf{v} = \mathbf{0}$, no violation exists under the worst-case degradation $\gamma_{\min}$. Because $\Delta \mathbf{u}^{(0)}$ is trained to mitigate active attacks ($B_{\mathcal{I}}\Delta \mathbf{u}^{(0)} \le \mathbf{0}$ on compromised channels), any true degradation factor $\gamma \in [\gamma_{\min}, 1]$ yields:
+\begin{equation}
+\mathbf{x}_{t, \mathcal{I}} + \gamma B_{\mathcal{I}} \Delta \mathbf{u}^{(0)} \le \mathbf{x}_{t, \mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta \mathbf{u}^{(0)} \le \mathbf{h}_{\lim} - q\mathbf{1}.
+\end{equation}
+Adding bounded disturbance $\|\mathbf{w}_t\|_\infty \le q$ yields $\mathbf{x}_{t+1, \mathcal{I}} \le \mathbf{h}_{\lim}$, or equivalently $\mathbf{h}(\mathbf{x}_{t+1}) \ge \mathbf{0}$.
+
+When $\mathbf{v} > \mathbf{0}$, the projection step computes:
+\begin{equation}
+\Delta \mathbf{u}^* = \Delta \mathbf{u}^{(0)} - \frac{1}{\gamma_{\min}} B_{\mathcal{I}}^\dagger \mathbf{v}.
+\end{equation}
+By the plant controllability hypothesis,
+\begin{equation}
+\|\gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger \mathbf{v}\|_\infty \le \frac{1}{\gamma_{\min} \sigma_{\min}(B_{\mathcal{I}})} \|\mathbf{v}\|_\infty \le u_{\max} - \|\Delta \mathbf{u}^{(0)}\|_\infty.
+\end{equation}
+Hence, $\Delta \mathbf{u}^* \in \mathcal{U}$ without requiring boundary saturation. Substituting $\Delta \mathbf{u}^*$ into the true post-intervention state gives:
+\begin{align}
+\mathbf{x}_{t, \mathcal{I}} + \gamma B_{\mathcal{I}} \Delta \mathbf{u}^* &= \mathbf{x}_{t, \mathcal{I}} + \gamma B_{\mathcal{I}} \left( \Delta \mathbf{u}^{(0)} - \frac{1}{\gamma_{\min}} B_{\mathcal{I}}^\dagger \mathbf{v} \right) \nonumber \\
+&= \mathbf{x}_{t, \mathcal{I}} + \gamma B_{\mathcal{I}} \Delta \mathbf{u}^{(0)} - \frac{\gamma}{\gamma_{\min}} B_{\mathcal{I}} B_{\mathcal{I}}^\dagger \mathbf{v} \nonumber \\
+&= \mathbf{x}_{t, \mathcal{I}} + \gamma B_{\mathcal{I}} \Delta \mathbf{u}^{(0)} - \frac{\gamma}{\gamma_{\min}} \mathbf{v}.
+\end{align}
+Because $\gamma \ge \gamma_{\min} > 0$, the ratio $\frac{\gamma}{\gamma_{\min}} \ge 1$. For every component $m$ where $v_m > 0$:
+\begin{equation}
+x_{t,\mathcal{I},m} + \gamma (B_{\mathcal{I}} \Delta \mathbf{u}^*)_m \le x_{t,\mathcal{I},m} + \gamma_{\min} (B_{\mathcal{I}} \Delta \mathbf{u}^{(0)})_m - v_m = h_{\lim,m} - q.
+\end{equation}
+Adding the disturbance perturbation $w_{t,m} \le q$ yields $x_{t+1,\mathcal{I},m} \le h_{\lim,m}$, which proves that $\mathbf{h}(\mathbf{x}_{t+1}) \ge \mathbf{0}$. This establishes Theorem~\ref{thm:thesis_iss}. \qed
+
+\section{Derivation of the Analytical Minimum-Norm KKT Projector}
+We consider the constrained optimization problem of finding the minimal $L_2$-norm recourse correction $\boldsymbol{\delta}^* = \Delta \mathbf{u}^* - \Delta \mathbf{u}^{(0)}$ that eliminates the constraint violation $\mathbf{v}$:
+\begin{equation}
+\min_{\boldsymbol{\delta} \in \mathbb{R}^M} \frac{1}{2} \|\boldsymbol{\delta}\|_2^2 \quad \text{subject to} \quad \gamma_{\min} B_{\mathcal{I}} \boldsymbol{\delta} + \mathbf{v} = \mathbf{0}.
+\end{equation}
+The Lagrangian is formulated as:
+\begin{equation}
+\mathcal{L}(\boldsymbol{\delta}, \boldsymbol{\lambda}) = \frac{1}{2} \boldsymbol{\delta}^T \boldsymbol{\delta} + \boldsymbol{\lambda}^T \left( \gamma_{\min} B_{\mathcal{I}} \boldsymbol{\delta} + \mathbf{v} \right).
+\end{equation}
+The Karush-Kuhn-Tucker (KKT) first-order optimality condition requires:
+\begin{equation}
+\nabla_{\boldsymbol{\delta}} \mathcal{L} = \boldsymbol{\delta} + \gamma_{\min} B_{\mathcal{I}}^T \boldsymbol{\lambda} = \mathbf{0} \implies \boldsymbol{\delta}^* = -\gamma_{\min} B_{\mathcal{I}}^T \boldsymbol{\lambda}.
+\end{equation}
+Substituting $\boldsymbol{\delta}^*$ into the constraint equation yields:
+\begin{equation}
+-\gamma_{\min}^2 B_{\mathcal{I}} B_{\mathcal{I}}^T \boldsymbol{\lambda} + \mathbf{v} = \mathbf{0} \implies \boldsymbol{\lambda}^* = \frac{1}{\gamma_{\min}^2} \left( B_{\mathcal{I}} B_{\mathcal{I}}^T \right)^{-1} \mathbf{v}.
+\end{equation}
+Re-substituting $\boldsymbol{\lambda}^*$ into the expression for $\boldsymbol{\delta}^*$ gives:
+\begin{equation}
+\boldsymbol{\delta}^* = -\frac{1}{\gamma_{\min}} B_{\mathcal{I}}^T \left( B_{\mathcal{I}} B_{\mathcal{I}}^T \right)^{-1} \mathbf{v} = -\frac{1}{\gamma_{\min}} B_{\mathcal{I}}^\dagger \mathbf{v}.
+\end{equation}
+Thus, the two-step unrolled projection layer embedded in \texttt{DTC-CBFNet} computes the exact analytical KKT-optimal minimal recourse intervention in closed form, requiring zero test-time iterations.

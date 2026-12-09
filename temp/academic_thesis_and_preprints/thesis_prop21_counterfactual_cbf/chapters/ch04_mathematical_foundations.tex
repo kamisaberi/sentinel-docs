@@ -1,0 +1,36 @@
+\chapter{Mathematical Foundations of ISS-Conformal Recourse}
+\label{ch:math_foundations}
+\section{Coupled Nonlinear Plant Model}
+Consider a multi-basin industrial facility monitored by $D=64$ sensors $x_t \in \mathbb{R}^D$ over a sliding historical horizon of $L=16$ steps, controlled by $M=8$ rate-limited actuators $\Delta u_t \in \mathcal{U} = [-u_{\max}, u_{\max}]^M$ ($u_{\max}=4.0$). Let $\mathcal{I} \subset \{1, \dots, D\}$ ($|\mathcal{I}| = M$) index the critical barrier variables. Under multiplicative actuator authority degradation $\gamma \in [\gamma_{\min}, 1]$ ($\gamma_{\min} = 0.70$) and bounded disturbances $w_t \in \mathbb{R}^M$, the post-intervention state evolves as:
+\begin{equation}
+x_{t+1,\mathcal{I}} = x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u_t + w_t.
+\end{equation}
+The safe operating manifold is defined by the vector Nagumo Control Barrier Function:
+\begin{equation}
+h(x) = \mathbf{h}_{\lim} - x_{\mathcal{I}} \ge \mathbf{0}, \quad h_{\lim,m} = 3.0.
+\end{equation}
+
+\section{Formal Proofs of Forward Invariance and Conformal Coverage}
+\begin{theorem}[Input-to-State Stable (ISS) Forward Invariance]
+\label{thm:thesis_iss}
+Assume $B_{\mathcal{I}}$ has full row rank with pseudoinverse $B_{\mathcal{I}}^\dagger$, and suppose the controllability condition $\max_m (x_{t,\mathcal{I},m} - h_{\lim,m} + q) \le \gamma_{\min} \sigma_{\min}(B_{\mathcal{I}}) u_{\max}$ holds. The differentiable two-step ISS-projected recourse operator
+\begin{equation}
+\begin{aligned}
+v(\Delta u) &= \left[\, x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta u - (\mathbf{h}_{\lim} - q\mathbf{1}) \,\right]_+, \\
+\Pi_{\mathrm{ISS}}(\Delta u) &= \operatorname{clip}_{\mathcal{U}}\!\left(\Delta u - \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger v(\Delta u)\right)
+\end{aligned}
+\end{equation}
+guarantees $h(x_{t+1}) \ge \mathbf{0}$ for all $\gamma \in [\gamma_{\min}, 1]$ whenever $\|w_t\|_\infty \le q$.
+\end{theorem}
+\begin{proof}
+If $v(\Delta u^{(0)}) = \mathbf{0}$, then $x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{h}_{\lim} - q\mathbf{1}$. Because recourse interventions counteract positive barrier violations ($B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{0}$ on active channels) and $\gamma \ge \gamma_{\min}$, we have $x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{h}_{\lim} - q\mathbf{1}$. When $v(\Delta u^{(0)}) > \mathbf{0}$, controllability ensures $\Delta u^* = \Delta u^{(0)} - \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger v(\Delta u^{(0)}) \in \mathcal{U}$ without boundary clipping. Multiplying by $\gamma B_{\mathcal{I}}$ yields:
+\begin{equation}
+x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^* = x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^{(0)} - \frac{\gamma}{\gamma_{\min}} v(\Delta u^{(0)}) \le x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta u^{(0)} - v(\Delta u^{(0)}) \le \mathbf{h}_{\lim} - q\mathbf{1},
+\end{equation}
+since $\gamma / \gamma_{\min} \ge 1$ and $v(\Delta u^{(0)}) \ge \mathbf{0}$. Adding bounded disturbance $\|w_t\|_\infty \le q$ yields $x_{t+1,\mathcal{I}} \le \mathbf{h}_{\lim}$, completing the proof that $h(x_{t+1}) \ge \mathbf{0}$.
+\end{proof}
+
+\begin{theorem}[Finite-Sample Split-Conformal Safety Coverage]
+\label{thm:thesis_conformal}
+Let $\mathcal{D}_{\mathrm{cal}}$ ($n_{\mathrm{cal}} = 1080$) be an exchangeable held-out calibration set disjoint from training data, with nonconformity scores $s_i = \max_m (x_{i,\mathcal{I},m} + \gamma_{\min}(B_{\mathcal{I}}\Delta u_i)_m - h_{\lim,m})$. Setting $q_{1-\alpha}$ to the empirical quantile $\lceil(n_{\mathrm{cal}}+1)(1-\alpha)\rceil / n_{\mathrm{cal}}$ guarantees $\mathbb{P}\left[h(x_{n+1}') \ge \mathbf{0}\right] \ge 1 - \alpha$ for any new exchangeable test trajectory $x_{n+1}$~\cite{vovk2005conformal}.
+\end{theorem}

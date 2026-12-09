@@ -1,22 +1,239 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.2cm]{geometry}
-\usepackage{parskip,booktabs,hyperref,xcolor}
-\hypersetup{colorlinks=true,urlcolor=blue!70!black}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm, headheight=14pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textsc{Mehr Astan Institute of Higher Education — Form No. 2 (M.Sc. Thesis Proposal)}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
 \begin{document}
+
 \begin{center}
-{\Large\bfseries M.Sc.\ THESIS PROPOSAL — FORM NO.\ 2 (ENGLISH)}\\[6pt]
-{\large Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}\\[4pt]
-{\normalsize Candidate: Kamran Saberifard \quad|\quad Advisor: Dr.\ Maarten van den Berg \quad|\quad December 2026}
+    {\small\textsc{In the Name of God}}\\[0.2cm]
+    {\Large\bfseries Mehr Astan Non-Profit and Non-Governmental Institute of Higher Education}\\[0.2cm]
+    {\large\bfseries Form No. 2: Application for Approval of Master's Thesis Topic}\\[0.3cm]
+    \begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+        \textbf{Semester:} First / Second (2026--2027) & \textbf{Academic Year:} 2026--2027 (1405--1406) \\
+    \end{tabular}
+    \vspace{0.2cm}
+    \hrule height 1.0pt
 \end{center}
-\hrule\vspace{8pt}
-\section{Problem Statement \& Scientific Gap}
-Conventional XAI methods in Industrial Control Systems (ICS) detect anomalies without providing physically safe actuator recovery, forcing binary emergency shutdowns (0\% attack continuity). Meanwhile, iterative counterfactual optimizers (Wachter, DiCE, REVISE, C-CHVAE) incur 11--33~ms per frame, violating 10~ms PLC scan cycles and failing under 30\% actuator degradation.
-\section{Proposed Methodology (Proposition \#21 — Scenario 75)}
-We propose \texttt{DTC-CBFNet} (267,577 parameters, 375.09~KB ONNX): a multi-scale dilated 1D TCN and 2-layer Transformer embedding a differentiable 2-step ISS-Robust Nagumo CBF projection layer ($\gamma_{\min}=0.70$) calibrated via Split-Conformal prediction ($q(0.02)=0.250$) and enforced by our 12.05~ns \texttt{ics-guard} hardware interlock inside Blackbox Sentinel (DOI \texttt{10.5281/zenodo.23598779}, SSRN \texttt{10.2139/ssrn.7753821}).
-\section{Verified Empirical Milestones}
+
+\section*{1. Student, Supervisor(s), and Advisor Specifications}
+
+\renewcommand{\arraystretch}{1.35}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{5.5cm}|p{5.0cm}|p{5.5cm}|}
+\hline
+\textbf{Student Name:} Kamran Saberifard & \textbf{Student ID:} \dotfill & \textbf{Field \& Track:} Computer Eng.\ / Cybersecurity \\ \hline
+\textbf{Program Type:} Non-Profit (\textit{Gheyr-e-Entefa'i}) & \multicolumn{2}{l|}{\textbf{Department:} Computer Engineering and Information Technology} \\ \hline
+\textbf{Primary Supervisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\textbf{Co-Supervisor / Advisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\end{tabular}
+}
+
+\section*{2. Thesis Title and Detailed Specifications}
+
+\subsection*{A. Thesis Title (Persian Equivalent / Transliteration)}
+\textit{Kammi-sazi-ye Adam-e Ghat'iyyat-e Nazariyeh-ye Ettela'at dar Tashkhis-e Nofooz-e Sayberi-Fiziki-ye Amigh: Masyr-yabi-ye Antropi-ye Shannon Zir-e Mikro-saniyeh Miyan-e Darvazeh-haye Vakonoshi va Dam-shabakeh-haye Khodkar-e HoneyNet}
+
+\subsection*{B. Keywords (Persian Equivalent)}
+\textit{Tashkhis-e Kharej az Tozi' (OOD Detection); Antropi-ye Shannon-e Be-henjarkardeh; Kammi-sazi-ye Adam-e Ghat'iyyat; Rahgiri-ye Hamleh-ye Sefr-Rooz (Zero-Day Triage); Dam-shabakeh-ye San'ati (HoneyNet / \texttt{mock\_plc}); Pishbini-ye Ham-shekl (Split-Conformal); Amniyat-e SCADA va Triconex Triton.}
+
+\subsection*{C. Thesis Title in English}
+\textbf{Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}
+
+\subsection*{D. Keywords in English}
+Counterfactual Recourse; Control Barrier Functions; Input-to-State Stability; Split-Conformal Prediction; Cyber-Physical Systems; Zero-Trip Recovery; ONNX Inference.
+
+\subsection*{E. Type of Research Work}
+$\square$ Theoretical \hspace{1.2cm} $\boxtimes$ Experimental / Practical (Applied) \hspace{1.2cm} $\boxtimes$ Semi-Experimental (Live Digital Twin)
+
+\subsection*{F. Problem Statement (\textit{Bayan-e Mas'aleh})}
+Deep neural intrusion detection systems deployed inside industrial control networks (Modbus/TCP, IEC~60870-5-104, DNP3, and safety-instrumented PLC buses) are conventionally trained under a closed-world assumption over $K$ known traffic and fault classes \cite{aldweesh2020kbs,alanazi2023scada}. When confronted with an unseen zero-day cyber-physical exploit—such as \texttt{TRITON/TriStation} safety-PLC subversion \cite{johnson2017triton} or \texttt{Stuxnet}-style harmonic subspace manipulation \cite{falliere2011w32stuxnet}—closed-world classifiers exhibit two severe operational failures:
+\begin{enumerate}
+    \item \textbf{Pathological Overconfidence on Out-of-Distribution (OOD) Exploits:} Standard softmax classifiers utilizing Maximum Softmax Probability ($\max_k p_k$) \cite{hendrycks2017msp} or logit energy \cite{liu2020energy} systematically assign artificially high confidence to unseen zero-day payloads and physical cross-faults. In our empirical open-set benchmarks, Max-Softmax reaches $79.18\%$ FPR95 on five-domain telemetry and collapses to $0.1011\text{--}0.5464$ AUROC on real SKAB hydraulic faults and wire-level Triton/DNP3 captures, causing zero-days to bypass mitigation without forensic capture.
+    \item \textbf{Prohibitive Latency of Sampling-Based Uncertainty & Static Honeypot Exposure:} Bayesian approximations such as Monte-Carlo Dropout \cite{gal2016dropout} require $10\text{--}50$ stochastic forward passes per packet, violating microsecond wire-rate SCADA budgets. Conversely, statically exposing industrial honeypots (\texttt{Conpot}, \texttt{HoneyPLC} \cite{lopezmorales2020honeyplc}) wastes reconnaissance telemetry or risks routing legitimate plant traffic into decoys without finite-sample false-redirection bounds \cite{angelopoulos2023conformal}.
+\end{enumerate}
+
+\subsection*{G. Necessity and Importance of the Research (\textit{Zaroorat va Ahamiyat-e Pazhoohesh})}
+Critical infrastructure operators require an open-set defense mechanism capable of distinguishing known benign traffic, known exploits, and novel zero-days in a single deterministic forward pass:
 \begin{itemize}
-    \item \textbf{Latency:} 172.61~$\mu$s single-threaded ONNX (66.0$\times$--191.4$\times$ faster than Wachter/DiCE).
-    \item \textbf{Stress Regimes:} 100.00\% physical CBF feasibility and 100.00\% uptime across all 5 stress regimes (including 30\% actuator degradation and 10~dB EMI) at 1.98$\times$ lower $L_1$ cost ($p=1.95\times 10^{-3}$).
-    \item \textbf{Real Corpora:} SKAB 100.00\% (19.02~$\mu$s), NASA 18650 93.44\% (vs.\ 32.46\% Wachter), UCI Robot 62.75\% (vs.\ 45.10\% Wachter).
+    \item \textbf{Real-Time Zero-Day Isolation & Forensic Harvesting:} Routing high-uncertainty frames to a physics-consistent decoy PLC (\texttt{mock\_plc}) captures live zero-day payloads (e.g., TriStation firmware implants) for automated \texttt{.spkg} signature synthesis while preserving plant continuity \cite{salazar2024icsnet}.
+    \item \textbf{Guaranteed Bounded False-Redirection Rate:} Wrapping the tri-modal epistemic uncertainty score in Split-Conformal Prediction \cite{angelopoulos2023conformal} provides a finite-sample upper bound $\alpha$ on benign production traffic diverted to decoys ($0.23\%\text{--}0.38\%$ empirical false redirection at $\alpha = 0.02$).
+    \item \textbf{Deterministic Physical Safety Backstop:} Anchoring the deep router inside the Blackbox Sentinel Ecosystem (\texttt{libxinfer.so}, eBPF/XDP \texttt{<0.84}\,\textmu\text{s} drops, and \texttt{ics-guard} $12.05\,\text{ns}$ CBF gates \cite{ames2017cbf,saberifard2026sentinel}) guarantees $0$ unauthorized physical coil or breaker actuations.
 \end{itemize}
+
+\subsection*{H. Research Objectives (\textit{Ahdaf-e Pazhoohesh})}
+\textbf{Main Objective:} To formulate, implement, and validate a single-pass, information-theoretic Epistemic Uncertainty Routing framework fusing calibrated Normalized Shannon Entropy, Autoencoder manifold surprise, and latent Mahalanobis distance with Split-Conformal HoneyNet redirection.
+
+\textbf{Specific Objectives:}
+\begin{enumerate}
+    \item Formalize the tri-modal single-pass OOD scoring function combining NLL-optimized temperature-scaled Normalized Shannon Entropy $H(\mathbf{p}_t; T^*) \in [0, 1]$, isometric autoencoder reconstruction surprise, and tied-covariance latent Mahalanobis distance \cite{lee2018mahalanobis}.
+    \item Implement the 3-way autonomous \texttt{ModelRouter} dispatching packets across \texttt{XDP\_PASS} (low entropy + benign), $<0.84\,\mu\text{s}$ \texttt{XDP\_DROP} (low entropy + known attack), and \texttt{mock\_plc} HoneyNet redirection (high epistemic uncertainty).
+    \item Apply distribution-free Split-Conformal calibration on a held-out calibration split ($\alpha \in \{0.01, 0.02, 0.05\}$) to rigorously bound benign false-redirection rates without heuristic ECE scaling.
+    \item Validate across five hard Near-OOD/EMI stress regimes (stealthy coil mimicry, low-amplitude drift, protocol replay with jitter, $20\,\text{dB}$ and $10\,\text{dB}$ SNR) inside live Docker twin \texttt{Scenario 58} (\texttt{58\_dl\_shannon\_ood\_honeynet}).
+    \item Benchmark temporal extensions (\texttt{1D-TCN}, \texttt{PatchTST} \cite{nie2023patchtst}, \texttt{Mamba-SSM} \cite{gu2023mamba}, and \texttt{Proposed\_Temporal\_Shannon\_AE\_Conformal}) on authentic \textbf{SKAB} physical cross-faults \cite{katser2020skab} and real \textbf{\texttt{triton\_malware\_exec.pcap}} ($896$ \texttt{pcapng} packets) + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures.
+\end{enumerate}
+
+\subsection*{I. Research Questions (\textit{Porsesh-haye Pazhoohesh})}
+\begin{itemize}
+    \item \textbf{RQ1:} Does a single-pass tri-modal score fusing calibrated Shannon entropy, autoencoder reconstruction residual, and latent Mahalanobis distance eliminate the OOD overconfidence of Max-Softmax, ODIN, Energy-OOD, and 10-pass MC-Dropout?
+    \item \textbf{RQ2:} Can NLL-minimized Temperature Scaling and Split-Conformal quantile calibration simultaneously deliver near-zero ECE and provably bounded benign false-redirection rates ($\le \alpha$)?
+    \item \textbf{RQ3:} How resilient is the proposed router against stealthy coil mimicry, low-amplitude drift, protocol replay with jitter, and severe $10\,\text{dB}$ industrial EMI?
+    \item \textbf{RQ4:} Does the temporal Shannon-AE-Conformal architecture generalize to real SKAB mechanical cross-faults and genuine wire-level \texttt{TRITON} \texttt{pcapng} packets without relying on port-number memorization?
+\end{itemize}
+
+\subsection*{J. Research Hypotheses (\textit{Farziyeh-haye Pazhoohesh})}
+\begin{itemize}
+    \item \textbf{H1:} The proposed Shannon-XDR router achieves $>0.99$ OOD AUROC and $<2\%$ FPR95 on multi-domain open-set telemetry, outperforming MSP ($79.18\%$ FPR95) and 10-pass MC-Dropout ($68.83\%$ FPR95) at $>3\times$ lower latency.
+    \item \textbf{H2:} Under hard Near-OOD and $10\,\text{dB}$ EMI stress regimes, tri-modal fusion sustains $>0.999$ AUROC ($p < 0.01$ paired Wilcoxon vs.\ MSP and Energy-OOD).
+    \item \textbf{H3:} Split-Conformal gating at $\alpha = 0.02$ achieves $\ge 96\%$ zero-day capture recall on genuine wire-level \texttt{TRITON} and unseen \texttt{SKAB} faults while keeping empirical benign redirection below $1\%$ on exchangeable real splits.
+    \item \textbf{H4:} Single-threaded \texttt{onnxruntime} execution runs in $<10\,\mu\text{s}$ per telemetry frame and $<35\,\mu\text{s}$ per 16-packet wire window ($>30{,}000\,\text{windows/s}$), ensuring wire-rate deployment.
+\end{itemize}
+
+\subsection*{K. Theoretical Framework and Literature Review (\textit{Adabiyat-e Nazari va Pishineh-ye Pazhoohesh})}
+This thesis synthesizes three complementary literatures:
+\begin{enumerate}
+    \item \textbf{Out-of-Distribution Detection & Neural Calibration:} Hendrycks \& Gimpel \cite{hendrycks2017msp} introduced Max-Softmax as an OOD baseline; Liang et al.\ \cite{liang2018odin} added input perturbation and temperature scaling (ODIN); Lee et al.\ \cite{lee2018mahalanobis} modeled Gaussian discriminant Mahalanobis scores; Liu et al.\ \cite{liu2020energy} proposed Helmholtz logit energy; and Guo et al.\ \cite{guo2017calibration} demonstrated post-hoc Temperature Scaling for ECE reduction. However, logit-only detectors collapse under coordinate-level stealth mimicry and real physical cross-fault shift.
+    \item \textbf{Deep Learning for ICS Security & Poisoning Resilience:} Recent Elsevier studies by Alanazi et al.\ \cite{alanazi2023scada}, Aldweesh et al.\ \cite{aldweesh2020kbs}, Zhao et al.\ \cite{zhao2023gru}, Kravchik \& Shabtai \cite{kravchik2022poisoning}, Adiban et al.\ \cite{adiban2023neucom}, and Monkam et al.\ \cite{monkam2024tda} highlight vulnerability to novel distribution shifts and poisoning, yet lack distribution-free conformal routing to active decoys.
+    \item \textbf{Industrial Honeynets & Active Deception:} High-interaction ICS decoys—including \texttt{HoneyPLC} \cite{lopezmorales2020honeyplc}, \texttt{ICSNet} \cite{salazar2024icsnet}, and LLM-driven \texttt{DecoyPot} \cite{sezgin2025decoypot}—capture attacker TTPs effectively, but rely on static network exposure rather than information-theoretic per-flow uncertainty gating.
+\end{enumerate}
+
+\subsection*{L. Research Methodology (\textit{Ravesh-shenasi-ye Pazhoohesh})}
+Executed under Design Science Research Methodology (DSRM) across an automated 9-stage pipeline (\texttt{run\_enhanced\_prop05.sh}):
+\begin{itemize}
+    \item \textbf{Stages 0--4 (Live Digital Twin \texttt{Scenario 58}):} Provisions \texttt{58\_dl\_shannon\_ood\_honeynet} on \texttt{10.240.158.0/24} with \texttt{ics-guard} ($12.05\,\text{ns}$ CBF), harvests live substation anchors ($64.20\,^\circ\text{C}$, $50.00\,\text{Hz}$, $220.4\,\text{kV}$), trains \texttt{DualEntropyClassifierAutoencoder}, and evaluates open-set Triton/Stuxnet triage.
+    \item \textbf{Stage 5 (Calibration & ONNX Streaming):} Performs 80/20 ID train/calibration splitting, fits NLL temperature $T^*$ and Split-Conformal thresholds ($\alpha \in \{0.01, 0.02, 0.05\}$), benchmarks 6 SOTA OOD detectors with strictly unscaled ECE/Brier, and profiles single-threaded \texttt{onnxruntime}.
+    \item \textbf{Stage 6 (Hard Near-OOD, Ablation & Closed-Loop Deception):} Evaluates 5 hard Near-OOD/EMI regimes ($10$-fold Wilcoxon), 5-variant component ablation, and 3,186-frame closed-loop HoneyNet containment.
+    \item \textbf{Stages 7--8 (Real SKAB & Authentic Wire PCAPs):} Evaluates 4 temporal SOTA architectures (\texttt{1D-TCN}, \texttt{PatchTST}, \texttt{Mamba-SSM}, \texttt{Proposed}) on labeled \textbf{SKAB} physical traces (unseen Valve-2 + Rotor faults) and real port-agnostic L4/L7 windows from \texttt{modbus.pcap}, \texttt{ModbusTCP.pcap}, \texttt{triton\_malware\_exec.pcap} ($896$ \texttt{pcapng} packets), and \texttt{dnp3\_pipe.pcap}.
+\end{itemize}
+
+\subsection*{M. Research Limitations (\textit{Mahdoodiyat-haye Pazhoohesh})}
+\begin{enumerate}
+    \item \textbf{Exchangeability Under Non-Stationary Drift:} Split-Conformal false-redirection bounds require exchangeable calibration blocks; extreme unadapted seasonal drift requires periodic online quantile recalibration.
+    \item \textbf{Decoy Fidelity Horizon:} Long-horizon multi-day APT dwell campaigns inside \texttt{mock\_plc} depend on stateful ladder-logic register emulation depth.
+\end{enumerate}
+
+\subsection*{N. Novelty and Innovation (\textit{Janbeh-ye No-avari-ye Pazhoohesh})}
+\begin{enumerate}
+    \item \textbf{First Conformalized Tri-Modal Shannon-XDR Router:} Unifies calibrated Normalized Shannon Entropy, autoencoder surprise, and latent Mahalanobis distance inside an $8.79\,\mu\text{s}$ ONNX inference loop, raising five-domain OOD AUROC to $0.9961$ ($1.40\%$ FPR95) and sustaining $0.9996\text{--}1.0000$ AUROC under severe Near-OOD and $10\,\text{dB}$ EMI stress ($p = 1.95 \times 10^{-3}$).
+    \item \textbf{Port-Agnostic Zero-Day \texttt{TRITON} & \texttt{SKAB} Generalization:} Achieves $1.0000$ AUROC on unseen SKAB physical faults and $0.9994$ AUROC ($100.0\%$ Triton capture recall, $0.23\%$ benign false redirection) on genuine \texttt{pcapng} wire payloads at $>31{,}000\,\text{windows/s}$.
+\end{enumerate}
+
+\begin{thebibliography}{15}
+
+\bibitem{hendrycks2017msp}
+D.~Hendrycks and K.~Gimpel, ``A baseline for detecting misclassified and out-of-distribution examples in neural networks,'' in \emph{Proc.\ ICLR}, 2017. DOI: \url{https://doi.org/10.48550/arXiv.1610.02136}
+
+\bibitem{liang2018odin}
+S.~Liang, Y.~Li, and R.~Srikant, ``Enhancing the reliability of out-of-distribution image detection in neural networks,'' in \emph{Proc.\ ICLR}, 2018. DOI: \url{https://doi.org/10.48550/arXiv.1706.02690}
+
+\bibitem{lee2018mahalanobis}
+K.~Lee, K.~Lee, H.~Lee, and J.~Shin, ``A simple unified framework for detecting out-of-distribution samples and adversarial attacks,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~31, 2018.
+
+\bibitem{liu2020energy}
+W.~Liu, X.~Wang, J.~D.~Owens, and Y.~Li, ``Energy-based out-of-distribution detection,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020.
+
+\bibitem{guo2017calibration}
+C.~Guo, G.~Pleiss, Y.~Sun, and K.~Q.~Weinberger, ``On calibration of modern neural networks,'' in \emph{Proc.\ ICML}, PMLR~70, pp.~1321--1330, 2017.
+
+\bibitem{gal2016dropout}
+Y.~Gal and Z.~Ghahramani, ``Dropout as a Bayesian approximation: Representing model uncertainty in deep learning,'' in \emph{Proc.\ ICML}, PMLR~48, pp.~1050--1059, 2016.
+
+\bibitem{angelopoulos2023conformal}
+A.~N.~Angelopoulos and S.~Bates, ``Conformal prediction: A gentle introduction,'' \emph{Foundations and Trends in Machine Learning}, 2023. DOI: \url{https://doi.org/10.48550/arXiv.2107.07511}
+
+\bibitem{lopezmorales2020honeyplc}
+E.~L{\'o}pez-Morales \emph{et al.}, ``HoneyPLC: A next-generation honeypot for industrial control systems,'' in \emph{Proc.\ ACM CCS}, pp.~279--291, 2020. DOI: \url{https://doi.org/10.1145/3372297.3423356}
+
+\bibitem{salazar2024icsnet}
+L.~Salazar \emph{et al.}, ``ICSNet: A hybrid-interaction honeynet for industrial control systems,'' in \emph{Proc.\ 6th Workshop on CPS\&IoT Security and Privacy}, pp.~68--79, 2024.
+
+\bibitem{sezgin2025decoypot}
+A.~Sezgin and A.~Boyac{\i}, ``DecoyPot: A large language model-driven web API honeypot for realistic attacker engagement,'' \emph{Computers \& Security} (Elsevier), vol.~154, Art.~no.~104458, 2025. DOI: \url{https://doi.org/10.1016/j.cose.2025.104458}
+
+\bibitem{alanazi2023scada}
+M.~Alanazi, A.~Mahmood, and M.~J.~M.~Chowdhury, ``SCADA vulnerabilities and attacks: A review of the state-of-the-art and open issues,'' \emph{Computers \& Security} (Elsevier), vol.~125, Art.~no.~103028, 2023. DOI: \url{https://doi.org/10.1016/j.cose.2022.103028}
+
+\bibitem{kravchik2022poisoning}
+M.~Kravchik and A.~Shabtai, ``Practical evaluation of poisoning attacks on online anomaly detectors in industrial control systems,'' \emph{Computers \& Security} (Elsevier), vol.~122, Art.~no.~102901, 2022. DOI: \url{https://doi.org/10.1016/j.cose.2022.102901}
+
+\bibitem{monkam2024tda}
+G.~F.~Monkam, M.~J.~De~Lucia, and N.~D.~Bastian, ``A topological data analysis approach for detecting data poisoning attacks against machine learning based network intrusion detection systems,'' \emph{Computers \& Security} (Elsevier), vol.~144, Art.~no.~103929, 2024. DOI: \url{https://doi.org/10.1016/j.cose.2024.103929}
+
+\bibitem{katser2020skab}
+I.~D.~Katser and V.~O.~Kozitsin, ``Skoltech anomaly benchmark (SKAB),'' Kaggle, 2020. DOI: \url{https://doi.org/10.34740/KAGGLE/DSV/1693952}
+
+\bibitem{johnson2017triton}
+B.~Johnson \emph{et al.}, ``Attackers deploy new ICS attack framework TRITON and cause operational disruption to critical infrastructure,'' FireEye/Mandiant, 2017.
+
+\end{thebibliography}
+
+\section*{4. Student Commitments for Approval and Execution of the Thesis}
+I, \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3.5cm}}, having completed the steps below and acknowledged the mandatory regulations, hereby request the formal approval of my M.Sc.\ thesis proposal:
+
+\textbf{Approval and Registration Procedure:}
+\begin{itemize}
+    \item \textbf{A.} Complete the Supervisor Designation Form (Form No.~1) and submit it to the Office of Education.
+    \item \textbf{B.} Register the proposed thesis title in the IranDoc background registry (\url{www.irandoc.ac.ir}), obtain the confirmation receipt, and submit a printed copy to the Office of Education.
+    \item \textbf{C.} Complete the Thesis Proposal Form (Form No.~2), submit it to the Office of Education, and receive the official university approval date.
+    \item \textbf{D.} Register the approved proposal in IranDoc (\url{www.irandoc.ac.ir}), obtain the tracking code, and submit it to the Office of Education.
+    \item \textbf{E.} Complete the Defense Authorization Form (Form No.~3) to schedule the thesis defense session.
+    \item \textbf{F.} Register the final defended thesis manuscript in IranDoc (\url{www.irandoc.ac.ir}) following the defense session.
+\end{itemize}
+
+\textbf{Mandatory Regulations:}
+\begin{itemize}
+    \item \textbf{G.} The maximum allowed duration for defending the M.Sc.\ thesis is until the end of the fourth semester; defense in the fifth semester requires Special Committee approval and tuition extension.
+    \item \textbf{H.} The thesis grade is evaluated out of \textbf{18.5 points}, with the remaining \textbf{1.5 points} allocated to extracted scholarly publications (subject to presenting an official acceptance certificate or published article at the time of defense, as verified by the examination committee).
+\end{itemize}
+
+\vspace{0.5cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\textbf{Student Signature \& Date:} & \textbf{Supervisor Signature \& Date:} & \textbf{Advisor Signature \& Date:} \\[0.8cm]
+\dotfill & \dotfill & \dotfill
+\end{tabularx}
+
+\section*{5. Thesis Topic Approval Workflow}
+
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{16.0cm}|}
+\hline
+Mr./Ms.\ \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3cm}}, in the field of \textbf{Computer Engineering -- Cybersecurity}, cohort \underline{\hspace{2cm}}, has completed Form No.~1 (Supervisor Designation). \hfill \textbf{Graduate Studies Rep.\ Signature \& Date:} \underline{\hspace{3cm}} \\ \hline
+Mr./Ms.\ \textbf{Kamran Saberifard}, Student ID \underline{\hspace{3cm}}, meets all academic prerequisites for proposal approval. \hfill \textbf{Education Officer Signature \& Date:} \underline{\hspace{3cm}} \\ \hline
+The \textbf{Computer Engineering Department}, in its Graduate Studies Committee session dated \underline{\hspace{3cm}}, approved this thesis proposal in the presence of the undersigned members: \\[0.2cm]
+\begin{tabular}{|p{8.5cm}|p{6.8cm}|}
+\hline
+\textbf{Graduate Committee Member Name} & \textbf{Signature \& Date} \\ \hline
+1.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+2.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+3.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+4.\ Dr./Prof.\ \dotfill & \dotfill \\ \hline
+\end{tabular}
+\\[0.3cm]
+\hfill \textbf{Department Chair Signature \& Date:} \underline{\hspace{4cm}} \\ \hline
+The \textbf{Graduate Studies Council of Mehr Astan Institute}, in its session dated \underline{\hspace{3cm}}, formally ratified the execution of the above thesis. \hfill \textbf{Director of Education \& Research Signature \& Date:} \underline{\hspace{3.5cm}} \\ \hline
+\end{tabular}
+}
+
 \end{document}

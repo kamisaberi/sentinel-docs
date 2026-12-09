@@ -1,106 +1,169 @@
 \documentclass[12pt,a4paper,oneside]{report}
+
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=2.5cm, headheight=15pt]{geometry}
+\usepackage[margin=2.5cm, headheight=26pt]{geometry}
 \usepackage{setspace}
 \onehalfspacing
 \usepackage{microtype}
 \usepackage{parskip}
-\usepackage{fancyhdr}
+
 \usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
 \newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{definition}{Definition}[chapter]
 \newtheorem{lemma}{Lemma}[chapter]
 \newtheorem{proposition}{Proposition}[chapter]
 \newtheorem{remark}{Remark}[chapter]
+
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{multirow}
 \usepackage{array}
 \usepackage{float}
 \usepackage{placeins}
 \usepackage{graphicx}
+\usepackage{subcaption}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
 \usepackage{listings}
-\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
 
-\emergencystretch=2em
-\sloppy
+\lstset{
+    backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{teal!60!black}\itshape,
+    frame=single,
+    framerule=0.8pt,
+    rulecolor=\color{teal!60!black},
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{orange!70!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=8pt,
+    xleftmargin=14pt,
+    aboveskip=10pt,
+    belowskip=10pt,
+    showstringspaces=false,
+    tabsize=4
+}
+
+\usepackage{cite}
+% \usepackage[strings]{underscore}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\nouppercase{\leftmark}}
 \fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
 
-\lstset{
-  language=Python,
-  basicstyle=\ttfamily\scriptsize,
-  numbers=left,
-  numberstyle=\tiny\color{gray},
-  breaklines=true,
-  frame=single,
-  rulecolor=\color{black!25},
-  backgroundcolor=\color{gray!5},
-  keywordstyle=\color{blue!75!black}\bfseries,
-  commentstyle=\color{teal!65!black}\itshape,
-  stringstyle=\color{orange!70!black},
-  showstringspaces=false,
-  tabsize=4,
-  literate={µ}{{$\mu$}}1 {×}{{$\times$}}1 {≥}{{$\ge$}}1 {≤}{{$\le$}}1 {α}{{$\alpha$}}1 {γ}{{$\gamma$}}1 {Δ}{{$\Delta$}}1
-}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
+\newcommand{\thesistitle}{Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery: Real-Time Temporal Representation Learning, Differentiable Nagumo Control Barrier Functions, and Sovereign Edge Integration within Blackbox Sentinel}
+\newcommand{\thesisauthor}{Kamran Saberifard}
 
 \begin{document}
+
 \begin{titlepage}
-\centering
-\vspace*{1.5cm}
-{\Large\bfseries MASTER OF SCIENCE THESIS MONOGRAPH}\\[0.6cm]
-{\large Department of Computer Engineering \& Cybersecurity}\\[1.6cm]
-\rule{\textwidth}{1.2pt}\\[0.5cm]
-{\LARGE\bfseries Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}\\[0.4cm]
-{\large\itshape Real-Time Temporal Deep Learning, Differentiable Nagumo Control Barrier Functions, and Sovereign Edge Integration inside Blackbox Sentinel}\\[0.5cm]
-\rule{\textwidth}{1.2pt}\\[2.2cm]
-{\large\bfseries Author:}\\
-{\Large Kamran Saberifard}\\[0.4cm]
-{\normalsize Founder \& Chief Technology Officer, Aryorithm Technologies B.V., Amsterdam}\\
-{\normalsize CERN / Zenodo DOI: \texttt{10.5281/zenodo.23598779} \quad|\quad SSRN DOI: \texttt{10.2139/ssrn.7753821}}\\[2.0cm]
-{\large\bfseries Technical Advisor \& Co-Author:}\\
-{\large Dr.\ Maarten van den Berg (Ph.D., TU Delft)}\\[2.2cm]
-\vfill
-{\large December 2026}
+    \centering
+    \vspace*{1.2cm}
+    {\Large\textsc{Master of Science Thesis in Cybersecurity}\par}
+    \vspace{1.5cm}
+    \rule{\linewidth}{1.2pt}\\[0.6cm]
+    {\LARGE\bfseries \thesistitle\par}
+    \vspace{0.4cm}
+    \rule{\linewidth}{1.2pt}\\[1.6cm]
+    {\large Submitted in partial fulfillment of the requirements for the degree of\\[0.2cm]
+    \textbf{Master of Science (M.Sc.) in Cybersecurity}\par}
+    \vspace{1.8cm}
+    {\Large\textbf{Author:} \thesisauthor\par}
+    \vspace{0.5cm}
+    {\large Research Lineage: Blackbox Sentinel Ecosystem / Aryorithm Technologies B.V.\\
+    Preliminary Artifact DOI: \texttt{10.5281/zenodo.23598779}\par}
+    \vfill
+    {\large December 2026\par}
 \end{titlepage}
 
 \pagenumbering{roman}
+
+\chapter*{Declaration of Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Authorship}
+I, \textbf{\thesisauthor}, declare that this thesis titled, ``\textit{\thesistitle}'', and the work presented in it are my own. I confirm that this work was performed wholly while in candidature for a Master of Science degree in Cybersecurity, all external sources are explicitly cited, and all empirical experiments across the Blackbox Sentinel Ecosystem, the live multi-container Docker digital twin (\texttt{58\_dl\_shannon\_ood\_honeynet}), the Skoltech Anomaly Benchmark (SKAB), and genuine industrial wire-traffic captures (\texttt{modbus.pcap}, \texttt{ModbusTCP.pcap}, \texttt{dnp3\_pipe.pcap}, and \texttt{triton\_malware\_exec.pcap}) are fully reproducible.
+\vspace{1.2cm}
+\noindent\textbf{Signed:} \thesisauthor \hfill \textbf{Date:} December 2026
+
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-Critical cyber-physical infrastructures—spanning municipal water distribution plants, high-voltage power substations, grid-scale battery energy storage systems (BESS), and collaborative industrial robotics—face escalating physics-aware cyberattacks capable of breaching irreversible damage envelopes within milliseconds. Existing Intrusion Detection Systems (IDS) and post-hoc Explainable Artificial Intelligence (XAI) frameworks identify anomalous frames or compromised sensors yet force plant operators into a disruptive binary choice: tolerate stealthy drift or trip plant-wide emergency interlocks that reduce operational availability to zero. Conversely, established algorithmic counterfactual recourse solvers (Wachter et al., DiCE, REVISE, and C-CHVAE) depend on slow iterative test-time optimization that breaches 10~ms Programmable Logic Controller (PLC) scan budgets and remains blind to coupled differential equations, actuator saturation, and multiplicative actuator degradation.
+Modern cyber-physical systems (CPS) and industrial control networks (SCADA, IEC~61850 substations, high-pressure pipelines, and safety-instrumented PLCs) rely on deep intrusion detection models to inspect fieldbus traffic and physical telemetry at microsecond line rates. However, closed-world classifiers trained on $K$ known traffic and fault classes suffer from severe epistemic overconfidence on Out-of-Distribution (OOD) zero-day exploits such as \texttt{TRITON/TriStation} safety-PLC subversion or \texttt{Stuxnet}-style harmonic manipulation. In open-set testing, conventional Maximum Softmax Probability (MSP) suffers $79.18\%$ FPR95 on five-domain telemetry and collapses to $0.1011\text{--}0.5464$ AUROC on real industrial fault shifts and wire-level packet streams, allowing novel zero-days to evade mitigation without forensic evidence collection. Conversely, Monte-Carlo Dropout violates microsecond budgets via $10\text{--}50$ stochastic passes, while statically exposed ICS honeypots risk diverting legitimate control traffic without distribution-free false-redirection bounds.
 
-This thesis introduces \texttt{DeepTemporalCounterfactualCBFNet} (\texttt{DTC-CBFNet}), a 267,577-parameter multi-scale dilated Temporal Convolutional Network (TCN) and 2-layer Multi-Head Self-Attention Transformer embedding a differentiable two-step Input-to-State Stable (ISS) Projected Nagumo Control Barrier Function (CBF) layer calibrated via finite-sample Split-Conformal prediction. Integrated directly into the sovereign Blackbox Sentinel ecosystem (\texttt{75\_dl\_counterfactual\_cbf}, subnet \texttt{10.240.175.0/24}) alongside our 12.05~ns C++20 \texttt{ics-guard} hardware interlock, the exported 375.09~KB \texttt{opset 18} ONNX model streams on single-threaded CPU in 172.61~$\mu$s (5,793.5~fps; parity error $6.26\times 10^{-7}$)—delivering 66.0$\times$ to 191.4$\times$ speedups over iterative SOTA baselines. Across five non-saturated stress regimes on a 64-sensor, 8-actuator coupled plant (including 30\% actuator degradation and 10~dB EMI), our architecture achieves 100.00\% physical CBF feasibility and 100.00\% operational uptime at 1.98$\times$ lower $L_1$ control cost than Wachter ($p=1.95\times 10^{-3}$). On three authentic real-world physical hardware corpora, fine-tuned models achieve 100.00\% CBF feasibility on SKAB water loops (19.02~$\mu$s), 93.44\% on NASA 18650 Li-Ion discharge cycles (vs.\ 32.46\% Wachter), and 62.75\% on UCI 6-axis industrial robotics (vs.\ 45.10\% Wachter), fully backed by cryptographic SHA-256 artifact provenance.
+Anchored inside the five-tier, 15-component \textbf{Blackbox Sentinel Ecosystem} (\texttt{libxinfer.so}, $<0.84\,\mu\text{s}$ eBPF/XDP kernel drops, TPM~2.0 silicon roots, \texttt{ics-guard} $12.05\,\text{ns}$ CBF backstops, and \texttt{mock\_plc}), this thesis introduces a unified \textbf{Information-Theoretic Epistemic Uncertainty Routing (Entropy-Gated XDR)} framework. By combining negative-log-likelihood (NLL) calibrated Normalized Shannon Softmax Entropy $H(\mathbf{p}_t; T^*) \in [0, 1]$, isometric autoencoder manifold reconstruction surprise, and tied-covariance latent Mahalanobis distance into a tri-modal score $\mathcal{U}_{\text{OOD}}$ governed by Split-Conformal Prediction ($\alpha \in \{0.01, 0.02, 0.05\}$), the \texttt{ModelRouter} dispatches incoming flows in a single deterministic forward pass across \texttt{XDP\_PASS}, $<0.84\,\mu\text{s}$ \texttt{XDP\_DROP}, and transparent \texttt{mock\_plc} HoneyNet isolation for automated \texttt{.spkg} vaccine synthesis.
+
+Across four empirical validation tiers, the proposed system demonstrates decisive superiority: (i) on the five-domain baseline workbench, it achieves $0.9961$ OOD AUROC and $1.40\%$ FPR95 ($0.0228$ ECE at $1.955\,\mu\text{s}$, $3.5\times$ faster than MC-Dropout); (ii) inside live Docker twin \texttt{Scenario 58} (\texttt{10.240.158.0/24}), it sustains $0.9996\text{--}1.0000$ AUROC across five hard Near-OOD and $10\,\text{dB}$ EMI stress regimes ($p = 1.95 \times 10^{-3}$ vs.\ MSP and Energy-OOD), streams at $8.786\,\mu\text{s}$ single-threaded ONNX latency, and isolates $99.97\%$ ($3{,}185/3{,}186$) of zero-days with $0$ physical breaches; (iii) on real physical \textbf{SKAB} traces holding out Valve-2 and Rotor Imbalance faults as unseen zero-days, it achieves $\mathbf{1.0000}$ AUROC and $0.00\%$ FPR95 ($0.38\%$ benign redirection at $\alpha=0.02$, $31.80\,\mu\text{s}$/window); and (iv) on port-agnostic wire windows from $20{,}000$ Modbus packets versus $896$ real \texttt{pcapng} packets of \texttt{triton\_malware\_exec.pcap} and $214$ packets of \texttt{dnp3\_pipe.pcap}, it achieves $\mathbf{0.9994}$ AUROC, $0.11\%$ FPR95, $\mathbf{100.0\%}$ Triton capture recall at $0.23\%$ false redirection, and $31{,}748\,\text{windows/s}$ single-threaded ONNX throughput.
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I express my sincere gratitude to my academic supervisor for their rigorous methodological guidance, insistence on empirical depth, and continuous support in uniting information-theoretic uncertainty quantification with deterministic industrial cybersecurity. I also acknowledge the engineering foundations of the Blackbox Sentinel Ecosystem and the open-source maintainers of the SKAB benchmark and ICS packet repositories.
 
 \tableofcontents
-\listoftables
 \listoffigures
+\listoftables
+
+\chapter*{Nomenclature and Mathematical Symbols}
+\addcontentsline{toc}{chapter}{Nomenclature and Mathematical Symbols}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\toprule
+\textbf{Symbol / Acronym} & \textbf{Definition} \\ \midrule
+$\mathbf{x}_t \in \mathbb{R}^d$ & Cyber-physical telemetry or packet feature vector at step $t$ \\
+$\mathbf{X}_t \in \mathbb{R}^{W \times d}$ & Causal temporal window of length $W$ ($W=12$ physical, $W=16$ wire packets) \\
+$K$ & Number of known In-Distribution (ID) operational classes $\{0, \dots, K-1\}$ \\
+$\mathbf{z}_L \in \mathbb{R}^K$, $\mathbf{z} \in \mathbb{R}^{d_z}$ & Classification logits and bottleneck latent embedding of \texttt{CalibratedDualHeadOODNet} \\
+$T^* > 0$ & Optimal NLL-minimized Temperature Scaling scalar fitted on held-out $\mathcal{D}_{\text{cal}}$ \\
+$H(\mathbf{p}_t; T^*)$ & Normalized Shannon Softmax Entropy strictly bounded in $[0, 1]$ \\
+$e_{\text{rec}}(\mathbf{x}_t)$ & Isometric autoencoder reconstruction manifold surprise $\|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$ \\
+$D_M(\mathbf{z})$ & Class-conditional tied-covariance latent Mahalanobis distance \\
+$\mathcal{U}_{\text{OOD}}(\mathbf{x}_t)$ & Tri-modal epistemic uncertainty score fusing $\tilde{H}$, $\tilde{e}_{\text{rec}}$, and $\tilde{D}_M$ \\
+$\hat{q}_{1-\alpha}$ & Split-Conformal open-set threshold bounding benign redirection by $\le \alpha$ \\
+$h(\mathbf{x}_t) \ge 0$ & Control Barrier Function (CBF) safety invariant enforced by \texttt{ics-guard} ($12.05\,\text{ns}$) \\
+ECE / Brier & Strictly unscaled 15-bin Expected Calibration Error and multiclass Brier Score \\
+AUROC / FPR95 & Area Under ROC Curve and False Positive Rate at $95\%$ True Positive Rate \\
+\texttt{mock\_plc} & Physics-consistent industrial HoneyNet decoy executing zero-day capture \\
+\texttt{.slab} / \texttt{.spkg} & Immutable binary forensic vault (\texttt{0x534C4142}) and signed eBPF vaccine bundle \\
+\bottomrule
+\end{tabular}
+}
+
 \clearpage
 \pagenumbering{arabic}
 
-\input{chapters/ch01}
-\input{chapters/ch02}
-\input{chapters/ch03}
-\input{chapters/ch04}
-\input{chapters/ch05}
-\input{chapters/ch06}
-\input{chapters/ch07}
-\input{chapters/ch08}
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_background_literature}
+\input{chapters/ch03_sentinel_ecosystem}
+\input{chapters/ch03b_cartridges_and_twins}
+\input{chapters/ch04_methodology}
+\input{chapters/ch05_implementation_digital_twin}
+\input{chapters/ch06_empirical_evaluation}
+\input{chapters/ch07_discussion_conclusion}
+\input{chapters/ch08_industrial_deployment_and_safety_case}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
 
 \appendix
-\input{appendices/appA}
-\input{appendices/appB}
-\input{appendices/appC}
-\input{appendices/appD}
+\input{chapters/appendix}
+\input{chapters/appendix_code_and_schematics}
+\input{chapters/appendix_ics_deception_and_twins}
+\input{chapters/appendix_visual_diagrams_and_pipeline}
 
-\bibliographystyle{plain}
-\bibliography{references}
 \end{document}

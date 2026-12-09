@@ -1,0 +1,22 @@
+\chapter{Architecture and Implementation of \texttt{DTC-CBFNet}}
+\label{ch:architecture}
+\section{Temporal Convolutional and Transformer Backbone}
+\texttt{DeepTemporalCounterfactualCBFNet} contains 267,577 trainable parameters. The architecture consists of:
+\begin{enumerate}
+    \item \textbf{Input Projection:} A 1D convolutional layer mapping $D=64$ input channels to $d_{\mathrm{model}}=80$.
+    \item \textbf{Dilated Residual TCN Blocks:} Three cascaded blocks with exponential dilations ($d \in \{1, 2, 4\}$, kernel size 3, GroupNorm, and GELU activations) capturing multi-scale physical dynamics.
+    \item \textbf{Multi-Head Self-Attention Transformer:} A 2-layer, 4-head Transformer encoder ($d_{\mathrm{ff}}=192$, dropout 0.05) modeling long-range cross-sensor dependencies.
+    \item \textbf{Residual Recourse Decoder:} Fully connected layers producing an initial bounded recourse vector $\Delta u^{(0)} = u_{\max}\tanh(\mathrm{MLP}([c_t, \tilde{x}_t]))$.
+    \item \textbf{Differentiable Two-Step ISS-CBF Projection Layer:} Two unrolled iterations of Eq.~(\ref{eq:iss_proj}) enforcing the Input-to-State Stable safety barrier directly inside the neural computation graph.
+\end{enumerate}
+
+\section{ONNX Export and Deterministic Execution}
+The trained PyTorch model is wrapped into an inference module incorporating calibrated conformal margin $q(0.02)=0.250$ and exported to \texttt{opset 18} ONNX. Numerical verification confirms a maximum absolute output deviation of \textbf{6.26e-07} against native PyTorch.
+
+Single-threaded benchmark execution across 1,000 consecutive test frames yields:
+\begin{itemize}
+    \item \textbf{Mean Latency:} \textbf{172.61~$\mu$s} (5,793.5~fps)
+    \item \textbf{P99 Tail Latency:} \textbf{333.84~$\mu$s}
+    \item \textbf{Binary Footprint:} \textbf{375.09~KB}
+\end{itemize}
+This execution profile consumes less than 1.8\% of a standard 10~ms PLC control cycle.

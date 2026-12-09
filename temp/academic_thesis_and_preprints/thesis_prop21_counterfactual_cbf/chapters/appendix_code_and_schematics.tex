@@ -1,0 +1,19 @@
+\chapter{Annotated Reference Implementations: Training, SOTA Benchmarking, and Real-World Hardware Validation}
+\label{app:code}
+
+\section{Reference Implementation: \texttt{DTC-CBFNet} Architecture and Split-Conformal Calibration}
+The following listing reproduces the complete PyTorch implementation of \texttt{DeepTemporalCounterfactualCBFNet}, the multi-scale dilated 1D-TCN blocks, the 2-layer Multi-Head Self-Attention Transformer encoder, the differentiable two-step ISS-Projected Nagumo CBF layer, and the finite-sample Split-Conformal nonconformity calibration routine from \texttt{stage5\_train\_deep\_counterfactual\_cbf.py}.
+
+\lstinputlisting[language=Python, caption={Deep temporal counterfactual network architecture, unrolled ISS-CBF projection, and Split-Conformal calibration (\texttt{stage5}).}, label={lst:app_stage5_cbf}]{chapters/stage5_train_deep_counterfactual_cbf.py}
+
+\clearpage
+\section{Reference Implementation: Six-Baseline SOTA Benchmark and Non-Saturated Stress Regimes}
+Listing~\ref{lst:app_stage6_sota} reproduces the exact implementation of the six state-of-the-art counterfactual baselines (Wachter-2017, DiCE-2020, REVISE-2019, C-CHVAE-2020, Unconstrained-MLP, and Legacy-Binary-Trip), the five operational stress regimes, and the single-sample streaming latency benchmarking harness from \texttt{stage6\_sota\_counterfactual\_benchmarks\_and\_ablation.py}.
+
+\lstinputlisting[language=Python, caption={Six-baseline SOTA counterfactual benchmark, stress regimes, and batch=1 streaming timer (\texttt{stage6}).}, label={lst:app_stage6_sota}]{chapters/stage6_sota_counterfactual_benchmarks_and_ablation.py}
+
+\clearpage
+\section{Reference Implementation: Real-World Physical Hardware Validation on SKAB, UCI Robot, and NASA 18650}
+Listing~\ref{lst:app_stage7_real} reproduces the multi-corpus evaluation harness, pure-Python data loaders, standardization protocols, and paired Wilcoxon signed-rank significance tests from \texttt{stage7\_real\_corpora\_counterfactual\_validation.py}.
+
+\lstinputlisting[language=Python, caption={Real hardware cross-domain validation harness for SKAB, UCI 6-Axis Robot, and NASA 18650 Li-Ion corpora (\texttt{stage7}).}, label={lst:app_stage7_real}]{chapters/stage7_real_corpora_counterfactual_validation.py}

@@ -1,0 +1,28 @@
+\chapter{Discussion, Real-World Hardware Validation, and Limitations}
+\label{ch:discussion_conclusion}
+
+\section{Cross-Domain Physical Hardware Validation}
+To ensure the generalizability of our architecture beyond simulated models, Stage~7 benchmarks fine-tuned temporal models on three authentic external hardware datasets:
+\begin{enumerate}
+    \item \textbf{SKAB Water-Circulation Benchmark~\cite{katser2020skab} (2,054 windows):} Real motorized centrifugal pumps and valves subject to mechanical faults and bypass attacks.
+    \item \textbf{NASA Ames PCoE 18650 Li-Ion Aging Corpus~\cite{saha2007nasa} (3,537 windows):} Battery electrochemical discharge cycles exhibiting accelerated thermal degradation and voltage collapse.
+    \item \textbf{UCI 6-Axis Industrial Robotics Corpus (369 windows):} High-speed force and torque manipulator trajectories approaching physical workspace collision boundaries.
+\end{enumerate}
+
+\begin{table}[htbp]\centering\footnotesize
+\caption{Real-World Physical Hardware Counterfactual Recourse Validation (Stage~7).}
+\label{tab:thesis_real}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}\toprule
+\textbf{Hardware Benchmark} & \textbf{Windows} & \textbf{Attacks} & \textbf{Prop.\ CBF} & \textbf{Prop.\ Up.} & \textbf{Wachter} & \textbf{Unc-MLP} & \textbf{Binary Trip} & \textbf{ONNX} & \textbf{$p$-val} \\\midrule
+SKAB\_Water\_Loops & 2,054 & 744 & \textbf{100.00\%} & \textbf{100.00\%} & 68.58\% & 82.76\% & 63.70\% & 19.02~$\mu$s & $1.95e-03$ \\
+UCI\_6Axis\_Robot & 369 & 280 & \textbf{62.75\%} & \textbf{70.77\%} & 45.10\% & 58.82\% & 21.54\% & 21.70~$\mu$s & $7.81e-03$ \\
+NASA\_18650\_LiIon & 3,537 & 826 & \textbf{93.44\%} & \textbf{98.38\%} & 32.46\% & 43.28\% & 75.36\% & 24.18~$\mu$s & $1.95e-03$ \\
+\bottomrule\end{tabular}}
+\end{table}
+
+\section{Classifier Validity vs.\ Physical Safety Invariance}
+A key theoretical and empirical insight is the decoupling of opaque classifier validity from certified physical barrier invariance. Under 30\% actuator degradation, Wachter and DiCE flip black-box classifier boundaries (100\% validity) by severely over-actuating ($L_1 > 17$) while still breaching physical safety on 10.66\% to 11.21\% of instances. Conversely, \texttt{DTC-CBFNet} enforces certified physical barrier forward invariance (100.00\% CBF feasibility across all five regimes) at nearly half the actuation energy cost.
+
+\section{Limitations and Future Work}
+On the UCI 6-Axis Robot corpus, severe unmodeled rigid-body impact spikes limited physical feasibility to 62.75\% under single-step torque saturation ($u_{\max}=3.5$). Future research will explore multi-step receding-horizon neural CBFs to address non-smooth impact dynamics.

@@ -1,0 +1,29 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.8cm,
+    mod/.style={draw, rounded corners=4pt, minimum width=4.3cm, minimum height=1.4cm, align=center, font=\footnotesize},
+    atk/.style={draw, rounded corners=3pt, minimum width=4.1cm, minimum height=1.1cm, align=center, font=\scriptsize, fill=red!8}
+]
+\node[mod, fill=blue!10] (m1) {\textbf{Modality 1: Calibrated Entropy}\\$H(\mathbf{p}_t; T^*) \in [0, 1]$\\Intercepts Semantic Class Ambiguity};
+\node[mod, fill=teal!12, right=of m1] (m2) {\textbf{Modality 2: AE Manifold Surprise}\\$e_{\text{rec}} = \|\mathbf{x}_t - \hat{\mathbf{x}}_t\|_2^2$\\Intercepts Off-Manifold & EMI Noise};
+\node[mod, fill=orange!12, right=of m2] (m3) {\textbf{Modality 3: Latent Mahalanobis}\\$D_M(\mathbf{z})$ Tied Precision\\Intercepts Embedding Density Drift};
+
+\node[atk, below=0.8cm of m1] (a1) {\textbf{Fails Alone On:}\\Stealthy Boundary Mimicry\\(AUROC $0.8022$, FPR95 $85.25\%$)};
+\node[atk, below=0.8cm of m2] (a2) {\textbf{Fails Alone On:}\\In-Manifold Sensor Scaling\\(Needs Semantic + Latent Anchor)};
+\node[atk, below=0.8cm of m3] (a3) {\textbf{Fails Alone On:}\\Severe $10\,\text{dB}$ Industrial EMI\\(AUROC Drops to $0.3743$)};
+
+\node[draw, rounded corners=5pt, fill=green!12, minimum width=13.5cm, minimum height=1.0cm, align=center, font=\small, below=0.85cm of a2] (fus) {\textbf{Tri-Modal Split-Conformal Fusion $\mathcal{U}_{\text{OOD}} = w_H \tilde{H} + w_{\text{AE}} \tilde{e}_{\text{rec}} + w_M \tilde{D}_M \ge \hat{q}_{1-\alpha}$}\\Sustains \textbf{$0.9994\text{--}1.0000$ AUROC} Across All Regimes ($p = 1.95\times 10^{-3}$) with Bounded False Redirection $\le \alpha$};
+
+\draw[-{Stealth}, thick] (m1) -- (a1);
+\draw[-{Stealth}, thick] (m2) -- (a2);
+\draw[-{Stealth}, thick] (m3) -- (a3);
+\draw[-{Stealth}, thick] (a1.south) -- (fus.north -| a1.south);
+\draw[-{Stealth}, thick] (a2.south) -- (fus.north);
+\draw[-{Stealth}, thick] (a3.south) -- (fus.north -| a3.south);
+\end{tikzpicture}%
+}
+\caption{Geometric complementarity of the three single-pass epistemic modalities, explaining why individual OOD detectors exhibit blind spots while tri-modal fusion achieves universal zero-day coverage.}
+\label{fig:trimodal_complementarity}
+\end{figure}

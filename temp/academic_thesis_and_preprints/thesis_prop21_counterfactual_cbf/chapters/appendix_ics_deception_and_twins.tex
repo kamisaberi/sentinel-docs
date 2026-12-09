@@ -1,0 +1,17 @@
+\chapter{Live Digital Twin Provisioning and Containerized Verification Suite}
+\label{app:live_twin_scripts}
+
+\section{Scenario 75 Configuration: \texttt{75\_dl\_counterfactual\_cbf}}
+Scenario~75 establishes an isolated Docker bridge network (\texttt{10.240.175.0/24}) executing live multi-container simulations with \texttt{matrix-nexus}, virtual PLCs, and \texttt{ics-guard}.
+
+\section{Stage 0: Turnkey Scenario Provisioning Script}
+\lstinputlisting[language=Python, caption={Turnkey catalog scenario provisioning script (\texttt{stage0}).}]{chapters/stage0_provision_scenario75.py}
+
+\section{Stage 1: Container Boot and Telemetry Harvesting Script}
+\lstinputlisting[language=Python, caption={Containerized telemetry and counterfactual dataset harvester (\texttt{stage1}).}]{chapters/stage1_boot_and_harvest_counterfactual.py}
+
+\section{Stage 2: Offline Model Training and Baseline Export}
+\lstinputlisting[language=Python, caption={Model training and ONNX export pipeline (\texttt{stage2}).}]{chapters/stage2_train_counterfactual_recourse.py}
+
+\section{Stage 3: Closed-Loop Recourse Verification}
+\lstinputlisting[language=Python, caption={Closed-loop counterfactual plant recovery evaluator (\texttt{stage3}).}]{chapters/stage3_evaluate_counterfactual_uptime.py}
