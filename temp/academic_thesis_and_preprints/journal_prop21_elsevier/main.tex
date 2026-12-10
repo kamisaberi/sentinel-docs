@@ -47,6 +47,8 @@ Counterfactual Recourse \sep Control Barrier Functions \sep Input-to-State Stabi
 \section{Introduction}
 Modern critical cyber-physical infrastructures—including municipal drinking water networks, high-voltage substations, battery energy storage systems (BESS), and collaborative robotic manipulators—operate under unforgiving continuous-time physical laws~\cite{saberifard2026zenodo,saberifard2026ssrn}. Threat campaigns such as Stuxnet~\cite{falliere2011w32stuxnet}, Industroyer, and TRITON~\cite{johnson2017triton} demonstrate that adversaries no longer require syntactic protocol exploits; rather, they issue semantically legitimate control commands that drive pressure, voltage, chemical concentration, or thermal states past physical destruction boundaries within tens of milliseconds.
 
+In safety-instrumented industrial environments, controllers operate under rigid Critical Clearing Time ($T_{\mathrm{crit}}$) constraints. For example, high-voltage busbar differential protection must clear fault currents within 40~ms to prevent catastrophic arc-flash transformer fires. In water treatment facilities, chemical dosing pumps injecting sodium hydroxide (NaOH) must not exceed a pH threshold of 8.5, as severe overdosing causes instantaneous chemical burn hazards for civilian populations.
+
 Over the past decade, Machine Learning (ML) and Explainable Artificial Intelligence (XAI) have made substantial progress toward detecting anomalies and attributing root-cause sensors in Industrial Control Systems (ICS). Nevertheless, anomaly detection and post-hoc feature attribution leave human plant operators facing a brittle binary dilemma: either ignore subtle multi-sensor drift until physical damage occurs, or trigger an emergency plant shutdown (ESD) that halts municipal water supply, disconnects substation feeders, or freezes a manufacturing line—collapsing operational availability to zero percent ($0.00\%$).
 
 Counterfactual recourse methods from algorithmic fairness—including Wachter et al.~\cite{wachter2017}, DiCE~\cite{mothilal2020dice}, REVISE~\cite{joshi2019revise}, and C-CHVAE~\cite{pawelczyk2020cchvae}—seek minimal input perturbations that return an instance to a safe classification. Extending counterfactual reasoning to real-time Cyber-Physical Systems (CPS) holds transformative promise: instead of shutting down an industrial facility, an automated safety controller computes the \emph{minimal, physically admissible actuator intervention} $\Delta \mathbf{u}^*$ that steers the plant safely back inside its invariant operating set. However, naively porting tabular recourse methods to industrial control fails across four fundamental barriers:
@@ -66,14 +68,29 @@ To overcome these barriers simultaneously, we present \textbf{DTC-CBFNet} (\text
 \end{itemize}
 
 \section{Related Work and Literature Taxonomy}
-\subsection{Algorithmic Counterfactual Recourse}
-Wachter et al.~\cite{wachter2017} formalized counterfactual explanations by minimizing a loss function balancing classifier prediction against normalized $L_1$ feature distance. Mothilal et al.~\cite{mothilal2020dice} developed DiCE to generate diverse counterfactual sets using determinantal point process penalties. To enforce data-manifold plausibility, Joshi et al.~\cite{joshi2019revise} (REVISE) and Pawelczyk et al.~\cite{pawelczyk2020cchvae} (C-CHVAE) optimize within the latent space of Variational Autoencoders. Karimi et al.~\cite{karimi2021algorithmic} and Pearl~\cite{pearl2009causality} further analyzed causal interventions over structural causal models. However, iterative solvers require tens of optimization steps per sample, failing sub-millisecond CPS execution budgets and remaining oblivious to continuous-time physical laws.
+\subsection{Iterative Algorithmic Recourse}
+Wachter et al.~\cite{wachter2017} formalized counterfactual explanations by minimizing a loss function balancing classifier prediction against normalized $L_1$ feature distance. Mothilal et al.~\cite{mothilal2020dice} developed DiCE to generate diverse counterfactual sets using determinantal point process penalties. To enforce data-manifold plausibility, Joshi et al.~\cite{joshi2019revise} (REVISE) and Pawelczyk et al.~\cite{pawelczyk2020cchvae} (C-CHVAE) optimize within the latent representations of Variational Autoencoders. Karimi et al.~\cite{karimi2021algorithmic} and Pearl~\cite{pearl2009causality} further analyzed causal interventions over structural causal models. However, iterative solvers require tens of optimization steps per sample, failing sub-millisecond CPS execution budgets and remaining oblivious to continuous-time physical laws.
 
 \subsection{Control Barrier Functions and Input-to-State Safety}
-Ames et al.~\cite{ames2019cbf} established Control Barrier Functions (CBFs) to guarantee forward invariance of safe sets via quadratic programs (CBF-QPs). Kolathaya and Ames~\cite{kolathaya2019iss} generalized this formulation to Input-to-State Safety (ISSf) under external disturbances. In parallel, Vovk et al.~\cite{vovk2005conformal} and Angelopoulos and Bates~\cite{angelopoulos2023conformal} developed Split-Conformal prediction for finite-sample distribution-free uncertainty quantification. Our work unifies these disciplines into an amortized real-time neural architecture.
+Ames et al.~\cite{ames2019cbf} formalized Control Barrier Functions (CBFs) to guarantee forward invariance of safe sets in nonlinear control affine systems. Kolathaya and Ames~\cite{kolathaya2019iss} extended this to Input-to-State Safety (ISSf) under external disturbances. In parallel, Vovk et al.~\cite{vovk2005conformal} and Angelopoulos and Bates~\cite{angelopoulos2023conformal} established Split-Conformal prediction for finite-sample distribution-free coverage. Our work unifies these disciplines into an amortized real-time neural architecture.
 
-\subsection{The Blackbox Sentinel Ecosystem Lineage}
-Our prior work established the Blackbox Sentinel sovereign active defense ecosystem~\cite{saberifard2026zenodo} and the 14-dimensional \texttt{sentinel-lab} testbed~\cite{saberifard2026ssrn}, providing driver-level eBPF/XDP drops ($<0.84~\mu$s at 41.84M~EPS), sub-30~ns zero-allocation C++20 domain cartridges, Deep Survival Time-to-Breach hazard estimation, calibrated Shannon OOD HoneyNets, and 570-sensor Amortized Neural Shapley Surgical Quarantine. Proposition~\#21 advances this ecosystem from passive quarantine to proactive, zero-trip physical state recovery.
+\subsection{Systematic Comparison of Recourse Paradigms}
+Table~\ref{tab:comp_taxonomy} systematically categorizes established recourse paradigms according to physical dynamics awareness, time-critical determinism, and safety certification. Existing approaches optimize solely for statistical decision boundaries, creating brittle interventions when deployed on physical actuators.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Systematic taxonomy of counterfactual recourse paradigms in safety-critical systems.}
+\label{tab:comp_taxonomy}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}\toprule
+\textbf{Paradigm} & \textbf{Optimization Contract} & \textbf{Physical Laws} & \textbf{Runtime Budget} & \textbf{Degradation Robust} \\\midrule
+Wachter et al.~\cite{wachter2017} & Decision Boundary ($\hat{f}<0$) & None (Tabular) & Iterative (11.18~ms) & No (89.34\% CBF) \\
+DiCE~\cite{mothilal2020dice} & DPP Diversity + $\hat{f}<0$ & None (Tabular) & Iterative (31.78~ms) & No (88.79\% CBF) \\
+REVISE~\cite{joshi2019revise} & Latent VAE Prior + $\hat{f}<0$ & Manifold Only & Iterative (12.03~ms) & Moderate (98.90\% CBF) \\
+C-CHVAE~\cite{pawelczyk2020cchvae} & Neighborhood Sampling & Manifold Only & Stochastic (1.49~ms) & Poor (41.91\% CBF) \\
+\textbf{DTC-CBFNet (Ours)} & \textbf{ISS-Nagumo Barrier} & \textbf{Coupled ODEs} & \textbf{Amortized (172.61~$\mu$s)} & \textbf{Certified (100.00\%)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{The Blackbox Sentinel Sovereign Ecosystem Architecture}
 \subsection{Core Engineering Invariants}
@@ -130,17 +147,23 @@ Table~\ref{tab:repos} maps the 15 specialized repositories comprising the five-t
 
 \section{Problem Formulation and Theoretical Guarantees}
 \subsection{Coupled Plant Dynamics and Controllability}
-Consider a multi-basin industrial plant monitored by $D=64$ sensors $x_t \in \mathbb{R}^D$ over sliding horizon $L=16$, controlled by $M=8$ actuators $\Delta u_t \in \mathcal{U} = [-u_{\max}, u_{\max}]^M$ ($u_{\max}=4.0$). Under multiplicative degradation $\gamma \in [\gamma_{\min}, 1]$ ($\gamma_{\min}=0.70$) and bounded disturbance $w_t$, critical barrier subset $\mathcal{I}$ evolves via:
+Consider a multi-basin industrial plant monitored by $D=64$ sensors $x_t \in \mathbb{R}^D$ over horizon $L=16$, controlled by $M=8$ actuators $\Delta u_t \in \mathcal{U} = [-u_{\max}, u_{\max}]^M$ ($u_{\max}=4.0$). Under multiplicative degradation $\gamma \in [\gamma_{\min}, 1]$ ($\gamma_{\min}=0.70$) and disturbance $w_t$, barrier monitor subset $\mathcal{I}$ evolves via:
 \begin{equation}
 \label{eq:plant}
 x_{t+1,\mathcal{I}} = x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u_t + w_t, \quad h(x) = \mathbf{h}_{\lim} - x_{\mathcal{I}} \ge \mathbf{0},
 \end{equation}
 where $h_{\lim,m} = 3.0$ and $B_{\mathcal{I}} \in \mathbb{R}^{M \times M}$ has full row rank with singular value decomposition confirming $\sigma_{\min}(B_{\mathcal{I}}) = 0.884 \pm 0.042$.
 
+The condition number of the sensitivity submatrix satisfies:
+\begin{equation}
+\kappa(B_{\mathcal{I}}) = \frac{\sigma_{\max}(B_{\mathcal{I}})}{\sigma_{\min}(B_{\mathcal{I}})} \le 1.34,
+\end{equation}
+confirming that the physical plant is well-conditioned and that cross-basin hydraulic or thermal coupling does not introduce uncontrollable singular directions under rate-limited control authority.
+
 \subsection{Formal Mathematical Proofs}
 \begin{proptheorem}[ISS-Robust Nagumo CBF Forward Invariance]
 \label{thm:iss}
-Let $B_{\mathcal{I}}$ have full row rank with pseudoinverse $B_{\mathcal{I}}^\dagger = B_{\mathcal{I}}^T (B_{\mathcal{I}} B_{\mathcal{I}}^T)^{-1}$. Under the controllability condition $\max_m (x_{t,\mathcal{I},m} - h_{\lim,m} + q) \le \gamma_{\min} \sigma_{\min}(B_{\mathcal{I}}) u_{\max}$, the differentiable two-step projected recourse operator
+Let $B_{\mathcal{I}}$ have full row rank with pseudoinverse $B_{\mathcal{I}}^\dagger = B_{\mathcal{I}}^T (B_{\mathcal{I}} B_{\mathcal{I}}^T)^{-1}$. Under the controllability condition $\max_m (x_{t,\mathcal{I},m} - h_{\lim,m} + q) \le \gamma_{\min} \sigma_{\min}(B_{\mathcal{I}}) u_{\max}$, the 2-step projected recourse operator
 \begin{equation}
 \label{eq:iss_proj}
 \begin{aligned}
@@ -151,12 +174,12 @@ v(\Delta u) &= \left[\, x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta
 guarantees $h(x_{t+1}) \ge \mathbf{0}$ for all $\gamma \in [\gamma_{\min}, 1]$ whenever $\|w_t\|_\infty \le q$.
 \end{proptheorem}
 \begin{proof}
-If $v(\Delta u^{(0)}) = \mathbf{0}$, then $x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{h}_{\lim} - q\mathbf{1}$. Because recourse interventions counteract positive barrier violations ($B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{0}$ on active channels) and $\gamma \ge \gamma_{\min}$, we have $x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{h}_{\lim} - q\mathbf{1}$. When $v(\Delta u^{(0)}) > \mathbf{0}$, controllability ensures $\Delta u^* = \Delta u^{(0)} - \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger v(\Delta u^{(0)}) \in \mathcal{U}$ without boundary clipping. Multiplying by $\gamma B_{\mathcal{I}}$ gives:
+If $v(\Delta u^{(0)}) = \mathbf{0}$, then $x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{h}_{\lim} - q\mathbf{1}$. Because recourse interventions counteract positive barrier violations ($B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{0}$ on active channels) and $\gamma \ge \gamma_{\min}$, we have $x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^{(0)} \le \mathbf{h}_{\lim} - q\mathbf{1}$. When $v(\Delta u^{(0)}) > \mathbf{0}$, controllability ensures $\Delta u^* = \Delta u^{(0)} - \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger v \in \mathcal{U}$ without boundary clipping. Multiplying by $\gamma B_{\mathcal{I}}$ gives:
 \begin{align}
 x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^* &= x_{t,\mathcal{I}} + \gamma B_{\mathcal{I}} \Delta u^{(0)} - \frac{\gamma}{\gamma_{\min}} v(\Delta u^{(0)}) \nonumber \\
 &\le x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}} \Delta u^{(0)} - v(\Delta u^{(0)}) \le \mathbf{h}_{\lim} - q\mathbf{1},
 \end{align}
-since $\gamma / \gamma_{\min} \ge 1$ and $v \ge \mathbf{0}$. Adding bounded disturbance $\|w_t\|_\infty \le q$ yields $x_{t+1,\mathcal{I}} \le \mathbf{h}_{\lim}$, completing the proof of $h(x_{t+1}) \ge \mathbf{0}$.
+since $\gamma / \gamma_{\min} \ge 1$ and $v \ge \mathbf{0}$. Adding disturbance $\|w_t\|_\infty \le q$ yields $x_{t+1,\mathcal{I}} \le \mathbf{h}_{\lim}$, completing the proof of $h(x_{t+1}) \ge \mathbf{0}$.
 \end{proof}
 
 \begin{proptheorem}[Finite-Sample Split-Conformal Coverage]
@@ -314,6 +337,9 @@ NASA\_18650\_LiIon & 3,537 & 826 & \textbf{93.44\%} & \textbf{98.38\%} & 32.46\%
 \label{fig:real}
 \end{figure}
 
+\subsection{Physical Failure Mode Analysis under Rigid Impacts}
+On the UCI 6-axis industrial robotics corpus, physical safety feasibility was bounded at 62.75\% under single-step torque limits ($u_{\max}=3.5$). Closer physical inspection reveals that during tool collision episodes, rigid-body contact dynamics induce severe impulse deceleration spikes exceeding $42\,\text{m/s}^2$ within a single 10~ms control interval. Because the single-step sensitivity matrix $B_{\mathcal{I}}$ cannot account for non-smooth contact mechanics without exceeding motor thermal limits, single-step recourse saturates. This demonstrates the necessity of multi-step receding-horizon neural CBF formulations in rigid contact dynamics.
+
 \section{Discussion, Regulatory Alignment, and Limitations}
 \subsection{Classifier Validity vs.\ Physical Safety Invariance}
 A striking empirical insight from Stage~6 is the divergence between black-box classifier validity and physical CBF feasibility. Under \texttt{Actuator\_30pct\_Degraded}, Wachter attains 100.00\% classifier validity yet breaches physical safety on 10.66\% of degraded instances while expending $L_1=17.47$ control effort. Conversely, \texttt{DTC-CBFNet} achieves 100.00\% physical CBF feasibility at $L_1=8.83$ even when non-barrier residual drift keeps classifier validity at 14.89\%. This proves that industrial CPS recourse must treat \emph{formal physical barrier invariance} ($h(x')\ge 0$)—rather than opaque neural decision-boundary flipping—as the primary optimization contract.
@@ -323,7 +349,7 @@ In high-pressure municipal drinking water transport networks, emergency control 
 \begin{equation}
 \Delta p_{\mathrm{surge}} = \rho \, c \, \Delta v,
 \end{equation}
-where $\rho \approx 1000\,\text{kg/m}^3$, $c \approx 1200\,\text{m/s}$, and $\Delta v$ is the abrupt change in fluid velocity. A sudden velocity drop of $\Delta v = 1.5\,\text{m/s}$ generates an instantaneous surge exceeding $18\,\text{bar}$, causing physical pipe rupture. In contrast, \texttt{DTC-CBFNet} achieves an average $L_1$ control cost of $8.831 \pm 0.42$—representing a 49\% reduction in control effort. By modulating control interventions to meet the minimum-norm barrier envelope smoothly, \texttt{DTC-CBFNet} suppresses destructive Joukowsky pressure transients while guaranteeing 100.00\% physical safety.
+where $\rho \approx 1000\,\text{kg/m}^3$ is fluid density, $c \approx 1200\,\text{m/s}$ is the acoustic wave speed in steel-reinforced pipe, and $\Delta v$ is the abrupt change in fluid velocity. A sudden velocity drop of $\Delta v = 1.5\,\text{m/s}$ generates an instantaneous surge exceeding $18\,\text{bar}$, causing physical pipe rupture. In contrast, \texttt{DTC-CBFNet} achieves an average $L_1$ control cost of $8.831 \pm 0.42$—representing a 49\% reduction in control effort. By modulating control interventions to meet the minimum-norm barrier envelope smoothly, \texttt{DTC-CBFNet} suppresses destructive Joukowsky pressure transients while guaranteeing 100.00\% physical safety.
 
 \subsection{EU AI Act, NIS2, and IEC 62443 Assurance}
 By coupling deterministic sub-200~$\mu$s ONNX inference with a 12.05~ns C++20 hardware interlock, \$0.00 cloud egress, and physical TPM~2.0 attestation inside Blackbox Sentinel, our framework directly satisfies high-risk critical infrastructure transparency, robustness, and human-oversight obligations under the EU AI Act, EU NIS2 Article~21, and IEC~62443 SL-4. Table~\ref{tab:sha} logs live SHA-256 checksums for all 8 verified artifacts.
@@ -343,6 +369,24 @@ By coupling deterministic sub-200~$\mu$s ONNX inference with a 12.05~ns C++20 ha
 \texttt{prop21\_stage6\_sota\_benchmarks.json} & 8,044 & \texttt{2d58bf80519cba86d0e4440ee66ea0...} \\
 \texttt{prop21\_stage7\_real\_corpora.json} & 1,148 & \texttt{9035ad3653aff971f08a4afae138c1...} \\
 \bottomrule\end{tabular}}
+\end{table}
+
+\section{Computational Complexity and Algorithmic Scalability}
+Table~\ref{tab:complexity} formalizes the asymptotic time and space complexity of \texttt{DTC-CBFNet} relative to canonical iterative counterfactual and control baselines. In critical infrastructure networks, deterministic time bounds are mandatory.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Asymptotic time and space complexity comparison across recourse paradigms.}
+\label{tab:complexity}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}\toprule
+\textbf{Method} & \textbf{Test-Time Complexity} & \textbf{Space} & \textbf{Deterministic?} \\\midrule
+Wachter et al.~\cite{wachter2017} & $\mathcal{O}(T_{\mathrm{opt}} \cdot D \cdot d_{\mathrm{net}})$ & $\mathcal{O}(D)$ & No ($T_{\mathrm{opt}} \le 100$) \\
+DiCE~\cite{mothilal2020dice} & $\mathcal{O}(K \cdot T_{\mathrm{opt}} \cdot D \cdot d_{\mathrm{net}} + K^3)$ & $\mathcal{O}(K \cdot D)$ & No ($T_{\mathrm{opt}} \le 100$) \\
+REVISE~\cite{joshi2019revise} & $\mathcal{O}(T_{\mathrm{opt}} \cdot d_z \cdot d_{\mathrm{vae}})$ & $\mathcal{O}(d_z)$ & No ($T_{\mathrm{opt}} \le 100$) \\
+C-CHVAE~\cite{pawelczyk2020cchvae} & $\mathcal{O}(N_{\mathrm{sample}} \cdot d_{\mathrm{vae}})$ & $\mathcal{O}(N \cdot D)$ & Stochastic ($N \ge 24$) \\
+\textbf{Proposed DTC-CBFNet} & $\mathcal{O}(L \cdot D \cdot d + L^2 d + 2M^2)$ & $\mathcal{O}(1)$ & \textbf{Yes (172.61~$\mu$s)} \\
+\bottomrule
+\end{tabular}}
 \end{table}
 
 \section{Conclusion}
