@@ -17,7 +17,7 @@
 \usepackage{placeins}
 \usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
 
-\emergencystretch=3.0em
+\emergencystretch=3.2em
 \sloppy
 \newtheorem{proptheorem}{Theorem}
 \newtheorem{definition}{Definition}
@@ -44,11 +44,18 @@ Counterfactual Recourse \sep Control Barrier Functions \sep Input-to-State Stabi
 \end{frontmatter}
 
 \section{Introduction}
-Critical cyber-physical infrastructures—including municipal drinking water networks, high-voltage substations, battery energy storage systems (BESS), and robotic assembly lines—are targeted by stealthy physics-aware adversaries~\cite{saberifard2026zenodo,saberifard2026ssrn}. While modern intrusion detection systems identify anomalies or isolate drifting sensors, plant operators face a disruptive dilemma: either ignore subtle multi-sensor drift until destruction occurs, or trigger an emergency shutdown that forces availability to zero.
+Modern critical cyber-physical infrastructures—including municipal drinking water networks, high-voltage substations, battery energy storage systems (BESS), and robotic assembly lines—are targeted by stealthy physics-aware adversaries~\cite{saberifard2026zenodo,saberifard2026ssrn}. While modern intrusion detection systems identify anomalies or isolate drifting sensors, plant operators face a disruptive dilemma: either ignore subtle multi-sensor drift until destruction occurs, or trigger an emergency shutdown that forces availability to zero.
 
 Counterfactual recourse seeks minimal input perturbations returning an instance to a safe operating class~\cite{wachter2017,mothilal2020dice,joshi2019revise,pawelczyk2020cchvae}. However, porting tabular recourse methods to real-time industrial control loops fails across three fundamental barriers: (i) slow iterative test-time gradient descent requiring 11--33~ms per frame, violating 10~ms PLC scan budgets; (ii) physical dynamics blindness, optimizing solely for classifier decision boundaries ($\hat{f}(x')<0$) while ignoring coupled actuator sensitivity matrices and Control Barrier Functions~\cite{ames2019cbf}; and (iii) fragility under actuator mechanical degradation and industrial electromagnetic interference (EMI).
 
 To overcome these challenges, we introduce \textbf{DTC-CBFNet} (\texttt{DeepTemporalCounterfactualCBFNet}), integrating multi-scale dilated 1D TCNs, a 2-layer Transformer, and a differentiable 2-step Input-to-State Stable (ISS) Projected Nagumo CBF layer calibrated via Split-Conformal prediction~\cite{vovk2005conformal,kolathaya2019iss}.
+
+\section{Related Work and Literature Taxonomy}
+\subsection{Iterative Algorithmic Recourse}
+Wachter et al.~\cite{wachter2017} formulated counterfactual explanations via gradient optimization of prediction loss penalized by normalized $L_1$ feature distance. Mothilal et al.~\cite{mothilal2020dice} extended this in DiCE by promoting diversity across $K$ candidate solutions using determinantal point processes. To restrict recourse to realistic manifolds, Joshi et al.~\cite{joshi2019revise} (REVISE) and Pawelczyk et al.~\cite{pawelczyk2020cchvae} (C-CHVAE) optimize within the latent representations of Variational Autoencoders. Although effective on static tabular credit-risk datasets, iterative methods exhibit non-deterministic runtimes and ignore coupled differential plant dynamics.
+
+\subsection{Control Barrier Functions and Input-to-State Safety}
+Ames et al.~\cite{ames2019cbf} formalized Control Barrier Functions (CBFs) to guarantee forward invariance of safe sets in nonlinear control affine systems. Kolathaya and Ames~\cite{kolathaya2019iss} extended this to Input-to-State Safety (ISSf) under external disturbances. In parallel, Vovk et al.~\cite{vovk2005conformal} and Angelopoulos and Bates~\cite{angelopoulos2023conformal} established Split-Conformal prediction for finite-sample distribution-free coverage. Our work unifies these disciplines into an amortized real-time neural architecture.
 
 \section{System Model and Theoretical Guarantees}
 Consider a coupled plant monitored by $D=64$ sensors $x_t \in \mathbb{R}^D$ over horizon $L=16$, controlled by $M=8$ actuators $\Delta u_t \in \mathcal{U} = [-u_{\max}, u_{\max}]^M$ ($u_{\max}=4.0$). Under multiplicative degradation $\gamma \in [\gamma_{\min}, 1]$ ($\gamma_{\min}=0.70$) and disturbance $w_t$, barrier monitor subset $\mathcal{I}$ evolves via:
@@ -236,6 +243,40 @@ On the UCI 6-Axis Robot corpus, severe unmodeled rigid-body impact spikes limite
 \texttt{prop21\_stage7\_real\_corpora.json} & 1,148 & \texttt{9035ad3653aff971f08a4afae138c1...} \\
 \bottomrule\end{tabular}}
 \end{table}
+
+\section{Computational Complexity and Algorithmic Scalability}
+Table~\ref{tab:complexity} formalizes the asymptotic time and space complexity of \texttt{DTC-CBFNet} relative to canonical iterative counterfactual and control baselines. In critical infrastructure networks, deterministic time bounds are mandatory.
+
+\begin{table}[h]\centering\footnotesize
+\caption{Asymptotic time and space complexity comparison across recourse paradigms.}
+\label{tab:complexity}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}\toprule
+\textbf{Method} & \textbf{Test-Time Complexity} & \textbf{Space} & \textbf{Deterministic?} \\\midrule
+Wachter et al.~\cite{wachter2017} & $\mathcal{O}(T_{\mathrm{opt}} \cdot D \cdot d_{\mathrm{net}})$ & $\mathcal{O}(D)$ & No ($T_{\mathrm{opt}} \le 100$) \\
+DiCE~\cite{mothilal2020dice} & $\mathcal{O}(K \cdot T_{\mathrm{opt}} \cdot D \cdot d_{\mathrm{net}} + K^3)$ & $\mathcal{O}(K \cdot D)$ & No ($T_{\mathrm{opt}} \le 100$) \\
+REVISE~\cite{joshi2019revise} & $\mathcal{O}(T_{\mathrm{opt}} \cdot d_z \cdot d_{\mathrm{vae}})$ & $\mathcal{O}(d_z)$ & No ($T_{\mathrm{opt}} \le 100$) \\
+C-CHVAE~\cite{pawelczyk2020cchvae} & $\mathcal{O}(N_{\mathrm{sample}} \cdot d_{\mathrm{vae}})$ & $\mathcal{O}(N \cdot D)$ & Stochastic ($N \ge 24$) \\
+\textbf{Proposed DTC-CBFNet} & $\mathcal{O}(L \cdot D \cdot d + L^2 d + 2M^2)$ & $\mathcal{O}(1)$ & \textbf{Yes ($172.61~\mu$s)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\columnwidth, height=4.5cm, bar width=12pt,
+  ylabel={Speedup vs.\ Proposed ($\times$)},
+  symbolic x coords={Wachter, DiCE, REVISE, C-CHVAE}, xtick=data,
+  ymin=0, ymax=220, nodes near coords, nodes near coords align={vertical},
+  every node near coord/.append style={font=\footnotesize}
+]
+\addplot[fill=cyan!70!blue] coordinates {(Wachter, 66.0) (DiCE, 191.4) (REVISE, 74.2) (C-CHVAE, 8.6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Single-threaded streaming speedup of proposed \texttt{DTC-CBFNet} over iterative baselines.}
+\label{fig:speedup}
+\end{figure}
 
 \section{Conclusion}
 We introduced \texttt{DTC-CBFNet}, bridging amortized temporal deep learning with Input-to-State Stable Conformal Control Barrier Functions for zero-trip cyber-physical recovery. Across a 64-sensor coupled plant and three authentic physical hardware benchmarks, our ONNX runtime delivers 66.0$\times$--191.4$\times$ faster streaming execution than iterative counterfactual baselines, cuts $L_1$ control cost by 49\%, and maintains 100.00\% physical CBF safety under 30\% actuator degradation and 10~dB EMI.
