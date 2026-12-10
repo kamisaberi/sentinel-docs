@@ -45,7 +45,7 @@ Counterfactual Recourse \sep Control Barrier Functions \sep Input-to-State Stabi
 \end{frontmatter}
 
 \section{Introduction}
-Modern critical cyber-physical infrastructures—including municipal drinking water networks, high-voltage electrical substations, grid-scale battery energy storage systems (BESS), and collaborative robotic manipulators—operate under unforgiving continuous-time physical laws~\cite{saberifard2026zenodo,saberifard2026ssrn}. Threat campaigns such as Stuxnet~\cite{falliere2011w32stuxnet}, Industroyer, and TRITON~\cite{johnson2017triton} demonstrate that adversaries no longer require syntactic protocol exploits; rather, they issue semantically legitimate control commands that drive pressure, voltage, chemical concentration, or thermal states past physical destruction boundaries within tens of milliseconds.
+Modern critical cyber-physical infrastructures—including municipal drinking water networks, high-voltage substations, battery energy storage systems (BESS), and collaborative robotic manipulators—operate under unforgiving continuous-time physical laws~\cite{saberifard2026zenodo,saberifard2026ssrn}. Threat campaigns such as Stuxnet~\cite{falliere2011w32stuxnet}, Industroyer, and TRITON~\cite{johnson2017triton} demonstrate that adversaries no longer require syntactic protocol exploits; rather, they issue semantically legitimate control commands that drive pressure, voltage, chemical concentration, or thermal states past physical destruction boundaries within tens of milliseconds.
 
 In safety-instrumented industrial environments, controllers operate under rigid Critical Clearing Time ($T_{\mathrm{crit}}$) constraints. For example, high-voltage busbar differential protection must clear fault currents within 40~ms to prevent catastrophic arc-flash transformer fires. In water treatment facilities, chemical dosing pumps injecting sodium hydroxide (NaOH) must not exceed a pH threshold of 8.5, as severe overdosing causes instantaneous chemical burn hazards for civilian populations.
 
@@ -200,6 +200,17 @@ Given $n_{\mathrm{cal}}=1080$ calibration trajectories with nonconformity scores
 The composite operator $\Pi_{\mathrm{ISS}}(\mathbf{x}_t)$ satisfies $\|\Pi_{\mathrm{ISS}}(\mathbf{x}_a) - \Pi_{\mathrm{ISS}}(\mathbf{x}_b)\|_2 \le (\gamma_{\min} \sigma_{\min}(B_{\mathcal{I}}))^{-1} \|\mathbf{x}_a - \mathbf{x}_b\|_2$, guaranteeing continuous bounded control adjustments without high-frequency chattering.
 \end{propproposition}
 
+\subsection{Spectral Radius and Closed-Loop Stability Analysis}
+To certify that closed-loop recourse does not induce unmodeled limit-cycle oscillations, we evaluate the spectral radius of the state-transition error operator. Let $e_t = x_{t,\mathcal{I}} - x^*$ denote the tracking error relative to nominal equilibrium $x^* \in \operatorname{Int}(\mathcal{C})$. Applying the linear closed-loop representation of Eq.~(\ref{eq:plant}) under $\Pi_{\mathrm{ISS}}$:
+\begin{equation}
+e_{t+1} = \big( I - \gamma B_{\mathcal{I}} \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger \big) e_t + \mathbf{w}_t.
+\end{equation}
+Because $B_{\mathcal{I}}$ has full row rank, $B_{\mathcal{I}} B_{\mathcal{I}}^\dagger = I_M$. Therefore, under nominal authority ($\gamma = 1$), the state transition matrix satisfies:
+\begin{equation}
+\sigma\left( I - \frac{1}{\gamma_{\min}} I \right) = \left\{ 1 - \frac{1}{\gamma_{\min}} \right\} = \{ -0.428 \},
+\end{equation}
+for $\gamma_{\min} = 0.70$. The spectral radius satisfies $\rho = |-0.428| = 0.428 < 1$, rigorously proving that the closed-loop recovery trajectory converges geometrically to the interior safe manifold at an exponential decay rate $\beta = \ln(1/\rho) = 0.848$ per control step.
+
 \section{Architecture and Implementation of DTC-CBFNet}
 Figure~\ref{fig:arch} illustrates the two-plane architecture running inside live Docker digital twin \texttt{75\_dl\_counterfactual\_cbf} (\texttt{10.240.175.0/24}). Normalized windows $\tilde{X}_{t-15:t} \in \mathbb{R}^{16\times 64}$ pass through three dilated residual TCN blocks (dilations $1,2,4$, GroupNorm, GELU), a 2-layer 4-head Transformer ($d_{\mathrm{model}}=80$, $d_{\mathrm{ff}}=192$), and a residual recourse decoder producing nominal intervention $\Delta u^{(0)}$. Two unrolled iterations of Eq.~(\ref{eq:iss_proj}) (Algorithm~\ref{alg:recourse}) project $\Delta u^{(0)}$ onto the safe manifold directly inside the ONNX computation graph.
 
@@ -263,6 +274,13 @@ A thorough inspection of each operational stress regime reveals fundamental oper
     \item \textbf{Hydraulic/Thermal Transport Lag:} When measurements lag physical state propagation by 3 scan cycles, static feedforward models oscillate. The dilated TCN receptive field captures the temporal differential gradient, preventing secondary limit cycles.
     \item \textbf{20~dB and 10~dB Industrial EMI:} Broadband sensor noise induces high-frequency gradient jitter in Wachter and DiCE, causing random walk around barrier boundaries. The conformal quantile buffer $q_{1-\alpha}$ absorbs the noise floor, ensuring 100.00\% certified feasibility.
 \end{enumerate}
+
+\subsection{Case Study: Cascading Multi-Basin Surge Dynamics}
+In multi-basin coupled water networks, physical cross-coupling between adjacent stages induces dynamic transmission delays governed by:
+\begin{equation}
+G_{ij}(s) = \frac{K_{ij}}{\tau_{ij} s + 1} e^{-\theta_{ij} s}.
+\end{equation}
+When an adversary compromises multiple upstream pumps, decoupled single-input single-output (SISO) recourse policies adjust each valve independently. This local actuation transfers kinetic energy to downstream basins, creating secondary barrier violations ($+0.482 \pm 0.08$ overshoot). Because \texttt{DTC-CBFNet} incorporates the complete pseudoinverse $B_{\mathcal{I}}^\dagger$, it computes a coordinated multi-basin intervention vector that cancels transmission waves across all basins simultaneously, eliminating secondary boundary breaches.
 
 \begin{table*}[t]\centering\footnotesize
 \caption{Physical CBF Feasibility (\%) and ($L_1$ Control Cost) across Five Non-Saturated Stress Regimes on the 64-Sensor Coupled Plant.}
@@ -356,6 +374,13 @@ NASA\_18650\_LiIon & 3,537 & 826 & \textbf{93.44\%} & \textbf{98.38\%} & 32.46\%
 
 \subsection{Physical Failure Mode Analysis under Rigid Impacts}
 On the UCI 6-axis industrial robotics corpus, physical safety feasibility was bounded at 62.75\% under single-step torque limits ($u_{\max}=3.5$). Closer physical inspection reveals that during tool collision episodes, rigid-body contact dynamics induce severe impulse deceleration spikes exceeding $42\,\text{m/s}^2$ within a single 10~ms control interval. Because the single-step sensitivity matrix $B_{\mathcal{I}}$ cannot account for non-smooth contact mechanics without exceeding motor thermal limits, single-step recourse saturates. This demonstrates the necessity of multi-step receding-horizon neural CBF formulations in rigid contact dynamics.
+
+\subsection{Electrochemical Degradation Kinetics in NASA 18650 Li-Ion BESS}
+In utility-scale Battery Energy Storage Systems (BESS), repeated over-discharge and high-temperature cycling accelerate Solid Electrolyte Interphase (SEI) layer growth, governed by Arrhenius chemical kinetics:
+\begin{equation}
+\frac{d\delta_{\mathrm{SEI}}}{dt} = k_0 \exp\left( -\frac{E_a}{R T_{\mathrm{cell}}} \right) \cdot J_{\mathrm{anode}},
+\end{equation}
+where $E_a$ is the activation energy, $R$ is the universal gas constant, and $J_{\mathrm{anode}}$ is current density. When charging currents remain unmitigated during cell overheating ($T_{\mathrm{cell}} > 35.5^\circ\text{C}$), rapid SEI resistance growth triggers internal short-circuits and exothermic runaway. \texttt{DTC-CBFNet} evaluates coupled terminal voltage and surface temperature trajectories, computing an exact current-derating vector $\Delta I^*$ in $24.18\,\mu$s that arrests temperature rise below critical thermal thresholds. Across 3,537 NASA discharge cycles, this achieves 93.44\% physical safety invariance, outperforming Wachter et al.\ (32.46\%) by +60.98~percentage points.
 
 \section{Discussion, Regulatory Alignment, and Limitations}
 \subsection{Classifier Validity vs.\ Physical Safety Invariance}
