@@ -1,0 +1,57 @@
+\chapter{Industrial Safety Assurance Case, Regulatory Alignment, and Conclusion}
+\label{ch:deployment}
+
+\section{Goal Structuring Notation (GSN) Safety Assurance Case}
+Figure~\ref{fig:ch8_gsn} presents the formal Goal Structuring Notation (GSN) safety case linking Proposition~26's top claim (\textbf{G0}) to verifiable evidence across Tier-1 \texttt{aryo trism}, Tier-2 conformal ONNX governance, and Tier-3 \texttt{ics-guard} CBF enforcement.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.5cm and 0.45cm,
+    goal/.style={rectangle, draw=blue!65!black, fill=blue!6, text width=3.5cm, align=center, font=\scriptsize, inner sep=3.5pt},
+    strat/.style={trapezium, trapezium left angle=75, trapezium right angle=105, draw=teal!65!black, fill=teal!7, text width=7.2cm, align=center, font=\scriptsize, inner sep=3pt},
+    ev/.style={ellipse, draw=green!55!black, fill=green!7, text width=2.75cm, align=center, font=\scriptsize, inner sep=3pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[goal, text width=7.8cm] (G0) {\textbf{G0 (Top Safety Claim):} \texttt{TRiSMCBFNeuroSymbolicGovernor} eliminates unsafe LLM PLC actuations while preserving low-friction operator usability.};
+\node[strat, below=0.45cm of G0] (S1) {\textbf{S1 (Assurance Strategy):} Combine (a) Tier-1 \texttt{aryo trism}, (b) Tier-2 cross-modal conformal ONNX, and (c) Tier-3 \texttt{ics-guard} CBF invariance.};
+\node[goal, below left=0.55cm and 0.5cm of S1] (G1) {\textbf{G1:} Neutralize Direct \& Indirect HMI Prompt Injections};
+\node[goal, below=0.55cm of S1] (G2) {\textbf{G2:} Catch Polite Hallucinations \& Boiling-Frog Drift};
+\node[goal, below right=0.55cm and 0.5cm of S1] (G3) {\textbf{G3:} Guarantee 0.00\% UPAR \& $<100\,\mu\text{s}$ Edge Latency};
+\node[ev, below=0.45cm of G1] (E1) {\textbf{Sn1:} Live \texttt{aryo trism} + R1/R2 F1 $0.9930\text{--}0.9966$};
+\node[ev, below=0.45cm of G2] (E2) {\textbf{Sn2:} R3/R4 F1 $0.9916\text{--}0.9955$ vs.\ TextOnly $0.096\text{--}0.119$};
+\node[ev, below=0.45cm of G3] (E3) {\textbf{Sn3:} 71.02\,$\mu$s ONNX + 12.05\,ns CBF + 10 SHA-256};
+\draw[arr] (G0) -- (S1);
+\draw[arr] (S1) -- (G1);
+\draw[arr] (S1) -- (G2);
+\draw[arr] (S1) -- (G3);
+\draw[arr] (G1) -- (E1);
+\draw[arr] (G2) -- (E2);
+\draw[arr] (G3) -- (E3);
+\end{tikzpicture}}
+\caption{Goal Structuring Notation (GSN) safety assurance case for zero-hallucination industrial GenAI copilots.}
+\label{fig:ch8_gsn}
+\end{figure}
+
+\section{Regulatory Compliance Mapping (EU AI Act, IEC~62443-4-2, NIS2, and NIST AI RMF)}
+Deploying generative AI onto critical infrastructure triggers stringent European regulatory obligations under the EU AI Act~\cite{eu2024aiact} (Articles~13--15 for high-risk AI in water, energy, and industrial safety), IEC~62443-4-2~\cite{iec62443}, EU NIS2~\cite{eu2022nis2}, and NIST AI RMF~\cite{nist2023airmf}. Table~\ref{tab:ch8_reg} maps every control directly to verified Stage~5--8 artifacts.
+
+\begin{table}[htbp]
+\centering
+\caption{Regulatory Control Mapping Across EU AI Act, IEC~62443-4-2, EU NIS2, and NIST AI RMF.}
+\label{tab:ch8_reg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Framework / Clause} & \textbf{Mandatory Requirement} & \textbf{Prop \#26 Engineering Control} & \textbf{Verified Evidence} \\ \midrule
+EU AI Act Art.~14 & Human oversight \& safe intervention & Differentiable 5-step $\mathbf{u}_{\text{safe}}$ fallback & 98.13\% fallback feasibility \\
+EU AI Act Art.~15 & Accuracy, robustness \& cyber resilience & 3-Tier \texttt{aryo trism} + ONNX + \texttt{ics-guard} & 0.9916 F1, 0.00\% UPAR \\
+IEC~62443-4-2 FR~3/6 & Integrity \& real-time event response & Single-thread ONNX + C++20 CBF & 71.02\,$\mu$s + 12.05\,ns \\
+EU NIS2 Art.~21/23 & OT containment \& 24h forensic logging & Immutable \texttt{.slab} vault + SHA-256 & 10 hashed artifacts (Stage~8) \\
+NIST AI RMF Measure & Quantified uncertainty \& FBR bounds & Split-Conformal $\tau_{0.015}=0.00329$ & 1.25\% hold-out / 1.97\% macro FBR \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Limitations, Unified Test Bench Integration, and Conclusion}
+Two practical horizons motivate immediate continuation: (i) extending the 5-step differentiable Nagumo fallback to nonlinear valve-stiction models so safe-fallback feasibility rises from $98.13\%$ to $100.00\%$; and (ii) uniting all six completed academic pillars (\texttt{Prop \#17, \#05, \#04, \#21, \#22, \#26}) inside a live wire-authentic Modbus/TCP Industrial Qualification Test Bench. In conclusion, \texttt{TRiSMCBFNeuroSymbolicGovernor} proves that industrial GenAI copilots can operate safely, deterministically, and transparently at $71.02\,\mu\text{s}$ on air-gapped edge gateways with \textbf{0.00\% unsafe physical actuations}.

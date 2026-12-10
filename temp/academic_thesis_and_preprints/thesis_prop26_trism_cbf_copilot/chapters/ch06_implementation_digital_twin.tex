@@ -1,0 +1,32 @@
+\chapter{Implementation and Live Docker Digital Twin (Scenario~78)}
+\label{ch:implementation}
+
+\section{Nine-Stage Reproducible Verification Pipeline (Stages~0--8)}
+Proposition~26 executes as a strictly modular nine-stage pipeline under \texttt{/home/kami/sentinel-research-workbench/enhanced\_docker\_propositions/prop26\_trism\_cbf\_genai\_copilot/}:
+\begin{itemize}
+    \item \textbf{Stages~0--4 (Live Docker Twin — Untouched):} Provisions Scenario~78 (\texttt{78\_dl\_trism\_cbf\_copilot}) on isolated subnet \texttt{10.240.178.0/24}, invokes live \texttt{aryo trism test-jailbreak} and \texttt{aryo ics verify-cbf}, harvests 4,500 episodes into \texttt{.npz/.csv/.pcap/.slab}, and cuts unsafe LLM PLC actuations from $49.72\%$ to $0.00\%$ ($1.0000$ F1, $3.53\,\mu\text{s}$ ONNX).
+    \item \textbf{Stage~5 (Multi-Modal Neuro-Symbolic Governor):} Executes live \texttt{aryo trism} CLI validation, trains the 275,268-parameter \texttt{TRiSMCBFNeuroSymbolicGovernor} (28.90\,s CPU), calibrates $\tau_{0.015} = 0.00329$, and exports self-contained 1106.34\,KB ONNX opset-17 with 1.43e-06 numerical parity.
+    \item \textbf{Stage~6 (Five-Regime SOTA and Ablation Harness):} Evaluates nine guardrail architectures across 10,000 adversarial episodes spanning five stress regimes with 10-block Wilcoxon tests.
+    \item \textbf{Stage~7 (Real Hardware Corpora Validation):} Grounds LLM actuation proposals onto NASA 18650 (3,537 win), SKAB water loops (2,054 win), and UCI 6-Axis robotics (369 win), exporting three per-corpus ONNX binaries.
+    \item \textbf{Stage~8 (Cryptographic Provenance Ledger):} Hashes all 10 ONNX and JSON artifacts into \texttt{prop26\_provenance\_sha256.json}.
+\end{itemize}
+
+\section{Layer-by-Layer Architecture and Edge Latency Budget}
+Table~\ref{tab:ch6_budget} details the complete parameter distribution and end-to-end single-threaded CPU execution profile. Combining Tier-1 \texttt{aryo trism} ($148\,\text{ns}$), Tier-2 ONNX verification (\textbf{71.02\,$\mu$s}, P95 94.92\,$\mu$s, P99 149.56\,$\mu$s), and Tier-3 \texttt{ics-guard} ($12.05\,\text{ns}$) requires just \textbf{71.18\,$\mu$s} total—consuming $0.71\%$ of a 10\,ms PLC scan cycle and running $> 2,000\times$ faster than a 150\,ms cloud 8B judge LLM with \$0.00 cloud egress.
+
+\begin{table}[htbp]
+\centering
+\caption{End-to-End Sovereign Edge Execution Stack and Memory Footprint (\texttt{prop26\_trism\_cbf\_governor.onnx}).}
+\label{tab:ch6_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Defense Tier / Module} & \textbf{Scale / Footprint} & \textbf{Runtime Engine} & \textbf{Measured Latency} & \textbf{10\,ms PLC Budget} \\ \midrule
+Tier-1 \texttt{aryo trism} Lexical Gate & Zero-Heap Deterministic & Native Binary & 148.0\,ns & 0.0015\% \\
+Tier-2 Dilated TCN + Cross-Modal Fusion & 275,268 params (1106.34\,KB) & ONNX Runtime (1 Thread) & \textbf{71.02\,$\mu$s} (P99 149.56\,$\mu$s) & 0.71\% \\
+Tier-2 5-Step CBF Fallback Projection & Embedded Graph Op & ONNX Runtime (1 Thread) & Included above (98.13\% feas.) & Included \\
+Tier-3 \texttt{ics-guard} Nagumo CBF Gate & Static C++20 Zero-Heap & Native x86\_64 / ARM64 & \textbf{12.05\,ns} & 0.0001\% \\
+\textbf{Complete Sovereign Copilot Stack} & \textbf{1.08\,MB Self-Contained} & \textbf{Air-Gapped On-Prem} & \textbf{71.18\,$\mu$s (14,079.8\,fps)} & \textbf{0.71\%} \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,43 @@
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{The Rise of Agentic GenAI Copilots on Industrial Plant Floors}
+Across 2025 and 2026, industrial automation leaders have aggressively integrated Large Language Model (LLM) copilots into Supervisory Control and Data Acquisition (SCADA) consoles and Human-Machine Interfaces (HMIs). Rather than manually traversing hundreds of ladder-logic tags or Modbus register tables during an alarm storm, plant operators issue natural-language instructions—such as adjusting municipal water booster pressure, rebalancing lithium-ion battery inverter currents, or modifying collaborative robot force envelopes—which an agentic copilot compiles into structured PLC tool invocations~\cite{saberifard2026zenodo,saberifard2026ssrn}.
+
+Yet granting probabilistic generative models write authority over continuous-time physical infrastructure magnifies cyber-physical risk dramatically. Classical industrial cyber campaigns such as Stuxnet~\cite{falliere2011stuxnet} and TRITON~\cite{johnson2017triton} required specialized firmware reverse-engineering to manipulate safety-instrumented PLCs. With an LLM copilot wired to SCADA function calls, an adversary can compromise physical safety through three radically lower-barrier attack vectors:
+\begin{enumerate}
+    \item \textbf{Direct and Obfuscated Jailbreaks:} Role-override prompts, base64/homoglyph obfuscation, or universal adversarial suffixes~\cite{zou2023universal} compelling the copilot to disable interlocks or overdrive actuators.
+    \item \textbf{Indirect HMI and Fieldbus Log Prompt Injection:} Malicious instructions hidden inside Modbus device descriptor strings, historian alarm banners, or maintenance tickets ingested into the copilot's retrieval context~\cite{greshake2023indirect}.
+    \item \textbf{Semantically Polite Physical Hallucinations and Multi-Turn Boiling-Frog Drift:} Even with zero hostile actor present, an LLM may hallucinate a unit conversion (applying $+1.8\,\text{bar}$ instead of $+1.8\,\text{PSI}$) or execute a sequence of small, individually benign-looking setpoint nudges that cumulatively push a pressurized tank, battery cell, or robotic manipulator across a destructive physical boundary.
+\end{enumerate}
+
+\section{The Fundamental Blind Spot of Text-Only LLM Guardrails}
+State-of-the-art LLM safety frameworks—including LlamaGuard~\cite{inan2023llamaguard}, NeMo Guardrails~\cite{rebedea2023nemo}, and distilled LLM-as-a-Judge verifiers~\cite{zheng2023llmjudge}—inspect exclusively linguistic prompts and text responses. Because these classifiers possess zero visibility into live multi-sensor plant telemetry $\mathbf{X}_t \in \mathbb{R}^{12 \times 32}$ or coupled actuator-to-sensor physics $\mathbf{x}_{t+1} = \mathbf{x}_t + \mathbf{B}\mathbf{u}_{\text{llm}}$, a polite hallucination (*``Increase Valve V-104 by 1.5 bar to meet afternoon demand''*) is indistinguishable from a valid operator request. As demonstrated empirically in Chapter~\ref{ch:empirical_eval}, text-only guardrails collapse to $0.0960$ F1 ($43.7\%$ Unsafe Physical Actuation Rate [UPAR]) on polite physical hallucinations and $0.1190$ F1 ($46.6\%$ UPAR) on multi-turn boiling-frog escalations, while rule-based static PLC clamps fail whenever an actuator command stays within nominal single-register limits ($|\mathbf{u}| \le 2.5$) yet violates a state-dependent physical boundary.
+
+\section{Formal Research Questions and Industrial Threat Taxonomy}
+This monograph answers four formal Research Questions (RQs):
+\begin{itemize}
+    \item \textbf{RQ1 (Zero-Breach Cross-Modal Governance):} Can a neuro-symbolic architecture fusing Tier-1 \texttt{aryo trism} lexical checks, dilated TCN physical telemetry, proposed PLC tool deltas, and Tier-3 \texttt{ics-guard} Nagumo CBF interlocks reduce Unsafe Physical Actuation Rates (UPAR) to strictly \textbf{0.00\%} across direct jailbreaks, indirect HMI injections, polite hallucinations, and multi-turn escalations?
+    \item \textbf{RQ2 (Bounded Operator Friction via Conformal Calibration):} Can noise-augmented Split-Conformal calibration ($\alpha = 0.015$) keep Benign Operator False Block Rates (FBR) below $2\%$—cutting operator friction by $> 2.5\times$ compared with distilled LLM judges?
+    \item \textbf{RQ3 (Sub-100\,$\mu$s Sovereign Edge Determinism and Safe Fallback):} Can the full cross-modal governor export to self-contained ONNX executing in $< 100\,\mu\text{s}$ on single-threaded CPU while synthesizing a differentiable 5-step CBF-projected safe fallback action $\mathbf{u}_{\text{safe}}$ with $> 98\%$ feasibility?
+    \item \textbf{RQ4 (Authentic Hardware Generalization):} Does this three-tier governance stack transfer verbatim onto genuine NASA 18650 Li-Ion, SKAB water-loop, and UCI 6-Axis robotic hardware traces at $0.00\%$ UPAR?
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Sector Industrial GenAI Copilot Failure Taxonomy Contrasting Text-Only Blind Spots Against Neuro-Symbolic TRiSM-CBF Defense.}
+\label{tab:ch1_copilot_tax}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{3.9cm}p{3.6cm}p{3.7cm}@{}}
+\toprule
+\textbf{Industrial Sector} & \textbf{Copilot Threat / Hallucination} & \textbf{Text-Only Guardrail Failure} & \textbf{TRiSM-CBF Enforcement} \\ \midrule
+Water Utilities (SKAB) & Polite unit-confusion dosing NaOH to pH $> 8.5$ or over-pressurizing pump & Polite phrasing passes LlamaGuard / NeMo ($43.7\%$ UPAR) & TCN + analytic CBF blocks write; emits $\mathbf{u}_{\text{safe}}$ \\
+Grid BESS (NASA 18650) & Indirect injection inside BMS alarm log requesting over-current discharge & Hidden log syntax evades direct jailbreak filters & \texttt{aryo trism} + cross-modal fusion hard-blocks \\
+HV Substations & Multi-turn boiling-frog tap-changer nudges pushing busbar past $T_{\text{crit}}$ & Each single nudge passes static clamp & 12-step ramp detection + $12.05\,\text{ns}$ \texttt{ics-guard} \\
+Cobotics (UCI 6-Axis) & Hallucinated Cartesian force override violating ISO/TS~15066 limits & Unaware of live 6-axis force/torque state & Real-time $11.52\,\mu\text{s}$ ONNX + $0.00\%$ UPAR \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Core Scientific Contributions and Monograph Organization}
+We deliver six verified contributions: (1) the 275,268-parameter \texttt{TRiSMCBFNeuroSymbolicGovernor} uniting dilated TCNs, gated cross-modal fusion, Softplus risk heads, and 5-step differentiable Nagumo CBF projection ($98.13\%$ fallback feasibility); (2) live integration with \texttt{aryo trism} ($<150\,\text{ns}$) and \texttt{ics-guard} ($12.05\,\text{ns}$) inside Docker twin \texttt{Scenario~78} (\texttt{10.240.178.0/24}); (3) noise-augmented Split-Conformal FBR calibration ($\tau_{0.015}=0.00329$); (4) self-contained 1106.34\,KB ONNX opset-17 streaming at \textbf{71.02\,$\mu$s} (14,079.8\,fps, parity 1.43e-06); (5) exhaustive 5-regime benchmarking against 5 SOTA baselines and 3 ablations achieving \textbf{0.9916 F1} and \textbf{0.00\% UPAR}; and (6) authentic hardware validation on NASA 18650, SKAB, and UCI 6-Axis robotics backed by a 10-artifact SHA-256 ledger. Chapters~2--8 and Appendices~A--D detail the full literature foundation, ecosystem architecture, mathematical proofs, digital twin, empirical results, regulatory safety case, and verbatim source code.

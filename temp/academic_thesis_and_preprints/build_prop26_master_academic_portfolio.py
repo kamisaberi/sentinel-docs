@@ -936,7 +936,7 @@ Table~\ref{{tab:appA_sha}} records the complete cryptographic SHA-256 provenance
 
     (ch_dir / "appC_governor_stages5_6.tex").write_text(r"""\chapter{Verbatim Source Code: Stages~5--6 Multi-Modal TRiSM-CBF Governor and SOTA Suite}
 \lstinputlisting[language=Python, caption={Stage 5: Multi-Modal Neuro-Symbolic TRiSM + CBF Governor.}]{appendices/stage5_train_trism_cbf_governor.py}
-\lstinputlisting[language=Python, caption={Stage 6: Five-Baseline SOTA Guardrail & Ablation Suite.}]{appendices/stage6_sota_copilot_guardrail_benchmarks.py}
+\lstinputlisting[language=Python, caption={Stage 6: Five-Baseline SOTA Guardrail \& Ablation Suite.}]{appendices/stage6_sota_copilot_guardrail_benchmarks.py}
 """, encoding="utf-8")
 
     (ch_dir / "appD_real_hardware_stages7_8.tex").write_text(r"""\chapter{Verbatim Source Code: Stages~7--8 Authentic Real Hardware Validation and Provenance}

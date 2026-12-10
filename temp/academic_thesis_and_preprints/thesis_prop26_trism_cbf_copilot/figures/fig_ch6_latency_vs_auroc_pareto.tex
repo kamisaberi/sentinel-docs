@@ -1,0 +1,39 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    width=13.5cm,
+    height=6.2cm,
+    xlabel={Inference Latency per Frame / Window ($\mu\text{s}$ — Lower is Better)},
+    ylabel={OOD Detection AUROC (\%) — Higher is Better},
+    xmin=0, xmax=42,
+    ymin=5, ymax=108,
+    ymajorgrids=true,
+    xmajorgrids=true,
+    grid style=dashed,
+    legend pos=south east,
+    legend style={font=\footnotesize}
+]
+% Optimal top-left corner shading
+\fill[teal!10] (axis cs:0,95) rectangle (axis cs:35,105);
+\node[font=\scriptsize\bfseries, text=teal!70!black] at (axis cs:18,103) {Optimal Real-Time High-Recall Zone ($<35\,\mu\text{s}$, $>99\%$ AUROC)};
+
+\addplot[only marks, mark=square*, mark size=3.5pt, color=teal!85!black] coordinates {(1.955,99.61) (8.786,100.0) (31.498,99.94) (31.795,100.0)};
+\addplot[only marks, mark=triangle*, mark size=3.5pt, color=red!75!black] coordinates {(1.955,79.24) (4.865,10.11) (18.614,54.64)};
+\addplot[only marks, mark=diamond*, mark size=3.5pt, color=orange!85!black] coordinates {(2.052,82.35) (10.711,27.86) (39.569,36.87)};
+\addplot[only marks, mark=o, mark size=3.5pt, color=blue!75!black] coordinates {(6.890,85.29) (12.254,46.30) (18.439,99.33)};
+
+\node[font=\tiny, anchor=west] at (axis cs:2.4,97.5) {Prop 5D ($1.96\,\mu\text{s}$)};
+\node[font=\tiny, anchor=west] at (axis cs:9.2,97.5) {Prop ONNX ($8.79\,\mu\text{s}$)};
+\node[font=\tiny, anchor=east] at (axis cs:31.0,96.5) {Prop SKAB/Wire ($31.5\text{--}31.8\,\mu\text{s}$)};
+\node[font=\tiny, anchor=west] at (axis cs:5.4,11.0) {TCN-MSP SKAB ($10.1\%$)};
+\node[font=\tiny, anchor=east] at (axis cs:39.0,40.5) {PatchTST Wire ($36.9\%$)};
+
+\legend{\textbf{Proposed Entropy-Gated XDR}, MSP / TCN-MSP, Energy / PatchTST, MC-Drop / Mamba}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Latency-versus-AUROC Pareto frontier demonstrating that Proposed Entropy-Gated XDR uniquely occupies the sub-$35\,\mu\text{s}$, $99.6\%\text{--}100.0\%$ AUROC optimality zone.}
+\label{fig:ch6_latency_vs_auroc_pareto}
+\end{figure}

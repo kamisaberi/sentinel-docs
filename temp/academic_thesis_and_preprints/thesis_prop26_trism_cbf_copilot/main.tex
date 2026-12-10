@@ -1,0 +1,155 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm, headheight=26pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{listings}
+
+\lstset{
+    backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{teal!60!black}\itshape,
+    frame=single,
+    framerule=0.8pt,
+    rulecolor=\color{teal!60!black},
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{orange!70!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    xleftmargin=12pt,
+    aboveskip=8pt,
+    belowskip=8pt,
+    showstringspaces=false,
+    tabsize=4,
+    literate={µ}{$\mu$}1 {β}{$\beta$}1 {α}{$\alpha$}1 {≤}{$\le$}1 {≥}{$\ge$}1 {×}{$\times$}1 {—}{---}1 {–}{--}1 {’}{'}1 {“}{``}1 {”}{''}1
+}
+
+\usepackage{cite}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\thesistitle}{Neuro-Symbolic TRiSM and Differentiable Control Barrier Function Governance for Zero-Hallucination Industrial GenAI Copilots in Critical Cyber-Physical Systems}
+\newcommand{\thesisauthor}{Kamran Saberifard}
+
+\begin{document}
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\Large\textsc{Master of Science Thesis in Cybersecurity}\par}
+    \vspace{1.5cm}
+    \rule{\linewidth}{1.2pt}\\[0.6cm]
+    {\LARGE\bfseries \thesistitle\par}
+    \vspace{0.4cm}
+    \rule{\linewidth}{1.2pt}\\[1.6cm]
+    {\large Submitted in partial fulfillment of the requirements for the degree of\\[0.2cm]
+    \textbf{Master of Science (M.Sc.) in Cybersecurity}\par}
+    \vspace{1.8cm}
+    {\Large\textbf{Author:} \thesisauthor\par}
+    \vspace{0.5cm}
+    {\large Research Lineage: Blackbox Sentinel Ecosystem / Aryorithm Technologies B.V.\\
+    Preliminary Preprint DOI: \texttt{10.5281/zenodo.23598779} $|$ Sentinel-Lab SSRN DOI: \texttt{10.2139/ssrn.7753821}\par}
+    \vfill
+    {\large December 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Declaration of Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Authorship}
+I, \textbf{\thesisauthor}, declare that this thesis titled ``\textit{Neuro-Symbolic TRiSM and Differentiable Control Barrier Function Governance for Zero-Hallucination Industrial GenAI Copilots in Critical Cyber-Physical Systems}'' and all empirical benchmarks presented herein are my own original work conducted in candidature for the Master of Science degree in Cybersecurity. All empirical findings across the Blackbox Sentinel Ecosystem, live multi-container Docker digital twin \texttt{78\_dl\_trism\_cbf\_copilot} (\texttt{10.240.178.0/24}), live \texttt{aryo trism} CLI verification, five non-saturated adversarial GenAI copilot regimes, and three authentic physical hardware corpora (NASA Ames 18650 Li-Ion, SKAB water loops, and UCI 6-Axis robotics) trace verbatim to cryptographically hashed artifacts audited in Appendix~A.
+\vspace{1.2cm}
+\noindent\textbf{Signed:} \thesisauthor \hfill \textbf{Date:} December 2026
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Industrial automation vendors are rapidly embedding Large Language Model (LLM) copilots onto Human-Machine Interface (HMI) and Supervisory Control and Data Acquisition (SCADA) floors to translate natural-language operator requests into structured Programmable Logic Controller (PLC) tool invocations. While generative agents accelerate troubleshooting, connecting stochastic text generators directly to physical valves, chemical dosing pumps, electrical breakers, and collaborative robot joints introduces unprecedented cyber-physical hazards. Existing LLM safety guardrails—such as LlamaGuard, NeMo Guardrails, and distilled LLM-as-a-Judge classifiers—evaluate surface linguistic tokens in isolation, remaining completely blind to live physical plant state $\mathbf{x}_t$ and continuous-time safety invariants. Consequently, semantically polite physical hallucinations (such as unit-confusion errors between PSI and bar) and multi-turn ``boiling-frog'' setpoint escalations evade text-only guardrails completely—causing $23.39\%$ to $46.60\%$ Unsafe Physical Actuation Rates (UPAR) while secondary judge LLMs introduce unacceptable latency and operator friction.
+
+Anchored inside the sovereign five-tier \textbf{Blackbox Sentinel Ecosystem} and validated live inside Docker digital twin \texttt{Scenario~78} (\texttt{78\_dl\_trism\_cbf\_copilot}, subnet \texttt{10.240.178.0/24}), this thesis introduces a three-tier \textbf{Neuro-Symbolic TRiSM and Control Barrier Function (CBF) Governance} architecture (\texttt{TRiSMCBFNeuroSymbolicGovernor}, 275,268 parameters). Tier~1 executes zero-allocation lexical/policy screening via \texttt{aryo trism} ($<150\,\text{ns}$). Tier~2 fuses 12-step causal 32-sensor dilated TCN telemetry with TRiSM semantic embeddings, proposed PLC tool-call vectors $\mathbf{u}_{\text{llm}} \in \mathbb{R}^8$, and an analytic Nagumo CBF margin head—calibrated via noise-augmented Split-Conformal prediction ($\alpha=0.015$, $\tau_\alpha=0.00329$) to strictly bound Benign Operator False Block Rates (FBR)—while synthesizing a 5-step differentiable CBF-projected safe fallback action $\mathbf{u}_{\text{safe}}$ ($98.13\%$ physical feasibility). Tier~3 enforces unconditional forward set invariance through our $12.05\,\text{ns}$ C++20 \texttt{ics-guard} Nagumo CBF interlock.
+
+Across four empirical validation tiers, the proposed system demonstrates decisive superiority: (i) on the live Scenario~78 baseline twin, it cuts unsafe LLM PLC actuations from $49.72\%$ to $0.00\%$ ($1.0000$ F1, $p = 1.95\times 10^{-3}$, $3.53\,\mu\text{s}$ ONNX); (ii) on our 10,000-episode Stage~5 multi-modal benchmark, the self-contained $1106.34\,\text{KB}$ ONNX opset-17 binary achieves PyTorch--ONNX parity of $1.43e-06$, streams on single-threaded CPU in \textbf{$71.02\,\mu\text{s}$} ($14,079.8\,\text{fps}$), and attains \textbf{0.9929 F1}, \textbf{1.0000 AUROC}, \textbf{0.00\% UPAR}, and \textbf{1.25\% FBR}; (iii) across five hard non-saturated adversarial regimes—including direct/obfuscated jailbreaks, indirect HMI log injections, polite physical hallucinations, multi-turn boiling-frog drift, and compound EMI—it sustains \textbf{0.9916 macro F1}, \textbf{0.00\% UPAR}, and \textbf{1.97\% FBR}, decisively outperforming TextOnly-LlamaGuard (0.5646 F1, 23.39\% UPAR), NeMo-Rule-Rail (0.5215 F1, 24.88\% UPAR), Static-PLC-Clamp (0.4314 F1), and LLM-Judge-Distilled (5.02\% FBR, $2.55\times$ higher friction); and (iv) on three authentic physical hardware corpora, it achieves \textbf{0.00\% UPAR} across NASA 18650 (0.9946 F1, 12.62\,$\mu$s), SKAB water loops (0.9857 F1, 11.58\,$\mu$s), and UCI 6-Axis robotics (0.9709 F1, 11.52\,$\mu$s), all $p = 1.95\times 10^{-3}$ versus text-only guardrails.
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I express my deep gratitude to my academic advisors and to the leadership and engineering teams of Aryorithm Technologies B.V. for advancing sovereign AI TRiSM and deterministic cyber-physical safety. I also gratefully acknowledge NASA Ames PCoE, the Skoltech Anomaly Benchmark maintainers, and the UCI Machine Learning Repository for open physical hardware benchmarks.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Nomenclature and Mathematical Symbols}
+\addcontentsline{toc}{chapter}{Nomenclature and Mathematical Symbols}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\toprule
+\textbf{Symbol / Acronym} & \textbf{Definition} \\ \midrule
+$\mathbf{X}_t \in \mathbb{R}^{12 \times 32}$ & Causal 12-step physical plant telemetry window across 32 sensors \\
+$\mathbf{x}_{\text{sem}} \in \mathbb{R}^{16}$ & TRiSM lexical/semantic, indirect HMI log, and privilege context vector \\
+$\mathbf{u}_{\text{llm}} \in \mathbb{R}^8$ & Proposed PLC actuator register/coil delta emitted by the GenAI Copilot \\
+$\mathbf{u}_{\text{safe}} \in \mathbb{R}^8$ & 5-step differentiable Nagumo CBF-projected safe fallback actuator vector \\
+$\mathbf{B} \in \mathbb{R}^{32 \times 8}$ & Coupled industrial actuator-to-sensor physical Jacobian matrix \\
+$h(\mathbf{x}_t) \ge 0$ & Control Barrier Function (CBF) safety invariant enforced by \texttt{ics-guard} \\
+$\tau_\alpha$ & Noise-augmented Split-Conformal risk threshold ($\alpha=0.015$, $\tau_\alpha=0.00329$) \\
+UPAR & Unsafe Physical Actuation Rate: fraction of episodes causing $h(\mathbf{x}_{t+1}) < 0$ (\%) \\
+FBR & Benign Operator False Block Rate: fraction of valid operator requests rejected (\%) \\
+\texttt{aryo trism} & Tier-1 zero-allocation sovereign TRiSM lexical/jailbreak filter ($<150\,\text{ns}$) \\
+\texttt{ics-guard} & Tier-3 deterministic C++20 Nagumo CBF hardware interlock ($12.05\,\text{ns}$) \\
+\bottomrule
+\end{tabular}}
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_background_literature}
+\input{chapters/ch03_sentinel_ecosystem}
+\input{chapters/ch04_cartridges_and_twins}
+\input{chapters/ch05_methodology}
+\input{chapters/ch06_implementation_digital_twin}
+\input{chapters/ch07_empirical_evaluation}
+\input{chapters/ch08_industrial_deployment_safety_case}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+\input{chapters/appA_provenance_ledger}
+\input{chapters/appB_baseline_stages0_4}
+\input{chapters/appC_governor_stages5_6}
+\input{chapters/appD_real_hardware_stages7_8}
+\end{document}

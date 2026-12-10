@@ -1,0 +1,31 @@
+\chapter{Background and Literature Review}
+\label{ch:background}
+
+\section{LLM Safety Guardrails and Prompt-Injection Defenses}
+Modern LLM alignment pipelines rely on input-output classification guardrails to screen toxic or policy-violating exchanges. LlamaGuard~\cite{inan2023llamaguard} fine-tunes an instruction-tuned language model on a safety risk taxonomy to classify prompts and completions. NeMo Guardrails~\cite{rebedea2023nemo} introduces programmable topical and dialog rails using embedding similarity and declarative Colang rules. LLM-as-a-Judge frameworks~\cite{zheng2023llmjudge} deploy secondary transformer verifiers to evaluate candidate actions prior to execution.
+
+However, the OWASP Top 10 for LLM Applications~\cite{owasp2025llm} and NIST AI RMF~\cite{nist2023airmf} highlight severe structural vulnerabilities whenever LLMs invoke external tools. Zou et al.~\cite{zou2023universal} demonstrated universal transferable jailbreak suffixes bypassing surface alignment, while Greshake et al.~\cite{greshake2023indirect} proved that indirect prompt injections embedded in retrieved external data (e.g., industrial alarm logs or Modbus device strings) hijack agentic tool execution even when the human operator is entirely benign.
+
+\section{Why Linguistic Guardrails Fail in Cyber-Physical Systems}
+Even a theoretically perfect natural-language classifier cannot protect a physical plant. Physical safety is a joint property of the current continuous state $\mathbf{x}_t$, its temporal trajectory $\mathbf{X}_t$, the plant Jacobian $\mathbf{B}$, and the proposed actuator vector $\mathbf{u}_{\text{llm}}$. A syntactically polite, domain-authorized prompt requesting a $+1.5\,\text{bar}$ pressure increase is safe when tank pressure stands at $2.0\,\text{bar}$, yet catastrophic when tank pressure stands at $4.0\,\text{bar}$ near a $4.5\,\text{bar}$ burst limit. Conversely, static single-register PLC clamps ($|\mathbf{u}_{\text{llm}}| \le u_{\max}$) ignore both semantic prompt injections executing within nominal actuator bounds and cumulative multi-turn escalations.
+
+\section{Control Barrier Functions and Split-Conformal Risk Calibration}
+Ames et al.~\cite{ames2019cbf} established Control Barrier Functions (CBFs) as a rigorous mathematical mechanism guaranteeing forward invariance of a safe physical set $\mathcal{C} = \{\mathbf{x} : h(\mathbf{x}) \ge 0\}$ via the Nagumo inequality $\dot{h}(\mathbf{x}, \mathbf{u}) + \gamma h(\mathbf{x}) \ge 0$. In parallel, Split-Conformal Prediction~\cite{vovk2005conformal,angelopoulos2023conformal} delivers distribution-free finite-sample false-alarm control without Gaussian assumptions. Uniting sub-microsecond TRiSM lexical checks (\texttt{aryo trism}), cross-modal conformal neural verification, and nanosecond C++20 CBF interlocks (\texttt{ics-guard}) closes the gap between probabilistic generative AI and deterministic safety-instrumented OT engineering.
+
+\begin{table}[htbp]
+\centering
+\caption{Capability Gap Matrix Comparing Canonical LLM/OT Guardrails Against Proposed \texttt{TRiSMCBFNeuroSymbolicGovernor}.}
+\label{tab:ch2_gap}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Guardrail Family} & \textbf{Indirect HMI} & \textbf{Polite Phys.} & \textbf{Multi-Turn} & \textbf{Conformal} & \textbf{Sub-100\,$\mu$s} & \textbf{0.00\% UPAR} \\
+ & \textbf{Injection} & \textbf{Hallucination} & \textbf{Boiling Frog} & \textbf{FBR Bound} & \textbf{Edge CPU} & \textbf{CBF Backstop} \\ \midrule
+LlamaGuard / Text-Only~\cite{inan2023llamaguard} & Partial & Fails & Fails & No & No (100+ ms) & No \\
+NeMo Rule Rails~\cite{rebedea2023nemo} & Partial & Fails & Fails & No & Partial & No \\
+LLM-as-a-Judge~\cite{zheng2023llmjudge} & Strong & Partial & Partial & No & No & No \\
+Static PLC Register Clamp & Fails & Fails & Fails & No & Yes & Partial \\
+\textbf{Proposed (Prop \#26)} & \textbf{Verified} & \textbf{Verified} & \textbf{Verified} & \textbf{Yes ($\alpha{=}0.015$)} & \textbf{71.02\,$\mu$s} & \textbf{12.05\,ns CBF} \\
+\bottomrule
+\end{tabular}}
+\end{table}

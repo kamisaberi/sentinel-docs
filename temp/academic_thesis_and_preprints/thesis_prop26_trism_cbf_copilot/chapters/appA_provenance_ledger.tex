@@ -1,0 +1,28 @@
+\chapter{Cryptographic SHA-256 Provenance Ledger and Reproducibility Protocol}
+\label{app:provenance}
+Table~\ref{tab:appA_sha} records the complete cryptographic SHA-256 provenance ledger generated automatically by Stage~8 across all 10 audited ONNX and JSON artifacts.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Cryptographic SHA-256 Provenance Ledger (10 Audited ONNX and JSON Artifacts).}
+\label{tab:appA_sha}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Relative Artifact Path} & \textbf{Size (Bytes)} & \textbf{SHA-256 Digest (Prefix)} \\ \midrule
+\texttt{models/copilot\_governor.onnx} & 9,325 & \texttt{b65ddc9b6f6e6bd8ee3b...} \\
+\texttt{models/copilot\_governor.onnx.data} & 4,096 & \texttt{a67c5fb34432b9bd420c...} \\
+\texttt{models/prop26\_real\_nasa\_18650.onnx} & 55,864 & \texttt{bd20a166cec025515778...} \\
+\texttt{models/prop26\_real\_skab.onnx} & 60,728 & \texttt{11ccc0de79d07f230c00...} \\
+\texttt{models/prop26\_real\_uci\_robot.onnx} & 58,296 & \texttt{b687c8799431b87c9adb...} \\
+\texttt{models/prop26\_trism\_cbf\_governor.onnx} & 1,132,888 & \texttt{826c66d0d0a158de1341...} \\
+\texttt{results/prop26\_enhanced\_metrics.json} & 324 & \texttt{b52b5984011d55555efc...} \\
+\texttt{results/prop26\_stage5\_trism\_cbf.json} & 783 & \texttt{23a5086aea7ea65d20f8...} \\
+\texttt{results/prop26\_stage6\_sota\_benchmarks.json} & 11,929 & \texttt{0ed089286b578430f104...} \\
+\texttt{results/prop26\_stage7\_real\_corpora.json} & 1,319 & \texttt{10237f74ad75e6e05630...} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Master Reproducibility Orchestrator (\texttt{run\_enhanced\_prop26.sh})}
+\lstinputlisting[language=bash, caption={Additive Stage 0--8 Reproducibility Orchestrator (\texttt{run\_enhanced\_prop26.sh}).}]{appendices/run_enhanced_prop26.sh}
