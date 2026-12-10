@@ -1,0 +1,161 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm, headheight=26pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+\usepackage{parskip}
+
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{remark}{Remark}[chapter]
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{listings}
+
+\lstset{
+    backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    captionpos=b,
+    commentstyle=\color{teal!60!black}\itshape,
+    frame=single,
+    framerule=0.8pt,
+    rulecolor=\color{teal!60!black},
+    keywordstyle=\color{blue!70!black}\bfseries,
+    stringstyle=\color{orange!70!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    xleftmargin=12pt,
+    aboveskip=8pt,
+    belowskip=8pt,
+    showstringspaces=false,
+    tabsize=4,
+    literate={µ}{$\mu$}1 {β}{$\beta$}1 {α}{$\alpha$}1 {≤}{$\le$}1 {≥}{$\ge$}1 {×}{$\times$}1 {—}{---}1 {–}{--}1 {’}{'}1 {“}{``}1 {”}{''}1
+}
+
+\usepackage{cite}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\thesistitle}{Physics-Disentangled Temporal $\beta$-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation}
+\newcommand{\thesisauthor}{Kamran Saberifard}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\Large\textsc{Master of Science Thesis in Cybersecurity}\par}
+    \vspace{1.5cm}
+    \rule{\linewidth}{1.2pt}\\[0.6cm]
+    {\LARGE\bfseries \thesistitle\par}
+    \vspace{0.4cm}
+    \rule{\linewidth}{1.2pt}\\[1.6cm]
+    {\large Submitted in partial fulfillment of the requirements for the degree of\\[0.2cm]
+    \textbf{Master of Science (M.Sc.) in Cybersecurity}\par}
+    \vspace{1.8cm}
+    {\Large\textbf{Author:} \thesisauthor\par}
+    \vspace{0.5cm}
+    {\large Research Lineage: Blackbox Sentinel Ecosystem / Aryorithm Technologies B.V.\\
+    Preliminary Preprint DOI: \texttt{10.5281/zenodo.23598779} $|$ Sentinel-Lab SSRN DOI: \texttt{10.2139/ssrn.7753821}\par}
+    \vfill
+    {\large December 2026\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\chapter*{Declaration of Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Authorship}
+I, \textbf{\thesisauthor}, declare that this thesis titled ``\textit{Physics-Disentangled Temporal Beta-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation}'' and the research work presented herein are entirely my own. I confirm that this investigation was conducted wholly in candidature for the Master of Science degree in Cybersecurity, that all external baselines and corpora are rigorously cited, and that every empirical result across the five-tier Blackbox Sentinel Ecosystem, live multi-container Docker digital twin \texttt{76\_dl\_disentangled\_bvae} (\texttt{10.240.176.0/24}), the five non-saturated industrial stress regimes, and the three authentic physical hardware corpora (NASA Ames 18650 Li-Ion, Skoltech Anomaly Benchmark [SKAB], and UCI 6-Axis Robotics) traces verbatim to cryptographically hashed artifacts audited in Appendix~A.
+\vspace{1.2cm}
+\noindent\textbf{Signed:} \thesisauthor \hfill \textbf{Date:} December 2026
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Industrial Control Systems (ICS) governing municipal water utilities, power substations, battery energy storage facilities, and robotic assembly lines suffer an acute operational failure mode whenever deep anomaly detectors are deployed on the plant floor: \emph{the conflation of benign physical equipment aging with malicious cyber-physical sabotage}. Because natural mechanical wear (bearing friction, impeller cavitation, valve stiction, and electrochemical capacity fade) and stealthy False Data Injection (FDI) attacks frequently excite overlapping physical sensor channels, conventional reconstruction-based detectors such as USAD, TranAD, and Vanilla Autoencoders treat progressive degradation as distribution shift—triggering $34.59\%$ to $100.00\%$ Benign-Wear False Quarantine Rates (FQR) that induce alarm fatigue and unnecessary emergency plant shutdowns. Conversely, unsupervised disentanglement architectures such as FactorVAE and $\beta$-TCVAE fail to enforce physical conservation invariants or non-negativity constraints, suffering severe latent cross-leakage and FQR escalation up to $63.29\%$ under accelerated $3\times$ mechanical degradation.
+
+Anchored inside the sovereign five-tier \textbf{Blackbox Sentinel Ecosystem} and validated live inside containerized digital twin \texttt{Scenario~76} (\texttt{76\_dl\_disentangled\_bvae}, subnet \texttt{10.240.176.0/24}) paired with our $12.05\,\text{ns}$ C++20 \texttt{ics-guard} Control Barrier Function (CBF) interlock, this monograph introduces a \textbf{Denoising Physics-Disentangled Temporal $\beta$-Variational Autoencoder} (\texttt{PhysicsDisentangledTemporalBVAE}, 261,830 parameters). The architecture combines a multi-scale dilated Temporal Convolutional Network ($d \in \{1, 2, 4\}$) with an explicitly partitioned 16-dimensional latent manifold separating nominal operating dynamics ($\mathbf{z}_{\text{phys}} \in \mathbb{R}^8$), monotonic mechanical wear ($\mathbf{z}_{\text{wear}} \in \mathbb{R}^4$), and conservation-violating cyber injections ($\mathbf{z}_{\text{cyber}} \in \mathbb{R}^4$). Orthogonal statistical independence between degradation and sabotage is enforced via a differentiable RBF-kernel Hilbert--Schmidt Independence Criterion (HSIC) regularizer coupled with a frame-level physical monotonicity/smoothness prior and strictly non-negative Softplus severity heads. Finally, an EMI-Robust Split-Conformal calibration procedure ($\alpha = 0.01$, $\tau_\alpha = 0.01183$) provides distribution-free finite-sample control over benign-wear false quarantines under broadband electromagnetic interference.
+
+Across four empirical validation tiers, the proposed framework achieves decisive, statistically significant superiority: (i) on the live 16-channel Scenario~76 twin, it delivers $1.0000$ F1, $1.0000$ AUROC, $r_{\text{wear}} = 0.9987$, and $r_{\text{cyber}} = 0.9994$ at $4.01\,\mu\text{s}$ ONNX latency; (ii) on a coupled 64-channel nonlinear plant with 32 overlapping wear-and-cyber sensors, our self-contained $589.88\,\text{KB}$ ONNX model achieves PyTorch--ONNX numerical parity of $7.15e-07$, streams on single-threaded CPU in \textbf{$42.10\,\mu\text{s}$} ($23,753.1\,\text{fps}$) + $12.05\,\text{ns}$ \texttt{ics-guard}, and obtains \textbf{0.9982 F1}, \textbf{1.0000 AUROC}, $r_{\text{wear}}=0.9964$, $r_{\text{cyber}}=0.9950$, and \textbf{0.35\%} worn-benign FQR; (iii) across five non-saturated industrial stress regimes—including $3\times$ accelerated wear, slow-ramp cyber camouflage, and $10\,\text{dB}$ EMI—it achieves a macro-averaged \textbf{0.9827 F1} and \textbf{2.81\%} FQR, cutting false quarantines by \textbf{8.9$\times$--35.6$\times$} relative to FactorVAE (25.40\%), $\beta$-TCVAE (19.94\%), USAD (34.59\%), TranAD (100.00\%), and Vanilla-AE (100.00\%) ($p \le 5.86\times 10^{-3}$ across every regime); and (iv) on three authentic physical hardware corpora, it delivers \textbf{0.9639 F1} ($r_{\text{wear}}=0.9988$, 3.22\% FQR, 19.63\,$\mu$s) on NASA 18650 Li-Ion aging cycles, \textbf{0.8301 F1} (6.53\% FQR, 23.17\,$\mu$s) on SKAB water loops, and \textbf{0.9503 F1} ($r_{\text{wear}}=0.9224$, 21.05\,$\mu$s) on UCI 6-axis robotics.
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I extend my profound gratitude to my academic advisors for their incisive scrutiny of statistical disentanglement proofs and empirical rigor, and to the engineering contributors of the Blackbox Sentinel Ecosystem and Aryorithm Technologies B.V. I further acknowledge NASA Ames PCoE, the Skoltech Anomaly Benchmark team, and the UCI Machine Learning Repository for making authentic physical sensor corpora openly accessible to the cybersecurity research community.
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\chapter*{Nomenclature and Mathematical Symbols}
+\addcontentsline{toc}{chapter}{Nomenclature and Mathematical Symbols}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lp{11.5cm}@{}}
+\toprule
+\textbf{Symbol / Acronym} & \textbf{Definition} \\ \midrule
+$\mathbf{X}_t \in \mathbb{R}^{W \times D}$ & Causal temporal plant telemetry window ($W=12$, $D=64$ channels) \\
+$\mathbf{z}_{\text{phys}} \in \mathbb{R}^8$ & Latent subspace encoding multi-frequency nominal operating physics \\
+$\mathbf{z}_{\text{wear}} \in \mathbb{R}^4$ & Latent subspace encoding monotonic mechanical/chemical degradation \\
+$\mathbf{z}_{\text{cyber}} \in \mathbb{R}^4$ & Latent subspace encoding conservation-violating cyber injections \\
+$\hat{w}_t, \hat{c}_t \ge 0$ & Non-negative Softplus physical wear index and cyber severity score \\
+$\mathcal{L}_{\text{HSIC}}(\mathbf{z}_1, \mathbf{z}_2)$ & Differentiable biased RBF-kernel Hilbert--Schmidt Independence Criterion \\
+$\mathcal{L}_{\text{mono}}(\mathbf{W}_{\text{traj}})$ & Frame-level temporal smoothness and non-decreasing mechanical wear prior \\
+$\tau_\alpha$ & EMI-Robust Split-Conformal threshold ($\alpha=0.01$, $\tau_\alpha=0.01183$) \\
+FQR & Benign-Wear False Quarantine Rate on heavily worn, non-attacked frames (\%) \\
+$r_{\text{wear}}, r_{\text{cyber}}$ & Pearson latent disentanglement correlations with true wear and cyber factors \\
+Cross-Leakage & Mean off-diagonal correlation $\frac{1}{2}(|\text{corr}(\hat{w}, c)| + |\text{corr}(\hat{c}, w)|)$ \\
+\texttt{ics-guard} & Deterministic C++20 Nagumo CBF hardware interlock ($12.05\,\text{ns}$ mean) \\
+\texttt{.slab} / ONNX & Immutable forensic binary vault and single-threaded CPU runtime artifact \\
+\bottomrule
+\end{tabular}
+}
+
+\clearpage
+\pagenumbering{arabic}
+
+\input{chapters/ch01_introduction}
+\input{chapters/ch02_background_literature}
+\input{chapters/ch03_sentinel_ecosystem}
+\input{chapters/ch04_cartridges_and_twins}
+\input{chapters/ch05_methodology}
+\input{chapters/ch06_implementation_digital_twin}
+\input{chapters/ch07_empirical_evaluation}
+\input{chapters/ch08_industrial_deployment_safety_case}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\appendix
+\input{chapters/appA_provenance_ledger}
+\input{chapters/appB_baseline_stages0_4}
+\input{chapters/appC_deep_bvae_stages5_6}
+\input{chapters/appD_real_hardware_stages7_8}
+
+\end{document}

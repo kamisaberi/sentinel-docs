@@ -1,0 +1,30 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=9pt,
+    width=14.2cm,
+    height=5.8cm,
+    ymin=0, ymax=112,
+    ylabel={FPR95 (\%) — False Alarm Rate at 95\% Recall ($\downarrow$)},
+    symbolic x coords={Base5D, Drift, Replay, SKAB, WireTriton},
+    xtick=data,
+    xticklabels={5-Domain Baseline, Low-Amp Drift, Protocol Replay, Real SKAB Cross-Fault, Real Wire TRITON},
+    legend style={at={(0.5,1.14)}, anchor=south, legend columns=3, font=\footnotesize},
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[fill=red!75!black] coordinates {(Base5D,79.18) (Drift,86.3) (Replay,87.6) (SKAB,99.62) (WireTriton,94.38)};
+\addplot[fill=orange!80!black] coordinates {(Base5D,73.29) (Drift,87.1) (Replay,87.5) (SKAB,80.30) (WireTriton,87.96)};
+\addplot[fill=teal!85!black] coordinates {(Base5D,1.40) (Drift,0.00) (Replay,0.03) (SKAB,0.00) (WireTriton,0.11)};
+\legend{Max-Softmax (MSP / TCN-MSP), Energy-OOD / PatchTST, \textbf{Proposed Entropy-Gated XDR}}
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{False Positive Rate at 95\% Recall (FPR95 $\downarrow$): Proposed Entropy-Gated XDR achieves $56\times$ to $858\times$ lower false alarms than logit-only baselines across synthetic, stress, and real industrial datasets.}
+\label{fig:ch6_fpr95_reduction}
+\end{figure}

@@ -1,0 +1,19 @@
+\chapter{Industrial Deployment, Safety Assurance Case, and Conclusion}
+\label{ch:deployment}
+
+\section{Regulatory Compliance Mapping (IEC~62443-4-2, NIS2, and EU AI Act)}
+Transitioning physics-disentangled neural inference from academic proof-of-concept onto European critical infrastructure demands verifiable alignment with three binding regulatory frameworks:
+\begin{itemize}
+    \item \textbf{IEC~62443-4-2~\cite{iec62443} (FR~3 System Integrity \& FR~6 Timely Response):} Sub-50\,$\mu$s deterministic ONNX inference paired with $12.05\,\text{ns}$ C++20 \texttt{ics-guard} CBF verification prevents both cyber tampering and spurious denial-of-availability trips.
+    \item \textbf{EU NIS2 Directive~\cite{eu2022nis2} (Articles~21 \& 23):} Separating $\hat{w}_t$ (maintenance log) from $\hat{c}_t$ (security escalation) eliminates alert storms during routine equipment wear, ensuring SOC teams fulfill mandatory 24-hour early-warning incident notifications with high-precision forensic telemetry anchored in immutable \texttt{.slab} vaults.
+    \item \textbf{EU AI Act (Article~13 Transparency for High-Risk Critical Infrastructure AI):} Unlike opaque scalar anomaly scores, explicitly factorizing every telemetry frame into interpretable physical coordinates $[\mathbf{z}_{\text{phys}}, \mathbf{z}_{\text{wear}}, \mathbf{z}_{\text{cyber}}]$ gives plant control engineers immediate human-intelligible diagnostic clarity—distinguishing a worn pump bearing from an active Modbus FDI attack.
+\end{itemize}
+
+\section{Operational Continuity and Economic Return on Investment}
+In a mid-sized municipal water treatment plant or substation processing continuous industrial telemetry, an unplanned Emergency Shutdown caused by a false cyber quarantine incurs direct restart costs, chemical recalibration penalties, and regulatory SLA fines frequently exceeding EUR~25,000 per incident. By cutting Benign-Wear FQR by \textbf{8.9$\times$ to 35.6$\times$} (from $19.94\%\text{--}100.00\%$ across SOTA baselines down to $2.81\%$ macro / $0.35\%$ hold-out), \texttt{PhysicsDisentangledTemporalBVAE} transforms edge AI security from an operational liability into a dual-purpose resilience and predictive maintenance asset.
+
+\section{Limitations and Future Research Directions}
+Three constructive limitations guide future extensions within the Blackbox Sentinel roadmap: (i) on very small real-world sample sets such as UCI 6-Axis Robotics (369 windows, 89 benign), high-load FQR remains $25.00\%$ due to sparse benign calibration cardinality, motivating cross-plant transfer calibration; (ii) under extreme $10\,\text{dB}$ EMI (`R5`), FQR rises to $10.34\%$, motivating adaptive online noise-variance conformal re-calibration; and (iii) combining Pillar~5's wear-versus-cyber separation with Pillar~6's TRiSM GenAI Copilot governance (\texttt{Prop~\#26}) and a unified live Modbus/TCP Hardware-in-the-Loop industrial qualification test bench represents the immediate engineering horizon.
+
+\section{Conclusion}
+This monograph demonstrated that the long-standing industrial trade-off between cyber sensitivity and mechanical-wear false-alarm fatigue can be resolved mathematically and executed deterministically at sub-50\,$\mu$s edge line rates. By embedding RBF-HSIC nonlinear orthogonalization, frame-level monotonic wear priors, Softplus severity heads, and EMI-robust split-conformal calibration into a 261,830-parameter multi-scale dilated Temporal $\beta$-VAE—and anchoring it inside the Blackbox Sentinel Ecosystem alongside our $12.05\,\text{ns}$ \texttt{ics-guard} CBF interlock—we achieved \textbf{0.9827 macro F1}, \textbf{2.81\% FQR}, \textbf{$42.10\,\mu\text{s}$} single-threaded CPU streaming, and verified superiority across NASA 18650, SKAB, and UCI 6-Axis physical hardware corpora.

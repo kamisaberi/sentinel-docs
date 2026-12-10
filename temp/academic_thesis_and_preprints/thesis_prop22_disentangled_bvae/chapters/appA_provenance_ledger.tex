@@ -1,0 +1,31 @@
+\chapter{Cryptographic SHA-256 Provenance Ledger and Reproducibility Protocol}
+\label{app:provenance}
+Every empirical metric, latency benchmark, and ONNX binary reported in this monograph traces verbatim to executed artifacts under \texttt{/home/kami/sentinel-research-workbench/enhanced\_docker\_propositions/prop22\_disentangled\_physics\_bvae/}. Table~\ref{tab:appA_sha256} records the complete cryptographic SHA-256 provenance ledger generated automatically by Stage~8.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Cryptographic SHA-256 Provenance Ledger Across All 13 Audited ONNX and JSON Artifacts.}
+\label{tab:appA_sha256}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Relative Artifact Path} & \textbf{Size (Bytes)} & \textbf{SHA-256 Digest (Prefix)} \\ \midrule
+\texttt{models/disentangled\_bvae.onnx} & 7,382 & \texttt{4facbce767bee2dd061d5383...} \\
+\texttt{models/disentangled\_bvae.onnx.data} & 4,480 & \texttt{1f706a5b597edfafdd4ecd84...} \\
+\texttt{models/prop22\_deep\_physics\_bvae.onnx} & 604,035 & \texttt{62f12e416c86dac6ffcbd04f...} \\
+\texttt{models/prop22\_real\_nasa\_18650.onnx} & 58,766 & \texttt{60e3d5678de99dbfe6cb5324...} \\
+\texttt{models/prop22\_real\_nasa\_18650.onnx.data} & 95,424 & \texttt{830783b9206b1a5711cf6dbc...} \\
+\texttt{models/prop22\_real\_skab.onnx} & 58,719 & \texttt{c63a9ac10c5b4c29ca5b9311...} \\
+\texttt{models/prop22\_real\_skab.onnx.data} & 99,264 & \texttt{64b43c5006540ee43977e819...} \\
+\texttt{models/prop22\_real\_uci\_robot.onnx} & 58,758 & \texttt{141a6f6aade8056e97c32022...} \\
+\texttt{models/prop22\_real\_uci\_robot.onnx.data} & 97,344 & \texttt{5311456debfb09d1339bcc05...} \\
+\texttt{results/prop22\_enhanced\_metrics.json} & 265 & \texttt{3dbb0786eb4bf43f8b82fdee...} \\
+\texttt{results/prop22\_stage5\_deep\_bvae.json} & 687 & \texttt{24147133cb48810385f423fc...} \\
+\texttt{results/prop22\_stage6\_sota\_benchmarks.json} & 14,906 & \texttt{c45619edabb4427b7c3d168c...} \\
+\texttt{results/prop22\_stage7\_real\_corpora.json} & 1,606 & \texttt{9ff53cc49fca4f0a56bb093b...} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Master Reproducibility Orchestrator (\texttt{run\_enhanced\_prop22.sh})}
+\lstinputlisting[language=bash, caption={Additive Stage 0--8 Reproducibility Orchestrator (\texttt{run\_enhanced\_prop22.sh}).}]{appendices/run_enhanced_prop22.sh}

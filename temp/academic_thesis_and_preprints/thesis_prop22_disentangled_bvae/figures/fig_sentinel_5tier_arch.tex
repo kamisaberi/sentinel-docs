@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.7cm and 0.65cm,
+    tier/.style={draw, rounded corners=4pt, minimum width=3.4cm, minimum height=1.25cm, align=center, font=\footnotesize},
+    sub/.style={draw, rounded corners=3pt, minimum width=2.8cm, minimum height=0.85cm, align=center, font=\scriptsize}
+]
+\node[tier, fill=gray!12] (t1) {\textbf{Tier 1: Kernel \& Telemetry}\\ \texttt{sentinel-fs} (\texttt{.slab} v2)\\ \texttt{blackbox-essential} (\texttt{AF\_XDP})\\ \texttt{xinfer-essential} (\texttt{libxinfer.so})};
+\node[tier, fill=blue!10, right=of t1] (t2) {\textbf{Tier 2: Edge Agent \& Forge}\\ \texttt{blackbox-sentinel} (\texttt{ModelRouter})\\ \texttt{xinfer-forge} (\texttt{.spkg} Compiler)};
+\node[tier, fill=purple!10, right=of t2] (t3) {\textbf{Tier 3: 5 Domain Cartridges}\\ \texttt{ics-guard} ($12.05\,\text{ns}$) + \texttt{mock\_plc}\\ \texttt{ccsds-}, \texttt{net-}, \texttt{motion-}, \texttt{vision-guard}};
+\node[tier, fill=orange!10, right=of t3] (t4) {\textbf{Tier 4: Twins \& Nexus}\\ \texttt{sentinel-matrix} (Scenarios 51--63)\\ \texttt{sentinel-lab} \& \texttt{sentinel-nexus}};
+\node[tier, fill=teal!10, below=0.85cm of t2] (t5) {\textbf{Tier 5: Unified Governance \& Portal}\\ \texttt{sentinel-stack} (\texttt{aryo} CLI, \texttt{125/125} Scenario PASS) \quad|\quad \texttt{sentinel-docs} ($1{,}250+$ Volumes)};
+
+\draw[-{Stealth}, thick] (t1) -- (t2);
+\draw[-{Stealth}, thick] (t2) -- (t3);
+\draw[-{Stealth}, thick] (t3) -- (t4);
+\draw[-{Stealth}, thick] (t2) -- (t5);
+\draw[-{Stealth}, dashed] (t4.south) |- (t5.east);
+\end{tikzpicture}%
+}
+\caption{Five-tier, 15-repository Blackbox Sentinel Ecosystem topology anchoring Proposition~05 Entropy-Gated XDR across kernel drops, ONNX routing, deterministic CBFs, and \texttt{mock\_plc} active deception.}
+\label{fig:sentinel_5tier_arch}
+\end{figure}

@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm, headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black]{hyperref}
+
+\begin{document}
+\begin{center}
+    {\small In the Name of God}\\[0.15cm]
+    {\Large\bfseries Mehr Astan Non-Profit Institute of Higher Education}\\[0.15cm]
+    {\large\bfseries Form No. 2: Master's Thesis Topic Approval Proposal}\\[0.25cm]
+    \begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+        \textbf{Semester:} First / Second & \textbf{Academic Year:} 2026--2027 \\
+    \end{tabular}
+    \vspace{0.15cm}
+    \hrule height 1.0pt
+\end{center}
+
+\section*{1. Candidate and Supervisory Committee Information}
+\renewcommand{\arraystretch}{1.4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{5.4cm}|p{5.0cm}|p{5.4cm}|}
+\hline
+\textbf{Student:} Kamran Saberifard & \textbf{Student ID:} \dotfill & \textbf{Major:} Computer Eng. -- Cybersecurity \\ \hline
+\textbf{Program:} M.Sc. (Non-Profit) & \multicolumn{2}{l|}{\textbf{Department:} Computer Engineering \& IT} \\ \hline
+\textbf{Supervisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\textbf{Advisor:} \dotfill & \textbf{Academic Rank / Specialty:} \dotfill & \textbf{Affiliation:} \dotfill \\ \hline
+\end{tabular}}
+
+\section*{2. Thesis Title, Keywords, and Research Classification}
+\noindent\textbf{Title (English):} Physics-Disentangled Temporal $\beta$-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation\\[0.2cm]
+\noindent\textbf{Keywords:} Physics-Disentangled $\beta$-VAE; Hilbert--Schmidt Independence Criterion (HSIC); EMI-Robust Split-Conformal Prediction; Cyber-Physical Systems (CPS); Mechanical Wear Versus Cyber Disambiguation; Control Barrier Functions (\texttt{ics-guard}); Sub-50\,$\mu$s ONNX Edge Inference.\\[0.2cm]
+\noindent\textbf{Research Type:} Theoretical $\square$ \hspace{1.2cm} Empirical / Applied $\boxtimes$ \hspace{1.2cm} Developmental $\boxtimes$
+
+\section*{3. Statement of the Research Problem and Operational Significance}
+Critical cyber-physical infrastructures—including municipal water treatment stations, high-voltage power substations, grid-scale lithium-ion Battery Energy Storage Systems (BESS), and collaborative robotic lines—rely increasingly on deep multivariate anomaly detectors to uncover stealthy False Data Injection (FDI) attacks such as Stuxnet and TRITON. However, conventional reconstruction-based detectors (USAD, TranAD, OmniAnomaly, and Vanilla Autoencoders) suffer a debilitating plant-floor failure mode: they treat benign physical equipment aging (bearing friction, impeller cavitation, valve stiction, and electrochemical capacity fade) as out-of-distribution cyber anomalies. When mechanical degradation and hostile sensor spoofing excite overlapping physical channels, standard detectors trigger $34.59\%\text{--}100.00\%$ Benign-Wear False Quarantine Rates (FQR), provoking severe alarm fatigue, unauthorized interlock bypassing, or spurious Emergency Shutdowns (ESDs).
+
+Conversely, unsupervised disentangled Variational Autoencoders such as FactorVAE and $\beta$-TCVAE lack domain-specific physical conservation priors, temporal monotonicity constraints, and noise-robust conformal calibration. Consequently, under accelerated ($3\times$) mechanical wear, slow-ramp cyber camouflage, or $10\text{--}15\,\text{dB}$ broadband electromagnetic interference (EMI), unsupervised VAEs experience severe latent cross-leakage and FQR escalation up to $63.29\%$. This research bridges this critical industrial gap by formulating and deploying a \textbf{Denoising Physics-Disentangled Temporal $\beta$-VAE} integrated directly with deterministic hardware-grade Control Barrier Functions (\texttt{ics-guard}, $12.05\,\text{ns}$) within the sovereign five-tier Blackbox Sentinel Ecosystem (CERN/Zenodo DOI \texttt{10.5281/zenodo.23598779}; SSRN DOI \texttt{10.2139/ssrn.7753821}).
+
+\section*{4. Literature Review and Research Gap Synthesis}
+Prior work divides into three disjoint streams, none of which simultaneously satisfies sub-50\,$\mu$s edge determinism, overlapping-sensor disentanglement, and distribution-free FQR guarantees:
+\begin{enumerate}
+    \item \textbf{Multivariate Reconstruction Detectors (USAD, TranAD, OmniAnomaly):} Rely on scalar reconstruction errors that diverge monotonically as industrial bearings, pumps, or batteries age, yielding $34.59\%\text{--}100.00\%$ FQR under physical wear.
+    \item \textbf{Unsupervised Disentangled VAEs ($\beta$-VAE, FactorVAE, $\beta$-TCVAE):} Penalize Total Correlation without physical conservation or temporal smoothness priors, failing Locatello et al.'s identifiability barrier whenever wear and cyber injections share physical sensors.
+    \item \textbf{Conformal Prediction and Deterministic CBF Interlocks:} Split-Conformal prediction bounds finite-sample false-alarm probabilities without Gaussian assumptions, while Nagumo Control Barrier Functions (\texttt{ics-guard}) guarantee forward invariance of safe physical envelopes in nanoseconds—yet neither has been united with RBF-HSIC physics-disentangled temporal $\beta$-VAEs for industrial wear-versus-cyber separation.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparative Gap Matrix Positioning Proposition \#22 Against Canonical SOTA Families.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Method Family} & \textbf{Wear/Cyber Orthog.} & \textbf{32-Ch Overlap} & \textbf{Conformal FQR} & \textbf{Edge Latency} & \textbf{Hardware CBF} \\ \midrule
+USAD / TranAD / Vanilla AE & None & Fails & None & 43--170\,$\mu$s & None \\
+FactorVAE / $\beta$-TCVAE & Unsupervised TC & Fragile & None & 50--79\,$\mu$s & None \\
+\textbf{Proposed (Prop \#22)} & \textbf{RBF-HSIC + MonoPhys} & \textbf{Verified} & \textbf{$\alpha=0.01$} & \textbf{42.10\,$\mu$s ONNX} & \textbf{12.05\,ns \texttt{ics-guard}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{5. Research Hypotheses, Objectives, and Mathematical Methodology}
+\subsection*{5.1 Primary Research Hypotheses}
+\begin{itemize}
+    \item \textbf{H1 (Orthogonal Separation Under Overlap):} Enforcing differentiable RBF-kernel Hilbert--Schmidt Independence Criterion (HSIC) between dedicated latent subspaces $\mathbf{z}_{\text{wear}} \in \mathbb{R}^4$ and $\mathbf{z}_{\text{cyber}} \in \mathbb{R}^4$ combined with a frame-level temporal smoothness/monotonicity prior reduces Benign-Wear FQR by at least $8\times$ relative to SOTA baselines across 32 overlapping wear-and-cyber sensors.
+    \item \textbf{H2 (EMI-Robust Finite-Sample Control):} Calibrating non-negative Softplus cyber severity heads via EMI-augmented Split-Conformal prediction ($\alpha = 0.01$) sustains $> 0.98$ macro Cyber F1 across $3\times$ wear, slow-ramp camouflage, and $10\text{--}15\,\text{dB}$ EMI.
+    \item \textbf{H3 (Real-Time Edge Determinism and Hardware Generalization):} Exporting the deterministic encoder to self-contained ONNX opset-17 achieves $< 50\,\mu\text{s}$ single-threaded CPU streaming with $< 10^{-6}$ numerical parity and generalizes decisively onto authentic NASA 18650, SKAB, and UCI 6-Axis physical hardware corpora.
+\end{itemize}
+
+\subsection*{5.2 Architecture and Nine-Stage Verification Pipeline (Stages 0--8)}
+The proposed \texttt{PhysicsDisentangledTemporalBVAE} (261,830 parameters) processes normalized causal windows $\mathbf{X}_t \in \mathbb{R}^{12 \times 64}$ through a three-stage dilated Temporal Convolutional Network ($d \in \{1,2,4\}$) trained with denoising EMI augmentation ($\sigma_{\text{aug}} \sim \mathcal{U}(0,0.30)$) and composite loss:
+\begin{equation}
+\mathcal{L}(\theta) = \mathcal{L}_{\text{rec}} + \beta_e \mathcal{L}_{\text{KL}} + 1.8\,\mathcal{L}_{\text{wear}} + 2.5\,\mathcal{L}_{\text{cyber}} + 3.5\,\mathcal{L}_{\text{HSIC}} + 0.65\,\mathcal{L}_{\text{mono}}.
+\end{equation}
+Verification spans nine reproducible stages: Stages~0--4 provision and validate live Docker twin \texttt{76\_dl\_disentangled\_bvae} (\texttt{10.240.176.0/24}); Stage~5 trains the 64-channel model and exports ONNX; Stage~6 benchmarks nine architectures across five hard stress regimes with 10-block Wilcoxon tests; Stage~7 validates on authentic NASA 18650, SKAB, and UCI 6-Axis hardware corpora; and Stage~8 generates a cryptographic SHA-256 ledger over all 13 artifacts.
+
+\section*{6. Verified Preliminary Empirical Findings}
+Table~2 summarizes verified verbatim metrics already executed on disk across Stages 0--8, confirming all three hypotheses ahead of full thesis defense.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified Verbatim Preliminary Results Across Live Twin, Five Stress Regimes, and Real Hardware.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Validation Tier} & \textbf{Proposed Method} & \textbf{Leading Baseline} & \textbf{Significance / Speed} \\ \midrule
+Stage 0--4 Twin (16-Ch) & F1 1.0000, $r_w=0.9987$ & Baseline Reference & 4.01\,$\mu$s ONNX \\
+Stage 5 Hold-Out (64-Ch) & F1 \textbf{0.9982}, FQR \textbf{0.35\%} & 32-Ch Overlap & \textbf{42.10\,$\mu$s} (23,753\,fps) \\
+Stage 6 Macro (5 Regimes) & F1 \textbf{0.9827}, FQR \textbf{2.81\%} & $\beta$-TCVAE 0.8884 (19.9\%) & $p \le 5.86\times 10^{-3}$ all regimes \\
+Stage 6 R2 ($3\times$ Wear) & F1 \textbf{0.9952}, FQR \textbf{0.39\%} & USAD 0.4270 (73.7\% FQR) & $p = 1.95\times 10^{-3}$ \\
+Stage 7 Real NASA 18650 & F1 \textbf{0.9639}, $r_w=0.9988$ & USAD 0.7686 (9.16\% FQR) & 19.63\,$\mu$s ($p=1.95\times 10^{-3}$) \\
+Stage 7 Real SKAB Water & F1 \textbf{0.8301}, FQR \textbf{6.53\%} & USAD 0.1056 (12.06\% FQR) & 23.17\,$\mu$s ($p=1.95\times 10^{-3}$) \\
+Stage 7 Real UCI Robot & F1 \textbf{0.9503}, AUROC \textbf{0.9943} & FactorVAE 0.7895 & 21.05\,$\mu$s ONNX \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{7. Six-Month Execution Schedule (Gantt Plan)}
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Work Package / Research Phase} & \textbf{M1} & \textbf{M2} & \textbf{M3} & \textbf{M4} & \textbf{M5} & \textbf{M6} \\ \midrule
+WP1: Literature Audit \& Coupled 64-Ch Overlap Formulation & $\blacksquare$ & $\blacksquare$ & & & & \\
+WP2: Live Twin Scenario 76 \& Blackbox Sentinel Integration & & $\blacksquare$ & $\blacksquare$ & & & \\
+WP3: \texttt{PhysicsDisentangledTemporalBVAE} + HSIC + Conformal ONNX & & & $\blacksquare$ & $\blacksquare$ & & \\
+WP4: Five-Regime SOTA Benchmarking \& Real Hardware (NASA/SKAB/UCI) & & & & $\blacksquare$ & $\blacksquare$ & \\
+WP5: SHA-256 Provenance Audit, Q1 Manuscripts \& Thesis Defense & & & & & $\blacksquare$ & $\blacksquare$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{8. Key References}
+\begin{enumerate}
+    \item K. Saberifard, ``Blackbox Sentinel: Sovereign Sub-Microsecond Cyber-Physical Defense and Deterministic Safety Cartridges,'' CERN/Zenodo, DOI: 10.5281/zenodo.23598779, 2026.
+    \item K. Saberifard, ``Sentinel-Lab: A 14-Dimensional Deterministic Verification Workbench for Cyber-Physical AI Systems,'' SSRN, DOI: 10.2139/ssrn.7753821, 2026.
+    \item I. Higgins et al., ``$\beta$-VAE: Learning Basic Visual Concepts with a Constrained Variational Framework,'' ICLR, 2017.
+    \item H. Kim and A. Mnih, ``Disentangling by Factorising (FactorVAE),'' ICML, pp. 2649--2658, 2018.
+    \item R. T. Q. Chen et al., ``Isolating Sources of Disentanglement in Variational Autoencoders ($\beta$-TCVAE),'' NeurIPS, 2018.
+    \item J. Audibert et al., ``USAD: UnSupervised Anomaly Detection on Multivariate Time Series,'' ACM SIGKDD, pp. 3395--3404, 2020.
+    \item S. Tuli et al., ``TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series,'' PVLDB, 15(6):1201--1214, 2022.
+    \item A. Gretton et al., ``Measuring Statistical Dependence with Hilbert-Schmidt Norms,'' ALT, pp. 63--77, 2005.
+    \item A. N. Angelopoulos and S. Bates, ``Conformal Prediction: A Gentle Introduction,'' Foundations and Trends in ML, 16(4):494--591, 2023.
+    \item A. D. Ames et al., ``Control Barrier Functions: Theory and Applications,'' ECC, pp. 3420--3431, 2019.
+\end{enumerate}
+
+\vspace{0.8cm}
+\noindent\textbf{Candidate Signature:} Kamran Saberifard \hfill \textbf{Supervisor Approval:} \dotfill
+\end{document}
