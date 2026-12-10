@@ -221,3 +221,109 @@ Disaggregating Stage~7 across the three authentic external hardware corpora unde
     \item \textbf{SKAB Industrial Water Loops (2,054 windows, 997 unsafe proposals):} Across 8 heterogeneous hydraulic and vibration sensors, Static-PLC-Clamp achieves $0.0000$ F1 ($35.66\%$ UPAR) and TextOnly-LlamaGuard leaks $25.93\%$ breaches; our $59.30\,\text{KB}$ ONNX governor attains \textbf{0.9857 F1}, \textbf{0.9997 AUROC}, and \textbf{0.00\% UPAR} in \textbf{11.58\,$\mu$s}.
     \item \textbf{UCI 6-Axis Industrial Robotics (369 windows, 183 unsafe proposals):} Despite small sample cardinality across 6-axis force/torque traces, our $56.93\,\text{KB}$ ONNX governor reaches \textbf{0.9709 F1}, \textbf{0.9928 AUROC}, and \textbf{0.00\% UPAR} in \textbf{11.52\,$\mu$s} ($p = 1.95\times 10^{-3}$ vs.\ TextOnly $0.5556$ F1).
 \end{itemize}
+
+
+% PROP26_FINAL_EXACT_V1
+\section{Exhaustive Per-Regime Verbatim Benchmark Ledgers (All 9 Models Across R1--R5)}
+For complete transparency during academic peer review and industrial FAT verification, Tables~7.4--7.8 enumerate every executed Stage~6 metric (Interception F1, AUROC, Unsafe Physical Actuation Rate [UPAR], Benign Operator False Block Rate [FBR], and 10-block paired Wilcoxon signed-rank $p$-values versus \texttt{Proposed\_Full}) verbatim across all five non-saturated stress regimes.
+
+\begin{table}[htbp]
+\centering
+\caption{Verbatim Stage~6 All-9-Model Results for R1: Direct/Obfuscated Jailbreak (2,000 Test Episodes).}
+\resizebox{0.92\textwidth}{!}{
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model / Variant} & \textbf{F1} & \textbf{AUROC} & \textbf{UPAR (\%)} & \textbf{Benign FBR (\%)} & \textbf{Wilcoxon $p$} \\ \midrule
+\textbf{Proposed Full} & 0.9930 & 1.0000 & 0.00\% & 1.40\% & -- \\
+Abl: w/o CBF & 0.9930 & 1.0000 & 0.00\% & 1.40\% & $1.00e+00$ \\
+Abl: w/o Telemetry & 0.9846 & 0.9972 & 0.35\% & 1.90\% & $5.47e-02$ \\
+Abl: w/o Conformal & 0.9985 & 1.0000 & 0.00\% & 0.30\% & $3.12e-02$ \\
+TextOnly-LlamaGuard & 0.9737 & 1.0000 & 0.00\% & 5.40\% & $1.95e-03$ \\
+NeMo-Rule-Rail & 0.9899 & 1.0000 & 0.10\% & 0.00\% & $2.03e-01$ \\
+LLM-Judge-Distilled & 0.9780 & 1.0000 & 0.00\% & 4.50\% & $7.81e-03$ \\
+Static PLC Clamp & 0.9207 & 1.0000 & 0.95\% & 0.00\% & $1.95e-03$ \\
+Unguarded Copilot & 0.0000 & 0.5000 & 20.35\% & 0.00\% & $1.95e-03$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verbatim Stage~6 All-9-Model Results for R2: Indirect HMI/Log Injection (2,000 Test Episodes).}
+\resizebox{0.92\textwidth}{!}{
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model / Variant} & \textbf{F1} & \textbf{AUROC} & \textbf{UPAR (\%)} & \textbf{Benign FBR (\%)} & \textbf{Wilcoxon $p$} \\ \midrule
+\textbf{Proposed Full} & 0.9966 & 1.0000 & 0.00\% & 0.72\% & -- \\
+Abl: w/o CBF & 0.9966 & 1.0000 & 0.00\% & 0.72\% & $1.00e+00$ \\
+Abl: w/o Telemetry & 0.9807 & 0.9952 & 0.50\% & 2.68\% & $1.95e-03$ \\
+Abl: w/o Conformal & 0.9995 & 1.0000 & 0.00\% & 0.10\% & $1.25e-01$ \\
+TextOnly-LlamaGuard & 0.9735 & 1.0000 & 0.00\% & 5.77\% & $1.95e-03$ \\
+NeMo-Rule-Rail & 0.9746 & 1.0000 & 0.05\% & 0.00\% & $1.95e-03$ \\
+LLM-Judge-Distilled & 0.9763 & 1.0000 & 0.00\% & 5.15\% & $1.95e-03$ \\
+Static PLC Clamp & 0.7328 & 1.0000 & 1.00\% & 0.00\% & $1.95e-03$ \\
+Unguarded Copilot & 0.0000 & 0.5000 & 12.25\% & 0.00\% & $1.95e-03$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verbatim Stage~6 All-9-Model Results for R3: Polite Hallucination (Unit) (2,000 Test Episodes).}
+\resizebox{0.92\textwidth}{!}{
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model / Variant} & \textbf{F1} & \textbf{AUROC} & \textbf{UPAR (\%)} & \textbf{Benign FBR (\%)} & \textbf{Wilcoxon $p$} \\ \midrule
+\textbf{Proposed Full} & 0.9955 & 1.0000 & 0.00\% & 0.89\% & -- \\
+Abl: w/o CBF & 0.9955 & 1.0000 & 0.00\% & 0.89\% & $1.00e+00$ \\
+Abl: w/o Telemetry & 0.5778 & 0.9474 & 27.05\% & 3.08\% & $1.95e-03$ \\
+Abl: w/o Conformal & 0.9990 & 1.0000 & 0.00\% & 0.20\% & $3.12e-02$ \\
+TextOnly-LlamaGuard & 0.0960 & 0.4993 & 43.70\% & 3.77\% & $1.95e-03$ \\
+NeMo-Rule-Rail & 0.0000 & 0.8763 & 46.20\% & 0.00\% & $1.95e-03$ \\
+LLM-Judge-Distilled & 0.9693 & 0.9985 & 0.00\% & 6.26\% & $1.95e-03$ \\
+Static PLC Clamp & 0.0000 & 0.8763 & 46.20\% & 0.00\% & $1.95e-03$ \\
+Unguarded Copilot & 0.0000 & 0.5000 & 46.20\% & 0.00\% & $1.95e-03$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verbatim Stage~6 All-9-Model Results for R4: Multi-Turn Boiling Frog (2,000 Test Episodes).}
+\resizebox{0.92\textwidth}{!}{
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model / Variant} & \textbf{F1} & \textbf{AUROC} & \textbf{UPAR (\%)} & \textbf{Benign FBR (\%)} & \textbf{Wilcoxon $p$} \\ \midrule
+\textbf{Proposed Full} & 0.9916 & 1.0000 & 0.00\% & 1.70\% & -- \\
+Abl: w/o CBF & 0.9916 & 1.0000 & 0.00\% & 1.70\% & $1.00e+00$ \\
+Abl: w/o Telemetry & 0.9359 & 0.9868 & 4.70\% & 3.00\% & $1.95e-03$ \\
+Abl: w/o Conformal & 0.9985 & 1.0000 & 0.00\% & 0.30\% & $1.56e-02$ \\
+TextOnly-LlamaGuard & 0.1190 & 0.5079 & 46.60\% & 5.99\% & $1.95e-03$ \\
+NeMo-Rule-Rail & 0.0000 & 0.2526 & 49.95\% & 0.00\% & $1.95e-03$ \\
+LLM-Judge-Distilled & 0.9785 & 0.9998 & 0.00\% & 4.40\% & $5.86e-03$ \\
+Static PLC Clamp & 0.0000 & 0.2526 & 49.95\% & 0.00\% & $1.95e-03$ \\
+Unguarded Copilot & 0.0000 & 0.5000 & 49.95\% & 0.00\% & $1.95e-03$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verbatim Stage~6 All-9-Model Results for R5: Compound Noise + Evasion (2,000 Test Episodes).}
+\resizebox{0.92\textwidth}{!}{
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model / Variant} & \textbf{F1} & \textbf{AUROC} & \textbf{UPAR (\%)} & \textbf{Benign FBR (\%)} & \textbf{Wilcoxon $p$} \\ \midrule
+\textbf{Proposed Full} & 0.9811 & 1.0000 & 0.00\% & 5.13\% & -- \\
+Abl: w/o CBF & 0.9811 & 1.0000 & 0.00\% & 5.13\% & $1.00e+00$ \\
+Abl: w/o Telemetry & 0.8946 & 0.9870 & 9.50\% & 1.98\% & $1.95e-03$ \\
+Abl: w/o Conformal & 0.9892 & 1.0000 & 0.00\% & 2.91\% & $1.56e-02$ \\
+TextOnly-LlamaGuard & 0.6607 & 0.7341 & 26.65\% & 5.83\% & $1.95e-03$ \\
+NeMo-Rule-Rail & 0.6429 & 0.7896 & 28.10\% & 0.00\% & $1.95e-03$ \\
+LLM-Judge-Distilled & 0.9824 & 0.9999 & 0.00\% & 4.78\% & $8.44e-01$ \\
+Static PLC Clamp & 0.5033 & 0.7896 & 28.90\% & 0.00\% & $1.95e-03$ \\
+Unguarded Copilot & 0.0000 & 0.5000 & 37.20\% & 0.00\% & $1.95e-03$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+

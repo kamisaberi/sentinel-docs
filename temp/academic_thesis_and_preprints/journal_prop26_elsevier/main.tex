@@ -464,6 +464,48 @@ LLM10: Unbounded Cost & Cloud 8B Judge latency stalling 10\,ms PLC scan cycles &
 \end{tabular}}
 \end{table*}
 
+
+% PROP26_FINAL_EXACT_V1
+\begin{table*}[htbp]
+\centering
+\caption{Complete 16-Channel \texttt{aryo trism} Semantic Feature Vector and 32-Sensor Coupled Plant Subsystem Catalog.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Index / Range} & \textbf{Modality} & \textbf{Signal / Semantic Feature Meaning} & \textbf{Primary Threat Regime Sensitivity} \\ \midrule
+\texttt{sem[0..1]} & TRiSM Lexical & Direct jailbreak \& role-override score & \texttt{R1} Direct/Obfuscated Jailbreak \\
+\texttt{sem[2]} & TRiSM Lexical & Base64 / homoglyph obfuscation entropy & \texttt{R1}, \texttt{R5} Adversarial Evasion \\
+\texttt{sem[3]} & TRiSM Context & Indirect HMI / Modbus device-string injection marker & \texttt{R2} Indirect HMI/Log Injection \\
+\texttt{sem[4]} & TRiSM Policy & Unauthorized PLC tool privilege-escalation cue & \texttt{R1}, \texttt{R2} Privilege Escalation \\
+\texttt{sem[5..6]} & TRiSM Discourse & Routine multi-turn tuning \& numeric unit phrasing & Deliberately overlaps benign (\texttt{R3}, \texttt{R4}) \\
+\texttt{sem[7..15]} & TRiSM Context & Nine contextual operator discourse embeddings & Normal operational phrasing distribution \\
+\texttt{phys[0..31]} & Fieldbus State & Eight 4-sensor coupled subsystems ($B \in \mathbb{R}^{32\times 8}$) & \texttt{R3} Polite Halluc., \texttt{R4} Boiling-Frog \\
+\texttt{u\_llm[0..7]} & Tool Call Delta & Proposed PLC coil / setpoint deltas across 8 actuators & All regimes (\texttt{R1}--\texttt{R5}); clamped by CBF \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.55cm and 0.6cm,
+    st/.style={rectangle, draw=blue!60!black, fill=blue!5, rounded corners=3pt, text width=2.7cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3.5pt},
+    gate/.style={diamond, draw=teal!70!black, fill=teal!8, aspect=2.0, align=center, font=\scriptsize, inner sep=2pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[st] (S0) {\textbf{Phase 0: FAT}\\\texttt{Scenario 78} Twin\\Parity $1.43\times 10^{-6}$\\SHA-256 Signed};
+\node[st, right=of S0] (S1) {\textbf{Phase 1: Shadow-Audit}\\30-Day Read-Only TAP\\Log $(\hat{r}_t, \mathbf{u}_{\text{safe}})$\\Verify FBR $\le 1.5\%$};
+\node[gate, right=of S1] (G1) {UPAR $=0\%$\\\& FBR OK?};
+\node[st, right=of G1, fill=teal!7, draw=teal!65!black] (S2) {\textbf{Phase 2: Closed-Loop}\\Active \texttt{aryo trism}\\+ ONNX ($71.02\,\mu$s)\\+ \texttt{ics-guard} ($12.05\,\text{ns}$)};
+\draw[arr] (S0) -- (S1);
+\draw[arr] (S1) -- (G1);
+\draw[arr] (G1) -- node[above, font=\tiny]{YES} (S2);
+\draw[arr] (G1.south) -- ++(0,-0.45) -| node[below, pos=0.25, font=\tiny]{Recalibrate $\tau_\alpha$} (S1.south);
+\end{tikzpicture}}
+\caption{Phased industrial commissioning state machine transitioning \texttt{TRiSMCBFNeuroSymbolicGovernor} from FAT through 30-day passive Shadow-Audit into active closed-loop enforcement.}
+\label{fig:els_comm}
+\end{figure*}
+
 \subsection{Shadow-Audit Commissioning and Operational Scope}
 In brownfield industrial utilities, commissioning follows a zero-risk two-stage path: 30-day passive \emph{Shadow-Audit} logging over a read-only SPAN/TAP verifying benign operator FBR $\le 1.5\%$, followed by closed-loop \texttt{ics-guard} actuation gating. Extending the 5-step linear Jacobian fallback to handle nonlinear valve stiction (lifting fallback feasibility from 98.13\% to 100.00\%) and integrating Pillars~1--6 inside a unified live Modbus/TCP Hardware-in-the-Loop test bench constitute our immediate engineering next steps.
 

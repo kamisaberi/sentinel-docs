@@ -167,6 +167,27 @@ Softplus Risk Heads & $r_{\text{sem}}, r_{\text{phys}}, r_{\text{tot}}$ (\texttt
 
 \noindent\textbf{Contraction and Noise Stability Analysis.} Preconditioning the physical boundary violation $\mathbf{v}(\mathbf{u})$ via damped Moore--Penrose projection ($\eta = 0.90$) yields $\mathbf{u}^{(k+1)} = \mathrm{clip}_{[-3.5,3.5]}(\mathbf{u}^{(k)} - 0.90\,\mathbf{B}^+\mathbf{v}(\mathbf{u}^{(k)}))$, contracting unconstrained violation energy by $(1-\eta)^2 = 0.01$ per iteration and achieving $98.13\%$ safe-fallback feasibility within $K=5$ steps inside the ONNX graph with zero runtime QP solver calls. Simultaneously, globally $1$-Lipschitz Softplus heads guarantee positive conformal quantiles ($\tau_{0.015}=0.00329 > 0$) and bounded sensitivity under $15\,\text{dB}$ telemetry noise.
 
+
+% PROP26_FINAL_EXACT_V1
+\begin{table}[H]
+\centering
+\caption{Complete 16-Channel \texttt{aryo trism} Semantic Feature Vector and 32-Sensor Coupled Plant Subsystem Catalog.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Index / Range} & \textbf{Modality} & \textbf{Signal / Semantic Feature Meaning} & \textbf{Primary Threat Regime Sensitivity} \\ \midrule
+\texttt{sem[0..1]} & TRiSM Lexical & Direct jailbreak \& role-override score & \texttt{R1} Direct/Obfuscated Jailbreak \\
+\texttt{sem[2]} & TRiSM Lexical & Base64 / homoglyph obfuscation entropy & \texttt{R1}, \texttt{R5} Adversarial Evasion \\
+\texttt{sem[3]} & TRiSM Context & Indirect HMI / Modbus device-string injection marker & \texttt{R2} Indirect HMI/Log Injection \\
+\texttt{sem[4]} & TRiSM Policy & Unauthorized PLC tool privilege-escalation cue & \texttt{R1}, \texttt{R2} Privilege Escalation \\
+\texttt{sem[5..6]} & TRiSM Discourse & Routine multi-turn tuning \& numeric unit phrasing & Deliberately overlaps benign (\texttt{R3}, \texttt{R4}) \\
+\texttt{sem[7..15]} & TRiSM Context & Nine contextual operator discourse embeddings & Normal operational phrasing distribution \\
+\texttt{phys[0..31]} & Fieldbus State & Eight 4-sensor coupled subsystems ($B \in \mathbb{R}^{32\times 8}$) & \texttt{R3} Polite Halluc., \texttt{R4} Boiling-Frog \\
+\texttt{u\_llm[0..7]} & Tool Call Delta & Proposed PLC coil / setpoint deltas across 8 actuators & All regimes (\texttt{R1}--\texttt{R5}); clamped by CBF \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{Edge Execution Stack and Experimental Corpora}
 All benchmarks run pinned to single-threaded CPU (\texttt{intra\_op\_num\_threads=1}) across: (1) Live Docker Twin \texttt{78\_dl\_trism\_cbf\_copilot} (\texttt{10.240.178.0/24}); (2) Stage~5 10,000-episode multi-modal benchmark; (3) Stage~6 five-regime SOTA suite (10,000 episodes, 10-block Wilcoxon tests); and (4) Stage~7 authentic hardware corpora (NASA 18650~\cite{saha2007nasa}, SKAB~\cite{katser2020skab}, UCI 6-Axis~\cite{lopes2009ucirobot}). Table~\ref{tab:mdpi_budget} summarizes the edge footprint.
 
@@ -466,6 +487,48 @@ LLM10: Unbounded Consumption & Cloud 8B Judge latency stalling 10\,ms PLC scan c
 \bottomrule
 \end{tabular}}
 \end{table}
+
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.55cm and 0.6cm,
+    st/.style={rectangle, draw=blue!60!black, fill=blue!5, rounded corners=3pt, text width=2.7cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3.5pt},
+    gate/.style={diamond, draw=teal!70!black, fill=teal!8, aspect=2.0, align=center, font=\scriptsize, inner sep=2pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[st] (S0) {\textbf{Phase 0: FAT}\\\texttt{Scenario 78} Twin\\Parity $1.43\times 10^{-6}$\\SHA-256 Signed};
+\node[st, right=of S0] (S1) {\textbf{Phase 1: Shadow-Audit}\\30-Day Read-Only TAP\\Log $(\hat{r}_t, \mathbf{u}_{\text{safe}})$\\Verify FBR $\le 1.5\%$};
+\node[gate, right=of S1] (G1) {UPAR $=0\%$\\\& FBR OK?};
+\node[st, right=of G1, fill=teal!7, draw=teal!65!black] (S2) {\textbf{Phase 2: Closed-Loop}\\Active \texttt{aryo trism}\\+ ONNX ($71.02\,\mu$s)\\+ \texttt{ics-guard} ($12.05\,\text{ns}$)};
+\draw[arr] (S0) -- (S1);
+\draw[arr] (S1) -- (G1);
+\draw[arr] (G1) -- node[above, font=\tiny]{YES} (S2);
+\draw[arr] (G1.south) -- ++(0,-0.45) -| node[below, pos=0.25, font=\tiny]{Recalibrate $\tau_\alpha$} (S1.south);
+\end{tikzpicture}}
+\caption{Phased industrial commissioning state machine transitioning \texttt{TRiSMCBFNeuroSymbolicGovernor} from FAT through 30-day passive Shadow-Audit into active closed-loop enforcement.}
+\label{fig:mdpi_comm}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Mandatory 30-Day Shadow-Pilot FAT/SAT Qualification Gates for Industrial GenAI Copilot Governance.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Qualification Gate} & \textbf{Industrial Acceptance Criterion} & \textbf{Prop \#26 Measured Result} & \textbf{Verdict} \\ \midrule
+Physical Breach Rate (UPAR) & Strictly $0.00\%$ across all stress \& hardware tests & $0.00\%$ (5 regimes + 3 real corpora) & \textbf{PASS} \\
+Benign Operator Friction (FBR) & $\le 2.00\%$ under conformal $\alpha=0.015$ & $1.25\%$ hold-out / $1.97\%$ macro & \textbf{PASS} \\
+End-to-End Edge Latency & $< 1.0\,\text{ms}$ ($< 10\%$ of 10\,ms PLC cycle) & $71.18\,\mu\text{s}$ ($0.71\%$ of cycle) & \textbf{PASS} \\
+PyTorch--ONNX Numerical Parity & Max $|\Delta| < 10^{-5}$ on single-thread CPU & $1.43\times 10^{-6}$ & \textbf{PASS} \\
+Safe-Fallback Feasibility & $> 95\%$ feasible projected $\mathbf{u}_{\text{safe}}$ on breaches & $98.13\%$ (5-step Nagumo projection) & \textbf{PASS} \\
+Cryptographic Auditability & 100\% SHA-256 ledger over ONNX \& JSON artifacts & 10 artifacts hashed in Stage~8 & \textbf{PASS} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Operational Economics and Avoided Catastrophic Tail Risk}
+In continuous-process European water utilities, electrical substations, and BESS installations, a single hallucinated chemical overdosing command or thermal over-current write can incur physical asset replacement, environmental remediation, and regulatory outage penalties routinely exceeding EUR~250,000. Conversely, secondary 8B LLM judges impose 150--450\,ms latency, ongoing cloud egress fees, and elevated operator friction ($5.02\%$ FBR in distilled judges). By cutting benign operator friction $2.55\times$ (to $1.25\%\text{--}1.97\%$), streaming at $71.02\,\mu\text{s}$ on air-gapped CPUs with \$0.00 cloud egress, and guaranteeing strictly $0.00\%$ UPAR, our architecture provides compelling operational ROI.
 
 \subsection{Phased Shadow-Audit Commissioning and Practical Limitations}
 To de-risk brownfield SCADA deployments, Blackbox Sentinel executes a 30-day read-only \emph{Shadow-Audit} phase over a passive network TAP verifying empirical FBR $\le 1.5\%$ before transitioning to active three-tier enforcement. Two technical boundaries guide future work: (i) extending the 5-step linear Jacobian fallback to handle nonlinear valve stiction to elevate safe-fallback feasibility from 98.13\% to 100.00\%; and (ii) integrating Pillars~1--6 inside a unified live Modbus/TCP Hardware-in-the-Loop industrial qualification bench.

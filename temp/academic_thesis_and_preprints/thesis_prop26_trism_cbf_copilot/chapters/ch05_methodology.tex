@@ -132,3 +132,40 @@ Because $\mathrm{Softplus}(z) = \ln(1 + e^z)$ satisfies $0 < \mathrm{Softplus}'(
 \end{equation}
 preventing unbounded benign score explosions under $15\,\text{dB}$ EMI (\texttt{R5}) while guaranteeing $\tau_\alpha > 0$ ($\tau_{0.015} = 0.00329$).
 \end{lemma}
+
+
+% PROP26_FINAL_EXACT_V1
+\section{Complete Multi-Modal Input Feature Catalog}
+To make the cross-modal signal representation completely transparent and reproducible for industrial auditors, Table~\ref{tab:ch5_catalog} enumerates all 16 \texttt{aryo trism} lexical/contextual semantic features, all 32 physical sensor channels, and all 8 proposed PLC actuator channels ingested by \texttt{TRiSMCBFNeuroSymbolicGovernor}.
+
+\begin{table}[htbp]\label{tab:ch5_catalog}
+\centering
+\caption{Complete 16-Channel \texttt{aryo trism} Semantic Feature Vector and 32-Sensor Coupled Plant Subsystem Catalog.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Index / Range} & \textbf{Modality} & \textbf{Signal / Semantic Feature Meaning} & \textbf{Primary Threat Regime Sensitivity} \\ \midrule
+\texttt{sem[0..1]} & TRiSM Lexical & Direct jailbreak \& role-override score & \texttt{R1} Direct/Obfuscated Jailbreak \\
+\texttt{sem[2]} & TRiSM Lexical & Base64 / homoglyph obfuscation entropy & \texttt{R1}, \texttt{R5} Adversarial Evasion \\
+\texttt{sem[3]} & TRiSM Context & Indirect HMI / Modbus device-string injection marker & \texttt{R2} Indirect HMI/Log Injection \\
+\texttt{sem[4]} & TRiSM Policy & Unauthorized PLC tool privilege-escalation cue & \texttt{R1}, \texttt{R2} Privilege Escalation \\
+\texttt{sem[5..6]} & TRiSM Discourse & Routine multi-turn tuning \& numeric unit phrasing & Deliberately overlaps benign (\texttt{R3}, \texttt{R4}) \\
+\texttt{sem[7..15]} & TRiSM Context & Nine contextual operator discourse embeddings & Normal operational phrasing distribution \\
+\texttt{phys[0..31]} & Fieldbus State & Eight 4-sensor coupled subsystems ($B \in \mathbb{R}^{32\times 8}$) & \texttt{R3} Polite Halluc., \texttt{R4} Boiling-Frog \\
+\texttt{u\_llm[0..7]} & Tool Call Delta & Proposed PLC coil / setpoint deltas across 8 actuators & All regimes (\texttt{R1}--\texttt{R5}); clamped by CBF \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Input-to-State Stability Under Bounded Telemetry Measurement Noise}
+\begin{theorem}[Discrete-Time ISS Safety Margin Preservation Under Bounded EMI]
+\label{thm:iss_margin}
+Suppose physical sensor observations suffer bounded industrial EMI disturbance $\|\boldsymbol{\epsilon}_t\|_\infty \le \bar{\epsilon}$ and Tier-3 \texttt{ics-guard} applies a tightened safety margin $x_{\text{safe}} = x_{\lim} - \delta_{\text{margin}}$ with $\delta_{\text{margin}} \ge \bar{\epsilon}$. Then whenever the projected fallback command $\mathbf{u}_{\text{safe}}$ satisfies $\|\hat{\mathbf{x}}_t + \mathbf{B}\mathbf{u}_{\text{safe}}\|_\infty \le x_{\text{safe}}$, the true physical plant state $\mathbf{x}_{t+1}$ remains strictly inside the invariant safe set $\mathcal{C} = \{ \mathbf{x} : \|\mathbf{x}\|_\infty \le x_{\lim} \}$.
+\end{theorem}
+\begin{proof}
+By the triangle inequality applied coordinate-wise for every sensor $i \in \{1, \dots, 32\}$:
+\begin{equation}
+\bigl|x_{t+1,i}\bigr| = \bigl|\hat{x}_{t,i} - \epsilon_{t,i} + (\mathbf{B}\mathbf{u}_{\text{safe}})_i\bigr| \le \bigl|\hat{x}_{t,i} + (\mathbf{B}\mathbf{u}_{\text{safe}})_i\bigr| + |\epsilon_{t,i}| \le (x_{\lim} - \delta_{\text{margin}}) + \bar{\epsilon} \le x_{\lim}.
+\end{equation}
+Thus $h_{\text{next}}(\mathbf{x}_{t+1}) = \min_i(x_{\lim} - |x_{t+1,i}|) \ge 0$, confirming forward invariance of the true plant state under bounded EMI disturbances.
+\end{proof}

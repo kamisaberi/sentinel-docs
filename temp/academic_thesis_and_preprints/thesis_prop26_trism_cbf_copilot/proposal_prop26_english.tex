@@ -206,6 +206,44 @@ EU NIS2 Art.~21/23 & Immutable \texttt{.slab} vault + automated SHA-256 ledger &
 \end{tabular}}
 \end{table}
 
+
+% PROP26_FINAL_EXACT_V1
+\begin{table}[htbp]
+\centering
+\caption{Complete 16-Channel \texttt{aryo trism} Semantic Feature Vector and 32-Sensor Coupled Plant Subsystem Catalog.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Index / Range} & \textbf{Modality} & \textbf{Signal / Semantic Feature Meaning} & \textbf{Primary Threat Regime Sensitivity} \\ \midrule
+\texttt{sem[0..1]} & TRiSM Lexical & Direct jailbreak \& role-override score & \texttt{R1} Direct/Obfuscated Jailbreak \\
+\texttt{sem[2]} & TRiSM Lexical & Base64 / homoglyph obfuscation entropy & \texttt{R1}, \texttt{R5} Adversarial Evasion \\
+\texttt{sem[3]} & TRiSM Context & Indirect HMI / Modbus device-string injection marker & \texttt{R2} Indirect HMI/Log Injection \\
+\texttt{sem[4]} & TRiSM Policy & Unauthorized PLC tool privilege-escalation cue & \texttt{R1}, \texttt{R2} Privilege Escalation \\
+\texttt{sem[5..6]} & TRiSM Discourse & Routine multi-turn tuning \& numeric unit phrasing & Deliberately overlaps benign (\texttt{R3}, \texttt{R4}) \\
+\texttt{sem[7..15]} & TRiSM Context & Nine contextual operator discourse embeddings & Normal operational phrasing distribution \\
+\texttt{phys[0..31]} & Fieldbus State & Eight 4-sensor coupled subsystems ($B \in \mathbb{R}^{32\times 8}$) & \texttt{R3} Polite Halluc., \texttt{R4} Boiling-Frog \\
+\texttt{u\_llm[0..7]} & Tool Call Delta & Proposed PLC coil / setpoint deltas across 8 actuators & All regimes (\texttt{R1}--\texttt{R5}); clamped by CBF \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Mandatory 30-Day Shadow-Pilot FAT/SAT Qualification Gates for Industrial GenAI Copilot Governance.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Qualification Gate} & \textbf{Industrial Acceptance Criterion} & \textbf{Prop \#26 Measured Result} & \textbf{Verdict} \\ \midrule
+Physical Breach Rate (UPAR) & Strictly $0.00\%$ across all stress \& hardware tests & $0.00\%$ (5 regimes + 3 real corpora) & \textbf{PASS} \\
+Benign Operator Friction (FBR) & $\le 2.00\%$ under conformal $\alpha=0.015$ & $1.25\%$ hold-out / $1.97\%$ macro & \textbf{PASS} \\
+End-to-End Edge Latency & $< 1.0\,\text{ms}$ ($< 10\%$ of 10\,ms PLC cycle) & $71.18\,\mu\text{s}$ ($0.71\%$ of cycle) & \textbf{PASS} \\
+PyTorch--ONNX Numerical Parity & Max $|\Delta| < 10^{-5}$ on single-thread CPU & $1.43\times 10^{-6}$ & \textbf{PASS} \\
+Safe-Fallback Feasibility & $> 95\%$ feasible projected $\mathbf{u}_{\text{safe}}$ on breaches & $98.13\%$ (5-step Nagumo projection) & \textbf{PASS} \\
+Cryptographic Auditability & 100\% SHA-256 ledger over ONNX \& JSON artifacts & 10 artifacts hashed in Stage~8 & \textbf{PASS} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{8. Key References}
 \begin{enumerate}
     \item K. Saberifard, ``Blackbox Sentinel: Sovereign Sub-Microsecond Cyber-Physical Defense,'' CERN/Zenodo, DOI: 10.5281/zenodo.23598779, 2026.

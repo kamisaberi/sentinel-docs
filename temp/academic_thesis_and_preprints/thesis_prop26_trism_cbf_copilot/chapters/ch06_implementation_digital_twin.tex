@@ -59,3 +59,32 @@ In safety-instrumented brownfield utilities, engineering directors mandate phase
 
 \section{Live \texttt{aryo trism} Verification and Immutable \texttt{.slab} Forensic Logging}
 During Stage~1 and Stage~5 execution, the workbench directly invokes the compiled host binary \texttt{aryo trism test-jailbreak} (\texttt{cli\_available: true}, \texttt{test\_jailbreak\_passed: true}). Every rejected copilot prompt, extracted semantic risk vector $\mathbf{x}_{\text{sem}}$, proposed PLC delta $\mathbf{u}_{\text{llm}}$, computed CBF margin $h_{\text{next}}$, and projected safe fallback $\mathbf{u}_{\text{safe}}$ is serialized into the immutable binary \texttt{.slab} vault (\texttt{0x534C4142}) with nanosecond monotonic timestamps—providing cryptographically verifiable forensic evidence for post-incident NIS2 audits.
+
+
+% PROP26_FINAL_EXACT_V1
+\section{Isolated Scenario~78 Container Network Architecture (\texttt{10.240.178.0/24})}
+Figure~\ref{fig:ch6_docker} details the isolated multi-container bridge topology provisioned by \texttt{stage0\_provision\_scenario78.py}. Crucially, the untrusted Operator HMI and LLM Copilot container (\texttt{10.240.178.10}) holds \emph{zero direct IP route} to the Field PLC (\texttt{10.240.178.40}); every proposed tool call must traverse the sovereign Tier-1/Tier-2 verification enclave (\texttt{10.240.178.20}) and Tier-3 \texttt{ics-guard} hardware interlock (\texttt{10.240.178.30}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.55cm and 0.6cm,
+    ct/.style={rectangle, draw=blue!65!black, fill=blue!5, rounded corners=2pt, text width=2.55cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3.5pt},
+    tcb/.style={rectangle, draw=teal!70!black, fill=teal!8, rounded corners=2pt, text width=2.65cm, align=center, font=\scriptsize, minimum height=0.95cm, inner sep=3.5pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[ct] (hmi) {\textbf{Operator HMI + LLM}\\Untrusted Copilot\\10.240.178.10};
+\node[tcb, right=of hmi] (trism) {\textbf{Tier-1 + Tier-2 Enclave}\\\texttt{aryo trism} ($148\,\text{ns}$)\\ONNX ($71.02\,\mu\text{s}$)\\10.240.178.20};
+\node[tcb, right=of trism, draw=red!65!black, fill=red!6] (cbf) {\textbf{Tier-3 \texttt{ics-guard}}\\C++20 CBF ($12.05\,\text{ns}$)\\Zero-Heap Gate\\10.240.178.30};
+\node[ct, right=of cbf] (plc) {\textbf{Field PLC + Plant}\\Modbus/TCP Coils\\+ \texttt{.slab} Vault\\10.240.178.40};
+\draw[arr] (hmi) -- node[above, font=\tiny]{$P_t, \mathbf{u}_{\text{llm}}$} (trism);
+\draw[arr] (trism) -- node[above, font=\tiny]{$\mathbf{u}_{\text{llm}} / \mathbf{u}_{\text{safe}}$} (cbf);
+\draw[arr] (cbf) -- node[above, font=\tiny]{Safe $\mathbf{u}_{\text{exec}}$} (plc);
+\draw[arr] (plc.south) -- ++(0,-0.55) -| node[below, pos=0.25, font=\tiny]{Live Telemetry $\mathbf{X}_t \in \mathbb{R}^{12\times 32}$ (Zero Cloud Egress)} (trism.south);
+\end{tikzpicture}}
+\caption{Containerized network isolation topology of Scenario~78 (\texttt{78\_dl\_trism\_cbf\_copilot}, subnet \texttt{10.240.178.0/24}) enforcing zero direct LLM-to-PLC write paths.}
+\label{fig:ch6_docker}
+\end{figure}
+
+\section{Embedded Industrial Gateway Sizing and Hardware Portability}
+Because \texttt{prop26\_trism\_cbf\_governor.onnx} occupies exactly 1106.34\,KB (1.08\,MB) with zero GPU or cloud dependencies, it deploys seamlessly across standard DIN-rail industrial gateways—from Intel Atom x6425E / Core i5-1145G7E to ARM Cortex-A72/A76 RT-PREEMPT controllers—consuming under 1\% of a 10\,ms PLC scan cycle while maintaining deterministic single-threaded execution and TPM~2.0 PCR attestation.
