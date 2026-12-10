@@ -30,3 +30,32 @@ Tier-3 \texttt{ics-guard} Nagumo CBF Gate & Static C++20 Zero-Heap & Native x86\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+
+% PROP26_SUBSTANTIVE_EXPANSION_V1
+\section{Shadow-Audit to Closed-Loop Industrial Commissioning Workflow}
+In safety-instrumented brownfield utilities, engineering directors mandate phased validation before granting any AI governor active write-blocking authority over live PLCs. Figure~\ref{fig:ch6_comm} details Blackbox Sentinel's deterministic commissioning state machine: Phase~0 executes Factory Acceptance Testing (FAT) inside Docker twin \texttt{78\_dl\_trism\_cbf\_copilot} verifying PyTorch--ONNX parity ($1.43\times 10^{-6}$) and SHA-256 hashes; Phase~1 operates in non-intrusive read-only \emph{Shadow-Audit Mode} over a 30-day pilot (\texttt{ARYO-PILOT-2026-V2}), confirming empirical benign operator FBR $\le 1.5\%$; and Phase~2 enables active three-tier closed-loop enforcement uniting \texttt{aryo trism}, ONNX, and \texttt{ics-guard}.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.6cm and 0.7cm,
+    st/.style={rectangle, draw=blue!60!black, fill=blue!5, rounded corners=3pt, text width=2.8cm, align=center, font=\scriptsize, minimum height=1.0cm, inner sep=4pt},
+    gate/.style={diamond, draw=teal!70!black, fill=teal!8, aspect=2.0, align=center, font=\scriptsize, inner sep=2pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[st] (S0) {\textbf{Phase 0: FAT}\\\texttt{Scenario 78} Twin\\Parity $1.43\times 10^{-6}$\\SHA-256 Signed};
+\node[st, right=of S0] (S1) {\textbf{Phase 1: Shadow-Audit}\\30-Day Read-Only TAP\\Log $(\hat{r}_t, \mathbf{u}_{\text{safe}})$\\Verify FBR $\le 1.5\%$};
+\node[gate, right=of S1] (G1) {UPAR $=0\%$\\\& FBR OK?};
+\node[st, right=of G1, fill=teal!7, draw=teal!65!black] (S2) {\textbf{Phase 2: Closed-Loop}\\Active \texttt{aryo trism}\\+ ONNX ($71.02\,\mu$s)\\+ \texttt{ics-guard} ($12.05\,\text{ns}$)};
+\draw[arr] (S0) -- (S1);
+\draw[arr] (S1) -- (G1);
+\draw[arr] (G1) -- node[above, font=\tiny]{YES} (S2);
+\draw[arr] (G1.south) -- ++(0,-0.45) -| node[below, pos=0.25, font=\tiny]{Recalibrate $\tau_\alpha$} (S1.south);
+\end{tikzpicture}}
+\caption{Phased industrial commissioning state machine transitioning \texttt{TRiSMCBFNeuroSymbolicGovernor} from FAT through 30-day passive Shadow-Audit into active closed-loop enforcement.}
+\label{fig:ch6_comm}
+\end{figure}
+
+\section{Live \texttt{aryo trism} Verification and Immutable \texttt{.slab} Forensic Logging}
+During Stage~1 and Stage~5 execution, the workbench directly invokes the compiled host binary \texttt{aryo trism test-jailbreak} (\texttt{cli\_available: true}, \texttt{test\_jailbreak\_passed: true}). Every rejected copilot prompt, extracted semantic risk vector $\mathbf{x}_{\text{sem}}$, proposed PLC delta $\mathbf{u}_{\text{llm}}$, computed CBF margin $h_{\text{next}}$, and projected safe fallback $\mathbf{u}_{\text{safe}}$ is serialized into the immutable binary \texttt{.slab} vault (\texttt{0x534C4142}) with nanosecond monotonic timestamps—providing cryptographically verifiable forensic evidence for post-incident NIS2 audits.

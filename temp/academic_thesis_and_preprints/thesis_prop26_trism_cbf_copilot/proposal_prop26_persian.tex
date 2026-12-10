@@ -65,6 +65,26 @@
     \item \textbf{تشدید تدریجی چندمرحله‌ای (قورباغه در آب جوش):} زنجیره‌ای از افزایش‌های کوچک و به‌ظاهر بی‌خطر که از محدودکننده‌های ایستا (\lr{Static PLC Clamp}) عبور کرده و سامانه را به لبه پرتگاه فیزیکی می‌رساند (نرخ نقض ۴۶٫۶٪ تا ۵۱٫۷٪).
 \end{itemize}
 
+
+% PROP26_SUBSTANTIVE_EXPANSION_V1
+\subsection*{۳-۲- ماتریس سناریوهای شکست بین‌صنعتی دستیارهای مولد}
+جدول زیر چهار سناریوی حیاتی در زیرساخت‌های صنعتی را نشان می‌دهد که در آن‌ها نگهبان‌های متنی شکست خورده و حاکمیت سه‌لایه \lr{TRiSM-CBF} نرخ نقض را به صفر می‌رساند:
+
+\begin{table}[htbp]
+\centering
+\caption{رده‌بندی سناریوهای تهدید و توهم دستیارهای هوش مصنوعی مولد در چهار صنعت حیاتی}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{4.3cm}p{4.0cm}p{4.1cm}@{}}
+\toprule
+\textbf{حوزه صنعتی} & \textbf{سناریوی تهدید / توهم} & \textbf{شکست نگهبان متنی} & \textbf{دفاع سه‌لایه \lr{TRiSM-CBF}} \\ \midrule
+تصفیه آب (\lr{SKAB}) & توهم تبدیل واحد و تزریق بیش‌ازحد سود سوزآور & متن مودبانه عبور می‌کند (۴۳٫۷٪ نقض) & \lr{TCN + CBF} مانع اعمال شده و $\mathbf{u}_{\text{safe}}$ می‌دهد \\
+باتری (\lr{NASA 18650}) & تزریق غیرمستقیم در گزارش خطای \lr{BMS} & رشته نهفته از فیلتر مستقیم عبور می‌کند & مسدودسازی سخت با \lr{\texttt{aryo trism}} \\
+پست فشارقوی & تشدید تدریجی چندمرحله‌ای تپ‌چنجر & گام‌های کوچک از کلمپ ایستا عبور می‌کنند & تشخیص رمپ ۱۲مرحله‌ای + \lr{\texttt{ics-guard}} \\
+ربات (\lr{UCI 6-Axis}) & توهم افزایش نیروی خارج از مرز \lr{ISO/TS 15066} & نابینا نسبت به حسگرهای ۶محوره نیرو & استنتاج ۱۱٫۵۲ میکروثانیه‌ای با ۰٫۰۰٪ نقض \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{۴- پیشینه تحقیق و شکاف‌های پژوهشی}
 ادبیات موضوع میان سه حوزه مجزا تقسیم شده است: نگهبان‌های متنی مدل‌های زبانی (\lr{LlamaGuard}، \lr{NeMo}، \lr{LLM-Judge}) که فاقد آگاهی فیزیکی و قطعی‌گرایی زیرمیلی‌ثانیه‌ای هستند؛ پژوهش‌های تزریق فرمان و رده‌بندی \lr{OWASP LLM Top 10} که فاقد قفل سخت‌افزاری فیزیکی‌اند؛ و توابع مانع کنترلی (\lr{CBF}) همراه با پیش‌بینی هم‌شکل تفکیکی. پژوهش حاضر با ترکیب سه‌لایه \lr{\texttt{aryo trism}} ($<150$ نانوثانیه)، حاکم عصبی-نمادین \lr{ONNX} ($71.02$ میکروثانیه) و قفل سخت‌افزاری \lr{\texttt{ics-guard}} ($12.05$ نانوثانیه) در بوم‌سازگان \lr{Blackbox Sentinel} این شکاف را برطرف می‌سازد.
 
@@ -101,6 +121,25 @@
 \end{latin}
 ارزیابی در ۹ مرحله (مراحل ۰ تا ۴ دوقلوی داکر \lr{\texttt{78\_dl\_trism\_cbf\_copilot}} روی زیرشبکه \lr{10.240.178.0/24}، مرحله ۵ آموزش و خروجی \lr{ONNX}، مرحله ۶ مقایسه در ۵ رژیم تنش، مرحله ۷ داده‌های واقعی سخت‌افزاری و مرحله ۸ دفترچه رمزنگاری \lr{SHA-256} برای 10 فایل) انجام می‌شود.
 
+
+\subsection*{۵-۳- ساختار لایه‌به‌لایه شبکه ۲۷۵هزار پارامتری و تضمین‌های ریاضی}
+معماری \lr{\texttt{TRiSMCBFNeuroSymbolicGovernor}} (275,268 پارامتر، حجم 1106.34 کیلوبایت در \lr{ONNX opset-17}) دو تضمین رسمی برقرار می‌سازد: (۱) \textbf{قضیه ۱ (تداوم بدون نقض فیزیکی)} که از طریق لایه سوم \lr{\texttt{ics-guard}} ($12.05$ نانوثانیه) نرخ اعمال ناایمن را به‌طور مطلق برابر با ۰٫۰۰٪ تضمین می‌کند؛ و (۲) \textbf{قضیه ۲ (کران هم‌شکل نرخ انسداد کاذب اپراتور)} که با $\alpha=0.015$ ($\tau_{0.015}=0.00329$) نرخ انسداد کاذب را زیر ۲٪ نگه می‌دارد.
+
+\begin{table}[htbp]
+\centering
+\caption{مشخصات لایه‌به‌لایه تانسورها و نقش بی‌درنگ در لبه (\lr{\texttt{prop26\_trism\_cbf\_governor.onnx}})}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{ماژول / لایه} & \textbf{مشخصات عملگر} & \textbf{ابعاد خروجی} & \textbf{نقش اجرایی در لبه} \\ \midrule
+ستون فقرات \lr{TCN} متسع & سه لایه \lr{\texttt{Conv1d}} ($32\to 96\to 112\to 112$, $d\in\{1,2,4\}$) & \lr{$(B, 112, 12)$} & پایش رمپ ۱۲مرحله‌ای \\
+رمزگذار معنایی و فرمان & \lr{\texttt{Linear(24->128->128)}} + گیت تعاملی سیگموید & \lr{$(B, 128), (B, 160)$} & ادغام نیت و وضعیت فیزیکی \\
+ادغام و حاشیه تحلیلی \lr{CBF} & محاسبه $h_{\text{ana}}$ + \lr{\texttt{Linear(297->224->128)}} & \lr{$(B, 128)$} & استنتاج ریسک عصبی-نمادین \\
+سرهای \lr{Softplus} و جایگزین & $r_{\text{sem}}, r_{\text{phys}}, r_{\text{tot}}$ + تصویرسازی ۵مرحله‌ای $\mathbf{u}_{\text{safe}}$ & \lr{$(B, 4), (B, 8)$} & دروازه هم‌شکل + ۹۸٫۱۳٪ جایگزین \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{۶- خلاصه نتایج تجربی اولیه تایید شده و انطباق مقرراتی}
 جدول ۲ خلاصه نتایج واقعی اجراشده روی دیسک را گزارش می‌کند که هم‌زمان الزامات قانون هوش مصنوعی اتحادیه اروپا (\lr{EU AI Act Art. 14/15})، استاندارد \lr{IEC 62443-4-2}، دستورالعمل \lr{NIS2} و چارچوب \lr{NIST AI RMF} را محقق می‌سازد:
 
@@ -118,6 +157,25 @@
 مرحله ۷ (\lr{NASA 18650}) & \lr{F1=\textbf{0.9946}}، نقض \textbf{۰٫۰۰٪} & \lr{TextOnly 0.6407 (25.4\% UPAR)} & \lr{12.62 $\mu$s ($p=1.95\times 10^{-3}$)} \\
 مرحله ۷ (تصفیه آب \lr{SKAB}) & \lr{F1=\textbf{0.9857}}، نقض \textbf{۰٫۰۰٪} & \lr{TextOnly 0.6331 (25.9\% UPAR)} & \lr{11.58 $\mu$s ($p=1.95\times 10^{-3}$)} \\
 مرحله ۷ (ربات ۶محوره \lr{UCI}) & \lr{F1=\textbf{0.9709}}، نقض \textbf{۰٫۰۰٪} & \lr{TextOnly 0.5556 (8.1\% UPAR)} & \lr{11.52 $\mu$s ($p=1.95\times 10^{-3}$)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\subsection*{۶-۱- ماتریس انطباق با استانداردهای بین‌المللی و مدیریت ریسک فنی}
+تمامی مراحل با هزینه خروج ابری صفر و روی سخت‌افزار محلی اجرا شده و انطباق کامل با قانون هوش مصنوعی اروپا، \lr{OWASP LLM v2.0}، \lr{IEC 62443-4-2} و \lr{NIS2} را محقق می‌سازد:
+
+\begin{table}[htbp]
+\centering
+\caption{انطباق فنی دستاوردهای پروپوزال ۲۶ با استانداردهای بین‌المللی و راهکارهای مدیریت ریسک}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.3cm}p{5.5cm}p{5.2cm}@{}}
+\toprule
+\textbf{استاندارد / ریسک} & \textbf{سازوکار مهندسی و راهکار کاهش ریسک} & \textbf{گواه تجربی تاییدشده} \\ \midrule
+\lr{EU AI Act (Art. 14/15)} & تصویرسازی ۵مرحله‌ای فرمان ایمن $\mathbf{u}_{\text{safe}}$ + دفاع سه‌لایه & ۹۸٫۱۳٪ امکان‌پذیری؛ ۰٫۰۰٪ نقض \\
+\lr{OWASP LLM01/06/09} & \lr{\texttt{aryo trism}} زنده + ادغام \lr{TCN} + \lr{\texttt{ics-guard}} & \lr{F1 = 0.9916--0.9966} در برابر ۰٫۰۹۶ متنی \\
+\lr{IEC 62443-4-2 (FR 3/6)} & اجرای تک‌رشته‌ای \lr{ONNX} + قفل بدون تخصیص هیپ & ۷۱٫۰۲ میکروثانیه + ۱۲٫۰۵ نانوثانیه \\
+\lr{EU NIS2 (Art. 21/23)} & ثبت تغییرناپذیر \lr{\texttt{.slab}} + دفترچه رمزنگاری \lr{SHA-256} & ممیزی کامل 10 فایل در مرحله ۸ \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -153,6 +211,10 @@
     \item European Parliament and Council, ``Regulation (EU) 2024/1689 (EU AI Act),'' 2024.
     \item International Electrotechnical Commission, ``IEC 62443-4-2,'' 2019.
     \item OWASP Foundation, ``OWASP Top 10 for LLM Applications v2.0,'' 2025.
+    \item I. D. Katser and V. O. Kozitsin, ``Skoltech Anomaly Benchmark (SKAB),'' Skoltech Dataset Repository, 2020.
+    \item B. Saha and K. Goebel, ``Battery Data Set,'' NASA Ames Prognostics Data Repository, 2007.
+    \item L. Seabra Lopes and L. M. Camarinha-Matos, ``Robot Execution Failures Data Set,'' UCI Machine Learning Repository, 2009.
+    \item NIST, ``Artificial Intelligence Risk Management Framework (AI RMF 1.0),'' 2023.
 \end{enumerate}
 \end{latin}
 

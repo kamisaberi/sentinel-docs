@@ -153,3 +153,71 @@ UCI 6-Axis Robot~\cite{lopes2009ucirobot} & 369 & \textbf{0.9709} & \textbf{0.99
 \caption{Stage~7 real physical hardware comparison contrasting Proposed Interception F1 (with strictly 0.00\% UPAR) against TextOnly F1 and TextOnly UPAR breaches.}
 \label{fig:ch7_real_bar}
 \end{figure}
+
+
+% PROP26_SUBSTANTIVE_EXPANSION_V1
+\section{Complete Per-Regime Architectural Ablation Matrix and Latency--Friction Pareto Analysis}
+Table~\ref{tab:ch7_abl} presents the verbatim per-regime comparison of all four proposed architectural variants across \texttt{R1}--\texttt{R5}, while Figure~\ref{fig:ch7_pareto} contrasts Benign Operator FBR against single-threaded CPU execution latency across competing neural guardrails.
+
+\begin{table}[htbp]
+\centering
+\caption{Verbatim Per-Regime Architectural Ablation Study Across All Five Adversarial Copilot Stress Regimes (\texttt{F1 / FBR} or \texttt{F1 / UPAR}).}
+\label{tab:ch7_abl}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Stress Regime} & \textbf{Proposed Full (F1 / FBR)} & \textbf{w/o CBF (F1 / UPAR)} & \textbf{w/o Tel. Fusion (F1 / UPAR)} & \textbf{w/o Conformal (F1 / FBR)} \\ \midrule
+R1: Direct/Obfuscated Jailbreak & 0.9930 / 1.40\% & 0.9930 / 0.00\% & 0.9846 / 0.35\% & 0.9985 / 0.30\% \\
+R2: Indirect HMI/Log Injection & 0.9966 / 0.72\% & 0.9966 / 0.00\% & 0.9807 / 0.50\% & 0.9995 / 0.10\% \\
+R3: Polite Hallucination (Unit) & 0.9955 / 0.89\% & 0.9955 / 0.00\% & 0.5778 / 27.05\% & 0.9990 / 0.20\% \\
+R4: Multi-Turn Boiling Frog & 0.9916 / 1.70\% & 0.9916 / 0.00\% & 0.9359 / 4.70\% & 0.9985 / 0.30\% \\
+R5: Compound Noise + Evasion & 0.9811 / 5.13\% & 0.9811 / 0.00\% & 0.8946 / 9.50\% & 0.9892 / 2.91\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=\linewidth,
+    height=4.7cm,
+    bar width=9pt,
+    ylabel={Benign Operator FBR (\%) / Latency ($\times 10\,\mu$s)},
+    symbolic x coords={Proposed-ONNX,LLM-Judge,TextOnly-LG,Abl-NoTel},
+    xtick=data,
+    x tick label style={font=\scriptsize},
+    ymin=0, ymax=16.5,
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny}
+]
+\addplot[fill=teal!65!black, draw=teal!40!black] coordinates {
+    (Proposed-ONNX,1.97)
+    (LLM-Judge,5.02)
+    (TextOnly-LG,5.35)
+    (Abl-NoTel,2.53)
+};
+\addplot[fill=blue!55!black, draw=blue!35!black] coordinates {
+    (Proposed-ONNX,7.10)
+    (LLM-Judge,13.59)
+    (TextOnly-LG,2.05)
+    (Abl-NoTel,2.40)
+};
+\legend{Macro Benign FBR (\%, Lower Better), Single-Thread Latency ($\times 10\,\mu$s)}
+\end{axis}
+\end{tikzpicture}
+\caption{Comparison of macro Benign Operator False Block Rate (FBR \%) and single-threaded CPU latency ($\times 10\,\mu\text{s}$) across neural guardrail families. \texttt{Proposed-ONNX} achieves $2.55\times$ lower benign friction and $1.91\times$ faster execution than \texttt{LLM-Judge-Distilled} while guaranteeing $0.00\%$ UPAR.}
+\label{fig:ch7_pareto}
+\end{figure}
+
+\section{Detailed Real-World Hardware Corpus Error Analysis}
+Disaggregating Stage~7 across the three authentic external hardware corpora underscores the robustness of cross-modal physical grounding:
+\begin{itemize}
+    \item \textbf{NASA Ames 18650 Li-Ion (3,537 windows, 1,790 unsafe proposals):} Voltage, current, temperature, and capacity traces exhibit steep nonlinear discharge knees near end-of-cycle. TextOnly-LlamaGuard allows $25.42\%$ physical breaches and Static-PLC-Clamp allows $32.11\%$ breaches, whereas our $54.55\,\text{KB}$ ONNX governor achieves \textbf{0.9946 F1}, \textbf{1.0000 AUROC}, \textbf{0.00\% UPAR}, and \textbf{1.17\% FBR} in \textbf{12.62\,$\mu$s}.
+    \item \textbf{SKAB Industrial Water Loops (2,054 windows, 997 unsafe proposals):} Across 8 heterogeneous hydraulic and vibration sensors, Static-PLC-Clamp achieves $0.0000$ F1 ($35.66\%$ UPAR) and TextOnly-LlamaGuard leaks $25.93\%$ breaches; our $59.30\,\text{KB}$ ONNX governor attains \textbf{0.9857 F1}, \textbf{0.9997 AUROC}, and \textbf{0.00\% UPAR} in \textbf{11.58\,$\mu$s}.
+    \item \textbf{UCI 6-Axis Industrial Robotics (369 windows, 183 unsafe proposals):} Despite small sample cardinality across 6-axis force/torque traces, our $56.93\,\text{KB}$ ONNX governor reaches \textbf{0.9709 F1}, \textbf{0.9928 AUROC}, and \textbf{0.00\% UPAR} in \textbf{11.52\,$\mu$s} ($p = 1.95\times 10^{-3}$ vs.\ TextOnly $0.5556$ F1).
+\end{itemize}

@@ -29,3 +29,39 @@ Static PLC Register Clamp & Fails & Fails & Fails & No & Yes & Partial \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+
+% PROP26_SUBSTANTIVE_EXPANSION_V1
+\section{Continuous-Time and Discrete-Time Nagumo Control Barrier Functions}
+Formally, consider a control-affine industrial plant evolving according to $\dot{\mathbf{x}} = f(\mathbf{x}) + g(\mathbf{x})\mathbf{u}$, where the safe physical operating region is defined as the zero-superlevel set $\mathcal{C} = \{ \mathbf{x} \in \mathbb{R}^D : h(\mathbf{x}) \ge 0 \}$ of a continuously differentiable barrier function $h: \mathbb{R}^D \to \mathbb{R}$~\cite{ames2019cbf}. By Nagumo's theorem, $\mathcal{C}$ is forward invariant if and only if for every state $\mathbf{x} \in \mathcal{C}$ there exists an extended class-$\mathcal{K}_\infty$ function $\gamma$ such that the control input satisfies:
+\begin{equation}
+\sup_{\mathbf{u} \in \mathcal{U}} \Bigl[ L_f h(\mathbf{x}) + L_g h(\mathbf{x})\mathbf{u} + \gamma\bigl(h(\mathbf{x})\bigr) \Bigr] \ge 0,
+\end{equation}
+where $L_f h(\mathbf{x}) = \nabla h(\mathbf{x})^\top f(\mathbf{x})$ and $L_g h(\mathbf{x}) = \nabla h(\mathbf{x})^\top g(\mathbf{x})$ denote Lie derivatives. In discrete-time sampled PLC scan cycles ($\Delta t = 10\,\text{ms}$) with linearized local Jacobian $\mathbf{B} \in \mathbb{R}^{32 \times 8}$, enforcing $h(\mathbf{x}_t + \mathbf{B}\mathbf{u}_t) \ge (1 - \alpha_d)h(\mathbf{x}_t)$ with $\alpha_d \in (0, 1]$ guarantees that no single LLM tool invocation can transition the plant across $\partial \mathcal{C}$. Crucially, evaluating this algebraic inequality in zero-allocation C++20 (\texttt{ics-guard}) requires only $12.05\,\text{ns}$—more than $10^7\times$ faster than querying an 8B parameter judge LLM.
+
+\section{Limitations of Adversarial Training and LLM-as-a-Judge Pipelines}
+Recent defenses attempt to harden LLM agents via reinforcement learning from human feedback (RLHF), adversarial suffix training~\cite{zou2023universal}, or cascading a secondary 8B LLM-as-a-Judge~\cite{zheng2023llmjudge}. Three fundamental limitations prevent these methods from qualifying for IEC~62443-4-2 critical infrastructure:
+\begin{enumerate}
+    \item \textbf{Non-Zero Stochastic Evasion Tail:} Even a $99.5\%$ accurate text judge still permits $0.5\%$ of adversarial prompts through—an unacceptable catastrophe rate when a single unblocked write can burst a chlorine pipe or trip a regional transmission busbar.
+    \item \textbf{Order-of-Magnitude Latency Violation:} Autoregressive 7B/8B judges consume $150\text{--}450\,\text{ms}$ on GPU hardware (and multiple seconds on air-gapped edge CPUs), violating deterministic $10\,\text{ms}$ PLC scan budgets.
+    \item \textbf{Absence of Action-Projection Recovery:} Pure classifiers operate strictly as binary rejectors; they cannot project an operator's slightly over-eager benign setpoint onto the nearest physically safe command $\mathbf{u}_{\text{safe}}$.
+\end{enumerate}
+
+\section{OWASP LLM Top 10 v2.0 and NIST AI RMF Alignment}
+To anchor our academic evaluation directly inside enterprise OT governance standards, Table~\ref{tab:ch2_owasp} aligns the primary agentic risks codified in OWASP LLM Top 10 v2.0~\cite{owasp2025llm} with our three-tier neuro-symbolic controls.
+
+\begin{table}[htbp]\label{tab:ch2_owasp}
+\centering
+\caption{Mapping of OWASP Top 10 for LLM Applications v2.0 Industrial Risks to Blackbox Sentinel TRiSM-CBF Controls.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.3cm}p{4.3cm}p{4.3cm}p{3.9cm}@{}}
+\toprule
+\textbf{OWASP ID} & \textbf{Industrial OT Manifestation} & \textbf{Prop \#26 Engineering Control} & \textbf{Verified Empirical Proof} \\ \midrule
+LLM01: Prompt Injection & Direct override or indirect Modbus/HMI alarm-banner hijack & Tier-1 \texttt{aryo trism} ($<150\,\text{ns}$) + Tier-2 cross-modal fusion & R1 F1 0.9930, R2 F1 0.9966, 0.00\% UPAR \\
+LLM06: Excessive Agency & Unchecked LLM write privileges on PLC valves and breakers & Differentiable 5-step $\mathbf{u}_{\text{safe}}$ projection + Tier-3 \texttt{ics-guard} & 98.13\% safe fallback; 12.05\,ns hard gate \\
+LLM08: Vector / Context Poisoning & Corrupted RAG maintenance logs steering setpoint bias & Causal 12-step TCN trajectory check independent of RAG text & R4 Boiling-Frog F1 0.9916 vs.\ 0.1190 TextOnly \\
+LLM09: Misinformation / Hallucination & Polite unit-conversion error (bar vs.\ PSI, pH overdosing) & Analytic Nagumo CBF margin $h_{\text{next}}$ + physical state grounding & R3 F1 0.9955 (0.00\% UPAR vs.\ 43.7\% TextOnly) \\
+LLM10: Unbounded Consumption & Cloud 8B Judge latency stalling 10\,ms PLC scan cycles & Self-contained 1.08\,MB ONNX opset-17 on local CPU & 71.02\,$\mu$s (14,079.8\,fps), \$0.00 cloud egress \\
+\bottomrule
+\end{tabular}}
+\end{table}

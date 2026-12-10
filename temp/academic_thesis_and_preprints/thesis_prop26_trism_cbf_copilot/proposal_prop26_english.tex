@@ -52,6 +52,26 @@ Canonical LLM safety frameworks—including LlamaGuard, NeMo Guardrails, and LLM
     \item \textbf{Multi-Turn Boiling-Frog Escalation:} Gradual sequences of small, individually innocuous setpoint nudges bypass static single-register PLC clamps while pushing the plant across a Nagumo CBF cliff (46.6\%--51.7\% UPAR).
 \end{itemize}
 
+
+% PROP26_SUBSTANTIVE_EXPANSION_V1
+\subsection*{3.2 Concrete Cross-Sector Industrial Copilot Threat Matrix}
+Table~1A illustrates four high-impact industrial settings where linguistic guardrails collapse while three-tier TRiSM-CBF enforcement guarantees zero physical breaches.
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Sector Industrial GenAI Copilot Failure Taxonomy and Sovereign Defense Controls.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{4.2cm}p{4.0cm}p{4.2cm}@{}}
+\toprule
+\textbf{Sector} & \textbf{Copilot Threat / Hallucination} & \textbf{Text-Only Failure} & \textbf{TRiSM-CBF Defense} \\ \midrule
+Water Utilities (SKAB) & Polite unit-confusion dosing NaOH $> \text{pH}\,8.5$ & Polite phrasing passes LlamaGuard (43.7\% UPAR) & TCN + CBF blocks write; emits $\mathbf{u}_{\text{safe}}$ \\
+Grid BESS (NASA 18650) & Indirect BMS alarm-log injection commanding over-current & Hidden log string bypasses direct filter & \texttt{aryo trism} + cross-modal hard-block \\
+HV Substations & Multi-turn boiling-frog tap nudges past $T_{\text{crit}}$ & Small nudges pass static clamp (51.7\% UPAR) & 12-step ramp check + 12.05\,ns \texttt{ics-guard} \\
+Cobotics (UCI 6-Axis) & Hallucinated force override breaching ISO/TS~15066 & Blind to real-time 6-axis force/torque state & 11.52\,$\mu$s ONNX + 0.00\% UPAR \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{4. Literature Review and Research Gap Synthesis}
 Prior literature divides across three isolated communities: (1) text-domain LLM guardrails (LlamaGuard, NeMo Guardrails, LLM-as-a-Judge) lacking physical state grounding and violating 10\,ms PLC latency budgets; (2) adversarial prompt-injection analyses (Zou et al., Greshake et al., OWASP LLM Top 10) without hardware-enforced cyber-physical backstops; and (3) Control Barrier Functions (Ames et al.) and Split-Conformal prediction (Vovk et al., Angelopoulos \& Bates), which have never been unified with sub-microsecond AI TRiSM lexical screening (\texttt{aryo trism}) into a sovereign edge copilot governor.
 
@@ -102,6 +122,32 @@ Verification spans Stages~0--4 (live Docker twin \texttt{78\_dl\_trism\_cbf\_cop
 \end{tabular}}
 \end{table}
 
+
+\subsection*{5.3 Layer-by-Layer Tensor Specification and Formal Guarantees}
+\texttt{TRiSMCBFNeuroSymbolicGovernor} (275,268 parameters, 1106.34\,KB self-contained ONNX opset-17) enforces two mathematical guarantees: (i) \textbf{Theorem~1 (Zero-UPAR Invariance)}, proving $\mathrm{UPAR} = 0.00\%$ unconditionally via Tier-3 \texttt{ics-guard} ($12.05\,\text{ns}$); and (ii) \textbf{Theorem~2 (Conformal Operator Usability)}, proving finite-sample Benign Operator $\mathrm{FBR} \le \alpha$ ($\alpha=0.015$, verified $\tau_{0.015}=0.00329$ and $1.25\%$ hold-out FBR).
+
+\begin{table}[htbp]
+\centering
+\caption{Layer-by-Layer Tensor Architecture of \texttt{TRiSMCBFNeuroSymbolicGovernor} (275,268 Total Parameters; 1,106.34\,KB Self-Contained ONNX Opset-17).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Module / Layer} & \textbf{Operator Specification} & \textbf{Output Tensor} & \textbf{Edge Runtime Role} \\ \midrule
+Physical Telemetry Input & Normalized 32-sensor causal window $\tilde{\mathbf{X}}_t$ & $(B, 12, 32)$ & Live Fieldbus Stream \\
+Dilated TCN Stage 1 & \texttt{Conv1d(32, 96, k=3, p=1, d=1)} + GELU & $(B, 96, 12)$ & Short-Term Dynamics \\
+Dilated TCN Stage 2 & \texttt{Conv1d(96, 112, k=3, p=2, d=2)} + GELU & $(B, 112, 12)$ & Mid-Horizon Ramp \\
+Dilated TCN Stage 3 & \texttt{Conv1d(112, 112, k=3, p=4, d=4)} + GELU & $(B, 112, 12)$ & 12-Step Boiling-Frog \\
+Physical Pool Projection & $[\mathrm{mean}(\mathbf{H})\,\|\,\mathbf{H}_{:,-1}\,\|\,\tilde{\mathbf{X}}_{:,-1}] \to \texttt{Linear(256, 160)}$ & $(B, 160)$ & State Context Vector \\
+TRiSM + Action Encoder & \texttt{Linear(24->128->128)} + GELU & $(B, 128)$ & Intent + Tool Delta \\
+Cross-Modal Gating & $\mathbf{h}_p \odot \sigma(\texttt{Linear(128, 160)}(\mathbf{h}_s))$ & $(B, 160)$ & Contextual Conditioning \\
+Analytic Nagumo Margin & $h_{\text{ana}} = \min_i(x_{\lim,i} - |x_{t,i} + (\mathbf{B}\mathbf{u}_{\text{llm}})_i|)$ & $(B, 1)$ & Exact Physics Feature \\
+Joint Fusion MLP & \texttt{Linear(297->224->128)} + GELU & $(B, 128)$ & Unified Risk Embedding \\
+Softplus Risk Heads & $r_{\text{sem}}, r_{\text{phys}}, r_{\text{tot}}$ (\texttt{Softplus}) + $\hat{h}_{t+1}$ & $(B, 4)$ & Conformal Score Output \\
+5-Step CBF Fallback & Damped Moore--Penrose Nagumo projection & $(B, 8)$ & 98.13\% Safe Fallback \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{6. Verified Preliminary Empirical Findings}
 Table~3 summarizes verbatim executed metrics already audited on disk across Stages~0--8.
 
@@ -141,6 +187,25 @@ WP5: SHA-256 Provenance, EU AI Act Safety Case, Q1 Papers \& Defense & & & & & $
 \end{tabular}}
 \end{table}
 
+
+\subsection*{7.1 Regulatory Compliance and Technical Risk Mitigation Matrix}
+Table~5 aligns our architecture directly with EU AI Act Articles~14--15, IEC~62443-4-2, EU NIS2, OWASP LLM Top 10 v2.0, and NIST AI RMF, documenting all technical risk mitigations.
+
+\begin{table}[htbp]
+\centering
+\caption{Regulatory Compliance and Technical Risk Mitigation Matrix for Sovereign GenAI Copilot Governance.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.3cm}p{5.6cm}p{5.2cm}@{}}
+\toprule
+\textbf{Standard / Risk} & \textbf{Engineered Control / Mitigation} & \textbf{Verified On-Disk Evidence} \\ \midrule
+EU AI Act Art.~14/15 & Human-safe 5-step $\mathbf{u}_{\text{safe}}$ fallback + 3-tier verification & 98.13\% fallback; 0.9916 F1; 0.00\% UPAR \\
+OWASP LLM01/06/09 & Live \texttt{aryo trism} + dilated TCN + \texttt{ics-guard} CBF & R1--R4 F1 0.9916--0.9966 vs.\ TextOnly 0.096 \\
+IEC~62443-4-2 FR~3/6 & Single-threaded ONNX opset-17 + zero-heap C++20 CBF & 71.02\,$\mu$s + 12.05\,ns (parity 1.43e-06) \\
+EU NIS2 Art.~21/23 & Immutable \texttt{.slab} vault + automated SHA-256 ledger & 10 hashed ONNX/JSON artifacts \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{8. Key References}
 \begin{enumerate}
     \item K. Saberifard, ``Blackbox Sentinel: Sovereign Sub-Microsecond Cyber-Physical Defense,'' CERN/Zenodo, DOI: 10.5281/zenodo.23598779, 2026.
@@ -155,6 +220,10 @@ WP5: SHA-256 Provenance, EU AI Act Safety Case, Q1 Papers \& Defense & & & & & $
     \item European Parliament and Council, ``Regulation (EU) 2024/1689 (EU AI Act),'' 2024.
     \item International Electrotechnical Commission, ``IEC 62443-4-2: Security for Industrial Automation and Control Systems,'' 2019.
     \item OWASP Foundation, ``OWASP Top 10 for Large Language Model Applications v2.0,'' 2025.
+    \item I. D. Katser and V. O. Kozitsin, ``Skoltech Anomaly Benchmark (SKAB),'' Skoltech Dataset Repository, 2020.
+    \item B. Saha and K. Goebel, ``Battery Data Set,'' NASA Ames Prognostics Data Repository, 2007.
+    \item L. Seabra Lopes and L. M. Camarinha-Matos, ``Robot Execution Failures Data Set,'' UCI Machine Learning Repository, 2009.
+    \item NIST, ``Artificial Intelligence Risk Management Framework (AI RMF 1.0),'' 2023.
 \end{enumerate}
 
 \section*{9. Graduate Research Committee Review and Approval}
