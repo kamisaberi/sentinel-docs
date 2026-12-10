@@ -112,6 +112,10 @@ For universal RBF kernels on compact latent supports, driving $\mathcal{L}_{\tex
 Let $\mathcal{D}_{\text{cal,ben}}^{\text{aug}}$ contain $n$ exchangeable benign calibration windows (healthy, worn, and EMI-perturbed at $\sigma_{\text{cal}}=0.35$). Calibrating $\tau_\alpha = Q_{\lceil (n+1)(1-\alpha)\rceil / n}(\{\hat{c}(\mathbf{X}_i)\})$ guarantees $\mathbb{P}[\hat{c}(\mathbf{X}_{\text{new}}) > \tau_\alpha \mid y_{\text{new}}=0] \le \alpha$~\cite{vovk2005conformal,angelopoulos2023conformal}.
 \end{proptheorem}
 
+
+% PROP22_FINAL_EXACT_PAGES_V1
+\noindent\textbf{Proof Sketch (Theorems~1--2).} By Gretton et al.~\cite{gretton2005hsic}, for characteristic RBF kernels over compact latent manifolds, $\mathrm{HSIC}(\mathbf{z}_{\text{wear}}, \mathbf{z}_{\text{cyber}}) = 0$ if and only if the joint measure factorizes as $p_{wc} = p_w \otimes p_c$. Applying the data-processing inequality across disjoint Softplus severity heads immediately yields $I(\hat{w}_t; \hat{c}_t) = 0$. For Theorem~2, conditional exchangeability of benign calibration nonconformity scores $(s_1, \dots, s_n, s_{\text{new}})$ over $\mathcal{D}_{\text{cal,ben}}^{\text{aug}}$ ensures that the rank of $s_{\text{new}}$ is uniformly distributed over $\{1, \dots, n+1\}$, guaranteeing $\mathbb{P}[\hat{c}(\mathbf{X}_{\text{new}}) > \tau_\alpha \mid y_{\text{new}}=0] \le \alpha$~\cite{vovk2005conformal,angelopoulos2023conformal}. Furthermore, because $\mathrm{Softplus}(u) = \ln(1 + e^u)$ is strictly increasing, globally $1$-Lipschitz, and strictly positive, it preserves exact ROC rank order (AUROC invariance) while guaranteeing positive thresholds ($\tau_{0.01} = 0.01183 > 0$) and bounded sensitivity $|\hat{c}(\mathbf{X}_t + \boldsymbol{\delta}_{\text{EMI}}) - \hat{c}(\mathbf{X}_t)| \le L_c L_{\text{enc}} \|\boldsymbol{\delta}_{\text{EMI}}\|_F$ under broadband EMI. $\square$
+
 \begin{propproposition}[Hardware CBF Physical Safety Invariance]
 Pairing sub-50\,$\mu$s neural inference with our 12.05\,ns C++20 \texttt{ics-guard} Nagumo CBF gate guarantees $\dot{h}(\mathbf{x}, \mathbf{u}) + \gamma h(\mathbf{x}) \ge 0$ across all actuator writes~\cite{ames2019cbf}.
 \end{propproposition}
@@ -185,6 +189,26 @@ Validation spans four tiers executed on single-threaded CPU (\texttt{intra\_op\_
 \section{Results}
 \subsection{Stage 0--5 Live Twin and Edge Runtime Verification}
 On the baseline 16-channel Scenario~76 twin, the lightweight $\beta$-VAE yields 1.0000 F1 / 1.0000 AUROC ($r_{\text{wear}}=0.9987$, $r_{\text{cyber}}=0.9994$, 4.01\,$\mu$s). On the Stage~5 64-sensor overlapping plant, our self-contained 589.88\,KB ONNX model achieves 7.15e-07 PyTorch--ONNX parity, streams at \textbf{42.10\,$\mu$s} (P95 53.27\,$\mu$s, P99 84.99\,$\mu$s, 23,753.1\,fps) + 12.05\,ns \texttt{ics-guard}, and delivers \textbf{0.9982 F1}, \textbf{1.0000 AUROC}, $r_{\text{wear}}=0.9964$, $r_{\text{cyber}}=0.9950$, cross-leakage 0.0772, and \textbf{0.35\%} worn-benign FQR under $\tau_{0.01}=0.01183$.
+
+
+\begin{table}[H]
+\caption{Stage~0--5 Architecture, Self-Contained ONNX Numerical Parity, and Single-Threaded Sovereign Edge Runtime Benchmarks.}
+\label{tab:mdpi_stage5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Metric / Specification} & \textbf{Verified On-Disk Artifact Value} \\ \midrule
+Stage~0--4 Live Docker Twin (\texttt{76\_dl\_disentangled\_bvae}) & F1 1.0000 / AUROC 1.0000 (4.01\,$\mu$s ONNX) \\
+Stage~5 Model Scale / Input Tensor Shape & 261,830 parameters / $(1, 12, 64)$ \\
+Shared Wear/Cyber Overlap / Conformal Quantile & 32 sensors / $\tau_{0.01} = 0.01183$ \\
+Self-Contained ONNX Size / PyTorch Parity & 589.88\,KB (opset 17) / 7.15e-07 \\
+Single-Threaded CPU Mean / P95 / P99 Latency & \textbf{42.10\,$\mu$s} / 53.27\,$\mu$s / 84.99\,$\mu$s \\
+Streaming Throughput + \texttt{ics-guard} Gate & 23,753.1\,fps + 12.05\,ns C++20 CBF \\
+Stage~5 Hold-Out F1 / AUROC / Worn-Benign FQR & \textbf{0.9982} / \textbf{1.0000} / \textbf{0.35\%} \\
+Stage~5 Hold-Out $r_{\text{wear}}$ / $r_{\text{cyber}}$ / Cross-Leakage & 0.9964 / 0.9950 / 0.0772 \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \subsection{Stage 6 Five-Regime SOTA Comparison and Ablation}
 Tables~\ref{tab:mdpi_macro} and \ref{tab:mdpi_reg} and Figure~\ref{fig:mdpi_bar} report full Stage~6 results. Conventional reconstruction models fail on aging plants (USAD: 0.2589 F1, 34.59\% FQR; TranAD: 0.5792 F1, 100.00\% FQR; Vanilla-AE: 0.5801 F1, 100.00\% FQR). Unsupervised FactorVAE (0.8556 F1, 25.40\% FQR) and $\beta$-TCVAE (0.8884 F1, 19.94\% FQR) break down under $3\times$ accelerated wear (`R2`: 63.29\% and 26.75\% FQR). \texttt{PhysicsDisentangledTemporalBVAE} achieves \textbf{0.9827 macro F1}, \textbf{1.0000 AUROC}, and \textbf{2.81\% FQR}—an 8.9$\times$--35.6$\times$ FQR reduction ($p \le 5.86\times 10^{-3}$ against every SOTA baseline across every regime).
@@ -390,6 +414,36 @@ EU AI Act Art.~13 & Interpretability for high-risk infrastructure AI & Explicit 
 \bottomrule
 \end{tabular}}
 \end{table}
+
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.55cm and 0.45cm,
+    goal/.style={rectangle, draw=blue!65!black, fill=blue!6, text width=3.5cm, align=center, font=\scriptsize, inner sep=3.5pt},
+    strat/.style={trapezium, trapezium left angle=75, trapezium right angle=105, draw=teal!65!black, fill=teal!7, text width=7.0cm, align=center, font=\scriptsize, inner sep=3pt},
+    ev/.style={ellipse, draw=green!55!black, fill=green!7, text width=2.7cm, align=center, font=\scriptsize, inner sep=3pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[goal, text width=7.6cm] (G0) {\textbf{G0 (Top Safety Claim):} \texttt{PhysicsDisentangledTemporalBVAE} eliminates wear-induced false quarantines while guaranteeing deterministic physical safety in critical ICS.};
+\node[strat, below=0.5cm of G0] (S1) {\textbf{S1 (Assurance Strategy):} Decompose over (a) RBF-HSIC wear/cyber orthogonality, (b) conformal EMI robustness, and (c) hardware CBF invariance.};
+\node[goal, below left=0.6cm and 0.5cm of S1] (G1) {\textbf{G1:} Wear/Cyber Independence Across 32 Shared Sensors};
+\node[goal, below=0.6cm of S1] (G2) {\textbf{G2:} Bounded FQR Under $3\times$ Wear \& $10\,\text{dB}$ EMI};
+\node[goal, below right=0.6cm and 0.5cm of S1] (G3) {\textbf{G3:} Sub-50\,$\mu$s Edge Execution \& Zero Breaches};
+\node[ev, below=0.5cm of G1] (E1) {\textbf{Sn1:} Stage~5/7 ($r_w{=}0.9964$, NASA $r_w{=}0.9988$)};
+\node[ev, below=0.5cm of G2] (E2) {\textbf{Sn2:} Split-Conformal $\tau_{0.01}$ (2.81\% FQR, $p{\le}5.86\times 10^{-3}$)};
+\node[ev, below=0.5cm of G3] (E3) {\textbf{Sn3:} 42.10\,$\mu$s ONNX + 12.05\,ns \texttt{ics-guard} + 13 SHA-256};
+\draw[arr] (G0) -- (S1);
+\draw[arr] (S1) -- (G1);
+\draw[arr] (S1) -- (G2);
+\draw[arr] (S1) -- (G3);
+\draw[arr] (G1) -- (E1);
+\draw[arr] (G2) -- (E2);
+\draw[arr] (G3) -- (E3);
+\end{tikzpicture}}
+\caption{Goal Structuring Notation (GSN) industrial safety assurance case binding Proposition~22's top operational resilience claim (\textbf{G0}) to verifiable Stage~5--8 technical evidence.}
+\label{fig:mdpi_gsn}
+\end{figure}
 
 \subsection{Practical Limitations and Shadow-Audit Deployment Roadmap}
 For industrial commissioning, Blackbox Sentinel separates deployment into a 30-day passive \emph{Shadow-Audit} phase (read-only Modbus/TCP or OPC-UA mirroring logging decoupled $(\hat{w}_t, \hat{c}_t)$ trajectories without writing PLC coils) followed by active \texttt{ics-guard} enforcement. Two practical boundaries remain for future investigation: (i) low-cardinality calibration splits such as UCI 6-Axis robotics (89 benign windows) yield 25.00\% high-load FQR despite leading AUROC (0.9943), motivating cross-site transfer calibration; and (ii) extreme 10\,dB EMI (\texttt{R5}) elevates FQR to 10.34\%, motivating adaptive sliding-window EMI variance estimation.

@@ -127,6 +127,27 @@ coupled with frame-level temporal smoothness and monotonicity $\mathcal{L}_{\tex
 \end{tabular}}
 \end{table}
 
+
+% PROP22_FINAL_EXACT_PAGES_V1
+\subsection*{5.4 Layer-by-Layer Tensor Budget and Regulatory Mapping}
+Table~2A enumerates the exact layer-level structure of \texttt{PhysicsDisentangledTemporalBVAE} (261,830 parameters, 589.88\,KB self-contained ONNX opset-17), which fits entirely inside embedded L2 CPU cache to guarantee deterministic sub-50\,$\mu$s execution aligned with IEC~62443-4-2 (FR~3, FR~6, FR~7), EU NIS2 (Articles~21 \& 23), and EU AI Act Article~13 transparency.
+
+\begin{table}[htbp]
+\centering
+\caption{Layer-by-Layer Tensor Specification and Edge Deployment Status of \texttt{PhysicsDisentangledTemporalBVAE}.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Layer / Module} & \textbf{Operator Specification} & \textbf{Output Shape} & \textbf{Edge ONNX} \\ \midrule
+Dilated TCN Backbone & 3-Stage \texttt{Conv1d} ($64\to 96\to 112\to 112$, $d\in\{1,2,4\}$) & $(B, 112, 12)$ & Active \\
+MonoPhys Wear Trajectory & Frame-wise \texttt{Linear(112, 4)} smoothness projection & $(B, 12, 4)$ & Active \\
+Partitioned Bottleneck & \texttt{Linear(288->192->16)} ($[\mathbf{z}_{\text{phys}}(8), \mathbf{z}_{\text{wear}}(4), \mathbf{z}_{\text{cyber}}(4)]$) & $(B, 16)$ & Active \\
+Softplus Severity Heads & \texttt{wear\_head(4->32->1)}, \texttt{cyber\_head(4->32->1)} & $(B, 2)$ & Active \\
+Temporal ConvTranspose Decoder & \texttt{Linear(16->160->288)} + $2\times$\texttt{ConvTranspose1d} & $(B, 12, 64)$ & Offline Train Only \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{6. Verified Preliminary Empirical Findings}
 Table~2 summarizes verified verbatim metrics already executed on disk across Stages 0--8, confirming all three hypotheses ahead of full thesis defense.
 
@@ -198,5 +219,18 @@ Reproducibility / audit challenges for Q1 review & Automated Stage~8 SHA-256 pro
 \end{enumerate}
 
 \vspace{0.8cm}
+
+\section*{9. Graduate Research Committee Review and Approval}
+\renewcommand{\arraystretch}{1.45}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{4.8cm}|p{5.2cm}|p{4.8cm}|}
+\hline
+\textbf{Role} & \textbf{Name \& Academic Rank} & \textbf{Signature \& Date} \\ \hline
+M.Sc. Candidate & Kamran Saberifard & \dotfill \\ \hline
+Primary Thesis Supervisor & \dotfill & \dotfill \\ \hline
+Department Graduate Chair & \dotfill & \dotfill \\ \hline
+\end{tabular}}
+
+
 \noindent\textbf{Candidate Signature:} Kamran Saberifard \hfill \textbf{Supervisor Approval:} \dotfill
 \end{document}

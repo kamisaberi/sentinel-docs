@@ -152,6 +152,27 @@
 \end{tabular}}
 \end{table}
 
+
+% PROP22_FINAL_EXACT_PAGES_V1
+\subsection*{۵-۴- ساختار لایه‌به‌لایه شبکه و انطباق با استانداردهای صنعتی}
+جدول زیر ساختار دقیق لایه‌های معماری \lr{\texttt{PhysicsDisentangledTemporalBVAE}} (261,830 پارامتر، حجم 589.88 کیلوبایت در قالب مستقل \lr{ONNX opset-17}) را نشان می‌دهد که به‌طور کامل در حافظه نهان \lr{L2} پردازنده لبه جای می‌گیرد و الزامات استانداردهای \lr{IEC 62443-4-2}، دستورالعمل \lr{NIS2} و ماده ۱۳ قانون هوش مصنوعی اتحادیه اروپا را برآورده می‌سازد:
+
+\begin{table}[htbp]
+\centering
+\caption{مشخصات لایه‌به‌لایه تانسورها و وضعیت استقرار لبه در معماری \lr{\texttt{PhysicsDisentangledTemporalBVAE}}}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{ماژول / لایه} & \textbf{مشخصات عملگر} & \textbf{ابعاد خروجی} & \textbf{استقرار \lr{ONNX}} \\ \midrule
+ستون فقرات \lr{TCN} متسع & سه لایه \lr{\texttt{Conv1d}} ($64\to 96\to 112\to 112$, $d\in\{1,2,4\}$) & \lr{$(B, 112, 12)$} & فعال در لبه \\
+سر مسیر استهلاک \lr{MonoPhys} & نگاشت خطی فریم‌به‌فریم \lr{\texttt{Linear(112, 4)}} & \lr{$(B, 12, 4)$} & فعال در لبه \\
+گلوگاه تفکیک‌شده ۱۶بعدی & \lr{\texttt{Linear(288->192->16)}} ($[\mathbf{z}_{\text{phys}}(8), \mathbf{z}_{\text{wear}}(4), \mathbf{z}_{\text{cyber}}(4)]$) & \lr{$(B, 16)$} & فعال در لبه \\
+سرهای غیرمنفی \lr{Softplus} & \lr{\texttt{wear\_head(4->32->1)}}, \lr{\texttt{cyber\_head(4->32->1)}} & \lr{$(B, 2)$} & فعال در لبه \\
+رمزگشای زمانی & \lr{\texttt{Linear(16->160->288)}} + دو لایه \lr{\texttt{ConvTranspose1d}} & \lr{$(B, 12, 64)$} & صرفاً در آموزش \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{۶- خلاصه نتایج تجربی اولیه تایید شده}
 جدول ۲ خلاصه نتایج واقعی اجراشده روی دیسک را در تمام لایه‌های ارزیابی نشان می‌دهد که برتری معنادار مدل پیشنهادی را تایید می‌کند:
 
@@ -225,5 +246,18 @@
 \end{latin}
 
 \vspace{0.8cm}
+
+\section*{۹- بررسی و تصویب در شورای تحصیلات تکمیلی گروه}
+\renewcommand{\arraystretch}{1.45}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{4.8cm}|p{5.2cm}|p{4.8cm}|}
+\hline
+\textbf{سمت} & \textbf{نام و نام خانوادگی / مرتبه} & \textbf{امضا و تاریخ} \\ \hline
+دانشجوی کارشناسی ارشد & کامران صبری‌فرد & \dotfill \\ \hline
+استاد راهنمای اول & \dotfill & \dotfill \\ \hline
+مدیر گروه و شورای تحصیلات تکمیلی & \dotfill & \dotfill \\ \hline
+\end{tabular}}
+
+
 \noindent\textbf{امضای دانشجو:} کامران صبری‌فرد \hfill \textbf{تایید استاد راهنما:} \dotfill
 \end{document}
