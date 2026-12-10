@@ -527,6 +527,44 @@ Cryptographic Auditability & 100\% SHA-256 ledger over ONNX \& JSON artifacts & 
 \end{tabular}}
 \end{table}
 
+
+% PROP26_LOCK_EXACT_V1
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.5cm and 0.55cm,
+    ct/.style={rectangle, draw=blue!65!black, fill=blue!5, rounded corners=2pt, text width=2.45cm, align=center, font=\scriptsize, minimum height=0.92cm, inner sep=3pt},
+    tcb/.style={rectangle, draw=teal!70!black, fill=teal!8, rounded corners=2pt, text width=2.55cm, align=center, font=\scriptsize, minimum height=0.92cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[ct] (hmi) {\textbf{Operator HMI + LLM}\\Untrusted Copilot\\10.240.178.10};
+\node[tcb, right=of hmi] (trism) {\textbf{Tier-1/2 Enclave}\\\texttt{aryo trism} ($148\,\text{ns}$)\\ONNX ($71.02\,\mu\text{s}$)\\10.240.178.20};
+\node[tcb, right=of trism, draw=red!65!black, fill=red!6] (cbf) {\textbf{Tier-3 \texttt{ics-guard}}\\C++20 CBF ($12.05\,\text{ns}$)\\Zero-Heap Gate\\10.240.178.30};
+\node[ct, right=of cbf] (plc) {\textbf{Field PLC + Plant}\\Modbus/TCP Coils\\+ \texttt{.slab} Vault\\10.240.178.40};
+\draw[arr] (hmi) -- node[above, font=\tiny]{$P_t, \mathbf{u}_{\text{llm}}$} (trism);
+\draw[arr] (trism) -- node[above, font=\tiny]{$\mathbf{u}_{\text{llm}} / \mathbf{u}_{\text{safe}}$} (cbf);
+\draw[arr] (cbf) -- node[above, font=\tiny]{Safe $\mathbf{u}_{\text{exec}}$} (plc);
+\draw[arr] (plc.south) -- ++(0,-0.5) -| node[below, pos=0.25, font=\tiny]{Live Telemetry $\mathbf{X}_t \in \mathbb{R}^{12\times 32}$ (Zero Cloud Egress)} (trism.south);
+\end{tikzpicture}}
+\caption{Containerized network isolation topology of Scenario~78 (\texttt{78\_dl\_trism\_cbf\_copilot}, subnet \texttt{10.240.178.0/24}) enforcing zero direct LLM-to-PLC write paths.}
+\label{fig:mdpi_docker}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Embedded DIN-Rail Industrial Edge Gateway Portability and Real-Time PLC Scan-Budget Sizing.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Industrial Edge Target} & \textbf{CPU / Cache Profile} & \textbf{ONNX Footprint} & \textbf{10\,ms PLC Headroom} & \textbf{Cloud Egress} \\ \midrule
+Intel Core i5-1145G7E (DIN-Rail) & 4C / 8\,MB L3 (1 Thread Pinned) & 1,106.34\,KB (L3 Resident) & $> 99.2\%$ ($71.18\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+Intel Atom x6425E (Substation RTU) & 4C / 1.5\,MB L2 (1 Thread) & 1,106.34\,KB (L2 Resident) & $> 98.0\%$ ($< 200\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+ARM Cortex-A72 (RT-PREEMPT) & 4C / 1\,MB L2 (1 Thread) & 54--60\,KB (Domain ONNX) & $> 99.5\%$ ($< 50\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+TPM 2.0 Silicon Root Anchor & PCRs 0, 2, 10 Attestation & SHA-256 Measured Boot & Boot-Time Only (0\,ns Run) & \$0.00 (Sovereign) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \subsection{Operational Economics and Avoided Catastrophic Tail Risk}
 In continuous-process European water utilities, electrical substations, and BESS installations, a single hallucinated chemical overdosing command or thermal over-current write can incur physical asset replacement, environmental remediation, and regulatory outage penalties routinely exceeding EUR~250,000. Conversely, secondary 8B LLM judges impose 150--450\,ms latency, ongoing cloud egress fees, and elevated operator friction ($5.02\%$ FBR in distilled judges). By cutting benign operator friction $2.55\times$ (to $1.25\%\text{--}1.97\%$), streaming at $71.02\,\mu\text{s}$ on air-gapped CPUs with \$0.00 cloud egress, and guaranteeing strictly $0.00\%$ UPAR, our architecture provides compelling operational ROI.
 

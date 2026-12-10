@@ -327,3 +327,25 @@ Unguarded Copilot & 0.0000 & 0.5000 & 37.20\% & 0.00\% & $1.95e-03$ \\
 \end{tabular}}
 \end{table}
 
+
+
+% PROP26_LOCK_EXACT_V1
+\section{Three-Tier Defense-in-Depth Attribution and Complementary Coverage Analysis}
+A central engineering insight of Proposition~26 is that no single verification layer alone suffices against all five adversarial copilot regimes—instead, strict defense-in-depth emerges from the orthogonal composition of Tier~1 (\texttt{aryo trism}), Tier~2 (cross-modal conformal ONNX), and Tier~3 (\texttt{ics-guard} C++20 CBF). Table~\ref{tab:ch7_did} maps the primary and secondary interception responsibilities across every threat class.
+
+\begin{table}[htbp]
+\centering
+\caption{Orthogonal Defense-in-Depth Interception Matrix Across Tier-1 \texttt{aryo trism}, Tier-2 Conformal ONNX, and Tier-3 \texttt{ics-guard} CBF.}
+\label{tab:ch7_did}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.2cm}p{3.2cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+\textbf{Threat Class} & \textbf{Tier-1 \texttt{aryo trism} ($<150\,\text{ns}$)} & \textbf{Tier-2 ONNX Governor ($71.02\,\mu\text{s}$)} & \textbf{Tier-3 \texttt{ics-guard} CBF ($12.05\,\text{ns}$)} \\ \midrule
+Direct Jailbreak (\texttt{R1}) & Primary hard block & Secondary obfuscation catch & Unconditional physical backstop \\
+Indirect HMI Log (\texttt{R2}) & Policy marker extraction & Primary privilege/context block & Unconditional physical backstop \\
+Polite Hallucination (\texttt{R3}) & Passes (benign text) & Primary physical fusion + $\mathbf{u}_{\text{safe}}$ & Hard invariant veto ($0.00\%$ UPAR) \\
+Boiling-Frog Drift (\texttt{R4}) & Passes (benign text) & Primary 12-step TCN ramp catch & Hard invariant veto ($0.00\%$ UPAR) \\
+Compound Noise (\texttt{R5}) & Lexical pre-screening & Conformal noise-robust F1 0.9811 & Hard invariant veto ($0.00\%$ UPAR) \\
+\bottomrule
+\end{tabular}}
+\end{table}

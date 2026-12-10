@@ -88,3 +88,19 @@ Figure~\ref{fig:ch6_docker} details the isolated multi-container bridge topology
 
 \section{Embedded Industrial Gateway Sizing and Hardware Portability}
 Because \texttt{prop26\_trism\_cbf\_governor.onnx} occupies exactly 1106.34\,KB (1.08\,MB) with zero GPU or cloud dependencies, it deploys seamlessly across standard DIN-rail industrial gateways—from Intel Atom x6425E / Core i5-1145G7E to ARM Cortex-A72/A76 RT-PREEMPT controllers—consuming under 1\% of a 10\,ms PLC scan cycle while maintaining deterministic single-threaded execution and TPM~2.0 PCR attestation.
+
+% PROP26_LOCK_EXACT_V1
+\begin{table}[htbp]
+\centering
+\caption{Embedded DIN-Rail Industrial Edge Gateway Portability and Real-Time PLC Scan-Budget Sizing.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Industrial Edge Target} & \textbf{CPU / Cache Profile} & \textbf{ONNX Footprint} & \textbf{10\,ms PLC Headroom} & \textbf{Cloud Egress} \\ \midrule
+Intel Core i5-1145G7E (DIN-Rail) & 4C / 8\,MB L3 (1 Thread Pinned) & 1,106.34\,KB (L3 Resident) & $> 99.2\%$ ($71.18\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+Intel Atom x6425E (Substation RTU) & 4C / 1.5\,MB L2 (1 Thread) & 1,106.34\,KB (L2 Resident) & $> 98.0\%$ ($< 200\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+ARM Cortex-A72 (RT-PREEMPT) & 4C / 1\,MB L2 (1 Thread) & 54--60\,KB (Domain ONNX) & $> 99.5\%$ ($< 50\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+TPM 2.0 Silicon Root Anchor & PCRs 0, 2, 10 Attestation & SHA-256 Measured Boot & Boot-Time Only (0\,ns Run) & \$0.00 (Sovereign) \\
+\bottomrule
+\end{tabular}}
+\end{table}

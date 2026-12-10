@@ -244,6 +244,39 @@ Cryptographic Auditability & 100\% SHA-256 ledger over ONNX \& JSON artifacts & 
 \end{tabular}}
 \end{table}
 
+
+% PROP26_LOCK_EXACT_V1
+\subsection*{7.2 Embedded Gateway Sizing and Weekly 30-Day Shadow-Pilot Milestones}
+\begin{table}[htbp]
+\centering
+\caption{Embedded DIN-Rail Industrial Edge Gateway Portability and Real-Time PLC Scan-Budget Sizing.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Industrial Edge Target} & \textbf{CPU / Cache Profile} & \textbf{ONNX Footprint} & \textbf{10\,ms PLC Headroom} & \textbf{Cloud Egress} \\ \midrule
+Intel Core i5-1145G7E (DIN-Rail) & 4C / 8\,MB L3 (1 Thread Pinned) & 1,106.34\,KB (L3 Resident) & $> 99.2\%$ ($71.18\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+Intel Atom x6425E (Substation RTU) & 4C / 1.5\,MB L2 (1 Thread) & 1,106.34\,KB (L2 Resident) & $> 98.0\%$ ($< 200\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+ARM Cortex-A72 (RT-PREEMPT) & 4C / 1\,MB L2 (1 Thread) & 54--60\,KB (Domain ONNX) & $> 99.5\%$ ($< 50\,\mu\text{s}$) & \$0.00 (Air-Gapped) \\
+TPM 2.0 Silicon Root Anchor & PCRs 0, 2, 10 Attestation & SHA-256 Measured Boot & Boot-Time Only (0\,ns Run) & \$0.00 (Sovereign) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Weekly Deliverable Matrix for Industrial 30-Day Shadow-Pilot Commissioning (\texttt{ARYO-PILOT-2026-V2}).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{1.6cm}p{4.8cm}p{4.4cm}p{3.4cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Deployment Activity} & \textbf{Auditable Deliverable} & \textbf{Exit Gate} \\ \midrule
+Week~1 & Passive SPAN/TAP mirror \& TPM~2.0 PCR sealing & Signed \texttt{.slab} baseline capture & Zero PLC disruption \\
+Week~2 & Shadow-Audit + R1--R5 red-team copilot drills & Interception \& UPAR scorecard & $0.00\%$ sim.\ UPAR \\
+Week~3 & Site-specific Split-Conformal quantile $\tau_\alpha$ tuning & Calibrated ONNX + parity audit & FBR $\le 1.50\%$ \\
+Week~4 & Executive FAT/SAT compliance handover & SHA-256 ledger + EU AI Act pack & OT Director sign-off \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section*{8. Key References}
 \begin{enumerate}
     \item K. Saberifard, ``Blackbox Sentinel: Sovereign Sub-Microsecond Cyber-Physical Defense,'' CERN/Zenodo, DOI: 10.5281/zenodo.23598779, 2026.
