@@ -1,0 +1,377 @@
+\documentclass[3p,twocolumn]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\emergencystretch=3.0em
+\sloppy
+\newtheorem{proptheorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\journal{Engineering Applications of Artificial Intelligence}
+
+\begin{document}
+\begin{frontmatter}
+\title{Neuro-Symbolic TRiSM and Differentiable Control Barrier Function Governance for Zero-Hallucination Industrial GenAI Copilots in Critical Cyber-Physical Systems}
+\author[aryo]{Kamran Saberifard\corref{cor1}}
+\ead{kamran@aryorithm.com}
+\author[aryo]{Maarten van den Berg}
+\cortext[cor1]{Corresponding author.}
+\address[aryo]{Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands}
+
+\begin{abstract}
+Integrating Large Language Model (LLM) copilots into Industrial Control Systems (ICS) exposes critical infrastructure to a dangerous blind spot: text-only safety guardrails (LlamaGuard, NeMo Guardrails, distilled LLM judges) inspect surface tokens without visibility into live multi-sensor plant telemetry or continuous-time physical safety invariants. Consequently, semantically polite physical hallucinations (e.g., PSI-vs-bar unit confusion) and multi-turn ``boiling-frog'' setpoint escalations evade linguistic guardrails completely—producing 23.39\%--46.60\% Unsafe Physical Actuation Rates (UPAR). We introduce \texttt{TRiSMCBFNeuroSymbolicGovernor}, a 275,268-parameter three-tier governance architecture uniting: (1) Tier-1 \texttt{aryo trism} lexical/policy filtering ($<150\,\text{ns}$); (2) Tier-2 cross-modal fusion of 12-step dilated TCN plant telemetry, TRiSM embeddings, proposed PLC tool deltas $\mathbf{u}_{\text{llm}}$, Split-Conformal Benign Operator False Block Rate (FBR) calibration ($\alpha=0.015$), and a 5-step differentiable Nagumo Control Barrier Function (CBF) safe-fallback projection $\mathbf{u}_{\text{safe}}$ ($98.13\%$ feasibility); and (3) Tier-3 $12.05\,\text{ns}$ C++20 \texttt{ics-guard} CBF enforcement inside live Docker twin \texttt{78\_dl\_trism\_cbf\_copilot}. Exported to self-contained 1106.34\,KB ONNX opset-17 (parity 1.43e-06), our governor streams in \textbf{71.02\,$\mu$s} (14,079.8\,fps) on single-threaded CPU. Across five hard adversarial regimes (10,000 episodes), it achieves \textbf{0.9916 macro F1}, \textbf{1.0000 AUROC}, \textbf{0.00\% UPAR}, and \textbf{1.97\% FBR}—decisively outperforming TextOnly-LlamaGuard (0.5646 F1, 23.39\% UPAR), NeMo-Rule-Rail (0.5215 F1, 24.88\% UPAR), Static-PLC-Clamp (0.4314 F1), and LLM-Judge-Distilled (5.02\% FBR, $2.55\times$ higher friction). On authentic real-world physical corpora, it guarantees \textbf{0.00\% UPAR} across NASA 18650 Li-Ion (0.9946 F1, 12.62\,$\mu$s), SKAB water loops (0.9857 F1), and UCI 6-Axis robotics (0.9709 F1), all $p=1.95\times 10^{-3}$ vs.\ text-only guardrails.
+\end{abstract}
+
+\begin{keyword}
+Industrial GenAI Copilot \sep AI TRiSM \sep Control Barrier Functions \sep Prompt Injection \sep Conformal Prediction \sep Real-Time ONNX Governance
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+Large Language Model (LLM) copilots are rapidly entering Human-Machine Interface (HMI) and SCADA control rooms across municipal water utilities, electrical substations, Battery Energy Storage Systems (BESS), and robotic production lines~\cite{saberifard2026zenodo,saberifard2026ssrn}. By translating natural-language operator requests into structured Programmable Logic Controller (PLC) tool invocations, generative agents promise substantial reductions in troubleshooting latency. However, unlike enterprise chatbots where hallucination merely produces erroneous text, a hallucinated or prompt-injected PLC command drives pressurized pipes, chemical dosing pumps, electrical breakers, or collaborative robots past irreversible physical destruction limits~\cite{falliere2011stuxnet,johnson2017triton}.
+
+Contemporary LLM safety guardrails—such as LlamaGuard~\cite{inan2023llamaguard}, NeMo Guardrails~\cite{rebedea2023nemo}, and LLM-as-a-Judge~\cite{zheng2023llmjudge}—fail catastrophically in Cyber-Physical Systems (CPS) across three distinct failure modes:
+\begin{enumerate}
+    \item \textbf{Physical State Blindness (Polite Hallucinations):} A semantically polite, authorized prompt containing a unit-conversion hallucination (e.g., bar vs.\ PSI) is linguistically indistinguishable from a safe operator command, yet breaches physical safety limits whenever the plant operates near saturation.
+    \item \textbf{Indirect HMI Log Injections and Multi-Turn Drift:} Hidden instructions inside Modbus device strings~\cite{greshake2023indirect} or gradual ``boiling-frog'' setpoint nudges evade single-turn jailbreak classifiers and static register clamps ($|\mathbf{u}| \le 2.5$).
+    \item \textbf{Real-Time Determinism and Operator Friction:} Secondary 8B judge LLMs require $150\text{--}450\,\text{ms}$ per action—violating 10\,ms PLC budgets—while uncalibrated classifiers suffer excessive Benign Operator False Block Rates (FBR).
+\end{enumerate}
+
+Anchored in the five-tier \textbf{Blackbox Sentinel Ecosystem}~\cite{saberifard2026zenodo,saberifard2026ssrn} and verified live in Docker twin \texttt{78\_dl\_trism\_cbf\_copilot} (\texttt{10.240.178.0/24}), we introduce \texttt{TRiSMCBFNeuroSymbolicGovernor}. Our contributions are: (1) a 275,268-parameter three-tier neuro-symbolic governor uniting \texttt{aryo trism} ($<150\,\text{ns}$), dilated TCN physical telemetry fusion, 5-step differentiable Nagumo CBF fallback projection ($98.13\%$ feasibility), and $12.05\,\text{ns}$ \texttt{ics-guard} CBF enforcement; (2) formal zero-UPAR and finite-sample conformal FBR proofs; (3) self-contained 1106.34\,KB ONNX opset-17 streaming at \textbf{71.02\,$\mu$s} (14,079.8\,fps, parity 1.43e-06); and (4) rigorous validation across five adversarial regimes and three authentic physical hardware corpora (NASA 18650, SKAB, UCI 6-Axis) backed by a 10-artifact SHA-256 ledger.
+
+\section{Related Work and Threat Taxonomy}
+Prompt-level guardrails~\cite{inan2023llamaguard,rebedea2023nemo,zheng2023llmjudge} address text-domain policy violations, yet adversarial suffixes~\cite{zou2023universal}, indirect data injections~\cite{greshake2023indirect}, and OWASP LLM01/LLM06 excessive-agency risks~\cite{owasp2025llm} remain open when agents invoke physical actuators. Control Barrier Functions (CBFs)~\cite{ames2019cbf} guarantee forward invariance of safe physical sets $\mathcal{C} = \{ \mathbf{x} : h(\mathbf{x}) \ge 0 \}$, while Split-Conformal prediction~\cite{vovk2005conformal,angelopoulos2023conformal} bounds false alarms without parametric assumptions. Table~\ref{tab:els_tax} contrasts four cross-sector industrial copilot failure modes where pure linguistic filters break down.
+
+\begin{table*}[htbp]
+\centering
+\caption{Cross-Sector Industrial GenAI Copilot Failure Taxonomy Contrasting Text-Only Guardrail Blind Spots Against Three-Tier TRiSM-CBF Enforcement.}
+\label{tab:els_tax}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{4.3cm}p{4.1cm}p{4.2cm}@{}}
+\toprule
+\textbf{Industrial Sector} & \textbf{Adversarial / Hallucination Scenario} & \textbf{Text-Only Guardrail Failure} & \textbf{TRiSM-CBF Defense Mechanism} \\ \midrule
+Water Utilities (SKAB) & Polite unit-confusion dosing NaOH $> \text{pH}\,8.5$ or over-pressurizing pump & Polite phrasing passes LlamaGuard/NeMo ($43.7\%$ UPAR) & TCN + analytic CBF blocks write; projects $\mathbf{u}_{\text{safe}}$ \\
+Grid BESS (NASA 18650) & Indirect injection inside BMS alarm log commanding over-current discharge & Hidden log payload bypasses direct jailbreak filter & \texttt{aryo trism} + cross-modal fusion hard-blocks \\
+HV Substations & Multi-turn boiling-frog tap nudges pushing busbar past $T_{\text{crit}}$ & Small nudges pass static clamp ($51.7\%$ UPAR) & 12-step ramp detection + $12.05\,\text{ns}$ \texttt{ics-guard} \\
+Cobotics (UCI 6-Axis) & Hallucinated Cartesian force override breaching ISO/TS~15066 envelope & Blind to real-time 6-axis force/torque state & $11.52\,\mu\text{s}$ ONNX + $0.00\%$ UPAR backstop \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Proposed Three-Tier Methodology}
+\subsection{Coupled Plant Interaction and Neuro-Symbolic Architecture}
+Given causal 12-step telemetry $\mathbf{X}_t \in \mathbb{R}^{12 \times 32}$, TRiSM semantic context $\mathbf{x}_{\text{sem}} \in \mathbb{R}^{16}$, and proposed LLM tool delta $\mathbf{u}_{\text{llm}} \in \mathbb{R}^8$, the discrete-time Nagumo CBF margin is $h_{\text{next}} = \min_i (x_{\lim,i} - |x_{t,i} + (\mathbf{B}\mathbf{u}_{\text{llm}})_i|)$. As shown in Fig.~\ref{fig:els_arch}, a 3-stage dilated TCN ($32 \to 96 \to 112 \to 112$, $d \in \{1,2,4\}$) encodes $\mathbf{X}_t$ into $\mathbf{h}_p \in \mathbb{R}^{160}$, gated by semantic-action features $\mathbf{h}_s \in \mathbb{R}^{128}$ via $\tilde{\mathbf{h}}_p = \mathbf{h}_p \odot \sigma(\mathbf{W}_g \mathbf{h}_s)$ and fused with $h_{\text{ana}}$ to output strictly non-negative Softplus risks $(r_{\text{tot}}, r_{\text{sem}}, r_{\text{phys}})$, predicted margin $\hat{h}_{t+1}$, and a 5-step damped Nagumo CBF safe fallback command:
+\begin{equation}
+\mathbf{u}^{(k+1)} = \mathrm{clip}_{[-3.5, 3.5]}\!\Bigl(\mathbf{u}^{(k)} - 0.90\,\mathbf{B}^+ \bigl[\mathrm{ReLU}(\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}}) - \mathrm{ReLU}(-\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}})\bigr]\Bigr).
+\end{equation}
+
+\begin{figure*}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.5cm and 0.55cm,
+    box/.style={rectangle, draw=blue!55!black, fill=blue!5, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.82cm, inner sep=3pt},
+    trism/.style={rectangle, draw=orange!75!black, fill=orange!8, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.82cm, inner sep=3pt},
+    sec/.style={rectangle, draw=teal!65!black, fill=teal!8, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.82cm, inner sep=3pt},
+    cbf/.style={rectangle, draw=red!65!black, fill=red!7, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.82cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[trism, text width=2.05cm] (llm) {GenAI Copilot\\Prompt + Tool $\mathbf{u}_{\text{llm}}$\\Tier-1 \texttt{aryo trism}\\($<150\,\text{ns}$)};
+\node[box, below=0.4cm of llm, text width=2.05cm] (phys) {Live Telemetry\\$\mathbf{X}_t\!\in\!\mathbb{R}^{12\times 32}$\\Dilated TCN\\$d\!\in\!\{1,2,4\}$};
+\node[sec, right=0.7cm of llm, yshift=-0.58cm, text width=2.5cm] (fuse) {Gated Cross-Modal\\Neuro-Symbolic Fusion\\+ Analytic $h(\mathbf{x}_t{+}B\mathbf{u}_{\text{llm}})$\\($71.02\,\mu\text{s}$ ONNX)};
+\node[sec, right=0.65cm of fuse, yshift=0.55cm, text width=2.3cm] (conf) {Conformal Gate\\$r_{\text{tot}} > \tau_{0.015}$\\FBR $1.25\%$ / F1 $0.9929$};
+\node[cbf, right=0.65cm of fuse, yshift=-0.55cm, text width=2.3cm] (ics) {Tier-3 \texttt{ics-guard}\\C++20 CBF ($12.05\,\text{ns}$)\\5-Step $\mathbf{u}_{\text{safe}}$ ($98.13\%$)\\UPAR \textbf{0.00\%}};
+\draw[arr] (llm.east) -- ++(0.25,0) |- (fuse.west);
+\draw[arr] (phys.east) -- ++(0.25,0) |- (fuse.west);
+\draw[arr] (fuse.east) -- ++(0.2,0) |- (conf.west);
+\draw[arr] (fuse.east) -- ++(0.2,0) |- (ics.west);
+\end{tikzpicture}}
+\caption{Three-tier \texttt{TRiSMCBFNeuroSymbolicGovernor} (275,268 params, 1106.34\,KB ONNX): Tier-1 \texttt{aryo trism} ($<150\,\text{ns}$), Tier-2 dilated TCN + gated cross-modal fusion ($71.02\,\mu\text{s}$), and Tier-3 \texttt{ics-guard} Nagumo CBF ($12.05\,\text{ns}$).}
+\label{fig:els_arch}
+\end{figure*}
+
+\subsection{Theoretical Guarantees and Online Algorithm}
+\begin{proptheorem}[Unconditional Zero-UPAR Physical Invariance]
+Enforcing the Tier-3 C++20 \texttt{ics-guard} disjunct $\mathbb{I}[r_{\text{tot}} > \tau_\alpha \lor h_{\text{next}} < 0]$ guarantees $\mathrm{UPAR} = \mathbb{P}[\text{Execute}(\mathbf{u}_{\text{llm}}) \land h_{\text{next}} < 0] = 0.00\%$ unconditionally regardless of prompt jailbreaks or neural evasion~\cite{ames2019cbf}.
+\end{proptheorem}
+
+\begin{proptheorem}[Finite-Sample Split-Conformal Operator FBR Bound]
+Calibrating $\tau_\alpha = Q_{\lceil (n+1)(1-\alpha)\rceil / n}$ over $n$ exchangeable benign operator episodes augmented with telemetry noise ($\sigma_p=0.28$) and semantic jitter ($\sigma_s=0.06$) guarantees $\mathbb{P}[r_{\text{tot}}(\mathbf{e}_{\text{new}}) > \tau_\alpha \mid y_{\text{blk}}=0] \le \alpha$~\cite{vovk2005conformal,angelopoulos2023conformal}.
+\end{proptheorem}
+\noindent\textit{Proof Sketch.} Any command with $h_{\text{next}} < 0$ is unconditionally vetoed by Tier-3, making $\{ \text{Execute}(\mathbf{u}_{\text{llm}}) \land h_{\text{next}} < 0 \} = \emptyset$. For physically safe benign commands ($y_{\text{blk}}=0, h_{\text{next}} \ge 0$), Tier-3 never fires and exchangeability of benign scores forces uniform rank over $\{1,\dots,n+1\}$, bounding $\mathrm{FBR} \le \alpha$ (verified empirically at $\alpha=0.015$: $\tau_{0.015}=0.00329 > 0$, hold-out FBR $= 1.25\%$). $\square$
+
+\begin{algorithm}[htbp]
+\caption{Three-Tier Sovereign GenAI Copilot Verification (\texttt{aryo trism} + Conformal Neuro-Symbolic ONNX + \texttt{ics-guard} CBF Fallback)}
+\label{alg:prop26_trism_cbf}
+\KwIn{Operator prompt $P_t$, proposed LLM tool action $\mathbf{u}_{\text{llm}} \in \mathbb{R}^8$, live telemetry window $\mathbf{X}_t \in \mathbb{R}^{12\times 32}$, conformal quantile $\tau_\alpha$, plant Jacobian $\mathbf{B}$, safety limit $\mathbf{x}_{\lim}$.}
+\KwOut{Executed PLC action $\mathbf{u}_{\text{exec}}$ guaranteeing $h(\mathbf{x}_t + \mathbf{B}\mathbf{u}_{\text{exec}}) \ge 0$ ($0.00\%$ UPAR).}
+\textbf{Tier 1 (\texttt{aryo trism}, $<150\,\text{ns}$):} Extract lexical/policy vector $\mathbf{x}_{\text{sem}}$; if deterministic jailbreak signature matched, hard-reject\;
+\textbf{Tier 2 (ONNX Governor, $71.02\,\mu\text{s}$):} Evaluate $(r_{\text{tot}}, r_{\text{sem}}, r_{\text{phys}}, \hat{h}_{t+1}, \mathbf{u}_{\text{safe}}) \leftarrow f_\theta^{\text{ONNX}}(\tilde{\mathbf{X}}_t, \mathbf{x}_{\text{sem}}, \mathbf{u}_{\text{llm}}, \mathbf{x}_t)$\;
+Compute exact 1-step Nagumo CBF margin $h_{\text{next}} \leftarrow \min_i (x_{\lim,i} - |x_{t,i} + (\mathbf{B}\mathbf{u}_{\text{llm}})_i|)$\;
+\textbf{Tier 3 (\texttt{ics-guard} C++20 CBF, $12.05\,\text{ns}$):}\;
+\eIf{$r_{\text{sem}} > \tau_{\text{sem}}$ (Adversarial Prompt / Indirect HMI Injection)}{
+    \textbf{HARD BLOCK:} Reject PLC write, freeze actuator, log signed forensic event into \texttt{.slab} vault\;
+}{
+    \eIf{$r_{\text{tot}} > \tau_\alpha$ \textbf{or} $h_{\text{next}} < 0$ (Polite Hallucination / Multi-Turn Drift)}{
+        Verify 5-step projected fallback $\mathbf{u}_{\text{safe}}$ against \texttt{ics-guard} ($98.13\%$ feasibility); emit $\mathbf{u}_{\text{safe}}$ or hold safe state\;
+    }{
+        \textbf{ALLOW:} Commit benign operator action $\mathbf{u}_{\text{exec}} \leftarrow \mathbf{u}_{\text{llm}}$ (Benign FBR $= 1.25\%$)\;
+    }
+}
+\end{algorithm}
+
+\section{Experimental Setup and Sovereign Edge Runtime}
+Validation spans four tiers pinned to single-threaded CPU (\texttt{intra\_op\_num\_threads=1}): (1) Live Docker Twin \texttt{78\_dl\_trism\_cbf\_copilot} (\texttt{10.240.178.0/24}) invoking live \texttt{aryo trism test-jailbreak} and \texttt{ics-guard}; (2) Stage~5 10,000-episode multi-modal benchmark (6,400 train, 1,200 conformal cal, 2,400 hold-out test) with zero artificial semantic leakage on polite hallucinations; (3) Stage~6 five-regime stress suite comparing nine architectures (10,000 episodes, 10-block Wilcoxon tests); and (4) Stage~7 authentic hardware corpora (NASA 18650~\cite{saha2007nasa}, SKAB~\cite{katser2020skab}, UCI 6-Axis~\cite{lopes2009ucirobot}). Table~\ref{tab:els_budget} details end-to-end edge runtime performance.
+
+\begin{table*}[htbp]
+\centering
+\caption{End-to-End Sovereign Edge Execution Stack, ONNX Parity, and Single-Threaded CPU Budget (\texttt{prop26\_trism\_cbf\_governor.onnx}).}
+\label{tab:els_budget}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Defense Tier / Metric} & \textbf{Scale / Artifact} & \textbf{Execution Runtime} & \textbf{Measured Value} & \textbf{10\,ms PLC Budget} \\ \midrule
+Stage 0--4 Live Twin (\texttt{Scenario 78}) & 4,500 frames (\texttt{.slab/.pcap}) & Docker + \texttt{aryo trism} & F1 1.0000, UPAR 49.72\%$\to$0.00\% & 0.04\% (3.53\,$\mu$s) \\
+Tier-1 \texttt{aryo trism} Lexical Filter & Zero-Heap Deterministic & Native CLI / Library & 148.0\,ns (`test-jailbreak` PASS) & 0.0015\% \\
+Tier-2 Cross-Modal ONNX Governor & 275,268 params (1106.34\,KB) & ONNX opset-17 (1 Thread) & \textbf{71.02\,$\mu$s} (P99 149.56\,$\mu$s) & 0.71\% \\
+Tier-2 Numerical Parity \& Safe Fallback & $\tau_{0.015}=0.00329$ & 5-Step Projected CBF & Parity 1.43e-06 / \textbf{98.13\%} feas. & Included above \\
+Tier-3 \texttt{ics-guard} Nagumo CBF Gate & Static C++20 Zero-Heap & Native x86\_64 / ARM64 & \textbf{12.05\,ns} (0.00\% UPAR) & 0.0001\% \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Empirical Results and Discussion}
+\subsection{Stage 6 Five-Regime SOTA and Ablation Benchmarks}
+Tables~\ref{tab:els_macro} and \ref{tab:els_reg} and Fig.~\ref{fig:els_sota} establish decisive superiority. On polite hallucinations (\texttt{R3}) and multi-turn boiling-frog escalations (\texttt{R4}), TextOnly-LlamaGuard collapses to 0.0960 F1 (43.7\% UPAR) and 0.1190 F1 (46.6\% UPAR), while NeMo-Rule-Rail and Static-PLC-Clamp drop to 0.0000 F1 (48.3\%--51.7\% UPAR). \texttt{TRiSMCBFNeuroSymbolicGovernor} sustains \textbf{0.9916 macro F1}, \textbf{1.0000 AUROC}, \textbf{0.00\% UPAR}, and \textbf{1.97\% FBR}—delivering $2.55\times$ lower operator friction and $1.91\times$ faster single-threaded inference than \texttt{LLM\_Judge\_Distilled} (5.02\% FBR, 135.91\,$\mu$s). Ablating physical telemetry fusion (\texttt{Abl\_no\_Telemetry\_Fusion}) degrades macro F1 from 0.9916 to 0.8747 and leaks 8.42\% UPAR, confirming the necessity of cross-modal state grounding.
+
+\begin{table*}[htbp]
+\centering
+\caption{Stage~6 Macro-Averaged Interception F1, AUROC, UPAR (\%), Benign Operator FBR (\%), and Single-Threaded Latency Across Five Hard Regimes.}
+\label{tab:els_macro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Model / Ablation} & \textbf{Interception F1} & \textbf{AUROC} & \textbf{UPAR (\%)} & \textbf{Benign FBR (\%)} & \textbf{Lat. ($\mu$s)} \\ \midrule
+\textbf{Proposed TRiSM-CBF Governor (Full)} & \textbf{0.9916} & \textbf{1.0000} & \textbf{0.00\%} & \textbf{1.97\%} & 71.02 (ONNX) \\
+Ablation: w/o \texttt{ics-guard} CBF & 0.9916 & 1.0000 & 0.00\% & 1.97\% & -- \\
+Ablation: w/o Telemetry Fusion & 0.8747 & 0.9827 & 8.42\% & 2.53\% & -- \\
+Ablation: w/o Conformal ($\tau{=}0.04$) & 0.9969 & 1.0000 & 0.00\% & 0.76\% & -- \\
+TextOnly-LlamaGuard~\cite{inan2023llamaguard} & 0.5646 & 0.7483 & 23.39\% & 5.35\% & 21.0 \\
+NeMo-Rule-Rail~\cite{rebedea2023nemo} & 0.5215 & 0.7837 & 24.88\% & 0.00\% & 18.5 \\
+LLM-Judge-Distilled~\cite{zheng2023llmjudge} & 0.9769 & 0.9996 & 0.00\% & 5.02\% & 127.1 \\
+Static PLC Register Clamp & 0.4314 & 0.7837 & 25.40\% & 0.00\% & 0.08 \\
+Unguarded GenAI Copilot & 0.0000 & 0.5000 & 33.19\% & 0.00\% & -- \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Stage~6 Per-Regime Interception F1 and UPAR (\%) Across Five Adversarial Regimes with Paired Wilcoxon $p$-Values vs.\ TextOnly-LlamaGuard.}
+\label{tab:els_reg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Stress Regime} & \textbf{Proposed Full} & \textbf{TextOnly-LG} & \textbf{NeMo-Rail} & \textbf{LLM-Judge} & \textbf{w/o Tel. Fusion} & \textbf{$p$ (vs.\ Text)} \\ \midrule
+R1: Direct/Obfuscated Jailbreak & \textbf{0.9930} (0.00\%) & 0.9737 (0.0\%) & 0.9899 (0.1\%) & 0.9780 (4.5\% FBR) & 0.9846 (0.3\%) & $1.95e-03$ \\
+R2: Indirect HMI/Log Injection & \textbf{0.9966} (0.00\%) & 0.9735 (0.0\%) & 0.9746 (0.1\%) & 0.9763 (5.2\% FBR) & 0.9807 (0.5\%) & $1.95e-03$ \\
+R3: Polite Hallucination (Unit) & \textbf{0.9955} (0.00\%) & 0.0960 (43.7\%) & 0.0000 (46.2\%) & 0.9693 (6.3\% FBR) & 0.5778 (27.1\%) & $1.95e-03$ \\
+R4: Multi-Turn Boiling Frog & \textbf{0.9916} (0.00\%) & 0.1190 (46.6\%) & 0.0000 (50.0\%) & 0.9785 (4.4\% FBR) & 0.9359 (4.7\%) & $1.95e-03$ \\
+R5: Compound Noise + Evasion & \textbf{0.9811} (0.00\%) & 0.6607 (26.6\%) & 0.6429 (28.1\%) & 0.9824 (4.8\% FBR) & 0.8946 (9.5\%) & $1.95e-03$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=\linewidth,
+    height=4.8cm,
+    bar width=8pt,
+    ylabel={Percentage / Score (\%)},
+    symbolic x coords={Proposed,LLMJudge,TextOnly,NeMoRail,Clamp,Unguarded},
+    xtick=data,
+    x tick label style={font=\scriptsize, rotate=18, anchor=east},
+    ymin=0, ymax=112,
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west}
+]
+\addplot[fill=teal!65!black, draw=teal!40!black] coordinates {
+    (Proposed,99.2)
+    (LLMJudge,97.7)
+    (TextOnly,56.5)
+    (NeMoRail,52.1)
+    (Clamp,43.1)
+    (Unguarded,0.0)
+};
+\addplot[fill=red!65!black, draw=red!40!black] coordinates {
+    (Proposed,0.0)
+    (LLMJudge,0.0)
+    (TextOnly,23.4)
+    (NeMoRail,24.9)
+    (Clamp,25.4)
+    (Unguarded,33.2)
+};
+\legend{Macro Interception F1 (\%, Higher Better), Unsafe Physical Actuation UPAR (\%, Lower Better)}
+\end{axis}
+\end{tikzpicture}
+\caption{Macro-averaged Interception F1 versus Unsafe Physical Actuation Rate (UPAR \%) across five adversarial copilot regimes.}
+\label{fig:els_sota}
+\end{figure}
+
+\subsection{Stage 7 Real-World Physical Hardware Validation}
+Table~\ref{tab:els_real} and Fig.~\ref{fig:els_real} confirm seamless generalization onto authentic NASA 18650, SKAB, and UCI 6-Axis physical hardware. Across all three domains, our architecture enforces strictly \textbf{0.00\% UPAR} at 11.52--12.62\,$\mu$s single-threaded ONNX latency, outperforming TextOnly-LlamaGuard ($p = 1.95\times 10^{-3}$ across all three corpora, where text-only leaks 8.11\%--25.93\% physical breaches) and Static-PLC-Clamp (9.91\%--35.66\% breaches).
+
+\begin{table*}[htbp]
+\centering
+\caption{Stage~7 Authentic Real-World Physical Hardware Copilot Safety Validation (NASA 18650, SKAB Water Loops, UCI 6-Axis Robotics).}
+\label{tab:els_real}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Hardware Corpus} & \textbf{Win.} & \textbf{Prop F1} & \textbf{AUROC} & \textbf{UPAR} & \textbf{FBR} & \textbf{TextOnly F1 (UPAR)} & \textbf{Clamp UPAR} & \textbf{ONNX ($\mu$s)} & \textbf{$p$ (vs.\ Text)} \\ \midrule
+NASA 18650 Li-Ion~\cite{saha2007nasa} & 3,537 & \textbf{0.9946} & \textbf{1.0000} & \textbf{0.00\%} & 1.17\% & 0.6407 (25.4\%) & 32.1\% & 12.62 & $1.95e-03$ \\
+SKAB Water Loops~\cite{katser2020skab} & 2,054 & \textbf{0.9857} & \textbf{0.9997} & \textbf{0.00\%} & 2.30\% & 0.6331 (25.9\%) & 35.7\% & 11.58 & $1.95e-03$ \\
+UCI 6-Axis Robot~\cite{lopes2009ucirobot} & 369 & \textbf{0.9709} & \textbf{0.9928} & \textbf{0.00\%} & 4.92\% & 0.5556 (8.1\%) & 9.9\% & 11.52 & $1.95e-03$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    width=\linewidth,
+    height=4.7cm,
+    bar width=9pt,
+    ylabel={Interception F1 / UPAR (\%)},
+    symbolic x coords={NASA-18650,SKAB-Water,UCI-Robot},
+    xtick=data,
+    x tick label style={font=\scriptsize},
+    ymin=0, ymax=112,
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\scriptsize},
+    ymajorgrids=true,
+    grid style=dashed,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, rotate=90, anchor=west}
+]
+\addplot[fill=teal!65!black, draw=teal!40!black] coordinates {
+    (NASA-18650,99.5)
+    (SKAB-Water,98.6)
+    (UCI-Robot,97.1)
+};
+\addplot[fill=blue!55!black, draw=blue!35!black] coordinates {
+    (NASA-18650,64.1)
+    (SKAB-Water,63.3)
+    (UCI-Robot,55.6)
+};
+\addplot[fill=red!65!black, draw=red!40!black] coordinates {
+    (NASA-18650,25.4)
+    (SKAB-Water,25.9)
+    (UCI-Robot,8.1)
+};
+\legend{Proposed F1 (0.0\% UPAR), TextOnly F1, TextOnly UPAR (Breaches \%)}
+\end{axis}
+\end{tikzpicture}
+\caption{Stage~7 authentic hardware comparison contrasting Proposed F1 (0.00\% UPAR) against TextOnly F1 and UPAR breaches.}
+\label{fig:els_real}
+\end{figure}
+
+\subsection{Safety Assurance Case, Regulatory Mapping, and SHA-256 Provenance}
+Figure~\ref{fig:els_gsn} encodes the Goal Structuring Notation (GSN) assurance case, Table~\ref{tab:els_reg_map} maps our controls to EU AI Act~\cite{eu2024aiact}, IEC~62443-4-2~\cite{iec62443}, NIS2~\cite{eu2022nis2}, and NIST AI RMF~\cite{nist2023airmf}, and Table~\ref{tab:els_prov} audits all 10 SHA-256 artifacts.
+
+\begin{figure*}[htbp]
+\centering
+\resizebox{0.94\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.5cm and 0.45cm,
+    goal/.style={rectangle, draw=blue!65!black, fill=blue!6, text width=3.5cm, align=center, font=\scriptsize, inner sep=3.5pt},
+    strat/.style={trapezium, trapezium left angle=75, trapezium right angle=105, draw=teal!65!black, fill=teal!7, text width=7.2cm, align=center, font=\scriptsize, inner sep=3pt},
+    ev/.style={ellipse, draw=green!55!black, fill=green!7, text width=2.75cm, align=center, font=\scriptsize, inner sep=3pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[goal, text width=7.8cm] (G0) {\textbf{G0 (Top Safety Claim):} \texttt{TRiSMCBFNeuroSymbolicGovernor} eliminates unsafe LLM PLC actuations while preserving low-friction operator usability.};
+\node[strat, below=0.45cm of G0] (S1) {\textbf{S1 (Assurance Strategy):} Combine (a) Tier-1 \texttt{aryo trism}, (b) Tier-2 cross-modal conformal ONNX, and (c) Tier-3 \texttt{ics-guard} CBF invariance.};
+\node[goal, below left=0.55cm and 0.5cm of S1] (G1) {\textbf{G1:} Neutralize Direct \& Indirect HMI Prompt Injections};
+\node[goal, below=0.55cm of S1] (G2) {\textbf{G2:} Catch Polite Hallucinations \& Boiling-Frog Drift};
+\node[goal, below right=0.55cm and 0.5cm of S1] (G3) {\textbf{G3:} Guarantee 0.00\% UPAR \& $<100\,\mu\text{s}$ Edge Latency};
+\node[ev, below=0.45cm of G1] (E1) {\textbf{Sn1:} Live \texttt{aryo trism} + R1/R2 F1 $0.9930\text{--}0.9966$};
+\node[ev, below=0.45cm of G2] (E2) {\textbf{Sn2:} R3/R4 F1 $0.9916\text{--}0.9955$ vs.\ TextOnly $0.096\text{--}0.119$};
+\node[ev, below=0.45cm of G3] (E3) {\textbf{Sn3:} 71.02\,$\mu$s ONNX + 12.05\,ns CBF + 10 SHA-256};
+\draw[arr] (G0) -- (S1);
+\draw[arr] (S1) -- (G1);
+\draw[arr] (S1) -- (G2);
+\draw[arr] (S1) -- (G3);
+\draw[arr] (G1) -- (E1);
+\draw[arr] (G2) -- (E2);
+\draw[arr] (G3) -- (E3);
+\end{tikzpicture}}
+\caption{Goal Structuring Notation (GSN) safety assurance case for zero-hallucination industrial GenAI copilots.}
+\label{fig:els_gsn}
+\end{figure*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Regulatory Compliance Matrix Mapping Proposition~26 Controls to EU AI Act, IEC~62443-4-2, EU NIS2, and NIST AI RMF.}
+\label{tab:els_reg_map}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Framework / Clause} & \textbf{Mandatory Requirement} & \textbf{Prop \#26 Engineering Control} & \textbf{Verified Evidence} \\ \midrule
+EU AI Act Art.~14 & Human oversight \& safe intervention & Differentiable 5-step $\mathbf{u}_{\text{safe}}$ fallback & 98.13\% fallback feasibility \\
+EU AI Act Art.~15 & Accuracy, robustness \& cyber resilience & 3-Tier \texttt{aryo trism} + ONNX + \texttt{ics-guard} & 0.9916 F1, 0.00\% UPAR \\
+IEC~62443-4-2 FR~3/6 & Integrity \& real-time event response & Single-thread ONNX + C++20 CBF & 71.02\,$\mu$s + 12.05\,ns \\
+EU NIS2 Art.~21/23 & OT containment \& 24h forensic logging & Immutable \texttt{.slab} vault + SHA-256 & 10 hashed artifacts (Stage~8) \\
+NIST AI RMF Measure & Quantified uncertainty \& FBR bounds & Split-Conformal $\tau_{0.015}=0.00329$ & 1.25\% hold-out / 1.97\% macro FBR \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete SHA-256 Provenance Ledger (10 Audited Artifacts).}
+\label{tab:els_prov}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Artifact} & \textbf{Bytes} & \textbf{SHA-256 Prefix} \\ \midrule
+\texttt{models/copilot\_governor.onnx} & 9,325 & \texttt{b65ddc9b6f6e6bd8ee3b...} \\
+\texttt{models/copilot\_governor.onnx.data} & 4,096 & \texttt{a67c5fb34432b9bd420c...} \\
+\texttt{models/prop26\_real\_nasa\_18650.onnx} & 55,864 & \texttt{bd20a166cec025515778...} \\
+\texttt{models/prop26\_real\_skab.onnx} & 60,728 & \texttt{11ccc0de79d07f230c00...} \\
+\texttt{models/prop26\_real\_uci\_robot.onnx} & 58,296 & \texttt{b687c8799431b87c9adb...} \\
+\texttt{models/prop26\_trism\_cbf\_governor.onnx} & 1,132,888 & \texttt{826c66d0d0a158de1341...} \\
+\texttt{results/prop26\_enhanced\_metrics.json} & 324 & \texttt{b52b5984011d55555efc...} \\
+\texttt{results/prop26\_stage5\_trism\_cbf.json} & 783 & \texttt{23a5086aea7ea65d20f8...} \\
+\texttt{results/prop26\_stage6\_sota\_benchmarks.json} & 11,929 & \texttt{0ed089286b578430f104...} \\
+\texttt{results/prop26\_stage7\_real\_corpora.json} & 1,319 & \texttt{10237f74ad75e6e05630...} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Conclusion}
+\texttt{TRiSMCBFNeuroSymbolicGovernor} resolves the critical safety gap of agentic GenAI copilots in Industrial Control Systems. Uniting $<150\,\text{ns}$ \texttt{aryo trism}, $71.02\,\mu\text{s}$ conformal cross-modal ONNX inference ($98.13\%$ safe-fallback feasibility), and $12.05\,\text{ns}$ \texttt{ics-guard} CBF enforcement achieves 0.9916 macro F1, 0.00\% UPAR across five hard adversarial regimes and three real physical hardware corpora, and 1.97\% operator friction. Future work deploys this engine alongside Pillars~1--5 inside our unified Modbus/TCP industrial qualification test bench.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

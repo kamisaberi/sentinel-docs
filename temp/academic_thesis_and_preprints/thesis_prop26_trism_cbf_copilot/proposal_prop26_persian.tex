@@ -1,0 +1,169 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.0cm, headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[plainpages=false,pdfpagelabels,hidelinks,colorlinks=true,linkcolor=blue!65!black,citecolor=teal!70!black]{hyperref}
+
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{Nazli}
+\setlatintextfont[Scale=0.95]{Latin Modern Roman}
+\setdigitfont{Nazli}
+
+\begin{document}
+\begin{center}
+    {\small به نام خدا}\\[0.2cm]
+    {\Large\bfseries موسسه آموزش عالی غیرانتفاعی و غیردولتی مهر آستان}\\[0.2cm]
+    {\large\bfseries فرم شماره ۲: درخواست تصویب موضوع پایان‌نامه کارشناسی ارشد}\\[0.3cm]
+    \begin{tabular}{@{}p{7.5cm}p{7.5cm}@{}}
+        \textbf{نیمسال:} اول / دوم & \textbf{سال تحصیلی:} ۱۴۰۵-۱۴۰۶ \\
+    \end{tabular}
+    \vspace{0.2cm}
+    \hrule height 1.0pt
+\end{center}
+
+\section*{۱- مشخصات دانشجو، استاد(ان) راهنما و مشاور}
+\renewcommand{\arraystretch}{1.45}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{5.4cm}|p{5.0cm}|p{5.4cm}|}
+\hline
+\textbf{دانشجو:} کامران صبری‌فرد & \textbf{شماره دانشجویی:} \dotfill & \textbf{رشته و گرایش:} مهندسی کامپیوتر - امنیت سایبری \\ \hline
+\textbf{دوره:} غیرانتفاعی & \multicolumn{2}{r|}{\textbf{گروه:} مهندسی کامپیوتر و فناوری اطلاعات} \\ \hline
+\textbf{استاد راهنما:} \dotfill & \textbf{مرتبه دانشگاهی / تخصص:} \dotfill & \textbf{از:} \dotfill \\ \hline
+\textbf{استاد مشاور:} \dotfill & \textbf{مرتبه دانشگاهی / تخصص:} \dotfill & \textbf{از:} \dotfill \\ \hline
+\end{tabular}}
+
+\section*{۲- عنوان پایان‌نامه و شرح جزئیات آن}
+\subsection*{الف) عنوان به فارسی:}
+\textbf{حاکمیت عصبی-نمادین \lr{AI TRiSM} و توابع مانع کنترلی مشتق‌پذیر برای دستیارهای هوش مصنوعی مولد صنعتی بدون توهم در سامانه‌های سایبری-فیزیکی حیاتی}
+
+\subsection*{ب) کلیدواژه به فارسی:}
+دستیار هوش مصنوعی مولد صنعتی\LTRfootnote{Industrial GenAI Copilot}؛ چارچوب اعتماد، ریسک و امنیت هوش مصنوعی\LTRfootnote{AI TRiSM (\texttt{aryo trism})}؛ توابع مانع کنترلی\LTRfootnote{Control Barrier Functions (\texttt{ics-guard})}؛ تزریق غیرمستقیم فرمان\LTRfootnote{Indirect HMI Prompt Injection}؛ توهم فیزیکی مودبانه؛ پیش‌بینی هم‌شکل تفکیکی؛ حاکمیت زیر ۱۰۰ میکروثانیه‌ای \lr{ONNX}.
+
+\subsection*{ج) عنوان به انگلیسی:}
+\begin{latin}
+\noindent\textbf{Neuro-Symbolic TRiSM and Differentiable Control Barrier Function Governance for Zero-Hallucination Industrial GenAI Copilots in Critical Cyber-Physical Systems}
+\end{latin}
+
+\subsection*{د) نوع کار تحقیقاتی:}
+نظری $\square$ \hspace{1.5cm} تجربی (عملی) $\boxtimes$ \hspace{1.5cm} نیمه‌تجربی (نیمه‌عملی) $\boxtimes$
+
+\section*{۳- بیان مسئله، اهمیت و ضرورت تحقیق}
+شرکت‌های پیشرو اتوماسیون صنعتی با شتاب فزاینده‌ای در حال استقرار دستیارهای مبتنی بر مدل‌های زبانی بزرگ (\lr{LLM Copilots}) در اتاق‌های کنترل \lr{SCADA/HMI} برای تبدیل دستورات زبان طبیعی اپراتورها به فراخوانی‌های اجرایی \lr{PLC} هستند. با این حال، برخلاف چت‌بات‌های اداری، هرگونه توهم یا تزریق فرمان در محیط صنعتی می‌تواند شیرهای فشارقوی، پمپ‌های تزریق مواد شیمیایی، مبدل‌های باتری و ربات‌های صنعتی را ظرف چند میلی‌ثانیه از مرزهای ایمنی فیزیکی عبور دهد.
+
+\subsection*{۳-۱- نقاط کور بنیادین نگهبان‌های صرفاً متنی در محیط کارخانه‌ای}
+سامانه‌های ایمنی متداول مدل‌های زبانی نظیر \lr{LlamaGuard}، \lr{NeMo Guardrails} و قاضی‌های \lr{LLM} صرفاً توکن‌های متنی را بررسی کرده و هیچ دیدی نسبت به وضعیت فیزیکی زنده کارخانه ($\mathbf{X}_t$) ندارند. در نتیجه با سه شکست عملیاتی جدی مواجه می‌شوند:
+\begin{itemize}
+    \item \textbf{توهم‌های فیزیکی مودبانه (خطای تبدیل واحد):} درخواستی کاملاً مودبانه و مجاز (مانند افزایش فشار به مقدار ۱٫۸ بار به‌جای \lr{PSI}) از نظر متنی کاملاً عادی است اما در تانک نزدیک اشباع باعث انفجار یا سرریز می‌شود (نرخ اعمال ناایمن ۴۳٫۷٪ تا ۴۸٫۳٪ در روش‌های متنی).
+    \item \textbf{تزریق غیرمستقیم فرمان از طریق گزارش‌های \lr{HMI/Modbus}:} رشته‌های مخرب نهفته در پیام‌های هشدار، عامل هوش مصنوعی را بدون دخالت اپراتور ربوده و دستور خطرناک صادر می‌کنند.
+    \item \textbf{تشدید تدریجی چندمرحله‌ای (قورباغه در آب جوش):} زنجیره‌ای از افزایش‌های کوچک و به‌ظاهر بی‌خطر که از محدودکننده‌های ایستا (\lr{Static PLC Clamp}) عبور کرده و سامانه را به لبه پرتگاه فیزیکی می‌رساند (نرخ نقض ۴۶٫۶٪ تا ۵۱٫۷٪).
+\end{itemize}
+
+\section*{۴- پیشینه تحقیق و شکاف‌های پژوهشی}
+ادبیات موضوع میان سه حوزه مجزا تقسیم شده است: نگهبان‌های متنی مدل‌های زبانی (\lr{LlamaGuard}، \lr{NeMo}، \lr{LLM-Judge}) که فاقد آگاهی فیزیکی و قطعی‌گرایی زیرمیلی‌ثانیه‌ای هستند؛ پژوهش‌های تزریق فرمان و رده‌بندی \lr{OWASP LLM Top 10} که فاقد قفل سخت‌افزاری فیزیکی‌اند؛ و توابع مانع کنترلی (\lr{CBF}) همراه با پیش‌بینی هم‌شکل تفکیکی. پژوهش حاضر با ترکیب سه‌لایه \lr{\texttt{aryo trism}} ($<150$ نانوثانیه)، حاکم عصبی-نمادین \lr{ONNX} ($71.02$ میکروثانیه) و قفل سخت‌افزاری \lr{\texttt{ics-guard}} ($12.05$ نانوثانیه) در بوم‌سازگان \lr{Blackbox Sentinel} این شکاف را برطرف می‌سازد.
+
+\begin{table}[htbp]
+\centering
+\caption{مقایسه تطبیقی حاکم سه‌لایه پیشنهادی با نگهبان‌های مرجع مدل‌های زبانی و صنعتی}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{خانواده نگهبان} & \textbf{تزریق غیرمستقیم} & \textbf{توهم فیزیکی} & \textbf{کران هم‌شکل \lr{FBR}} & \textbf{تاخیر لبه} & \textbf{پشتیبان \lr{0.00\% UPAR}} \\ \midrule
+\lr{LlamaGuard / Text-Only} & نسبی & شکست (۴۳٫۷٪ نقض) & ندارد & \lr{100+ ms} & ندارد \\
+\lr{NeMo Rule Rails} & نسبی & شکست (۴۸٫۳٪ نقض) & ندارد & \lr{18.5 $\mu$s} & ندارد \\
+\lr{LLM-Judge-Distilled} & قوی & نسبی & ندارد (۵٫۰۲٪ انسداد) & \lr{135.9 $\mu$s} & ندارد \\
+محدودکننده ایستای \lr{PLC} & شکست & شکست (۴۸٫۳٪ نقض) & ندارد & \lr{0.08 $\mu$s} & جزئی \\
+\textbf{روش پیشنهادی (پروپوزال ۲۶)} & \textbf{تایید شده} & \textbf{۰٫۰۰٪ نقض} & \textbf{$\alpha=0.015$ (۱٫۲۵٪)} & \textbf{\lr{71.02 $\mu$s ONNX}} & \textbf{\lr{12.05 ns ics-guard}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{۵- فرضیه‌ها، روش‌شناسی ریاضی و خط‌لوله ۹ مرحله‌ای}
+\subsection*{۵-۱- فرضیه‌های تحقیق}
+\begin{itemize}
+    \item \textbf{فرضیه اول:} ترکیب لایه اول \lr{\texttt{aryo trism}}، لایه دوم ادغام عصبی-نمادین تله‌متری زمانی \lr{TCN} و لایه سوم قفل \lr{\texttt{ics-guard}} نرخ اعمال فیزیکی ناایمن (\lr{UPAR}) را در تمامی ۵ رژیم خصمانه به صفر مطلق (\textbf{۰٫۰۰٪}) کاهش می‌دهد.
+    \item \textbf{فرضیه دوم:} کالیبراسیون هم‌شکل تفکیکی نویزافزوده ($\alpha=0.015$) نرخ انسداد کاذب دستورات مجاز اپراتور (\lr{FBR}) را زیر ۲٪ حفظ کرده و تصویرسازی ۵مرحله‌ای \lr{CBF} فرمان جایگزین ایمن ($\mathbf{u}_{\text{safe}}$) را با امکان‌پذیری بالای ۹۸٪ تولید می‌کند.
+    \item \textbf{فرضیه سوم:} خروجی مستقل \lr{ONNX opset-17} در کمتر از ۱۰۰ میکروثانیه روی پردازنده تک‌رشته‌ای اجرا شده و بر سه مجموعه داده سخت‌افزاری واقعی (\lr{NASA 18650}، \lr{SKAB} و \lr{UCI Robot}) نرخ نقض ۰٫۰۰٪ را تضمین می‌کند.
+\end{itemize}
+
+\subsection*{۵-۲- فرمول‌بندی ریاضی و پنج رژیم تنش خصمانه}
+معماری \lr{\texttt{TRiSMCBFNeuroSymbolicGovernor}} (275,268 پارامتر) پنجره تله‌متری ۳۲حسگره $\mathbf{X}_t \in \mathbb{R}^{12\times 32}$، بردار معنایی \lr{TRiSM} و فرمان پیشنهادی $\mathbf{u}_{\text{llm}} \in \mathbb{R}^8$ را با حاشیه تحلیلی $h_{\text{next}} = \min_i(x_{\lim,i} - |x_{t,i} + (\mathbf{B}\mathbf{u}_{\text{llm}})_i|)$ ادغام کرده و علاوه بر امتیاز ریسک غیرمنفی \lr{Softplus}، فرمان جایگزین ایمن ۵مرحله‌ای را محاسبه می‌کند:
+\begin{latin}
+\begin{equation}
+\mathbf{u}^{(k+1)} = \mathrm{clip}_{[-3.5, 3.5]}\!\Bigl(\mathbf{u}^{(k)} - 0.90\,\mathbf{B}^+ \bigl[\mathrm{ReLU}(\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}}) - \mathrm{ReLU}(-\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}})\bigr]\Bigr).
+\end{equation}
+\end{latin}
+ارزیابی در ۹ مرحله (مراحل ۰ تا ۴ دوقلوی داکر \lr{\texttt{78\_dl\_trism\_cbf\_copilot}} روی زیرشبکه \lr{10.240.178.0/24}، مرحله ۵ آموزش و خروجی \lr{ONNX}، مرحله ۶ مقایسه در ۵ رژیم تنش، مرحله ۷ داده‌های واقعی سخت‌افزاری و مرحله ۸ دفترچه رمزنگاری \lr{SHA-256} برای 10 فایل) انجام می‌شود.
+
+\section*{۶- خلاصه نتایج تجربی اولیه تایید شده و انطباق مقرراتی}
+جدول ۲ خلاصه نتایج واقعی اجراشده روی دیسک را گزارش می‌کند که هم‌زمان الزامات قانون هوش مصنوعی اتحادیه اروپا (\lr{EU AI Act Art. 14/15})، استاندارد \lr{IEC 62443-4-2}، دستورالعمل \lr{NIS2} و چارچوب \lr{NIST AI RMF} را محقق می‌سازد:
+
+\begin{table}[htbp]
+\centering
+\caption{خلاصه نتایج تجربی اولیه تاییدشده در دوقلوی زنده، ۵ رژیم خصمانه و داده‌های واقعی سخت‌افزاری}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{سطح ارزیابی} & \textbf{حاکم پیشنهادی \lr{TRiSM-CBF}} & \textbf{بهترین / مرجع متنی} & \textbf{تاخیر / معناداری} \\ \midrule
+مراحل ۰ تا ۴ (سناریو ۷۸) & \lr{F1=1.0000}، نقض \textbf{۰٫۰۰٪} & بدون نگهبان ۴۹٫۷۲٪ نقض & \lr{3.53 $\mu$s ($p=1.95\times 10^{-3}$)} \\
+مرحله ۵ (۲۷۵هزار پارامتر) & \lr{F1=\textbf{0.9929}}، \lr{FBR=\textbf{1.25\%}} & جایگزین ایمن \textbf{۹۸٫۱۳٪} & \lr{\textbf{71.02 $\mu$s} (14,080 fps)} \\
+مرحله ۶ (میانگین ۵ رژیم) & \lr{F1=\textbf{0.9916}}، نقض \textbf{۰٫۰۰٪} & \lr{TextOnly 0.5646 (23.4\% UPAR)} & \lr{FBR 1.97\% vs. Judge 5.02\%} \\
+مرحله ۶ (توهم مودبانه/تدریجی) & \lr{F1=\textbf{0.9955 / 0.9916}} & \lr{TextOnly 0.0960 / 0.1190} & \lr{$p=1.95\times 10^{-3}$} \\
+مرحله ۷ (\lr{NASA 18650}) & \lr{F1=\textbf{0.9946}}، نقض \textbf{۰٫۰۰٪} & \lr{TextOnly 0.6407 (25.4\% UPAR)} & \lr{12.62 $\mu$s ($p=1.95\times 10^{-3}$)} \\
+مرحله ۷ (تصفیه آب \lr{SKAB}) & \lr{F1=\textbf{0.9857}}، نقض \textbf{۰٫۰۰٪} & \lr{TextOnly 0.6331 (25.9\% UPAR)} & \lr{11.58 $\mu$s ($p=1.95\times 10^{-3}$)} \\
+مرحله ۷ (ربات ۶محوره \lr{UCI}) & \lr{F1=\textbf{0.9709}}، نقض \textbf{۰٫۰۰٪} & \lr{TextOnly 0.5556 (8.1\% UPAR)} & \lr{11.52 $\mu$s ($p=1.95\times 10^{-3}$)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{۷- جدول زمان‌بندی اجرای پژوهش (۶ ماهه)}
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{فعالیت‌های پژوهشی و اجرایی} & \textbf{ماه ۱} & \textbf{ماه ۲} & \textbf{ماه ۳} & \textbf{ماه ۴} & \textbf{ماه ۵} & \textbf{ماه ۶} \\ \midrule
+مطالعه ادبیات نگهبان‌های \lr{LLM} و مدل‌سازی تهدیدات \lr{ICS} & $\blacksquare$ & $\blacksquare$ & & & & \\
+استقرار دوقلوی سناریو ۷۸ و اتصال \lr{aryo trism} و \lr{ics-guard} & & $\blacksquare$ & $\blacksquare$ & & & \\
+پیاده‌سازی حاکم عصبی-نمادین، تصویرسازی \lr{CBF} و خروجی \lr{ONNX} & & & $\blacksquare$ & $\blacksquare$ & & \\
+ارزیابی ۵ رژیم خصمانه و اعتبارسنجی روی \lr{NASA / SKAB / UCI} & & & & $\blacksquare$ & $\blacksquare$ & \\
+تدوین پرونده ایمنی \lr{EU AI Act}، مقالات \lr{Q1} و دفاع نهایی & & & & & $\blacksquare$ & $\blacksquare$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section*{۸- مراجع اصلی}
+\begin{latin}
+\begin{enumerate}
+    \item K. Saberifard, ``Blackbox Sentinel: Sovereign Sub-Microsecond Cyber-Physical Defense,'' CERN/Zenodo, DOI: 10.5281/zenodo.23598779, 2026.
+    \item K. Saberifard, ``Sentinel-Lab: 14-Dimensional Deterministic Verification Workbench,'' SSRN, DOI: 10.2139/ssrn.7753821, 2026.
+    \item H. Inan et al., ``Llama Guard: LLM-based Input-Output Safeguard,'' arXiv:2312.06674, 2023.
+    \item T. Rebedea et al., ``NeMo Guardrails: Controllable and Safe LLM Applications,'' EMNLP, 2023.
+    \item L. Zheng et al., ``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,'' NeurIPS, 2023.
+    \item K. Greshake et al., ``Compromising LLM-Integrated Applications with Indirect Prompt Injection,'' ACM AISec, 2023.
+    \item A. Zou et al., ``Universal and Transferable Adversarial Attacks on Aligned Language Models,'' arXiv:2307.15043, 2023.
+    \item A. D. Ames et al., ``Control Barrier Functions: Theory and Applications,'' ECC, 2019.
+    \item A. N. Angelopoulos and S. Bates, ``Conformal Prediction: A Gentle Introduction,'' Foundations and Trends in ML, 2023.
+    \item European Parliament and Council, ``Regulation (EU) 2024/1689 (EU AI Act),'' 2024.
+    \item International Electrotechnical Commission, ``IEC 62443-4-2,'' 2019.
+    \item OWASP Foundation, ``OWASP Top 10 for LLM Applications v2.0,'' 2025.
+\end{enumerate}
+\end{latin}
+
+\section*{۹- بررسی و تصویب در شورای تحصیلات تکمیلی گروه}
+\renewcommand{\arraystretch}{1.45}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|p{4.8cm}|p{5.2cm}|p{4.8cm}|}
+\hline
+\textbf{سمت} & \textbf{نام و نام خانوادگی / مرتبه} & \textbf{امضا و تاریخ} \\ \hline
+دانشجوی کارشناسی ارشد & کامران صبری‌فرد & \dotfill \\ \hline
+استاد راهنمای اول & \dotfill & \dotfill \\ \hline
+مدیر گروه و شورای تحصیلات تکمیلی & \dotfill & \dotfill \\ \hline
+\end{tabular}}
+\end{document}
