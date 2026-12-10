@@ -44,7 +44,7 @@
 \begin{document}
 
 \section{Introduction}
-Modern critical cyber-physical infrastructures—including municipal drinking water networks, high-voltage substations, battery energy storage systems (BESS), and collaborative robotic manipulators—operate under unforgiving continuous-time physical laws~\cite{saberifard2026zenodo,saberifard2026ssrn}. Threat campaigns such as Stuxnet~\cite{falliere2011w32stuxnet}, Industroyer, and TRITON~\cite{johnson2017triton} demonstrate that adversaries no longer require syntactic protocol exploits; rather, they issue semantically legitimate control commands that drive pressure, voltage, chemical concentration, or thermal states past physical destruction boundaries within tens of milliseconds.
+Modern critical cyber-physical infrastructures—including municipal drinking water networks, high-voltage electrical substations, grid-scale battery energy storage systems (BESS), and collaborative robotic manipulators—operate under unforgiving continuous-time physical laws~\cite{saberifard2026zenodo,saberifard2026ssrn}. Threat campaigns such as Stuxnet~\cite{falliere2011w32stuxnet}, Industroyer, and TRITON~\cite{johnson2017triton} demonstrate that adversaries no longer require syntactic protocol exploits; rather, they issue semantically legitimate control commands that drive pressure, voltage, chemical concentration, or thermal states past physical destruction boundaries within tens of milliseconds.
 
 In safety-instrumented industrial environments, controllers operate under rigid Critical Clearing Time ($T_{\mathrm{crit}}$) constraints. For example, high-voltage busbar differential protection must clear fault currents within 40~ms to prevent catastrophic arc-flash transformer fires. In water treatment facilities, chemical dosing pumps injecting sodium hydroxide (NaOH) must not exceed a pH threshold of 8.5, as severe overdosing causes instantaneous chemical burn hazards for civilian populations.
 
@@ -73,8 +73,16 @@ Wachter et al.~\cite{wachter2017} formalized counterfactual explanations by mini
 \subsection{Control Barrier Functions and Input-to-State Safety}
 Ames et al.~\cite{ames2019cbf} formalized Control Barrier Functions (CBFs) to guarantee forward invariance of safe sets in nonlinear control affine systems. Kolathaya and Ames~\cite{kolathaya2019iss} extended this to Input-to-State Safety (ISSf) under external disturbances. In parallel, Vovk et al.~\cite{vovk2005conformal} and Angelopoulos and Bates~\cite{angelopoulos2023conformal} established Split-Conformal prediction for finite-sample distribution-free coverage. Our work unifies these disciplines into an amortized real-time neural architecture.
 
-\subsection{Systematic Comparison of Recourse Paradigms}
-Table~\ref{tab:comp_taxonomy} systematically categorizes established recourse paradigms according to physical dynamics awareness, time-critical determinism, and safety certification. Existing approaches optimize solely for statistical decision boundaries, creating brittle interventions when deployed on physical actuators.
+\subsection{Mathematical Loss Formulations of Competing Recourse Baselines}
+To clarify the fundamental divergence between existing methods and our physical framework, we formalize the exact objective functions of the competing baselines:
+\begin{align}
+\label{eq:baselines_math}
+\text{Wachter (2017):} \quad & \min_{\Delta u} \; \ell\big(\hat{f}(x + B\Delta u), y^*\big) + \lambda_1 \|\Delta u\|_1, \\
+\text{DiCE (2020):} \quad & \min_{\Delta u_1, \dots, \Delta u_K} \; \frac{1}{K} \sum_{k=1}^K \ell\big(\hat{f}(x + B\Delta u_k), y^*\big) + \frac{\lambda_1}{K}\sum_{k=1}^K \|\Delta u_k\|_1 - \lambda_2 \operatorname{det}(\mathbf{K}), \\
+\text{REVISE (2019):} \quad & \min_{z} \; \ell\big(\hat{f}(g_\theta(z)), y^*\big) + \lambda_1 \|z - z_0\|_2^2 \quad \text{s.t.} \quad \Delta u = B^\dagger (g_\theta(z^*) - x), \\
+\text{C-CHVAE (2020):} \quad & z^* \sim \mathcal{N}(z_0, \delta_k^2 I), \quad \Delta u = \arg\min_{\Delta u(z^*)} \big[\lambda_1 \max(0, \hat{f}) + \|\Delta u\|_1\big].
+\end{align}
+Notice that none of these formulations contain constraints on the forward physical barrier $h(x_{t+1}) = \mathbf{h}_{\lim} - x_{t+1,\mathcal{I}} \ge \mathbf{0}$. Consequently, when actuator authority is degraded ($\gamma < 1.0$), all four iterative algorithms fail physical safety because their loss gradients only reward classifier decision boundary inversion.
 
 \begin{table}[h]\centering\footnotesize
 \caption{Systematic taxonomy of counterfactual recourse paradigms in safety-critical systems.}
@@ -246,6 +254,15 @@ Table~\ref{tab:lat} and Figure~\ref{fig:speedup} confirm that Wachter (11.398~ms
 \subsection{Ablation Study Under Harsh 10~dB EMI}
 Table~\ref{tab:abl} details our 5-variant ablation under 10~dB EMI, confirming that removing the differentiable CBF projection drops feasibility to 94.30\%, while iterative baselines over-actuate up to $L_1=17.47$.
 
+\subsection{Analytical Breakdown Across the Five Stress Regimes}
+A thorough inspection of each operational stress regime reveals fundamental operational differences:
+\begin{enumerate}
+    \item \textbf{Nominal Multi-Sensor Spoofing:} Adversaries inject coordinated sensor biases across up to 4 sub-basins. Iterative methods require 35 gradient steps to resolve the cross-talk, while \texttt{DTC-CBFNet} inverts the coupled multi-basin sensitivity in a single pass.
+    \item \textbf{Actuator 30\% Mechanical Authority Loss:} Unconstrained gradient methods over-estimate actuator authority and command insufficient physical displacement, resulting in 10.66\% to 11.21\% physical barrier breaches. \texttt{DTC-CBFNet} embeds $\gamma_{\min} = 0.70$ directly, guaranteeing certified forward invariance.
+    \item \textbf{Hydraulic/Thermal Transport Lag:} When measurements lag physical state propagation by 3 scan cycles, static feedforward models oscillate. The dilated TCN receptive field captures the temporal differential gradient, preventing secondary limit cycles.
+    \item \textbf{20~dB and 10~dB Industrial EMI:} Broadband sensor noise induces high-frequency gradient jitter in Wachter and DiCE, causing random walk around barrier boundaries. The conformal quantile buffer $q_{1-\alpha}$ absorbs the noise floor, ensuring 100.00\% certified feasibility.
+\end{enumerate}
+
 \begin{table}[H]\centering\footnotesize
 \caption{Physical CBF Feasibility (\%) and ($L_1$ Control Cost) across Five Non-Saturated Stress Regimes on the 64-Sensor Coupled Plant.}
 \label{tab:stress}
@@ -352,7 +369,7 @@ In high-pressure municipal drinking water transport networks, emergency control 
 \begin{equation}
 \Delta p_{\mathrm{surge}} = \rho \, c \, \Delta v,
 \end{equation}
-where $\rho \approx 1000\,\text{kg/m}^3$ is fluid density, $c \approx 1200\,\text{m/s}$ is the acoustic wave speed in steel-reinforced pipe, and $\Delta v$ is the abrupt change in fluid velocity. A sudden velocity drop of $\Delta v = 1.5\,\text{m/s}$ generates an instantaneous surge exceeding $18\,\text{bar}$, causing physical pipe rupture. In contrast, \texttt{DTC-CBFNet} achieves an average $L_1$ control cost of $8.831 \pm 0.42$—representing a 49\% reduction in control effort. By modulating control interventions to meet the minimum-norm barrier envelope smoothly, \texttt{DTC-CBFNet} suppresses destructive Joukowsky pressure transients while guaranteeing 100.00\% physical safety.
+where $\rho \approx 1000\,\text{kg/m}^3$, $c \approx 1200\,\text{m/s}$, and $\Delta v$ is the abrupt change in fluid velocity. A sudden velocity drop of $\Delta v = 1.5\,\text{m/s}$ generates an instantaneous surge exceeding $18\,\text{bar}$, causing physical pipe rupture. In contrast, \texttt{DTC-CBFNet} achieves an average $L_1$ control cost of $8.831 \pm 0.42$—representing a 49\% reduction in control effort. By modulating control interventions to meet the minimum-norm barrier envelope smoothly, \texttt{DTC-CBFNet} suppresses destructive Joukowsky pressure transients while guaranteeing 100.00\% physical safety.
 
 \subsection{EU AI Act, NIS2, and IEC 62443 Assurance}
 By coupling deterministic sub-200~$\mu$s ONNX inference with a 12.05~ns C++20 hardware interlock, \$0.00 cloud egress, and physical TPM~2.0 attestation inside Blackbox Sentinel, our framework directly satisfies high-risk critical infrastructure transparency, robustness, and human-oversight obligations under the EU AI Act, EU NIS2 Article~21, and IEC~62443 SL-4. Table~\ref{tab:sha} logs live SHA-256 checksums for all 8 verified artifacts.
