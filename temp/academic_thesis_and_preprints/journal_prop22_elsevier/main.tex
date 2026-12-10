@@ -341,10 +341,15 @@ Every experimental figure reported above is cryptographically bound to 13 SHA-25
 \toprule
 \textbf{Artifact} & \textbf{Bytes} & \textbf{SHA-256 Prefix} \\ \midrule
 \texttt{models/disentangled\_bvae.onnx} & 7,382 & \texttt{4facbce767bee2dd...} \\
+\texttt{models/disentangled\_bvae.onnx.data} & 4,480 & \texttt{1f706a5b597edfaf...} \\
 \texttt{models/prop22\_deep\_physics\_bvae.onnx} & 604,035 & \texttt{62f12e416c86dac6...} \\
 \texttt{models/prop22\_real\_nasa\_18650.onnx} & 58,766 & \texttt{60e3d5678de99dbf...} \\
+\texttt{models/prop22\_real\_nasa\_18650.onnx.data} & 95,424 & \texttt{830783b9206b1a57...} \\
 \texttt{models/prop22\_real\_skab.onnx} & 58,719 & \texttt{c63a9ac10c5b4c29...} \\
+\texttt{models/prop22\_real\_skab.onnx.data} & 99,264 & \texttt{64b43c5006540ee4...} \\
 \texttt{models/prop22\_real\_uci\_robot.onnx} & 58,758 & \texttt{141a6f6aade8056e...} \\
+\texttt{models/prop22\_real\_uci\_robot.onnx.data} & 97,344 & \texttt{5311456debfb09d1...} \\
+\texttt{results/prop22\_enhanced\_metrics.json} & 265 & \texttt{3dbb0786eb4bf43f...} \\
 \texttt{results/prop22\_stage5\_deep\_bvae.json} & 687 & \texttt{24147133cb488103...} \\
 \texttt{results/prop22\_stage6\_sota\_benchmarks.json} & 14,906 & \texttt{c45619edabb4427b...} \\
 \texttt{results/prop22\_stage7\_real\_corpora.json} & 1,606 & \texttt{9ff53cc49fca4f0a...} \\
@@ -461,6 +466,27 @@ EU AI Act Art.~13 & Interpretability for high-risk infrastructure AI & Explicit 
 \caption{Goal Structuring Notation (GSN) industrial safety assurance case connecting Proposition~22's top resilience claim (\textbf{G0}) to verifiable RBF-HSIC, Split-Conformal, and \texttt{ics-guard} artifacts.}
 \label{fig:els_gsn}
 \end{figure*}
+
+
+% PROP22_POLISH_10_7_V1
+\begin{table*}[htbp]
+\centering
+\caption{Cross-Sector Industrial Wear-Versus-Cyber Overlap Taxonomy Validated Within Blackbox Sentinel.}
+\label{tab:els_taxonomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.8cm}p{4.2cm}p{4.2cm}p{4.0cm}@{}}
+\toprule
+\textbf{Industrial Vertical} & \textbf{Benign Physical Degradation} & \textbf{Stealthy Cyber FDI Vector} & \textbf{Overlapping Physical Sensors} \\ \midrule
+Water Utilities (SKAB) & Centrifugal impeller cavitation, bearing friction, valve stiction & Spoofed tank-level / discharge-pressure Modbus registers & Flow rate, pressure, current, vibration \\
+Grid BESS (NASA 18650) & SEI layer growth, cyclic electrochemical capacity fade & Masked cell-temperature / SoC telemetry hiding runaway & Cell voltage, discharge current, temp. \\
+HV Substations & Transformer insulation aging, tap-changer contact wear & Synchronized phasor spoofing / false differential trip & Bus voltage, phase current, oil temp. \\
+Cobotics (UCI 6-Axis) & Harmonic-drive backlash, viscous joint friction growth & Force/torque offset bypassing ISO/TS~15066 envelopes & 3-axis Cartesian force \& torque \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Economic Impact of False Quarantine Reduction}
+In continuous-process water utilities, substations, and automated manufacturing lines, a single unplanned Emergency Shutdown triggered by a wear-induced false cyber quarantine incurs restart penalties, chemical dosing recalibration, and SLA fines routinely exceeding EUR~25,000. By cutting macro Benign-Wear FQR from 19.94\%--100.00\% across SOTA baselines down to 2.81\% (and 0.35\% on the Stage~5 hold-out split) while streaming in 42.10\,$\mu$s on commodity edge CPUs, \texttt{PhysicsDisentangledTemporalBVAE} converts edge anomaly detection from an operational shutdown hazard into a dual-purpose cybersecurity and predictive-maintenance engine.
 
 \subsection{Limitations and Operational Scope}
 Two practical boundaries merit transparent documentation. First, on low-cardinality physical corpora such as UCI 6-Axis robotics (369 total windows, 89 benign), finite-sample high-load FQR stays at 25.00\% (still improving upon USAD's 33.33\%), underscoring the benefit of larger benign calibration sets in robotic deployments. Second, under extreme 10\,dB broadband EMI (\texttt{R5}), FQR rises from 0.16\% (\texttt{R1}) to 10.34\%; online sliding-window noise-variance estimation for dynamic conformal threshold adaptation constitutes a promising extension.
