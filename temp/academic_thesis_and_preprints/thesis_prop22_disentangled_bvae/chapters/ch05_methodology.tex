@@ -110,3 +110,28 @@ Receive live 64-sensor window $\mathbf{X}_t$; infer $(\hat{w}_t, \hat{c}_t) \lef
     Allow nominal control; route $\hat{w}_t$ to predictive maintenance historian (Zero False Quarantine)\;
 }
 \end{algorithm}
+
+
+% PROP22_SUBSTANTIVE_EXPANSION_V1
+\section{Denoising Lipschitz Stability and Softplus Calibration Monotonicity}
+Beyond statistical independence and finite-sample conformal coverage, industrial deployment under heavy switchgear EMI demands smooth encoder sensitivity and monotonic non-negative scoring. We formalize both properties below.
+
+\begin{lemma}[Denoising Encoder Perturbation Bound Under Broadband EMI]
+\label{lem:denoising_lip}
+Let $f_{\text{enc}}: \mathbb{R}^{W \times D} \to \mathbb{R}^{16}$ be the multi-scale dilated TCN encoder trained under additive Gaussian denoising perturbations $\boldsymbol{\xi} \sim \mathcal{N}(\mathbf{0}, \sigma_{\text{aug}}^2 \mathbf{I})$ with AdamW weight decay $\lambda_w = 10^{-4}$ and gradient clipping $\| \nabla \mathcal{L} \|_2 \le 2.0$. If the spectral norm product across the three dilated convolutional layers and projection MLP is bounded by $L_{\text{enc}} < \infty$, then any broadband EMI disturbance $\boldsymbol{\delta}_{\text{EMI}}$ satisfies:
+\begin{equation}
+\bigl|\hat{c}(\mathbf{X}_t + \boldsymbol{\delta}_{\text{EMI}}) - \hat{c}(\mathbf{X}_t)\bigr| \le L_c\,L_{\text{enc}}\,\|\boldsymbol{\delta}_{\text{EMI}}\|_F,
+\end{equation}
+where $L_c$ is the Lipschitz constant of the Softplus cyber head (noting $|\frac{d}{du}\mathrm{Softplus}(u)| = \sigma(u) \in (0, 1)$ strictly contracts local gradients).
+\end{lemma}
+\begin{proof}
+The Softplus activation $\mathrm{Softplus}(u) = \ln(1 + e^u)$ is globally $1$-Lipschitz everywhere on $\mathbb{R}$, and GELU satisfies $|\mathrm{GELU}'(u)| \le 1.129$. By sub-multiplicativity of operator norms across sequential affine and $1$-Lipschitz/bounded-derivative nonlinearities, composition yields the stated Frobenius bound. Crucially, training with $\sigma_{\text{aug}} \in [0, 0.30]$ explicitly penalizes large Jacobian singular values along isotropic noise directions orthogonal to the coupled conservation manifold, keeping benign tail inflation tightly bounded even at $15\,\text{dB}$ and $10\,\text{dB}$ EMI.
+\end{proof}
+
+\begin{lemma}[Softplus Positivity and Conformal Quantile Order Preservation]
+\label{lem:softplus_mono}
+Because $\mathrm{Softplus}(\cdot): \mathbb{R} \to (0, \infty)$ is strictly monotonically increasing and strictly positive, replacing unbounded linear regression heads with Softplus heads preserves exact ROC ranking (AUROC invariance) while eliminating pathological negative conformal thresholds ($\tau_\alpha < 0$) that otherwise arise when binary cross-entropy drives benign pre-activations below zero.
+\end{lemma}
+\begin{proof}
+For any two inputs $\mathbf{X}_a, \mathbf{X}_b$, $u_a < u_b \iff \ln(1+e^{u_a}) < \ln(1+e^{u_b})$, preserving all pairwise rank statistics and therefore leaving AUROC identically invariant. Furthermore, $\inf_{u \in \mathbb{R}} \mathrm{Softplus}(u) = 0$ enforces physical non-negativity $\hat{c}_t > 0$ and $\tau_\alpha > 0$ (verified empirically in Stage~5: $\tau_{0.01} = 0.01183 > 0$).
+\end{proof}

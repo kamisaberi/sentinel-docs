@@ -151,7 +151,7 @@ To diagnose precisely why unsupervised VAEs fracture under 32-sensor wear-and-cy
 + \underbrace{\sum_{j=1}^{d}\mathrm{KL}\bigl(q(z_j)\,\|\,p(z_j)\bigr)}_{\text{Dimension-Wise KL}}.
 \label{eq:elbo_tc_decomp}
 \end{equation}
-While FactorVAE~\cite{kim2018factorvae} and $\beta$-TCVAE~\cite{chen2018betatcvae} amplify the Total Correlation term to encourage factorial marginals $q(\mathbf{z}) \approx \prod_j q(z_j)$, minimizing scalar TC alone remains strictly invariant to arbitrary volume-preserving nonlinear rotations of the latent coordinates~\cite{locatello2019challenging}. When quadratic bearing wear $w_t + 0.14\,w_t^2$ scales threefold (`R2_Accelerated_3x_Mechanical_Wear`) across channels $16\text{--}47$, an unanchored factorial code absorbs excess wear energy into the cyber coordinate—driving FactorVAE's Benign-Wear FQR to $63.29\%$ and $\beta$-TCVAE's to $26.75\%$.
+While FactorVAE~\cite{kim2018factorvae} and $\beta$-TCVAE~\cite{chen2018betatcvae} amplify the Total Correlation term to encourage factorial marginals $q(\mathbf{z}) \approx \prod_j q(z_j)$, minimizing scalar TC alone remains strictly invariant to arbitrary volume-preserving nonlinear rotations of the latent coordinates~\cite{locatello2019challenging}. When quadratic bearing wear $w_t + 0.14\,w_t^2$ scales threefold (\texttt{R2\_Accelerated\_3x\_Mechanical\_Wear}) across channels $16\text{--}47$, an unanchored factorial code absorbs excess wear energy into the cyber coordinate—driving FactorVAE's Benign-Wear FQR to $63.29\%$ and $\beta$-TCVAE's to $26.75\%$.
 
 Our framework eliminates this rotational ambiguity through three synergistic inductive biases: (i) \emph{structural subspace partitioning} assigning dedicated receptive paths to $\mathbf{z}_{\text{wear}} \in \mathbb{R}^4$ and $\mathbf{z}_{\text{cyber}} \in \mathbb{R}^4$; (ii) \emph{non-adversarial RKHS RBF-HSIC orthogonalization} enforcing zero cross-covariance across all bounded continuous nonlinear functions in $\mathcal{H}_w \times \mathcal{H}_c$; and (iii) \emph{frame-level temporal smoothness and monotonicity regularization} exploiting the physical asymmetry that genuine mechanical degradation cannot teleport discontinuously within a $120\,\text{ms}$ PLC window.
 """
@@ -562,7 +562,7 @@ coupled with frame-level temporal smoothness and monotonicity $\mathcal{{L}}_{{\
 \resizebox{{\textwidth}}{{!}}{{%
 \begin{{tabular}}{{@{{}}lll@{{}}}}
 \toprule
-\textbf{{Regime ID}} & \textbf{{Adversarial & Physical Stress Composition}} & \textbf{{Target Verification Objective}} \\ \midrule
+\textbf{{Regime ID}} & \textbf{{Adversarial \& Physical Stress Composition}} & \textbf{{Target Verification Objective}} \\ \midrule
 \texttt{{R1}} & Simultaneous severe bearing wear + overlapping stealth FDI & Compound separation (F1 $> 0.99$, FQR $< 1\%$) \\
 \texttt{{R2}} & Accelerated $3\times$ benign mechanical aging (65\% worn benign) & Eliminate wear alarm fatigue (FQR $< 1\%$) \\
 \texttt{{R3}} & Slow-ramp cyber FDI mimicking gradual wear drift & Defeat temporal camouflage (F1 $> 0.99$) \\

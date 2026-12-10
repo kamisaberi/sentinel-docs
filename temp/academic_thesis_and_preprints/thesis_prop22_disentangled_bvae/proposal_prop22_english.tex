@@ -46,12 +46,28 @@ Critical cyber-physical infrastructures—including municipal water treatment st
 
 Conversely, unsupervised disentangled Variational Autoencoders such as FactorVAE and $\beta$-TCVAE lack domain-specific physical conservation priors, temporal monotonicity constraints, and noise-robust conformal calibration. Consequently, under accelerated ($3\times$) mechanical wear, slow-ramp cyber camouflage, or $10\text{--}15\,\text{dB}$ broadband electromagnetic interference (EMI), unsupervised VAEs experience severe latent cross-leakage and FQR escalation up to $63.29\%$. This research bridges this critical industrial gap by formulating and deploying a \textbf{Denoising Physics-Disentangled Temporal $\beta$-VAE} integrated directly with deterministic hardware-grade Control Barrier Functions (\texttt{ics-guard}, $12.05\,\text{ns}$) within the sovereign five-tier Blackbox Sentinel Ecosystem (CERN/Zenodo DOI \texttt{10.5281/zenodo.23598779}; SSRN DOI \texttt{10.2139/ssrn.7753821}).
 
+
+% PROP22_SUBSTANTIVE_EXPANSION_V1
+\subsection*{3.1 Concrete Cross-Sector Failure Scenarios}
+To ground the operational urgency of this thesis, consider three authentic critical-infrastructure scenarios where benign equipment aging and cyber-physical tampering share identical physical sensor channels:
+\begin{itemize}
+    \item \textbf{Municipal Water Pumping Stations (SKAB Domain):} Progressive centrifugal impeller cavitation and bearing wear gradually shift pump motor current, discharge pressure, and axial vibration over months. Conventional autoencoders flag this benign aging identically to a malicious Modbus pressure-transmitter spoof, triggering false shutdowns that disrupt potable water pressure.
+    \item \textbf{Grid-Scale Lithium-Ion Storage (NASA 18650 Domain):} Over hundreds of charge-discharge cycles, Solid Electrolyte Interphase (SEI) growth causes irreversible electrochemical capacity fade and gradual voltage-curve depression. Reconstruction detectors trained on fresh cells misclassify aged healthy battery racks as thermal-runaway cyberattacks.
+    \item \textbf{Collaborative Industrial Robotics (UCI 6-Axis Domain):} Mechanical gearbox wear and payload friction increase steady-state Cartesian force/torque baselines across joints $(F_x, F_y, F_z, T_x, T_y, T_z)$, causing uncalibrated anomaly detectors to confuse routine mechanical load drift with malicious collision-limit bypasses.
+\end{itemize}
+
 \section*{4. Literature Review and Research Gap Synthesis}
 Prior work divides into three disjoint streams, none of which simultaneously satisfies sub-50\,$\mu$s edge determinism, overlapping-sensor disentanglement, and distribution-free FQR guarantees:
 \begin{enumerate}
     \item \textbf{Multivariate Reconstruction Detectors (USAD, TranAD, OmniAnomaly):} Rely on scalar reconstruction errors that diverge monotonically as industrial bearings, pumps, or batteries age, yielding $34.59\%\text{--}100.00\%$ FQR under physical wear.
     \item \textbf{Unsupervised Disentangled VAEs ($\beta$-VAE, FactorVAE, $\beta$-TCVAE):} Penalize Total Correlation without physical conservation or temporal smoothness priors, failing Locatello et al.'s identifiability barrier whenever wear and cyber injections share physical sensors.
     \item \textbf{Conformal Prediction and Deterministic CBF Interlocks:} Split-Conformal prediction bounds finite-sample false-alarm probabilities without Gaussian assumptions, while Nagumo Control Barrier Functions (\texttt{ics-guard}) guarantee forward invariance of safe physical envelopes in nanoseconds—yet neither has been united with RBF-HSIC physics-disentangled temporal $\beta$-VAEs for industrial wear-versus-cyber separation.
+    \item F. Locatello et al., ``Challenging Common Assumptions in the Unsupervised Learning of Disentangled Representations,'' ICML, pp. 4114--4124, 2019.
+    \item Y. Su et al., ``Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network (OmniAnomaly),'' ACM SIGKDD, pp. 2828--2837, 2019.
+    \item I. D. Katser and V. O. Kozitsin, ``Skoltech Anomaly Benchmark (SKAB),'' Skoltech Dataset Repository, 2020.
+    \item B. Saha and K. Goebel, ``Battery Data Set,'' NASA Ames Prognostics Data Repository, 2007.
+    \item L. Seabra Lopes and L. M. Camarinha-Matos, ``Robot Execution Failures Data Set,'' UCI Machine Learning Repository, 2009.
+    \item International Electrotechnical Commission, ``IEC 62443-4-2: Security for Industrial Automation and Control Systems,'' 2019.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -82,6 +98,34 @@ The proposed \texttt{PhysicsDisentangledTemporalBVAE} (261,830 parameters) proce
 \mathcal{L}(\theta) = \mathcal{L}_{\text{rec}} + \beta_e \mathcal{L}_{\text{KL}} + 1.8\,\mathcal{L}_{\text{wear}} + 2.5\,\mathcal{L}_{\text{cyber}} + 3.5\,\mathcal{L}_{\text{HSIC}} + 0.65\,\mathcal{L}_{\text{mono}}.
 \end{equation}
 Verification spans nine reproducible stages: Stages~0--4 provision and validate live Docker twin \texttt{76\_dl\_disentangled\_bvae} (\texttt{10.240.176.0/24}); Stage~5 trains the 64-channel model and exports ONNX; Stage~6 benchmarks nine architectures across five hard stress regimes with 10-block Wilcoxon tests; Stage~7 validates on authentic NASA 18650, SKAB, and UCI 6-Axis hardware corpora; and Stage~8 generates a cryptographic SHA-256 ledger over all 13 artifacts.
+
+
+\subsection*{5.3 Coupled 64-Sensor Generative Formulation and RBF-HSIC Theory}
+We formulate a 64-channel nonlinear coupled plant over causal windows $\mathbf{X}_t \in \mathbb{R}^{12 \times 64}$:
+\begin{equation}
+\mathbf{X}_t = \mathbf{Z}_{\text{phys},t}\mathbf{W}_{\text{phys}} + \bigl(\mathbf{Z}_{\text{wear},t} + 0.14\,\mathbf{Z}_{\text{wear},t}^{\odot 2}\bigr)\mathbf{W}_{\text{wear}} + \mathbf{Z}_{\text{cyber},t}\mathbf{W}_{\text{cyber}} + \boldsymbol{\epsilon}_t,
+\end{equation}
+where physical wear excites sensors $0\text{--}47$ smoothly along coupled conservation ratios ($W_{\text{wear}, k+1} = 0.85\,W_{\text{wear}, k} + 0.05$), while cyber FDI excites sensors $16\text{--}63$—establishing a \textbf{32-channel shared overlap zone}—while breaking pairwise physical conservation parity. To eliminate rotational latent leakage across these 32 shared channels, we minimize the differentiable minibatch RBF-kernel Hilbert--Schmidt Independence Criterion:
+\begin{equation}
+\widehat{\mathrm{HSIC}}_b(\mathbf{z}_{\text{wear}}, \mathbf{z}_{\text{cyber}}) = \frac{1}{(b-1)^2}\,\mathrm{tr}(\mathbf{H}\mathbf{K}_w\mathbf{H}\mathbf{K}_c), \qquad \mathbf{H} = \mathbf{I}_b - \tfrac{1}{b}\mathbf{1}\mathbf{1}^\top,
+\end{equation}
+coupled with frame-level temporal smoothness and monotonicity $\mathcal{L}_{\text{mono}}(\mathbf{W}_{\text{traj}})$, denoising EMI training augmentation ($\sigma_{\text{aug}} \sim \mathcal{U}(0,0.30)$), strictly non-negative Softplus severity heads ($\hat{w}_t, \hat{c}_t \ge 0$), and EMI-Robust Split-Conformal calibration ($\alpha = 0.01$, $\tau_\alpha = 0.01183$) guaranteeing $\mathbb{P}[\hat{c}(\mathbf{X}_{\text{new}}) > \tau_\alpha \mid y_{\text{new}} = 0] \le \alpha$.
+
+\begin{table}[htbp]
+\centering
+\caption{Five Non-Saturated Industrial Stress Regimes and Acceptance Gates (Stage~6).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Regime ID} & \textbf{Adversarial \& Physical Stress Composition} & \textbf{Target Verification Objective} \\ \midrule
+\texttt{R1} & Simultaneous severe bearing wear + overlapping stealth FDI & Compound separation (F1 $> 0.99$, FQR $< 1\%$) \\
+\texttt{R2} & Accelerated $3\times$ benign mechanical aging (65\% worn benign) & Eliminate wear alarm fatigue (FQR $< 1\%$) \\
+\texttt{R3} & Slow-ramp cyber FDI mimicking gradual wear drift & Defeat temporal camouflage (F1 $> 0.99$) \\
+\texttt{R4} & Broadband $15\,\text{dB}$ industrial switchgear EMI + impulse bursts & Conformal stability under EMI (F1 $> 0.98$) \\
+\texttt{R5} & Extreme $10\,\text{dB}$ EMI + multi-channel correlated spoofing & Graceful high-noise resilience ($p < 0.01$ vs.\ SOTA) \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section*{6. Verified Preliminary Empirical Findings}
 Table~2 summarizes verified verbatim metrics already executed on disk across Stages 0--8, confirming all three hypotheses ahead of full thesis defense.
@@ -116,6 +160,25 @@ WP2: Live Twin Scenario 76 \& Blackbox Sentinel Integration & & $\blacksquare$ &
 WP3: \texttt{PhysicsDisentangledTemporalBVAE} + HSIC + Conformal ONNX & & & $\blacksquare$ & $\blacksquare$ & & \\
 WP4: Five-Regime SOTA Benchmarking \& Real Hardware (NASA/SKAB/UCI) & & & & $\blacksquare$ & $\blacksquare$ & \\
 WP5: SHA-256 Provenance Audit, Q1 Manuscripts \& Thesis Defense & & & & & $\blacksquare$ & $\blacksquare$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\section*{7A. Risk Mitigation Matrix and Sovereign Hardware Requirements}
+All experimentation executes strictly on-premise with \textbf{\$0.00 cloud egress} on single-threaded CPU (\texttt{intra\_op\_num\_threads=1}) using Python (\texttt{PyTorch}, \texttt{ONNX Runtime}), Docker isolated subnets (\texttt{10.240.176.0/24}), and the C++20 \texttt{ics-guard} binary ($12.05\,\text{ns}$). Table~4 enumerates technical risks and verified engineering mitigations.
+
+\begin{table}[htbp]
+\centering
+\caption{Technical Risk Assessment, Engineering Mitigations, and Cryptographic Verification Controls.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.8cm}p{6.0cm}p{4.8cm}@{}}
+\toprule
+\textbf{Identified Risk} & \textbf{Engineered Technical Mitigation} & \textbf{Verification Gate} \\ \midrule
+Negative threshold drift under BCE + regression & Enforce physical non-negativity via \texttt{Softplus} heads + EMI-augmented conformal calibration & Verified $\tau_{0.01} = 0.01183 > 0$; 0.35\% hold-out FQR \\
+PyTorch vs.\ ONNX numerical drift on edge CPU & Deterministic encoder export (\texttt{opset 17}, self-contained 589.88\,KB binary) & Max abs diff $7.15e-07 < 10^{-6}$ \\
+Residual neural evasion threatening physical plant & Unconditional C++20 \texttt{ics-guard} Nagumo CBF backstop on all PLC writes & Zero physical breaches; 12.05\,ns gate \\
+Reproducibility / audit challenges for Q1 review & Automated Stage~8 SHA-256 provenance ledger over all ONNX and JSON artifacts & 13 artifacts hashed verbatim on disk \\
 \bottomrule
 \end{tabular}}
 \end{table}

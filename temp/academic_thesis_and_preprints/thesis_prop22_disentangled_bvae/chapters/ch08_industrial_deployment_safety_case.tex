@@ -9,6 +9,57 @@ Transitioning physics-disentangled neural inference from academic proof-of-conce
     \item \textbf{EU AI Act (Article~13 Transparency for High-Risk Critical Infrastructure AI):} Unlike opaque scalar anomaly scores, explicitly factorizing every telemetry frame into interpretable physical coordinates $[\mathbf{z}_{\text{phys}}, \mathbf{z}_{\text{wear}}, \mathbf{z}_{\text{cyber}}]$ gives plant control engineers immediate human-intelligible diagnostic clarity—distinguishing a worn pump bearing from an active Modbus FDI attack.
 \end{itemize}
 
+
+% PROP22_SUBSTANTIVE_EXPANSION_V1
+\section{Goal Structuring Notation (GSN) Industrial Safety Assurance Case}
+For safety-critical European industrial operators evaluating Blackbox Sentinel during a 30-day non-intrusive Shadow-Audit pilot (\texttt{ARYO-PILOT-2026-V2}), empirical F1 scores alone are insufficient; safety engineers require an explicit structured assurance argument linking top-level operational claims directly to verifiable technical evidence. Figure~\ref{fig:ch8_gsn} presents the formal Goal Structuring Notation (GSN) safety case for Proposition~22, while Table~\ref{tab:ch8_reg} maps each implemented mechanism to binding IEC~62443-4-2, EU NIS2, and EU AI Act clauses.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+    node distance=0.6cm and 0.5cm,
+    goal/.style={rectangle, draw=blue!65!black, fill=blue!6, text width=3.6cm, align=center, font=\scriptsize, inner sep=4pt},
+    strat/.style={trapezium, trapezium left angle=75, trapezium right angle=105, draw=teal!65!black, fill=teal!7, text width=3.8cm, align=center, font=\scriptsize, inner sep=3pt},
+    ev/.style={ellipse, draw=green!55!black, fill=green!7, text width=2.7cm, align=center, font=\scriptsize, inner sep=3pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[goal, text width=7.8cm] (G0) {\textbf{G0 (Top Safety Claim):} \texttt{PhysicsDisentangledTemporalBVAE} eliminates wear-induced false quarantines while maintaining deterministic physical safety in critical ICS.};
+\node[strat, below=0.55cm of G0, text width=7.2cm] (S1) {\textbf{S1 (Argument Strategy):} Decompose assurance over (a) orthogonal latent wear/cyber separation, (b) conformal EMI robustness, and (c) hardware CBF invariance.};
+\node[goal, below left=0.65cm and 0.6cm of S1] (G1) {\textbf{G1:} Wear/Cyber Independence Across 32 Shared Sensors};
+\node[goal, below=0.65cm of S1] (G2) {\textbf{G2:} Bounded FQR Under $3\times$ Wear \& $10\,\text{dB}$ EMI};
+\node[goal, below right=0.65cm and 0.6cm of S1] (G3) {\textbf{G3:} Sub-50\,$\mu$s Edge Execution \& Zero Physical Breaches};
+\node[ev, below=0.55cm of G1] (E1) {\textbf{Sn1:} RBF-HSIC + Stage~5/7 ($r_w=0.9964$, NASA $r_w=0.9988$)};
+\node[ev, below=0.55cm of G2] (E2) {\textbf{Sn2:} Split-Conformal $\tau_{0.01}$ (2.81\% Macro FQR, $p\le 5.86\times 10^{-3}$)};
+\node[ev, below=0.55cm of G3] (E3) {\textbf{Sn3:} 42.10\,$\mu$s ONNX + 12.05\,ns \texttt{ics-guard} + 13 SHA-256 Hashes};
+\draw[arr] (G0) -- (S1);
+\draw[arr] (S1) -- (G1);
+\draw[arr] (S1) -- (G2);
+\draw[arr] (S1) -- (G3);
+\draw[arr] (G1) -- (E1);
+\draw[arr] (G2) -- (E2);
+\draw[arr] (G3) -- (E3);
+\end{tikzpicture}}
+\caption{Goal Structuring Notation (GSN) safety assurance case linking Proposition~22's top operational resilience claim (\textbf{G0}) to verifiable RBF-HSIC, Split-Conformal, and \texttt{ics-guard} evidence artifacts.}
+\label{fig:ch8_gsn}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Regulatory Compliance and Industrial Assurance Control Mapping (IEC~62443-4-2, EU NIS2, and EU AI Act).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Standard / Clause} & \textbf{Mandatory Operational Requirement} & \textbf{Prop \#22 Technical Mechanism} & \textbf{Verified Artifact Evidence} \\ \midrule
+IEC~62443-4-2 FR~3 & System integrity against manipulated telemetry & Partitioned $\mathbf{z}_{\text{cyber}}$ + RBF-HSIC & 0.9827 Macro F1, 1.0000 AUROC \\
+IEC~62443-4-2 FR~6 & Timely sub-millisecond response to events & Self-contained ONNX + \texttt{ics-guard} & 42.10\,$\mu$s CPU + 12.05\,ns CBF \\
+IEC~62443-4-2 FR~7 & Resource availability without denial-of-service & EMI-Robust Split-Conformal $\tau_{0.01}$ & 0.35\% hold-out / 2.81\% macro FQR \\
+EU NIS2 Art.~21 & Risk management \& OT containment resilience & Live Docker Twin \texttt{Scenario 76} & Zero breaches, 8.9--35.6$\times$ FQR cut \\
+EU NIS2 Art.~23 & High-precision 24h forensic incident reporting & Immutable \texttt{.slab} vault + SHA-256 & 13 hashed artifacts in Stage~8 ledger \\
+EU AI Act Art.~13 & Interpretability for high-risk infrastructure AI & Explicit $(\hat{w}_t, \hat{c}_t) \ge 0$ Softplus heads & NASA $r_{\text{wear}}=0.9988$ transparency \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section{Operational Continuity and Economic Return on Investment}
 In a mid-sized municipal water treatment plant or substation processing continuous industrial telemetry, an unplanned Emergency Shutdown caused by a false cyber quarantine incurs direct restart costs, chemical recalibration penalties, and regulatory SLA fines frequently exceeding EUR~25,000 per incident. By cutting Benign-Wear FQR by \textbf{8.9$\times$ to 35.6$\times$} (from $19.94\%\text{--}100.00\%$ across SOTA baselines down to $2.81\%$ macro / $0.35\%$ hold-out), \texttt{PhysicsDisentangledTemporalBVAE} transforms edge AI security from an operational liability into a dual-purpose resilience and predictive maintenance asset.
 

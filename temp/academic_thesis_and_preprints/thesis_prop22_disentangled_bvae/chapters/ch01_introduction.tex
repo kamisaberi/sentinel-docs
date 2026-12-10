@@ -32,5 +32,35 @@ This thesis addresses these challenges through six verifiable engineering and ma
     \item \textbf{Authentic Real-World Hardware Validation and SHA-256 Provenance:} Empirical verification on three genuine physical corpora—NASA 18650 Li-Ion electrochemical aging (3,537 windows, $r_{\text{wear}}=0.9988$, 0.9639 F1), SKAB water loops (2,054 windows, 0.8301 F1), and UCI 6-axis robotics (369 windows, 0.9503 F1)—backed by a 13-artifact SHA-256 cryptographic ledger.
 \end{enumerate}
 
+
+% PROP22_SUBSTANTIVE_EXPANSION_V1
+\section{Formal Research Questions and Evaluation Criteria}
+To ensure every architectural design decision and empirical benchmark in this monograph can be independently audited, our investigation is structured around four explicit Research Questions (RQs):
+\begin{itemize}
+    \item \textbf{RQ1 (Overlapping-Sensor Disentanglement):} Can a physics-regularized temporal $\beta$-VAE separate quadratic mechanical degradation from stealthy False Data Injection (FDI) attacks when both phenomena excite 32 shared physical sensors simultaneously, achieving $r_{\text{wear}} > 0.99$, $r_{\text{cyber}} > 0.99$, and cross-leakage $< 0.10$?
+    \item \textbf{RQ2 (Benign-Wear False Quarantine Elimination):} Can RBF-HSIC nonlinear orthogonalization paired with EMI-Robust Split-Conformal calibration reduce Benign-Wear False Quarantine Rates (FQR) by an order of magnitude across accelerated $3\times$ wear, slow-ramp cyber camouflage, and $10\text{--}15\,\text{dB}$ industrial EMI?
+    \item \textbf{RQ3 (Deterministic Sovereign Edge Latency):} Can the full 64-channel temporal inference pipeline compile to a self-contained ONNX binary executing in $< 50\,\mu\text{s}$ on single-threaded CPU with $< 10^{-6}$ PyTorch--ONNX numerical deviation alongside a $12.05\,\text{ns}$ C++20 \texttt{ics-guard} Control Barrier Function interlock?
+    \item \textbf{RQ4 (Authentic Physical Hardware Generalization):} Does the proposed disentanglement formulation transfer cleanly from coupled digital-twin simulations onto genuine physical sensor corpora—specifically NASA Ames 18650 lithium-ion electrochemical aging, SKAB industrial water-circulation loops, and UCI 6-Axis industrial robotic force/torque traces?
+\end{itemize}
+
+\section{Industrial Wear-Versus-Cyber Failure Taxonomy}
+Table~\ref{tab:ch1_taxonomy} synthesizes the concrete physical aging dynamics and adversarial cyber spoofing signatures encountered across four critical infrastructure verticals protected by Blackbox Sentinel. Across every sector, naive threshold or reconstruction detectors conflate gradual physical parameter drift with malicious manipulation, motivating our partitioned latent architecture.
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Sector Industrial Taxonomy Comparing Benign Physical Equipment Degradation Against Stealthy Cyber-Physical Sabotage on Shared Sensor Channels.}
+\label{tab:ch1_taxonomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{3.6cm}p{3.6cm}p{3.8cm}@{}}
+\toprule
+\textbf{Industrial Sector} & \textbf{Benign Physical Wear} & \textbf{Stealthy Cyber FDI} & \textbf{Shared Sensor Overlap} \\ \midrule
+Municipal Water Utilities (SKAB) & Centrifugal impeller cavitation, pump bearing friction, valve stiction & Spoofed tank-level / discharge-pressure Modbus registers & Flow rate, discharge pressure, motor current, vibration \\
+Battery Energy Storage (NASA 18650) & SEI layer growth, cyclic electrochemical capacity fade & Spoofed cell temperature / SoC telemetry masking thermal runaway & Cell terminal voltage, discharge current, core temperature \\
+High-Voltage Substations & Transformer winding insulation aging, tap-changer contact wear & Synchronized phasor angle spoofing or false differential trip & Bus voltage magnitude, phase current, oil temperature \\
+Collaborative Robotics (UCI 6-Axis) & Harmonic-drive gearbox backlash, joint viscous friction growth & Torque-sensor offset injection bypassing ISO/TS~15066 limits & 3-axis Cartesian force $(F_x, F_y, F_z)$ and torque $(T_x, T_y, T_z)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section{Structure of the Monograph}
 The remainder of this thesis is organized as follows. Chapter~\ref{ch:background} reviews the state of the art in disentangled generative modeling, multivariate CPS anomaly detection, kernel independence criteria, and conformal prediction. Chapter~3 details the five-tier, 15-component Blackbox Sentinel Ecosystem, and Chapter~4 documents the five deterministic domain safety cartridges and 28 live Docker digital twins. Chapter~\ref{ch:methodology} develops the mathematical foundations, theorems, and algorithms of \texttt{PhysicsDisentangledTemporalBVAE}. Chapter~\ref{ch:implementation} specifies the Scenario~76 twin architecture, tensor contracts, and ONNX edge runtime. Chapter~\ref{ch:empirical_eval} presents the complete Stage 0--8 empirical benchmarks across synthetic stress regimes and authentic hardware corpora. Chapter~\ref{ch:deployment} establishes the industrial safety assurance case (GSN, IEC~62443-4-2, NIS2, EU AI Act) and concludes the monograph, followed by Appendices~A--D providing complete cryptographic provenance and verbatim source code.

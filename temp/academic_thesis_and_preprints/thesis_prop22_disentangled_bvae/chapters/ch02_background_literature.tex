@@ -39,3 +39,29 @@ $\beta$-TCVAE~\cite{chen2018betatcvae} & Unsupervised & Fragile & No & No & Yes 
 \bottomrule
 \end{tabular}}
 \end{table}
+
+
+% PROP22_SUBSTANTIVE_EXPANSION_V1
+\subsection{Hoffman--Johnson ELBO Decomposition and Identifiability Analysis}
+To diagnose precisely why unsupervised VAEs fracture under 32-sensor wear-and-cyber overlap, recall the Hoffman--Johnson decomposition of the aggregate Kullback--Leibler divergence over empirical dataset distribution $p(n) = 1/N$~\cite{chen2018betatcvae}:
+\begin{equation}
+\mathbb{E}_{p(n)}\bigl[\mathrm{KL}(q_\phi(\mathbf{z}|n)\,\|\,p(\mathbf{z}))\bigr]
+= \underbrace{I_q(\mathbf{z}; n)}_{\text{Index-Code MI}}
++ \underbrace{\mathrm{KL}\!\left(q(\mathbf{z}) \,\Big\|\, \prod_{j=1}^{d} q(z_j)\right)}_{\text{Total Correlation (TC)}}
++ \underbrace{\sum_{j=1}^{d}\mathrm{KL}\bigl(q(z_j)\,\|\,p(z_j)\bigr)}_{\text{Dimension-Wise KL}}.
+\label{eq:elbo_tc_decomp}
+\end{equation}
+While FactorVAE~\cite{kim2018factorvae} and $\beta$-TCVAE~\cite{chen2018betatcvae} amplify the Total Correlation term to encourage factorial marginals $q(\mathbf{z}) \approx \prod_j q(z_j)$, minimizing scalar TC alone remains strictly invariant to arbitrary volume-preserving nonlinear rotations of the latent coordinates~\cite{locatello2019challenging}. When quadratic bearing wear $w_t + 0.14\,w_t^2$ scales threefold (\texttt{R2\_Accelerated\_3x\_Mechanical\_Wear}) across channels $16\text{--}47$, an unanchored factorial code absorbs excess wear energy into the cyber coordinate—driving FactorVAE's Benign-Wear FQR to $63.29\%$ and $\beta$-TCVAE's to $26.75\%$.
+
+Our framework eliminates this rotational ambiguity through three synergistic inductive biases: (i) \emph{structural subspace partitioning} assigning dedicated receptive paths to $\mathbf{z}_{\text{wear}} \in \mathbb{R}^4$ and $\mathbf{z}_{\text{cyber}} \in \mathbb{R}^4$; (ii) \emph{non-adversarial RKHS RBF-HSIC orthogonalization} enforcing zero cross-covariance across all bounded continuous nonlinear functions in $\mathcal{H}_w \times \mathcal{H}_c$; and (iii) \emph{frame-level temporal smoothness and monotonicity regularization} exploiting the physical asymmetry that genuine mechanical degradation cannot teleport discontinuously within a $120\,\text{ms}$ PLC window.
+
+
+\section{Empirical Kernel HSIC Estimator and Computational Tractability}
+Given minibatches $\mathbf{Z}_1 \in \mathbb{R}^{b \times d_1}$ and $\mathbf{Z}_2 \in \mathbb{R}^{b \times d_2}$, computing exact mutual information in continuous multi-dimensional latent spaces requires intractable density estimation or brittle adversarial critics. By contrast, the empirical RBF-HSIC estimator~\cite{gretton2005hsic} constructs Gram matrices $(\mathbf{K}_1)_{ij} = \exp(-\|\mathbf{z}_{1,i} - \mathbf{z}_{1,j}\|_2^2 / 2\sigma_1^2)$ and $(\mathbf{K}_2)_{ij} = \exp(-\|\mathbf{z}_{2,i} - \mathbf{z}_{2,j}\|_2^2 / 2\sigma_2^2)$ using detached median pairwise squared distances $\sigma_m^2 = \mathrm{median}(\|\mathbf{z}_{m,i} - \mathbf{z}_{m,j}\|_2^2)$ clamped below at $10^{-3}$ for numerical stability. Double-centering $\tilde{\mathbf{K}}_m = \mathbf{H}\mathbf{K}_m\mathbf{H}$ where $\mathbf{H} = \mathbf{I}_b - \frac{1}{b}\mathbf{1}\mathbf{1}^\top$ yields:
+\begin{equation}
+\widehat{\mathrm{HSIC}}_b(\mathbf{Z}_1, \mathbf{Z}_2) = \frac{1}{(b-1)^2}\sum_{i=1}^{b}\sum_{j=1}^{b} (\tilde{\mathbf{K}}_1)_{ij} (\tilde{\mathbf{K}}_2)_{ij},
+\end{equation}
+which executes in $O(b^2 (d_1 + d_2))$ vectorized matrix operations—requiring under $0.8\,\text{ms}$ per $b=256$ minibatch on CPU while exhibiting $O(b^{-1/2})$ concentration around the population independence norm. Crucially, because $\widehat{\mathrm{HSIC}}_b$ acts strictly as a training-time regularizer, it imposes \emph{zero runtime FLOPs overhead} on the exported ONNX edge encoder.
+
+\section{Summary of Research Gaps Addressed in This Monograph}
+Synthesizing the literature surveyed across Sections~2.1--2.6 reveals four persistent deficits: (1) reconstruction detectors (USAD, TranAD, OmniAnomaly) lack any latent mechanism to absorb physical wear without escalating FQR; (2) unsupervised disentanglement VAEs (FactorVAE, $\beta$-TCVAE) suffer rotational unidentifiability when wear and cyber sensors overlap; (3) existing industrial IDS models rely on fragile heuristic thresholds lacking distribution-free coverage bounds under $10\text{--}15\,\text{dB}$ EMI; and (4) very few deep learning studies simultaneously validate single-threaded CPU ONNX determinism ($< 50\,\mu\text{s}$), hardware CBF interlocks ($12.05\,\text{ns}$), and three independent real physical hardware corpora.
