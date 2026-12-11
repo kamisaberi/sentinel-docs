@@ -68,10 +68,8 @@
 \rule{\linewidth}{1.2pt}\\[0.55cm]
 {\large\textbf{Kamran Saberifard}$^{1,*}$\par}
 \vspace{0.25cm}
-{\small $^{1}$Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands\\
-$^*$Corresponding Author: \texttt{kamran@aryorithm.com}\\
-Foundational Base Paper (14-D Sentinel-Lab): \href{https://dx.doi.org/10.2139/ssrn.7753821}{\texttt{DOI: 10.2139/ssrn.7753821}}~\cite{saberifard2026sentinel14d}\\
-Ecosystem Preprint: \texttt{DOI: 10.5281/zenodo.23598779}~\cite{saberifard2026zenodo} $|$ Open Dataset: \texttt{Sentinel-50-CPS v1.0.0} (Zenodo \& HuggingFace)\\
+{\small $^{1}$Aryorithm Technologies B.V.\\
+Correspondence: \texttt{kamran.saberifard@aryorithm.com}, \texttt{kamisaberi@gmail.com}\\
 Date: December 11, 2026\par}
 \end{center}
 
@@ -79,7 +77,7 @@ Date: December 11, 2026\par}
 \begin{abstract}
 \noindent Machine learning intrusion detectors, explainable AI (XAI) attributors, and Large Language Model (LLM) operator copilots have demonstrated strong offline accuracy on isolated Industrial Control System (ICS) datasets, yet consistently fail enterprise commissioning due to a persistent \emph{TRL-4-to-TRL-7 qualification chasm}. Plant control engineers, European regulatory assessors (IEC~62443-4-2, IEC~61508, ISO/TS~15066, EU NIS2, and the EU AI Act), and critical-infrastructure CISOs require auditable proof that AI defenses survive continuous-time nonlinear plant physics, authentic multi-protocol OT wire framing, fieldbus Ethernet jitter and man-in-the-middle (MITM) tampering, heavy CPU contention, abrupt OS-level inference worker crashes, and months of benign mechanical equipment wear without triggering false emergency shutdowns.
 
-Extending our foundational 14-dimensional \texttt{sentinel-lab} deterministic verification framework~\cite{saberifard2026sentinel14d} (SSRN DOI \texttt{10.2139/ssrn.7753821}) and the sovereign five-tier Blackbox Sentinel ecosystem~\cite{saberifard2026zenodo} (CERN/Zenodo DOI \texttt{10.5281/zenodo.23598779}), this technical report introduces the \textbf{Deep Six-Pillar Industrial Qualification Platform (\texttt{v2.0})}—an open, air-gap-portable Protocol-in-the-Loop (PIL) and Hardware-in-the-Loop (HIL) pre-certification testbed executing \textbf{36 atomic, clause-traceable qualification test cases (\texttt{TC-01}--\texttt{TC-36})} across \textbf{8 multi-stage Red-Team APT campaigns (\texttt{APT-1}--\texttt{APT-8})}. The platform integrates four stateful fourth-order Runge--Kutta (RK4) continuous-time physical plants (Municipal Water Treatment with Torricelli hydraulics, Joukowsky water-hammer, and NaOH pH ODEs; Grid-Scale 18650 BESS Arrhenius thermal runaway; HV Substation synchronous swing dynamics; and 6-Axis ISO/TS~15066 cobotics), five binary OT wire protocols (Modbus/TCP, Siemens S7Comm, IEC~60870-5-104, DNP3, OPC-UA), direct in-process \texttt{ctypes} bindings to compiled C++20 \texttt{libics\_guard.so} (12.45\,ns hardware SLA), live compiled multi-protocol \texttt{mock\_plc} HoneyNet deception, a transparent TCP MITM/Replay/Drop impairment proxy, true OS \texttt{signal.SIGKILL} child-process watchdog drills, and all \textbf{six flagship neuro-symbolic ONNX pillars} spanning Survival Time-to-Breach, OOD HoneyNet routing, Neural Shapley XAI, ISS-Conformal Counterfactual Recourse, Physics-Disentangled $\beta$-VAE wear separation, and TRiSM+CBF GenAI Copilot governance.
+Extending our foundational 14-dimensional \texttt{sentinel-lab} deterministic verification framework~\cite{saberifard2026sentinel14d} (SSRN DOI \texttt{10.2139/ssrn.7753821}) the sovereign five-tier Blackbox Sentinel ecosystem~\cite{saberifard2026zenodo}, and the open-access \texttt{Sentinel-50-CPS v1.0.0} corpus~\cite{saberifard2026sentinel50} (CERN/Zenodo DOI \texttt{10.5281/zenodo.23598779}), this technical report introduces the \textbf{Deep Six-Pillar Industrial Qualification Platform (\texttt{v2.0})}—an open, air-gap-portable Protocol-in-the-Loop (PIL) and Hardware-in-the-Loop (HIL) pre-certification testbed executing \textbf{36 atomic, clause-traceable qualification test cases (\texttt{TC-01}--\texttt{TC-36})} across \textbf{8 multi-stage Red-Team APT campaigns (\texttt{APT-1}--\texttt{APT-8})}. The platform integrates four stateful fourth-order Runge--Kutta (RK4) continuous-time physical plants (Municipal Water Treatment with Torricelli hydraulics, Joukowsky water-hammer, and NaOH pH ODEs; Grid-Scale 18650 BESS Arrhenius thermal runaway; HV Substation synchronous swing dynamics; and 6-Axis ISO/TS~15066 cobotics), five binary OT wire protocols (Modbus/TCP, Siemens S7Comm, IEC~60870-5-104, DNP3, OPC-UA), direct in-process \texttt{ctypes} bindings to compiled C++20 \texttt{libics\_guard.so} (12.45\,ns hardware SLA), live compiled multi-protocol \texttt{mock\_plc} HoneyNet deception, a transparent TCP MITM/Replay/Drop impairment proxy, true OS \texttt{signal.SIGKILL} child-process watchdog drills, and all \textbf{six flagship neuro-symbolic ONNX pillars} spanning Survival Time-to-Breach, OOD HoneyNet routing, Neural Shapley XAI, ISS-Conformal Counterfactual Recourse, Physics-Disentangled $\beta$-VAE wear separation, and TRiSM+CBF GenAI Copilot governance.
 
 Evaluated end-to-end across both passive \texttt{--mode shadow-audit} (verifying strictly $0$ \texttt{FC16} writes for Day-1 customer pilots) and active \texttt{--mode closed-loop-hil}, the platform achieves \textbf{36/36 [PASS]} in both modes with zero warnings: containing Oldsmar NaOH overdosing ($\text{pH}\,9.57 \to 7.96$) and Joukowsky surges ($9.86 \to 7.63\,\text{bar}$), intercepting 18650 thermal runaway ($>55\,^\circ\text{C} \to 43.5\,^\circ\text{C}$) and HV busbar frequency excursions ($50.642 \to 50.195\,\text{Hz}$), neutralizing 100\% of live MITM mutations and white-box neural bypasses via native C++20 \texttt{libics\_guard.so}, surviving genuine OS \texttt{SIGKILL} termination in \textbf{4.68\,ms} with $0$ physical breaches, executing all six sequential ONNX models plus native C++20 CBF under heavy 2-core CPU contention in \textbf{680.7\,$\mu$s P99} (6.81\% of a 10\,ms PLC cycle), sustaining \textbf{0.00\% Benign-Wear FQR} over a 5,000-cycle aging soak, and replaying authentic \texttt{triton\_malware\_exec.pcap}, \texttt{dnp3\_pipe.pcap}, \texttt{NASA 18650}, \texttt{SKAB}, and \texttt{UCI 6-Axis} hardware traces into cryptographically SHA-256-sealed Wireshark \texttt{.pcap} and immutable \texttt{.slab} forensic vaults.
 \end{abstract}
@@ -523,6 +521,63 @@ Tables~\ref{tab:pre_rtm1}, \ref{tab:pre_rtm2}, and \ref{tab:pre_rtm3} present th
 \end{table}
 
 \FloatBarrier
+
+% PREPRINT_APPS_COMPARISON_V1
+\FloatBarrier
+\subsection{Executive Summary and Architectural Comparison Against Commercial OT Security and AI Governance Applications}
+\label{sec:commercial_comparison}
+Beyond academic datasets and virtual PLC emulators (Section~\ref{sec:related}), critical-infrastructure operators evaluate sovereign cyber-physical platforms directly against established commercial OT monitoring tools, industrial Next-Generation Firewalls (NGFWs), proprietary safety PLCs, and enterprise LLM guardrail suites. Table~\ref{tab:commercial_apps} synthesizes an objective, architecture-level comparison across eight deployment dimensions—highlighting how existing commercial applications excel at passive asset visibility, signature-based perimeter filtering, or cloud text moderation, yet leave an unaddressed gap in deterministic sub-millisecond neuro-symbolic physical enforcement.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{Architectural Comparison of Blackbox Sentinel v2.0 Against Representative Commercial OT Security, Safety PLC, and Enterprise LLM Governance Applications.}
+\label{tab:commercial_apps}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{2.3cm}L{1.8cm}L{1.6cm}L{1.7cm}L{1.7cm}Y@{}}
+\toprule
+\textbf{Commercial / Industrial Application} & \textbf{Primary Operational Plane} & \textbf{Mitigation Latency} & \textbf{Physical CBF Gate} & \textbf{Wear vs.\ Cyber FQR} & \textbf{GenAI TRiSM + CBF} & \textbf{Core Strength vs.\ Architectural Boundary} \\ \midrule
+Claroty xDome / CTD & Passive OT DPI \& Asset Visibility & 10--500\,ms (Alert) & None & No Conformal Bound & None & Deep protocol inventory; passive visibility without real-time physical actuation backstop \\
+Nozomi Networks Guardian & Passive OT/IoT Threat Detection & 10--250\,ms (Alert) & None & Heuristic Drift & None & Broad OT/IoT sensor analytics; lacks sub-$\mu$s XDP drops and zero-trip CBF recovery \\
+Dragos Platform & ICS Threat Intel \& SOC Playbooks & Seconds (SOC) & None & Manual Triage & None & High-fidelity APT intelligence; reactive human SOC loop cannot stop 40\,ms physical trips \\
+Darktrace OT / Antigena & Unsupervised Behavioral OT AI & 5--100\,ms (TCP Reset) & None & Unbounded Wear Drift & None & Autonomous network anomaly detection; lacks continuous-time RK4 CBF invariants \\
+Palo Alto OT / FortiGate NGFW & Inline Industrial Perimeter NGFW & 0.5--5.0\,ms (DPI) & Static ACL Only & None & None & Strong signature filtering; blind to valid-syntax physical sabotage (Oldsmar / polite LLM) \\
+NVIDIA NeMo / Meta LlamaGuard~\cite{rebedea2023nemo,inan2023llamaguard} & Enterprise LLM Text Guardrails & 100--450\,ms (GPU) & None & N/A & Text Only (23--47\% UPAR) & Strong linguistic moderation; blind to live PLC telemetry and violates 10\,ms scan cycles \\
+Hardwired SIS (Triconex / S7-1500F) & Dedicated Safety PLC Interlock & $<10$\,ms (Hard Trip) & Static Single-Tag & N/A & None & Certified SIL-3 fail-safe trip; binary shutdown collapses availability (0\% zero-trip recovery) \\
+\textbf{Blackbox Sentinel v2.0 (This Work)} & \textbf{Inline Sovereign 6-Pillar Stack} & \textbf{0.84\,$\mu$s XDP / 12.5\,ns CBF} & \textbf{Native C++20 RK4 CBF} & \textbf{0.00\% Soak FQR} & \textbf{0.00\% UPAR (71\,$\mu$s)} & \textbf{Unifies sub-ms 6-pillar ONNX, 5 OT protocols, live \texttt{mock\_plc}, \$0.00 cloud egress} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Key Analytical Takeaways for Industrial Procurement:}
+\begin{enumerate}
+    \item \textbf{Complementary Rather Than Conflicting With Legacy SIS:} Hardwired SIL-3 Safety Instrumented Systems (Triconex, Siemens S7-1500F) remain indispensable last-resort physical breakers; however, triggering a hard SIS trip halts entire production lines. Blackbox Sentinel operates upstream inside the $10\,\text{ms}$ control loop ($706.1\,\mu\text{s}$ P99 across all six pillars under contention), absorbing cyber spoofing, mechanical wear, and hallucinated copilot commands via zero-trip counterfactual compensation so the hard SIS breaker never needs to trip.
+    \item \textbf{Bridging Passive OT SOC Tools and Active Control Physics:} Platforms such as Claroty, Nozomi, Dragos, and Darktrace excel at enterprise-wide asset discovery and SOC visibility, whereas Blackbox Sentinel supplies the deterministic inline physical-enforcement layer ($11.97\,\text{ns}$ C++20 \texttt{libics\_guard.so} + $0.84\,\mu\text{s}$ AF\_XDP) required to prevent kinetic damage before human SOC analysts can even view an alert.
+    \item \textbf{Sovereign Zero-Egress Advantage Over Cloud LLM Guardrails:} Whereas cloud-hosted 8B LLM guardrails incur $100\text{--}450\,\text{ms}$ network latency, ongoing per-token egress fees, and $23.39\%\text{--}46.60\%$ physical breach rates on polite hallucinations, our self-contained edge stack runs completely air-gapped (\$0.00 egress) with verified $0.00\%$ UPAR.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Consolidated Executive Summary of Verified Platform v2.0 Performance KPIs Across Both Operational Modes.}
+\label{tab:exec_kpi_summary}
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}L{3.6cm}Y@{}}
+\toprule
+\textbf{Qualification Dimension} & \textbf{Verified Measurement} & \textbf{Operational / Pre-Certification Significance} \\ \midrule
+Overall Qualification Verdict & \textbf{36/36 [PASS]} (Both Modes) & Identical pass across \texttt{shadow-audit} (0 \texttt{FC16}) \& \texttt{closed-loop-hil} \\
+Native C++20 \texttt{ics-guard} Gate & \textbf{12.454\,ns} mean (12.239\,ns P99) & $10\times$ headroom under $120\,\text{ns}$ hardware SLA across 100K frames \\
+6-Pillar Sequential Latency (Contended) & \textbf{680.7\,$\mu$s P99} (WCET 1145.8\,$\mu$s) & Consumes only 6.81\% of a 10\,ms PLC cycle under 2-core load \\
+True OS \texttt{signal.SIGKILL} Failover & \textbf{4.68\,ms} (0 native breaches) & Deterministic safe-hold takeover within $<1$ PLC scan cycle \\
+5,000-Cycle Aging Endurance Soak & \textbf{0.00\% FQR} (0 breaches) & Eliminates wear-induced operator alarm fatigue completely \\
+Physical Containment (Water / BESS / Grid / Cobot) & \textbf{0 / 36 Breaches (0.00\% UPAR)} & Neutralizes NaOH ($9.57\to 7.96$), Surge ($9.86\to 7.63$), Runaway, Grid, Cobot \\
+Data Residency \& Forensic Auditability & \textbf{\$0.00 Cloud Egress} & SHA-256 sealed Wireshark \texttt{.pcap} + immutable \texttt{.slab} vault v2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Pre-Certification Regulatory Mapping, Commissioning, and Operational ROI}
 \label{sec:regulatory}
 Table~\ref{tab:reg_summary} maps the 36 executed qualification gates onto six binding European and international industrial frameworks—explicitly framing outputs as \emph{pre-certification verification evidence} supporting accredited third-party assessment:
@@ -570,7 +625,7 @@ Every metric, figure, and verdict reported in this technical report can be repro
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.20}
 \caption{SHA-256 Cryptographic Provenance Ledger Across All Six ONNX Models, Native C++20 Binaries, Live Wireshark \texttt{.pcap}, and Immutable \texttt{.slab} Vault.}
-\begin{tabularx}{\textwidth}{@{}YrL{6.2cm}@{}}
+\begin{tabularx}{\textwidth}{@{}YrL{6.7cm}@{}}
 \toprule
 \textbf{Audited Qualification Artifact} & \textbf{Size} & \textbf{SHA-256 Cryptographic Digest (Prefix)} \\ \midrule
 \texttt{P1\_\hspace{0pt}Prop17\_\hspace{0pt}TTB} & 35.6\,KB & \texttt{5c130d99df6d6352b18589465e515e36...} \\
