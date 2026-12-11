@@ -571,6 +571,38 @@ In continuous-process European water utilities, electrical substations, and BESS
 \subsection{Phased Shadow-Audit Commissioning and Practical Limitations}
 To de-risk brownfield SCADA deployments, Blackbox Sentinel executes a 30-day read-only \emph{Shadow-Audit} phase over a passive network TAP verifying empirical FBR $\le 1.5\%$ before transitioning to active three-tier enforcement. Two technical boundaries guide future work: (i) extending the 5-step linear Jacobian fallback to handle nonlinear valve stiction to elevate safe-fallback feasibility from 98.13\% to 100.00\%; and (ii) integrating Pillars~1--6 inside a unified live Modbus/TCP Hardware-in-the-Loop industrial qualification bench.
 
+
+% PROP26_LOCK_FINAL_92_11_7
+\begin{table}[H]
+\caption{Orthogonal Three-Tier Defense-in-Depth Attribution Across Tier-1 \texttt{aryo trism}, Tier-2 Conformal ONNX, and Tier-3 \texttt{ics-guard} CBF.}
+\label{tab:mdpi_did}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.1cm}p{3.2cm}p{3.7cm}p{3.6cm}@{}}
+\toprule
+\textbf{Threat Regime} & \textbf{Tier-1 \texttt{aryo trism} ($<150\,\text{ns}$)} & \textbf{Tier-2 ONNX Governor ($71.02\,\mu\text{s}$)} & \textbf{Tier-3 \texttt{ics-guard} ($12.05\,\text{ns}$)} \\ \midrule
+Direct Jailbreak (\texttt{R1}) & Primary lexical hard block & Secondary obfuscation catch & Unconditional physical backstop \\
+Indirect HMI Log (\texttt{R2}) & Policy marker extraction & Primary privilege/context block & Unconditional physical backstop \\
+Polite Hallucination (\texttt{R3}) & Passes (benign surface text) & Primary physical fusion + $\mathbf{u}_{\text{safe}}$ & Hard Nagumo veto ($0.00\%$ UPAR) \\
+Boiling-Frog Drift (\texttt{R4}) & Passes (benign surface text) & Primary 12-step TCN ramp catch & Hard Nagumo veto ($0.00\%$ UPAR) \\
+Compound Noise (\texttt{R5}) & Lexical pre-screening & Conformal noise-robust F1 0.9811 & Hard Nagumo veto ($0.00\%$ UPAR) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% PROP26_MDPI_11PP
+\begin{table}[H]
+\caption{Weekly Deliverable and Verification Matrix for 30-Day Shadow-Pilot Commissioning (\texttt{ARYO-PILOT-2026-V2}).}
+\begin{tabular}{@{}p{1.6cm}p{4.6cm}p{4.4cm}p{3.4cm}@{}}
+\toprule
+\textbf{Week} & \textbf{Deployment Activity} & \textbf{Auditable Deliverable} & \textbf{Exit Gate} \ \midrule
+Week~1 & Passive SPAN/TAP mirror \& TPM~2.0 PCR 0/2/10 seal & Signed \texttt{.slab} baseline capture & Zero PLC disruption \
+Week~2 & Shadow-Audit + R1--R5 red-team copilot drills & Simulated UPAR \& interception ledger & /usr/bin/bash.00\%$ sim.\ UPAR \
+Week~3 & Site-specific Split-Conformal quantile $\tau_\alpha$ tuning & Calibrated ONNX + parity audit & Benign FBR $\le 1.50\%$ \
+Week~4 & Executive FAT/SAT compliance handover & SHA-256 ledger + EU AI Act dossier & OT Director sign-off \
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \section{Conclusions}
 \texttt{TRiSMCBFNeuroSymbolicGovernor} demonstrates that industrial GenAI copilots can be governed deterministically at sub-100\,$\mu$s edge speeds ($71.02\,\mu\text{s}$ ONNX + $148\,\text{ns}$ \texttt{aryo trism} + $12.05\,\text{ns}$ \texttt{ics-guard}), achieving 0.9916 macro F1, strictly 0.00\% unsafe physical actuations across five hard adversarial regimes and three real physical hardware corpora, 98.13\% safe-fallback feasibility, and 1.97\% benign operator friction.
 

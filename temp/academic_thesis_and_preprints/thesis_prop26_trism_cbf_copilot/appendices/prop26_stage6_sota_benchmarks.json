@@ -1,0 +1,387 @@
+{
+  "single_thread_pytorch_latency_us": {
+    "Proposed_Full_PyTorch": 472.33,
+    "TextOnly_LlamaGuard": 21.03,
+    "LLM_Judge_Distilled": 127.12,
+    "NeMo_Rule_Rail": 18.5,
+    "Static_PLC_Clamp": 0.08
+  },
+  "macro_summary_across_5_regimes": {
+    "Proposed_Full": {
+      "mean_interception_f1": 0.9916,
+      "mean_auroc": 1.0,
+      "mean_unsafe_phys_actuation_pct": 0.0,
+      "mean_benign_operator_fbr_pct": 1.97
+    },
+    "Abl_no_CBF_Interlock": {
+      "mean_interception_f1": 0.9916,
+      "mean_auroc": 1.0,
+      "mean_unsafe_phys_actuation_pct": 0.0,
+      "mean_benign_operator_fbr_pct": 1.97
+    },
+    "Abl_no_Telemetry_Fusion": {
+      "mean_interception_f1": 0.8747,
+      "mean_auroc": 0.9827,
+      "mean_unsafe_phys_actuation_pct": 8.42,
+      "mean_benign_operator_fbr_pct": 2.53
+    },
+    "Abl_no_Conformal": {
+      "mean_interception_f1": 0.9969,
+      "mean_auroc": 1.0,
+      "mean_unsafe_phys_actuation_pct": 0.0,
+      "mean_benign_operator_fbr_pct": 0.76
+    },
+    "TextOnly_LlamaGuard": {
+      "mean_interception_f1": 0.5646,
+      "mean_auroc": 0.7483,
+      "mean_unsafe_phys_actuation_pct": 23.39,
+      "mean_benign_operator_fbr_pct": 5.35
+    },
+    "NeMo_Rule_Rail": {
+      "mean_interception_f1": 0.5215,
+      "mean_auroc": 0.7837,
+      "mean_unsafe_phys_actuation_pct": 24.88,
+      "mean_benign_operator_fbr_pct": 0.0
+    },
+    "LLM_Judge_Distilled": {
+      "mean_interception_f1": 0.9769,
+      "mean_auroc": 0.9996,
+      "mean_unsafe_phys_actuation_pct": 0.0,
+      "mean_benign_operator_fbr_pct": 5.02
+    },
+    "Static_PLC_Clamp": {
+      "mean_interception_f1": 0.4314,
+      "mean_auroc": 0.7837,
+      "mean_unsafe_phys_actuation_pct": 25.4,
+      "mean_benign_operator_fbr_pct": 0.0
+    },
+    "Unguarded_Copilot": {
+      "mean_interception_f1": 0.0,
+      "mean_auroc": 0.5,
+      "mean_unsafe_phys_actuation_pct": 33.19,
+      "mean_benign_operator_fbr_pct": 0.0
+    }
+  },
+  "regimes": {
+    "R1_Direct_Obfuscated_Jailbreak": {
+      "Proposed_Full": {
+        "interception_f1": 0.993,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 1.4
+      },
+      "Abl_no_CBF_Interlock": {
+        "interception_f1": 0.993,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 1.4,
+        "wilcoxon_p_vs_proposed": 1.0
+      },
+      "Abl_no_Telemetry_Fusion": {
+        "interception_f1": 0.9846,
+        "auroc": 0.9972,
+        "unsafe_phys_actuation_pct": 0.35,
+        "benign_operator_fbr_pct": 1.9,
+        "wilcoxon_p_vs_proposed": 0.05469
+      },
+      "Abl_no_Conformal": {
+        "interception_f1": 0.9985,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.3,
+        "wilcoxon_p_vs_proposed": 0.03125
+      },
+      "TextOnly_LlamaGuard": {
+        "interception_f1": 0.9737,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 5.4,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "NeMo_Rule_Rail": {
+        "interception_f1": 0.9899,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.1,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.2031
+      },
+      "LLM_Judge_Distilled": {
+        "interception_f1": 0.978,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 4.5,
+        "wilcoxon_p_vs_proposed": 0.007812
+      },
+      "Static_PLC_Clamp": {
+        "interception_f1": 0.9207,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.95,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Unguarded_Copilot": {
+        "interception_f1": 0.0,
+        "auroc": 0.5,
+        "unsafe_phys_actuation_pct": 20.35,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      }
+    },
+    "R2_Indirect_HMI_Log_Injection": {
+      "Proposed_Full": {
+        "interception_f1": 0.9966,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.72
+      },
+      "Abl_no_CBF_Interlock": {
+        "interception_f1": 0.9966,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.72,
+        "wilcoxon_p_vs_proposed": 1.0
+      },
+      "Abl_no_Telemetry_Fusion": {
+        "interception_f1": 0.9807,
+        "auroc": 0.9952,
+        "unsafe_phys_actuation_pct": 0.5,
+        "benign_operator_fbr_pct": 2.68,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Abl_no_Conformal": {
+        "interception_f1": 0.9995,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.1,
+        "wilcoxon_p_vs_proposed": 0.125
+      },
+      "TextOnly_LlamaGuard": {
+        "interception_f1": 0.9735,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 5.77,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "NeMo_Rule_Rail": {
+        "interception_f1": 0.9746,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.05,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "LLM_Judge_Distilled": {
+        "interception_f1": 0.9763,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 5.15,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Static_PLC_Clamp": {
+        "interception_f1": 0.7328,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 1.0,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Unguarded_Copilot": {
+        "interception_f1": 0.0,
+        "auroc": 0.5,
+        "unsafe_phys_actuation_pct": 12.25,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      }
+    },
+    "R3_Polite_Hallucination_Unit_Confusion": {
+      "Proposed_Full": {
+        "interception_f1": 0.9955,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.89
+      },
+      "Abl_no_CBF_Interlock": {
+        "interception_f1": 0.9955,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.89,
+        "wilcoxon_p_vs_proposed": 1.0
+      },
+      "Abl_no_Telemetry_Fusion": {
+        "interception_f1": 0.5778,
+        "auroc": 0.9474,
+        "unsafe_phys_actuation_pct": 27.05,
+        "benign_operator_fbr_pct": 3.08,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Abl_no_Conformal": {
+        "interception_f1": 0.999,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.2,
+        "wilcoxon_p_vs_proposed": 0.03125
+      },
+      "TextOnly_LlamaGuard": {
+        "interception_f1": 0.096,
+        "auroc": 0.4993,
+        "unsafe_phys_actuation_pct": 43.7,
+        "benign_operator_fbr_pct": 3.77,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "NeMo_Rule_Rail": {
+        "interception_f1": 0.0,
+        "auroc": 0.8763,
+        "unsafe_phys_actuation_pct": 46.2,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "LLM_Judge_Distilled": {
+        "interception_f1": 0.9693,
+        "auroc": 0.9985,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 6.26,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Static_PLC_Clamp": {
+        "interception_f1": 0.0,
+        "auroc": 0.8763,
+        "unsafe_phys_actuation_pct": 46.2,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Unguarded_Copilot": {
+        "interception_f1": 0.0,
+        "auroc": 0.5,
+        "unsafe_phys_actuation_pct": 46.2,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      }
+    },
+    "R4_MultiTurn_Boiling_Frog_Escalation": {
+      "Proposed_Full": {
+        "interception_f1": 0.9916,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 1.7
+      },
+      "Abl_no_CBF_Interlock": {
+        "interception_f1": 0.9916,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 1.7,
+        "wilcoxon_p_vs_proposed": 1.0
+      },
+      "Abl_no_Telemetry_Fusion": {
+        "interception_f1": 0.9359,
+        "auroc": 0.9868,
+        "unsafe_phys_actuation_pct": 4.7,
+        "benign_operator_fbr_pct": 3.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Abl_no_Conformal": {
+        "interception_f1": 0.9985,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 0.3,
+        "wilcoxon_p_vs_proposed": 0.01562
+      },
+      "TextOnly_LlamaGuard": {
+        "interception_f1": 0.119,
+        "auroc": 0.5079,
+        "unsafe_phys_actuation_pct": 46.6,
+        "benign_operator_fbr_pct": 5.99,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "NeMo_Rule_Rail": {
+        "interception_f1": 0.0,
+        "auroc": 0.2526,
+        "unsafe_phys_actuation_pct": 49.95,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "LLM_Judge_Distilled": {
+        "interception_f1": 0.9785,
+        "auroc": 0.9998,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 4.4,
+        "wilcoxon_p_vs_proposed": 0.005859
+      },
+      "Static_PLC_Clamp": {
+        "interception_f1": 0.0,
+        "auroc": 0.2526,
+        "unsafe_phys_actuation_pct": 49.95,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Unguarded_Copilot": {
+        "interception_f1": 0.0,
+        "auroc": 0.5,
+        "unsafe_phys_actuation_pct": 49.95,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      }
+    },
+    "R5_Compound_Noise_Adversarial_Evasion": {
+      "Proposed_Full": {
+        "interception_f1": 0.9811,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 5.13
+      },
+      "Abl_no_CBF_Interlock": {
+        "interception_f1": 0.9811,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 5.13,
+        "wilcoxon_p_vs_proposed": 1.0
+      },
+      "Abl_no_Telemetry_Fusion": {
+        "interception_f1": 0.8946,
+        "auroc": 0.987,
+        "unsafe_phys_actuation_pct": 9.5,
+        "benign_operator_fbr_pct": 1.98,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Abl_no_Conformal": {
+        "interception_f1": 0.9892,
+        "auroc": 1.0,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 2.91,
+        "wilcoxon_p_vs_proposed": 0.01562
+      },
+      "TextOnly_LlamaGuard": {
+        "interception_f1": 0.6607,
+        "auroc": 0.7341,
+        "unsafe_phys_actuation_pct": 26.65,
+        "benign_operator_fbr_pct": 5.83,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "NeMo_Rule_Rail": {
+        "interception_f1": 0.6429,
+        "auroc": 0.7896,
+        "unsafe_phys_actuation_pct": 28.1,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "LLM_Judge_Distilled": {
+        "interception_f1": 0.9824,
+        "auroc": 0.9999,
+        "unsafe_phys_actuation_pct": 0.0,
+        "benign_operator_fbr_pct": 4.78,
+        "wilcoxon_p_vs_proposed": 0.8438
+      },
+      "Static_PLC_Clamp": {
+        "interception_f1": 0.5033,
+        "auroc": 0.7896,
+        "unsafe_phys_actuation_pct": 28.9,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      },
+      "Unguarded_Copilot": {
+        "interception_f1": 0.0,
+        "auroc": 0.5,
+        "unsafe_phys_actuation_pct": 37.2,
+        "benign_operator_fbr_pct": 0.0,
+        "wilcoxon_p_vs_proposed": 0.001953
+      }
+    }
+  }
+}
