@@ -341,7 +341,8 @@ def main():
     numbersep=6pt,
     xleftmargin=12pt,
     showstringspaces=false,
-    tabsize=4
+    tabsize=4,
+    literate={{—}}{{---}}1 {{–}}{{--}}1 {{µ}}{{$\mu$}}1 {{≤}}{{$\le$}}1 {{≥}}{{$\ge$}}1 {{×}}{{$\times$}}1
 }}
 
 \usepackage{{fancyhdr}}
