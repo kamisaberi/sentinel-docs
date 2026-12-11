@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,17 +17,19 @@
         <link rel="canonical" href="https://docs.aryorithm.com/08-components/sentinel-lab/evaluation-harness/">
       
       
+      
+      
         <link rel="prev" href="../dual-silicon-testbed/thermal-and-power-profiling/">
       
       
-        <link rel="next" href="14-scientific-benchmark-modules/">
+        <link rel="next" href="./14-scientific-benchmark-modules/">
       
       
         
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="zensical-0.1.3">
     
     
       
@@ -33,10 +37,16 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -50,14 +60,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -78,14 +88,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#evaluation-harness-scientific-modules" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -98,7 +105,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../../.." title="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" class="md-header__button md-logo" aria-label="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" data-md-component="logo">
+    <a href="../../.." title="Aryorithm &#x2f; Blackbox Sentinel — Master Ecosystem Portal" class="md-header__button md-logo" aria-label="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
@@ -106,7 +113,8 @@
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -131,7 +139,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="cyan"  aria-label="Switch to Enterprise Light Mode"  type="radio" name="__palette" id="__palette_0">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="cyan"  aria-label="Switch to Enterprise Light Mode"  type="radio" name="__palette" id="__palette_0">
     
       <label class="md-header__button md-icon" title="Switch to Enterprise Light Mode" for="__palette_1" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -141,7 +149,7 @@
     
     
     
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="cyan"  aria-label="Switch to Sovereign Dark Mode"  type="radio" name="__palette" id="__palette_1">
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="cyan"  aria-label="Switch to Sovereign Dark Mode"  type="radio" name="__palette" id="__palette_1">
     
       <label class="md-header__button md-icon" title="Switch to Sovereign Dark Mode" for="__palette_0" hidden>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
@@ -160,45 +168,19 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
+    <div class="md-header__source">
+      
+    </div>
   </nav>
   
     
@@ -216,9 +198,6 @@
       <a href="../../.." class="md-tabs__link">
         
   
-  
-    
-  
   Home
 
       </a>
@@ -232,11 +211,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../01-executive-and-fundraising/01-executive-summary-and-moat/" class="md-tabs__link">
           
-  
   
   1. Executive
 
@@ -252,11 +233,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../02-architecture/01-five-tier-dependency-dag/" class="md-tabs__link">
           
-  
   
   2. Architecture
 
@@ -272,11 +255,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../03-developer-and-sdk/01-master-build-and-linkage-dag/" class="md-tabs__link">
           
-  
   
   3. Developer SDK
 
@@ -292,11 +277,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../04-domain-cartridges/00-cartridges-overview/" class="md-tabs__link">
           
-  
   
   4. Cartridges
 
@@ -312,6 +299,9 @@
   
   
     
+      
+    
+    
     
       
   
@@ -319,11 +309,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../05-operations-and-cli/00-master-installation-guide/" class="md-tabs__link">
           
-  
   
   5. Operations & CLI
 
@@ -342,11 +334,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../06-compliance-and-assurance/01-regulatory-and-hardware-assurance/" class="md-tabs__link">
           
-  
   
   6. Compliance
 
@@ -362,11 +356,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../07-investor-and-customer-demos/01-five-minute-demos/" class="md-tabs__link">
           
-  
   
   7. Demos
 
@@ -384,11 +380,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../../" class="md-tabs__link">
           
-  
   
   8. Components
 
@@ -404,11 +402,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../09-ai-research/00-master-research-atlas/" class="md-tabs__link">
           
-  
   
   9. AI Research
 
@@ -424,6 +424,9 @@
   
   
     
+      
+    
+    
     
       
   
@@ -431,11 +434,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../../strategic-pillars/01_smartnic_dpu_ebpf_offload/" class="md-tabs__link">
           
-  
   
   10. Roadmap [PLANNED]
 
@@ -476,7 +481,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../../.." title="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" class="md-nav__button md-logo" aria-label="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" data-md-component="logo">
+    <a href="../../.." title="Aryorithm &#x2f; Blackbox Sentinel — Master Ecosystem Portal" class="md-nav__button md-logo" aria-label="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
@@ -501,8 +506,7 @@
   <span class="md-ellipsis">
     
   
-    Home
-  
+  Home
 
     
   </span>
@@ -541,6 +545,7 @@
   
   
   
+  
     <a href="../../../01-executive-and-fundraising/01-executive-summary-and-moat/" class="md-nav__link">
       
   
@@ -548,8 +553,7 @@
   <span class="md-ellipsis">
     
   
-    1. Executive
-  
+  1. Executive
 
     
   </span>
@@ -591,6 +595,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -601,8 +606,7 @@
   <span class="md-ellipsis">
     
   
-    2. Architecture
-  
+  2. Architecture
 
     
   </span>
@@ -644,6 +648,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -654,8 +659,7 @@
   <span class="md-ellipsis">
     
   
-    3. Developer SDK
-  
+  3. Developer SDK
 
     
   </span>
@@ -697,6 +701,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -707,8 +712,7 @@
   <span class="md-ellipsis">
     
   
-    4. Cartridges
-  
+  4. Cartridges
 
     
   </span>
@@ -753,7 +757,9 @@
   
   
   
+  
     
+  
   
   
   
@@ -764,8 +770,7 @@
   <span class="md-ellipsis">
     
   
-    5. Operations & CLI
-  
+  5. Operations & CLI
 
     
   </span>
@@ -809,6 +814,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -819,8 +825,7 @@
   <span class="md-ellipsis">
     
   
-    6. Compliance
-  
+  6. Compliance
 
     
   </span>
@@ -865,6 +870,7 @@
   
   
   
+  
     <a href="../../../07-investor-and-customer-demos/01-five-minute-demos/" class="md-nav__link">
       
   
@@ -872,8 +878,7 @@
   <span class="md-ellipsis">
     
   
-    7. Demos
-  
+  7. Demos
 
     
   </span>
@@ -928,8 +933,7 @@
   <span class="md-ellipsis">
     
   
-    8. Components
-  
+  8. Components
 
     
   </span>
@@ -939,19 +943,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_9">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    8. Components
-  
+  8. Components
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -964,8 +968,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -976,10 +979,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1013,8 +1016,7 @@
   <span class="md-ellipsis">
     
   
-    Blackbox Essential
-  
+  Blackbox Essential
 
     
   </span>
@@ -1024,19 +1026,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Blackbox Essential
-  
+  Blackbox Essential
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1049,8 +1051,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -1061,24 +1062,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../blackbox-essential/README.md" class="md-nav__link">
+      <a href="../../blackbox-essential/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1089,10 +1089,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1115,6 +1115,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1125,8 +1126,7 @@
   <span class="md-ellipsis">
     
   
-    Af Xdp Zero Copy
-  
+  Af Xdp Zero Copy
 
     
   </span>
@@ -1143,10 +1143,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1169,6 +1169,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1179,8 +1180,7 @@
   <span class="md-ellipsis">
     
   
-    Api Reference
-  
+  Api Reference
 
     
   </span>
@@ -1197,10 +1197,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1223,6 +1223,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1233,8 +1234,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -1251,10 +1251,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1277,6 +1277,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1287,8 +1288,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmarking
-  
+  Benchmarking
 
     
   </span>
@@ -1305,10 +1305,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1331,6 +1331,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1341,8 +1342,7 @@
   <span class="md-ellipsis">
     
   
-    Compliance
-  
+  Compliance
 
     
   </span>
@@ -1359,10 +1359,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1385,6 +1385,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1395,8 +1396,7 @@
   <span class="md-ellipsis">
     
   
-    Ebpf Xdp Subsystem
-  
+  Ebpf Xdp Subsystem
 
     
   </span>
@@ -1413,10 +1413,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1439,6 +1439,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1449,8 +1450,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -1467,10 +1467,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1493,6 +1493,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1503,8 +1504,7 @@
   <span class="md-ellipsis">
     
   
-    Hardware Identity Tpm
-  
+  Hardware Identity Tpm
 
     
   </span>
@@ -1521,10 +1521,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1547,6 +1547,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1557,8 +1558,7 @@
   <span class="md-ellipsis">
     
   
-    Model Config
-  
+  Model Config
 
     
   </span>
@@ -1575,10 +1575,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1601,6 +1601,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1611,8 +1612,7 @@
   <span class="md-ellipsis">
     
   
-    Spmc Ring Buffer
-  
+  Spmc Ring Buffer
 
     
   </span>
@@ -1629,10 +1629,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1655,6 +1655,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1665,8 +1666,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -1683,10 +1683,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1712,6 +1712,7 @@
   
   
   
+  
     <a href="../../blackbox-essential/tutorials/" class="md-nav__link">
       
   
@@ -1719,8 +1720,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -1737,18 +1737,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1782,8 +1783,7 @@
   <span class="md-ellipsis">
     
   
-    Blackbox Sentinel
-  
+  Blackbox Sentinel
 
     
   </span>
@@ -1793,19 +1793,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Blackbox Sentinel
-  
+  Blackbox Sentinel
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1818,8 +1818,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -1830,24 +1829,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../blackbox-sentinel/README.md" class="md-nav__link">
+      <a href="../../blackbox-sentinel/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -1858,10 +1856,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1884,6 +1882,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1894,8 +1893,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -1912,10 +1910,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1938,6 +1936,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -1948,8 +1947,7 @@
   <span class="md-ellipsis">
     
   
-    Compliance
-  
+  Compliance
 
     
   </span>
@@ -1966,10 +1964,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1992,6 +1990,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2002,8 +2001,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration Reference
-  
+  Configuration Reference
 
     
   </span>
@@ -2020,10 +2018,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2046,6 +2044,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2056,8 +2055,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -2074,10 +2072,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2100,6 +2098,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2110,8 +2109,7 @@
   <span class="md-ellipsis">
     
   
-    Licensing And Entitlements
-  
+  Licensing And Entitlements
 
     
   </span>
@@ -2128,10 +2126,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2154,6 +2152,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2164,8 +2163,7 @@
   <span class="md-ellipsis">
     
   
-    Nexus Uplink
-  
+  Nexus Uplink
 
     
   </span>
@@ -2182,10 +2180,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2208,6 +2206,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2218,8 +2217,7 @@
   <span class="md-ellipsis">
     
   
-    Plugins 30
-  
+  Plugins 30
 
     
   </span>
@@ -2236,10 +2234,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2262,6 +2260,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2272,8 +2271,7 @@
   <span class="md-ellipsis">
     
   
-    Subsystems 26
-  
+  Subsystems 26
 
     
   </span>
@@ -2290,10 +2288,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2316,6 +2314,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2326,8 +2325,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -2344,10 +2342,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2370,6 +2368,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -2380,8 +2379,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -2398,10 +2396,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2427,6 +2425,7 @@
   
   
   
+  
     <a href="../../blackbox-sentinel/web-command-center/" class="md-nav__link">
       
   
@@ -2434,8 +2433,7 @@
   <span class="md-ellipsis">
     
   
-    Web Command Center
-  
+  Web Command Center
 
     
   </span>
@@ -2452,18 +2450,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2497,8 +2496,7 @@
   <span class="md-ellipsis">
     
   
-    Ccsds Guard
-  
+  Ccsds Guard
 
     
   </span>
@@ -2508,19 +2506,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Ccsds Guard
-  
+  Ccsds Guard
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2533,8 +2531,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2545,10 +2542,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2561,8 +2558,7 @@
   <span class="md-ellipsis">
     
   
-    Models
-  
+  Models
 
     
   </span>
@@ -2573,18 +2569,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2618,8 +2615,7 @@
   <span class="md-ellipsis">
     
   
-    Ics Guard
-  
+  Ics Guard
 
     
   </span>
@@ -2629,19 +2625,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Ics Guard
-  
+  Ics Guard
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2654,8 +2650,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2666,18 +2661,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2711,8 +2707,7 @@
   <span class="md-ellipsis">
     
   
-    Motion Guard
-  
+  Motion Guard
 
     
   </span>
@@ -2722,19 +2717,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Motion Guard
-  
+  Motion Guard
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2747,8 +2742,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2759,18 +2753,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2804,8 +2799,7 @@
   <span class="md-ellipsis">
     
   
-    Net Guard
-  
+  Net Guard
 
     
   </span>
@@ -2815,19 +2809,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Net Guard
-  
+  Net Guard
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2840,8 +2834,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2852,18 +2845,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2897,8 +2891,7 @@
   <span class="md-ellipsis">
     
   
-    Sentinel Fs
-  
+  Sentinel Fs
 
     
   </span>
@@ -2908,19 +2901,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_8">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Sentinel Fs
-  
+  Sentinel Fs
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2933,8 +2926,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -2945,18 +2937,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2990,8 +2983,7 @@
   <span class="md-ellipsis">
     
   
-    Sentinel Hub
-  
+  Sentinel Hub
 
     
   </span>
@@ -3001,19 +2993,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_9">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_9">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Sentinel Hub
-  
+  Sentinel Hub
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3026,8 +3018,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3038,18 +3029,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -3085,8 +3077,7 @@
   <span class="md-ellipsis">
     
   
-    Sentinel Lab
-  
+  Sentinel Lab
 
     
   </span>
@@ -3096,19 +3087,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_10_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_9_10">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_10_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_9_10">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Sentinel Lab
-  
+  Sentinel Lab
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -3121,8 +3112,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -3133,24 +3123,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../README.md" class="md-nav__link">
+      <a href="../" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -3161,10 +3150,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3187,6 +3176,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -3197,8 +3187,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -3215,10 +3204,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3241,6 +3230,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -3251,8 +3241,7 @@
   <span class="md-ellipsis">
     
   
-    Comparative Benchmarks
-  
+  Comparative Benchmarks
 
     
   </span>
@@ -3269,10 +3258,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3298,6 +3287,7 @@
   
   
   
+  
     <a href="../dual-silicon-testbed/" class="md-nav__link">
       
   
@@ -3305,8 +3295,7 @@
   <span class="md-ellipsis">
     
   
-    Dual Silicon Testbed
-  
+  Dual Silicon Testbed
 
     
   </span>
@@ -3323,10 +3312,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -3359,8 +3348,7 @@
   <span class="md-ellipsis">
     
   
-    Evaluation Harness
-  
+  Evaluation Harness
 
     
   </span>
@@ -3370,19 +3358,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_10_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_9_10_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_10_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_9_10_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Evaluation Harness
-  
+  Evaluation Harness
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
     
@@ -3391,7 +3379,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -3404,8 +3392,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -3415,15 +3402,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -3434,7 +3420,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -3443,16 +3430,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#section-navigation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Section Navigation
-      
+      </span>
     </span>
   </a>
   
@@ -3465,24 +3452,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="14-scientific-benchmark-modules/" class="md-nav__link">
+      <a href="./14-scientific-benchmark-modules/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    The 14 Scientific Research Benchmark Modules in `sentinel-lab`
-  
+  The 14 Scientific Research Benchmark Modules in `sentinel-lab`
 
     
   </span>
@@ -3493,24 +3479,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="dataset-acquisition-cic-ids-2017/" class="md-nav__link">
+      <a href="./dataset-acquisition-cic-ids-2017/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Automated CIC-IDS-2017 PortScan Dataset Acquisition
-  
+  Automated CIC-IDS-2017 PortScan Dataset Acquisition
 
     
   </span>
@@ -3521,24 +3506,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="evt-wcet-latency-bound/" class="md-nav__link">
+      <a href="./evt-wcet-latency-bound/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Extreme Value Theory (EVT) & Worst-Case Execution Time (WCET)
-  
+  Extreme Value Theory (EVT) & Worst-Case Execution Time (WCET)
 
     
   </span>
@@ -3549,24 +3533,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="flow-normalization-pipeline/" class="md-nav__link">
+      <a href="./flow-normalization-pipeline/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Flow Normalization Pipeline & Continuous Tensor Clamping
-  
+  Flow Normalization Pipeline & Continuous Tensor Clamping
 
     
   </span>
@@ -3577,24 +3560,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="harness-architecture/" class="md-nav__link">
+      <a href="./harness-architecture/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Autonomous Benchmark Harness Architecture (`run_full_evaluation.py`)
-  
+  Autonomous Benchmark Harness Architecture (`run_full_evaluation.py`)
 
     
   </span>
@@ -3605,24 +3587,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="metrics-calculation/" class="md-nav__link">
+      <a href="./metrics-calculation/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Scientific Metrics Calculation & Confusion Matrix Derivation
-  
+  Scientific Metrics Calculation & Confusion Matrix Derivation
 
     
   </span>
@@ -3633,24 +3614,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="percentile-latency-profiler/" class="md-nav__link">
+      <a href="./percentile-latency-profiler/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Percentile Latency Profiler ($p50$ through $p99.9$)
-  
+  Percentile Latency Profiler ($p50$ through $p99.9$)
 
     
   </span>
@@ -3661,24 +3641,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="wire-speed-raw-socket-injection/" class="md-nav__link">
+      <a href="./wire-speed-raw-socket-injection/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Wire-Speed Packet Injection via Linux Raw Sockets (`AF_PACKET`)
-  
+  Wire-Speed Packet Injection via Linux Raw Sockets (`AF_PACKET`)
 
     
   </span>
@@ -3689,18 +3668,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3723,6 +3703,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -3733,8 +3714,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -3751,10 +3731,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3777,6 +3757,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -3787,8 +3768,7 @@
   <span class="md-ellipsis">
     
   
-    Preprint And Open Science
-  
+  Preprint And Open Science
 
     
   </span>
@@ -3805,10 +3785,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3831,6 +3811,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -3841,8 +3822,7 @@
   <span class="md-ellipsis">
     
   
-    Slab Protocol
-  
+  Slab Protocol
 
     
   </span>
@@ -3859,10 +3839,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3885,6 +3865,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -3895,8 +3876,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -3913,10 +3893,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3939,6 +3919,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -3949,8 +3930,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -3967,10 +3947,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -3996,6 +3976,7 @@
   
   
   
+  
     <a href="../university-curriculum/" class="md-nav__link">
       
   
@@ -4003,8 +3984,7 @@
   <span class="md-ellipsis">
     
   
-    University Curriculum
-  
+  University Curriculum
 
     
   </span>
@@ -4021,18 +4001,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4066,8 +4047,7 @@
   <span class="md-ellipsis">
     
   
-    Sentinel Matrix
-  
+  Sentinel Matrix
 
     
   </span>
@@ -4077,19 +4057,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_11_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_11">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_11">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Sentinel Matrix
-  
+  Sentinel Matrix
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4102,8 +4082,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -4114,24 +4093,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../sentinel-matrix/README.md" class="md-nav__link">
+      <a href="../../sentinel-matrix/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4142,10 +4120,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4168,6 +4146,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4178,8 +4157,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -4196,10 +4174,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4222,6 +4200,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4232,8 +4211,7 @@
   <span class="md-ellipsis">
     
   
-    Chaos And Resilience
-  
+  Chaos And Resilience
 
     
   </span>
@@ -4250,10 +4228,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4276,6 +4254,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4286,8 +4265,7 @@
   <span class="md-ellipsis">
     
   
-    Closed Loop Active Learning
-  
+  Closed Loop Active Learning
 
     
   </span>
@@ -4304,10 +4282,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4330,6 +4308,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4340,8 +4319,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -4358,10 +4336,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4384,6 +4362,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4394,8 +4373,7 @@
   <span class="md-ellipsis">
     
   
-    Live Adversary Node
-  
+  Live Adversary Node
 
     
   </span>
@@ -4412,10 +4390,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4438,6 +4416,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4448,8 +4427,7 @@
   <span class="md-ellipsis">
     
   
-    Observability And Tui
-  
+  Observability And Tui
 
     
   </span>
@@ -4466,10 +4444,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4492,6 +4470,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4502,8 +4481,7 @@
   <span class="md-ellipsis">
     
   
-    Omniflow Traffic Engine
-  
+  Omniflow Traffic Engine
 
     
   </span>
@@ -4520,10 +4498,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4546,6 +4524,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4556,8 +4535,7 @@
   <span class="md-ellipsis">
     
   
-    Operations And Makefile
-  
+  Operations And Makefile
 
     
   </span>
@@ -4574,10 +4552,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4600,6 +4578,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4610,8 +4589,7 @@
   <span class="md-ellipsis">
     
   
-    Real Pcap Replay
-  
+  Real Pcap Replay
 
     
   </span>
@@ -4628,10 +4606,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4654,6 +4632,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4664,8 +4643,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -4682,10 +4660,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4708,6 +4686,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4718,8 +4697,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -4736,10 +4714,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4765,6 +4743,7 @@
   
   
   
+  
     <a href="../../sentinel-matrix/vmware-and-networking/" class="md-nav__link">
       
   
@@ -4772,8 +4751,7 @@
   <span class="md-ellipsis">
     
   
-    Vmware And Networking
-  
+  Vmware And Networking
 
     
   </span>
@@ -4790,18 +4768,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4835,8 +4814,7 @@
   <span class="md-ellipsis">
     
   
-    Sentinel Nexus
-  
+  Sentinel Nexus
 
     
   </span>
@@ -4846,19 +4824,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_12_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_12">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_12_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_12">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Sentinel Nexus
-  
+  Sentinel Nexus
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -4871,8 +4849,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -4883,24 +4860,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../sentinel-nexus/README.md" class="md-nav__link">
+      <a href="../../sentinel-nexus/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -4911,10 +4887,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4937,6 +4913,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -4947,8 +4924,7 @@
   <span class="md-ellipsis">
     
   
-    Active Learning Pipeline
-  
+  Active Learning Pipeline
 
     
   </span>
@@ -4965,10 +4941,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -4991,6 +4967,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5001,8 +4978,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -5019,10 +4995,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5045,6 +5021,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5055,8 +5032,7 @@
   <span class="md-ellipsis">
     
   
-    Canary Ota Rollout
-  
+  Canary Ota Rollout
 
     
   </span>
@@ -5073,10 +5049,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5099,6 +5075,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5109,8 +5086,7 @@
   <span class="md-ellipsis">
     
   
-    Cloud Saas Uplink
-  
+  Cloud Saas Uplink
 
     
   </span>
@@ -5127,10 +5103,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5153,6 +5129,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5163,8 +5140,7 @@
   <span class="md-ellipsis">
     
   
-    Collective Defense
-  
+  Collective Defense
 
     
   </span>
@@ -5181,10 +5157,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5207,6 +5183,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5217,8 +5194,7 @@
   <span class="md-ellipsis">
     
   
-    Compliance Engines
-  
+  Compliance Engines
 
     
   </span>
@@ -5235,10 +5211,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5261,6 +5237,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5271,8 +5248,7 @@
   <span class="md-ellipsis">
     
   
-    Explainable Ai Xai
-  
+  Explainable Ai Xai
 
     
   </span>
@@ -5289,10 +5265,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5315,6 +5291,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5325,8 +5302,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -5343,10 +5319,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5369,6 +5345,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5379,8 +5356,7 @@
   <span class="md-ellipsis">
     
   
-    Hierarchical Asset Topology
-  
+  Hierarchical Asset Topology
 
     
   </span>
@@ -5397,10 +5373,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5423,6 +5399,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5433,8 +5410,7 @@
   <span class="md-ellipsis">
     
   
-    Operations Cli Nexus Ctl
-  
+  Operations Cli Nexus Ctl
 
     
   </span>
@@ -5451,10 +5427,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5477,6 +5453,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5487,8 +5464,7 @@
   <span class="md-ellipsis">
     
   
-    Rest Api Reference
-  
+  Rest Api Reference
 
     
   </span>
@@ -5505,10 +5481,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5531,6 +5507,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5541,8 +5518,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -5559,10 +5535,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5585,6 +5561,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5595,8 +5572,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -5613,10 +5589,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5642,6 +5618,7 @@
   
   
   
+  
     <a href="../../sentinel-nexus/web-command-center/" class="md-nav__link">
       
   
@@ -5649,8 +5626,7 @@
   <span class="md-ellipsis">
     
   
-    Web Command Center
-  
+  Web Command Center
 
     
   </span>
@@ -5667,18 +5643,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5712,8 +5689,7 @@
   <span class="md-ellipsis">
     
   
-    Sentinel Stack
-  
+  Sentinel Stack
 
     
   </span>
@@ -5723,19 +5699,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_13_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_13">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_13_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_13">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Sentinel Stack
-  
+  Sentinel Stack
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -5748,8 +5724,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -5760,24 +5735,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../sentinel-stack/README.md" class="md-nav__link">
+      <a href="../../sentinel-stack/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -5788,10 +5762,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5804,8 +5778,7 @@
   <span class="md-ellipsis">
     
   
-    E2E Test Handbook
-  
+  E2E Test Handbook
 
     
   </span>
@@ -5816,10 +5789,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5842,6 +5815,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5852,8 +5826,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -5870,10 +5843,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5896,6 +5869,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5906,8 +5880,7 @@
   <span class="md-ellipsis">
     
   
-    Bridge To Sentinel Matrix
-  
+  Bridge To Sentinel Matrix
 
     
   </span>
@@ -5924,10 +5897,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -5950,6 +5923,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -5960,8 +5934,7 @@
   <span class="md-ellipsis">
     
   
-    Compilation Dag Tiers
-  
+  Compilation Dag Tiers
 
     
   </span>
@@ -5978,10 +5951,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6004,6 +5977,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6014,8 +5988,7 @@
   <span class="md-ellipsis">
     
   
-    Configuration And Customization
-  
+  Configuration And Customization
 
     
   </span>
@@ -6032,10 +6005,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6058,6 +6031,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6068,8 +6042,7 @@
   <span class="md-ellipsis">
     
   
-    Dependency Management
-  
+  Dependency Management
 
     
   </span>
@@ -6086,10 +6059,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6112,6 +6085,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6122,8 +6096,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -6140,10 +6113,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6166,6 +6139,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6176,8 +6150,7 @@
   <span class="md-ellipsis">
     
   
-    Installation Phases
-  
+  Installation Phases
 
     
   </span>
@@ -6194,10 +6167,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6220,6 +6193,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6230,8 +6204,7 @@
   <span class="md-ellipsis">
     
   
-    Operations And Makefile
-  
+  Operations And Makefile
 
     
   </span>
@@ -6248,10 +6221,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6274,6 +6247,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6284,8 +6258,7 @@
   <span class="md-ellipsis">
     
   
-    Systemd Daemonization
-  
+  Systemd Daemonization
 
     
   </span>
@@ -6302,10 +6275,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6328,6 +6301,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6338,8 +6312,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -6356,10 +6329,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6382,6 +6355,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6392,8 +6366,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -6410,10 +6383,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6439,6 +6412,7 @@
   
   
   
+  
     <a href="../../sentinel-stack/verification-and-smoke-tests/" class="md-nav__link">
       
   
@@ -6446,8 +6420,7 @@
   <span class="md-ellipsis">
     
   
-    Verification And Smoke Tests
-  
+  Verification And Smoke Tests
 
     
   </span>
@@ -6464,18 +6437,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6509,8 +6483,7 @@
   <span class="md-ellipsis">
     
   
-    Vision Guard
-  
+  Vision Guard
 
     
   </span>
@@ -6520,19 +6493,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_14_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_14">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_14_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_14">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Vision Guard
-  
+  Vision Guard
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -6545,8 +6518,7 @@
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6557,18 +6529,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6602,8 +6575,7 @@
   <span class="md-ellipsis">
     
   
-    Xinfer Essential
-  
+  Xinfer Essential
 
     
   </span>
@@ -6613,19 +6585,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_15_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_15">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_15_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_15">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Xinfer Essential
-  
+  Xinfer Essential
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -6638,8 +6610,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -6650,24 +6621,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../xinfer-essential/README.md" class="md-nav__link">
+      <a href="../../xinfer-essential/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -6678,10 +6648,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6704,6 +6674,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6714,8 +6685,7 @@
   <span class="md-ellipsis">
     
   
-    Api Reference
-  
+  Api Reference
 
     
   </span>
@@ -6732,10 +6702,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6758,6 +6728,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6768,8 +6739,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -6786,10 +6756,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6812,6 +6782,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6822,8 +6793,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmarking
-  
+  Benchmarking
 
     
   </span>
@@ -6840,10 +6810,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6866,6 +6836,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6876,8 +6847,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -6894,10 +6864,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6920,6 +6890,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6930,8 +6901,7 @@
   <span class="md-ellipsis">
     
   
-    Memory Management
-  
+  Memory Management
 
     
   </span>
@@ -6948,10 +6918,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -6974,6 +6944,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -6984,8 +6955,7 @@
   <span class="md-ellipsis">
     
   
-    Model Hub
-  
+  Model Hub
 
     
   </span>
@@ -7002,10 +6972,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7028,6 +6998,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7038,8 +7009,7 @@
   <span class="md-ellipsis">
     
   
-    Plugin Development
-  
+  Plugin Development
 
     
   </span>
@@ -7056,10 +7026,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7082,6 +7052,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7092,8 +7063,7 @@
   <span class="md-ellipsis">
     
   
-    Silicon Backends
-  
+  Silicon Backends
 
     
   </span>
@@ -7110,10 +7080,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7136,6 +7106,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7146,8 +7117,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -7164,10 +7134,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7193,6 +7163,7 @@
   
   
   
+  
     <a href="../../xinfer-essential/tutorials/dual-model-shadow-execution/" class="md-nav__link">
       
   
@@ -7200,8 +7171,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -7218,18 +7188,19 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7263,8 +7234,7 @@
   <span class="md-ellipsis">
     
   
-    Xinfer Forge
-  
+  Xinfer Forge
 
     
   </span>
@@ -7274,19 +7244,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_16_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_16">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_16_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9_16">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Xinfer Forge
-  
+  Xinfer Forge
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -7299,8 +7269,7 @@
   <span class="md-ellipsis">
     
   
-    Executive Overview
-  
+  Executive Overview
 
     
   </span>
@@ -7311,24 +7280,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../xinfer-forge/README.md" class="md-nav__link">
+      <a href="../../xinfer-forge/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Repository Manual & Quickstart
-  
+  Repository Manual & Quickstart
 
     
   </span>
@@ -7339,10 +7307,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7365,6 +7333,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7375,8 +7344,7 @@
   <span class="md-ellipsis">
     
   
-    Architecture
-  
+  Architecture
 
     
   </span>
@@ -7393,10 +7361,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7419,6 +7387,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7429,8 +7398,7 @@
   <span class="md-ellipsis">
     
   
-    Benchmarking
-  
+  Benchmarking
 
     
   </span>
@@ -7447,10 +7415,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7473,6 +7441,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7483,8 +7452,7 @@
   <span class="md-ellipsis">
     
   
-    Cli Reference
-  
+  Cli Reference
 
     
   </span>
@@ -7501,10 +7469,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7527,6 +7495,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7537,8 +7506,7 @@
   <span class="md-ellipsis">
     
   
-    Compilation And Staging
-  
+  Compilation And Staging
 
     
   </span>
@@ -7555,10 +7523,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7581,6 +7549,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7591,8 +7560,7 @@
   <span class="md-ellipsis">
     
   
-    Compliance
-  
+  Compliance
 
     
   </span>
@@ -7609,10 +7577,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7635,6 +7603,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7645,8 +7614,7 @@
   <span class="md-ellipsis">
     
   
-    Getting Started
-  
+  Getting Started
 
     
   </span>
@@ -7663,10 +7631,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7689,6 +7657,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7699,8 +7668,7 @@
   <span class="md-ellipsis">
     
   
-    Nexus Integration
-  
+  Nexus Integration
 
     
   </span>
@@ -7717,10 +7685,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7743,6 +7711,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7753,8 +7722,7 @@
   <span class="md-ellipsis">
     
   
-    Safety Regression Gate
-  
+  Safety Regression Gate
 
     
   </span>
@@ -7771,10 +7739,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7797,6 +7765,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7807,8 +7776,7 @@
   <span class="md-ellipsis">
     
   
-    Self Supervised Engine
-  
+  Self Supervised Engine
 
     
   </span>
@@ -7825,10 +7793,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7851,6 +7819,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7861,8 +7830,7 @@
   <span class="md-ellipsis">
     
   
-    Troubleshooting
-  
+  Troubleshooting
 
     
   </span>
@@ -7879,10 +7847,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -7905,6 +7873,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7915,8 +7884,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -7933,18 +7901,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -7974,6 +7944,7 @@
     <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
       
         
+  
   
   
   
@@ -7984,8 +7955,7 @@
   <span class="md-ellipsis">
     
   
-    9. AI Research
-  
+  9. AI Research
 
     
   </span>
@@ -8030,7 +8000,9 @@
   
   
   
+  
     
+  
   
   
   
@@ -8041,8 +8013,7 @@
   <span class="md-ellipsis">
     
   
-    10. Roadmap [PLANNED]
-  
+  10. Roadmap [PLANNED]
 
     
   </span>
@@ -8072,10 +8043,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -8084,16 +8069,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#section-navigation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Section Navigation
-      
+      </span>
     </span>
   </a>
   
@@ -8126,6 +8111,7 @@
     <li class="md-path__item">
       <a href="../../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Home
   </span>
@@ -8141,9 +8127,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
         <a href="../../" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     8. Components
   </span>
@@ -8159,9 +8149,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
         <a href="../" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Sentinel Lab
   </span>
@@ -8177,9 +8171,13 @@
   
     
     
+    
+    
+    
       <li class="md-path__item">
-        <a href="./" class="md-path__link">
+        <a href="././" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Evaluation Harness
   </span>
@@ -8195,24 +8193,26 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
 
 <h1 id="evaluation-harness-scientific-modules">Evaluation Harness &amp; Scientific Modules</h1>
 <p>The evaluation harness orchestrates dataset acquisition, flow normalization, raw socket injection, and scientific metric calculation.</p>
 <h2 id="section-navigation">Section Navigation</h2>
 <ul>
-<li><a href="harness-architecture/">Harness Architecture</a>: End-to-end orchestration sequence in <code>examples/run_full_evaluation.py</code>.</li>
-<li><a href="14-scientific-benchmark-modules/">14 Scientific Benchmark Modules</a>: Detailed scientific guide covering all 14 research modules (<code>hil_coupler</code>, <code>wcet_engine</code>, <code>pqc_overhead</code>, etc.).</li>
-<li><a href="evt-wcet-latency-bound/">EVT WCET Latency Bound</a>: Extreme Value Theory Gumbel fitting proving the <span class="arithmatex">\(p99.999\%\)</span> Worst-Case Execution Time (<span class="arithmatex">\(1.82\,\mu\text{s}\)</span>).</li>
-<li><a href="dataset-acquisition-cic-ids-2017/">CIC-IDS-2017 Dataset</a>: Automated dataset fetcher (<code>dataset_fetcher.py</code>) for the PortScan corpus.</li>
-<li><a href="flow-normalization-pipeline/">Flow Normalization</a>: Logarithmic pre-scaling, MinMax transformation into <span class="arithmatex">\([-1.0, 1.0]\)</span>, and float clamping.</li>
-<li><a href="wire-speed-raw-socket-injection/">Raw Socket Injection</a>: High-speed packet injection over <code>AF_PACKET</code> raw sockets (<span class="arithmatex">\(&gt; 60\text{k EPS}\)</span>).</li>
-<li><a href="metrics-calculation/">Metrics Calculation</a>: Confusion matrix derivation, Precision, Recall, and F1-score calculation.</li>
-<li><a href="percentile-latency-profiler/">Percentile Latency Profiler</a>: High-resolution latency profiler and LaTeX table exporter.</li>
+<li><a href="./harness-architecture/">Harness Architecture</a>: End-to-end orchestration sequence in <code>examples/run_full_evaluation.py</code>.</li>
+<li><a href="./14-scientific-benchmark-modules/">14 Scientific Benchmark Modules</a>: Detailed scientific guide covering all 14 research modules (<code>hil_coupler</code>, <code>wcet_engine</code>, <code>pqc_overhead</code>, etc.).</li>
+<li><a href="./evt-wcet-latency-bound/">EVT WCET Latency Bound</a>: Extreme Value Theory Gumbel fitting proving the <span class="arithmatex">\(p99.999\%\)</span> Worst-Case Execution Time (<span class="arithmatex">\(1.82\,\mu\text{s}\)</span>).</li>
+<li><a href="./dataset-acquisition-cic-ids-2017/">CIC-IDS-2017 Dataset</a>: Automated dataset fetcher (<code>dataset_fetcher.py</code>) for the PortScan corpus.</li>
+<li><a href="./flow-normalization-pipeline/">Flow Normalization</a>: Logarithmic pre-scaling, MinMax transformation into <span class="arithmatex">\([-1.0, 1.0]\)</span>, and float clamping.</li>
+<li><a href="./wire-speed-raw-socket-injection/">Raw Socket Injection</a>: High-speed packet injection over <code>AF_PACKET</code> raw sockets (<span class="arithmatex">\(&gt; 60\text{k EPS}\)</span>).</li>
+<li><a href="./metrics-calculation/">Metrics Calculation</a>: Confusion matrix derivation, Precision, Recall, and F1-score calculation.</li>
+<li><a href="./percentile-latency-profiler/">Percentile Latency Profiler</a>: High-resolution latency profiler and LaTeX table exporter.</li>
 </ul>
+
+
 
 
 
@@ -8237,7 +8237,7 @@
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -8253,7 +8253,7 @@
           <a href="../dual-silicon-testbed/thermal-and-power-profiling/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Thermal &amp; Power Consumption Profiling (Joules per Classification)">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -8267,7 +8267,7 @@
         
         
           
-          <a href="14-scientific-benchmark-modules/" class="md-footer__link md-footer__link--next" aria-label="Next: The 14 Scientific Research Benchmark Modules in `sentinel-lab`">
+          <a href="./14-scientific-benchmark-modules/" class="md-footer__link md-footer__link--next" aria-label="Next: The 14 Scientific Research Benchmark Modules in `sentinel-lab`">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
@@ -8278,7 +8278,7 @@
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -8291,8 +8291,8 @@
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -8302,20 +8302,26 @@
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.instant", "navigation.instant.prefetch", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.prune", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.prune","navigation.path","navigation.top","navigation.footer","toc.follow","search.suggest","search.highlight","content.code.copy","content.tabs.link"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
       
         <script src="../../../javascripts/accordion.js"></script>
       
