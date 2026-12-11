@@ -1,146 +1,73 @@
-# Enhanced Live Docker Digital-Twin Validations (13 Twins Across All 5 Cartridges)
+# Enhanced Live Docker Digital-Twin Validations (28 Twins Across All 5 Cartridges)
 
 <div class="aryo-hero" markdown="1">
-<span class="aryo-hero-badge">100% 5-Cartridge Live Container Validation • Scenarios 51–63 • Zero Base-Code Modifications</span>
+<span class="aryo-hero-badge">100% Baseline Coverage (20/20) + 4 Next-Gen CPS-AI Twins • Scenarios 51–78 • Zero Base-Code Modifications</span>
 
-To bridge theoretical Deep Learning benchmarks with live containerized cyber-physical operations, thirteen flagship propositions and multi-domain scenarios from our workbench are validated inside **live multi-container Docker digital twins** (`matrix-nexus`, `matrix-edge-*`, `matrix-device-*`, and `matrix-apparatus`). Each twin boots an isolated `/24` bridge subnet (`10.240.151–163.0/24`), executes live C++20 verification probes across all **five production domain cartridges** (`ics-guard`, `ccsds-guard`, `motion-guard`, `vision-guard`, and `net-guard`), harvests real binary `.slab` (`0x534C4142`) and `.pcap`/`.pcapng` streams, and compiles non-parametric Wilcoxon statistical proofs.
+Twenty-eight propositions and multi-domain scenarios are validated inside **live multi-container Docker digital twins** on isolated `/24` bridge subnets (`10.240.151–178.0/24`) across all **five production domain cartridges** (`ics-guard`, `ccsds-guard`, `motion-guard`, `vision-guard`, `net-guard`) plus `aryo trism`, harvesting binary `.slab` (`0x534C4142`) and `.pcap`/`.pcapng` streams with Wilcoxon proofs.
 </div>
 
 <div class="aryo-stat-grid">
   <div class="aryo-stat-card">
-    <div class="aryo-stat-value">13 Live Twins</div>
-    <div class="aryo-stat-label">Scenarios 51–63 Executing Multi-Container Meshes on Subnets 10.240.151–163.0/24</div>
+    <div class="aryo-stat-value">28 Live Twins</div>
+    <div class="aryo-stat-label">Scenarios 51–78 on Subnets 10.240.151–178.0/24</div>
   </div>
   <div class="aryo-stat-card">
     <div class="aryo-stat-value">5 / 5 Cartridges</div>
-    <div class="aryo-stat-label">100% Live Coverage Across ics, ccsds, motion, vision, and net-guard</div>
+    <div class="aryo-stat-label">100% Live Coverage Across All Cartridges + aryo trism</div>
   </div>
   <div class="aryo-stat-card">
     <div class="aryo-stat-value">11.90–26.73 ns</div>
-    <div class="aryo-stat-label">Live C++20 RDTSCP Cartridge Gate Latencies Harvested During Twin Runs</div>
+    <div class="aryo-stat-label">Live C++20 RDTSCP Cartridge Gate Latencies</div>
   </div>
   <div class="aryo-stat-card">
-    <div class="aryo-stat-value">3 Q1 Pillars</div>
-    <div class="aryo-stat-label">Prop #17, Prop #05, and Prop #04 Master's Monographs + Elsevier / MDPI Manuscripts</div>
+    <div class="aryo-stat-value">6 Q1 Pillars</div>
+    <div class="aryo-stat-label">Prop #17, #05, #04, #21, #22 &amp; #26 Monographs + Q1 Manuscripts</div>
   </div>
 </div>
 
 ---
 
-## 1. 5-Cartridge Live Digital-Twin Architecture Schematic
+## 1. Complete 28-Twin Empirical Inventory (`Scenarios 51–78`)
 
-```mermaid
-flowchart TD
-    subgraph SCEN["13 Dedicated Live Docker Digital Twins (Scenarios 51–63)"]
-        S51["S51: Substation (Prop 01)"]
-        S52["S52: Water Drift (Prop 02)"]
-        S53["S53: 9-Node PMU (Prop 06)"]
-        S54["S54: UAV Swarm (Prop 10)"]
-        S55["S55: Surgical 4-Bus (Prop 09)"]
-        S56["S56: 5G UPF JIT (Prop 20)"]
-        S57["S57: 570-Ch XAI & Quarantine (Prop 04)"]
-        S58["S58: Shannon OOD HoneyNet (Prop 05)"]
-        S59["S59–S63: Survival TTB Suite (Prop 17)"]
-    end
-
-    subgraph CARTS["All 5 Production C++20 Domain Cartridges"]
-        ICS["ics-guard (12.05 ns)"]
-        CCSDS["ccsds-guard (26.73 ns)"]
-        MOT["motion-guard (14.02 ns)"]
-        VIS["vision-guard (16.36 ns)"]
-        NET["net-guard (11.90 ns + ML-KEM)"]
-    end
-
-    S51 & S52 & S53 & S57 & S58 --> ICS
-    S54 --> CCSDS
-    S55 --> MOT & VIS
-    S56 --> NET
-    S59 --> ICS & CCSDS & MOT & VIS & NET
-
-    ICS & CCSDS & MOT & VIS & NET -->|"Live Telemetry + .slab (0x534C4142)"| NEX["matrix-nexus (:50051 / :9443) & Wilcoxon Proofs"]
-```
-
----
-
-## 2. Unified 13-Twin Comparison Matrix
-
-| Parent Proposition | Enhanced Twin Module | Live Scenario & Subnet | Bound Cartridge(s) | Verified Empirical Outcome |
+| Scenario(s) | Enhanced Twin Module | Subnet | Bound Cartridge(s) | Verified Empirical Outcome |
 | :--- | :--- | :--- | :--- | :--- |
-| **Prop 01 (Track 07)** | `prop01_neuro_symbolic_substation` | `51_dl_neuro_symbolic_substation (10.240.151.0/24)` | `ics-guard (12.05 ns)` | `1.0000` F1, `1.0000` AUROC, `0` breaches ($p = 1.95\times 10^{-3}$) |
-| **Prop 02 (Track 08)** | `prop02_continual_drift_water` | `52_dl_continual_drift_water (10.240.152.0/24)` | `ics-guard` | `0.9832` Mean F1 vs. `0.5299` Static, `100.0%` Golden Recall |
-| **Prop 06 (Track 13)** | `prop06_gnn_9node_synchrophasor` | `53_dl_gnn_9node_synchrophasor (10.240.153.0/24)` | `ics-guard + nexus` | `1.0000` F1 vs. `0.5395` Node-MLP, `0.00%` FPR95 ($p = 3.91\times 10^{-3}$) |
-| **Prop 10 (Track 25)** | `prop10_saferl_uav_swarm_shield` | `54_dl_saferl_uav_swarm (10.240.154.0/24)` | `ccsds-guard (26.73 ns)` | `0` Violations / `3,000` steps vs. `2,178` Lagrangian ($p = 2.74\times 10^{-10}$) |
-| **Prop 09 (Track 71)** | `prop09_crossbus_surgical_vision` | `55_dl_crossbus_surgical_vision (10.240.155.0/24)` | `motion-guard + vision-guard` | `0.9956` F1 (`1.0000` AUROC) vs. `0.4549` Bus-A ($\Delta\text{sim} = 0.687$) |
-| **Prop 20 (Track 40)** | `prop20_ebpf_vaccine_5g_slicing` | `56_dl_ebpf_vaccine_5g_upf (10.240.156.0/24)` | `net-guard (11.90 ns) + xdp_drop.o` | `1.0000` Distilled F1 (`99.53%` fidelity), `41.84M EPS` (`0.84 µs`) |
-| **Prop 04 (Track 17)** | `prop04_xai_570_sensor_water` | `57` (`10.240.157.0/24`, **Stages 0–8**) | `ics-guard (12.05 ns)` | `96.33%` (`16-Ch`, `9.97 µs`) & `85.00%` (`570-Ch`, `54.48 µs`, `4,809.3×` vs. K-SHAP) Top-1; `97.33%` Surgical Quarantine (`0%` breaches) |
-| **Prop 05 (Track 23)** | `prop05_shannon_ood_honeynet_scada` | `58` (`10.240.158.0/24`, **Stages 0–8**) | `ics-guard (12.05 ns) + mock_plc` | `8.79 µs` ONNX (`ECE = 0.0000`); `99.97%` HoneyNet (`0` breaches); `1.0000` SKAB; `0.9994` AUROC & `100.0%` `TRITON` (`896` `pcapng` pkts) |
-| **Prop 17 (Scenarios 59–63)** | `prop17_*` Multi-Scenario Suite | `59–63` (`10.240.159–163.0/24`) | All 5 Cartridges Unified | `3.88–9.94 ms` MAE, `0.9916–0.9979` C-Index, `-84.8%` jerk, `74,018` real hardware windows |
+| **51** | `prop01_neuro_symbolic_substation` | `.151.0/24` | `ics-guard (12.05 ns)` | `1.0000` F1, `1.0000` AUROC, `0` breaches ($p = 1.95\times 10^{-3}$) |
+| **52** | `prop02_continual_drift_water` | `.152.0/24` | `ics-guard` | `0.9832` Mean F1 vs. `0.5299` Static, `100.0%` Golden Recall |
+| **53** | `prop06_gnn_9node_synchrophasor` | `.153.0/24` | `ics-guard + nexus` | `1.0000` F1 vs. `0.5395` Node-MLP, `0.00%` FPR95 ($p = 3.91\times 10^{-3}$) |
+| **54** | `prop10_saferl_uav_swarm_shield` | `.154.0/24` | `ccsds-guard (26.73 ns)` | `0` Violations / `3,000` steps vs. `2,178` Lagrangian ($p = 2.74\times 10^{-10}$) |
+| **55** | `prop09_crossbus_surgical_vision` | `.155.0/24` | `motion-guard + vision-guard` | `0.9956` F1 (`1.0000` AUROC) vs. `0.4549` Bus-A ($\Delta\text{sim} = 0.687$) |
+| **56** | `prop20_ebpf_vaccine_5g_slicing` | `.156.0/24` | `net-guard (11.90 ns) + xdp_drop.o` | `1.0000` Distilled F1 (`99.53%` fidelity), `41.84M EPS` (`0.84 µs`) |
+| **57** | `prop04_xai_570_sensor_water` (**Stages 0–8**) | `.157.0/24` | `ics-guard (12.05 ns)` | `96.33%` (`16-Ch`, `9.97 µs`) &amp; `85.00%` (`570-Ch`, `54.48 µs`, `4,809.3×` vs. K-SHAP); `97.33%` Surgical Quarantine |
+| **58** | `prop05_shannon_ood_honeynet_scada` (**Stages 0–8**) | `.158.0/24` | `ics-guard + mock_plc` | `8.79 µs` ONNX (`ECE = 0.0000`); `99.97%` HoneyNet; `1.0000` SKAB; `0.9994` AUROC &amp; `100.0%` `TRITON` |
+| **59–63** | `prop17_*` Survival TTB Suite (**Stages 0–7**) | `.159–163.0/24` | All 5 Cartridges | `3.88–9.94 ms` MAE, `0.9916–0.9979` C-Index, `-84.8%` jerk, `74,018` real hardware windows |
+| **64** | `prop11_pinn_bess_sensor_blinding` | `.164.0/24` | `ics-guard` | `1.0000` F1 / `1.0000` AUROC vs. `0.0000` blinded wire IDS (`100%` runaway interception, `3.40 µs` ONNX) |
+| **65** | `prop12_fno_gas_pipeline_pde` | `.165.0/24` | `ics-guard` | `1.0000` F1 / `1.0000` AUROC (`7.58 µs` real/imag DFT ONNX) |
+| **66** | `prop18_wavelet_wind_turbine_thd` | `.166.0/24` | `ics-guard` | `1.0000` F1 (`40/20 dB`), `0.9793` F1 / `1.0000` AUROC (`10 dB`) vs. `0.6789` RMS (`5.56 µs` ONNX) |
+| **67** | `prop03_whitebox_adversarial_substation` | `.167.0/24` | `ics-guard` | `42.34%` PGD-40 neural evasion neutralized to `0.00%` physical breaches by CBF (`0.8506` F1, `5.11 µs` ONNX) |
+| **68** | `prop07_packet_mae_transformer_net` | `.168.0/24` | `net-guard` | Distilled Student `1.0000` F1 / `1.0000` AUROC (`4.13 µs` ONNX, `11.1×` faster than Teacher `46.07 µs`) |
+| **69** | `prop08_causal_fault_vs_attack_cps` | `.169.0/24` | `ics-guard` | `0.9992` Causal DAG F1; cuts mechanical-wear false quarantines from `99.33%` to `0.00%` (`5.05 µs` ONNX) |
+| **70** | `prop13_deep_koopman_latent_cbf` | `.170.0/24` | `ics-guard` | `1.0000` F1 / `1.0000` AUROC, `22.5×` faster than 20-step RK4 (`4.81 µs` vs. `108.00 µs`) |
+| **71** | `prop14_liquid_ssm_ptp_jitter` | `.171.0/24` | `ics-guard` | `1.0000` F1 / `1.0000` AUROC under 50%+ PTP arrival jitter (`6.56 µs` ONNX) |
+| **72** | `prop15_physics_constrained_diffusion` | `.172.0/24` | `ics-guard` | `100.00%` physical plausibility pass rate vs. `14.00%` unconstrained diffusion (`7.46 µs` ONNX) |
+| **73** | `prop16_cbf_gated_test_time_training` | `.173.0/24` | `ics-guard` | `100.0%` attack recall under CBF-gated TTT (`13.94 µs` ONNX) |
+| **74** | `prop19_topological_homology_cobot` | `.174.0/24` | `motion-guard` | `1.0000` F1 / `1.0000` AUROC ($\Delta W_1 = 0.306$, `5.12 µs` ONNX) |
+| **75** | `prop21_counterfactual_cbf_recovery` (**Stages 0–8**) | `.175.0/24` | `ics-guard (12.05 ns)` | `267,577`-param `DTC-CBFNet` (`172.61 µs` ONNX); `100.00%` CBF feasibility &amp; uptime across 5 regimes (`66×–191×` vs. Wachter/DiCE); SKAB `100%`, NASA `93.44%`, UCI `62.75%` |
+| **76** | `prop22_disentangled_physics_bvae` (**Stages 0–8**) | `.176.0/24` | `ics-guard (12.05 ns)` | `261,830`-param RBF-HSIC Temporal $\beta$-VAE (`42.10 µs` ONNX); `0.9827` macro F1 &amp; `2.81%` FQR (`8.9×–35.6×` cut vs. SOTA); NASA `0.9639` F1 ($r_w=0.9988$), SKAB `0.8301`, UCI `0.9503` |
+| **77** | `prop24_watermark_distillation_ip` | `.177.0/24` | `net-guard` | `1.0000` task F1 &amp; `100.0%` TPM watermark retention after 30% pruning (`3.80 µs` ONNX, `0 ns` overhead) |
+| **78** | `prop26_trism_cbf_genai_copilot` (**Stages 0–8**) | `.178.0/24` | `ics-guard + aryo trism` | `275,268`-param Neuro-Symbolic Governor (`71.02 µs` ONNX + `148 ns` TRiSM + `12.05 ns` CBF); `0.9916` macro F1, **`0.00%` UPAR** across 5 regimes &amp; NASA/SKAB/UCI, `98.13%` fallback |
 
 ---
 
-## 3. Detailed Live Digital-Twin Empirical Reports
+## 2. Six-Pillar Master's Thesis &amp; Q1 Publication Portfolio
 
-### Scenarios 51–56 (Core 5-Cartridge Baseline Twins)
-* **Scenario 51 (`prop01_neuro_symbolic_substation`):** `ics-guard` (`12.05 ns`) + INT8 AE (`7.6 µs`) achieves `1.0000` F1, `1.0000` AUROC, and `0` unmitigated breaches ($p = 1.953 \times 10^{-3}$).
-* **Scenario 52 (`prop02_continual_drift_water`):** `xinfer-forge` gated continual adaptation achieves `0.9832` Mean Drifted F1 vs. `0.5299` static (`100.0%` Golden Recall, `BWT = +0.0000`).
-* **Scenario 53 (`prop06_gnn_9node_synchrophasor`):** `ST-Graph-Sentinel` achieves `1.0000` F1 and `0.00%` FPR95 vs. `0.5395` Node-MLP ($p = 3.906 \times 10^{-3}$).
-* **Scenario 54 (`prop10_saferl_uav_swarm_shield`):** `ccsds-guard` (`26.73 ns`) enforces `0` safety violations across `3,000` steps vs. `2,178` Lagrangian violations ($p = 2.741 \times 10^{-10}$).
-* **Scenario 55 (`prop09_crossbus_surgical_vision`):** 4-Bus InfoNCE hypersphere (`motion-guard` `14.02 ns` + `vision-guard` `16.36 ns`) achieves `0.9956` F1 and `1.0000` AUROC ($\Delta\text{sim} = 0.687$).
-* **Scenario 56 (`prop20_ebpf_vaccine_5g_slicing`):** Neural-to-eBPF `.spkg` synthesis (`3.47 ms`) achieves `1.0000` F1 (`99.53%` fidelity) at `41,840,000 EPS` (`0.84 µs` XDP drop, `11.90 ns` `net-guard`).
-
----
-
-### Scenario 57: Proposition #04 Upgraded Stages 0–8 (`prop04_xai_570_sensor_water`)
-
-**Live Subnet:** `10.240.157.0/24` | **Cartridge:** `ics-guard` (`12.05 ns`) | **Baseline SIMD Gate:** `97.67%` Top-1, `100.0%` Top-3 at `68.4 ns` (`7,755×` vs. KernelSHAP)
-
-1. **Stage 5 — Trained Dual-Head `AmortizedNeuralShapleyXAINet` ($D=16$ & $D=570$):**
-   * **16-Ch Coupled Water (`30,264` params, `126.4 KB` ONNX):** **`96.33%` Top-1**, **`100.00%` Top-3**, `0.9811` MRR, `0.1200` SSR (vs. `43.00%` Raw AE / KernelSHAP), streaming at **`9.972 µs`** ONNX (`100,283.8 fps`).
-   * **570-Sensor Full Plant (`271,066` params, `1.10 MB` ONNX):** **`85.00%` Top-1**, **`91.67%` Top-3**, `0.8864` MRR, `16.81 µs` batch (**`4,809.3×` faster** than `KernelSHAP-320`'s `80.84 ms` / `30.00%` Top-1), streaming at **`54.483 µs`** ONNX (`18,354.3 fps`).
-2. **Stage 6 — Coupled-Physics Stress & Closed-Loop Surgical Sensor Quarantine:**
-   * Across 5 stress regimes: `Coupled_Cascade` `97.33%`, `Bottleneck_Canceling_k3` `94.67%`, `Stealthy_1.4Sigma_Drift` `91.00%` (vs. `7.00%` K-SHAP), `20 dB` EMI `96.67%`, `10 dB` EMI `85.67%` (all $p = 1.953 \times 10^{-3}$).
-   * **Surgical Sensor Quarantine:** **`97.33%` continuous plant operation**, **`0.00%` physical breaches** (`8.85 µs` + `12.05 ns` `ics-guard`) vs. `0.00%` continuity under binary whole-plant trips.
-3. **Stage 7 — Fine-Tuned Temporal XAI on 3 Real Corpora:**
-   * **Real SKAB Physical Loops:** **`100.00%` Top-1**, **`100.00%` Top-3**, `0.0285` SSR, `36.330 µs` ONNX.
-   * **Real UCI 6-Axis Robot Force/Torque:** **`88.44%` Top-1**, **`100.00%` Top-3**, `0.9422` MRR, `0.1102` SSR, `47.997 µs` ONNX.
-   * **Real Wire `TRITON+DNP3` (`896` `pcapng` pkts):** **`100.00%` Top-1**, **`100.00%` Top-3**, `0.1309` SSR, `39.219 µs` ONNX.
-
-**Reproducible Live-Twin Execution:**
-```bash
-bash /home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop04_xai_570_sensor_water/run_enhanced_prop04.sh
-```
-
----
-
-### Scenario 58: Proposition #05 Upgraded Stages 0–8 (`prop05_shannon_ood_honeynet_scada`)
-
-**Live Subnet:** `10.240.158.0/24` | **Cartridge:** `ics-guard` (`12.05 ns`) + `mock_plc`
-
-1. **Stage 5 — Exact Calibration & ONNX Streaming (`CalibratedDualHeadOODNet`):**
-   * `15,348` params (`65 KB` ONNX), strict 80/20 ID train/calibration split, NLL Temperature Scaling ($T^* = 0.250$, unscaled $\mathrm{ECE} = 0.0000$, $\mathrm{Brier} = 0.0000$), Split-Conformal thresholds ($\alpha \in \{0.01, 0.02, 0.05\}$), streaming at **`8.786 µs`** mean (`28.608 µs` p99, `113,811.9 fps`).
-2. **Stage 6 — Hard Near-OOD Stress & Closed-Loop Shadow-Honeynet Deception:**
-   * Across 5 non-saturated regimes: `Stealthy_Coil_Mimicry` `1.0000`, `Low_Amplitude_Sensor_Drift` `1.0000`, `Protocol_Replay_With_Jitter` `0.9996`, `20 dB` EMI `1.0000`, `10 dB` EMI `1.0000` (all $p = 1.953 \times 10^{-3}$).
-   * **Closed-Loop Isolation:** **`3,185/3,186` (`99.97%`)** at $\alpha = 0.02$, **`0` physical breaches**.
-3. **Stage 7 — Real SKAB Cross-Faults & Dual `pcapng`/`libpcap` Wire `TRITON` Validation:**
-   * **Real SKAB Cross-Faults (Valve-2 + Rotor unseen):** **`1.0000` AUROC**, **`0.00%` FPR95**, `100.0%` recall at `0.38%` false redirect ($\alpha=0.02$), `31.795 µs` ONNX.
-   * **Real Port-Agnostic Wire (`triton_malware_exec.pcap` `896` `pcapng` pkts + `dnp3_pipe.pcap` vs. `20k` Modbus pkts):** **`0.9994` AUROC**, **`0.11%` FPR95**, **`100.0%` Triton capture** at `0.23%` false redirect ($\alpha=0.02$), `31.498 µs` ONNX (`31,748.4 fps`).
-
-**Reproducible Live-Twin Execution:**
-```bash
-bash /home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop05_shannon_ood_honeynet_scada/run_enhanced_prop05.sh
-```
-
----
-
-### Scenarios 59–63: Proposition #17 Multi-Scenario Survival TTB Suite
-* **Subnets `10.240.159–163.0/24` (All 5 Cartridges Unified):** `3.88–9.94 ms` Survival TTB MAE, `0.9916–0.9979` C-Index, **`-84.8%`** peak control jerk reduction, `0.0%` false recovery trips, validated across `74,018` real hardware windows (UCI 6-Axis Robot, SKAB Valves/Rotors, NASA 18650).
-
----
-
-## 4. Tri-Pillar Master's Thesis & Q1 Journal Portfolio (`/home/kami/sentinel-docs/temp/academic_thesis_and_preprints/`)
-
-| Academic Pillar | Monograph | Bilingual Form No. 2 Proposals | Q1 Journal & MDPI Manuscripts |
+| Academic Pillar | Monograph | Bilingual Form No. 2 Proposals | Q1 Journal &amp; MDPI Manuscripts |
 | :--- | :--- | :--- | :--- |
-| **Pillar 1: Prop #17 (Survival TTB & CBF)** | `thesis_prop17_integrated_5scenarios/main.pdf` (**102 pp**) + 5 standalone theses (~87 pp each) | English & Persian (`XePersian`) | `journal_prop17_elsevier/main.pdf` (**10 pp**, *Reliability Engineering & System Safety*) |
-| **Pillar 2: Prop #05 (Entropy XDR & HoneyNet)** | `thesis_prop05_ood_honeynet/main.pdf` (**91 pp**, `0` undefined refs) | `proposal_prop05_english.pdf` (`7 pp`) & `persian.pdf` (`7 pp`) | `journal_prop05_elsevier/main.pdf` (*Computers & Security*) + `journal_prop05_mdpi/main.pdf` (**11 pp**, MDPI *Sensors*) |
-| **Pillar 3: Prop #04 (Amortized XAI & Quarantine)** | `thesis_prop04_xai_water/main.pdf` (**90+ pp**, formal proofs & SHA-256 audit) | `proposal_prop04_english.pdf` (`7 pp`) & `persian.pdf` (`6 pp`) | `journal_prop04_elsevier/main.pdf` (*Engineering Applications of AI*) + `journal_prop04_mdpi/main.pdf` (MDPI *Sensors*) |
+| **Pillar #1: Prop #17 (Survival TTB)** | `thesis_prop17_integrated_5scenarios/main.pdf` (**102 pp**) | English &amp; Persian | `journal_prop17_elsevier/main.pdf` (**10 pp**, *RESS*) |
+| **Pillar #2: Prop #05 (OOD HoneyNet)** | `thesis_prop05_ood_honeynet/main.pdf` (**91 pp**) | English (`7 pp`) &amp; Persian (`7 pp`) | `journal_prop05_elsevier/main.pdf` (*C&amp;S*) + `journal_prop05_mdpi/main.pdf` (**11 pp**, *Sensors*) |
+| **Pillar #3: Prop #04 (Shapley XAI)** | `thesis_prop04_xai_water/main.pdf` (**93 pp**) | English (`7 pp`) &amp; Persian (`6 pp`) | `journal_prop04_elsevier/main.pdf` (*EAAI*) + `journal_prop04_mdpi/main.pdf` (*Sensors*) |
+| **Pillar #4: Prop #21 (Counterfactual CBF)** | `thesis_prop21_counterfactual_cbf/main.pdf` (**94 pp**) | English (`7 pp`) &amp; Persian (`7 pp`) | `journal_prop21_elsevier/main.pdf` (**10 pp**, *EAAI*) + `journal_prop21_mdpi/main.pdf` (**11 pp**, *Sensors*) |
+| **Pillar #5: Prop #22 (Disentangled $\beta$-VAE)** | `thesis_prop22_disentangled_bvae/main.pdf` (**92 pp**) | English (`7 pp`) &amp; Persian (`7 pp`) | `journal_prop22_elsevier/main.pdf` (**10 pp**, *EAAI*) + `journal_prop22_mdpi/main.pdf` (**11 pp**, *Sensors*) |
+| **Pillar #6: Prop #26 (TRiSM + CBF Copilot)** | `thesis_prop26_trism_cbf_copilot/main.pdf` (**95 pp**) | English (`7 pp`) &amp; Persian (`7 pp`) | `journal_prop26_elsevier/main.pdf` (**10 pp**, *EAAI*) + `journal_prop26_mdpi/main.pdf` (**11 pp**, *Sensors*) |
+| **Flagship Preprint (v2.0 Qualification)** | `preprint_industrial_qualification_v2/main.pdf` (**23 pp**) | `arxiv_ssrn_preprints_bundle.tar.gz` | Cites SSRN `10.2139/ssrn.7753821` &amp; Zenodo `10.5281/zenodo.23598779` |
+
+[**Explore the `36/36 [PASS]` Deep Six-Layer Industrial Qualification Platform v2.0 &rarr;**](22_industrial_qualification_v2.md)
