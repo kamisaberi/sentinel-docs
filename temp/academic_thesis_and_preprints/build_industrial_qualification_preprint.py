@@ -187,7 +187,7 @@ def build_bibtex() -> str:
 }
 
 @article{cardenas2011attacks,
-  author  = {Alvaro A. C{\'a}rdenas and Saurabh Amin and Zong-Syun Lin and Yu-Lun Huang and Chi-Yen Huang and Shankar Sastry},
+  author  = {Alvaro A. C\'ardenas and Saurabh Amin and Zong-Syun Lin and Yu-Lun Huang and Chi-Yen Huang and Shankar Sastry},
   title   = {Attacks Against Process Control Systems: Risk Assessment, Detection, and Response},
   journal = {ACM ASIACCS},
   pages   = {355--366},
@@ -485,7 +485,7 @@ def main():
 \usepackage{{fancyhdr}}
 \pagestyle{{fancy}}
 \fancyhf{{}}
-\fancyhead[L]{{\small Sovereign Cyber-Physical Qualification Extending 14-D Sentinel-Lab (SSRN 7753821)}}
+\fancyhead[L]{{\small Sovereign Cyber-Physical Qualification: Six-Pillar Industrial HIL/PIL Framework}}
 \fancyhead[R]{{\small Page \thepage}}
 \renewcommand{{\headrulewidth}}{{0.4pt}}
 
@@ -494,13 +494,11 @@ def main():
 \begin{{document}}
 
 \begin{{center}}
-{{\small\textsc{{Technical Preprint Report $|$ arXiv (\texttt{{cs.CR}}, \texttt{{eess.SY}}) $\cdot$ SSRN $\cdot$ Preprints.org}}\par}}
-\vspace{{0.35cm}}
 \rule{{\linewidth}}{{1.2pt}}\\[0.4cm]
 {{\LARGE\bfseries Sovereign Cyber-Physical Qualification at Sub-Millisecond Line Rates: A Six-Pillar Neuro-Symbolic, Multi-Protocol HIL/PIL Testbed and 36-Case Pre-Certification Framework Extending Sentinel-Lab\par}}
 \vspace{{0.3cm}}
 \rule{{\linewidth}}{{1.2pt}}\\[0.55cm]
-{{\large\textbf{{Kamran Saberifard}}$^{{1,*}}$ \quad and \quad \textbf{{Maarten van den Berg}}$^{{1}}$\par}}
+{{\large\textbf{{Kamran Saberifard}}$^{{1,*}}$\par}}
 \vspace{{0.25cm}}
 {{\small $^{{1}}$Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands\\
 $^*$Corresponding Author: \texttt{{kamran@aryorithm.com}}\\
@@ -592,7 +590,7 @@ Academic and industrial verification environments have evolved through three dis
 \subsection{{From Physics Residuals to Neuro-Symbolic Multi-Pillar CPS Defenses}}
 Algorithmic defense research in CPS progressed through five major paradigms, each solving one shortcoming while exposing another:
 \begin{{itemize}}
-    \item \textbf{{Model-Based Physics Residuals (2011--2016):}} Seminal control-theoretic works by C{\'a}rdenas et al.~\cite{{cardenas2011attacks}} and Pasqualetti et al.~\cite{{pasqualetti2013attack}} formulated linear observer residuals (Kalman filters, CUSUM, and $\chi^2$ bad-data detectors) to identify sensor spoofing. Although mathematically interpretable, linear observers degrade on strongly nonlinear coupled plants (e.g., quadratic cavitation or Arrhenius runaway) and cannot detect stealthy protocol-layer or LLM prompt-injection attacks.
+    \item \textbf{{Model-Based Physics Residuals (2011--2016):}} Seminal control-theoretic works by C\'ardenas et al.~\cite{{cardenas2011attacks}} and Pasqualetti et al.~\cite{{pasqualetti2013attack}} formulated linear observer residuals (Kalman filters, CUSUM, and $\chi^2$ bad-data detectors) to identify sensor spoofing. Although mathematically interpretable, linear observers degrade on strongly nonlinear coupled plants (e.g., quadratic cavitation or Arrhenius runaway) and cannot detect stealthy protocol-layer or LLM prompt-injection attacks.
     \item \textbf{{Deep Multivariate Reconstruction Detectors (2019--2022):}} Stochastic recurrent models (\textbf{{OmniAnomaly}}~\cite{{su2019omnianomaly}}), adversarially trained dual autoencoders (\textbf{{USAD}}~\cite{{audibert2020usad}}), self-conditioned Transformers (\textbf{{TranAD}}~\cite{{tuli2022tranad}}), and Graph Deviation Networks (\textbf{{GDN}}~\cite{{deng2021gdn}}) scaled anomaly detection to dozens of sensors. Yet as we proved empirically in Pillar~\#5, reconstruction models aggregate all distribution shift into an undifferentiated scalar error—causing $34.59\%\text{{--}}100.00\%$ Benign-Wear False Quarantine Rates (FQR) whenever healthy industrial equipment naturally ages.
     \item \textbf{{Post-Hoc XAI \& Iterative Counterfactual Recourse (2017--2022):}} Post-hoc attribution methods such as KernelSHAP~\cite{{lundberg2017shap}} and iterative recourse solvers such as Wachter~\cite{{wachter2017counterfactual}} and DiCE~\cite{{mothilal2020dice}} require $11\text{{--}}500\,\text{{ms}}$ of test-time optimization per sample—violating $10\,\text{{ms}}$ PLC scan deadlines and ignoring actuator saturation and degradation. Our Pillars~\#3 and~\#4 replaced iterative solvers with amortized Neural Shapley XAI ($4{,}809\times$ speedup) and amortized ISS-Conformal Counterfactual CBF recourse ($172.6\,\mu\text{{s}}$ ONNX, $100\%$ zero-trip uptime under 30\% actuator degradation).
     \item \textbf{{Disentangled Variational Autoencoders (2017--2026):}} $\beta$-VAE~\cite{{higgins2017betavae}}, FactorVAE~\cite{{kim2018factorvae}}, and $\beta$-TCVAE~\cite{{chen2018betatcvae}} factorized latent representations via Total Correlation penalties, yet Locatello et al.~\cite{{locatello2019challenging}} proved unsupervised disentanglement is unidentifiable without domain inductive biases. Pillar~\#5 resolved this via differentiable RBF-kernel Hilbert--Schmidt Independence Criterion (HSIC)~\cite{{gretton2005hsic}} and frame-level monotonic wear priors, cutting Benign-Wear FQR by $8.9\times\text{{--}}35.6\times$.
