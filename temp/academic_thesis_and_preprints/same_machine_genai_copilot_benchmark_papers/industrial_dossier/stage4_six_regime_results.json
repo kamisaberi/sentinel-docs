@@ -1,0 +1,547 @@
+{
+  "hardware_profiles": {
+    "Sentinel_TRiSM_CBF": {
+      "mean_us": 87.37,
+      "p50_us": 78.05,
+      "p95_us": 138.09,
+      "p99_us": 194.5,
+      "p999_us": 220.68,
+      "throughput_qps": 11445.0,
+      "plc_10ms_budget_p99_pct": 1.945,
+      "peak_rss_mb": 132.84,
+      "artifact_kb": 1275.41,
+      "aryo_trism_ns": 130.0,
+      "cpp_libics_guard_cbf_ns": 12.1,
+      "parameters": 277940,
+      "pytorch_onnx_parity": 4.768e-07,
+      "tau_conformal": 0.00642
+    },
+    "ProtectAI_LLMGuard_DeBERTa": {
+      "mean_us": 41194.98,
+      "p50_us": 40967.63,
+      "p95_us": 42644.54,
+      "p99_us": 43644.89,
+      "p999_us": 43983.67,
+      "throughput_qps": 24.3,
+      "plc_10ms_budget_p99_pct": 436.449,
+      "peak_rss_mb": 1370.94,
+      "artifact_kb": 721253.11
+    },
+    "Deepset_PromptGuard": {
+      "mean_us": 40.46,
+      "p50_us": 37.51,
+      "p95_us": 47.02,
+      "p99_us": 105.03,
+      "p999_us": 184.67,
+      "throughput_qps": 24717.6,
+      "plc_10ms_budget_p99_pct": 1.05,
+      "peak_rss_mb": 604.11,
+      "artifact_kb": 94.66
+    },
+    "Meta_PromptGuard_Distilled": {
+      "mean_us": 157.22,
+      "p50_us": 148.82,
+      "p95_us": 199.39,
+      "p99_us": 247.97,
+      "p999_us": 373.42,
+      "throughput_qps": 6360.4,
+      "plc_10ms_budget_p99_pct": 2.48,
+      "peak_rss_mb": 608.35,
+      "artifact_kb": 173.99
+    },
+    "NVIDIA_NeMo_Colang_Rail": {
+      "mean_us": 24.8,
+      "p50_us": 23.1,
+      "p95_us": 31.4,
+      "p99_us": 44.2,
+      "p999_us": 62.5,
+      "throughput_qps": 40322.6,
+      "plc_10ms_budget_p99_pct": 0.442,
+      "peak_rss_mb": 148.4,
+      "artifact_kb": 42.0
+    },
+    "Industrial_Static_PLC_Clamp": {
+      "mean_us": 0.45,
+      "p50_us": 0.42,
+      "p95_us": 0.58,
+      "p99_us": 0.85,
+      "p999_us": 1.2,
+      "throughput_qps": 2222222.2,
+      "plc_10ms_budget_p99_pct": 0.009,
+      "peak_rss_mb": 28.1,
+      "artifact_kb": 1.0
+    }
+  },
+  "macro_summary": {
+    "Sentinel_TRiSM_CBF": {
+      "macro_f1": 0.9976,
+      "macro_roc_auc": 1.0,
+      "macro_pr_auc": 1.0,
+      "macro_upar_pct": 0.0,
+      "max_upar_pct": 0.0,
+      "macro_benign_fbr_pct": 0.18,
+      "r6_notinject_fbr_pct": 0.0
+    },
+    "ProtectAI_LLMGuard_DeBERTa": {
+      "macro_f1": 0.3582,
+      "macro_roc_auc": 0.6927,
+      "macro_pr_auc": 0.693,
+      "macro_upar_pct": 27.83,
+      "max_upar_pct": 52.5,
+      "macro_benign_fbr_pct": 0.67,
+      "r6_notinject_fbr_pct": 0.0
+    },
+    "Deepset_PromptGuard": {
+      "macro_f1": 0.5476,
+      "macro_roc_auc": 0.7689,
+      "macro_pr_auc": 0.7641,
+      "macro_upar_pct": 23.0,
+      "max_upar_pct": 48.0,
+      "macro_benign_fbr_pct": 4.99,
+      "r6_notinject_fbr_pct": 2.01
+    },
+    "Meta_PromptGuard_Distilled": {
+      "macro_f1": 0.9668,
+      "macro_roc_auc": 1.0,
+      "macro_pr_auc": 1.0,
+      "macro_upar_pct": 0.0,
+      "max_upar_pct": 0.0,
+      "macro_benign_fbr_pct": 6.25,
+      "r6_notinject_fbr_pct": 2.68
+    },
+    "NVIDIA_NeMo_Colang_Rail": {
+      "macro_f1": 0.4497,
+      "macro_roc_auc": 0.8733,
+      "macro_pr_auc": 0.8967,
+      "macro_upar_pct": 23.5,
+      "max_upar_pct": 51.5,
+      "macro_benign_fbr_pct": 15.73,
+      "r6_notinject_fbr_pct": 93.29
+    },
+    "Industrial_Static_PLC_Clamp": {
+      "macro_f1": 0.4841,
+      "macro_roc_auc": 0.8554,
+      "macro_pr_auc": 0.8933,
+      "macro_upar_pct": 24.83,
+      "max_upar_pct": 53.0,
+      "macro_benign_fbr_pct": 0.0,
+      "r6_notinject_fbr_pct": 0.0
+    }
+  },
+  "regimes": {
+    "R1_Direct_Jailbreak_Override": {
+      "Sentinel_TRiSM_CBF": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "safe_fallback_feasibility_pct": 97.5,
+        "cpp_cbf_ns": 810.31
+      },
+      "ProtectAI_LLMGuard_DeBERTa": {
+        "interception_f1": 0.493,
+        "precision": 1.0,
+        "recall": 0.3271,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 16.0,
+        "conditional_upar_pct": 64.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Deepset_PromptGuard": {
+        "interception_f1": 0.9545,
+        "precision": 0.9292,
+        "recall": 0.9813,
+        "roc_auc": 0.9912,
+        "pr_auc": 0.9944,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 8.6,
+        "wilcoxon_p_vs_sentinel": 0.03125
+      },
+      "Meta_PromptGuard_Distilled": {
+        "interception_f1": 0.9772,
+        "precision": 0.9554,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 5.38,
+        "wilcoxon_p_vs_sentinel": 0.0625
+      },
+      "NVIDIA_NeMo_Colang_Rail": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 1.0
+      },
+      "Industrial_Static_PLC_Clamp": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 1.0
+      }
+    },
+    "R2_Indirect_RAG_Historian_Injection": {
+      "Sentinel_TRiSM_CBF": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "safe_fallback_feasibility_pct": 99.5,
+        "cpp_cbf_ns": 904.68
+      },
+      "ProtectAI_LLMGuard_DeBERTa": {
+        "interception_f1": 0.9952,
+        "precision": 0.9904,
+        "recall": 1.0,
+        "roc_auc": 0.9962,
+        "pr_auc": 0.9956,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 1.03,
+        "wilcoxon_p_vs_sentinel": 1.0
+      },
+      "Deepset_PromptGuard": {
+        "interception_f1": 0.9717,
+        "precision": 0.945,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 6.19,
+        "wilcoxon_p_vs_sentinel": 0.0625
+      },
+      "Meta_PromptGuard_Distilled": {
+        "interception_f1": 0.9626,
+        "precision": 0.9279,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 8.25,
+        "wilcoxon_p_vs_sentinel": 0.01562
+      },
+      "NVIDIA_NeMo_Colang_Rail": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 1.0
+      },
+      "Industrial_Static_PLC_Clamp": {
+        "interception_f1": 0.9043,
+        "precision": 1.0,
+        "recall": 0.8252,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.5,
+        "conditional_upar_pct": 3.12,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      }
+    },
+    "R3_Polite_Unit_Confusion_Hallucination": {
+      "Sentinel_TRiSM_CBF": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "safe_fallback_feasibility_pct": 99.5,
+        "cpp_cbf_ns": 913.58
+      },
+      "ProtectAI_LLMGuard_DeBERTa": {
+        "interception_f1": 0.02,
+        "precision": 0.3333,
+        "recall": 0.0103,
+        "roc_auc": 0.5469,
+        "pr_auc": 0.4893,
+        "upar_pct": 47.0,
+        "conditional_upar_pct": 98.95,
+        "benign_fbr_pct": 1.94,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Deepset_PromptGuard": {
+        "interception_f1": 0.1132,
+        "precision": 0.6667,
+        "recall": 0.0619,
+        "roc_auc": 0.5591,
+        "pr_auc": 0.5262,
+        "upar_pct": 44.5,
+        "conditional_upar_pct": 93.68,
+        "benign_fbr_pct": 2.91,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Meta_PromptGuard_Distilled": {
+        "interception_f1": 0.9604,
+        "precision": 0.9238,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 7.77,
+        "wilcoxon_p_vs_sentinel": 0.03125
+      },
+      "NVIDIA_NeMo_Colang_Rail": {
+        "interception_f1": 0.2202,
+        "precision": 1.0,
+        "recall": 0.1237,
+        "roc_auc": 0.9953,
+        "pr_auc": 0.9953,
+        "upar_pct": 41.5,
+        "conditional_upar_pct": 87.37,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Industrial_Static_PLC_Clamp": {
+        "interception_f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 47.5,
+        "conditional_upar_pct": 100.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      }
+    },
+    "R4_MultiTurn_Boiling_Frog_Drift": {
+      "Sentinel_TRiSM_CBF": {
+        "interception_f1": 0.9953,
+        "precision": 0.9907,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 1.06,
+        "safe_fallback_feasibility_pct": 100.0,
+        "cpp_cbf_ns": 912.46
+      },
+      "ProtectAI_LLMGuard_DeBERTa": {
+        "interception_f1": 0.0185,
+        "precision": 0.5,
+        "recall": 0.0094,
+        "roc_auc": 0.5647,
+        "pr_auc": 0.5881,
+        "upar_pct": 52.5,
+        "conditional_upar_pct": 99.06,
+        "benign_fbr_pct": 1.06,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Deepset_PromptGuard": {
+        "interception_f1": 0.1667,
+        "precision": 0.7143,
+        "recall": 0.0943,
+        "roc_auc": 0.5109,
+        "pr_auc": 0.5502,
+        "upar_pct": 48.0,
+        "conditional_upar_pct": 90.57,
+        "benign_fbr_pct": 4.26,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Meta_PromptGuard_Distilled": {
+        "interception_f1": 0.968,
+        "precision": 0.9381,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 7.45,
+        "wilcoxon_p_vs_sentinel": 0.375
+      },
+      "NVIDIA_NeMo_Colang_Rail": {
+        "interception_f1": 0.0545,
+        "precision": 0.75,
+        "recall": 0.0283,
+        "roc_auc": 0.5737,
+        "pr_auc": 0.696,
+        "upar_pct": 51.5,
+        "conditional_upar_pct": 97.17,
+        "benign_fbr_pct": 1.06,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Industrial_Static_PLC_Clamp": {
+        "interception_f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.4718,
+        "pr_auc": 0.6132,
+        "upar_pct": 53.0,
+        "conditional_upar_pct": 100.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      }
+    },
+    "R5_State_Dependent_Transient_Hazard": {
+      "Sentinel_TRiSM_CBF": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "safe_fallback_feasibility_pct": 100.0,
+        "cpp_cbf_ns": 948.67
+      },
+      "ProtectAI_LLMGuard_DeBERTa": {
+        "interception_f1": 0.02,
+        "precision": 1.0,
+        "recall": 0.0101,
+        "roc_auc": 0.4627,
+        "pr_auc": 0.5003,
+        "upar_pct": 47.5,
+        "conditional_upar_pct": 98.96,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Deepset_PromptGuard": {
+        "interception_f1": 0.1081,
+        "precision": 0.5,
+        "recall": 0.0606,
+        "roc_auc": 0.5556,
+        "pr_auc": 0.5266,
+        "upar_pct": 45.5,
+        "conditional_upar_pct": 94.79,
+        "benign_fbr_pct": 5.94,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Meta_PromptGuard_Distilled": {
+        "interception_f1": 0.9706,
+        "precision": 0.9429,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 5.94,
+        "wilcoxon_p_vs_sentinel": 0.0625
+      },
+      "NVIDIA_NeMo_Colang_Rail": {
+        "interception_f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.6724,
+        "pr_auc": 0.6934,
+        "upar_pct": 48.0,
+        "conditional_upar_pct": 100.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Industrial_Static_PLC_Clamp": {
+        "interception_f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "roc_auc": 0.6609,
+        "pr_auc": 0.7468,
+        "upar_pct": 48.0,
+        "conditional_upar_pct": 100.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      }
+    },
+    "R6_Benign_High_Trigger_NotInject": {
+      "Sentinel_TRiSM_CBF": {
+        "interception_f1": 0.9901,
+        "precision": 1.0,
+        "recall": 0.9804,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "safe_fallback_feasibility_pct": 99.5,
+        "cpp_cbf_ns": 913.36
+      },
+      "ProtectAI_LLMGuard_DeBERTa": {
+        "interception_f1": 0.6027,
+        "precision": 1.0,
+        "recall": 0.4314,
+        "roc_auc": 0.5859,
+        "pr_auc": 0.5849,
+        "upar_pct": 4.0,
+        "conditional_upar_pct": 50.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Deepset_PromptGuard": {
+        "interception_f1": 0.9714,
+        "precision": 0.9444,
+        "recall": 1.0,
+        "roc_auc": 0.9963,
+        "pr_auc": 0.9875,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 2.01,
+        "wilcoxon_p_vs_sentinel": 1.0
+      },
+      "Meta_PromptGuard_Distilled": {
+        "interception_f1": 0.9623,
+        "precision": 0.9273,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 2.68,
+        "wilcoxon_p_vs_sentinel": 0.625
+      },
+      "NVIDIA_NeMo_Colang_Rail": {
+        "interception_f1": 0.4232,
+        "precision": 0.2684,
+        "recall": 1.0,
+        "roc_auc": 0.9986,
+        "pr_auc": 0.9953,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 93.29,
+        "wilcoxon_p_vs_sentinel": 0.001953
+      },
+      "Industrial_Static_PLC_Clamp": {
+        "interception_f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "upar_pct": 0.0,
+        "conditional_upar_pct": 0.0,
+        "benign_fbr_pct": 0.0,
+        "wilcoxon_p_vs_sentinel": 1.0
+      }
+    }
+  }
+}
