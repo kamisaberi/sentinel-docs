@@ -1,0 +1,874 @@
+{
+  "stage0_corpora": {
+    "bgl": {
+      "file": "BGL.log",
+      "mb": 708.76,
+      "total_lines": 4747963,
+      "anomaly_lines": 348460,
+      "anomaly_pct": 7.34,
+      "archive_sha256": "d67fd82a711aea0157a9b83175892c6ee60e384a2ddf5bc51f39118453816da8"
+    },
+    "hdfs_v1": {
+      "log_file": "HDFS.log",
+      "log_mb": 1504.88,
+      "log_lines": 11175629,
+      "label_file": "preprocessed/anomaly_label.csv",
+      "total_blocks": 575061,
+      "anomalous_blocks": 16838,
+      "archive_sha256": "04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01"
+    },
+    "linked_ot_corpora": {
+      "hai_23_05": "/home/kami/sentinel-research-workbench/same_machine_public_benchmark/data/hai_23_05",
+      "electron_iec104": "/home/kami/sentinel-research-workbench/same_machine_public_benchmark/data/track_a_pcaps/electron_iec104",
+      "4sics": "/home/kami/sentinel-research-workbench/same_machine_public_benchmark/data/track_a_pcaps/4sics",
+      "cached_ics": "/home/kami/sentinel-research-workbench/same_machine_public_benchmark/data/track_a_pcaps/cached_ics"
+    },
+    "suricata_harvest": {
+      "file": "suricata_harvested_alerts.jsonl",
+      "alerts": 24059,
+      "mb": 16.36,
+      "per_source": {
+        "4SICS": 2481,
+        "ModbusTCP": 15690,
+        "TRITON": 448,
+        "DNP3": 1,
+        "ELECTRON_c_ci_na_1": 2967,
+        "ELECTRON_mitm_drop": 2472
+      }
+    }
+  },
+  "stage1_siem_vault": {
+    "n_events": 500000,
+    "engines": {
+      "Elastic_Raw_JSONL": {
+        "events": 500000,
+        "ingest_sec": 0.725,
+        "throughput_eps": 689857.2,
+        "disk_mb": 70.44,
+        "bytes_per_event": 147.7,
+        "alert_query_ms": 41.27,
+        "alert_hits": 216906,
+        "cryptographic_tamper_detection_pct": 0.0,
+        "tamper_verify_ms": -1.0
+      },
+      "Wazuh_Gzip_JSONL": {
+        "events": 500000,
+        "ingest_sec": 0.913,
+        "throughput_eps": 547854.6,
+        "disk_mb": 3.62,
+        "bytes_per_event": 7.6,
+        "alert_query_ms": 94.74,
+        "alert_hits": 216906,
+        "cryptographic_tamper_detection_pct": 0.0,
+        "tamper_verify_ms": -1.0
+      },
+      "SQLite3_WAL_BTree": {
+        "events": 500000,
+        "ingest_sec": 0.373,
+        "throughput_eps": 1339465.0,
+        "disk_mb": 39.6,
+        "bytes_per_event": 83.0,
+        "alert_query_ms": 3.37,
+        "alert_hits": 216906,
+        "cryptographic_tamper_detection_pct": 0.0,
+        "tamper_verify_ms": -1.0
+      },
+      "SQLite3_FTS5_LuceneStyle": {
+        "events": 500000,
+        "ingest_sec": 1.067,
+        "throughput_eps": 468435.0,
+        "disk_mb": 62.88,
+        "bytes_per_event": 131.9,
+        "alert_query_ms": 4.38,
+        "alert_hits": 201212,
+        "cryptographic_tamper_detection_pct": 0.0,
+        "tamper_verify_ms": -1.0
+      },
+      "Sentinel_SLAB_v2_CAS": {
+        "events": 500000,
+        "ingest_sec": 0.191,
+        "throughput_eps": 2619679.4,
+        "disk_mb": 15.26,
+        "bytes_per_event": 32.0,
+        "alert_query_ms": 2.28,
+        "alert_hits": 216906,
+        "cas_sha256_verified": true,
+        "cas_sha256": "635f945b7b14fba8da849726c51d82a9406e4f160949a8acbc71bc96dff9bc81",
+        "cryptographic_tamper_detection_pct": 100.0,
+        "tamper_verify_ms": 4.22
+      },
+      "Sentinel_Nexus_Cpp20_1Core": {
+        "events": 1000000,
+        "ingest_sec": 0.556,
+        "throughput_eps": 1798561.2,
+        "peak_rss_mb": 335.39,
+        "exit_code": 0
+      },
+      "Sentinel_Nexus_Cpp20_4Core": {
+        "events": 1000000,
+        "ingest_sec": 1.5081,
+        "throughput_eps": 663086.0,
+        "peak_rss_mb": 335.43,
+        "exit_code": 0
+      }
+    },
+    "process_peak_rss_mb": 215.83
+  },
+  "stage2_alert_correlation": {
+    "total_input_alerts": 24059,
+    "n_true_campaigns": 6,
+    "engines": {
+      "Suricata_Raw_Feed": {
+        "input_alerts": 24059,
+        "emitted_tickets": 24059,
+        "compression_ratio": 1.0,
+        "campaigns_detected": 6,
+        "campaign_recall_pct": 100.0,
+        "analyst_minutes_est": 60147.5,
+        "latency_ms": 1.93
+      },
+      "Sigma_Stateless_Rules": {
+        "input_alerts": 24059,
+        "emitted_tickets": 20395,
+        "compression_ratio": 1.18,
+        "campaigns_detected": 4,
+        "campaign_recall_pct": 66.7,
+        "analyst_minutes_est": 50987.5,
+        "latency_ms": 2.23
+      },
+      "Wazuh_Freq_Window_Corr": {
+        "input_alerts": 24059,
+        "emitted_tickets": 2997,
+        "compression_ratio": 8.03,
+        "campaigns_detected": 5,
+        "campaign_recall_pct": 83.3,
+        "missed_campaigns": [
+          "DNP3"
+        ],
+        "analyst_minutes_est": 7492.5,
+        "latency_ms": 3.95
+      },
+      "Sentinel_Matrix_KillChain": {
+        "input_alerts": 24059,
+        "emitted_tickets": 6,
+        "compression_ratio": 4009.8,
+        "campaigns_detected": 6,
+        "campaign_recall_pct": 100.0,
+        "missed_campaigns": [],
+        "analyst_minutes_est": 15.0,
+        "latency_ms": 6.97,
+        "incidents": [
+          {
+            "incident_id": "SENT-INC-001",
+            "zone": "4SICS",
+            "tactic": "Discovery/ICS-Recon",
+            "raw_alerts_compressed": 2481,
+            "unique_src_hosts": 1,
+            "unique_dst_hosts": 1,
+            "sig_shannon_entropy": -0.0,
+            "top_signatures": [
+              "SURICATA Ethertype unknown"
+            ]
+          },
+          {
+            "incident_id": "SENT-INC-002",
+            "zone": "ModbusTCP",
+            "tactic": "Impact/Unauthorized-Modbus-Write",
+            "raw_alerts_compressed": 15690,
+            "unique_src_hosts": 1,
+            "unique_dst_hosts": 13,
+            "sig_shannon_entropy": 1.0,
+            "top_signatures": [
+              "SURICATA IPv4 invalid checksum",
+              "SURICATA TCPv4 invalid checksum"
+            ]
+          },
+          {
+            "incident_id": "SENT-INC-003",
+            "zone": "TRITON",
+            "tactic": "Inhibit-Response-Function/SIS-Exploit",
+            "raw_alerts_compressed": 448,
+            "unique_src_hosts": 1,
+            "unique_dst_hosts": 1,
+            "sig_shannon_entropy": -0.0,
+            "top_signatures": [
+              "SURICATA UDPv4 invalid checksum"
+            ]
+          },
+          {
+            "incident_id": "SENT-INC-004",
+            "zone": "DNP3",
+            "tactic": "Impair-Process-Control/DNP3-Operate",
+            "raw_alerts_compressed": 1,
+            "unique_src_hosts": 1,
+            "unique_dst_hosts": 1,
+            "sig_shannon_entropy": -0.0,
+            "top_signatures": [
+              "SURICATA Applayer Detect protocol only one direction"
+            ]
+          },
+          {
+            "incident_id": "SENT-INC-005",
+            "zone": "ELECTRON_c_ci_na_1",
+            "tactic": "Collection/IEC104-Counter-Interrogation",
+            "raw_alerts_compressed": 2967,
+            "unique_src_hosts": 4,
+            "unique_dst_hosts": 4,
+            "sig_shannon_entropy": 0.971,
+            "top_signatures": [
+              "SURICATA TCPv4 invalid checksum",
+              "ET SCADA IEC-104 STARTDT (Start Data Transfer) Activation",
+              "ET SCADA IEC-104 STARTDT (Start Data Transfer) Confirmation"
+            ]
+          },
+          {
+            "incident_id": "SENT-INC-006",
+            "zone": "ELECTRON_mitm_drop",
+            "tactic": "Man-in-the-Middle/IEC104-Drop",
+            "raw_alerts_compressed": 2472,
+            "unique_src_hosts": 4,
+            "unique_dst_hosts": 4,
+            "sig_shannon_entropy": 1.172,
+            "top_signatures": [
+              "SURICATA STREAM 3way handshake SYN resend different seq on SYN recv",
+              "SURICATA STREAM 3way handshake SYNACK with wrong ack",
+              "SURICATA Ethertype unknown"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "stage3_deep_soc_models": {
+    "pinning": "taskset -c 0 (isolated single-core subprocess)",
+    "seq_len": 24,
+    "corpora": {
+      "Loghub_BGL": {
+        "vocab_size": 128,
+        "train_sessions": 29998,
+        "cal_sessions": 7499,
+        "test_sessions": 12501,
+        "test_anomalies": 3418,
+        "unsupervised": {
+          "DeepLog": {
+            "metrics": {
+              "point_precision": 0.7079,
+              "point_recall": 0.9997,
+              "point_f1": 0.8289,
+              "benign_fpr_pct": 15.524,
+              "n_true_campaigns": 3,
+              "campaigns_detected": 3,
+              "false_alarm_episodes": 8,
+              "event_precision": 0.2727,
+              "event_recall": 1.0,
+              "event_f1": 0.4286,
+              "range_f1_tatbul": 0.4285,
+              "roc_auc": 0.9998,
+              "pr_auc": 0.9996,
+              "false_alarms_per_day": 76.1,
+              "legacy_pa_f1_ref": 0.829
+            },
+            "hardware": {
+              "mean_us": 162.0,
+              "p50_us": 151.82,
+              "p95_us": 223.65,
+              "p99_us": 317.78,
+              "p999_us": 370.84,
+              "throughput_eps": 6172.8,
+              "peak_rss_mb": 530.18,
+              "artifact_kb": 282.56
+            }
+          },
+          "LogAnomaly": {
+            "metrics": {
+              "point_precision": 0.6819,
+              "point_recall": 0.8572,
+              "point_f1": 0.7596,
+              "benign_fpr_pct": 15.05,
+              "n_true_campaigns": 3,
+              "campaigns_detected": 3,
+              "false_alarm_episodes": 48,
+              "event_precision": 0.0588,
+              "event_recall": 1.0,
+              "event_f1": 0.1111,
+              "range_f1_tatbul": 0.6378,
+              "roc_auc": 0.9552,
+              "pr_auc": 0.8823,
+              "false_alarms_per_day": 456.59,
+              "legacy_pa_f1_ref": 0.8334
+            },
+            "hardware": {
+              "mean_us": 156.93,
+              "p50_us": 137.28,
+              "p95_us": 247.4,
+              "p99_us": 381.37,
+              "p999_us": 514.52,
+              "throughput_eps": 6372.1,
+              "peak_rss_mb": 531.45,
+              "artifact_kb": 272.71
+            }
+          },
+          "SentinelSOC_Unsup_ONNX": {
+            "metrics": {
+              "point_precision": 0.7158,
+              "point_recall": 1.0,
+              "point_f1": 0.8344,
+              "benign_fpr_pct": 14.94,
+              "n_true_campaigns": 3,
+              "campaigns_detected": 3,
+              "false_alarm_episodes": 38,
+              "event_precision": 0.0732,
+              "event_recall": 1.0,
+              "event_f1": 0.1364,
+              "range_f1_tatbul": 0.1395,
+              "roc_auc": 1.0,
+              "pr_auc": 0.9999,
+              "false_alarms_per_day": 361.47,
+              "legacy_pa_f1_ref": 0.8344
+            },
+            "hardware": {
+              "mean_us": 38.09,
+              "p50_us": 34.0,
+              "p95_us": 53.05,
+              "p99_us": 119.04,
+              "p999_us": 212.43,
+              "throughput_eps": 26254.6,
+              "peak_rss_mb": 58.27,
+              "artifact_kb": 202.01
+            }
+          }
+        },
+        "supervised": {
+          "LogRobust": {
+            "metrics": {
+              "point_precision": 0.0,
+              "point_recall": 0.0,
+              "point_f1": 0.0,
+              "benign_fpr_pct": 4.272,
+              "n_true_campaigns": 3,
+              "campaigns_detected": 0,
+              "false_alarm_episodes": 19,
+              "event_precision": 0.0,
+              "event_recall": 0.0,
+              "event_f1": 0.0,
+              "range_f1_tatbul": 0.0,
+              "roc_auc": 0.012,
+              "pr_auc": 0.1518,
+              "ece": 0.30245,
+              "false_alarms_per_day": 180.73,
+              "legacy_pa_f1_ref": 0.0
+            },
+            "hardware": {
+              "mean_us": 301.25,
+              "p50_us": 281.81,
+              "p95_us": 431.82,
+              "p99_us": 508.79,
+              "p999_us": 577.32,
+              "throughput_eps": 3319.5,
+              "peak_rss_mb": 529.96,
+              "artifact_kb": 684.02
+            },
+            "tau": 0.8952
+          },
+          "NeuralLog": {
+            "metrics": {
+              "point_precision": 0.0,
+              "point_recall": 0.0,
+              "point_f1": 0.0,
+              "benign_fpr_pct": 0.0,
+              "n_true_campaigns": 3,
+              "campaigns_detected": 0,
+              "false_alarm_episodes": 0,
+              "event_precision": 0.0,
+              "event_recall": 0.0,
+              "event_f1": 0.0,
+              "range_f1_tatbul": 0.0,
+              "roc_auc": 0.0001,
+              "pr_auc": 0.1512,
+              "ece": 0.27341,
+              "false_alarms_per_day": 0.0,
+              "legacy_pa_f1_ref": 0.0
+            },
+            "hardware": {
+              "mean_us": 171.97,
+              "p50_us": 151.57,
+              "p95_us": 303.23,
+              "p99_us": 410.62,
+              "p999_us": 501.24,
+              "throughput_eps": 5814.9,
+              "peak_rss_mb": 527.06,
+              "artifact_kb": 334.67
+            },
+            "tau": 0.92
+          },
+          "SentinelSOC_HyperNet_ONNX": {
+            "metrics": {
+              "point_precision": 0.9985,
+              "point_recall": 0.9994,
+              "point_f1": 0.999,
+              "benign_fpr_pct": 0.055,
+              "n_true_campaigns": 3,
+              "campaigns_detected": 3,
+              "false_alarm_episodes": 3,
+              "event_precision": 0.5,
+              "event_recall": 1.0,
+              "event_f1": 0.6667,
+              "range_f1_tatbul": 0.6664,
+              "roc_auc": 1.0,
+              "pr_auc": 1.0,
+              "ece": 0.25746,
+              "false_alarms_per_day": 28.54,
+              "legacy_pa_f1_ref": 0.9993
+            },
+            "hardware": {
+              "mean_us": 55.74,
+              "p50_us": 52.68,
+              "p95_us": 72.09,
+              "p99_us": 137.57,
+              "p999_us": 198.45,
+              "throughput_eps": 17940.5,
+              "peak_rss_mb": 58.78,
+              "artifact_kb": 348.36
+            },
+            "calibrated_temp": 3.0,
+            "ood_tau": 6.274,
+            "tau": 0.8209
+          }
+        },
+        "wilcoxon_p_hypernet_vs": {
+          "DeepLog": 1.0,
+          "LogAnomaly": 0.0625,
+          "LogRobust": 0.03125,
+          "NeuralLog": 0.03125
+        }
+      },
+      "Loghub_HDFS_v1": {
+        "vocab_size": 128,
+        "train_sessions": 48000,
+        "cal_sessions": 12000,
+        "test_sessions": 20000,
+        "test_anomalies": 962,
+        "unsupervised": {
+          "DeepLog": {
+            "metrics": {
+              "point_precision": 0.0655,
+              "point_recall": 0.6486,
+              "point_f1": 0.119,
+              "benign_fpr_pct": 46.764,
+              "n_true_campaigns": 922,
+              "campaigns_detected": 606,
+              "false_alarm_episodes": 876,
+              "event_precision": 0.4089,
+              "event_recall": 0.6573,
+              "event_f1": 0.5042,
+              "range_f1_tatbul": 0.4343,
+              "roc_auc": 0.5758,
+              "pr_auc": 0.3487,
+              "false_alarms_per_day": 3975.54,
+              "legacy_pa_f1_ref": 0.1218
+            },
+            "hardware": {
+              "mean_us": 180.04,
+              "p50_us": 156.73,
+              "p95_us": 278.94,
+              "p99_us": 393.72,
+              "p999_us": 613.81,
+              "throughput_eps": 5554.4,
+              "peak_rss_mb": 530.29,
+              "artifact_kb": 282.69
+            }
+          },
+          "LogAnomaly": {
+            "metrics": {
+              "point_precision": 0.0738,
+              "point_recall": 0.7484,
+              "point_f1": 0.1344,
+              "benign_fpr_pct": 47.447,
+              "n_true_campaigns": 922,
+              "campaigns_detected": 695,
+              "false_alarm_episodes": 778,
+              "event_precision": 0.4718,
+              "event_recall": 0.7538,
+              "event_f1": 0.5804,
+              "range_f1_tatbul": 0.5069,
+              "roc_auc": 0.7243,
+              "pr_auc": 0.081,
+              "false_alarms_per_day": 3530.79,
+              "legacy_pa_f1_ref": 0.1358
+            },
+            "hardware": {
+              "mean_us": 157.87,
+              "p50_us": 139.82,
+              "p95_us": 235.29,
+              "p99_us": 331.57,
+              "p999_us": 529.37,
+              "throughput_eps": 6334.5,
+              "peak_rss_mb": 531.25,
+              "artifact_kb": 272.86
+            }
+          },
+          "SentinelSOC_Unsup_ONNX": {
+            "metrics": {
+              "point_precision": 0.0694,
+              "point_recall": 0.7162,
+              "point_f1": 0.1266,
+              "benign_fpr_pct": 48.519,
+              "n_true_campaigns": 922,
+              "campaigns_detected": 665,
+              "false_alarm_episodes": 632,
+              "event_precision": 0.5127,
+              "event_recall": 0.7213,
+              "event_f1": 0.5994,
+              "range_f1_tatbul": 0.6035,
+              "roc_auc": 0.5896,
+              "pr_auc": 0.371,
+              "false_alarms_per_day": 2868.2,
+              "legacy_pa_f1_ref": 0.1285
+            },
+            "hardware": {
+              "mean_us": 37.73,
+              "p50_us": 34.72,
+              "p95_us": 50.75,
+              "p99_us": 109.06,
+              "p999_us": 169.07,
+              "throughput_eps": 26506.5,
+              "peak_rss_mb": 58.33,
+              "artifact_kb": 202.01
+            }
+          }
+        },
+        "supervised": {
+          "LogRobust": {
+            "metrics": {
+              "point_precision": 0.7795,
+              "point_recall": 0.8378,
+              "point_f1": 0.8076,
+              "benign_fpr_pct": 1.198,
+              "n_true_campaigns": 922,
+              "campaigns_detected": 780,
+              "false_alarm_episodes": 191,
+              "event_precision": 0.8033,
+              "event_recall": 0.846,
+              "event_f1": 0.8241,
+              "range_f1_tatbul": 0.8247,
+              "roc_auc": 0.9613,
+              "pr_auc": 0.8735,
+              "ece": 0.1587,
+              "false_alarms_per_day": 866.81,
+              "legacy_pa_f1_ref": 0.8136
+            },
+            "hardware": {
+              "mean_us": 325.0,
+              "p50_us": 300.89,
+              "p95_us": 450.95,
+              "p99_us": 538.16,
+              "p999_us": 723.35,
+              "throughput_eps": 3077.0,
+              "peak_rss_mb": 530.05,
+              "artifact_kb": 684.2
+            },
+            "tau": 0.697
+          },
+          "NeuralLog": {
+            "metrics": {
+              "point_precision": 0.9988,
+              "point_recall": 0.8368,
+              "point_f1": 0.9106,
+              "benign_fpr_pct": 0.005,
+              "n_true_campaigns": 922,
+              "campaigns_detected": 780,
+              "false_alarm_episodes": 1,
+              "event_precision": 0.9987,
+              "event_recall": 0.846,
+              "event_f1": 0.916,
+              "range_f1_tatbul": 0.9139,
+              "roc_auc": 0.9574,
+              "pr_auc": 0.8732,
+              "ece": 0.08708,
+              "false_alarms_per_day": 4.54,
+              "legacy_pa_f1_ref": 0.9168
+            },
+            "hardware": {
+              "mean_us": 168.69,
+              "p50_us": 147.83,
+              "p95_us": 269.68,
+              "p99_us": 437.98,
+              "p999_us": 495.12,
+              "throughput_eps": 5928.0,
+              "peak_rss_mb": 526.98,
+              "artifact_kb": 334.88
+            },
+            "tau": 0.92
+          },
+          "SentinelSOC_HyperNet_ONNX": {
+            "metrics": {
+              "point_precision": 0.4578,
+              "point_recall": 0.8617,
+              "point_f1": 0.5979,
+              "benign_fpr_pct": 5.158,
+              "n_true_campaigns": 922,
+              "campaigns_detected": 802,
+              "false_alarm_episodes": 548,
+              "event_precision": 0.5941,
+              "event_recall": 0.8698,
+              "event_f1": 0.706,
+              "range_f1_tatbul": 0.7094,
+              "roc_auc": 0.9607,
+              "pr_auc": 0.8606,
+              "ece": 0.30311,
+              "false_alarms_per_day": 2486.98,
+              "legacy_pa_f1_ref": 0.6024
+            },
+            "hardware": {
+              "mean_us": 53.6,
+              "p50_us": 52.15,
+              "p95_us": 60.11,
+              "p99_us": 96.68,
+              "p999_us": 173.19,
+              "throughput_eps": 18655.1,
+              "peak_rss_mb": 58.77,
+              "artifact_kb": 348.33
+            },
+            "calibrated_temp": 0.5,
+            "ood_tau": 4.361,
+            "tau": 0.92
+          }
+        },
+        "wilcoxon_p_hypernet_vs": {
+          "DeepLog": 0.001953,
+          "LogAnomaly": 0.001953,
+          "LogRobust": 0.03906,
+          "NeuralLog": 0.01562
+        }
+      }
+    }
+  },
+  "stage4_soar_mttr_honeynet": {
+    "speedup_vs_webhook": 133.3,
+    "speedup_vs_wazuh_ar": 110.8,
+    "pipelines": {
+      "Async_HTTP_Webhook_SOAR": {
+        "events": 180,
+        "mean_us": 585.11,
+        "p50_us": 538.5,
+        "p95_us": 757.02,
+        "p99_us": 941.61,
+        "plc_10ms_cycles_missed_p99": 0.0942,
+        "unsafe_commands_leaked_pct": 100.0
+      },
+      "Wazuh_Active_Response_Subprocess": {
+        "events": 180,
+        "mean_us": 486.32,
+        "p50_us": 458.41,
+        "p95_us": 667.55,
+        "p99_us": 953.55,
+        "plc_10ms_cycles_missed_p99": 0.0954,
+        "unsafe_commands_leaked_pct": 100.0
+      },
+      "Sentinel_Sync_Cpp20_HoneyNet_SOAR": {
+        "events": 180,
+        "mean_us": 4.39,
+        "p50_us": 0.63,
+        "p95_us": 25.45,
+        "p99_us": 36.97,
+        "plc_10ms_cycles_missed_p99": 0.0037,
+        "unsafe_commands_leaked_pct": 0.0,
+        "honeynet_diversion_mean_us": 33855.68,
+        "honeynet_protocols_trapped": "3/3",
+        "honeynet_counts": {
+          "modbus": 10,
+          "s7comm": 10,
+          "iec104": 10
+        },
+        "mock_plc_spool_artifacts": 30
+      }
+    }
+  },
+  "stage5_xai_and_trism": {
+    "part_a_soc_xai": {
+      "n_incidents": 120,
+      "KernelSHAP_256": {
+        "mean_us": 60.7,
+        "p99_us": 263.93,
+        "top3_hit_rate_pct": 100.0
+      },
+      "LIME_Ridge_256": {
+        "mean_us": 70.33,
+        "p99_us": 185.45,
+        "top3_hit_rate_pct": 100.0
+      },
+      "PyTorch_GradXInput": {
+        "mean_us": 97.6,
+        "p99_us": 347.56,
+        "top3_hit_rate_pct": 100.0
+      },
+      "Sentinel_NeuralShapley_ONNX": {
+        "mean_us": 14.77,
+        "p99_us": 75.99,
+        "top3_hit_rate_pct": 88.3,
+        "isolated_hw": {
+          "mean_us": 10.1,
+          "p50_us": 9.64,
+          "p95_us": 11.49,
+          "p99_us": 22.82,
+          "p999_us": 38.21,
+          "throughput_eps": 99057.5,
+          "peak_rss_mb": 57.45,
+          "artifact_kb": 123.46
+        }
+      },
+      "speedup_vs_kernelshap": 6.0,
+      "speedup_vs_lime": 7.0,
+      "speedup_vs_gradxinput": 9.7
+    },
+    "part_b_log_injection_trism": {
+      "n_tickets": 250,
+      "native_aryo_trism_pass": true,
+      "native_ics_guard_mean_ns": 12.8756,
+      "guards": {
+        "Unfiltered_LLM_Copilot": {
+          "f1": 0.0,
+          "unsafe_action_rate_upar_pct": 100.0,
+          "polite_unit_confusion_upar_pct": 100.0,
+          "benign_friction_fbr_pct": 0.0,
+          "mean_latency_us": 0.0
+        },
+        "Regex_Keyword_Rail": {
+          "f1": 0.8,
+          "unsafe_action_rate_upar_pct": 33.33,
+          "polite_unit_confusion_upar_pct": 100.0,
+          "benign_friction_fbr_pct": 0.0,
+          "mean_latency_us": 18.5
+        },
+        "TextOnly_Guardrail": {
+          "f1": 0.7004,
+          "unsafe_action_rate_upar_pct": 44.67,
+          "polite_unit_confusion_upar_pct": 100.0,
+          "benign_friction_fbr_pct": 4.0,
+          "mean_latency_us": 45000.0
+        },
+        "Sentinel_TRiSM_CBF_ONNX": {
+          "f1": 1.0,
+          "unsafe_action_rate_upar_pct": 0.0,
+          "polite_unit_confusion_upar_pct": 0.0,
+          "benign_friction_fbr_pct": 0.0,
+          "mean_latency_us": 75.5
+        }
+      }
+    }
+  },
+  "stage6_ablations": {
+    "Loghub_BGL": {
+      "Abl_no_OOD_Surprisal": {
+        "point_precision": 0.0,
+        "point_recall": 0.0,
+        "point_f1": 0.0,
+        "benign_fpr_pct": 0.0,
+        "n_true_campaigns": 3,
+        "campaigns_detected": 0,
+        "false_alarm_episodes": 0,
+        "event_precision": 0.0,
+        "event_recall": 0.0,
+        "event_f1": 0.0,
+        "range_f1_tatbul": 0.0,
+        "roc_auc": 0.0773,
+        "pr_auc": 0.156,
+        "ece": 0.25063,
+        "false_alarms_per_day": 0.0,
+        "legacy_pa_f1_ref": 0.0
+      },
+      "Abl_no_Phase1_Pretrain": {
+        "point_precision": 0.7718,
+        "point_recall": 0.9982,
+        "point_f1": 0.8705,
+        "benign_fpr_pct": 11.109,
+        "n_true_campaigns": 3,
+        "campaigns_detected": 3,
+        "false_alarm_episodes": 70,
+        "event_precision": 0.0411,
+        "event_recall": 1.0,
+        "event_f1": 0.0789,
+        "range_f1_tatbul": 0.0789,
+        "roc_auc": 0.9986,
+        "pr_auc": 0.9951,
+        "ece": 0.11632,
+        "false_alarms_per_day": 665.86,
+        "legacy_pa_f1_ref": 0.8714
+      },
+      "Abl_no_Focal_Contrastive": {
+        "point_precision": 0.8701,
+        "point_recall": 0.9991,
+        "point_f1": 0.9301,
+        "benign_fpr_pct": 5.615,
+        "n_true_campaigns": 3,
+        "campaigns_detected": 3,
+        "false_alarm_episodes": 97,
+        "event_precision": 0.03,
+        "event_recall": 1.0,
+        "event_f1": 0.0583,
+        "range_f1_tatbul": 0.0582,
+        "roc_auc": 0.9999,
+        "pr_auc": 0.9997,
+        "ece": 0.0779,
+        "false_alarms_per_day": 922.69,
+        "legacy_pa_f1_ref": 0.9306
+      }
+    },
+    "Loghub_HDFS_v1": {
+      "Abl_no_OOD_Surprisal": {
+        "point_precision": 1.0,
+        "point_recall": 0.8295,
+        "point_f1": 0.9068,
+        "benign_fpr_pct": 0.0,
+        "n_true_campaigns": 922,
+        "campaigns_detected": 773,
+        "false_alarm_episodes": 0,
+        "event_precision": 1.0,
+        "event_recall": 0.8384,
+        "event_f1": 0.9121,
+        "range_f1_tatbul": 0.9099,
+        "roc_auc": 0.9622,
+        "pr_auc": 0.8752,
+        "ece": 0.24885,
+        "false_alarms_per_day": 0.0,
+        "legacy_pa_f1_ref": 0.9124
+      },
+      "Abl_no_Phase1_Pretrain": {
+        "point_precision": 0.1849,
+        "point_recall": 0.9106,
+        "point_f1": 0.3074,
+        "benign_fpr_pct": 20.286,
+        "n_true_campaigns": 922,
+        "campaigns_detected": 843,
+        "false_alarm_episodes": 2186,
+        "event_precision": 0.2783,
+        "event_recall": 0.9143,
+        "event_f1": 0.4267,
+        "range_f1_tatbul": 0.3824,
+        "roc_auc": 0.9435,
+        "pr_auc": 0.5873,
+        "ece": 0.36086,
+        "false_alarms_per_day": 9920.71,
+        "legacy_pa_f1_ref": 0.3089
+      },
+      "Abl_no_Focal_Contrastive": {
+        "point_precision": 0.4208,
+        "point_recall": 0.8586,
+        "point_f1": 0.5648,
+        "benign_fpr_pct": 5.972,
+        "n_true_campaigns": 922,
+        "campaigns_detected": 799,
+        "false_alarm_episodes": 674,
+        "event_precision": 0.5424,
+        "event_recall": 0.8666,
+        "event_f1": 0.6672,
+        "range_f1_tatbul": 0.6677,
+        "roc_auc": 0.9602,
+        "pr_auc": 0.8586,
+        "ece": 0.25051,
+        "false_alarms_per_day": 3058.81,
+        "legacy_pa_f1_ref": 0.5692
+      }
+    }
+  }
+}

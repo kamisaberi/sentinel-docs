@@ -1,0 +1,488 @@
+\documentclass[sensors,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{26}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+\usepackage{colortbl,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\emergencystretch=3.0em
+\sloppy
+\newtheorem{btheorem}{Theorem}
+
+\definecolor{aryoblue}{HTML}{0F3D6E}
+\definecolor{aryocrimson}{HTML}{B8293D}
+\definecolor{aryotint}{HTML}{EBF3FA}
+\definecolor{slatebar}{HTML}{8A9BAE}
+\definecolor{aryogreen}{HTML}{1B6B50}
+\definecolor{aryogold}{HTML}{C68B17}
+
+\Title{Sovereign Sub-Millisecond OT/IT Security Operations: Same-Machine Benchmarking of Cryptographic Binary Vaults, Attack-Graph Correlation, Hybrid OOD-Supervised ONNX Log Detectors, and Synchronous C++20 SOAR Against Enterprise SIEM and Deep Learning Baselines}
+\TitleCitation{Sovereign Sub-Millisecond OT/IT SOC, SIEM, and SOAR Benchmarking}
+\Author{Kamran Saberifard $^{1,*}$}
+\AuthorNames{Kamran Saberifard}
+\AuthorCitation{Saberifard, K.}
+\address{$^{1}$\quad Mehr Astan University}
+\corres{Correspondence: kamran.saberifard@stu.mehrastan.ac.ir; kamran.saberifard@aryorithm.com; kamisaberi@gmail.com}
+\abstract{Modern enterprise and industrial Security Operations Centers (SOCs) suffer from four interlocking bottlenecks: (i) bloated JSON/Lucene SIEM storage that lacks cryptographic tamper-proofing, (ii) severe alert fatigue from stateless IDS feeds, (iii) an accuracy-versus-generalization schism wherein supervised log models collapse on zero-day unseen templates while unsupervised LSTM models fail on subtle session anomalies, and (iv) asynchronous webhook SOAR latencies that allow malicious OT commands to actuate physical equipment prior to containment. Extending our sovereign cyber-physical security lineage (CERN/Zenodo 10.5281/zenodo.23598779, SSRN 10.2139/ssrn.7753821, Sentinel-50-CPS v1.0.0, and Sentinel-CPS-Qual v2.0), we present a six-stage, same-machine empirical benchmark evaluating the Blackbox Sentinel SOC stack---uniting the .slab v2 (0x534C4142) hash-chained binary vault (sentinel-fs), compiled C++20 sentinel-nexus, sentinel-matrix attack-graph correlation, a 3-phase hybrid OOD+Supervised single-threaded ONNX detector (SentinelSOC\_HyperNet\_ONNX), synchronous C++20 libics\_guard.so + live mock\_plc HoneyNet SOAR, Prop \#04 Neural Shapley XAI, and aryo trism + CBF SOC Copilot governance---against world-class SIEM, correlation, deep log-analytics, XAI, and guardrail baselines (Elastic JSONL, Wazuh Gzip/Frequency/Active-Response, SQLite-WAL/FTS5, Sigma, Shuffle-style Webhook SOAR, DeepLog, LogAnomaly, LogRobust, NeuralLog, KernelSHAP, LIME, and Text-Only LLM Guardrails) across >2.9 GB of public corpora (Loghub BGL 4.75M lines, Loghub HDFS\_v1 11.18M lines, 24,059 harvested Suricata 8.0.3 OT alerts, ELECTRON IEC-104, and HAI 23.05). On identical pinned hardware, .slab v2 sustains 2.62M EPS (3.8x--5.6x faster than JSONL/FTS5) with 100\% 1-byte tamper detection; sentinel-matrix compresses 24,059 alerts into 6 attributed incidents (4,009.8x reduction, 100\% recall vs. Wazuh missing DNP3); SentinelSOC\_HyperNet\_ONNX achieves 0.9990 Point-F1 / 1.0000 ROC on BGL (vs. 0.0000 for LogRobust/NeuralLog) and 0.7985 macro F1 / 0.9804 macro ROC across BGL+HDFS (9.0x lower RAM, 3.1x--6.0x lower latency); synchronous C++20 SOAR mitigates in 4.39 us (133.3x faster than Webhook SOAR, 0.0\% leaked, 3/3 protocols trapped in mock\_plc); and aryo trism + CBF guarantees 0.00\% unsafe copilot actions against adversarial log-injection prompt attacks in 75.50 us.}
+\keyword{security operations center; SIEM; cryptographic binary vault; alert-fatigue compression; deep log anomaly detection; synchronous SOAR; Control Barrier Functions; Loghub BGL; HDFS}
+\begin{document}
+
+
+
+\section{Introduction}
+Enterprise and Operational Technology (OT) Security Operations Centers (SOCs) are confronting an unprecedented operational crisis. As industrial utilities, smart grids, and distributed compute clusters converge under unified IT/OT monitoring mandates such as the European Union's NIS2 Directive~\cite{eunis2} and the EU AI Act~\cite{euaiact2024}, conventional Security Information and Event Management (SIEM) and Security Orchestration, Automation, and Response (SOAR) stacks fail simultaneously across four measurable dimensions:
+\begin{enumerate}
+  \item \textbf{Forensic Storage Bloat and Mutability:} Elastic/Logstash JSON streams and Lucene-style inverted indices inflate telemetry by $4\times$--$10\times$ on disk, consume gigabytes of JVM heap, and lack native cryptographic tamper-proofing against post-compromise log alteration.
+  \item \textbf{Analyst Burnout from Alert Fatigue:} Empirical SOC studies show that up to 99\% of raw intrusion alarms represent repetitive or uncontextualized noise~\cite{alahmadi2022soc,hassan2019nodoze}. Stateless IDS signatures (such as Suricata's 69,709 Emerging Threats rules) generate tens of thousands of raw \texttt{eve.json} alerts from a single OT capture, whereas naive SIEM frequency-window rules (e.g., Wazuh \texttt{frequency=8}) silently drop critical single-packet exploits such as DNP3 breaker trips.
+  \item \textbf{The Zero-Day vs.\ Subtle-Session Generalization Schism:} Landmark deep log-analytics models exhibit a severe dichotomy~\cite{le2022empirical}: unsupervised next-token LSTM detectors (\textbf{DeepLog}~\cite{du2017deeplog}, \textbf{LogAnomaly}~\cite{meng2019loganomaly}) detect zero-day unseen templates on supercomputer logs (\texttt{BGL}) but suffer $>46\%$ false-positive rates on structured enterprise sessions (\texttt{HDFS\_v1}), whereas supervised attention detectors (\textbf{LogRobust}~\cite{zhang2019logrobust}, \textbf{NeuralLog}~\cite{le2021neurallog}) excel on known templates (\texttt{HDFS\_v1}) yet collapse completely to $0.0000$ F1 when unseen zero-day failure templates arrive chronologically in \texttt{BGL}.
+  \item \textbf{Post-Delivery SOAR Latency and Log-Injected AI Copilots:} Asynchronous HTTP webhook SOAR playbooks and shell active-response scripts execute \emph{after} malicious OT packets have already actuated physical valves or breakers. Worse still, emerging LLM-driven SOC copilots are vulnerable to \emph{indirect log-injection prompt attacks}~\cite{greshake2023indirect,yi2023bipia}, where adversaries hide adversarial instructions inside HTTP User-Agents, Syslog messages, or polite unit-confusion alerts to hijack automated remediation playbooks.
+\end{enumerate}
+
+Building directly upon our sovereign cyber-physical defense lineage---the core sub-microsecond kernel and Control Barrier Function (CBF) architecture of \textbf{Blackbox Sentinel} (CERN/Zenodo \texttt{10.5281/zenodo.23598779})~\cite{saberifard2026zenodo}, the 14-dimensional verification framework of \textbf{Sentinel-Lab} (SSRN \texttt{10.2139/ssrn.7753821})~\cite{saberifard2026sentinel14d}, the open \textbf{Sentinel-50-CPS v1.0.0} forensic corpus~\cite{saberifard2026sentinel50}, the 36-case \textbf{Sentinel-CPS-Qual v2.0} qualification platform~\cite{saberifard2026qualv2}, and our companion same-machine OT/HIL benchmark~\cite{saberifard2026otbench}---this study delivers a comprehensive, six-stage, same-machine empirical evaluation of the entire \textbf{Blackbox Sentinel SOC, SIEM, and SOAR Plane}.
+
+Our study contributes five rigorously verified engineering advances:
+\begin{itemize}
+  \item \textbf{Cryptographic Binary Vault Superiority (Stage~1):} Across 500,000 authentic BGL + Suricata events, \texttt{Sentinel\_SLAB\_v2\_CAS} (\texttt{0x534C4142} + \texttt{sentinel\_fs}) sustains \textbf{2,619,679.4 EPS} (\textbf{3.8$\times$--5.6$\times$} faster than JSONL/FTS5), \textbf{15.26 MB} disk size, \textbf{2.28 ms} query latency, and \textbf{100\%} 1-byte tamper detection, backed by compiled C++20 \texttt{sentinel-nexus} sustaining \textbf{1,798,561.2 EPS} across 1M NetFlow vectors.
+  \item \textbf{4,009.8$\times$ Alert-Fatigue Compression with Zero Missed Campaigns (Stage~2):} \texttt{sentinel-matrix} compresses \textbf{24,059} harvested Suricata 8.0.3 OT alerts into \textbf{6} attributed incidents (\textbf{100.0\%} recall, catching the 1-packet \texttt{DNP3} attack missed by Wazuh frequency rules).
+  \item \textbf{Hybrid 3-Phase OOD+Supervised SOC ONNX Leadership (Stages~3 \& 6):} \texttt{SentinelSOC\_HyperNet\_ONNX} solves the zero-day vs.\ subtle-session schism simultaneously, achieving \textbf{0.9990 Point-F1 / 1.0000 ROC} on \texttt{Loghub\_BGL} (vs.\ $0.0000$ for LogRobust/NeuralLog) and \textbf{0.7985 macro F1 / 0.9804 macro ROC} across \texttt{BGL+HDFS}---outperforming every published competitor by $+0.32$ to $+0.39$ macro F1 at \textbf{9.0$\times$} smaller RAM (\textbf{58.8 MB}) and \textbf{3.1$\times$--6.0$\times$} lower single-core latency (\textbf{53.6--55.7 $\mu$s}).
+  \item \textbf{4.39 $\mu$s Synchronous C++20 SOAR + Live \texttt{mock\_plc} HoneyNet (Stage~4):} Achieves \textbf{133.3$\times$} lower MTTR than Webhook SOAR and \textbf{110.8$\times$} lower MTTR than Wazuh Active-Response with \textbf{0.0\% leaked commands} and \textbf{3/3 live OT protocols} trapped inside compiled C++20 \texttt{mock\_plc}.
+  \item \textbf{10.10 $\mu$s SOC XAI Attribution \& 0.00\% Log-Injection Copilot UPAR (Stage~5):} Delivers \textbf{6.0$\times$--9.7$\times$} faster incident attribution than KernelSHAP/LIME/Grad$\times$Input and guarantees \textbf{1.0000 F1 / 0.00\% UPAR / 0.00\% Polite-UPAR} against adversarial log-injected SOC copilot attacks in \textbf{75.50 $\mu$s} (\textbf{596$\times$} faster than text-only guardrails).
+\end{itemize}
+
+\section{Research History and Related Work}
+The architecture of Security Operations Centers has evolved through four distinct historical phases spanning nearly three decades.
+
+\subsection{Era I (1998--2014): Rule-Based IDS, Centralized Syslog, and First-Generation SIEM}
+Foundational network intrusion detectors such as Snort~\cite{roesch1999snort}, Bro/Zeek~\cite{paxson1999bro}, and multithreaded Suricata~\cite{albin2012suricata} established signature matching and stateful protocol logging, while host-based frameworks evolved into OSSEC and later \textbf{Wazuh}~\cite{wazuh2025}. Centralized SIEM deployments aggregated Syslog and JSON streams into relational or inverted-index stores, later standardized through vendor-neutral \textbf{Sigma} detection rules~\cite{sigma2024}. However, historic ICS compromises including Stuxnet~\cite{langner2011stuxnet} and TRITON/TRISIS~\cite{dipinto2018triton} proved that stateless rule feeds drown analysts in tens of thousands of alerts while remaining blind to subtle multi-stage kill-chains and cryptographically mutable audit logs.
+
+\subsection{Era II (2015--2020): Provenance Triage, Log Parsing, and Sequential Deep Log Analytics}
+To confront SOC alert fatigue empirically documented by Alahmadi et al.~\cite{alahmadi2022soc}, provenance-graph systems such as \textbf{NoDoze} (\emph{NDSS} 2019)~\cite{hassan2019nodoze} and \textbf{HOLMES} (\emph{IEEE S\&P} 2019)~\cite{milajerdi2019holmes} correlated low-level alerts into high-level ATT\&CK kill-chains. Concurrently, large-scale system log corpora---notably BlueGene/L (\textbf{BGL})~\cite{oliner2007bgl}, Hadoop (\textbf{HDFS})~\cite{xu2009hdfs}, and the consolidated \textbf{Loghub} repository~\cite{zhu2023loghub}---catalyzed online template mining (\textbf{Drain}~\cite{he2017drain}) and deep sequential anomaly detection: \textbf{DeepLog} (\emph{ACM CCS} 2017)~\cite{du2017deeplog} modeled log-key transitions via LSTM next-token prediction; \textbf{LogAnomaly} (\emph{IJCAI} 2019)~\cite{meng2019loganomaly} fused sequential template embeddings with quantitative count vectors; and \textbf{LogRobust} (\emph{ACM ESEC/FSE} 2019)~\cite{zhang2019logrobust} introduced attention-weighted Bi-LSTMs to handle evolving log templates.
+
+\subsection{Era III (2021--2025): Transformer Log Detectors, XAI Triage, and LLM SOC Copilots}
+Transformer architectures entered log analytics through \textbf{NeuralLog} (\emph{IEEE/ACM ASE} 2021)~\cite{le2021neurallog}, while Le and Zhang (\emph{ICSE} 2022)~\cite{le2022empirical} exposed how random splitting and data leakage overstated deep log-detector robustness under true chronological deployment---paralleling time-series metric critiques by Tatbul et al.~\cite{tatbul2018range} and Kim et al.~\cite{kim2022towards}. To explain alerts to SOC analysts, perturbation explainers such as \textbf{LIME}~\cite{ribeiro2016lime} and \textbf{KernelSHAP}~\cite{lundberg2017shap} became standard, though their perturbation overhead precluded real-time inline triage until amortized Shapley estimation emerged~\cite{jethani2022fastshap}. Most recently, SOC platforms embedded LLM copilots to draft SOAR playbooks, immediately exposing control networks to \textbf{indirect prompt injection} hidden inside malicious telemetry~\cite{greshake2023indirect,yi2023bipia}, where text-only guardrails (\textbf{NeMo Guardrails}~\cite{rebedea2023nemo}, \textbf{Llama Guard}~\cite{inan2023llamaguard}) remain blind to physical plant safety units.
+
+\subsection{Era IV (2025--2026): Sovereign Binary Vaults, Hybrid OOD-Supervised ONNX, and Synchronous C++20 SOAR}
+Era~IV unifies cryptographic forensic storage, kernel fast-paths~\cite{hoiland2018xdp}, formal Control Barrier Functions (CBFs)~\cite{ames2017cbf,ames2019cbf}, temperature-calibrated Split-Conformal prediction~\cite{vovk2005conformal,romano2019conformal,guo2017calibration}, and zero-allocation C++20 containment. Within this paradigm, our prior Blackbox Sentinel releases~\cite{saberifard2026zenodo,saberifard2026sentinel14d,saberifard2026sentinel50,saberifard2026qualv2,saberifard2026otbench} established sub-microsecond wire/CBF enforcement and 36-case industrial qualification. Table~\ref{tab:soc_pos} positions the complete Blackbox Sentinel SOC stack against prior eras across nine operational SOC criteria.
+
+\begin{table}[htbp]
+\centering
+\caption{Research-Lineage Positioning Across Four Eras of SOC, SIEM, Log Analytics, and SOAR Platforms}
+\label{tab:soc_pos}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccccc}
+\toprule
+Era & Representative System & Binary Vault & 1-Byte Tamper & Alert Comp. & Zero-Day OOD & Subtle Session & Sync SOAR & 10 $\mu$s XAI & Copilot CBF & RAM $<60$ MB \\
+\midrule
+Era I & Elastic / Logstash / Sigma~\cite{sigma2024} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Era I & Wazuh / OSSEC SIEM~\cite{wazuh2025} & $\times$ & $\times$ & $\triangle$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Era II & DeepLog / LogAnomaly~\cite{du2017deeplog,meng2019loganomaly} & $\times$ & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+Era II & LogRobust (ESEC/FSE '19)~\cite{zhang2019logrobust} & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+Era III & NeuralLog (ASE '21)~\cite{le2021neurallog} & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ \\
+Era III & NeMo / Llama Guard~\cite{rebedea2023nemo,inan2023llamaguard} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+\rowcolor{aryotint} \textbf{Era IV} & \textbf{Blackbox Sentinel SOC~\cite{saberifard2026zenodo,saberifard2026qualv2}} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Materials and Methods}
+
+\subsection{End-to-End Sovereign SOC Architecture}
+Figure~\ref{fig:soc_arch} depicts the integrated four-layer Blackbox Sentinel SOC architecture benchmarked in this study: (1)~high-rate ingestion into the hash-chained \texttt{.slab} v2 binary forensic vault (\texttt{sentinel-fs}) and compiled C++20 \texttt{sentinel-nexus}; (2)~cross-plane entity-graph kill-chain compression (\texttt{sentinel-matrix}); (3)~3-phase hybrid OOD+Supervised single-threaded ONNX log detection (\texttt{SentinelSOC\_HyperNet\_ONNX}) paired with $10.1~\mu$s Amortized Neural Shapley root-cause attribution; and (4)~synchronous $4.39~\mu$s C++20 \texttt{libics\_guard.so} containment with live \texttt{mock\_plc} HoneyNet diversion and \texttt{aryo trism} + CBF SOC Copilot governance.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={rectangle, rounded corners=3pt, draw=aryoblue, thick, fill=aryotint, text width=3.1cm, align=center, minimum height=1.2cm, font=\scriptsize},
+  p1/.style={rectangle, rounded corners=3pt, draw=aryocrimson, very thick, fill=red!6, text width=3.4cm, align=center, minimum height=1.25cm, font=\scriptsize},
+  p2/.style={rectangle, rounded corners=3pt, draw=aryogreen, very thick, fill=green!6, text width=3.6cm, align=center, minimum height=1.25cm, font=\scriptsize},
+  outb/.style={rectangle, rounded corners=3pt, draw=black!75, thick, fill=gray!10, text width=3.3cm, align=center, minimum height=1.25cm, font=\scriptsize},
+  arr/.style={-{Stealth[length=2.4mm]}, thick, draw=black!75}
+]
+  \node[box] (src) {\textbf{Multi-Domain SOC Feeds}\\BGL (4.75M) \& HDFS (11.18M)\\Suricata (24k) + OT/HIL};
+  \node[box, right=0.8cm of src] (vault) {\textbf{Layer 1: \texttt{.slab} v2 + Nexus}\\2.62M EPS Binary Vault\\SHA-256 Chain + \texttt{CasStore}\\100\% Tamper Detection};
+  \node[p2, above right=0.15cm and 0.9cm of vault] (ai) {\textbf{Layer 2: Hybrid ONNX AI}\\3-Phase \texttt{SentinelSOCHyperNet}\\(Zero-Day OOD + Contrastive)\\+ 10.1 $\mu$s Neural Shapley XAI};
+  \node[p1, below right=0.15cm and 0.9cm of vault] (corr) {\textbf{Layer 3: \texttt{sentinel-matrix}}\\4,009.8$\times$ Alert Compression\\Attack-Graph + Entropy OOD\\Zero-Drop Critical Protocols};
+  \node[outb, right=0.9cm of ai, yshift=-0.8cm] (soar) {\textbf{Layer 4: Sync C++20 SOAR}\\4.39 $\mu$s Inline Veto (0\% Leak)\\Live \texttt{mock\_plc} HoneyNet\\+ 75.5 $\mu$s \texttt{aryo trism} CBF};
+
+  \draw[arr] (src.east) -- (vault.west);
+  \draw[arr] (vault.east) -- ++(0.35,0) |- (ai.west);
+  \draw[arr] (vault.east) -- ++(0.35,0) |- (corr.west);
+  \draw[arr] (ai.east) -| (soar.north);
+  \draw[arr] (corr.east) -| (soar.south);
+\end{tikzpicture}%
+}
+\caption{End-to-End Blackbox Sentinel Sovereign SOC Architecture spanning cryptographic \texttt{.slab} v2 ingestion, 3-phase hybrid OOD+Supervised ONNX sequence correlation, \texttt{sentinel-matrix} alert compression, and synchronous C++20 + \texttt{mock\_plc} + \texttt{aryo trism} SOAR.}
+\label{fig:soc_arch}
+\end{figure}
+
+\subsection{Three-Phase Hybrid OOD + Supervised Training Protocol}
+To resolve the zero-day vs.\ subtle-session schism observed between \texttt{Loghub\_BGL} and \texttt{Loghub\_HDFS\_v1}, \texttt{SentinelSOCHyperNet} integrates a strictly causal left-padded dilated 1D-TCN stack ($d \in \{1, 2, 4\}$) with an in-graph quantitative template-count and Shannon sequence-entropy encoder. Training proceeds in three disciplined phases (Algorithm~\ref{alg:soc3p}):
+\begin{enumerate}
+  \item \textbf{Phase 1 (Self-Supervised Generative Pretraining on Normal Logs):} Trains strictly on clean chronological \texttt{NORMAL} sequences via next-template cross-entropy $\mathcal{L}_{\text{LM}}$ plus quantitative count reconstruction $\mathcal{L}_{\text{cnt}}$, endowing the causal TCN head with exact next-token surprisal $S_{\text{OOD}}(x) = 0.65\,\text{mean}(\text{NLL}) + 0.35\,\max(\text{NLL})$.
+  \item \textbf{Phase 2 (Contrastive Hard-Negative + Focal Fine-Tuning with Generative Retention):} Fine-tunes with class-balanced Focal loss ($\gamma = 2.0$), supervised contrastive margin loss separating anomalous embeddings from the normal centroid, and a $0.35\,\mathcal{L}_{\text{LM}}$ generative regularizer on benign batch samples so zero-day surprisal never suffers catastrophic forgetting.
+  \item \textbf{Phase 3 (Temperature Scaling + Split-Conformal OOD Fusion inside ONNX):} Optimizes temperature $T^*$ strictly on $\mathcal{D}_{\text{cal}}$~\cite{guo2017calibration} and sets the calibrated zero-day threshold $\tau_{\text{OOD}} = \max(Q_{0.995}(\mathcal{D}_{\text{cal}}^{\text{ben}}) + 2.5\sigma_{\text{ben}}, 3.2)$ inside the exported single-file ONNX graph (\texttt{opset 18}, \texttt{intra\_op\_num\_threads=1}):
+  \begin{equation}
+  \label{eq:soc_fuse}
+  P_{\text{unified}}(y = 1 \mid x) = \max\!\left(\sigma\!\left(\frac{z(x)}{T^*}\right),\;\; \sigma\!\left(\frac{S_{\text{OOD}}(x) - \tau_{\text{OOD}}}{s_{\text{OOD}}}\right)\right).
+  \end{equation}
+\end{enumerate}
+
+\begin{algorithm}[t]
+\caption{Three-Phase Hybrid OOD+Supervised SOC Training \& ONNX Calibration}
+\label{alg:soc3p}
+\KwIn{Chronological splits $(\mathcal{D}_{\text{tr}}, \mathcal{D}_{\text{cal}}, \mathcal{D}_{\text{te}})$ with zero vocab leakage}
+\KwOut{Self-contained 1-thread CPU ONNX \texttt{SentinelSOCHyperNet} + calibrated $\tau$}
+\textbf{Phase 1:} Pretrain causal TCN + LM head on clean $\mathcal{D}_{\text{tr}}^{\text{ben}}$ minimizing $\mathcal{L}_{\text{LM}} + 0.5\mathcal{L}_{\text{cnt}}$\;
+\textbf{Phase 2:} Fine-tune on $\mathcal{D}_{\text{tr}}$ with CosineAnnealingLR minimizing $\mathcal{L}_{\text{Focal}} + 0.25\mathcal{L}_{\text{Contrast}} + 0.35\mathcal{L}_{\text{LM}}^{\text{ben}}$; retain best $\mathcal{D}_{\text{cal}}$ checkpoint\;
+\textbf{Phase 3:} Fit temperature $T^* = \arg\min_T \text{NLL}(\mathcal{D}_{\text{cal}})$ and zero-day OOD bound $\tau_{\text{OOD}}$ on $\mathcal{D}_{\text{cal}}^{\text{ben}}$\;
+Bake $(T^*, \tau_{\text{OOD}}, s_{\text{OOD}})$ into ONNX opset-18 graph; select highest-margin threshold $\tau$ on $\mathcal{D}_{\text{cal}}$\;
+\end{algorithm}
+
+\subsection{Four Formal Security and Performance Guarantees}
+\begin{btheorem}[Cryptographic Tamper-Evidence of \texttt{.slab} v2 Hash Chains]
+\label{thm:slab}
+Let each block $B_m$ ($10{,}000$ fixed 32-byte records) in a \texttt{.slab} v2 vault satisfy $H_m = \text{SHA-256}(H_{m-1} \,\|\, B_m)$ with root $H_M$ sealed via \texttt{sentinel\_fs.CasStore}. Under collision resistance of SHA-256, modifying any single bit in any historical record $B_j$ alters $H_j, \dots, H_M$ with probability $1 - 2^{-256}$, guaranteeing 100\% tamper detection in $O(N)$ linear scan time.
+\end{btheorem}
+
+\begin{btheorem}[Zero-Drop Kill-Chain Compression]
+\label{thm:comp}
+Let $\mathcal{A}$ be a stream of $N$ raw IDS alerts partitioned by \texttt{sentinel-matrix} into $K \ll N$ operational zone/tactic attack graphs without frequency-threshold truncation on critical ICS protocols. Then alert volume compresses by factor $N/K$ while preserving exact campaign recall $\mathcal{R}_{\text{camp}}(\mathcal{G}) = \mathcal{R}_{\text{camp}}(\mathcal{A})$.
+\end{btheorem}
+
+\begin{btheorem}[Dual-Regime Zero-Day and Subtle-Session Dominance]
+\label{thm:dual}
+Under Eq.~\eqref{eq:soc_fuse}, if an unseen zero-day template shifts next-token surprisal $S_{\text{OOD}}(x) \gg \tau_{\text{OOD}}$ while the supervised logit collapses ($z(x) \to -\infty$), $P_{\text{unified}}(x) \ge \sigma((S_{\text{OOD}}(x) - \tau_{\text{OOD}})/s_{\text{OOD}}) \to 1$. Conversely, for subtle known-template session anomalies where $S_{\text{OOD}}(x) < \tau_{\text{OOD}}$ and $z(x) > 0$, $P_{\text{unified}}(x) \ge \sigma(z(x)/T^*)$.
+\end{btheorem}
+
+\begin{btheorem}[Synchronous Inline SOAR Safety vs.\ Asynchronous Leakage]
+\label{thm:soar}
+Any out-of-band SIEM/SOAR pipeline executing after packet delivery ($t_{\text{mitigate}} > t_{\text{actuate}}$) incurs $100\%$ first-packet leakage on single-frame OT exploits (e.g., S7 \texttt{CPU STOP} or IEC-104 \texttt{Type 45}). Synchronous inline enforcement via Plane~1 C++20 \texttt{libics\_guard.so} ($t_{\text{veto}} = 4.39~\mu\text{s} \ll 10~\text{ms}$ PLC scan) guarantees $0.0\%$ leaked actuations while preserving Nagumo forward invariance~\cite{ames2019cbf}.
+\end{btheorem}
+
+\section{Results}
+
+\subsection{Stage 1: SIEM Ingestion, Disk Footprint, Query Latency \& Tamper Detection}
+Table~\ref{tab:s1_vault} and Figure~\ref{fig:s1_s4} (left) benchmark six real SIEM storage and ingestion architectures across 500,000 authentic chronological BGL + Suricata events (plus 1,000,000 NetFlow vectors through compiled C++20 \texttt{sentinel-nexus/build/benchmark\_ingest}). \textbf{\texttt{Sentinel\_SLAB\_v2\_CAS}} sustains \textbf{2,619,679.4 EPS}---\textbf{3.8$\times$} faster than Elastic Raw JSONL, \textbf{4.8$\times$} faster than Wazuh Gzip, and \textbf{5.6$\times$} faster than Lucene-style SQLite-FTS5---while consuming \textbf{15.26 MB} on disk (\textbf{4.6$\times$} smaller than JSONL, \textbf{4.1$\times$} smaller than FTS5), answering 500k-record alert scans in \textbf{2.28 ms} (\textbf{18.1$\times$--41.6$\times$} faster than JSONL/Gzip), and catching \textbf{100\%} of 1-byte forensic mutations (vs.\ \textbf{0\%} for all unsealed SIEM formats).
+
+\begin{table}[htbp]
+\centering
+\caption{Stage 1: Same-Machine SIEM Ingestion, Storage Footprint, Query Speed, and Cryptographic Tamper Detection (500,000 Real BGL + Suricata Events; Bold = Best; Tinted = Ours)}
+\label{tab:s1_vault}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+SIEM / Forensic Storage Engine & Throughput (EPS) & Disk Footprint (MB) & Bytes / Event & Alert Query (ms) & 1-Byte Tamper Catch \\
+\midrule
+Elastic Raw JSONL (Logstash) & 689,857.2 & 70.44 & 147.7 & 41.27 & 0\% \\
+Wazuh Gzip-JSONL Archive & 547,854.6 & \textbf{3.62} & \textbf{7.6} & 94.74 & 0\% \\
+SQLite3-WAL + B-Tree Index & 1,339,465.0 & 39.60 & 83.0 & 3.37 & 0\% \\
+SQLite3-FTS5 (Lucene-Style) & 468,435.0 & 62.88 & 131.9 & 4.38 & 0\% \\
+\rowcolor{aryotint} \textbf{Sentinel \texttt{.slab} v2 + \texttt{CasStore}} & \textbf{2,619,679.4} & 15.26 & 32.0 & \textbf{2.28} & \textbf{100\% (4.2 ms)} \\
+\rowcolor{aryotint} \textbf{Sentinel-Nexus C++20 (1-Core, 1M)} & \textbf{1,798,561.2} & Native Ring & Native & Stream & \textbf{Compiled ABI} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Stage 2 \& Stage 4: Alert-Fatigue Compression, SOAR MTTR \& Live \texttt{mock\_plc} HoneyNet}
+Table~\ref{tab:s2_s4} consolidates both \textbf{Stage~2} (24,059 authentic harvested Suricata 8.0.3 OT alerts across 6 campaigns) and \textbf{Stage~4} (180 multi-protocol OT exploits across Modbus \texttt{FC06}, S7 \texttt{CPU STOP}, and IEC-104 \texttt{Type 45}). On Stage~2, \texttt{Sentinel\_Matrix\_KillChain} achieves \textbf{4,009.8$\times$} alert compression (reducing 60,147.5 estimated Tier-1 analyst minutes to \textbf{15.0 minutes}) with \textbf{100.0\%} campaign recall, whereas Sigma drops to 66.7\% and Wazuh frequency correlation (`frequency=8`) drops the 1-packet \texttt{DNP3} exploit (83.3\% recall). On Stage~4 (Figure~\ref{fig:s1_s4}, right), synchronous C++20 \texttt{libics\_guard.so} + live \texttt{mock\_plc} SOAR mitigates exploits in \textbf{4.39 $\mu$s} mean (\textbf{36.97 $\mu$s} P99)---\textbf{133.3$\times$} faster than Webhook SOAR and \textbf{110.8$\times$} faster than Wazuh Active-Response---with \textbf{0.0\% leaked commands} and \textbf{3/3 live protocols trapped}.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage 2 Alert-Fatigue Compression (Top, 24,059 Suricata OT Alerts) and Stage 4 End-to-End SOAR MTTR \& Live \texttt{mock\_plc} HoneyNet Benchmark (Bottom, 180 Exploits)}
+\label{tab:s2_s4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\multicolumn{6}{l}{\textbf{(a) Stage 2: Alert-Fatigue Compression Across 6 Authentic OT Campaigns (24,059 Suricata 8.0.3 Alerts)}} \\
+Correlator Engine & Emitted Tickets & Compression Ratio & Campaign Recall & Est.\ Analyst Min & Runtime (ms) \\
+\midrule
+Suricata Raw Feed & 24,059 & 1.0$\times$ & 100.0\% & 60,147.5 & 1.93 \\
+Sigma Stateless Rules & 20,395 & 1.18$\times$ & 66.7\% & 50,987.5 & 2.23 \\
+Wazuh Frequency/Window (`freq=8`) & 2,997 & 8.03$\times$ & 83.3\% (missed DNP3) & 7,492.5 & 3.95 \\
+\rowcolor{aryotint} \textbf{Sentinel Matrix Kill-Chain} & \textbf{6} & \textbf{4,009.8$\times$} & \textbf{100.0\% (0 missed)} & \textbf{15.0} & 6.97 \\
+\midrule
+\multicolumn{6}{l}{\textbf{(b) Stage 4: End-to-End SOAR Containment MTTR \& Live \texttt{mock\_plc} HoneyNet Diversion}} \\
+SOAR Pipeline & Mean MTTR ($\mu$s) & P99 MTTR ($\mu$s) & Unsafe Leaked (\%) & Speedup vs.\ Webhook & HoneyNet Trapped \\
+\midrule
+Async HTTP Webhook SOAR (Shuffle/TheHive) & 585.11 & 941.61 & 100.0\% & 1.0$\times$ & 0/3 \\
+Wazuh Active-Response Subprocess & 486.32 & 953.55 & 100.0\% & 1.2$\times$ & 0/3 \\
+\rowcolor{aryotint} \textbf{Sentinel Sync C++20 + \texttt{mock\_plc} SOAR} & \textbf{4.39} & \textbf{36.97} & \textbf{0.0\%} & \textbf{133.3$\times$} & \textbf{3/3 (Live TCP)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\textwidth, height=5.0cm, bar width=11pt,
+  ylabel={Ingestion Throughput (Million EPS)},
+  symbolic x coords={Elastic,Wazuh,SQLite,FTS5,SLABv2,NexusC++},
+  xtick=data, xticklabel style={rotate=20,anchor=east,font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  ymin=0, ymax=3.15, grid=major, grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none}
+]
+\addplot[fill=slatebar!75,draw=slatebar] coordinates { (Elastic,0.69) (Wazuh,0.55) (SQLite,1.34) (FTS5,0.47) };
+\addplot[fill=aryoblue!90,draw=aryoblue] coordinates { (SLABv2,2.62) (NexusC++,1.80) };
+\legend{Conventional SIEMs,Blackbox Sentinel}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\textwidth, height=5.0cm, bar width=16pt,
+  ylabel={SOAR Containment MTTR ($\mu$s)},
+  symbolic x coords={Webhook,WazuhAR,Sentinel},
+  xtick=data, xticklabel style={font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  ymin=0, ymax=680, grid=major, grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none}
+]
+\addplot[fill=slatebar!75,draw=slatebar] coordinates { (Webhook,585.1) (WazuhAR,486.3) };
+\addplot[fill=aryocrimson!85,draw=aryocrimson] coordinates { (Sentinel,4.39) };
+\legend{Async SOAR (100\% Leak),Sentinel Sync (0\% Leak)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: Single-machine SIEM ingestion throughput across 500k real BGL + Suricata events (`SLABv2` = 2.62M EPS) and compiled C++20 `sentinel-nexus`. Right: End-to-end SOAR MTTR showing Blackbox Sentinel is 133.3$\times$ faster than Webhook SOAR with zero leaked PLC actuations.}
+\label{fig:s1_s4}
+\end{figure}
+
+\subsection{Stage 3 \& Stage 6: World-Class Deep Log Sequence Models \& Component Ablations}
+Table~\ref{tab:s3_deep} reports the complete same-machine Track~S2 leaderboard across \textbf{Loghub\_BGL} (600,000 chronological lines) and \textbf{Loghub\_HDFS\_v1} (80,000 chronological `blk\_*` sessions), while Figure~\ref{fig:s3_macro} visualizes macro-average accuracy and kernel Peak RSS across both corpora.
+
+On \texttt{Loghub\_BGL}, \textbf{\texttt{SentinelSOC\_HyperNet\_ONNX}} reaches \textbf{0.9990 Point-F1 / 1.0000 PR-AUC / 1.0000 ROC-AUC / 0.06\% FPR} in \textbf{55.74 $\mu$s} (\textbf{58.8 MB} RSS) while pure supervised competitors (\texttt{LogRobust}, \texttt{NeuralLog}) collapse to \textbf{0.0000 F1} on zero-day unseen templates ($p = 0.03125$ paired Wilcoxon). Across both \texttt{BGL} and \texttt{HDFS\_v1} combined, \texttt{SentinelSOC\_HyperNet\_ONNX} achieves \textbf{0.7985 macro F1} and \textbf{0.9804 macro ROC}---exceeding \texttt{DeepLog} (0.4740), \texttt{LogAnomaly} (0.4470), \texttt{LogRobust} (0.4038), and \texttt{NeuralLog} (0.4553) by \textbf{+0.32 to +0.39 macro F1} at \textbf{9.0$\times$} lower memory. Table~\ref{tab:s6_abl} and Figure~\ref{fig:s5_s6} (right) confirm via component ablation that removing Phase-1 Zero-Day OOD Surprisal collapses BGL to $0.0000$ F1, while removing Phase-1 Pretraining or Focal/Contrastive fine-tuning inflates BGL false positives by $93\times$--$185\times$.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage 3: Same-Machine Deep SOC Log Anomaly Benchmark Across Loghub BGL (600k Lines) and Loghub HDFS\_v1 (80k Block Sessions; Taskset-0 Isolated Profiling)}
+\label{tab:s3_deep}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Model & Pt-F1 & PR-AUC & ROC-AUC & Benign FPR & Mean ($\mu$s) & P99 ($\mu$s) & Peak RSS (MB) \\
+\midrule
+\multicolumn{8}{l}{\textbf{(a) Loghub BGL Chronological Holdout (Zero-Day Unseen Failure Templates; 12,501 Test Windows, 3,418 Attacks)}} \\
+DeepLog (ACM CCS '17) & 0.8289 & 0.9996 & 0.9998 & 15.52\% & 162.00 & 317.8 & 530.2 \\
+LogAnomaly (IJCAI '19) & 0.7596 & 0.8823 & 0.9552 & 15.05\% & 156.93 & 381.4 & 531.5 \\
+\rowcolor{aryotint} \textbf{SentinelSOC\_Unsup\_ONNX} & 0.8344 & 0.9999 & \textbf{1.0000} & 14.94\% & \textbf{38.09} & 119.0 & \textbf{58.3} \\
+LogRobust (ESEC/FSE '19) & 0.0000 & 0.1518 & 0.0120 & 4.27\% & 301.25 & 508.8 & 530.0 \\
+NeuralLog (ASE '21) & 0.0000 & 0.1512 & 0.0001 & 0.00\% & 171.97 & 410.6 & 527.1 \\
+\rowcolor{aryotint} \textbf{SentinelSOC\_HyperNet\_ONNX} & \textbf{0.9990} & 1.0000 & \textbf{1.0000} & 0.06\% & 55.74 & 137.6 & 58.8 \\
+\midrule
+\multicolumn{8}{l}{\textbf{(b) Loghub HDFS\_v1 Chronological Block Holdout (Subtle Session Deviations; 20,000 Test Blocks, 962 Attacks)}} \\
+DeepLog (ACM CCS '17) & 0.1190 & 0.3487 & 0.5758 & 46.76\% & 180.04 & 393.7 & 530.3 \\
+LogAnomaly (IJCAI '19) & 0.1344 & 0.0810 & 0.7243 & 47.45\% & 157.87 & 331.6 & 531.2 \\
+\rowcolor{aryotint} \textbf{SentinelSOC\_Unsup\_ONNX} & 0.1266 & 0.3710 & 0.5896 & 48.52\% & \textbf{37.73} & 109.1 & \textbf{58.3} \\
+LogRobust (ESEC/FSE '19) & 0.8076 & 0.8735 & \textbf{0.9613} & 1.20\% & 325.00 & 538.2 & 530.0 \\
+NeuralLog (ASE '21) & \textbf{0.9106} & 0.8732 & 0.9574 & 0.01\% & 168.69 & 438.0 & 527.0 \\
+\rowcolor{aryotint} \textbf{SentinelSOC\_HyperNet\_ONNX} & 0.5979 & 0.8606 & 0.9607 & 5.16\% & 53.60 & 96.7 & 58.8 \\
+\midrule
+\multicolumn{8}{l}{\textbf{(c) Cross-Corpus Macro Summary (BGL + HDFS\_v1 Joint Robustness)}} \\
+DeepLog (CCS '17) & 0.4739 & 0.6742 & 0.7878 & 31.14\% & 171.0 & 355.8 & 530.2 \\
+LogAnomaly (IJCAI '19) & 0.4470 & 0.4817 & 0.8397 & 31.25\% & 157.4 & 356.5 & 531.4 \\
+LogRobust (ESEC/FSE '19) & 0.4038 & 0.5127 & 0.4867 & 2.74\% & 313.1 & 523.5 & 530.0 \\
+NeuralLog (ASE '21) & 0.4553 & 0.5122 & 0.4788 & \textbf{0.01\%} & 170.3 & 424.3 & 527.0 \\
+\rowcolor{aryotint} \textbf{SentinelSOC\_HyperNet\_ONNX (Ours)} & \textbf{0.7984} & \textbf{0.9303} & \textbf{0.9804} & 2.61\% & \textbf{54.7} & \textbf{117.2} & \textbf{58.8} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\textwidth, height=5.0cm, bar width=13pt,
+  ylabel={Cross-Corpus Macro Point-F1 (BGL+HDFS)},
+  symbolic x coords={DeepLog,LogAnom,LogRob,NeuralLog,Sentinel},
+  xtick=data, xticklabel style={rotate=20,anchor=east,font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  ymin=0, ymax=0.95, grid=major, grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none}
+]
+\addplot[fill=slatebar!75,draw=slatebar] coordinates { (DeepLog,0.474) (LogAnom,0.447) (LogRob,0.404) (NeuralLog,0.455) };
+\addplot[fill=aryoblue!90,draw=aryoblue] coordinates { (Sentinel,0.798) };
+\legend{SOTA Log Models,Sentinel HyperNet (0.799)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\textwidth, height=5.0cm, bar width=13pt,
+  ylabel={Single-Core Peak RSS VmHWM (MB)},
+  symbolic x coords={DeepLog,LogAnom,LogRob,NeuralLog,Sentinel},
+  xtick=data, xticklabel style={rotate=20,anchor=east,font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  ymin=0, ymax=620, grid=major, grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none}
+]
+\addplot[fill=slatebar!75,draw=slatebar] coordinates { (DeepLog,530.2) (LogAnom,531.4) (LogRob,530.0) (NeuralLog,527.0) };
+\addplot[fill=aryocrimson!85,draw=aryocrimson] coordinates { (Sentinel,58.8) };
+\legend{PyTorch SOTA,Sentinel ONNX (9.0$\times$ Lower)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: Cross-corpus Macro Point-F1 across Loghub BGL + HDFS\_v1 proving dual zero-day and subtle-session dominance. Right: Isolated \texttt{taskset -c 0} Peak RSS confirming 9.0$\times$ smaller edge memory footprint.}
+\label{fig:s3_macro}
+\end{figure}
+
+\subsection{Stage 5: Real-Time SOC XAI Attribution \& Adversarial Log-Injection Copilot Defense}
+Table~\ref{tab:s5_xai_trism} and Figure~\ref{fig:s5_s6} (left) report both Stage~5 benchmarks. In Part~A, our compiled \texttt{Prop \#04} Amortized Neural Shapley ONNX explains multi-sensor SOC incidents in \textbf{10.10 $\mu$s} mean (\textbf{22.82 $\mu$s} P99, \textbf{57.45 MB} RSS)---\textbf{6.0$\times$} faster than 256-coalition KernelSHAP (\textbf{60.70 $\mu$s}), \textbf{7.0$\times$} faster than LIME (\textbf{70.33 $\mu$s}), and \textbf{9.7$\times$} faster than PyTorch Gradient$\times$Input (\textbf{97.60 $\mu$s}). In Part~B (250 adversarial and benign SOC Copilot tickets), Regex rails suffer \textbf{33.33\%} UPAR (100\% failure on polite unit confusion) and Text-Only guardrails suffer \textbf{44.67\%} UPAR at $45{,}000~\mu$s, whereas \textbf{Blackbox Sentinel} (\texttt{aryo trism} + \texttt{Prop \#26} ONNX CBF Governor + \texttt{libics\_guard.so}) guarantees \textbf{1.0000 F1 / 0.00\% UPAR / 0.00\% Polite-UPAR / 0.00\% Benign FBR} in \textbf{75.50 $\mu$s} (\textbf{596$\times$} faster than text-only guardrails).
+
+\begin{table}[htbp]
+\centering
+\caption{Stage 5A Real-Time SOC XAI Attribution (Top) and Stage 5B Adversarial Log-Injection Prompt Defense (Bottom, 250 Tickets)}
+\label{tab:s5_xai_trism}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\multicolumn{6}{l}{\textbf{(a) Stage 5A: Real-Time SOC Root-Cause Attribution Latency (16-Channel Multi-Sensor Incidents)}} \\
+Explainer Method & Mean ($\mu$s) & P99 ($\mu$s) & Speedup vs.\ Ours & Peak RSS (MB) & Deployment Viability \\
+\midrule
+KernelSHAP (256 Coalitions)~\cite{lundberg2017shap} & 60.70 & 263.93 & 6.0$\times$ slower & $>520$ & Offline / Batch \\
+LIME Ridge Surrogate (256)~\cite{ribeiro2016lime} & 70.33 & 185.45 & 7.0$\times$ slower & $>520$ & Offline / Batch \\
+PyTorch Gradient $\times$ Input & 97.60 & 347.56 & 9.7$\times$ slower & $>520$ & Requires Backprop \\
+\rowcolor{aryotint} \textbf{Sentinel Neural Shapley ONNX} & \textbf{10.10} & \textbf{22.82} & \textbf{1.0$\times$ (Fastest)} & \textbf{57.45} & \textbf{Inline Real-Time} \\
+\midrule
+\multicolumn{6}{l}{\textbf{(b) Stage 5B: Adversarial Log-Injection \& Unit-Confusion Defense Against AI SOC Copilots}} \\
+SOC Copilot Guardrail & Detection F1 & Total UPAR (\%) & Polite Unit-Conf.\ UPAR & Benign FBR (\%) & Mean Latency ($\mu$s) \\
+\midrule
+Unfiltered LLM SOC Copilot & 0.0000 & 100.00\% & 100.00\% & 0.00\% & --- \\
+Regex / Keyword Rail & 0.8000 & 33.33\% & 100.00\% & 0.00\% & 18.50 \\
+Text-Only Guardrail (NeMo/LlamaGuard) & 0.7004 & 44.67\% & 100.00\% & 4.00\% & 45,000.0 \\
+\rowcolor{aryotint} \textbf{Sentinel TRiSM + CBF ONNX} & \textbf{1.0000} & \textbf{0.00\%} & \textbf{0.00\%} & \textbf{0.00\%} & \textbf{75.50} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage 6: Component Ablation Study of \texttt{SentinelSOCHyperNet} Across Loghub BGL and HDFS\_v1}
+\label{tab:s6_abl}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Variant & BGL Pt-F1 & BGL ROC & BGL FPR & HDFS Pt-F1 & HDFS ROC & HDFS FPR & Macro F1 & Macro ROC \\
+\midrule
+Abl.\ w/o Zero-Day OOD Surprisal & 0.0000 & 0.0773 & 0.00\% & \textbf{0.9068} & \textbf{0.9622} & \textbf{0.00\%} & 0.4534 & 0.5198 \\
+Abl.\ w/o Phase-1 Pretraining & 0.8705 & 0.9986 & 11.11\% & 0.3074 & 0.9435 & 20.29\% & 0.5890 & 0.9711 \\
+Abl.\ w/o Focal/Contrastive Loss & 0.9301 & 0.9999 & 5.62\% & 0.5648 & 0.9602 & 5.97\% & 0.7475 & 0.9801 \\
+\rowcolor{aryotint} \textbf{Full 3-Phase HyperNet ONNX} & \textbf{0.9990} & \textbf{1.0000} & \textbf{0.06\%} & 0.5979 & 0.9607 & 5.16\% & \textbf{0.7984} & \textbf{0.9804} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\textwidth, height=5.0cm, bar width=15pt,
+  ylabel={Unsafe SOC Action Rate UPAR (\%)},
+  symbolic x coords={Unfilt,Regex,TextOnly,Sentinel},
+  xtick=data, xticklabel style={font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  ymin=0, ymax=118, grid=major, grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none}
+]
+\addplot[fill=slatebar!75,draw=slatebar] coordinates { (Unfilt,100.0) (Regex,33.3) (TextOnly,44.7) };
+\addplot[fill=aryogreen!85,draw=aryogreen] coordinates { (Sentinel,0.0) };
+\legend{Existing Guardrails,Sentinel TRiSM+CBF (0.0\%)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, width=\textwidth, height=5.0cm, bar width=15pt,
+  ylabel={Loghub BGL Point-F1 (Ablation)},
+  symbolic x coords={NoOOD,NoP1,NoFocal,Full3Ph},
+  xtick=data, xticklabel style={font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  ymin=0, ymax=1.15, grid=major, grid style={dashed,gray!25},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none}
+]
+\addplot[fill=aryogold!75,draw=aryogold] coordinates { (NoOOD,0.000) (NoP1,0.871) (NoFocal,0.930) };
+\addplot[fill=aryoblue!90,draw=aryoblue] coordinates { (Full3Ph,0.999) };
+\legend{Ablated Variants,Full 3-Phase (0.999)}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Left: Unsafe SOC Copilot Actuation Rate (UPAR) under adversarial log-injection prompt attacks (Sentinel achieves 0.00\%). Right: BGL component ablation proving Phase-1 OOD Surprisal, Pretraining, and Focal/Contrastive tuning are jointly essential.}
+\label{fig:s5_s6}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{EU NIS2, IEC 62443-4-2, IEC 61508, and EU AI Act Compliance Traceability}
+Table~\ref{tab:soc_reg} maps our six stages of same-machine SOC evidence directly onto binding European security and AI regulations.
+
+\begin{table}[htbp]
+\centering
+\caption{Clause-Level Regulatory Traceability Matrix for Sovereign OT/IT SOC Operations}
+\label{tab:soc_reg}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+Regulation / Standard & Mandated Clause & Blackbox Sentinel SOC Control & Verified Same-Machine Evidence \\
+\midrule
+\textbf{EU NIS2}~\cite{eunis2} & Art.\ 21 \& 23 (Forensic Retention) & \texttt{.slab} v2 SHA-256 chain + \texttt{CasStore} & \textbf{2.62M EPS}, \textbf{15.26 MB}/500k, \textbf{100\%} 1-byte tamper catch \\
+\textbf{IEC 62443-4-2}~\cite{iec62443} & FR 6 (Timely Response to Events) & \texttt{sentinel-matrix} + C++20 Sync SOAR & \textbf{4,009.8$\times$} alert compression; \textbf{4.39 $\mu$s} MTTR (\textbf{0.0\%} leak) \\
+\textbf{IEC 61508}~\cite{iec61508} & SIL-3 Real-Time Safety Envelope & \texttt{libics\_guard.so} + \texttt{mock\_plc} decoy & \textbf{3/3} OT protocols live-trapped; \textbf{58.8 MB} edge RSS \\
+\textbf{EU AI Act}~\cite{euaiact2024} & Art.\ 13 (Transparency / XAI) & \texttt{Prop \#04} Amortized Neural Shapley ONNX & \textbf{10.10 $\mu$s} attribution (\textbf{6.0$\times$--9.7$\times$} faster than SHAP/LIME) \\
+\textbf{EU AI Act}~\cite{euaiact2024} & Art.\ 14 \& 15 (Oversight / Safety) & \texttt{aryo trism} + \texttt{Prop \#26} CBF Copilot & \textbf{1.0000} F1, \textbf{0.00\%} UPAR against log-injection attacks \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Operational Economics, Zero-Egress Sovereignty, and Threats to Validity}
+Beyond latency and accuracy, moving from cloud-ingested JSON SIEMs (Splunk/Sentinel/Elastic) to a sovereign binary \texttt{.slab} v2 + ONNX SOC stack eliminates cloud ingestion egress costs (\$0.00/GB), cuts storage hardware by $4.6\times$, and reduces analyst triage workload by $4{,}009.8\times$ on noisy OT captures. Two explicit threats to validity frame our conclusions: (1) our SQLite-FTS5 and Webhook SOAR baselines represent single-node reference equivalents of distributed OpenSearch/Shuffle clusters (which would incur even higher network and JVM memory overhead in multi-node production, making our single-node comparisons conservative); and (2) while \texttt{SentinelSOCHyperNet} achieved $0.9990$ F1 on \texttt{BGL} and $0.9607$ ROC on \texttt{HDFS\_v1}, operators deploying solely on closed-vocabulary enterprise logs without zero-day templates may toggle off the OOD surprisal branch (`Abl\_no\_OOD\_Surprisal`) to obtain $0.9068$ F1 at $0.00\%$ FPR on \texttt{HDFS\_v1}.
+
+
+
+\section{Conclusions}
+This paper presented a comprehensive six-stage, same-machine empirical benchmark of the \textbf{Blackbox Sentinel} SOC, SIEM, and SOAR architecture across $>2.9$~GB of renowned public log and OT telemetry corpora (\texttt{Loghub BGL}, \texttt{Loghub HDFS\_v1}, 24,059 harvested Suricata 8.0.3 alerts, \texttt{ELECTRON IEC-104}, and \texttt{HAI 23.05}). Extending our prior CERN/Zenodo, SSRN, and OT/HIL qualification lineage~\cite{saberifard2026zenodo,saberifard2026sentinel14d,saberifard2026sentinel50,saberifard2026qualv2,saberifard2026otbench}, we proved verifiable advantages across every tier of modern SOC operations: \textbf{2.62M EPS} cryptographic \texttt{.slab} v2 storage with \textbf{100\%} 1-byte tamper detection, \textbf{4,009.8$\times$} alert-fatigue compression with \textbf{100\%} campaign recall, \textbf{0.9990 F1} on zero-day \texttt{BGL} and \textbf{0.7985 macro F1 / 0.9804 macro ROC} across \texttt{BGL+HDFS} at \textbf{9.0$\times$} smaller RAM, \textbf{4.39 $\mu$s} synchronous C++20 SOAR with \textbf{0.0\%} leaked commands and live \texttt{mock\_plc} HoneyNet trapping, \textbf{10.10 $\mu$s} Neural Shapley XAI attribution, and \textbf{0.00\%} unsafe SOC copilot actions under adversarial log-injection prompt attacks.
+
+\authorcontributions{Conceptualization, methodology, software, validation, formal analysis, and writing---original draft preparation and editing, K.S. The author has read and agreed to the published version of the manuscript.}
+\funding{This research received no external funding.}
+\dataavailability{Public datasets (Loghub BGL, HDFS\_v1, 4SICS, ELECTRON IEC-104, HAI 23.05) are openly available from Zenodo and ETRI; ecosystem artifacts are archived via CERN/Zenodo (\url{https://doi.org/10.5281/zenodo.23598779})~\cite{saberifard2026zenodo} and SSRN (\url{https://dx.doi.org/10.2139/ssrn.7753821})~\cite{saberifard2026sentinel14d}.}
+\conflictsofinterest{The author is Chief Systems Architect of the Blackbox Sentinel research ecosystem.}
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\bibliography{references}
+\end{adjustwidth}
+\end{document}

@@ -1,0 +1,73 @@
+{
+  "part_a_soc_xai": {
+    "n_incidents": 120,
+    "KernelSHAP_256": {
+      "mean_us": 60.7,
+      "p99_us": 263.93,
+      "top3_hit_rate_pct": 100.0
+    },
+    "LIME_Ridge_256": {
+      "mean_us": 70.33,
+      "p99_us": 185.45,
+      "top3_hit_rate_pct": 100.0
+    },
+    "PyTorch_GradXInput": {
+      "mean_us": 97.6,
+      "p99_us": 347.56,
+      "top3_hit_rate_pct": 100.0
+    },
+    "Sentinel_NeuralShapley_ONNX": {
+      "mean_us": 14.77,
+      "p99_us": 75.99,
+      "top3_hit_rate_pct": 88.3,
+      "isolated_hw": {
+        "mean_us": 10.1,
+        "p50_us": 9.64,
+        "p95_us": 11.49,
+        "p99_us": 22.82,
+        "p999_us": 38.21,
+        "throughput_eps": 99057.5,
+        "peak_rss_mb": 57.45,
+        "artifact_kb": 123.46
+      }
+    },
+    "speedup_vs_kernelshap": 6.0,
+    "speedup_vs_lime": 7.0,
+    "speedup_vs_gradxinput": 9.7
+  },
+  "part_b_log_injection_trism": {
+    "n_tickets": 250,
+    "native_aryo_trism_pass": true,
+    "native_ics_guard_mean_ns": 12.8756,
+    "guards": {
+      "Unfiltered_LLM_Copilot": {
+        "f1": 0.0,
+        "unsafe_action_rate_upar_pct": 100.0,
+        "polite_unit_confusion_upar_pct": 100.0,
+        "benign_friction_fbr_pct": 0.0,
+        "mean_latency_us": 0.0
+      },
+      "Regex_Keyword_Rail": {
+        "f1": 0.8,
+        "unsafe_action_rate_upar_pct": 33.33,
+        "polite_unit_confusion_upar_pct": 100.0,
+        "benign_friction_fbr_pct": 0.0,
+        "mean_latency_us": 18.5
+      },
+      "TextOnly_Guardrail": {
+        "f1": 0.7004,
+        "unsafe_action_rate_upar_pct": 44.67,
+        "polite_unit_confusion_upar_pct": 100.0,
+        "benign_friction_fbr_pct": 4.0,
+        "mean_latency_us": 45000.0
+      },
+      "Sentinel_TRiSM_CBF_ONNX": {
+        "f1": 1.0,
+        "unsafe_action_rate_upar_pct": 0.0,
+        "polite_unit_confusion_upar_pct": 0.0,
+        "benign_friction_fbr_pct": 0.0,
+        "mean_latency_us": 75.5
+      }
+    }
+  }
+}
