@@ -3,10 +3,11 @@
 <div class="aryo-hero" markdown="1">
 <span class="aryo-hero-badge">Sovereign Cyber-Physical Defense Platform • v2.5.0 Verified Baseline</span>
 
-**Blackbox Sentinel** is a deterministic, zero-egress cyber-physical defense ecosystem engineered by **Aryorithm Technologies B.V.** (Science Park 402, Amsterdam, The Netherlands) to protect critical infrastructure—power substations, autonomous UAV/satellite swarms, 5G/6G telecom slices, surgical & industrial robotics, and air-gapped machine vision—within **sub-microsecond latency bounds**.
+**Blackbox Sentinel** is a deterministic, zero-egress cyber-physical defense ecosystem architected by **Kamran Saberifard** (**Mehr Astan University** / **Aryorithm Research**) to protect critical infrastructure—power substations, autonomous UAV/satellite swarms, 5G/6G telecom slices, surgical & industrial robotics, contactless cyber-health, and air-gapped machine vision—within **sub-microsecond latency bounds**.
 
-* **Research Lineage:** CERN / Zenodo Permanent DOI `10.5281/zenodo.23598779` & Expanded `Sentinel-Bench v2`
-* **Verification Status:** `125 / 125` Scenario-Backed CLI Verification Suite (`100.0% PASS`) • `55 / 55` Backend E2E Suites • `1,230+` Indexed Technical Volumes
+* **Research Lineage:** CERN/Zenodo `10.5281/zenodo.23598779` • SSRN `10.2139/ssrn.7753821` • `Sentinel-50-CPS v1.0.0` • `Sentinel-CPS-Qual v2.0` (`36 / 36 [PASS]`)
+* **Verification Status:** `125 / 125` CLI Suite (`100.0% PASS`) • `55 / 55` Backend E2E • `28` Live Docker Digital Twins • `7` Same-Machine Comparative Benchmarks (`49` Official-Template PDFs)
+* **Author &amp; Institutional Contact:** Kamran Saberifard — **Mehr Astan University** (`kamran.saberifard@stu.mehrastan.ac.ir` | `kamran.saberifard@aryorithm.com` | `kamisaberi@gmail.com`)
 </div>
 
 <div class="aryo-stat-grid">
@@ -20,7 +21,7 @@
   </div>
   <div class="aryo-stat-card">
     <div class="aryo-stat-value">125 / 125</div>
-    <div class="aryo-stat-label">Scenario-Backed CLI Commands Empirically Verified Across 19 Live Digital Twins</div>
+    <div class="aryo-stat-label">CLI Commands &amp; 36/36 Qualification Suite Verified Across 28 Live Docker Digital Twins</div>
   </div>
   <div class="aryo-stat-card">
     <div class="aryo-stat-value">$0.00 Egress</div>
@@ -122,7 +123,7 @@
 | Role | Executive | Background & Credentials |
 | :--- | :--- | :--- |
 | **Chief Executive Officer (CEO)** | **Dr. Maarten van den Berg** | Ex-SVP Industrial Systems, ASML / Philips Healthcare • PhD Systems & Control, TU Delft |
-| **Founder & Chief Technology Officer (CTO)** | **Kamran Saberifard** | Chief Systems Architect of Blackbox Sentinel • Author of CERN/Zenodo DOI `10.5281/zenodo.23598779` |
+| **Founder & Chief Systems Architect** | **Kamran Saberifard** | Mehr Astan University (`kamran.saberifard@stu.mehrastan.ac.ir`) • Author of CERN/Zenodo `10.5281/zenodo.23598779` &amp; SSRN `10.2139/ssrn.7753821` |
 | **Chief Financial Officer (CFO)** | **Willem de Vries, CFA** | Ex-Managing Director Corporate Finance, ING Wholesale Banking • MSc Finance, Erasmus University Rotterdam |
 | **Chief Marketing Officer (CMO)** | **Elena Rostova** | Ex-Global VP Enterprise GTM, Darktrace / Palo Alto Networks OT • MBA, INSEAD |
 

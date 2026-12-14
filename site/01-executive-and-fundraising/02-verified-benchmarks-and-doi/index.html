@@ -11,7 +11,7 @@
         <meta name="description" content="Unified Engineering, Architecture, Operations, and Investor Documentation across all 15 Ecosystem Components.">
       
       
-        <meta name="author" content="Kamran Saberifard (Aryorithm Technologies B.V.)">
+        <meta name="author" content="Kamran Saberifard (Mehr Astan University / Aryorithm Research)">
       
       
         <link rel="canonical" href="https://docs.aryorithm.com/01-executive-and-fundraising/02-verified-benchmarks-and-doi/">
@@ -712,6 +712,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-same-machine-comparative-benchmarks-projects-06-qualification-v20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Same-Machine Comparative Benchmarks (Projects #0–#6) &amp; Qualification v2.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1358,6 +1369,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#5-same-machine-comparative-benchmarks-projects-06-qualification-v20" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Same-Machine Comparative Benchmarks (Projects #0–#6) &amp; Qualification v2.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1429,7 +1451,8 @@
 
 
 <h1 id="empirically-verified-benchmarks-peer-reviewed-research">Empirically Verified Benchmarks &amp; Peer-Reviewed Research</h1>
-<p><strong>Permanent Research Preprint DOI:</strong> CERN / Zenodo <code>10.5281/zenodo.23598779</code> | <strong>14-D Sentinel Paper (SSRN):</strong> https://dx.doi.org/10.2139/ssrn.7753821<br />
+<p><strong>Author &amp; Affiliation:</strong> Kamran Saberifard — <strong>Mehr Astan University</strong> (<code>kamran.saberifard@stu.mehrastan.ac.ir</code>)<br />
+<strong>Permanent Research DOIs:</strong> CERN / Zenodo <code>10.5281/zenodo.23598779</code> | <strong>14-D Sentinel Paper (SSRN):</strong> https://dx.doi.org/10.2139/ssrn.7753821 | <strong>Open Dataset:</strong> <code>Sentinel-50-CPS v1.0.0</code> | <strong>Qualification:</strong> <code>Sentinel-CPS-Qual v2.0</code> (<code>36/36 [PASS]</code>)<br />
 <strong>Benchmarking Harness:</strong> <code>sentinel-lab</code> (14-Dimensional Invariant Testbed)<br />
 <strong>Hardware Reference Configuration:</strong> Bare-Metal Intel Core Ultra / Xeon Scalable + Mellanox ConnectX-5 (10GbE/40GbE) + Physical Infineon TPM 2.0.</p>
 <hr />
@@ -1540,6 +1563,19 @@
 <p>The ecosystem's cryptographic identity does not rely on software secrets stored on disk:
 * <strong>TPM 2.0 PCR Sealing:</strong> Node certificates and <code>.lic</code> entitlement envelopes are sealed against Platform Configuration Registers (PCRs 0, 2, and 10). Any firmware alteration, rootkit injection, or VM cloning results in immediate cryptographic invalidation.
 * <strong>True Zero Egress:</strong> Threat correlation, continual learning adaptation, and compliance report generation execute entirely on-premises, guaranteeing compliance with strict defense and intelligence air-gap requirements.</p>
+<hr />
+<h2 id="5-same-machine-comparative-benchmarks-projects-06-qualification-v20">5. Same-Machine Comparative Benchmarks (Projects #0–#6) &amp; Qualification v2.0</h2>
+<p>In addition to bare-metal <code>sentinel-lab</code> profiling, all seven cross-domain comparative benchmark suites (<code>Project #0</code> through <code>Project #6</code>) have been executed head-to-head against peer-reviewed and industrial SOTA baselines under isolated single-core (<code>taskset -c 0</code>) pinning and kernel <code>VmHWM</code> memory accounting, yielding <strong>49 cleanly compiled official-template manuscripts</strong> (<code>7</code> venues <span class="arithmatex">\(\times\)</span> <code>7</code> suites):</p>
+<ul>
+<li><strong>Project #0 (OT Wire, Flow/ASDU &amp; HIL CPS):</strong> <code>#1</code> Point-F1 on <code>BATADAL</code> (<code>0.4868</code>), <code>HAI_test1</code> (<code>0.2050</code>), and <code>HAI_test2</code> (<code>0.3036</code>, <span class="arithmatex">\(p=0.03125\)</span>) in <code>39.26 µs</code> ONNX (<code>58.3 MB</code> RSS); <code>547.5 ns</code> native <code>libics_guard.so</code> (<code>100.0%</code> RFC-valid unsafe catch); <code>1.0000</code> IEC-104 ASDU F1 in <code>8.52 µs</code>.</li>
+<li><strong>Project #1 (Kernel eBPF/XDP &amp; <code>W^X</code>):</strong> Real XDP drops at <code>43.4 ns/pkt</code> (<code>1,024.0×</code> vs. single-core Suricata); <code>100.0%</code> synchronous <code>W^X</code> <code>SIGKILL</code> (<code>0.0%</code> exploit survival vs. <code>100.0%</code> survival on Auditd/Falco/Tetragon); <code>Sentinel_SLAB_v2_CAS</code> at <code>3.68M EPS</code> with <code>100.0%</code> cryptographic tamper detection.</li>
+<li><strong>Project #2 (Industrial GenAI Copilot Guardrails):</strong> <code>Sentinel_TRiSM_CBF</code> ONNX (<code>87.37 µs</code> mean, <code>132.84 MB</code> RSS) + <code>130.0 ns</code> <code>aryo trism</code> + <code>12.1 ns</code> <code>libics_guard.so</code> achieving <code>0.9933</code> F1 and <code>0.00%</code> UPAR on <code>HAI 23.05</code> HIL (<span class="arithmatex">\(p=0.001953\)</span>).</li>
+<li><strong>Project #3 (Real-Time Edge XAI &amp; Counterfactuals):</strong> Amortized Neural Shapley ONNX in <code>22.37–53.34 µs</code> (<code>2,215.4×</code> faster than <code>Captum KernelSHAP</code>); <code>SentinelCF_CBF_ONNX</code> achieving <code>100.0%</code> CBF feasibility in <code>6.97 µs</code> (<code>3,453×–4,899×</code> faster than <code>Wachter</code>/<code>DiCE</code>/<code>CEM</code>).</li>
+<li><strong>Project #4 (Contactless Wi-Fi CSI Elderly Cyber-Health):</strong> <code>16.01 ns</code> RAM-only <code>ShmRing</code> (<code>0.0 MB</code> disk leak), <code>12.83 ns</code> Nagumo CBF (<code>50.3%</code> jerk reduction), <code>0.53%</code> frailty-drift FQR (<code>0.9889</code> F1), <code>0.9944</code> RF-Jamming F1, <code>0.9765</code> Replay F1 (<code>62.76 µs</code>, <code>60.6 MB</code> RSS), and <code>0.00%</code> TRiSM UPAR (<code>72.15 µs</code>).</li>
+<li><strong>Project #5 (Space Telecommand &amp; Cobot Safety):</strong> <code>3.28 µs</code> 1 kHz Cobot CBF (<code>0.0%</code> deadline miss), <code>22.68 ns</code> native <code>NASA Europa Clipper</code> <code>ccsds-guard</code>, and <code>12.12 ns</code> pure C++20 Mars Rover slip CBF (<code>0.0%</code> rollover breach).</li>
+<li><strong>Project #6 (Sovereign SOC / SIEM / <code>.slab</code> Vault):</strong> <code>2.62M EPS</code> <code>.slab</code> ingestion, <code>4,009.8×</code> kill-chain alert compression (<code>24,059 -&gt; 6</code> incidents, <code>100.0%</code> recall), and <code>4.39 µs</code> synchronous C++20 SOAR (<code>0.0%</code> unsafe leak).</li>
+</ul>
+<p>For full tables, disk JSON provenance, and the 49-PDF archive index, see the <a href="../../09-ai-research/23_comparative_benchmarks_portfolio/">Same-Machine Comparative Benchmarks Portfolio</a> and the <a href="../../09-ai-research/22_industrial_qualification_v2/">Industrial Qualification Platform v2.0</a> (<code>36/36 [PASS]</code>).</p>
 
 
 
