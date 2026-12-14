@@ -1,0 +1,119 @@
+{
+  "suite": "Sentinel Formal Verification, Fuzzing & Soak Assurance (P2 / Objective 4)",
+  "author": "Kamran Saberifard",
+  "affiliation": "Mehr Astan University",
+  "contact": "kamran.saberifard@stu.mehrastan.ac.ir",
+  "timestamp_utc": "2026-12-14T18:48:07.951527+00:00",
+  "track_a_libfuzzer_asan_ubsan": {
+    "ics_guard": {
+      "parsers_fuzzed": 3,
+      "executed_units": 250000,
+      "max_edge_coverage": 97,
+      "avg_exec_per_sec": 11904,
+      "crashes_or_ub": 0,
+      "verdict": "PASS"
+    },
+    "motion_guard": {
+      "parsers_fuzzed": 4,
+      "executed_units": 250000,
+      "max_edge_coverage": 65,
+      "avg_exec_per_sec": 13888,
+      "crashes_or_ub": 0,
+      "verdict": "PASS"
+    },
+    "ccsds_guard": {
+      "parsers_fuzzed": 2,
+      "executed_units": 250000,
+      "max_edge_coverage": 56,
+      "avg_exec_per_sec": 19230,
+      "crashes_or_ub": 0,
+      "verdict": "PASS"
+    },
+    "vision_guard": {
+      "parsers_fuzzed": 5,
+      "executed_units": 250000,
+      "max_edge_coverage": 70,
+      "avg_exec_per_sec": 8928,
+      "crashes_or_ub": 0,
+      "verdict": "PASS"
+    },
+    "net_guard": {
+      "parsers_fuzzed": 5,
+      "executed_units": 250000,
+      "max_edge_coverage": 113,
+      "avg_exec_per_sec": 15625,
+      "crashes_or_ub": 0,
+      "verdict": "PASS"
+    }
+  },
+  "track_b_formal_cbf_and_ieee754": {
+    "sympy_version": "1.14.0",
+    "gronwall_invariance_bound": "h0*exp(-alpha*t)",
+    "gronwall_nonnegative_proven": true,
+    "discrete_euler_stability_condition": "-alpha*dt + 1 >= 0 (alpha*dt <= 1)",
+    "rover_lie_derivative_symbolic_residual": "0",
+    "rover_lie_derivative_exact": true,
+    "cpp20_ieee754_oracle_score": "17/17",
+    "cpp20_ieee754_oracle_verdict": "PASS",
+    "overall_verdict": "PASS"
+  },
+  "track_c_5m_zero_alloc_soak": {
+    "guards": {
+      "ics_guard_modbus": {
+        "frames": 1000000,
+        "heap_allocs": 0,
+        "mean_ns": 18.77,
+        "p50_ns": 18,
+        "p99_ns": 19,
+        "p999_ns": 21,
+        "p9999_ns": 36
+      },
+      "motion_guard_canfd": {
+        "frames": 1000000,
+        "heap_allocs": 0,
+        "mean_ns": 19.58,
+        "p50_ns": 19,
+        "p99_ns": 20,
+        "p999_ns": 20,
+        "p9999_ns": 54
+      },
+      "ccsds_guard_tc": {
+        "frames": 1000000,
+        "heap_allocs": 0,
+        "mean_ns": 19.19,
+        "p50_ns": 19,
+        "p99_ns": 20,
+        "p999_ns": 22,
+        "p9999_ns": 62
+      },
+      "vision_guard_shm": {
+        "frames": 1000000,
+        "heap_allocs": 0,
+        "mean_ns": 17.88,
+        "p50_ns": 17,
+        "p99_ns": 21,
+        "p999_ns": 22,
+        "p9999_ns": 24
+      },
+      "net_guard_gtpu": {
+        "frames": 1000000,
+        "heap_allocs": 0,
+        "mean_ns": 16.95,
+        "p50_ns": 17,
+        "p99_ns": 18,
+        "p999_ns": 18,
+        "p9999_ns": 24
+      }
+    },
+    "total_frames": 5000000,
+    "vm_rss_before_kb": 10848,
+    "vm_rss_after_kb": 18920,
+    "vm_hwm_kb": 18920,
+    "fds_before": 4,
+    "fds_after": 4,
+    "total_hot_heap_allocs": 0,
+    "fd_leak_delta": 0,
+    "verdict": "PASS"
+  },
+  "overall_verdict": "PASS"
+}
