@@ -14,22 +14,19 @@
 \usepackage{amsmath,amssymb}
 \usepackage{textcomp}
 
-% Corporate & Research Palette (Preserved Original Styling)
-\definecolor{primary}{RGB}{12, 32, 60}     % Deep Institutional Navy
-\definecolor{secondary}{RGB}{0, 110, 160}  % Technical Cyan
+\definecolor{primary}{RGB}{12, 32, 60}
+\definecolor{secondary}{RGB}{0, 110, 160}
 \definecolor{darkgray}{RGB}{50, 54, 58}
 \definecolor{lightgray}{RGB}{246, 248, 251}
 \definecolor{bordercolor}{RGB}{205, 212, 222}
-\definecolor{success}{RGB}{16, 124, 65}    % Audit Pass Green
+\definecolor{success}{RGB}{16, 124, 65}
 
-% Layout & Spacing Engine
 \setlist{nosep, leftmargin=1.15em}
 \titleformat{\section}{\large\bfseries\color{primary}}{\thesection.}{0.4em}{}[\titlerule]
 \titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{\thesubsection}{0.4em}{}
 \titlespacing*{\section}{0pt}{4pt}{2pt}
 \titlespacing*{\subsection}{0pt}{3pt}{1pt}
 
-% Running Header & Footer
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -74,11 +71,11 @@ We have engineered, formally verified, and head-to-head benchmarked \textbf{Blac
     \item \textbf{Sub-Microsecond In-Kernel Driver Drops ($43.4\,\text{ns}$--$0.84\,\mu\text{s}$):} Drops malicious frames directly inside NIC driver rings using eBPF CO-RE (\texttt{xdp\_drop.o}, verified at $43.4\,\text{ns/pkt}$ in real kernel execution, $1{,}024\times$ faster than single-core Suricata) paired with eBPF LSM runtime memory protection (\texttt{live\_sbom.o} $100.0\%$ synchronous $W\oplus X$ \texttt{SIGKILL}, $0.0\%$ exploit survival vs.\ $100.0\%$ on Auditd/Falco/Tetragon).
     \item \textbf{41,840,000+ EPS Line-Rate Ingestion \& 4-Bus Physical Fusion:} Binds multi-queue RSS \texttt{AF\_XDP} zero-copy UMEM sockets alongside a universal 4-Bus \texttt{IngressManager} (Bus A: Raw L2 \texttt{AF\_PACKET} GOOSE \texttt{0x88B8} / SV \texttt{0x88BA} / EtherCAT \texttt{0x88A4} + PTP \texttt{SO\_TIMESTAMPING}; Bus B: SocketCAN \texttt{AF\_CAN}; Bus C: POSIX \texttt{/dev/shm} \texttt{MOT1}/\texttt{VIS1} rings; Bus D: \texttt{V4L2} camera DMA).
     \item \textbf{Sub-26 Nanosecond Physical Control Barrier Gates (0~B Heap, 5M-Frame Soak Certified):} Across five production domain cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, \texttt{vision-guard}), telecontrol frames are verified against RK4 ODEs and Nagumo Control Barrier Functions ($h(x) \ge 0$) in \textbf{11.90\,ns to 25.02\,ns} with \textbf{0 hot-path heap allocations across 5,000,000 soak frames} and \textbf{0 crashes across 1,250,000 ASan/UBSan fuzz mutations}.
-    \item \textbf{Edge ONNX Determinism \& Post-Quantum Sovereignty:} \$0.00 cloud egress, compact $57\text{--}61\,\text{MB}$ `VmHWM` ONNX footprints ($8.8\times\text{--}12.0\times$ smaller than SOTA baselines), Tier-0 SHA-256 Content-Addressable Storage (\texttt{sentinel-fs}, $2.62\text{--}3.68\text{M EPS}$, $100\%$ tamper catch), physical \textbf{TPM 2.0} silicon roots (PCRs 0, 2, 10), and native OpenSSL 3.5.5 \textbf{NIST FIPS 203 \texttt{ML-KEM-768/1024}}.
+    \item \textbf{Edge ONNX Determinism \& Post-Quantum Sovereignty:} \$0.00 cloud egress, compact $57\text{--}61\,\text{MB}$ \texttt{VmHWM} ONNX footprints ($8.8\times\text{--}12.0\times$ smaller than SOTA baselines), Tier-0 SHA-256 Content-Addressable Storage (\texttt{sentinel-fs}, $2.62\text{--}3.68\text{M EPS}$, $100\%$ tamper catch), physical \textbf{TPM 2.0} silicon roots (PCRs 0, 2, 10), and native OpenSSL 3.5.5 \textbf{NIST FIPS 203 \texttt{ML-KEM-768/1024}}.
 \end{itemize}
 
-\noindent\textbf{The Acquirer/Partner ``Build vs.\ Buy'' Value:} 
-Building a verified 15-component in-kernel eBPF/AF\_XDP, 5-cartridge CBF, and zero-copy multi-silicon AI stack from scratch requires \textbf{30--42 months of high-risk R\&D} and \textbf{\texteuro 3.5M--5.5M} in senior kernel/control engineering. Integrating Blackbox Sentinel delivers a formally verified, \textbf{50/50-qualified (`Sentinel-CPS-Qual v3.0`)}, \textbf{49-manuscript-backed} asset embeddable via C-ABIs (\texttt{libblackbox.so}, \texttt{libxinfer.so}, \texttt{libsentinelfs.so}) in under \textbf{5 business days}.
+\noindent\textbf{The Acquirer/Partner \texttt{Build vs.\ Buy'' Value:} 
+Building a verified 15-component in-kernel eBPF/AF\_XDP, 5-cartridge CBF, and zero-copy multi-silicon AI stack from scratch requires \textbf{30--42 months of high-risk R\&D} and \textbf{\texteuro 3.5M--5.5M} in senior kernel/control engineering. Integrating Blackbox Sentinel delivers a formally verified, \textbf{50/50-qualified (\texttt{Sentinel-CPS-Qual v3.0})}, \textbf{49-manuscript-backed} asset embeddable via C-ABIs (\texttt{libblackbox.so}, \texttt{libxinfer.so}, \texttt{libsentinelfs.so}) in under \textbf{5 business days}.
 
 \vspace{-4pt}
 \section{The 5-Tier, 15-Component Decoupled Ecosystem Architecture}
@@ -94,8 +91,8 @@ Building a verified 15-component in-kernel eBPF/AF\_XDP, 5-cartridge CBF, and ze
 \textbf{Tier 0: Foundational Cores} (3 Repos) & \texttt{sentinel-fs} (\texttt{libsentinelfs.so}, \texttt{sfs}) \newline \texttt{blackbox-essential} (\texttt{libblackbox.so}) \newline \texttt{xinfer-essential} (\texttt{libxinfer.so}) & Sovereign Sentinel Filesystem (SSFS) immutable SHA-256 CAS ($3.68\text{M EPS}$, $100\%$ tamper catch); In-kernel eBPF CO-RE drops ($43.4\,\text{ns}$--$0.84\,\mu\text{s}$), $W\oplus X$ \texttt{live\_sbom.o} ($100\%$ sync \texttt{SIGKILL}), 41.84M EPS AF\_XDP UMEM; Zero-copy C++20 AI inference across 16 silicon targets. \\
 \textbf{Tier 1: Multi-Bus Ingress \& Forge} (2 Repos) & \texttt{blackbox-sentinel} (\texttt{sentinel}, \texttt{sentinel-ctl}, \texttt{sentinel-artifact}) \newline \texttt{xinfer-forge} (\texttt{forge-cli}) & 4-Bus \texttt{IngressManager} (Bus A Raw L2/PTP, Bus B SocketCAN, Bus C \texttt{/dev/shm} \texttt{ShmRing}, Bus D \texttt{V4L2}); 2-Tier Neuro-Symbolic \texttt{ModelRouter}; 26 modular subsystems; 30 protocol dissectors; 3-Tier \texttt{PluginSupervisor} (C++20, Rust Wasm3, LuaJIT); Tabular MAE + InfoNCE continual learning with 100\% Golden Attack gate. \\
 \textbf{Tier 2: The 5 Domain Cartridges} (5 Repos) & \texttt{ics-guard} (\texttt{aryo-ics}: $\mathbf{12.37\,\text{ns}}$) \newline \texttt{ccsds-guard} (\texttt{aryo-aerospace}: $\mathbf{25.02\,\text{ns}}$) \newline \texttt{net-guard} (\texttt{aryo-net}: $\mathbf{11.90\,\text{ns}}$) \newline \texttt{motion-guard} (\texttt{aryo-motion}: $\mathbf{14.02\,\text{ns}}$) \newline \texttt{vision-guard} (\texttt{aryo-vision}: $\mathbf{16.36\,\text{ns}}$) & Stack-allocated C++20 gates (0~B heap, 1.25M fuzz runs 0 UB): SCADA Modbus/S7/IEC-104/PMU + RK4/Nagumo CBF; STANAG 4586/CCSDS 132/133 SPI \texttt{0x0000} + Rover Regolith Slip CBF ($12.12\,\text{ns}$); 5G GTP-U ($13.22\,\text{ns}$)/L2 GOOSE/ITCH 5.0/O-RAN + FIPS 203 \texttt{ML-KEM}; EtherCAT/CAN-FD/Surgical TSN + Artery KOZ CBF; 4K RTSP/GigE/HIPAA 0~B disk \texttt{VIS1} ($16.01\,\text{ns}$) \& Wi-Fi CSI / DMS gaze. \\
-\textbf{Tier 3: Twin Mesh \& Scientific Lab} (2 Repos) & \texttt{sentinel-matrix} (\texttt{scenario\_engine.py}) \newline \texttt{sentinel-lab} (\texttt{sentinel\_lab}) & 50 containerized twin recipes + \textbf{28 live verified twins (Scenarios 51--78)}; 570-sensor catalog with live \texttt{:8088} chaos injection; 14-D testbed (`SSRN 7753821`) with 51 harnesses; `Sentinel-CPS-Qual v2.0` (`36/36`) \& `v3.0` (`50/50`, `6.3 MB`). \\
-\textbf{Tier 4: Fleet C2 \& Master Stack} (3+ Repos) & \texttt{sentinel-nexus} (\texttt{nexus-ctl}) \newline \texttt{sentinel-stack} (\texttt{aryo} v2.5.0) \newline \texttt{sentinel-docs} \& \texttt{research-workbench} & Sub-50ms collective defense C2 (gRPC \texttt{:50051}, HTTPS \texttt{:9443}, SSE \texttt{:9444}, $4{,}009.8\times$ kill-chain compression); Umbrella CLI \texttt{aryo} v2.5.0 (`30/30` Install, `125/125` CLI, `55/55` E2E); Zensical portal (\texttt{0 issues}); 7 same-machine comparative benchmarks (\textbf{49 PDFs}). \\
+\textbf{Tier 3: Twin Mesh \& Scientific Lab} (2 Repos) & \texttt{sentinel-matrix} (\texttt{scenario\_engine.py}) \newline \texttt{sentinel-lab} (\texttt{sentinel\_lab}) & 50 containerized twin recipes + \textbf{28 live verified twins (Scenarios 51--78)}; 570-sensor catalog with live \texttt{:8088} chaos injection; 14-D testbed (\texttt{SSRN 7753821}) with 51 harnesses; \texttt{Sentinel-CPS-Qual v2.0} (\texttt{36/36}) \& \texttt{v3.0} (\texttt{50/50}, \texttt{6.3 MB}). \\
+\textbf{Tier 4: Fleet C2 \& Master Stack} (3+ Repos) & \texttt{sentinel-nexus} (\texttt{nexus-ctl}) \newline \texttt{sentinel-stack} (\texttt{aryo} v2.5.0) \newline \texttt{sentinel-docs} \& \texttt{research-workbench} & Sub-50ms collective defense C2 (gRPC \texttt{:50051}, HTTPS \texttt{:9443}, SSE \texttt{:9444}, $4{,}009.8\times$ kill-chain compression); Umbrella CLI \texttt{aryo} v2.5.0 (\texttt{30/30} Install, \texttt{125/125} CLI, \texttt{55/55} E2E); Zensical portal (\texttt{0 issues}); 7 same-machine comparative benchmarks (\textbf{49 PDFs}). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -180,7 +177,7 @@ $\bullet$ \textbf{Engine 6 (AI TRiSM+CBF Governance):} Sub-150\,ns \texttt{aryo 
 \subsection{Engine 1: 3GPP 5G GTP-U Slicing Guard \& Native NIST FIPS 203 \texttt{ML-KEM} Post-Quantum Mesh}
 \begin{itemize}
     \item \textbf{In-Kernel 5G UPF Slicing \& Non-IP L2 GOOSE Isolation:} \texttt{xdp\_drop.c} and \texttt{net-guard} ($11.90\text{--}13.22\,\text{ns}$) parse outer/inner 3GPP GTP-U v1 headers (\texttt{UDP :2152}), validating 32-bit TEIDs and QFIs against \texttt{teid\_slice\_map} in $43.4\,\text{ns/pkt}$ kernel XDP while dissecting Layer-2 IEC 61850 GOOSE (\texttt{0x88B8}) and NASDAQ ITCH 5.0 frames.
-    \item \textbf{Native OpenSSL 3.5.5 NIST FIPS 203 \texttt{ML-KEM-768/1024} (\texttt{pqc\_kem\_engine.hpp}):} Defeats ``Harvest-Now, Decrypt-Later'' quantum interception across substation and fleet C2 links using Module-Lattice Key Encapsulation, verified with single-bit ciphertext flip implicit rejection.
+    \item \textbf{Native OpenSSL 3.5.5 NIST FIPS 203 \texttt{ML-KEM-768/1024} (\texttt{pqc\_kem\_engine.hpp}):} Defeats }Harvest-Now, Decrypt-Later'' quantum interception across substation and fleet C2 links using Module-Lattice Key Encapsulation, verified with single-bit ciphertext flip implicit rejection.
 \end{itemize}
 
 \subsection{Engine 2: Live-SBOM In-Kernel $W\oplus X$ Drift Engine \& Tier-0 Sovereign CAS (\texttt{sentinel-fs})}
@@ -223,7 +220,7 @@ All seven comparative benchmark suites were executed on identical host silicon (
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}p{0.55cm}p{2.95cm}p{3.1cm}p{3.4cm}X@{}}
 \toprule
-\textbf{Proj.} & \textbf{Benchmark Domain \& Public Corpora} & \textbf{Head-to-Head SOTA Baselines} & \textbf{Sentinel Latency & Peak RSS (\texttt{VmHWM})} & \textbf{Verbatim Verified Superiority (Disk JSON Ledger)} \\
+\textbf{Proj.} & \textbf{Benchmark Domain \& Public Corpora} & \textbf{Head-to-Head SOTA Baselines} & \textbf{Sentinel Latency \& Peak RSS (\texttt{VmHWM})} & \textbf{Verbatim Verified Superiority (Disk JSON Ledger)} \\
 \midrule
 \textbf{\#0} & \textbf{OT Wire, Flow/ASDU \& HIL CPS} (\texttt{HAI 23.05}, \texttt{BATADAL}, \texttt{SKAB}, \texttt{4SICS}, \texttt{ELECTRON IEC-104}) & \texttt{Suricata 8.0.3}, \texttt{Zeek}, \texttt{Kitsune}, \texttt{USAD}, \texttt{GDN}, \texttt{TranAD}, \texttt{Anomaly Transf.} & $\mathbf{39.26\,\mu\text{s}}$ ONNX ($58.3\,\text{MB}$); \texttt{4SICS} $8.76\,\mu\text{s}$ + $\mathbf{547.5\,\text{ns}}$ C++20 ($9\text{--}12\times$ less RAM) & \textbf{\#1 Point-F1} on \texttt{BATADAL} ($\mathbf{0.4868}$), \texttt{HAI\_test1} ($\mathbf{0.2050}$), \texttt{HAI\_test2} ($\mathbf{0.3036}$, $p=0.03125$); $\mathbf{100\%}$ RFC-valid unsafe catch ($1.52\%$ FPR vs.\ $16.67\%$ Suricata / $0\%$ Zeek); $\mathbf{1.0000}$ IEC-104 ASDU F1 ($8.52\,\mu\text{s}$). \\
 \textbf{\#1} & \textbf{Kernel eBPF/XDP, $W\oplus X$ \& \texttt{.slab}} (\texttt{BETH} 1.14M rows, 120k XDP flood, 500k events) & \texttt{Suricata} (1-core), \texttt{nftables}, \texttt{iptables}, \texttt{Auditd}, \texttt{Falco}, \texttt{Tetragon v1.8} & $\mathbf{43.4\,\text{ns/pkt}}$ real XDP ($\mathbf{0.0\,\text{MB}}$ RSS, $1{,}024\times$ Suricata); 5G GTP-U $\mathbf{13.22\,\text{ns}}$ & $\mathbf{100.0\%}$ sync $W\oplus X$ \texttt{SIGKILL} ($\mathbf{0.0\%}$ exploit survival vs.\ $\mathbf{100.0\%}$ survival on Auditd/Falco/Tetragon); \texttt{SLAB\_v2\_CAS} $\mathbf{3.68\text{M EPS}}$ ($100.0\%$ 1-byte tamper catch). \\
@@ -237,14 +234,14 @@ All seven comparative benchmark suites were executed on identical host silicon (
 \end{table}
 
 \vspace{-4pt}
-\section{Open-Science Qualification (\texttt{v3.0}), Formal Verification & Soak Hardening}
+\section{Open-Science Qualification (\texttt{v3.0}), Formal Verification \& Soak Hardening}
 \begin{tcolorbox}[colback=lightgray, colframe=bordercolor, arc=1mm, boxrule=0.5pt, top=3pt, bottom=3pt, left=4pt, right=4pt]
 \footnotesize
-\textbf{Dual-Mode Qualification & Memory-Safety Certification Ledgers (Zero Shortcuts, 100\% Verbatim Disk Provenance):}\\
-$\bullet$ \textbf{\texttt{Sentinel-CPS-Qual v3.0} (\texttt{50 / 50 [PASS]}, \texttt{6.3\,MB} Release Bundle):} Extends \texttt{v2.0} (`36/36 PASS`, 4 RK4 plants, 5 OT protocols, $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog) with 14 cross-domain gates (`TC-37..TC-50`) executing all 11 flagship ONNX models ($7.34\text{--}87.43\,\mu\text{s}$), native C++20 guards, `50/50` `.slab` 1-byte tamper catch, and `24/24` SHA-256 ledger verification (`sentinel-cps-qual-v3.0.tar.gz`, SHA-256: \texttt{83e22524...}).\\
+\textbf{Dual-Mode Qualification \& Memory-Safety Certification Ledgers (Zero Shortcuts, 100\% Verbatim Disk Provenance):}\\
+$\bullet$ \textbf{\texttt{Sentinel-CPS-Qual v3.0} (\texttt{50 / 50 [PASS]}, \texttt{6.3\,MB} Release Bundle):} Extends \texttt{v2.0} (\texttt{36/36 PASS}, 4 RK4 plants, 5 OT protocols, $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog) with 14 cross-domain gates (\texttt{TC-37..TC-50}) executing all 11 flagship ONNX models ($7.34\text{--}87.43\,\mu\text{s}$), native C++20 guards, \texttt{50/50} \texttt{.slab} 1-byte tamper catch, and \texttt{24/24} SHA-256 ledger verification (\texttt{sentinel-cps-qual-v3.0.tar.gz}, SHA-256: \texttt{83e22524...}).\\
 $\bullet$ \textbf{Coverage-Guided \texttt{libFuzzer} + \texttt{ASan} + \texttt{UBSan} (\texttt{clang++ 21.1.8}):} \textbf{1,250,000 mutations} ($250{,}000 \times 5$ guards across all 19 C++20 protocol parsers at $8{,}928\text{--}19{,}230\,\text{exec/s}$) yielding \textbf{0 crashes, 0 buffer overruns, and 0 undefined-behavior traps}.\\
-$\bullet$ \textbf{Symbolic Mathematical Proofs (\texttt{SymPy 1.14.0}) \& IEEE-754 Oracle:} Proved Gr\"onwall forward invariance ($h_0 e^{-\alpha t} \ge 0$), exact Lie derivative identity for \texttt{RoverSlipDetector::evaluate} (symbolic residual $\equiv 0$), and \textbf{17 / 17 [PASS]} compiled C++20 edge-case tests (`NaN`, $\pm\infty$, `DBL_MAX`, $10^{-12}$ tangency violations).\\
-$\bullet$ \textbf{5,000,000-Frame Zero-Allocation Soak:} Continuous 5-guard streaming (`1M` frames/guard) certified \textbf{0 hot-path heap allocations}, \textbf{0 file-descriptor leaks}, flat `VmHWM` ($18{,}920\,\text{KB}$), and deterministic `P99.99` latency ($24\text{--}62\,\text{ns}$).
+$\bullet$ \textbf{Symbolic Mathematical Proofs (\texttt{SymPy 1.14.0}) \& IEEE-754 Oracle:} Proved Gr\"onwall forward invariance ($h_0 e^{-\alpha t} \ge 0$), exact Lie derivative identity for \texttt{RoverSlipDetector::evaluate} (symbolic residual $\equiv 0$), and \textbf{17 / 17 [PASS]} compiled C++20 edge-case tests (\texttt{NaN}, $\pm\infty$, \texttt{DBL\_MAX}, $10^{-12}$ tangency violations).\\
+$\bullet$ \textbf{5,000,000-Frame Zero-Allocation Soak:} Continuous 5-guard streaming (\texttt{1M} frames/guard) certified \textbf{0 hot-path heap allocations}, \textbf{0 file-descriptor leaks}, flat \texttt{VmHWM} ($18{,}920\,\text{KB}$), and deterministic \texttt{P99.99} latency ($24\text{--}62\,\text{ns}$).
 \end{tcolorbox}
 
 \newpage
@@ -253,16 +250,16 @@ $\bullet$ \textbf{5,000,000-Frame Zero-Allocation Soak:} Continuous 5-guard stre
 % ==============================================================================
 
 \section{Live Digital Twins (\texttt{28 Twins}), 20+ DL Studies \& Flagship Propositions}
-Beyond the 7 comparative benchmark suites, the research workbench (\texttt{sentinel-research-workbench}, 32 documented folders) validates \textbf{28 live multi-container Docker digital twins (`Scenarios 51--78`)} alongside \textbf{20 foundational propositions} and \textbf{4 advanced flagship extensions (`prop21`, `prop22`, `prop24`, `prop26`)}:
+Beyond the 7 comparative benchmark suites, the research workbench (\texttt{sentinel-research-workbench}, 32 documented folders) validates \textbf{28 live multi-container Docker digital twins (\texttt{Scenarios 51--78})} alongside \textbf{20 foundational propositions} and \textbf{4 advanced flagship extensions (\texttt{prop21}, \texttt{prop22}, \texttt{prop24}, \texttt{prop26})}:
 
 \begin{table}[h!]
 \centering
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.75cm}p{4.7cm}p{4.9cm}X}
 \toprule
-\textbf{\#} & \textbf{Deep Learning & Cyber-Physical Study} & \textbf{Core Mathematical & Architectural Innovation} & \textbf{Verified Empirical Outcome & Wilcoxon $p$} \\
+\textbf{\#} & \textbf{Deep Learning \& Cyber-Physical Study} & \textbf{Core Mathematical \& Architectural Innovation} & \textbf{Verified Empirical Outcome \& Wilcoxon $p$} \\
 \midrule
-\textbf{01} & Neuro-Symbolic INT8 Autoencoders + CBFs & Joint gate $D(\mathbf{x},\mathbf{u}) = \text{Tier}_1^{\text{CBF}} \wedge \text{Tier}_2^{\text{AE}}$ + RK4 residual & $11.6\text{--}22.4\,\text{ns}$ Tier-1 / $8.8\,\mu\text{s}$ INT8 $\bullet$ $\mathbf{0}$ Breaches ($p=4.1\text{e-}14$) \\
+\textbf{01} & Neuro-Symbolic INT8 Autoencoders + CBFs & Joint gate $D(\mathbf{x},\mathbf{u}) = \text{Tier}_1^{\text{CBF}} \wedge \text{Tier}_2^{\text{AE}} + \text{RK4}$ residual & $11.6\text{--}22.4\,\text{ns}$ Tier-1 / $8.8\,\mu\text{s}$ INT8 $\bullet$ $\mathbf{0}$ Breaches ($p=4.1\text{e-}14$) \\
 \textbf{02} & Continual Tabular MAE + InfoNCE (\texttt{forge}) & Masked reconstruction + hypersphere InfoNCE + Golden Gate & $\mathbf{98.7\%}$ Golden Recall ($\text{BWT}=-0.012$ vs $-0.826$, $p=1.9\text{e-}3$) \\
 \textbf{03} & White-Box Adversarial Futility (PGD-40/CW) & Weight-free Nagumo CBF dominator over neural path & $\mathbf{0.00\%}$ Physical Breaches across FGSM, PGD-40, CW-$L_2$ ($\epsilon\le 1.0$) \\
 \textbf{04} & Sub-80\,ns Isometric Residual XAI (Twin 57) & Single-pass $\mathbf{r}_t = |\mathbf{x}_t - \hat{\mathbf{x}}_t|\odot\boldsymbol{\sigma}_{\text{res}}^{-1}$ (570-ch water) & $\mathbf{100.0\%}$ Top-1 ($68.4\,\text{ns}$) $\bullet$ Twin 57: $97.33\%$ Quarantine ($54.48\,\mu\text{s}$) \\
@@ -321,19 +318,19 @@ blocker.redirect_to_deception("192.168.1.50", "10.240.0.150", 502);
 \section{Six-Framework Regulatory Traceability Matrix (Objective 6 Sealed Ledger)}
 Every compliance assertion traces verbatim to \texttt{compliance\_traceability\_matrix.json} (SHA-256: \texttt{59ddd7c9...}), \texttt{Sentinel-CPS-Qual v3.0} (\texttt{50/50 PASS}), and \texttt{assurance\_master\_ledger.json} (\texttt{1.25M} fuzz / \texttt{5M} soak):
 \begin{itemize}
-    \item \textbf{IEC 62443-3-3/4-2 (FR 3/5/6/7) \& NIST SP 800-82 Rev.\ 3:} $100.0\%$ RFC-valid unsafe OT command catch ($547.5\,\text{ns}$), $1.0000$ IEC-104 ASDU F1, $250\text{k}$ ASan/UBSan fuzz runs ($0$ UB), $18.77\,\text{ns}$ mean soak (`0` heap allocs).
-    \item \textbf{EU NIS2 Directive (2022/2555 Art.\ 21/23) \& EU CRA:} $43.4\,\text{ns/pkt}$ XDP drop, $100\%$ sync $W\oplus X$ \texttt{SIGKILL}, $50/50$ `.slab` 1-byte tamper catch ($3.68\text{M EPS}$), `$0.00` egress, TPM 2.0 silicon PCRs `0, 2, 10`, and FIPS 203 \texttt{ML-KEM}.
-    \item \textbf{ISO/TS 15066 \& IEC 61508:} $3.28\,\mu\text{s}$ 1\,kHz cobot CBF ($0\%$ miss), $-50.3\%$ assistive jerk ($12.83\,\text{ns}$), $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog, `SymPy` Gr\"onwall proof, `17/17` IEEE-754 oracle, `0` allocs over `5,000,000` soak frames.
-    \item \textbf{ECSS / CCSDS 132/133, EU AI Act (Art.\ 13/15) / OWASP LLM v2.0 \& HIPAA / GDPR (Art.\ 25):} $22.68\,\text{ns}$ `Europa Clipper` CCSDS, $12.12\,\text{ns}$ Mars rover CBF (`0` Lie residual), $20.44\,\mu\text{s}$ Neural Shapley XAI, $0.00\%$ GenAI UPAR, and $16.01\,\text{ns}$ volatile RAM-only \texttt{ShmRing} ($0.0\,\text{MB}$ disk leak).
+    \item \textbf{IEC 62443-3-3/4-2 (FR 3/5/6/7) \& NIST SP 800-82 Rev.\ 3:} $100.0\%$ RFC-valid unsafe OT command catch ($547.5\,\text{ns}$), $1.0000$ IEC-104 ASDU F1, $250\text{k}$ ASan/UBSan fuzz runs ($0$ UB), $18.77\,\text{ns}$ mean soak (\texttt{0} heap allocs).
+    \item \textbf{EU NIS2 Directive (2022/2555 Art.\ 21/23) \& EU CRA:} $43.4\,\text{ns/pkt}$ XDP drop, $100\%$ sync $W\oplus X$ \texttt{SIGKILL}, $50/50$ \texttt{.slab} 1-byte tamper catch ($3.68\text{M EPS}$), \$0.00 egress, TPM 2.0 silicon PCRs \texttt{0, 2, 10}, and FIPS 203 \texttt{ML-KEM}.
+    \item \textbf{ISO/TS 15066 \& IEC 61508:} $3.28\,\mu\text{s}$ 1\,kHz cobot CBF ($0\%$ miss), $-50.3\%$ assistive jerk ($12.83\,\text{ns}$), $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog, \texttt{SymPy} Gr\"onwall proof, \texttt{17/17} IEEE-754 oracle, \texttt{0} allocs over \texttt{5,000,000} soak frames.
+    \item \textbf{ECSS / CCSDS 132/133, EU AI Act (Art.\ 13/15) / OWASP LLM v2.0 \& HIPAA / GDPR (Art.\ 25):} $22.68\,\text{ns}$ \texttt{Europa Clipper} CCSDS, $12.12\,\text{ns}$ Mars rover CBF (\texttt{0} Lie residual), $20.44\,\mu\text{s}$ Neural Shapley XAI, $0.00\%$ GenAI UPAR, and $16.01\,\text{ns}$ volatile RAM-only \texttt{ShmRing} ($0.0\,\text{MB}$ disk leak).
 \end{itemize}
 
 \vspace{-2pt}
-\section{Complete Intellectual Property (IP) & Research Asset Schedule}
+\section{Complete Intellectual Property (IP) \& Research Asset Schedule}
 Upon licensing, pilot evaluation, or acquisition, partners receive complete, unencumbered access to:
 \begin{enumerate}
     \item \textbf{All 15 Production Repositories (5 Tiers) + Standalone \texttt{Sentinel-CPS-Qual v3.0} (\texttt{6.3\,MB}):} Full C++20/eBPF/Rust/LuaJIT codebase, \texttt{30/30} installer, \texttt{125/125} CLI tests, \texttt{50/50} offline qualification archive, and Objective 5 Bare-Metal/Edge HIL Runbook + \texttt{preflight\_hardware\_audit.sh}.
-    \item \textbf{7 Comparative Benchmark Suites (\textbf{49 Compiled Official-Template PDFs}):} Complete execution scripts, JSON provenance, and Q1-formatted manuscripts across \textit{Elsevier, MDPI, IEEE, ACM, USENIX, Springer LNCS,} and \textit{Industrial Dossier} templates for Projects \#0 through \#6, plus upgraded Prop \#17 v2 (`13 pp` journal `52` refs, `111 pp` thesis `55` refs).
-    \item \textbf{Zensical Documentation Portal (\texttt{0 issues}) \& 28 Live Docker Twins:} Complete \texttt{sentinel-docs} portal (1,230+ indexed volumes, 129 CLI manuals, 50 scenario runbooks, 100 strategic pillars) and 28 verified multi-container digital twins (`Scenarios 51--78`).
+    \item \textbf{7 Comparative Benchmark Suites (\textbf{49 Compiled Official-Template PDFs}):} Complete execution scripts, JSON provenance, and Q1-formatted manuscripts across \textit{Elsevier, MDPI, IEEE, ACM, USENIX, Springer LNCS,} and \textit{Industrial Dossier} templates for Projects \#0 through \#6, plus upgraded Prop \#17 v2 (\texttt{13 pp} journal \texttt{52} refs, \texttt{111 pp} thesis \texttt{55} refs).
+    \item \textbf{Zensical Documentation Portal (\texttt{0 issues}) \& 28 Live Docker Twins:} Complete \texttt{sentinel-docs} portal (1,230+ indexed volumes, 129 CLI manuals, 50 scenario runbooks, 100 strategic pillars) and 28 verified multi-container digital twins (\texttt{Scenarios 51--78}).
     \item \textbf{Scientific Priority \& Principal Architect Continuity:} CERN/Zenodo (\texttt{10.5281/zenodo.23598779}), SSRN (\texttt{10.2139/ssrn.7753821}), \texttt{Sentinel-50-CPS v1.0.0}, and direct technical leadership from \textbf{Kamran Saberifard} (Mehr Astan University / Aryorithm Research).
 \end{enumerate}
 
