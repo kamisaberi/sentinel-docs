@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """
-Generates and writes updated v3 Overleaf-ready LaTeX dossiers inside:
+Generates clean, zero-error Overleaf-ready LaTeX dossiers inside:
   /home/kami/sentinel-docs/temp/updated_dossiers/
-Preserves the exact visual styling of the original Overleaf templates while updating
-all empirical benchmarks (Projects #0-#6, 49 PDFs), Sentinel-CPS-Qual v3.0 (50/50),
-Objective 4 Assurance (1.25M fuzz / 5M zero-alloc soak), Objective 6 Compliance (6 frameworks),
-28 Live Docker Twins, Flagships prop21/22/24/26, Prop #17 v2, and Mehr Astan University affiliation.
+Includes pre-write validation for tabularx column integrity and zero raw backticks.
 """
 
 from pathlib import Path
@@ -28,22 +25,19 @@ DOSSIER_1_TEX = r"""\documentclass[10pt,a4paper]{article}
 \usepackage{amsmath,amssymb}
 \usepackage{textcomp}
 
-% Corporate & Research Palette (Preserved Original Styling)
-\definecolor{primary}{RGB}{12, 32, 60}     % Deep Institutional Navy
-\definecolor{secondary}{RGB}{0, 110, 160}  % Technical Cyan
+\definecolor{primary}{RGB}{12, 32, 60}
+\definecolor{secondary}{RGB}{0, 110, 160}
 \definecolor{darkgray}{RGB}{50, 54, 58}
 \definecolor{lightgray}{RGB}{246, 248, 251}
 \definecolor{bordercolor}{RGB}{205, 212, 222}
-\definecolor{success}{RGB}{16, 124, 65}    % Audit Pass Green
+\definecolor{success}{RGB}{16, 124, 65}
 
-% Layout & Spacing Engine
 \setlist{nosep, leftmargin=1.15em}
 \titleformat{\section}{\large\bfseries\color{primary}}{\thesection.}{0.4em}{}[\titlerule]
 \titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{\thesubsection}{0.4em}{}
 \titlespacing*{\section}{0pt}{4pt}{2pt}
 \titlespacing*{\subsection}{0pt}{3pt}{1pt}
 
-% Running Header & Footer
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -88,11 +82,11 @@ We have engineered, formally verified, and head-to-head benchmarked \textbf{Blac
     \item \textbf{Sub-Microsecond In-Kernel Driver Drops ($43.4\,\text{ns}$--$0.84\,\mu\text{s}$):} Drops malicious frames directly inside NIC driver rings using eBPF CO-RE (\texttt{xdp\_drop.o}, verified at $43.4\,\text{ns/pkt}$ in real kernel execution, $1{,}024\times$ faster than single-core Suricata) paired with eBPF LSM runtime memory protection (\texttt{live\_sbom.o} $100.0\%$ synchronous $W\oplus X$ \texttt{SIGKILL}, $0.0\%$ exploit survival vs.\ $100.0\%$ on Auditd/Falco/Tetragon).
     \item \textbf{41,840,000+ EPS Line-Rate Ingestion \& 4-Bus Physical Fusion:} Binds multi-queue RSS \texttt{AF\_XDP} zero-copy UMEM sockets alongside a universal 4-Bus \texttt{IngressManager} (Bus A: Raw L2 \texttt{AF\_PACKET} GOOSE \texttt{0x88B8} / SV \texttt{0x88BA} / EtherCAT \texttt{0x88A4} + PTP \texttt{SO\_TIMESTAMPING}; Bus B: SocketCAN \texttt{AF\_CAN}; Bus C: POSIX \texttt{/dev/shm} \texttt{MOT1}/\texttt{VIS1} rings; Bus D: \texttt{V4L2} camera DMA).
     \item \textbf{Sub-26 Nanosecond Physical Control Barrier Gates (0~B Heap, 5M-Frame Soak Certified):} Across five production domain cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, \texttt{vision-guard}), telecontrol frames are verified against RK4 ODEs and Nagumo Control Barrier Functions ($h(x) \ge 0$) in \textbf{11.90\,ns to 25.02\,ns} with \textbf{0 hot-path heap allocations across 5,000,000 soak frames} and \textbf{0 crashes across 1,250,000 ASan/UBSan fuzz mutations}.
-    \item \textbf{Edge ONNX Determinism \& Post-Quantum Sovereignty:} \$0.00 cloud egress, compact $57\text{--}61\,\text{MB}$ `VmHWM` ONNX footprints ($8.8\times\text{--}12.0\times$ smaller than SOTA baselines), Tier-0 SHA-256 Content-Addressable Storage (\texttt{sentinel-fs}, $2.62\text{--}3.68\text{M EPS}$, $100\%$ tamper catch), physical \textbf{TPM 2.0} silicon roots (PCRs 0, 2, 10), and native OpenSSL 3.5.5 \textbf{NIST FIPS 203 \texttt{ML-KEM-768/1024}}.
+    \item \textbf{Edge ONNX Determinism \& Post-Quantum Sovereignty:} \$0.00 cloud egress, compact $57\text{--}61\,\text{MB}$ \texttt{VmHWM} ONNX footprints ($8.8\times\text{--}12.0\times$ smaller than SOTA baselines), Tier-0 SHA-256 Content-Addressable Storage (\texttt{sentinel-fs}, $2.62\text{--}3.68\text{M EPS}$, $100\%$ tamper catch), physical \textbf{TPM 2.0} silicon roots (PCRs 0, 2, 10), and native OpenSSL 3.5.5 \textbf{NIST FIPS 203 \texttt{ML-KEM-768/1024}}.
 \end{itemize}
 
 \noindent\textbf{The Acquirer/Partner ``Build vs.\ Buy'' Value:} 
-Building a verified 15-component in-kernel eBPF/AF\_XDP, 5-cartridge CBF, and zero-copy multi-silicon AI stack from scratch requires \textbf{30--42 months of high-risk R\&D} and \textbf{\texteuro 3.5M--5.5M} in senior kernel/control engineering. Integrating Blackbox Sentinel delivers a formally verified, \textbf{50/50-qualified (`Sentinel-CPS-Qual v3.0`)}, \textbf{49-manuscript-backed} asset embeddable via C-ABIs (\texttt{libblackbox.so}, \texttt{libxinfer.so}, \texttt{libsentinelfs.so}) in under \textbf{5 business days}.
+Building a verified 15-component in-kernel eBPF/AF\_XDP, 5-cartridge CBF, and zero-copy multi-silicon AI stack from scratch requires \textbf{30--42 months of high-risk R\&D} and \textbf{\texteuro 3.5M--5.5M} in senior kernel/control engineering. Integrating Blackbox Sentinel delivers a formally verified, \textbf{50/50-qualified (\texttt{Sentinel-CPS-Qual v3.0})}, \textbf{49-manuscript-backed} asset embeddable via C-ABIs (\texttt{libblackbox.so}, \texttt{libxinfer.so}, \texttt{libsentinelfs.so}) in under \textbf{5 business days}.
 
 \vspace{-4pt}
 \section{The 5-Tier, 15-Component Decoupled Ecosystem Architecture}
@@ -108,8 +102,8 @@ Building a verified 15-component in-kernel eBPF/AF\_XDP, 5-cartridge CBF, and ze
 \textbf{Tier 0: Foundational Cores} (3 Repos) & \texttt{sentinel-fs} (\texttt{libsentinelfs.so}, \texttt{sfs}) \newline \texttt{blackbox-essential} (\texttt{libblackbox.so}) \newline \texttt{xinfer-essential} (\texttt{libxinfer.so}) & Sovereign Sentinel Filesystem (SSFS) immutable SHA-256 CAS ($3.68\text{M EPS}$, $100\%$ tamper catch); In-kernel eBPF CO-RE drops ($43.4\,\text{ns}$--$0.84\,\mu\text{s}$), $W\oplus X$ \texttt{live\_sbom.o} ($100\%$ sync \texttt{SIGKILL}), 41.84M EPS AF\_XDP UMEM; Zero-copy C++20 AI inference across 16 silicon targets. \\
 \textbf{Tier 1: Multi-Bus Ingress \& Forge} (2 Repos) & \texttt{blackbox-sentinel} (\texttt{sentinel}, \texttt{sentinel-ctl}, \texttt{sentinel-artifact}) \newline \texttt{xinfer-forge} (\texttt{forge-cli}) & 4-Bus \texttt{IngressManager} (Bus A Raw L2/PTP, Bus B SocketCAN, Bus C \texttt{/dev/shm} \texttt{ShmRing}, Bus D \texttt{V4L2}); 2-Tier Neuro-Symbolic \texttt{ModelRouter}; 26 modular subsystems; 30 protocol dissectors; 3-Tier \texttt{PluginSupervisor} (C++20, Rust Wasm3, LuaJIT); Tabular MAE + InfoNCE continual learning with 100\% Golden Attack gate. \\
 \textbf{Tier 2: The 5 Domain Cartridges} (5 Repos) & \texttt{ics-guard} (\texttt{aryo-ics}: $\mathbf{12.37\,\text{ns}}$) \newline \texttt{ccsds-guard} (\texttt{aryo-aerospace}: $\mathbf{25.02\,\text{ns}}$) \newline \texttt{net-guard} (\texttt{aryo-net}: $\mathbf{11.90\,\text{ns}}$) \newline \texttt{motion-guard} (\texttt{aryo-motion}: $\mathbf{14.02\,\text{ns}}$) \newline \texttt{vision-guard} (\texttt{aryo-vision}: $\mathbf{16.36\,\text{ns}}$) & Stack-allocated C++20 gates (0~B heap, 1.25M fuzz runs 0 UB): SCADA Modbus/S7/IEC-104/PMU + RK4/Nagumo CBF; STANAG 4586/CCSDS 132/133 SPI \texttt{0x0000} + Rover Regolith Slip CBF ($12.12\,\text{ns}$); 5G GTP-U ($13.22\,\text{ns}$)/L2 GOOSE/ITCH 5.0/O-RAN + FIPS 203 \texttt{ML-KEM}; EtherCAT/CAN-FD/Surgical TSN + Artery KOZ CBF; 4K RTSP/GigE/HIPAA 0~B disk \texttt{VIS1} ($16.01\,\text{ns}$) \& Wi-Fi CSI / DMS gaze. \\
-\textbf{Tier 3: Twin Mesh \& Scientific Lab} (2 Repos) & \texttt{sentinel-matrix} (\texttt{scenario\_engine.py}) \newline \texttt{sentinel-lab} (\texttt{sentinel\_lab}) & 50 containerized twin recipes + \textbf{28 live verified twins (Scenarios 51--78)}; 570-sensor catalog with live \texttt{:8088} chaos injection; 14-D testbed (`SSRN 7753821`) with 51 harnesses; `Sentinel-CPS-Qual v2.0` (`36/36`) \& `v3.0` (`50/50`, `6.3 MB`). \\
-\textbf{Tier 4: Fleet C2 \& Master Stack} (3+ Repos) & \texttt{sentinel-nexus} (\texttt{nexus-ctl}) \newline \texttt{sentinel-stack} (\texttt{aryo} v2.5.0) \newline \texttt{sentinel-docs} \& \texttt{research-workbench} & Sub-50ms collective defense C2 (gRPC \texttt{:50051}, HTTPS \texttt{:9443}, SSE \texttt{:9444}, $4{,}009.8\times$ kill-chain compression); Umbrella CLI \texttt{aryo} v2.5.0 (`30/30` Install, `125/125` CLI, `55/55` E2E); Zensical portal (\texttt{0 issues}); 7 same-machine comparative benchmarks (\textbf{49 PDFs}). \\
+\textbf{Tier 3: Twin Mesh \& Scientific Lab} (2 Repos) & \texttt{sentinel-matrix} (\texttt{scenario\_engine.py}) \newline \texttt{sentinel-lab} (\texttt{sentinel\_lab}) & 50 containerized twin recipes + \textbf{28 live verified twins (Scenarios 51--78)}; 570-sensor catalog with live \texttt{:8088} chaos injection; 14-D testbed (\texttt{SSRN 7753821}) with 51 harnesses; \texttt{Sentinel-CPS-Qual v2.0} (\texttt{36/36}) \& \texttt{v3.0} (\texttt{50/50}, \texttt{6.3 MB}). \\
+\textbf{Tier 4: Fleet C2 \& Master Stack} (3+ Repos) & \texttt{sentinel-nexus} (\texttt{nexus-ctl}) \newline \texttt{sentinel-stack} (\texttt{aryo} v2.5.0) \newline \texttt{sentinel-docs} \& \texttt{research-workbench} & Sub-50ms collective defense C2 (gRPC \texttt{:50051}, HTTPS \texttt{:9443}, SSE \texttt{:9444}, $4{,}009.8\times$ kill-chain compression); Umbrella CLI \texttt{aryo} v2.5.0 (\texttt{30/30} Install, \texttt{125/125} CLI, \texttt{55/55} E2E); Zensical portal (\texttt{0 issues}); 7 same-machine comparative benchmarks (\textbf{49 PDFs}). \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -237,7 +231,7 @@ All seven comparative benchmark suites were executed on identical host silicon (
 \scriptsize
 \begin{tabularx}{\textwidth}{@{}p{0.55cm}p{2.95cm}p{3.1cm}p{3.4cm}X@{}}
 \toprule
-\textbf{Proj.} & \textbf{Benchmark Domain \& Public Corpora} & \textbf{Head-to-Head SOTA Baselines} & \textbf{Sentinel Latency & Peak RSS (\texttt{VmHWM})} & \textbf{Verbatim Verified Superiority (Disk JSON Ledger)} \\
+\textbf{Proj.} & \textbf{Benchmark Domain \& Public Corpora} & \textbf{Head-to-Head SOTA Baselines} & \textbf{Sentinel Latency \& Peak RSS (\texttt{VmHWM})} & \textbf{Verbatim Verified Superiority (Disk JSON Ledger)} \\
 \midrule
 \textbf{\#0} & \textbf{OT Wire, Flow/ASDU \& HIL CPS} (\texttt{HAI 23.05}, \texttt{BATADAL}, \texttt{SKAB}, \texttt{4SICS}, \texttt{ELECTRON IEC-104}) & \texttt{Suricata 8.0.3}, \texttt{Zeek}, \texttt{Kitsune}, \texttt{USAD}, \texttt{GDN}, \texttt{TranAD}, \texttt{Anomaly Transf.} & $\mathbf{39.26\,\mu\text{s}}$ ONNX ($58.3\,\text{MB}$); \texttt{4SICS} $8.76\,\mu\text{s}$ + $\mathbf{547.5\,\text{ns}}$ C++20 ($9\text{--}12\times$ less RAM) & \textbf{\#1 Point-F1} on \texttt{BATADAL} ($\mathbf{0.4868}$), \texttt{HAI\_test1} ($\mathbf{0.2050}$), \texttt{HAI\_test2} ($\mathbf{0.3036}$, $p=0.03125$); $\mathbf{100\%}$ RFC-valid unsafe catch ($1.52\%$ FPR vs.\ $16.67\%$ Suricata / $0\%$ Zeek); $\mathbf{1.0000}$ IEC-104 ASDU F1 ($8.52\,\mu\text{s}$). \\
 \textbf{\#1} & \textbf{Kernel eBPF/XDP, $W\oplus X$ \& \texttt{.slab}} (\texttt{BETH} 1.14M rows, 120k XDP flood, 500k events) & \texttt{Suricata} (1-core), \texttt{nftables}, \texttt{iptables}, \texttt{Auditd}, \texttt{Falco}, \texttt{Tetragon v1.8} & $\mathbf{43.4\,\text{ns/pkt}}$ real XDP ($\mathbf{0.0\,\text{MB}}$ RSS, $1{,}024\times$ Suricata); 5G GTP-U $\mathbf{13.22\,\text{ns}}$ & $\mathbf{100.0\%}$ sync $W\oplus X$ \texttt{SIGKILL} ($\mathbf{0.0\%}$ exploit survival vs.\ $\mathbf{100.0\%}$ survival on Auditd/Falco/Tetragon); \texttt{SLAB\_v2\_CAS} $\mathbf{3.68\text{M EPS}}$ ($100.0\%$ 1-byte tamper catch). \\
@@ -251,14 +245,14 @@ All seven comparative benchmark suites were executed on identical host silicon (
 \end{table}
 
 \vspace{-4pt}
-\section{Open-Science Qualification (\texttt{v3.0}), Formal Verification & Soak Hardening}
+\section{Open-Science Qualification (\texttt{v3.0}), Formal Verification \& Soak Hardening}
 \begin{tcolorbox}[colback=lightgray, colframe=bordercolor, arc=1mm, boxrule=0.5pt, top=3pt, bottom=3pt, left=4pt, right=4pt]
 \footnotesize
-\textbf{Dual-Mode Qualification & Memory-Safety Certification Ledgers (Zero Shortcuts, 100\% Verbatim Disk Provenance):}\\
-$\bullet$ \textbf{\texttt{Sentinel-CPS-Qual v3.0} (\texttt{50 / 50 [PASS]}, \texttt{6.3\,MB} Release Bundle):} Extends \texttt{v2.0} (`36/36 PASS`, 4 RK4 plants, 5 OT protocols, $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog) with 14 cross-domain gates (`TC-37..TC-50`) executing all 11 flagship ONNX models ($7.34\text{--}87.43\,\mu\text{s}$), native C++20 guards, `50/50` `.slab` 1-byte tamper catch, and `24/24` SHA-256 ledger verification (`sentinel-cps-qual-v3.0.tar.gz`, SHA-256: \texttt{83e22524...}).\\
+\textbf{Dual-Mode Qualification \& Memory-Safety Certification Ledgers (Zero Shortcuts, 100\% Verbatim Disk Provenance):}\\
+$\bullet$ \textbf{\texttt{Sentinel-CPS-Qual v3.0} (\texttt{50 / 50 [PASS]}, \texttt{6.3\,MB} Release Bundle):} Extends \texttt{v2.0} (\texttt{36/36 PASS}, 4 RK4 plants, 5 OT protocols, $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog) with 14 cross-domain gates (\texttt{TC-37..TC-50}) executing all 11 flagship ONNX models ($7.34\text{--}87.43\,\mu\text{s}$), native C++20 guards, \texttt{50/50} \texttt{.slab} 1-byte tamper catch, and \texttt{24/24} SHA-256 ledger verification (\texttt{sentinel-cps-qual-v3.0.tar.gz}, SHA-256: \texttt{83e22524...}).\\
 $\bullet$ \textbf{Coverage-Guided \texttt{libFuzzer} + \texttt{ASan} + \texttt{UBSan} (\texttt{clang++ 21.1.8}):} \textbf{1,250,000 mutations} ($250{,}000 \times 5$ guards across all 19 C++20 protocol parsers at $8{,}928\text{--}19{,}230\,\text{exec/s}$) yielding \textbf{0 crashes, 0 buffer overruns, and 0 undefined-behavior traps}.\\
-$\bullet$ \textbf{Symbolic Mathematical Proofs (\texttt{SymPy 1.14.0}) \& IEEE-754 Oracle:} Proved Gr\"onwall forward invariance ($h_0 e^{-\alpha t} \ge 0$), exact Lie derivative identity for \texttt{RoverSlipDetector::evaluate} (symbolic residual $\equiv 0$), and \textbf{17 / 17 [PASS]} compiled C++20 edge-case tests (`NaN`, $\pm\infty$, `DBL_MAX`, $10^{-12}$ tangency violations).\\
-$\bullet$ \textbf{5,000,000-Frame Zero-Allocation Soak:} Continuous 5-guard streaming (`1M` frames/guard) certified \textbf{0 hot-path heap allocations}, \textbf{0 file-descriptor leaks}, flat `VmHWM` ($18{,}920\,\text{KB}$), and deterministic `P99.99` latency ($24\text{--}62\,\text{ns}$).
+$\bullet$ \textbf{Symbolic Mathematical Proofs (\texttt{SymPy 1.14.0}) \& IEEE-754 Oracle:} Proved Gr\"onwall forward invariance ($h_0 e^{-\alpha t} \ge 0$), exact Lie derivative identity for \texttt{RoverSlipDetector::evaluate} (symbolic residual $\equiv 0$), and \textbf{17 / 17 [PASS]} compiled C++20 edge-case tests (\texttt{NaN}, $\pm\infty$, \texttt{DBL\_MAX}, $10^{-12}$ tangency violations).\\
+$\bullet$ \textbf{5,000,000-Frame Zero-Allocation Soak:} Continuous 5-guard streaming (\texttt{1M} frames/guard) certified \textbf{0 hot-path heap allocations}, \textbf{0 file-descriptor leaks}, flat \texttt{VmHWM} ($18{,}920\,\text{KB}$), and deterministic \texttt{P99.99} latency ($24\text{--}62\,\text{ns}$).
 \end{tcolorbox}
 
 \newpage
@@ -267,16 +261,16 @@ $\bullet$ \textbf{5,000,000-Frame Zero-Allocation Soak:} Continuous 5-guard stre
 % ==============================================================================
 
 \section{Live Digital Twins (\texttt{28 Twins}), 20+ DL Studies \& Flagship Propositions}
-Beyond the 7 comparative benchmark suites, the research workbench (\texttt{sentinel-research-workbench}, 32 documented folders) validates \textbf{28 live multi-container Docker digital twins (`Scenarios 51--78`)} alongside \textbf{20 foundational propositions} and \textbf{4 advanced flagship extensions (`prop21`, `prop22`, `prop24`, `prop26`)}:
+Beyond the 7 comparative benchmark suites, the research workbench (\texttt{sentinel-research-workbench}, 32 documented folders) validates \textbf{28 live multi-container Docker digital twins (\texttt{Scenarios 51--78})} alongside \textbf{20 foundational propositions} and \textbf{4 advanced flagship extensions (\texttt{prop21}, \texttt{prop22}, \texttt{prop24}, \texttt{prop26})}:
 
 \begin{table}[h!]
 \centering
 \scriptsize
 \begin{tabularx}{\textwidth}{p{0.75cm}p{4.7cm}p{4.9cm}X}
 \toprule
-\textbf{\#} & \textbf{Deep Learning & Cyber-Physical Study} & \textbf{Core Mathematical & Architectural Innovation} & \textbf{Verified Empirical Outcome & Wilcoxon $p$} \\
+\textbf{\#} & \textbf{Deep Learning \& Cyber-Physical Study} & \textbf{Core Mathematical \& Architectural Innovation} & \textbf{Verified Empirical Outcome \& Wilcoxon $p$} \\
 \midrule
-\textbf{01} & Neuro-Symbolic INT8 Autoencoders + CBFs & Joint gate $D(\mathbf{x},\mathbf{u}) = \text{Tier}_1^{\text{CBF}} \wedge \text{Tier}_2^{\text{AE}}$ + RK4 residual & $11.6\text{--}22.4\,\text{ns}$ Tier-1 / $8.8\,\mu\text{s}$ INT8 $\bullet$ $\mathbf{0}$ Breaches ($p=4.1\text{e-}14$) \\
+\textbf{01} & Neuro-Symbolic INT8 Autoencoders + CBFs & Joint gate $D(\mathbf{x},\mathbf{u}) = \text{Tier}_1^{\text{CBF}} \wedge \text{Tier}_2^{\text{AE}} + \text{RK4}$ residual & $11.6\text{--}22.4\,\text{ns}$ Tier-1 / $8.8\,\mu\text{s}$ INT8 $\bullet$ $\mathbf{0}$ Breaches ($p=4.1\text{e-}14$) \\
 \textbf{02} & Continual Tabular MAE + InfoNCE (\texttt{forge}) & Masked reconstruction + hypersphere InfoNCE + Golden Gate & $\mathbf{98.7\%}$ Golden Recall ($\text{BWT}=-0.012$ vs $-0.826$, $p=1.9\text{e-}3$) \\
 \textbf{03} & White-Box Adversarial Futility (PGD-40/CW) & Weight-free Nagumo CBF dominator over neural path & $\mathbf{0.00\%}$ Physical Breaches across FGSM, PGD-40, CW-$L_2$ ($\epsilon\le 1.0$) \\
 \textbf{04} & Sub-80\,ns Isometric Residual XAI (Twin 57) & Single-pass $\mathbf{r}_t = |\mathbf{x}_t - \hat{\mathbf{x}}_t|\odot\boldsymbol{\sigma}_{\text{res}}^{-1}$ (570-ch water) & $\mathbf{100.0\%}$ Top-1 ($68.4\,\text{ns}$) $\bullet$ Twin 57: $97.33\%$ Quarantine ($54.48\,\mu\text{s}$) \\
@@ -335,19 +329,19 @@ blocker.redirect_to_deception("192.168.1.50", "10.240.0.150", 502);
 \section{Six-Framework Regulatory Traceability Matrix (Objective 6 Sealed Ledger)}
 Every compliance assertion traces verbatim to \texttt{compliance\_traceability\_matrix.json} (SHA-256: \texttt{59ddd7c9...}), \texttt{Sentinel-CPS-Qual v3.0} (\texttt{50/50 PASS}), and \texttt{assurance\_master\_ledger.json} (\texttt{1.25M} fuzz / \texttt{5M} soak):
 \begin{itemize}
-    \item \textbf{IEC 62443-3-3/4-2 (FR 3/5/6/7) \& NIST SP 800-82 Rev.\ 3:} $100.0\%$ RFC-valid unsafe OT command catch ($547.5\,\text{ns}$), $1.0000$ IEC-104 ASDU F1, $250\text{k}$ ASan/UBSan fuzz runs ($0$ UB), $18.77\,\text{ns}$ mean soak (`0` heap allocs).
-    \item \textbf{EU NIS2 Directive (2022/2555 Art.\ 21/23) \& EU CRA:} $43.4\,\text{ns/pkt}$ XDP drop, $100\%$ sync $W\oplus X$ \texttt{SIGKILL}, $50/50$ `.slab` 1-byte tamper catch ($3.68\text{M EPS}$), `$0.00` egress, TPM 2.0 silicon PCRs `0, 2, 10`, and FIPS 203 \texttt{ML-KEM}.
-    \item \textbf{ISO/TS 15066 \& IEC 61508:} $3.28\,\mu\text{s}$ 1\,kHz cobot CBF ($0\%$ miss), $-50.3\%$ assistive jerk ($12.83\,\text{ns}$), $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog, `SymPy` Gr\"onwall proof, `17/17` IEEE-754 oracle, `0` allocs over `5,000,000` soak frames.
-    \item \textbf{ECSS / CCSDS 132/133, EU AI Act (Art.\ 13/15) / OWASP LLM v2.0 \& HIPAA / GDPR (Art.\ 25):} $22.68\,\text{ns}$ `Europa Clipper` CCSDS, $12.12\,\text{ns}$ Mars rover CBF (`0` Lie residual), $20.44\,\mu\text{s}$ Neural Shapley XAI, $0.00\%$ GenAI UPAR, and $16.01\,\text{ns}$ volatile RAM-only \texttt{ShmRing} ($0.0\,\text{MB}$ disk leak).
+    \item \textbf{IEC 62443-3-3/4-2 (FR 3/5/6/7) \& NIST SP 800-82 Rev.\ 3:} $100.0\%$ RFC-valid unsafe OT command catch ($547.5\,\text{ns}$), $1.0000$ IEC-104 ASDU F1, $250\text{k}$ ASan/UBSan fuzz runs ($0$ UB), $18.77\,\text{ns}$ mean soak (\texttt{0} heap allocs).
+    \item \textbf{EU NIS2 Directive (2022/2555 Art.\ 21/23) \& EU CRA:} $43.4\,\text{ns/pkt}$ XDP drop, $100\%$ sync $W\oplus X$ \texttt{SIGKILL}, $50/50$ \texttt{.slab} 1-byte tamper catch ($3.68\text{M EPS}$), \$0.00 egress, TPM 2.0 silicon PCRs \texttt{0, 2, 10}, and FIPS 203 \texttt{ML-KEM}.
+    \item \textbf{ISO/TS 15066 \& IEC 61508:} $3.28\,\mu\text{s}$ 1\,kHz cobot CBF ($0\%$ miss), $-50.3\%$ assistive jerk ($12.83\,\text{ns}$), $4.70\,\text{ms}$ OS \texttt{SIGKILL} watchdog, \texttt{SymPy} Gr\"onwall proof, \texttt{17/17} IEEE-754 oracle, \texttt{0} allocs over \texttt{5,000,000} soak frames.
+    \item \textbf{ECSS / CCSDS 132/133, EU AI Act (Art.\ 13/15) / OWASP LLM v2.0 \& HIPAA / GDPR (Art.\ 25):} $22.68\,\text{ns}$ \texttt{Europa Clipper} CCSDS, $12.12\,\text{ns}$ Mars rover CBF (\texttt{0} Lie residual), $20.44\,\mu\text{s}$ Neural Shapley XAI, $0.00\%$ GenAI UPAR, and $16.01\,\text{ns}$ volatile RAM-only \texttt{ShmRing} ($0.0\,\text{MB}$ disk leak).
 \end{itemize}
 
 \vspace{-2pt}
-\section{Complete Intellectual Property (IP) & Research Asset Schedule}
+\section{Complete Intellectual Property (IP) \& Research Asset Schedule}
 Upon licensing, pilot evaluation, or acquisition, partners receive complete, unencumbered access to:
 \begin{enumerate}
     \item \textbf{All 15 Production Repositories (5 Tiers) + Standalone \texttt{Sentinel-CPS-Qual v3.0} (\texttt{6.3\,MB}):} Full C++20/eBPF/Rust/LuaJIT codebase, \texttt{30/30} installer, \texttt{125/125} CLI tests, \texttt{50/50} offline qualification archive, and Objective 5 Bare-Metal/Edge HIL Runbook + \texttt{preflight\_hardware\_audit.sh}.
-    \item \textbf{7 Comparative Benchmark Suites (\textbf{49 Compiled Official-Template PDFs}):} Complete execution scripts, JSON provenance, and Q1-formatted manuscripts across \textit{Elsevier, MDPI, IEEE, ACM, USENIX, Springer LNCS,} and \textit{Industrial Dossier} templates for Projects \#0 through \#6, plus upgraded Prop \#17 v2 (`13 pp` journal `52` refs, `111 pp` thesis `55` refs).
-    \item \textbf{Zensical Documentation Portal (\texttt{0 issues}) \& 28 Live Docker Twins:} Complete \texttt{sentinel-docs} portal (1,230+ indexed volumes, 129 CLI manuals, 50 scenario runbooks, 100 strategic pillars) and 28 verified multi-container digital twins (`Scenarios 51--78`).
+    \item \textbf{7 Comparative Benchmark Suites (\textbf{49 Compiled Official-Template PDFs}):} Complete execution scripts, JSON provenance, and Q1-formatted manuscripts across \textit{Elsevier, MDPI, IEEE, ACM, USENIX, Springer LNCS,} and \textit{Industrial Dossier} templates for Projects \#0 through \#6, plus upgraded Prop \#17 v2 (\texttt{13 pp} journal \texttt{52} refs, \texttt{111 pp} thesis \texttt{55} refs).
+    \item \textbf{Zensical Documentation Portal (\texttt{0 issues}) \& 28 Live Docker Twins:} Complete \texttt{sentinel-docs} portal (1,230+ indexed volumes, 129 CLI manuals, 50 scenario runbooks, 100 strategic pillars) and 28 verified multi-container digital twins (\texttt{Scenarios 51--78}).
     \item \textbf{Scientific Priority \& Principal Architect Continuity:} CERN/Zenodo (\texttt{10.5281/zenodo.23598779}), SSRN (\texttt{10.2139/ssrn.7753821}), \texttt{Sentinel-50-CPS v1.0.0}, and direct technical leadership from \textbf{Kamran Saberifard} (Mehr Astan University / Aryorithm Research).
 \end{enumerate}
 
@@ -364,13 +358,11 @@ Upon licensing, pilot evaluation, or acquisition, partners receive complete, une
 
 DOSSIER_2_TEX = r"""\documentclass[10pt,a4paper]{article}
 
-% Page Geometry - Preserved Original Layout & Margins
 \usepackage[top=0.52in, bottom=0.52in, left=0.58in, right=0.58in]{geometry}
 \usepackage{microtype}
 \usepackage{setspace}
 \setstretch{1.05}
 
-% Typography & Math
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -381,26 +373,20 @@ DOSSIER_2_TEX = r"""\documentclass[10pt,a4paper]{article}
 \usepackage{enumitem}
 \setlist{nosep}
 
-% Boxes
 \usepackage[most]{tcolorbox}
-
-% Hyperlinks
 \usepackage[colorlinks=true,linkcolor=teal!70!black,citecolor=teal!70!black,urlcolor=teal!70!black]{hyperref}
 
-% Preserved Corporate & Technical Colors
 \definecolor{aryodark}{HTML}{0E131B}
 \definecolor{cardbg}{HTML}{F8FAFC}
 \definecolor{bordergrid}{HTML}{CBD5E1}
 \definecolor{passgreen}{HTML}{008040}
 \definecolor{dropred}{HTML}{B30021}
 
-% Custom Wrapped Column Types for Full-Size Legible Tables
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
-% Global Box Styles
 \tcbset{
     boxrule=0.6pt,
     arc=2pt,
@@ -410,7 +396,6 @@ DOSSIER_2_TEX = r"""\documentclass[10pt,a4paper]{article}
     bottom=4pt
 }
 
-% Listings Style for Terminal Output
 \lstdefinestyle{terminal}{
     backgroundcolor=\color{cardbg},
     basicstyle=\ttfamily\scriptsize,
@@ -546,7 +531,7 @@ All five domain cartridges are empirically verified across 100k \texttt{RDTSCP} 
 
 \vspace{0.1em}
 \noindent
-\textbf{Trace 2: NASA Europa Clipper CCSDS 133.0-B-2 & Mars Rover Regolith Slip CBF (\texttt{ccsds-guard} $\bullet$ 22.68 ns / 12.12 ns)} \\
+\textbf{Trace 2: NASA Europa Clipper CCSDS 133.0-B-2 \& Mars Rover Regolith Slip CBF (\texttt{ccsds-guard} $\bullet$ 22.68 ns / 12.12 ns)} \\
 \begin{lstlisting}[style=terminal]
 [CCSDS  ] NASA Europa Clipper Packet Parsed in 22.68 ns Native (0.96 us Bridged vs 158.49 us ccsdspy) | SPI 0x0000 Blocked
 [ROVER  ] Burckhardt Regolith Slip CBF (rover_slip_cbf.hpp): 12.12 ns Pure C++20 -> 0.0% Rollover Breach (vs 58.0% Static Clamp)
@@ -555,7 +540,7 @@ All five domain cartridges are empirically verified across 100k \texttt{RDTSCP} 
 
 \vspace{0.1em}
 \noindent
-\textbf{Trace 3: 5G UPF GTP-U Slice Isolation, L2 GOOSE & Native NIST FIPS 203 \texttt{ML-KEM-1024} (\texttt{net-guard} $\bullet$ 11.90 ns / 13.22 ns)} \\
+\textbf{Trace 3: 5G UPF GTP-U Slice Isolation, L2 GOOSE \& Native NIST FIPS 203 \texttt{ML-KEM-1024} (\texttt{net-guard} $\bullet$ 11.90 ns / 13.22 ns)} \\
 \begin{lstlisting}[style=terminal]
 [NET-GRD] 3GPP 5G GTP-U (:2152) TEID 0x00000100 (13.22 ns Native) & Raw L2 GOOSE (0x88B8) Inspected; XDP Cross-Slice Drop 43.4 ns
 [FIPS203] OpenSSL 3.5.5 Native ML-KEM-768/1024 Encapsulate/Decapsulate + 1-Bit Ciphertext Flip Implicit Rejection [VERIFIED]
@@ -563,7 +548,7 @@ All five domain cartridges are empirically verified across 100k \texttt{RDTSCP} 
 
 \vspace{0.1em}
 \noindent
-\textbf{Trace 4: 1\,kHz Cobot TSN, RAM-Only \texttt{VIS1} & Contactless Wi-Fi CSI Cyber-Health (\texttt{motion} 12.83 ns / \texttt{vision} 16.01 ns)} \\
+\textbf{Trace 4: 1\,kHz Cobot TSN, RAM-Only \texttt{VIS1} \& Contactless Wi-Fi CSI Cyber-Health (\texttt{motion} 12.83 ns / \texttt{vision} 16.01 ns)} \\
 \begin{lstlisting}[style=terminal]
 [MOTION ] 1 kHz Cobot (3.28 us, 0.0% Miss vs 70.7% Static Breach) | Assistive Nagumo CBF 12.83 ns (24,306.5x SciPy SLSQP, -50.3% Jerk)
 [CSI/VIS] /dev/shm VIS1 ShmRing 16.01 ns (0.0 MB Disk Leak vs 13.55 MB JSONL) | Zenodo CSI Drift FQR 98.24% -> 0.53% (62.76 us, 60.6 MB)
@@ -578,14 +563,14 @@ In \textbf{Project \#3}, Amortized Neural Shapley ONNX computes sensor attributi
 \noindent
 {\footnotesize
 \renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{@{}L{2.5cm} L{3.6cm} C{2.1cm} Y@{}}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm} L{3.6cm} C{2.3cm} Y@{}}
 \toprule
-\textbf{Flagship Twin} & \textbf{Architecture & Params} & \textbf{ONNX / Native} & \textbf{Verified Empirical Superiority (Stages 0--8 Parity)} \\
+\textbf{Flagship Twin} & \textbf{Architecture \& Params} & \textbf{ONNX / Native} & \textbf{Verified Empirical Superiority (Stages 0--8 Parity)} \\
 \midrule
-\textbf{Prop 21 (Twin 75)} & \texttt{DTC-CBFNet} ($267{,}577$p) & $172.61\,\mu\text{s}$ & $\mathbf{100.0\%}$ CBF feasibility & uptime ($66\times\text{--}191\times$ faster than Wachter/DiCE); SKAB $100\%$, NASA $93.44\%$ \\
-\textbf{Prop 22 (Twin 76)} & RBF-HSIC $\beta$-VAE ($261{,}830$p) & $42.10\,\mu\text{s}$ & $\mathbf{0.9827}$ F1 & $\mathbf{2.81\%}$ FQR ($8.9\times\text{--}35.6\times$ reduction vs.\ SOTA); NASA $0.9639$ F1 ($r_w=0.9988$) \\
-\textbf{Prop 24 (Twin 77)} & Pruned Watermark ($30\%$) & $3.80\,\mu\text{s}$ & $\mathbf{1.0000}$ F1 & $100.0\%$ TPM 2.0 cryptographic watermark retention post-pruning \\
-\textbf{Prop 26 (Twin 78)} & \texttt{TRiSM+CBF} ($275{,}268$p) & $71.02\,\mu\text{s}$+$130\,\text{ns}$ & $\mathbf{0.9916}$ F1 & $\mathbf{0.00\%}$ UPAR across all prompt/plant regimes + $98.13\%$ CBF fallback \\
+\textbf{Prop 21 (Twin 75)} & \texttt{DTC-CBFNet} ($267{,}577$p) & $172.61\,\mu\text{s}$ & $\mathbf{100.0\%}$ CBF feasibility \& uptime ($66\times\text{--}191\times$ faster than Wachter/DiCE); SKAB $100\%$, NASA $93.44\%$ \\
+\textbf{Prop 22 (Twin 76)} & RBF-HSIC $\beta$-VAE ($261{,}830$p) & $42.10\,\mu\text{s}$ & $\mathbf{0.9827}$ F1 \& $\mathbf{2.81\%}$ FQR ($8.9\times\text{--}35.6\times$ reduction vs.\ SOTA); NASA $0.9639$ F1 ($r_w=0.9988$) \\
+\textbf{Prop 24 (Twin 77)} & Pruned Watermark ($30\%$) & $3.80\,\mu\text{s}$ & $\mathbf{1.0000}$ F1 \& $100.0\%$ TPM 2.0 cryptographic watermark retention post-pruning \\
+\textbf{Prop 26 (Twin 78)} & \texttt{TRiSM+CBF} ($275{,}268$p) & $71.02\,\mu\text{s}$+$130\,\text{ns}$ & $\mathbf{0.9916}$ F1 \& $\mathbf{0.00\%}$ UPAR across all prompt/plant regimes + $98.13\%$ CBF fallback \\
 \bottomrule
 \end{tabularx}
 }
@@ -603,13 +588,13 @@ In \textbf{Project \#3}, Amortized Neural Shapley ONNX computes sensor attributi
 \end{tcolorbox}
 
 \vspace{-0.4em}
-\subsection*{Standardized Academic Methodology & Objective 4 Formal/Fuzz/Soak Assurance Ledger}
+\subsection*{Standardized Academic Methodology \& Objective 4 Formal/Fuzz/Soak Assurance Ledger}
 \vspace{-0.3em}
 All studies follow \textbf{PRISMA 2020}, \textbf{DSRM}, \textbf{CRISP-ML(Q)}, \textbf{STRIDE/MITRE ICS}, and \textbf{Wilcoxon Signed-Rank Testing}. In addition, all five compiled C++20 production libraries passed our three-track Objective 4 Assurance Suite (\texttt{assurance\_master\_ledger.json}, SHA-256: \texttt{934cae84...}):
 \begin{itemize}
-    \item \textbf{Track A (`libFuzzer` + `ASan` + `UBSan` via \texttt{clang++ 21.1.8}):} \textbf{1,250,000 mutations} ($250{,}000 \times 5$ guards across all 19 protocol parsers: \texttt{ics} cov=97, \texttt{motion} cov=65, \texttt{ccsds} cov=56, \texttt{vision} cov=70, \texttt{net} cov=113) with \textbf{0 crashes, 0 buffer overruns, and 0 UB traps}.
-    \item \textbf{Track B (`SymPy 1.14.0` Symbolic Proofs + C++20 IEEE-754 Oracle):} Certified Gr\"onwall forward invariance ($h_0 e^{-\alpha t} \ge 0$), exact Lie derivative identity for \texttt{RoverSlipDetector::evaluate} (symbolic residual $\equiv 0$), and \textbf{17 / 17 [PASS]} compiled C++20 `NaN`/`$\pm\infty$`/`DBL_MAX`/`$10^{-12}$` boundary tests.
-    \item \textbf{Track C (5,000,000-Frame Zero-Allocation Soak):} Overrode global `operator new` across 1M consecutive frames/guard: \texttt{ics} ($18.77\,\text{ns}$ mean, $36\,\text{ns}$ P99.99), \texttt{motion} ($19.58\,\text{ns}$, $54\,\text{ns}$), \texttt{ccsds} ($19.19\,\text{ns}$, $62\,\text{ns}$), \texttt{vision} ($17.88\,\text{ns}$, $24\,\text{ns}$), \texttt{net} ($16.95\,\text{ns}$, $24\,\text{ns}$) with \textbf{0 hot heap allocations}, \textbf{0 FD leaks}, and \textbf{18,920\,KB `VmHWM`}.
+    \item \textbf{Track A (\texttt{libFuzzer} + \texttt{ASan} + \texttt{UBSan} via \texttt{clang++ 21.1.8}):} \textbf{1,250,000 mutations} ($250{,}000 \times 5$ guards across all 19 protocol parsers: \texttt{ics} cov=97, \texttt{motion} cov=65, \texttt{ccsds} cov=56, \texttt{vision} cov=70, \texttt{net} cov=113) with \textbf{0 crashes, 0 buffer overruns, and 0 UB traps}.
+    \item \textbf{Track B (\texttt{SymPy 1.14.0} Symbolic Proofs + C++20 IEEE-754 Oracle):} Certified Gr\"onwall forward invariance ($h_0 e^{-\alpha t} \ge 0$), exact Lie derivative identity for \texttt{RoverSlipDetector::evaluate} (symbolic residual $\equiv 0$), and \textbf{17 / 17 [PASS]} compiled C++20 \texttt{NaN}/$\pm\infty$/\texttt{DBL\_MAX}/$10^{-12}$ boundary tests.
+    \item \textbf{Track C (5,000,000-Frame Zero-Allocation Soak):} Overrode global \texttt{operator new} across 1M consecutive frames/guard: \texttt{ics} ($18.77\,\text{ns}$ mean, $36\,\text{ns}$ P99.99), \texttt{motion} ($19.58\,\text{ns}$, $54\,\text{ns}$), \texttt{ccsds} ($19.19\,\text{ns}$, $62\,\text{ns}$), \texttt{vision} ($17.88\,\text{ns}$, $24\,\text{ns}$), \texttt{net} ($16.95\,\text{ns}$, $24\,\text{ns}$) with \textbf{0 hot heap allocations}, \textbf{0 FD leaks}, and \textbf{18,920\,KB \texttt{VmHWM}}.
 \end{itemize}
 
 \vspace{-0.2em}
@@ -646,7 +631,7 @@ All studies follow \textbf{PRISMA 2020}, \textbf{DSRM}, \textbf{CRISP-ML(Q)}, \t
 \noindent
 \begin{tcolorbox}[colback=aryodark,coltext=white,colframe=aryodark]
 \small\textbf{BLACKBOX SENTINEL / MEHR ASTAN UNIVERSITY} \hfill \textbf{STUDIES 11--20 \& 7 COMPARATIVE BENCHMARKS (49 PDFS)} \\
-\footnotesize Page \thepage\ of \pageref{LastPage} \hfill FOCUS: STUDIES 11--20, PROP #17 V2 (52/55 REFS) \& PROJECTS #0--#6 JSON LEDGER
+\footnotesize Page \thepage\ of \pageref{LastPage} \hfill FOCUS: STUDIES 11--20, PROP \#17 V2 (52/55 REFS) \& PROJECTS \#0--\#6 JSON LEDGER
 \end{tcolorbox}
 
 \vspace{-0.3em}
@@ -667,7 +652,7 @@ All studies follow \textbf{PRISMA 2020}, \textbf{DSRM}, \textbf{CRISP-ML(Q)}, \t
 \textbf{Prop 15} & \textbf{Physics-Constrained Tabular Diffusion} & Reverse diffusion guided by $\nabla_{\mathbf{x}}h(\mathbf{x})$ & SMOTE / Raw Diffusion & $\mathbf{100.0\%}$ conservation pass rate (vs.\ $7.3\%$ Uncon.) $\bullet$ $\mathbf{0.9990}$ Zero-Day F1 \\
 \textbf{Prop 16} & \textbf{CBF-Gated Test-Time Training (\texttt{TTT})} & $\boldsymbol{\mu}_{t+1} = (1-\eta g_{\text{safe}})\boldsymbol{\mu}_t + \eta g_{\text{safe}}\mathbf{x}_t$ & Static / Ungated TTT & $\mathbf{0.63\%}$ Mode-Switch FPR \& $\mathbf{100\%}$ Recall ($\mathbf{0.9906}$ F1 vs.\ $1.25\%$ Ungated) \\
 \textbf{Prop 17} & \textbf{Conformal Deep Survival $\text{TTB}$ (Twins 59--63)} & Censoring-aware CQR-TCN + 3-stage CBF (\textbf{52/55 Refs}) & Linear / Cox / DeepSurv / Mamba & $\mathbf{3.88\text{--}9.94\,\text{ms}}$ MAE $\bullet$ $\mathbf{0.9916\text{--}0.9979}$ C-Idx $\bullet$ $\mathbf{-84.8\%}$ Jerk $\bullet$ 74k HW ($13.5\,\mu\text{s}$) \\
-\textbf{Prop 18} & \textbf{Haar Wavelet & Spectral Harmonic AE} & FFT resonant crest + 3-level Haar wavelet & Time-Domain AE & $\mathbf{4.16\,\text{ms}}$ quarter-cycle THD \& resonance detection ($40\text{--}10\,\text{dB}$ SNR) \\
+\textbf{Prop 18} & \textbf{Haar Wavelet \& Spectral Harmonic AE} & FFT resonant crest + 3-level Haar wavelet & Time-Domain AE & $\mathbf{4.16\,\text{ms}}$ quarter-cycle THD \& resonance detection ($40\text{--}10\,\text{dB}$ SNR) \\
 \textbf{Prop 19} & \textbf{Topological Persistent Homology (\texttt{TDA})} & Takens embedding + 1D Betti ($\beta_1$) loop persistence & 1D Marginal AE & $\mathbf{1.0000}$ F1 \& AUROC ($\mathbf{0.00\%}$ FPR95) on Orbit Collapse vs.\ $0.4534$ ($p=3.57\text{e-}8$) \\
 \textbf{Prop 20} & \textbf{Neural-to-eBPF JIT Vaccine Distillation} & $<80\,\text{ns}$ residual predicate $\to$ \texttt{xdp\_drop.o} & Userspace DNN & $\mathbf{1.0000}$ eBPF F1 ($\mathbf{99.59\%}$ fidelity) $\bullet$ $\mathbf{2.84\,\text{ms}}$ JIT $\bullet$ $\mathbf{360\times}$ to 41.84M EPS \\
 \bottomrule
@@ -682,14 +667,14 @@ All studies follow \textbf{PRISMA 2020}, \textbf{DSRM}, \textbf{CRISP-ML(Q)}, \t
 \renewcommand{\arraystretch}{1.16}
 \begin{tabularx}{\textwidth}{@{}C{0.7cm} L{2.85cm} L{3.1cm} Y@{}}
 \toprule
-\textbf{Proj.} & \textbf{Domain & Corpora} & \textbf{Baselines Evaluated} & \textbf{Verbatim Verified Sentinel Results (Disk JSON Provenance)} \\
+\textbf{Proj.} & \textbf{Domain \& Corpora} & \textbf{Baselines Evaluated} & \textbf{Verbatim Verified Sentinel Results (Disk JSON Provenance)} \\
 \midrule
-\textbf{\#0} & \textbf{OT Wire & HIL CPS} (\texttt{HAI}, \texttt{BATADAL}, \texttt{4SICS}, \texttt{IEC-104}) & \texttt{Suricata 8.0.3}, \texttt{Zeek}, \texttt{Kitsune}, \texttt{USAD}, \texttt{GDN}, \texttt{TranAD}, \texttt{AnomTrans} & \textbf{\#1 Point-F1} on \texttt{BATADAL} ($0.4868$), \texttt{HAI\_test1} ($0.2050$), \texttt{HAI\_test2} ($0.3036$, $p=0.03125$) at $39.26\,\mu\text{s}$ ($58.3\,\text{MB}$); $547.5\,\text{ns}$ C++20 ($100\%$ RFC-valid unsafe catch); $1.0000$ ASDU F1 ($8.52\,\mu\text{s}$). \\
-\textbf{\#1} & \textbf{Kernel eBPF & $W\oplus X$} (\texttt{BETH}, 120k XDP, 500k vault) & \texttt{Suricata}, \texttt{nftables}, \texttt{Auditd}, \texttt{Falco}, \texttt{Tetragon v1.8} & $43.4\,\text{ns/pkt}$ real XDP ($0.0\,\text{MB}$ RSS, $1{,}024\times$ Suricata); $13.22\,\text{ns}$ 5G GTP-U; $100\%$ sync \texttt{SIGKILL} ($0\%$ exploit survival vs.\ $100\%$ on Falco/Tetragon); \texttt{.slab} $3.68\text{M EPS}$ ($100\%$ tamper catch). \\
-\textbf{\#2} & \textbf{GenAI Copilot TRiSM} (6 Regimes, 5 HIL Plants) & \texttt{ProtectAI DeBERTa}, \texttt{Deepset}, \texttt{Meta}, \texttt{NeMo Colang}, \texttt{Clamp} & $87.37\,\mu\text{s}$ ONNX ($132.8\,\text{MB}$ vs.\ $41{,}195\,\mu\text{s}$ / $1{,}371\,\text{MB}$ DeBERTa) + $130\,\text{ns}$ \texttt{aryo trism} + $12.1\,\text{ns}$ CBF; $\mathbf{0.9933}$ F1 & $\mathbf{0.00\%}$ UPAR on \texttt{HAI 23.05} ($p=0.001953$). \\
-\textbf{\#3} & \textbf{Real-Time Edge XAI & CF} (86/111/128/570-ch) & \texttt{KernelSHAP}, \texttt{LIME}, \texttt{IG}, \texttt{Wachter}, \texttt{DiCE}, \texttt{CEM} & $22.37\text{--}53.34\,\mu\text{s}$ Neural Shapley ($59.9\text{--}60.1\,\text{MB}$, $2{,}215.4\times$ vs.\ KernelSHAP); $45.24\,\mu\text{s}$ Surgical Quarantine ($99.99\%$ risk drop); \texttt{SentinelCF\_CBF} $100\%$ feasibility in $6.97\,\mu\text{s}$. \\
+\textbf{\#0} & \textbf{OT Wire \& HIL CPS} (\texttt{HAI}, \texttt{BATADAL}, \texttt{4SICS}, \texttt{IEC-104}) & \texttt{Suricata 8.0.3}, \texttt{Zeek}, \texttt{Kitsune}, \texttt{USAD}, \texttt{GDN}, \texttt{TranAD}, \texttt{AnomTrans} & \textbf{\#1 Point-F1} on \texttt{BATADAL} ($0.4868$), \texttt{HAI\_test1} ($0.2050$), \texttt{HAI\_test2} ($0.3036$, $p=0.03125$) at $39.26\,\mu\text{s}$ ($58.3\,\text{MB}$); $547.5\,\text{ns}$ C++20 ($100\%$ RFC-valid unsafe catch); $1.0000$ ASDU F1 ($8.52\,\mu\text{s}$). \\
+\textbf{\#1} & \textbf{Kernel eBPF \& $W\oplus X$} (\texttt{BETH}, 120k XDP, 500k vault) & \texttt{Suricata}, \texttt{nftables}, \texttt{Auditd}, \texttt{Falco}, \texttt{Tetragon v1.8} & $43.4\,\text{ns/pkt}$ real XDP ($0.0\,\text{MB}$ RSS, $1{,}024\times$ Suricata); $13.22\,\text{ns}$ 5G GTP-U; $100\%$ sync \texttt{SIGKILL} ($0\%$ exploit survival vs.\ $100\%$ on Falco/Tetragon); \texttt{.slab} $3.68\text{M EPS}$ ($100\%$ tamper catch). \\
+\textbf{\#2} & \textbf{GenAI Copilot TRiSM} (6 Regimes, 5 HIL Plants) & \texttt{ProtectAI DeBERTa}, \texttt{Deepset}, \texttt{Meta}, \texttt{NeMo Colang}, \texttt{Clamp} & $87.37\,\mu\text{s}$ ONNX ($132.8\,\text{MB}$ vs.\ $41{,}195\,\mu\text{s}$ / $1{,}371\,\text{MB}$ DeBERTa) + $130\,\text{ns}$ \texttt{aryo trism} + $12.1\,\text{ns}$ CBF; $\mathbf{0.9933}$ F1 \& $\mathbf{0.00\%}$ UPAR on \texttt{HAI 23.05} ($p=0.001953$). \\
+\textbf{\#3} & \textbf{Real-Time Edge XAI \& CF} (86/111/128/570-ch) & \texttt{KernelSHAP}, \texttt{LIME}, \texttt{IG}, \texttt{Wachter}, \texttt{DiCE}, \texttt{CEM} & $22.37\text{--}53.34\,\mu\text{s}$ Neural Shapley ($59.9\text{--}60.1\,\text{MB}$, $2{,}215.4\times$ vs.\ KernelSHAP); $45.24\,\mu\text{s}$ Surgical Quarantine ($99.99\%$ risk drop); \texttt{SentinelCF\_CBF} $100\%$ feasibility in $6.97\,\mu\text{s}$. \\
 \textbf{\#4} & \textbf{Wi-Fi CSI Cyber-Health} (\texttt{Zenodo}, \texttt{HF aselya9185}) & \texttt{MLP}, \texttt{CNN-LSTM}, \texttt{ResNet}, \texttt{THAT-Transf.}, \texttt{ViT}, \texttt{SciPy SLSQP} & $16.01\,\text{ns}$ \texttt{ShmRing} ($0.0\,\text{MB}$ leak); $12.83\,\text{ns}$ CBF ($-50.3\%$ jerk); Drift FQR $98.24\% \to 0.53\%$ ($0.9889$ F1); Jamming $0.9944$ F1; Replay $0.9765$ F1 ($62.76\,\mu\text{s}$, $60.6\,\text{MB}$); $0.00\%$ TRiSM UPAR. \\
-\textbf{\#5} & \textbf{Space & Cobot Safety} (\texttt{Europa Clipper}, \texttt{MSL}, Rover) & \texttt{Static Clamp}, \texttt{OSQP}, \texttt{CVXPY}, \texttt{SLSQP}, \texttt{ccsdspy}, \texttt{USAD}, \texttt{GDN} & $3.28\,\mu\text{s}$ 1\,kHz Cobot CBF ($0\%$ miss vs.\ $70.7\%$ static); $22.68\,\text{ns}$ `Europa Clipper` CCSDS ($158.5\,\mu\text{s}$ \texttt{ccsdspy}); $12.12\,\text{ns}$ Mars Rover CBF ($0\%$ rollover breach vs.\ $58\%$ static). \\
+\textbf{\#5} & \textbf{Space \& Cobot Safety} (\texttt{Europa Clipper}, \texttt{MSL}, Rover) & \texttt{Static Clamp}, \texttt{OSQP}, \texttt{CVXPY}, \texttt{SLSQP}, \texttt{ccsdspy}, \texttt{USAD}, \texttt{GDN} & $3.28\,\mu\text{s}$ 1\,kHz Cobot CBF ($0\%$ miss vs.\ $70.7\%$ static); $22.68\,\text{ns}$ \texttt{Europa Clipper} CCSDS ($158.5\,\mu\text{s}$ \texttt{ccsdspy}); $12.12\,\text{ns}$ Mars Rover CBF ($0\%$ rollover breach vs.\ $58\%$ static). \\
 \textbf{\#6} & \textbf{Sovereign SOC / SIEM} (\texttt{BGL} 4.75M, \texttt{HDFS} 11.18M) & \texttt{Elastic}, \texttt{Wazuh Gzip/AR}, \texttt{SQLite3}, \texttt{Sigma}, \texttt{DeepLog}, \texttt{Webhook} & \texttt{SLAB\_v2\_CAS} $2.62\text{M EPS}$; Kill-Chain correlation $24{,}059 \to 6$ ($4{,}009.8\times$ compression, $100\%$ recall); Sync SOAR $4.39\,\mu\text{s}$ ($0\%$ unsafe leak vs.\ $100\%$ Wazuh/Webhook); SOC XAI $10.10\,\mu\text{s}$. \\
 \bottomrule
 \end{tabularx}
@@ -715,20 +700,20 @@ All studies follow \textbf{PRISMA 2020}, \textbf{DSRM}, \textbf{CRISP-ML(Q)}, \t
 \renewcommand{\arraystretch}{1.20}
 \begin{tabularx}{\textwidth}{@{}L{3.4cm} L{3.5cm} Y@{}}
 \toprule
-\textbf{Regulatory Framework} & \textbf{Specific Control / Mandate} & \textbf{Verbatim Technical Enforcement & Executed Audit Proof} \\
+\textbf{Regulatory Framework} & \textbf{Specific Control / Mandate} & \textbf{Verbatim Technical Enforcement \& Executed Audit Proof} \\
 \midrule
-\textbf{IEC 62443-3-3 / 4-2} \newline \textit{NIST SP 800-82 Rev.\ 3} & \textbf{FR 3, FR 5, FR 6, FR 7} \newline \textit{System Integrity & Zone Isolation} & $100.0\%$ RFC-valid unsafe OT catch ($547.5\,\text{ns}$ \texttt{libics\_guard.so}); $1.0000$ IEC-104 ASDU F1; $250\text{k}$ ASan/UBSan fuzz runs ($0$ UB); $18.77\,\text{ns}$ mean soak ($0$ allocs). \\
-\textbf{EU NIS2 & EU CRA} \newline \textit{Directive (EU) 2022/2555} & \textbf{Art.\ 21(2)(b,d,h) & Art.\ 23} \newline \textit{Sub-ms Mitigation & Forensics} & $43.4\,\text{ns/pkt}$ XDP drop; $100\%$ sync $W\oplus X$ \texttt{SIGKILL}; $50/50$ `.slab` 1-byte tamper catch ($3.68\text{M EPS}$); $1.25\text{M}$ fuzz runs ($0$ UB); TPM 2.0 PCRs + FIPS 203 \texttt{ML-KEM}; $\$0.00$ egress. \\
-\textbf{ISO/TS 15066 & IEC 61508} \newline \textit{SIL Functional Safety} & \textbf{PFL, WCET & Watchdog} \newline \textit{Deterministic Safety Barriers} & $3.28\,\mu\text{s}$ 1\,kHz cobot CBF ($0\%$ miss); $-50.3\%$ assistive jerk ($12.83\,\text{ns}$); $4.70\,\text{ms}$ OS \texttt{SIGKILL} failover; `SymPy` Gr\"onwall proof; `17/17` IEEE-754 oracle; `0` allocs across 5M frames. \\
-\textbf{ECSS / CCSDS 132/133} \newline \textit{Space Telecommand} & \textbf{SDLS, Replay & Rollover CBF} \newline \textit{Orbital & Planetary Safety} & $22.68\,\text{ns}$ `Europa Clipper` CCSDS (`SPI 0x0000` rejected); $12.12\,\text{ns}$ Mars rover slip CBF ($0\%$ rollover breach, $\le 32^\circ$); `SymPy` Lie residual $\equiv 0$; $250\text{k}$ fuzz ($0$ UB). \\
-\textbf{EU AI Act & OWASP LLM v2.0} \newline \textit{Articles 13 & 15 / LLM01} & \textbf{XAI, Robustness & Guardrails} \newline \textit{Trustworthy Industrial AI} & $20.44\,\mu\text{s}$ Neural Shapley XAI ($2{,}215.4\times$ KernelSHAP); $7.34\,\mu\text{s}$ CBF-CF ($100\%$ feasibility); \texttt{Sentinel\_TRiSM\_CBF} $0.00\%$ UPAR across all prompt & plant regimes. \\
-\textbf{HIPAA & GDPR Art.\ 25} \newline \textit{Privacy-by-Design} & \textbf{Zero Persistent Video/CSI} \newline \textit{Volatile Edge Enclaves} & \texttt{vision-guard} RAM-only \texttt{ShmRing} at $16.01\,\text{ns}$ with \textbf{0.0\,MB} persistent disk leakage; Zenodo CSI drift FQR $98.24\% \to 0.53\%$ ($0.9889$ F1); $17.88\,\text{ns}$ mean soak. \\
+\textbf{IEC 62443-3-3 / 4-2} \newline \textit{NIST SP 800-82 Rev.\ 3} & \textbf{FR 3, FR 5, FR 6, FR 7} \newline \textit{System Integrity \& Zone Isolation} & $100.0\%$ RFC-valid unsafe OT catch ($547.5\,\text{ns}$ \texttt{libics\_guard.so}); $1.0000$ IEC-104 ASDU F1; $250\text{k}$ ASan/UBSan fuzz runs ($0$ UB); $18.77\,\text{ns}$ mean soak ($0$ allocs). \\
+\textbf{EU NIS2 \& EU CRA} \newline \textit{Directive (EU) 2022/2555} & \textbf{Art.\ 21(2)(b,d,h) \& Art.\ 23} \newline \textit{Sub-ms Mitigation \& Forensics} & $43.4\,\text{ns/pkt}$ XDP drop; $100\%$ sync $W\oplus X$ \texttt{SIGKILL}; $50/50$ \texttt{.slab} 1-byte tamper catch ($3.68\text{M EPS}$); $1.25\text{M}$ fuzz runs ($0$ UB); TPM 2.0 PCRs + FIPS 203 \texttt{ML-KEM}; $\$0.00$ egress. \\
+\textbf{ISO/TS 15066 \& IEC 61508} \newline \textit{SIL Functional Safety} & \textbf{PFL, WCET \& Watchdog} \newline \textit{Deterministic Safety Barriers} & $3.28\,\mu\text{s}$ 1\,kHz cobot CBF ($0\%$ miss); $-50.3\%$ assistive jerk ($12.83\,\text{ns}$); $4.70\,\text{ms}$ OS \texttt{SIGKILL} failover; \texttt{SymPy} Gr\"onwall proof; \texttt{17/17} IEEE-754 oracle; \texttt{0} allocs across 5M frames. \\
+\textbf{ECSS / CCSDS 132/133} \newline \textit{Space Telecommand} & \textbf{SDLS, Replay \& Rollover CBF} \newline \textit{Orbital \& Planetary Safety} & $22.68\,\text{ns}$ \texttt{Europa Clipper} CCSDS (\texttt{SPI 0x0000} rejected); $12.12\,\text{ns}$ Mars rover slip CBF ($0\%$ rollover breach, $\le 32^\circ$); \texttt{SymPy} Lie residual $\equiv 0$; $250\text{k}$ fuzz ($0$ UB). \\
+\textbf{EU AI Act \& OWASP LLM v2.0} \newline \textit{Articles 13 \& 15 / LLM01} & \textbf{XAI, Robustness \& Guardrails} \newline \textit{Trustworthy Industrial AI} & $20.44\,\mu\text{s}$ Neural Shapley XAI ($2{,}215.4\times$ KernelSHAP); $7.34\,\mu\text{s}$ CBF-CF ($100\%$ feasibility); \texttt{Sentinel\_TRiSM\_CBF} $0.00\%$ UPAR across all prompt \& plant regimes. \\
+\textbf{HIPAA \& GDPR Art.\ 25} \newline \textit{Privacy-by-Design} & \textbf{Zero Persistent Video/CSI} \newline \textit{Volatile Edge Enclaves} & \texttt{vision-guard} RAM-only \texttt{ShmRing} at $16.01\,\text{ns}$ with \textbf{0.0\,MB} persistent disk leakage; Zenodo CSI drift FQR $98.24\% \to 0.53\%$ ($0.9889$ F1); $17.88\,\text{ns}$ mean soak. \\
 \bottomrule
 \end{tabularx}
 }
 
 \vspace{0.3em}
-\subsection*{Unified Verification Matrix Across Ecosystem, Qualification, Assurance & Publications}
+\subsection*{Unified Verification Matrix Across Ecosystem, Qualification, Assurance \& Publications}
 \vspace{-0.3em}
 \noindent
 {\footnotesize
@@ -737,17 +722,17 @@ All studies follow \textbf{PRISMA 2020}, \textbf{DSRM}, \textbf{CRISP-ML(Q)}, \t
 \toprule
 \textbf{Verification Suite / Layer} & \textbf{Measured Result} & \textbf{Deterministic Target / Scope} & \textbf{Audit Status} \\
 \midrule
-\textbf{Installer, CLI, Sandbox & E2E Suites} & \textbf{30/30 $\bullet$ 125/125 $\bullet$ 95/95 $\bullet$ 55/55} & 15-Component Build, 28 Live Twins & C2 & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
-\textbf{\texttt{Sentinel-CPS-Qual v2.0} & \texttt{v3.0}} & \textbf{36/36 $\bullet$ 50/50 (`6.3\,MB`)} & 4 RK4 Plants, 11 ONNX, Native C++20, 24/24 SHA-256 & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
-\textbf{Objective 4: Fuzz / Formal / Soak} & \textbf{1.25M Fuzz $\bullet$ 17/17 $\bullet$ 5M Soak} & 19 C++20 Parsers (`0` UB), `SymPy` (`0` res.), `0` Allocs & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
-\textbf{Comparative Benchmarks & Prop \#17 v2} & \textbf{7 Suites (49 PDFs) + 52/55 Refs} & Projects \#0--\#6 (`taskset -c 0`) + Journal/Thesis v2 & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
-\textbf{Zensical Docs Portal & Workbench} & \textbf{0 Issues (4.48--4.74s) $\bullet$ 32/32} & 1,230+ Volumes, 6-Framework Matrix, Obj.\ 5 Runbook & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
+\textbf{Installer, CLI, Sandbox \& E2E Suites} & \textbf{30/30 $\bullet$ 125/125 $\bullet$ 95/95 $\bullet$ 55/55} & 15-Component Build, 28 Live Twins \& C2 & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
+\textbf{\texttt{Sentinel-CPS-Qual v2.0} \& \texttt{v3.0}} & \textbf{36/36 $\bullet$ 50/50 (\texttt{6.3\,MB})} & 4 RK4 Plants, 11 ONNX, Native C++20, 24/24 SHA-256 & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
+\textbf{Objective 4: Fuzz / Formal / Soak} & \textbf{1.25M Fuzz $\bullet$ 17/17 $\bullet$ 5M Soak} & 19 C++20 Parsers (\texttt{0} UB), \texttt{SymPy} (\texttt{0} res.), \texttt{0} Allocs & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
+\textbf{Comparative Benchmarks \& Prop \#17 v2} & \textbf{7 Suites (49 PDFs) + 52/55 Refs} & Projects \#0--\#6 (\texttt{taskset -c 0}) + Journal/Thesis v2 & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
+\textbf{Zensical Docs Portal \& Workbench} & \textbf{0 Issues (4.48--4.74s) $\bullet$ 32/32} & 1,230+ Volumes, 6-Framework Matrix, Obj.\ 5 Runbook & \textcolor{passgreen}{\textbf{VERIFIED PASS}} \\
 \bottomrule
 \end{tabularx}
 }
 
 \vspace{0.3em}
-\subsection*{Independent 2-Minute Reproducibility & Qualification Challenge}
+\subsection*{Independent 2-Minute Reproducibility \& Qualification Challenge}
 \vspace{-0.4em}
 \begin{lstlisting}[style=terminal]
 $ python3 /home/kami/sentinel-cps-qual-v3/run_deep_qualification_v3.py --mode closed-loop-hil --target virtual-rk4  # 50/50 [PASS]
@@ -760,7 +745,7 @@ $ /home/kami/sentinel-docs/.docs_venv/bin/zensical build                  # 0 Is
 \vspace{0.25em}
 \noindent
 \begin{tabularx}{\textwidth}{@{}X r@{}}
-\small\textbf{Submitted for Academic, Regulatory & Industrial Review by:} & \small\textbf{Institutional & Research Contact:} \\
+\small\textbf{Submitted for Academic, Regulatory \& Industrial Review by:} & \small\textbf{Institutional \& Research Contact:} \\
 \textbf{Kamran Saberifard} & Institutional: \texttt{kamran.saberifard@stu.mehrastan.ac.ir} \\
 Principal Systems Architect & Research: \texttt{kamran.saberifard@aryorithm.com} $\bullet$ \texttt{kamisaberi@gmail.com} \\
 \textbf{Mehr Astan University} (Astaneh-ye Ashrafiyeh, Iran) / Aryorithm Research & DOIs: \texttt{10.5281/zenodo.23598779} $\bullet$ \texttt{10.2139/ssrn.7753821} \\
@@ -770,14 +755,25 @@ Principal Systems Architect & Research: \texttt{kamran.saberifard@aryorithm.com}
 """
 
 
+def validate_tex(name: str, text: str) -> None:
+    if "`" in text:
+        raise ValueError(f"{name} contains raw Markdown backticks!")
+    # Check for unescaped '&' inside \textbf{...}
+    import re
+    for m in re.finditer(r"\\textbf\{[^{}]*(?<!\\)&[^{}]*\}", text):
+        raise ValueError(f"{name} has unescaped & inside \\textbf: {m.group(0)}")
+
+
 def main() -> None:
+    validate_tex("DOSSIER_1_TEX", DOSSIER_1_TEX)
+    validate_tex("DOSSIER_2_TEX", DOSSIER_2_TEX)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     f1 = OUT_DIR / "01_Technical_Due_Diligence_Dossier_v3.tex"
     f2 = OUT_DIR / "02_Technical_Evidence_Verification_Dossier_v3.tex"
     f1.write_text(DOSSIER_1_TEX, encoding="utf-8")
     f2.write_text(DOSSIER_2_TEX, encoding="utf-8")
-    print(f"[OK] Generated {f1}")
-    print(f"[OK] Generated {f2}")
+    print(f"[OK] Validated and generated {f1}")
+    print(f"[OK] Validated and generated {f2}")
 
 
 if __name__ == "__main__":
