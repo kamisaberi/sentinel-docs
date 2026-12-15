@@ -132,7 +132,7 @@ Prior literature bifurcates across four disconnected research streams spanning I
 \subsection*{L. Research Methodology (\textit{Ravesh-shenasi-ye Pazhoohesh})}
 Following \textbf{Design Science Research Methodology (DSRM)} and \textbf{CRISP-ML(Q)}, the framework is validated across three empirical tiers and an automated 8-stage Docker pipeline:
 \begin{itemize}
-    \item \textbf{Tier 1 (Five-Domain Cross-Cartridge Baseline):} Evaluates $12{,}000$ multi-domain test frames (`prop17\_deep\_survival\_ttb\_hazard`), achieving $3.48\,\text{ms}$ MAE ($118\times$ gain over linear $411.00\,\text{ms}$) and $0.9938$ C-Index.
+    \item \textbf{Tier 1 (Five-Domain Cross-Cartridge Baseline):} Evaluates $12{,}000$ multi-domain test frames (\texttt{prop17\_deep\_survival\_ttb\_hazard}), achieving $3.48\,\text{ms}$ MAE ($118\times$ gain over linear $411.00\,\text{ms}$) and $0.9938$ C-Index.
     \item \textbf{Tier 2 (Five Live Multi-Container Docker Digital Twins — \texttt{Scenarios 59--63}):} Provisions five isolated `/24` bridge subnets ($21{,}600$ frames each; $108{,}000$ twin frames total across $600$ test episodes) loaded with compiled C++20 cartridges (\texttt{ics-guard}, \texttt{motion-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{vision-guard}), comparing Linear, CoxPH, DeepSurv, DeepHit, Causal-GRU, and Proposed Physics-Guided TCN via single-threaded \texttt{onnxruntime} (\texttt{opset 18}) and closed-loop 3-stage CBF simulation:
 \end{itemize}
 
@@ -143,9 +143,9 @@ Following \textbf{Design Science Research Methodology (DSRM)} and \textbf{CRISP-
 \toprule
 \textbf{Scenario ID} & \textbf{Physical Domain \& Safety Boundary} & \textbf{Subnet / Cartridge} & \textbf{Linear MAE} & \textbf{Proposed MAE} & \textbf{C-Index} & \textbf{Jerk Cut / ORT} \\ \midrule
 \texttt{Scenario 59} & Grid Li-Ion BESS ($T_{\text{safe}} = 65.0\,^\circ\text{C}$) & \texttt{10.240.159.0/24} / \texttt{ics-guard} & $132.58\,\text{ms}$ & $\mathbf{9.94\,\text{ms}}$ ($-92.5\%$) & $\mathbf{0.9916}$ & $-84.5\%$ / $14.09\,\mu\text{s}$ \\
-\texttt{Scenario 60} & Surgical & Cobot Robotics ($R_{\text{safe}} = 250\,\text{mm}$) & \texttt{10.240.160.0/24} / \texttt{motion-guard} & $271.64\,\text{ms}$ & $\mathbf{7.69\,\text{ms}}$ ($-97.2\%$) & $\mathbf{0.9950}$ & $-84.7\%$ / $13.79\,\mu\text{s}$ \\
-\texttt{Scenario 61} & SCADA Pipeline & Valves ($P_{\text{safe}} = 1{,}250\,\text{PSI}$) & \texttt{10.240.161.0/24} / \texttt{ics-guard} & $203.13\,\text{ms}$ & $\mathbf{3.88\,\text{ms}}$ ($-98.1\%$) & $\mathbf{0.9979}$ & $-85.0\%$ / $13.47\,\mu\text{s}$ \\
-\texttt{Scenario 62} & Aerospace UAV & Rover ($\theta_{\text{safe}} = 28.0^\circ$) & \texttt{10.240.162.0/24} / \texttt{ccsds-guard} & $233.18\,\text{ms}$ & $\mathbf{5.57\,\text{ms}}$ ($-97.6\%$) & $\mathbf{0.9977}$ & $-84.9\%$ / $12.75\,\mu\text{s}$ \\
+\texttt{Scenario 60} & Surgical \& Cobot Robotics ($R_{\text{safe}} = 250\,\text{mm}$) & \texttt{10.240.160.0/24} / \texttt{motion-guard} & $271.64\,\text{ms}$ & $\mathbf{7.69\,\text{ms}}$ ($-97.2\%$) & $\mathbf{0.9950}$ & $-84.7\%$ / $13.79\,\mu\text{s}$ \\
+\texttt{Scenario 61} & SCADA Pipeline \& Valves ($P_{\text{safe}} = 1{,}250\,\text{PSI}$) & \texttt{10.240.161.0/24} / \texttt{ics-guard} & $203.13\,\text{ms}$ & $\mathbf{3.88\,\text{ms}}$ ($-98.1\%$) & $\mathbf{0.9979}$ & $-85.0\%$ / $13.47\,\mu\text{s}$ \\
+\texttt{Scenario 62} & Aerospace UAV \& Rover ($\theta_{\text{safe}} = 28.0^\circ$) & \texttt{10.240.162.0/24} / \texttt{ccsds-guard} & $233.18\,\text{ms}$ & $\mathbf{5.57\,\text{ms}}$ ($-97.6\%$) & $\mathbf{0.9977}$ & $-84.9\%$ / $12.75\,\mu\text{s}$ \\
 \texttt{Scenario 63} & Universal 5-Domain CPS (Surgical/Haul/Dam/UAV) & \texttt{10.240.163.0/24} / All 5 Unified & $254.93\,\text{ms}$ & $\mathbf{6.59\,\text{ms}}$ ($-97.4\%$) & $\mathbf{0.9960}$ & $-84.8\%$ / $13.17\,\mu\text{s}$ \\
 \bottomrule
 \end{tabular}
@@ -165,7 +165,7 @@ Following \textbf{Design Science Research Methodology (DSRM)} and \textbf{CRISP-
 \subsection*{N. Novelty and Innovation (\textit{Janbeh-ye No-avari-ye Pazhoohesh})}
 \begin{enumerate}
     \item \textbf{First Multi-Domain Conformalized Cyber-Physical Survival Controller:} Replaces reactive binary CBF trips ($245.0\,\text{m/s}^3$ jerk) across five cyber-physical domains (\texttt{Scenarios 59--63}) with a monotonic 3-quantile Physics-Guided TCN calibrated via Split-Conformal Prediction ($3.88\text{--}9.94\,\text{ms}$ MAE, $0.9916\text{--}0.9979$ C-Index, $90.95\%\text{--}91.5\%$ empirical coverage).
-    \item \textbf{Sub-$15\,\mu\text{s}$ Zero-Egress Edge Execution & Real Hardware Generalization:} Achieves $12.75\text{--}14.09\,\mu\text{s}$ ONNX inference, $100.0\%$ closed-loop interception ($-84.8\%$ mean peak jerk to $37.4\,\text{m/s}^3$, $0.0\%$ false trips), and $0.9216\text{--}0.9962$ C-Index across $74{,}018$ real physical hardware windows.
+    \item \textbf{Sub-$15\,\mu\text{s}$ Zero-Egress Edge Execution \& Real Hardware Generalization:} Achieves $12.75\text{--}14.09\,\mu\text{s}$ ONNX inference, $100.0\%$ closed-loop interception ($-84.8\%$ mean peak jerk to $37.4\,\text{m/s}^3$, $0.0\%$ false trips), and $0.9216\text{--}0.9962$ C-Index across $74{,}018$ real physical hardware windows.
 \end{enumerate}
 
 % ============================================================================
