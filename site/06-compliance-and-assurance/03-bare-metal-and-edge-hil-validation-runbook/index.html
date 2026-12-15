@@ -1,0 +1,1763 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unified Engineering, Architecture, Operations, and Investor Documentation across all 15 Ecosystem Components.">
+      
+      
+        <meta name="author" content="Kamran Saberifard (Mehr Astan University / Aryorithm Research)">
+      
+      
+        <link rel="canonical" href="https://docs.aryorithm.com/06-compliance-and-assurance/03-bare-metal-and-edge-hil-validation-runbook/">
+      
+      
+      
+      
+        <link rel="prev" href="../02-standards-traceability-and-pilot-readiness/">
+      
+      
+        <link rel="next" href="../../07-investor-and-customer-demos/01-five-minute-demos/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.3">
+    
+    
+      
+        <title>Bare-Metal & Edge HIL Validation Runbook (P4 / TRL 7–8) - Aryorithm / Blackbox Sentinel — Master Ecosystem Portal</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.e2cf241e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Aryorithm &#x2f; Blackbox Sentinel — Master Ecosystem Portal" class="md-header__button md-logo" aria-label="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Aryorithm / Blackbox Sentinel — Master Ecosystem Portal
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bare-Metal & Edge HIL Validation Runbook (P4 / TRL 7–8)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="cyan"  aria-label="Switch to Enterprise Light Mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to Enterprise Light Mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="cyan"  aria-label="Switch to Sovereign Dark Mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to Sovereign Dark Mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-executive-and-fundraising/01-executive-summary-and-moat/" class="md-tabs__link">
+          
+  
+  1. Executive
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-architecture/01-five-tier-dependency-dag/" class="md-tabs__link">
+          
+  
+  2. Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../03-developer-and-sdk/01-master-build-and-linkage-dag/" class="md-tabs__link">
+          
+  
+  3. Developer SDK
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../04-domain-cartridges/00-cartridges-overview/" class="md-tabs__link">
+          
+  
+  4. Cartridges
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../05-operations-and-cli/00-master-installation-guide/" class="md-tabs__link">
+          
+  
+  5. Operations & CLI
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../01-regulatory-and-hardware-assurance/" class="md-tabs__link">
+          
+  
+  6. Compliance
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../07-investor-and-customer-demos/01-five-minute-demos/" class="md-tabs__link">
+          
+  
+  7. Demos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../08-components/" class="md-tabs__link">
+          
+  
+  8. Components
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../09-ai-research/00-master-research-atlas/" class="md-tabs__link">
+          
+  
+  9. AI Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../strategic-pillars/01_smartnic_dpu_ebpf_offload/" class="md-tabs__link">
+          
+  
+  10. Roadmap [PLANNED]
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Aryorithm &#x2f; Blackbox Sentinel — Master Ecosystem Portal" class="md-nav__button md-logo" aria-label="Aryorithm / Blackbox Sentinel — Master Ecosystem Portal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 11c0 5.55-3.84 10.74-9 12-5.16-1.26-9-6.45-9-12V5l9-4 9 4zm-9 10c3.75-1 7-5.46 7-9.78V6.3l-7-3.12L5 6.3v4.92C5 15.54 8.25 20 12 21m2.8-10V9.5C14.8 8.1 13.4 7 12 7S9.2 8.1 9.2 9.5V11c-.6 0-1.2.6-1.2 1.2v3.5c0 .7.6 1.3 1.2 1.3h5.5c.7 0 1.3-.6 1.3-1.2v-3.5c0-.7-.6-1.3-1.2-1.3m-1.3 0h-3V9.5c0-.8.7-1.3 1.5-1.3s1.5.5 1.5 1.3z"/></svg>
+
+    </a>
+    Aryorithm / Blackbox Sentinel — Master Ecosystem Portal
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../01-executive-and-fundraising/01-executive-summary-and-moat/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  1. Executive
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../02-architecture/01-five-tier-dependency-dag/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  2. Architecture
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../03-developer-and-sdk/01-master-build-and-linkage-dag/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  3. Developer SDK
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../04-domain-cartridges/00-cartridges-overview/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  4. Cartridges
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../05-operations-and-cli/00-master-installation-guide/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  5. Operations & CLI
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  6. Compliance
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  6. Compliance
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-regulatory-and-hardware-assurance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  EU NIS2, IEC 62443, CMMC & TPM 2.0
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-standards-traceability-and-pilot-readiness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standards Traceability & Pilot Readiness (6 Frameworks)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bare-Metal & Edge HIL Validation Runbook (P4 / TRL 7–8)
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bare-Metal & Edge HIL Validation Runbook (P4 / TRL 7–8)
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tiered-hardware-bill-of-materials-bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Tiered Hardware Bill of Materials (BOM)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-step-0-mandatory-pre-flight-hardware-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Step 0 — Mandatory Pre-Flight Hardware Audit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-track-5a-bare-metal-zero-copy-af_xdp-real-time-determinism" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Track 5A — Bare-Metal Zero-Copy <code>AF_XDP</code> &amp; Real-Time Determinism
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Track 5A — Bare-Metal Zero-Copy AF_XDP &amp; Real-Time Determinism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel-nic-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kernel &amp; NIC Preparation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-track-5b-physical-discrete-tpm-20-silicon-attestation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Track 5B — Physical Discrete TPM 2.0 Silicon Attestation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-track-5c-constrained-arm64-edge-qualification-power-profiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Track 5C — Constrained ARM64 Edge Qualification &amp; Power Profiling
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-track-5d-physical-hardware-in-the-loop-hil-fieldbus-rf-transceivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Track 5D — Physical Hardware-in-the-Loop (HIL) Fieldbus &amp; RF Transceivers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-master-trl-78-sign-off-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Master TRL 7/8 Sign-Off Checklist
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../07-investor-and-customer-demos/01-five-minute-demos/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  7. Demos
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../08-components/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  8. Components
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    <a href="../../09-ai-research/00-master-research-atlas/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  9. AI Research
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+  
+    
+  
+  
+  
+  
+    <a href="../../strategic-pillars/01_smartnic_dpu_ebpf_offload/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  10. Roadmap [PLANNED]
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-tiered-hardware-bill-of-materials-bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Tiered Hardware Bill of Materials (BOM)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-step-0-mandatory-pre-flight-hardware-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Step 0 — Mandatory Pre-Flight Hardware Audit
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-track-5a-bare-metal-zero-copy-af_xdp-real-time-determinism" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Track 5A — Bare-Metal Zero-Copy <code>AF_XDP</code> &amp; Real-Time Determinism
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Track 5A — Bare-Metal Zero-Copy AF_XDP &amp; Real-Time Determinism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kernel-nic-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kernel &amp; NIC Preparation
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-track-5b-physical-discrete-tpm-20-silicon-attestation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Track 5B — Physical Discrete TPM 2.0 Silicon Attestation
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-track-5c-constrained-arm64-edge-qualification-power-profiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Track 5C — Constrained ARM64 Edge Qualification &amp; Power Profiling
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-track-5d-physical-hardware-in-the-loop-hil-fieldbus-rf-transceivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Track 5D — Physical Hardware-in-the-Loop (HIL) Fieldbus &amp; RF Transceivers
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-master-trl-78-sign-off-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Master TRL 7/8 Sign-Off Checklist
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../01-regulatory-and-hardware-assurance/" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    6. Compliance
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="bare-metal-silicon-edge-hardware-physical-hil-validation-runbook-p4-trl-78">Bare-Metal Silicon, Edge Hardware &amp; Physical HIL Validation Runbook (P4 / TRL 7–8)</h1>
+<div class="aryo-hero">
+<p><span class="aryo-hero-badge">TRL 6 &rarr; TRL 7/8 Hardware Qualification Playbook • Tracks 5A–5D • Zero-Shortcut Acceptance Gates</span></p>
+<p>This operational runbook specifies the exact bare-metal Linux kernel configuration, physical NIC zero-copy <code>AF_XDP</code> procedures, discrete TPM 2.0 silicon attestation steps, constrained ARM64 edge power/thermal profiling, and physical Hardware-in-the-Loop (HIL) acceptance criteria required to qualify <strong>Blackbox Sentinel</strong> on physical silicon outside virtualization.</p>
+<ul>
+<li><strong>Author &amp; Institutional Affiliation:</strong> Kamran Saberifard — <strong>Mehr Astan University</strong> (Astaneh-ye Ashrafiyeh, Iran) | <code>kamran.saberifard@stu.mehrastan.ac.ir</code> • <code>kamran.saberifard@aryorithm.com</code> • <code>kamisaberi@gmail.com</code></li>
+<li><strong>Software Baseline:</strong> <code>Sentinel-CPS-Qual v3.0</code> (<code>50/50 [PASS]</code>, <code>6.3 MB</code> archive) &bull; Objective 4 Assurance Ledger (<code>1.25M</code> ASan/UBSan mutations, <code>5M</code>-frame <code>0</code>-alloc soak)</li>
+<li><strong>Automated Pre-Flight Auditor:</strong> <code>/home/kami/sentinel-docs/temp/baremetal_edge_hil_p4/preflight_hardware_audit.sh</code></li>
+</ul>
+</div>
+<hr />
+<h2 id="1-tiered-hardware-bill-of-materials-bom">1. Tiered Hardware Bill of Materials (BOM)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tier</th>
+<th style="text-align: center;">Tracks Enabled</th>
+<th style="text-align: left;">Required Physical Hardware</th>
+<th style="text-align: center;">Est. Cost</th>
+<th style="text-align: left;">Qualification Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tier 1 — Entry Edge Lab</strong></td>
+<td style="text-align: center;"><strong>5C &amp; 5D</strong></td>
+<td style="text-align: left;">1&times; ARM64 Edge Board (Raspberry Pi 5 8GB or NVIDIA Jetson Orin Nano); 2&times; ESP32-S3 DevKits (Wi-Fi CSI Tx/Rx); <em>(opt.)</em> USB-to-CAN-FD (<code>SocketCAN</code>)</td>
+<td style="text-align: center;"><code>~$150–$350</code></td>
+<td style="text-align: left;">Native <code>aarch64</code> <code>50/50</code> qualification, Watts/thermal envelope, live OpenPLC Modbus/TCP HIL, and physical 64-subcarrier Wi-Fi CSI capture.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 2 — Bare-Metal Network &amp; TPM</strong></td>
+<td style="text-align: center;"><strong>5A &amp; 5B</strong></td>
+<td style="text-align: left;">1&times; Bare-metal x86-64 Linux host (Ubuntu 24.04/26.04) with discrete TPM 2.0 (<code>/dev/tpmrm0</code>); 1&times; Dual-port XDP-native 10GbE NIC (Intel X710/E810 or Mellanox ConnectX-5/6 Lx) + SFP+ DAC loopback</td>
+<td style="text-align: center;"><code>~$200–$400</code> <em>(existing PC)</em></td>
+<td style="text-align: left;">True driver-level <code>XDP_FLAGS_DRV_MODE</code> / zero-copy <code>AF_XDP</code> wire-rate drops and physical TPM 2.0 PCR 0/2/10 hardware attestation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tier 3 — Industrial HIL Rig</strong></td>
+<td style="text-align: center;"><strong>5A–5D (Full)</strong></td>
+<td style="text-align: left;">Physical DIN-rail PLC (Siemens S7-1200 / Schneider Modicon / Beckhoff EtherCAT EK1100), managed switch with SPAN mirror port, inline power meter (INA219 / Joulescope)</td>
+<td style="text-align: center;"><code>~$1,500–$5,000+</code></td>
+<td style="text-align: left;">Third-party IEC 62443 / ISO/TS 15066 laboratory FAT/SAT certification on real industrial control hardware.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-step-0-mandatory-pre-flight-hardware-audit">2. Step 0 — Mandatory Pre-Flight Hardware Audit</h2>
+<p>Before running any physical track on a provisioned machine, execute the read-only pre-flight auditor to verify bare-metal boot status, kernel eBPF/XDP flags, <code>/dev/tpmrm0</code>, NIC driver capabilities, CPU isolation, and power sensors:</p>
+<div class="highlight"><pre><span></span><code>bash<span class="w"> </span>/home/kami/sentinel-docs/temp/baremetal_edge_hil_p4/preflight_hardware_audit.sh
+</code></pre></div>
+<hr />
+<h2 id="3-track-5a-bare-metal-zero-copy-af_xdp-real-time-determinism">3. Track 5A — Bare-Metal Zero-Copy <code>AF_XDP</code> &amp; Real-Time Determinism</h2>
+<h3 id="kernel-nic-preparation">Kernel &amp; NIC Preparation</h3>
+<ol>
+<li>Configure GRUB kernel boot parameters for deterministic core isolation (example pinning cores 2–7):
+   <div class="highlight"><pre><span></span><code>GRUB_CMDLINE_LINUX_DEFAULT="quiet isolcpus=2-7 nohz_full=2-7 rcu_nocbs=2-7 intel_iommu=on iommu=pt"
+</code></pre></div></li>
+<li>Pin physical NIC RSS queues and attach <code>xdp_filter.o</code> in <strong>native driver mode</strong> (<code>xdpdrv</code>, rejecting Generic SKB fallback):
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>ethtool<span class="w"> </span>-L<span class="w"> </span>&lt;NIC_IFACE&gt;<span class="w"> </span>combined<span class="w"> </span><span class="m">4</span>
+sudo<span class="w"> </span>ip<span class="w"> </span>link<span class="w"> </span><span class="nb">set</span><span class="w"> </span>dev<span class="w"> </span>&lt;NIC_IFACE&gt;<span class="w"> </span>xdpdrv<span class="w"> </span>obj<span class="w"> </span>/usr/local/lib/blackbox/xdp_filter.o<span class="w"> </span>sec<span class="w"> </span>xdp
+sudo<span class="w"> </span>ip<span class="w"> </span>-details<span class="w"> </span>link<span class="w"> </span>show<span class="w"> </span>dev<span class="w"> </span>&lt;NIC_IFACE&gt;<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"xdp|prog/xdp"</span>
+</code></pre></div></li>
+<li><strong>Acceptance Gate (<code>5A</code>):</strong> <code>XDP_FLAGS_DRV_MODE</code> active on physical NIC, <code>0</code> kernel <code>sk_buff</code> allocations on dropped flows, <code>&lt; 1.0 µs</code> driver drop latency verified via <code>perf stat</code> / <code>bpf_prog_info.run_time_ns</code>, and sustained <code>10GbE</code> loopback stability without packet ring overrun.</li>
+</ol>
+<hr />
+<h2 id="4-track-5b-physical-discrete-tpm-20-silicon-attestation">4. Track 5B — Physical Discrete TPM 2.0 Silicon Attestation</h2>
+<ol>
+<li>Verify physical hardware device exposure and read live SHA-256 PCR banks <code>0, 2, 10</code>:
+   <div class="highlight"><pre><span></span><code>ls<span class="w"> </span>-l<span class="w"> </span>/dev/tpmrm0
+sudo<span class="w"> </span>tpm2_getcap<span class="w"> </span>properties-fixed<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"TPM2_PT_MANUFACTURER|TPM2_PT_FIRMWARE"</span>
+sudo<span class="w"> </span>tpm2_pcrread<span class="w"> </span>sha256:0,2,10
+</code></pre></div></li>
+<li>Generate a hardware-bound identity token and verify negative tamper invalidation:
+   <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>sentinel-ctl<span class="w"> </span>hardware<span class="w"> </span>status
+</code></pre></div></li>
+<li><strong>Acceptance Gate (<code>5B</code>):</strong> Non-virtualized <code>/dev/tpmrm0</code> manufacturer string (e.g., Infineon/Nuvoton), valid signed AIK quote over PCRs <code>0, 2, 10</code>, and verified seal invalidation when an unauthorized PCR extension is simulated on a test PCR bank.</li>
+</ol>
+<hr />
+<h2 id="5-track-5c-constrained-arm64-edge-qualification-power-profiling">5. Track 5C — Constrained ARM64 Edge Qualification &amp; Power Profiling</h2>
+<ol>
+<li>Unpack the <code>6.3 MB</code> portable release archive (<code>sentinel-cps-qual-v3.0.tar.gz</code>) on the ARM64 board (Raspberry Pi 5 or Jetson Orin Nano) and execute the full offline suite:
+   <div class="highlight"><pre><span></span><code>tar<span class="w"> </span>-xzf<span class="w"> </span>sentinel-cps-qual-v3.0.tar.gz
+<span class="nb">cd</span><span class="w"> </span>sentinel-cps-qual-v3
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+python3<span class="w"> </span>run_deep_qualification_v3.py<span class="w"> </span>--mode<span class="w"> </span>closed-loop-hil<span class="w"> </span>--target<span class="w"> </span>virtual-rk4
+</code></pre></div></li>
+<li>Compile and run <code>soak_zero_alloc_cert</code> natively on <code>aarch64</code> (<code>g++ -std=c++20 -O3</code>) while recording board power (<code>tegrastats</code> on Jetson or <code>vcgencmd pmic_read_adc</code> / INA219 on Raspberry Pi 5).</li>
+<li><strong>Acceptance Gate (<code>5C</code>):</strong> <strong><code>50 / 50 [PASS]</code></strong> on <code>aarch64</code>, <strong><code>0</code></strong> hot-path heap allocations over <code>5,000,000</code> frames, <code>VmHWM &lt; 150 MB</code> across all ONNX models, and P99 inference latency strictly <code>&lt; 10 ms</code> (1 PLC scan cycle) within the passive thermal envelope (<code>&lt; 75 °C</code>).</li>
+</ol>
+<hr />
+<h2 id="6-track-5d-physical-hardware-in-the-loop-hil-fieldbus-rf-transceivers">6. Track 5D — Physical Hardware-in-the-Loop (HIL) Fieldbus &amp; RF Transceivers</h2>
+<ol>
+<li><strong>Physical PLC / OpenPLC Shadow-Audit:</strong>
+   <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>run_deep_qualification_v3.py<span class="w"> </span>--mode<span class="w"> </span>shadow-audit<span class="w"> </span>--target<span class="w"> </span>openplc<span class="w"> </span>--host<span class="w"> </span>&lt;PLC_IP&gt;<span class="w"> </span>--port<span class="w"> </span><span class="m">502</span>
+</code></pre></div>
+   Verify <strong><code>0</code> unauthorized FC05/FC06/FC16 write frames</strong> emitted on the physical wire while logging SHA-256-sealed <code>.slab</code> and <code>.pcap</code> captures.</li>
+<li><strong>Physical <code>SocketCAN</code> CAN-FD (<code>motion-guard</code>):</strong> Bring up <code>can0</code> (<code>ip link set can0 up type can bitrate 500000 dbitrate 2000000 fd on</code>) and stream live frames through <code>libmotion_guard.so</code>, confirming sub-microsecond semantic violation interception.</li>
+<li><strong>Physical Wi-Fi CSI Transceiver (<code>Project #4</code>):</strong> Capture live 64-subcarrier ESP32-S3 CSI frames into volatile RAM-only <code>ShmRing</code>, confirming <code>0.0 MB</code> persistent disk writes and stable inference under physical motion and narrowband RF interference.</li>
+</ol>
+<hr />
+<h2 id="7-master-trl-78-sign-off-checklist">7. Master TRL 7/8 Sign-Off Checklist</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Track</th>
+<th style="text-align: left;">Primary Hardware Target</th>
+<th style="text-align: left;">Quantitative Pass Criterion</th>
+<th style="text-align: left;">Evidence Artifact to Archive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>5A</strong></td>
+<td style="text-align: left;">Physical 10GbE NIC (<code>xdpdrv</code>)</td>
+<td style="text-align: left;"><code>&lt; 1.0 µs</code> driver drop, <code>0</code> <code>sk_buff</code> on drop</td>
+<td style="text-align: left;"><code>track5a_xdp_baremetal.json</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>5B</strong></td>
+<td style="text-align: left;">Discrete TPM 2.0 (<code>/dev/tpmrm0</code>)</td>
+<td style="text-align: left;">Valid PCR <code>0,2,10</code> quote + tamper reject</td>
+<td style="text-align: left;"><code>track5b_tpm2_attestation.json</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>5C</strong></td>
+<td style="text-align: left;">ARM64 Edge Board (RPi 5 / Jetson)</td>
+<td style="text-align: left;"><code>50/50 PASS</code>, <code>0</code> allocs, <code>&lt; 10 ms</code> P99</td>
+<td style="text-align: left;"><code>track5c_arm64_power_soak.json</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>5D</strong></td>
+<td style="text-align: left;">Physical PLC / CAN-FD / ESP32 CSI</td>
+<td style="text-align: left;"><code>0</code> shadow writes, <code>0.0 MB</code> CSI disk leak</td>
+<td style="text-align: left;"><code>track5d_physical_hil.json</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../02-standards-traceability-and-pilot-readiness/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Standards Traceability &amp; Pilot Readiness (6 Frameworks)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Standards Traceability & Pilot Readiness (6 Frameworks)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../07-investor-and-customer-demos/01-five-minute-demos/" class="md-footer__link md-footer__link--next" aria-label="Next: Playbook 01: Master 10-Min Investor Pitch">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Playbook 01: Master 10-Min Investor Pitch
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.prune","navigation.path","navigation.top","navigation.footer","toc.follow","search.suggest","search.highlight","content.code.copy","content.tabs.link"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.9e76c64c.min.js"></script>
+      
+      
+        <script src="../../javascripts/accordion.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
