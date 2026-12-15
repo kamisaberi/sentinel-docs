@@ -1,0 +1,23 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.95\columnwidth,
+    height=5.4cm,
+    xlabel={Forecast Horizon $\tau$ (ms)},
+    ylabel={Time-Dependent Brier Score ($\downarrow$)},
+    xmin=50, xmax=250, ymin=0, ymax=0.35,
+    legend pos=north east,
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=red, mark=square*] coordinates { (50,0.0188) (100,0.0180) (150,0.0359) (200,0.0714) (250,0.1165) };
+\addplot[color=orange, mark=triangle*] coordinates { (50,0.0209) (100,0.0161) (150,0.0164) (200,0.0182) (250,0.0189) };
+\addplot[color=blue, mark=diamond*] coordinates { (50,0.0212) (100,0.0161) (150,0.0158) (200,0.0161) (250,0.0170) };
+\addplot[color=teal!85!black, thick, mark=*] coordinates { (50,0.0215) (100,0.0155) (150,0.0155) (200,0.0162) (250,0.0159) };
+\legend{Naive Linear, DeepSurv MLP, Causal GRU, \textbf{Proposed TCN}}
+\end{axis}
+\end{tikzpicture}
+\caption{Multi-Horizon Brier Score ($\tau \in [50, 250]\,\text{ms}$) across 120 BESS Survival Episodes.}
+\label{fig:prop17_brier_curve}
+\end{figure}

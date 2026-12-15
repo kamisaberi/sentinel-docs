@@ -1,0 +1,142 @@
+\chapter{Visual Pipeline Schematics, State Machines, and Provisioning Code}
+\label{app:visual_pipeline}
+
+\section{Eight-Stage Artifact Dependency and Dataflow Graph}
+\label{app:pipeline_dag}
+\Cref{fig:app_pipeline_dag} visualizes the complete end-to-end dataflow and artifact lineage orchestrated by \texttt{run\_enhanced\_prop17.sh}, illustrating how live Docker container anchoring (\texttt{Stage 0--1}), dynamic ONNX export (\texttt{Stage 2}), streaming inference (\texttt{Stage 3}), stress testing (\texttt{Stage 5}), closed-loop mitigation (\texttt{Stage 6}), and real-world NASA/\texttt{.pcap} validation (\texttt{Stage 7}) converge into \texttt{Stage 4} Overleaf LaTeX compilation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.75cm and 0.9cm,
+    st/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=3pt, text width=3.6cm, align=center, font=\footnotesize, minimum height=0.95cm},
+    art/.style={rectangle, draw=teal!75!black, fill=teal!6, rounded corners=2pt, text width=3.6cm, align=center, font=\scriptsize, minimum height=0.75cm},
+    arr/.style={-{Stealth[length=2.1mm]}, thick}
+]
+    \node[st] (s0) {\textbf{Stage 0}\\Provision \texttt{Scenario 59}};
+    \node[st, right=of s0] (s1) {\textbf{Stage 1}\\Boot Twin \& Harvest};
+    \node[st, right=of s1] (s2) {\textbf{Stage 2}\\Train 5 Models + CQR};
+
+    \node[art, below=0.6cm of s1] (d1) {\texttt{train/cal/test.npz}\\ \texttt{.slab} / \texttt{.pcap} / \texttt{.csv}};
+    \node[art, below=0.6cm of s2] (d2) {\texttt{*.onnx} (\texttt{opset 18})\\ $\hat{q}_{\text{conf}} = 15.80\,\text{ms}$};
+
+    \node[st, below=0.75cm of d1] (s3) {\textbf{Stage 3}\\ORT Streaming Eval};
+    \node[st, below=0.75cm of d2] (s5) {\textbf{Stage 5}\\Ablation \& Stress};
+    \node[st, left=of s3] (s6) {\textbf{Stage 6}\\Closed-Loop CBF};
+    \node[st, below=0.75cm of s3] (s7) {\textbf{Stage 7}\\NASA + Real \texttt{.pcap}};
+    \node[art, below=0.75cm of s5] (s4) {\textbf{Stage 4 Compiler}\\4 \texttt{.tex} Tables + 2 TikZ + Scorecard};
+
+    \draw[arr] (s0) -- (s1);
+    \draw[arr] (s1) -- (d1);
+    \draw[arr] (d1) -- (d2);
+    \draw[arr] (s1) -- (s2);
+    \draw[arr] (s2) -- (d2);
+    \draw[arr] (d1) -- (s3);
+    \draw[arr] (d2) -- (s3);
+    \draw[arr] (d2) -- (s5);
+    \draw[arr] (s3) -- (s6);
+    \draw[arr] (s3) -- (s7);
+    \draw[arr] (s3) -- (s4);
+    \draw[arr] (s5) -- (s4);
+    \draw[arr] (s6) |- (s4);
+\end{tikzpicture}
+\caption{End-to-end artifact dependency DAG across all eight reproducible stages of Proposition~17.}
+\label{fig:app_pipeline_dag}
+\end{figure}
+
+\section{Conformalized 3-Stage Graded CBF State Machine}
+\label{app:cbf_fsm}
+\Cref{fig:app_cbf_fsm} depicts the deterministic state-transition logic executed every $\Delta t = 10\,\text{ms}$ inside \texttt{ics-guard}, governed by the conformalized lower countdown bound $T_{10}^{\text{conf}}$ and median forecast $\hat{q}_{50}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=1.6cm and 1.8cm,
+    state/.style={rectangle, rounded corners=6pt, draw=teal!75!black, fill=teal!6, text width=3.1cm, align=center, font=\footnotesize, minimum height=1.1cm},
+    warn/.style={rectangle, rounded corners=6pt, draw=orange!80!black, fill=orange!10, text width=3.1cm, align=center, font=\footnotesize, minimum height=1.1cm},
+    crit/.style={rectangle, rounded corners=6pt, draw=red!75!black, fill=red!10, text width=3.1cm, align=center, font=\footnotesize, minimum height=1.1cm},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+    \node[state] (nom) {\textbf{NOMINAL}\\$u_t = u_{\text{nom}}$};
+    \node[warn, right=of nom] (st1) {\textbf{STAGE 1}\\SOC Alert + HoneyNet};
+    \node[warn, below=of st1] (st2) {\textbf{STAGE 2}\\Smooth Clamping $\gamma_t$};
+    \node[crit, left=of st2] (st3) {\textbf{STAGE 3}\\$<0.84\,\mu\text{s}$ \texttt{XDP\_DROP}};
+
+    \draw[arr] (nom) -- node[above, font=\scriptsize] {$\hat{q}_{50} \le 250\,\text{ms}$} (st1);
+    \draw[arr] (st1) -- node[right, font=\scriptsize] {$T_{10}^{\text{conf}} \le 120\,\text{ms}$} (st2);
+    \draw[arr] (st2) -- node[above, font=\scriptsize] {$T_{10}^{\text{conf}} \le 15\,\text{ms}$} (st3);
+    \draw[arr, dashed] (st1.south west) to[bend left=15] node[left, font=\scriptsize] {Safe} (nom.south east);
+\end{tikzpicture}
+\caption{Deterministic state-transition machine for conformalized 3-stage graded CBF mitigation.}
+\label{fig:app_cbf_fsm}
+\end{figure}
+
+\section{Split-Conformal Quantile Interval Geometry}
+\label{app:cqr_geom}
+\Cref{fig:app_cqr_geom} illustrates how Split-Conformal Quantile Regression expands the raw Pinball interval $[\hat{q}_{10}, \hat{q}_{90}]$ by $\hat{q}_{\text{conf}} = 15.80\,\text{ms}$ to guarantee $90.95\%$ empirical finite-sample coverage, using the lower bound $T_{10}^{\text{conf}}$ as the conservative actuation trigger.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.90\textwidth,
+    height=5.2cm,
+    xlabel={Control Cycle Step $k$ ($\times 10\,\text{ms}$)},
+    ylabel={Time-to-Barrier-Breach (ms)},
+    xmin=0, xmax=50, ymin=0, ymax=550,
+    legend pos=north east,
+    ymajorgrids=true,
+    grid style=dashed
+]
+\addplot[color=black, thick, dashed] coordinates {(0,500) (10,380) (20,260) (30,150) (40,60) (50,0)};
+\addplot[color=teal!80!black, thick] coordinates {(0,492) (10,375) (20,256) (30,148) (40,58) (50,5)};
+\addplot[color=blue!75!black, thick] coordinates {(0,468) (10,352) (20,234) (30,126) (40,36) (50,0)};
+\addplot[color=orange!80!black, dotted, thick] coordinates {(0,520) (10,402) (20,282) (30,174) (40,84) (50,32)};
+\legend{True $\text{TTB}$, Median $\hat{q}_{50}$, Lower Bound $T_{10}^{\text{conf}}$, Upper Bound $T_{90}^{\text{conf}}$}
+\end{axis}
+\end{tikzpicture}
+\caption{Illustrative conformalized $\text{TTB}$ countdown envelope ($90.95\%$ empirical coverage, $37.99\,\text{ms}$ mean width).}
+\label{fig:app_cqr_geom}
+\end{figure}
+
+\section{Styled Reference Listing: Scenario~59 Provisioner (\texttt{stage0})}
+\label{app:code_stage0}
+\begin{lstlisting}[language=Python,caption={Non-invasive Scenario 59 digital twin provisioner (\texttt{stage0\_provision\_scenario59.py}).}]
+def provision_scenario_59() -> Path:
+    logger = ExecutiveLogger(
+        "PROPOSITION 17 (LIVE TWIN): DEEP SURVIVAL & T_BREACH HAZARD FORECASTING",
+        "Derived from Proposition 17 (Track 54) | Scenario: 59_dl_survival_ttb_bess"
+    )
+    logger.banner()
+    if NEW_SCEN_DIR.exists():
+        shutil.rmtree(NEW_SCEN_DIR)
+    shutil.copytree(TEMPLATE_SCEN, NEW_SCEN_DIR)
+
+    yaml_path = NEW_SCEN_DIR / "scenario.yaml"
+    yaml_text = yaml_path.read_text(encoding="utf-8")
+    yaml_text = yaml_text.replace("03_bess_thermal_runaway", NEW_SCEN_NAME)
+    yaml_text = yaml_text.replace("10.240.103.", "10.240.159.")
+    yaml_path.write_text(yaml_text, encoding="utf-8")
+    return NEW_SCEN_DIR
+\end{lstlisting}
+
+\section{Styled Reference Listing: Single-Threaded ONNX Streaming (\texttt{stage3})}
+\label{app:code_stage3_ort}
+\begin{lstlisting}[language=Python,caption={Single-frame streaming ONNX Runtime evaluator eliminating batch inflation.}]
+def _run_ort_streaming(onnx_path: Path, x_norm: np.ndarray, is_quantile: bool = False):
+    sess_opts = ort.SessionOptions()
+    sess_opts.intra_op_num_threads = 1
+    sess = ort.InferenceSession(str(onnx_path), sess_options=sess_opts, providers=["CPUExecutionProvider"])
+    in_name = sess.get_inputs()[0].name
+    for _ in range(10):
+        _ = sess.run(None, {in_name: x_norm[0:1]})
+
+    n = len(x_norm)
+    out_dim = 3 if is_quantile else 1
+    raw = np.zeros((n, out_dim), dtype=np.float32)
+    t0 = time.perf_counter_ns()
+    for i in range(n):
+        raw[i] = sess.run(None, {in_name: x_norm[i : i + 1]})[0].reshape(-1)[:out_dim]
+    per_frame_us = (time.perf_counter_ns() - t0) / (n * 1000.0)
+    return (raw[:, 1] if is_quantile else raw[:, 0]), raw, float(per_frame_us)
+\end{lstlisting}
