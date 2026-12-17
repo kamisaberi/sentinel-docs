@@ -162,11 +162,11 @@ Unlike monolithic security applications that couple data ingestion, analytics, a
 \subsection{Compositional Subsystem Breakdown}
 The synthesis of these fifteen repositories produces five cohesive operational layers:
 \begin{enumerate}
-    \item \textbf{Sovereign Filesystem Tier (\texttt{sentinel-fs}):} Provides local content-addressable storage (CAS), executing cryptographic chunking and SHA-256 state tracking for every model artifact and forensic block.
-    \item \textbf{Deterministic Ingress \& Protocol Tier (\texttt{blackbox-essential}, \texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, \texttt{vision-guard}):} Implements zero-allocation protocol decoders. Each guard exposes a uniform, noexcept C++20 \texttt{process\_*} interface operating over immutable \texttt{std::span\textless const uint8\_t\textgreater} views.
-    \item \textbf{In-Kernel Mitigation Tier (\texttt{blackbox-sentinel}):} Hosts the Compile-Once Run-Everywhere (CO-RE) eBPF/XDP network filter and synchronous $W\oplus X$ memory violation monitor.
-    \item \textbf{Edge Machine Intelligence Tier (\texttt{xinfer-essential}, \texttt{xinfer-forge}):} Binds native C++20 inference to Intel OpenVINO 2024+ runtimes, supporting continual EWC parameter updates and NNCF INT8 post-training quantization.
-    \item \textbf{Orchestration \& Governance Tier (\texttt{sentinel-nexus}, \texttt{sentinel-stack}, \texttt{sentinel-matrix}, \texttt{sentinel-lab}, \texttt{sentinel-docs}):} Manages multi-host gRPC contracts, MITRE ATT\&CK alert aggregation, automated Debian packaging, and regulatory assurance dossiers.
+    \item \textbf{Sovereign Filesystem Tier:} Employs \texttt{sentinel-fs} for local content-addressable storage (CAS), executing cryptographic chunking and SHA-256 state tracking for all models and forensic blocks.
+    \item \textbf{Deterministic Protocol Ingress Tier:} Binds \texttt{blackbox-essential} with the five guards (\texttt{ics}, \texttt{ccsds}, \texttt{net}, \texttt{motion}, \texttt{vision}) to execute zero-allocation parsing over immutable \texttt{std::span\textless const uint8\_t\textgreater} views.
+    \item \textbf{In-Kernel Mitigation Tier:} Uses \texttt{blackbox-sentinel} to deploy Compile-Once Run-Everywhere (CO-RE) eBPF/XDP drop maps and synchronous \texorpdfstring{$W\oplus X$}{W^X} memory termination.
+    \item \textbf{Edge Machine Intelligence Tier:} Leverages \texttt{xinfer-essential} and \texttt{xinfer-forge} for OpenVINO 2024+ C++20 inference, supporting continual EWC updates and NNCF INT8 post-training quantization.
+    \item \textbf{Orchestration \& Governance Tier:} Unifies \texttt{sentinel-nexus}, \texttt{sentinel-stack}, \texttt{sentinel-matrix}, \texttt{sentinel-lab}, and \texttt{sentinel-docs} to manage multi-host gRPC contracts, alert correlation, Debian packaging, and regulatory assurance dossiers.
 \end{enumerate}
 
 \section{Mathematical Formalization of Deterministic Subsystems}
