@@ -153,3 +153,89 @@ When executing any package graduation in the future:
 * [ ] **Zero-Allocation Audit:** Run `taskset -c 0 soak_zero_alloc_cert` ($5{,}000{,}000$ frames) and confirm `heap_allocs == 0`.
 * [ ] **Qualification Invariance:** Execute `/home/kami/sentinel-cps-qual-v3/run_qualification_v3.sh` and assert **`50 / 50 [PASS]`**.
 * [ ] **Memory Invariance:** Verify via `/proc/<pid>/status` that `VmHWM` remains flat ($\le 19.0\,\text{MB}$).
+
+---
+
+# SECTION 6: THE ADVANCED TECHNOLOGY ANNEX (15 UNMAPPED FRONTIER AI PARADIGMS)
+
+The following fifteen research paradigms represent verified, pre-trained neural models and C/eBPF assets discovered within `/home/kami/sentinel-research-workbench/` candidate for second-stage ecosystem graduation:
+
+### 1. Neuro-Symbolic CBF Learning (Prop 01 / Scenario 51)
+* **Models:** `models/scenario51_ics_fp32.onnx`, `scenario51_ics_int8.onnx`
+* **Destination:** `ics-guard/src/defense/cbf_safety_gate.cpp` & `xinfer-essential/src/backends/`
+* **Capability:** Integrates Z3 SMT solver constraints into neural latent spaces to provably bound control policies.
+
+### 2. Spatiotemporal GNN for Multi-Substation Grids (Prop 06 / Scenario 56)
+* **Directory:** `enhanced_docker_propositions/prop06_gnn_9node_synchrophasor/`
+* **Destination:** `ics-guard/src/protocols/synchrophasor.cpp` & `sentinel-nexus/src/intelligence/`
+* **Capability:** 9-node transmission grid adjacency graph modeling phase angle stability across distributed PMUs.
+
+### 3. Packet-MAE Multi-Protocol Byte Transformers (Prop 07 / Scenario 57)
+* **Models:** `3GPP_5G_GTPU_2152_student.onnx`, `EtherCAT_L2_0x88A4_student.onnx`, `IEC_60870_5_104_student.onnx`, `Modbus_TCP_502_student.onnx`, `STANAG_4586_CCSDS_student.onnx`
+* **Destination:** `blackbox-sentinel/src/ingress/` & `xinfer-essential/src/plugins/`
+* **Capability:** Self-supervised masked autoencoding on raw packet bytes, identifying zero-day mutations without parsing rules.
+
+### 4. Causal DAG Sensor Fault vs. Cyber-Attack Disentangler (Prop 08 / Scenario 58)
+* **Model:** `enhanced_docker_propositions/prop08_causal_fault_vs_attack_cps/models/causal_dag_net.onnx`
+* **Destination:** `blackbox-sentinel/src/ai/ThreatCorrelator.cpp`
+* **Capability:** Structural Causal Models separating actuator wear from intentional network spoofing.
+
+### 5. Multimodal Cross-Bus InfoNCE Vision-Network Interlock (Prop 09 / Scenario 59)
+* **Model:** `enhanced_docker_propositions/prop09_crossbus_surgical_vision/models/crossbus_infonce_surgical.onnx`
+* **Destination:** `vision-guard/src/pipeline/` & `blackbox-sentinel/src/modules/`
+* **Capability:** Correlates SCADA telemetry with CCTV optical flow to eliminate blind-spot physical spoofing.
+
+### 6. Safe Reinforcement Learning UAV/Surgical CBF Shield (Prop 10 / Scenario 60)
+* **Models:** `Substation_BESS_Thermal_Control_policy.onnx`, `Surgical_Scalpel_Artery_KOZ_policy.onnx`, `UAV_Swarm_Contested_Corridor_policy.onnx`
+* **Destination:** `motion-guard/src/defense/motion_cbf_gate.cpp`
+* **Capability:** Keeps autonomous RL policies inside safe geometric manifolds using analytical projection.
+
+### 7. Physics-Informed Neural Networks (PINNs) for Sensor Reconstruction (Prop 11 / Scenario 61)
+* **Models:** `03_bess_thermal_runaway_pinn.onnx`, `04_nuclear_control_rod_verifier_pinn.onnx`, `11_pem_electrolyzer_h2_crossover_pinn.onnx`
+* **Destination:** `ics-guard/src/defense/plant_ode.c`
+* **Capability:** Reconstructs blinded sensor states in real time via conservation of energy and Navier-Stokes equations.
+
+### 8. Fourier Neural Operator (FNO) for Pipeline PDEs (Prop 12 / Scenario 62)
+* **Model:** `enhanced_docker_propositions/prop12_fno_gas_pipeline_pde/models/fno_gas_pipeline.onnx`
+* **Destination:** `ics-guard/src/defense/plant_ode.c`
+* **Capability:** Solves infinite-dimensional fluid and thermal PDEs in microseconds.
+
+### 9. Deep Koopman Operator Nonlinear Linearizer (Prop 13 / Scenario 63)
+* **Model:** `enhanced_docker_propositions/prop13_deep_koopman_latent_cbf/models/deep_koopman_cbf.onnx`
+* **Destination:** `ics-guard/src/defense/cbf_safety_gate.cpp` & `motion-guard/`
+* **Capability:** Lifts nonlinear system dynamics into infinite-dimensional linear Koopman spaces for global CBFs.
+
+### 10. Continuous-Time Liquid State-Space Models (Prop 14 / Scenario 64)
+* **Models:** `liquid_ssm.onnx`, `discrete_mlp.onnx`
+* **Destination:** `xinfer-essential/src/backends/` & `net-guard/`
+* **Capability:** Resilient to IEEE 1588 PTP network synchronization jitter and irregular telemetry streams.
+
+### 11. Physics-Constrained Tabular Denoising Diffusion (Prop 15 / Scenario 65)
+* **Models:** `physics_diffusion.onnx`, `unconstrained_diffusion.onnx`
+* **Destination:** `xinfer-forge/forge/datasets/`
+* **Capability:** Synthesizes physically valid baseline scenarios conforming to conservation laws.
+
+### 12. Safety-Bounded Test-Time Training (TTT) Autoencoders (Prop 16 / Scenario 66)
+* **Model:** `enhanced_docker_propositions/prop16_cbf_gated_test_time_training/models/ttt_ae.onnx`
+* **Destination:** `xinfer-forge/forge/adaptation/finetune_engine.py`
+* **Capability:** Adapts model weights during online test-time inference under CBF safety invariance.
+
+### 13. Wavelet & Spectral Harmonic Autoencoder (Prop 18 / Scenario 72)
+* **Model:** `enhanced_docker_propositions/prop18_wavelet_wind_turbine_thd/models/wavelet_wind_thd.onnx`
+* **Destination:** `ics-guard/src/protocols/synchrophasor.cpp` & `motion-guard/`
+* **Capability:** Continuous Wavelet Transforms detecting sub-cycle grid harmonics and turbine bearing defects.
+
+### 14. Topological Persistent Homology Intrusion Sentry (Prop 19 / Scenario 73)
+* **Model:** `enhanced_docker_propositions/prop19_topological_homology_cobot/models/topological_sentinel.onnx`
+* **Destination:** `blackbox-sentinel/src/correlator/threat_scorer.cpp`
+* **Capability:** Evaluates Betti number topological invariants ($\beta_0, \beta_1$) over high-dimensional telemetry manifolds.
+
+### 15. Autonomous Neural-to-eBPF JIT Vaccine Distillation (Prop 20 / Scenario 74)
+* **Source Bytecode Generators:**
+  • `models/aerospace/xdp_vaccine_aerospace.bpf.c`
+  • `models/ics/xdp_vaccine_ics.bpf.c`
+  • `models/motion/xdp_vaccine_motion.bpf.c`
+  • `models/net/xdp_vaccine_net.bpf.c`
+  • `models/vision/xdp_vaccine_vision.bpf.c`
+* **Destination:** `blackbox-essential/src/mitigation/` & `blackbox-sentinel/`
+* **Capability:** Translates trained neural decision boundaries into raw in-kernel C eBPF bytecode for wire-speed 43 ns drops!
