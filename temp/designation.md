@@ -87,69 +87,63 @@ flowchart TB
 
 Every future major project wraps one or more **Century Pillars** into the exact same uniform cartridge structure so the host runtime loads it identically—whether it defends a Modbus PLC, a high-speed train, or a BSL-4 airlock:
 
-```text
-cartridge_p25_etcs_rail/                <-- Packed & hashed via sentinel-artifact (.spkg)
-├── manifest.json                       <-- Declares pillar_ids:["P25"], maturity:"L2|L3|L4",
-│                                           sla_budget_ns, min_core_abi, sha256, [ed25519_sig]
-├── cert/
-│   └── p02_cbf_certificate.json        <-- Analytical/SMT invariance proof + EVP_sha256 digest
-├── native/
-│   └── etcs_rail_plugin.so             <-- Implements SentinelPluginDescriptor ABI:
-│                                           - init_fn(host_iface)
-│                                           - dissect_fn(SentinelRawPacket*)  [< 120 ns, 0 B heap]
-│                                           - shutdown_fn()
-│                                           Calls <century/tier2_trust_transit_fab.hpp>::p25_*()
-├── bpf/                                <-- (Optional) Verifier-safe Q16.16 eBPF/XDP filter (.o)
-│   └── xdp_etcs_filter.bpf.c
-├── models/                             <-- (Optional) INT8 quantized ONNX model via xinfer-forge
-│   └── etcs_anomaly_int8.onnx
-├── configs/
-│   ├── policy.yaml                     <-- Domain thresholds (react_s, decel_mps2, margin_m)
-│   └── twin_profile.yaml               <-- Digital-twin scenario definition for sentinel-lab
-└── tests/
-    ├── CMakeLists.txt                  <-- Strict CTest target (no standalone compiler scripts)
-    └── test_cartridge_p25.cpp          <-- Positive, negative, NaN, replay & latency tests
-```
+### C1-Level Reformulation of Your Input
+> *"The second Mermaid diagram triggers a syntax error in VS Code's Markdown Preview. Please identify the cause and provide a corrected, fully compatible version."*
 
 ---
 
-### 4. Runtime Interaction Schematic (Hot Path + Closed-Loop Adaptation)
+### Exact Root Cause
+
+In Mermaid's **`sequenceDiagram`** parser (used by VS Code's Markdown Preview), the **semicolon (`;`)** is reserved as an internal statement terminator. Both HTML-escaped tokens **`&lt;`**—used in `XDP_DROP (&lt; 0.84 µs, ...)` and inside `Note over Cart: ... (&lt; 120 ns, ...)`—contain a semicolon, which breaks the parser prematurely. I also replaced non-ASCII punctuation (`—`, `→`, `·`) and `*` inside participant display text with plain ASCII tokens so the diagram renders reliably across both older and newer VS Code Mermaid extensions.
+
+---
+
+### Corrected VS Code–Compatible Mermaid `sequenceDiagram`
 
 ```mermaid
 sequenceDiagram
-    participant Wire as Edge Bus / NIC
-    participant XDP as Kernel XDP / eBPF (P01, P03)
-    participant Core as blackbox-essential (AF_XDP)
-    participant Cart as Domain Cartridge (.so + century/*.hpp)
-    participant AI as xinfer-essential (ONNX CPU/NPU)
-    participant Sens as blackbox-sentinel (XAI / TRiSM / DFIR)
-    participant Nex as sentinel-nexus (P04 / C4 / C5)
-    participant Forge as xinfer-forge (B4 / B5 / PTQ)
+    participant Wire as Edge Bus or NIC
+    participant XDP as Kernel XDP and eBPF - P01 and P03
+    participant Core as blackbox-essential - AF_XDP
+    participant Cart as Domain Cartridge - Plugin and Century SDK
+    participant AI as xinfer-essential - ONNX CPU or NPU
+    participant Sens as blackbox-sentinel - XAI, TRiSM, DFIR
+    participant Nex as sentinel-nexus - P04, C4, C5
+    participant Forge as xinfer-forge - B4, B5, PTQ
 
-    Wire->>XDP: Incoming frame / telemetry
+    Wire->>XDP: Incoming frame or telemetry
     alt Known-bad IP, rogue TEID, or distilled vaccine match
-        XDP-->>Wire: XDP_DROP (&lt; 0.84 µs, zero userspace copy)
+        XDP-->>Wire: XDP_DROP (under 0.84 us, zero userspace copy)
     else Allowed to userspace
         XDP->>Core: Zero-copy UMEM ring descriptor
-        Core->>Cart: dissect_fn(SentinelRawPacket*)
-        Note over Cart: Tier-1 deterministic check + Pillar CBF<br/>(&lt; 120 ns, 0 B heap alloc, NaN fail-closed)
-        alt Tier-1 safety/protocol violation
-            Cart-->>Sens: SENTINEL_VERDICT_KERNEL_DROP + rule_id
-            Sens->>XDP: KernelDropInjector (block_ip / vaccine)
-        else Syntax valid — inspect behavior
-            Cart-->>AI: Feature vector (e.g., 111-ch ASDU / 64-ch CSI)
-            AI-->>Sens: Anomaly score + latent/residual vector (µs)
+        Core->>Cart: dissect_fn(SentinelRawPacket)
+        Note over Cart: Tier-1 deterministic check and Pillar CBF (under 120 ns, 0 B heap alloc, NaN fail-closed)
+        alt Tier-1 safety or protocol violation
+            Cart-->>Sens: SENTINEL_VERDICT_KERNEL_DROP and rule_id
+            Sens->>XDP: KernelDropInjector (block_ip or vaccine)
+        else Syntax valid - inspect behavior
+            Cart-->>AI: Feature vector (111-ch ASDU or 64-ch CSI)
+            AI-->>Sens: Anomaly score and latent residual vector (us)
             opt Anomaly or OOD detected
-                Sens->>Sens: B1 Shapley Attribution · C6 Shannon Decoy · B6 TRiSM Gate
-                Sens->>Sens: P03/F15 Q16.16 Vaccine synthesis + EVP SHA-256 seal
-                Sens->>Nex: Incident + .slab digest over P04 Hybrid PQC
-                Nex->>Nex: C4 Kill-Chain Compression + C5 Sync SOAR
+                Sens->>Sens: B1 Shapley Attribution, C6 Shannon Decoy, B6 TRiSM Gate
+                Sens->>Sens: P03/F15 Q16.16 Vaccine synthesis and EVP SHA-256 seal
+                Sens->>Nex: Incident and .slab digest over P04 Hybrid PQC
+                Nex->>Nex: C4 Kill-Chain Compression and C5 Sync SOAR
                 Nex->>Forge: Curated anomalous samples for retraining
-                Forge-->>Nex: New INT8 ONNX + GoldenGate check → signed .spkg OTA
+                Forge-->>Nex: New INT8 ONNX and GoldenGate check -> signed .spkg OTA
             end
         end
     end
 ```
+
+---
+
+Whenever you are ready, let me know whether you approve the **Pillar → Cartridge → Ecosystem Core** schematic and which first full **L2/L3** cartridge you want to build next (`P04` live transport, `P41`/`P31` Grid/HVDC, `P45` Shamir vault CLI, or `aryo pillars` in `sentinel-stack`).
+---
+
+### 4. Runtime Interaction Schematic (Hot Path + Closed-Loop Adaptation)
+
+
 
 ---
 
