@@ -11,6 +11,7 @@
 \usepackage{hyperref}
 \usepackage{xurl}
 \usepackage{xcolor}
+\usepackage{array}
 
 \biboptions{numbers,sort&compress}
 \emergencystretch 3em
@@ -141,7 +142,7 @@ Unlike monolithic security applications that couple data ingestion, analytics, a
 \subsection{Synchronous BPF-LSM Pre-Execution Memory Blocking}
 To eliminate the classical user-space EDR TOCTOU vulnerability, our engine hooks directly into the Linux Security Module (LSM) dispatch layer. Let $\mathcal{T}$ denote a user-space thread issuing an allocation or permission-mutation syscall:
 \begin{equation}
-\sigma \in \{\texttt{mmap\_file}, \texttt{file\_mprotect}\}
+\sigma \in \{\texttt{security\_mmap\_file}, \texttt{security\_file\_mprotect}\}
 \end{equation}
 The requested virtual memory protection bitmask is defined as $\Pi = \text{reqprot} \lor \text{prot}$. Under conventional architectures, memory is allocated, and an asynchronous audit daemon inspects \texttt{/proc/<pid>/maps} at time $t + \Delta t$, resulting in a non-zero exploit survival window.
 
@@ -149,6 +150,7 @@ The requested virtual memory protection bitmask is defined as $\Pi = \text{reqpr
 \begin{equation}
 \mathcal{R}(\sigma) = -\text{EACCES} \implies \tau_{\text{execution}} \equiv 0.0\,\mu\text{s}
 \end{equation}
+\emph{Proof.} In the Linux kernel syscall dispatch sequence for \texttt{mprotect()} and \texttt{do\_mmap()}, LSM hooks are evaluated synchronously after argument validation but strictly prior to virtual memory area (\texttt{vm\_area\_struct}) allocation and page table mutation. Returning $-\text{EACCES}$ aborts the kernel transition vector, preventing memory region mapping and ensuring zero user-space execution latency ($\tau \equiv 0.0\,\mu\text{s}$). $\square$
 
 \subsection{SmartNIC TCAM Offload and Hardware-Rooted Attestation}
 Flow filtering is offloaded across a deterministic three-tier hierarchy: Hardware ASIC TCAM (\texttt{XDP\_FLAGS\_HW\_MODE}), Native Driver (\texttt{XDP\_FLAGS\_DRV\_MODE}), and Generic SKB (\texttt{XDP\_FLAGS\_SKB\_MODE}).
@@ -159,9 +161,12 @@ For SmartNICs supporting hardware TCAM tables (e.g., Intel E810 \texttt{ice}, NV
 
 To guarantee supply-chain integrity, appliance enrollment requires cryptographic sealing against discrete TPM 2.0 PCR banks:
 \begin{equation}
-\mathcal{Q}_{\text{TPM}} = \text{Sign}_{K_{\text{AIK}}}\Big( \text{PCR}_0 \,\|\, \text{PCR}_2 \,\|\, \text{PCR}_{10} \,\|\, H(\mathcal{L}_{\text{IMA}}) \,\|\, N \Big)
+\begin{aligned}
+\mathcal{Q}_{\text{TPM}} = \text{Sign}_{K_{\text{AIK}}}\Big( &\text{PCR}_0 \,\|\, \text{PCR}_2 \,\|\, \text{PCR}_{10} \,\| \\
+&H(\mathcal{L}_{\text{IMA}}) \,\|\, \text{Nonce} \Big)
+\end{aligned}
 \end{equation}
-where $\text{PCR}_0$ anchors firmware, $\text{PCR}_2$ option ROMs, and $\text{PCR}_{10}$ the Linux IMA measurement log $\mathcal{L}_{\text{IMA}}$. If $V(\mathcal{L}_{\text{IMA}}) > 0$ (unauthorized kernel module or binary alteration), the quote verification fails and the central manager permanently revokes OTA distribution keys.
+where $\text{PCR}_0$ anchors firmware, $\text{PCR}_2$ option ROMs, and $\text{PCR}_{10}$ the Linux IMA measurement log $\mathcal{L}_{\text{IMA}}$. If $V(\mathcal{L}_{\text{IMA}}) > 0$ (unauthorized kernel module or binary alteration), quote verification fails and the central manager permanently revokes OTA distribution keys.
 
 \subsection{Generative Physics-Compliant RK4 Honeypots}
 Active deception traps adversaries within a virtual physical alternate reality. Let $x_{\text{sim}} = [T, P, V]^T$ denote virtual plant state (temperature, pressure, vibration). Incoming Modbus writes mutate virtual actuator controls $u_{\text{sim}} = [u_{\text{heat}}, u_{\text{pump}}, u_{\text{valve}}]^T$. The digital twin advances continuously via 4th-order Runge-Kutta (RK4) integration:
@@ -180,7 +185,10 @@ The causal ancestry graph $\mathcal{G}_{\text{causal}} = (\mathcal{V}, \mathcal{
 \end{equation}
 yielding an automated causal path:
 \begin{equation}
-\texttt{curl} \xrightarrow{\texttt{openat}} \texttt{dropper.sh} \xrightarrow{\texttt{execve}} \texttt{sh} \xrightarrow{\texttt{execve}} \texttt{wx\_payload} \xrightarrow{\texttt{connect}} \text{Target}
+\begin{aligned}
+\mathcal{P}_{\text{causal}} = \Big( &\texttt{curl} \xrightarrow{\texttt{openat}} \texttt{dropper.sh} \xrightarrow{\texttt{execve}} \texttt{sh} \\
+&\xrightarrow{\texttt{execve}} \texttt{wx\_payload} \xrightarrow{\texttt{connect}} \text{Target} \Big)
+\end{aligned}
 \end{equation}
 
 \subsection{Dual-Gated Local OpenVINO-GenAI SLM Copilot}
@@ -216,6 +224,7 @@ where $\lambda = 0.985$ is the exponential forgetting factor.
 h_t(x) = \left( \frac{T_{\text{max}} - T(t)}{T_{\text{max}}} \right) \cdot \psi(\text{wear})
 \end{equation}
 \emph{with adaptive dissipation parameter $\alpha_t = \text{clamp}(0.5 \cdot \psi(\text{wear}), 0.25, 0.85)$ guarantees that forward invariance is preserved under parameter drift while completely preventing nuisance false alarms.}
+\emph{Proof.} Differentiating $h_t(x)$ yields $\dot{h}_t(x) = \psi(\text{wear}) \cdot \dot{h}(x)$. Substituting into the Nagumo condition gives $\dot{h}_t(x) + \alpha_t h_t(x) = \psi(\text{wear}) [ \dot{h}(x) + \alpha_t h(x) ]$. Because $\psi(\text{wear}) \in [0.80, 1.10] > 0$, sign definiteness is preserved. Therefore, $\dot{h}_t(x) + \alpha_t h_t(x) \ge 0 \iff \dot{h}(x) + \alpha_t h(x) \ge 0$, maintaining forward invariance across all $t \ge 0$. $\square$
 
 \subsection{Multimodal 1D Spectral Fourier Neural Operator (FNO)}
 Mechanical defects, pump cavitation, and bearing races exhibit distinct high-frequency acoustic and vibration signatures before network telemetry manifests anomalies. 
@@ -262,8 +271,7 @@ Compliance auditors require signed, human-readable documentation. Rather than re
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccccc}
+\begin{tabularx}{\textwidth}{lXXXXXXXX}
 \toprule
 \textbf{Evaluation Dimension} & \textbf{Blackbox Sentinel} & \textbf{Splunk ES} & \textbf{Microsoft Sentinel} & \textbf{CrowdStrike Falcon} & \textbf{Claroty xDome} & \textbf{Nozomi Guardian} & \textbf{Dragos Platform} & \textbf{Suricata 8 / Falco} \\
 \midrule
@@ -284,8 +292,7 @@ Compliance auditors require signed, human-readable documentation. Rather than re
 \textbf{Multi-Site PQC Mesh} & \textbf{FIPS 203 ML-KEM-768} & TLS 1.3 / OpenVPN & Azure VPN Gateway & Proprietary Agent & Cloud Sync & Site Collector & Neighborhood Keeper & Standard WireGuard \\
 \textbf{Regulatory Dossier} & \textbf{Native C++20 PDF-1.4} & PDF Export (NodeJS) & PowerBI Report & Cloud Export & Static PDF Export & PDF Template & Portal Export & None \\
 \bottomrule
-\end{tabular}
-}
+\end{tabularx}
 \end{table*}
 
 Table~\ref{tab:comp_matrix} provides a comprehensive comparative evaluation across sixteen operational dimensions against industry incumbents. The analysis underscores how Blackbox Sentinel resolves the trade-off between execution determinism, cryptographic trust, and operational sovereignty.
