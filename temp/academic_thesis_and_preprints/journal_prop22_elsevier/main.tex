@@ -69,8 +69,8 @@ To diagnose precisely why unsupervised VAEs fracture under 32-sensor wear-and-cy
 \begin{equation}
 \begin{aligned}
 \mathbb{E}_{p(n)}\bigl[\mathrm{KL}(q_\phi(\mathbf{z}|n)\,\|\,p(\mathbf{z}))\bigr]
-&= \underbrace{I_q(\mathbf{z}; n)}_{\text{Index-Code MI}}
-+ \underbrace{\mathrm{KL}\!\left(q(\mathbf{z}) \,\Big\|\, \prod_{j=1}^{d} q(z_j)\right)}_{\text{Total Correlation (TC)}} \\
+&= \underbrace{I_q(\mathbf{z}; n)}_{\text{Index-Code MI}} \\
+&\quad + \underbrace{\mathrm{KL}\!\left(q(\mathbf{z}) \,\Big\|\, \prod_{j=1}^{d} q(z_j)\right)}_{\text{Total Correlation (TC)}} \\
 &\quad + \underbrace{\sum_{j=1}^{d}\mathrm{KL}\bigl(q(z_j)\,\|\,p(z_j)\bigr)}_{\text{Dimension-Wise KL}}.
 \end{aligned}
 \label{eq:elbo_tc_decomp}
