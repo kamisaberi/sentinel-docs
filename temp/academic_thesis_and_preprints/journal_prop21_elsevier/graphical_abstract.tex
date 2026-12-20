@@ -1,0 +1,98 @@
+\documentclass[tikz,border=8pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauPurple}{HTML}{5B21B6}
+\definecolor{mauRed}{HTML}{B91C1C}
+\definecolor{bandBg}{HTML}{E2E8F0}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily,
+    hdr/.style={rectangle, rounded corners=4pt, fill=mauNavy, text=white, minimum width=18.4cm, minimum height=1.18cm, align=center},
+    card/.style={rectangle, rounded corners=5pt, draw=#1, line width=1.15pt, fill=#1!6, minimum width=5.7cm, minimum height=4.1cm, inner sep=7pt},
+    pill/.style={rectangle, rounded corners=3pt, fill=#1, text=white, font=\bfseries\scriptsize, minimum width=5.3cm, minimum height=0.52cm, align=center},
+    kpi/.style={rectangle, rounded corners=4pt, fill=white, draw=mauNavy!35, line width=0.8pt, minimum width=3.46cm, minimum height=0.98cm, align=center},
+    arr/.style={-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.4pt, draw=mauNavy}
+]
+
+    % Top Title Banner
+    \node[hdr] (banner) at (0, 3.35) {%
+        {\large\bfseries Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Recovery}\\[2pt]
+        {\scriptsize Differentiable Projected Nagumo CBFs for Real-Time Cyber-Physical Plant Safety $\cdot$ K.~Saberifard, Mehr Astan University}%
+    };
+
+    % Card 1: Problem
+    \node[card=mauRed] (c1) at (-6.2, 0.35) {};
+    \node[pill=mauRed] at (-6.2, 2.02) {1.\ ITERATIVE RECOURSE FAILURE IN ICS};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (-6.2, 1.58) {%
+        \textbf{Conventional Counterfactuals (Wachter / DiCE)}\\
+        Iterative optimization ($40\text{--}320$ forward passes):\\
+        $\bullet$ Latency: $11.4\text{--}33.0\,\text{ms}$ (violates 10\,ms loop)\\
+        $\bullet$ Decision-boundary inversion without physics\\
+        $\bullet$ Zero constraints on physical forward barriers\\[5pt]
+        \textbf{Degraded Actuator Collapse ($\gamma < 1.0$)}\\
+        Under $30\%$ actuator degradation or transport lag:\\
+        $\bullet$ Wachter feasibility drops to \textbf{89.34\%}\\
+        $\bullet$ C-CHVAE feasibility collapses to \textbf{41.91\%}\\
+        $\bullet$ Induces emergency whole-plant shutdowns%
+    };
+
+    % Card 2: Method
+    \node[card=mauTeal] (c2) at (0.0, 0.35) {};
+    \node[pill=mauTeal] at (0.0, 2.02) {2.\ \texttt{DTC-CBFNet} ARCHITECTURE};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (0.0, 1.58) {%
+        \textbf{Single-Pass Neural Recourse Backbone}\\
+        $267{,}577$-parameter Dilated TCN + Transformer\\
+        $\mathbf{z} \to \Delta\mathbf{u}^{(0)}$ in a single deterministic pass\\[5pt]
+        \textbf{Differentiable 2-Step ISS-CBF Projection}\\
+        Enforces forward invariance under disturbance $\|w\|_\infty \le q$:\\
+        $v(\Delta\mathbf{u}) = \mathrm{ReLU}\!\bigl(x_{t,\mathcal{I}} + \gamma_{\min} B_{\mathcal{I}}\Delta\mathbf{u} - \mathbf{h}_{\lim} + q\mathbf{1}\bigr)$\\
+        $\Delta\mathbf{u}^* = \Delta\mathbf{u}^{(0)} - \gamma_{\min}^{-1} B_{\mathcal{I}}^\dagger v(\Delta\mathbf{u}^{(0)})$\\[5pt]
+        \textbf{Split-Conformal Miscoverage Bounding}\\
+        Calibrates residual margin $\hat{q}_{1-\alpha}$ over test set%
+    };
+
+    % Card 3: Action
+    \node[card=mauNavy] (c3) at (6.2, 0.35) {};
+    \node[pill=mauNavy] at (6.2, 2.02) {3.\ ZERO-TRIP AUTONOMOUS RECOVERY};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (6.2, 1.58) {%
+        \textbf{Continuous Plant Operation}\\
+        Surgically steers control inputs $\mathbf{u}_t^* = \mathbf{u}_t + \Delta\mathbf{u}^*$:\\
+        $\bullet$ Sustains \textbf{100.00\% plant uptime}\\
+        $\bullet$ \textbf{1.98$\times$ lower $L_1$ control cost} than Wachter\\
+        $\bullet$ Inverts classifier attack label with zero trips\\[5pt]
+        \textbf{Deterministic In-Kernel Enforcement}\\
+        $\bullet$ Gated by $12.05\,\text{ns}$ C++20 \texttt{ics-guard} CBF\\
+        $\bullet$ Verified on 64-sensor, 8-actuator coupled plant\\
+        $\bullet$ Streams in \textbf{172.61\,$\mu$s} via 375\,KB ONNX%
+    };
+
+    % Arrows connecting cards
+    \draw[arr] (c1.east) -- (c2.west);
+    \draw[arr] (c2.east) -- (c3.west);
+
+    % Bottom KPI Ribbon
+    \node[rectangle, rounded corners=4pt, fill=bandBg, minimum width=18.4cm, minimum height=1.42cm] (ribbon) at (0, -2.75) {};
+
+    \node[kpi] at (-7.35, -2.75) {{\large\bfseries\color{mauNavy} $172.61\,\mu\text{s}$}\\{\tiny Single-Pass Latency ($191\times$)}};
+    \node[kpi] at (-3.68, -2.75) {{\large\bfseries\color{mauTeal} $100.00\%$}\\{\tiny Physical CBF Feasibility}};
+    \node[kpi] at (0.0, -2.75) {{\large\bfseries\color{mauTeal} $100.00\%$}\\{\tiny Plant Operational Uptime}};
+    \node[kpi] at (3.68, -2.75) {{\large\bfseries\color{mauAmber} $1.98\times$}\\{\tiny Lower $L_1$ Control Cost}};
+    \node[kpi] at (7.35, -2.75) {{\large\bfseries\color{mauPurple} $19.02\,\mu\text{s}$}\\{\tiny Real SKAB Water Loops}};
+
+    % Footer Provenance
+    \node[font=\tiny\color{mauNavy!80}] at (0, -3.72) {%
+        Evaluated on Live Digital Twin \texttt{75\_dl\_counterfactual\_cbf}, 64-Sensor Coupled Plant, Real SKAB Loops, NASA 18650 Battery, and UCI Robotics $\cdot$ DOI: \texttt{10.5281/zenodo.23598779}%
+    };
+
+\end{tikzpicture}
+\end{document}
