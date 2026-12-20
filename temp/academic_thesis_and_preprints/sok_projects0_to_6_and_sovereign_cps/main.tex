@@ -212,8 +212,8 @@ By exchangeability, any future benign state $\mathbf{x}_{n+1}$ satisfies $\mathb
 In physically coupled infrastructure, primary faults cascade through the plant Jacobian $(\mathbf{I}+\mathbf{C})$, contaminating downstream sensor readings. Traditional autoencoders smear reconstruction errors across healthy channels. By partitioning $D=570$ channels into $B_{\text{sub}} = \lceil D/16 \rceil = 36$ parallel 16-channel sub-basins conditioned on global latent context $\mathbf{z}$, parameter cardinality is reduced by $1{,}296\times$ and sample efficiency is increased by $36\times$, eliminating cross-sensor attribution smearing. The composite loss is minimized via:
 \begin{equation}
 \begin{aligned}
-\mathcal{L}(\theta) &= \mathcal{L}_{\text{CE}}(\mathbf{z}_L, y; \mathbf{w}_{\text{cls}}) \\
-&\quad + \lambda_{\text{rec}} \|\hat{\mathbf{x}} - \mathbf{x}\|_2^2.
+    \mathcal{L}(\theta) &= \mathcal{L}_{\text{CE}}(\mathbf{z}_L, y; \mathbf{w}_{\text{cls}}) \\
+    &\quad + \lambda_{\text{rec}} \|\hat{\mathbf{x}} - \mathbf{x}\|_2^2.
 \end{aligned}
 \end{equation}
 
