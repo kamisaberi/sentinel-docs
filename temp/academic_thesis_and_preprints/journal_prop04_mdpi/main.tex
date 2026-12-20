@@ -56,7 +56,7 @@ $^{3}$ \quad Faculty of Mechanical, Maritime and Materials Engineering, Delft Un
 \renewcommand{\addhighlights}{%
 \noindent\textbf{What are the main findings?}
 \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
-\item Training a sub-basin folded Amortized Neural Shapley & Jacobian De-Smearing head eliminates cross-sensor attribution smearing ($\mathrm{SSR}=0.1144$ vs.\ $0.7289$ Raw AE), lifting coupled water Top-1 localization from $41.00\%$ (KernelSHAP) to $97.33\%$ ($100.0\%$ Top-3) and 570-sensor plant localization to $85.00\%$ at $4{,}809.3\times$ lower latency ($16.81\,\mu\text{s}$ batch, $54.48\,\mu\text{s}$ 1-thread ONNX).
+\item Training a sub-basin folded Amortized Neural Shapley \& Jacobian De-Smearing head eliminates cross-sensor attribution smearing ($\mathrm{SSR}=0.1144$ vs.\ $0.7289$ Raw AE), lifting coupled water Top-1 localization from $41.00\%$ (KernelSHAP) to $97.33\%$ ($100.0\%$ Top-3) and 570-sensor plant localization to $85.00\%$ at $4{,}809.3\times$ lower latency ($16.81\,\mu\text{s}$ batch, $54.48\,\mu\text{s}$ 1-thread ONNX).
 \item Fine-tuning the temporal neural Shapley explainer generalizes across real SKAB physical loops ($100.0\%$ Top-1, $0.0285$ SSR), real UCI 6-Axis Industrial Robot force/torque collisions ($88.44\%$ Top-1, $100.0\%$ Top-3), and genuine \texttt{triton\_malware\_exec.pcap} wire captures ($100.0\%$ Top-1).
 \end{itemize}\vspace{3pt}
 \textbf{What is the implication of the main finding?}
@@ -556,7 +556,7 @@ Temporal Wire PCAP ($W=16$, Stage~7) & $45{,}384$ & $199.81\,\text{KB}$ & $39.22
 
 
 \subsection{Zero-Egress Operational Economics \& Artifact Provenance}
-Streaming raw IEEE-754 \texttt{float32} telemetry from 20 municipal water facilities (570 sensors each at $100\,\text{Hz}$ over $2.592\times 10^6\,\text{s/month}$) generates $11.82\,\text{TB/month}$ of raw WAN payload prior to TLS/JSON overhead. Executing Amortized Neural Shapley XAI and surgical quarantine locally on TPM~2.0-attested edge nodes eliminates cloud egress ($\mathbf{\$0.00}$) while preserving $97.33\%$ plant continuity (Table~\ref{tab:utility_economics}). Table/Figure~\ref{tab:artifact_provenance} records live SHA-256 cryptographic prefixes and exact byte sizes of every executed binary artifact.
+Streaming raw IEEE-754 \texttt{float32} telemetry from 20 municipal water facilities (570 sensors each at $100\,\text{Hz}$ over $2.592\times 10^6\,\text{s/month}$) generates $11.82\,\text{TB/month}$ of raw WAN payload prior to TLS/JSON overhead. Executing Amortized Neural Shapley XAI and surgical quarantine locally on TPM~2.0-attested edge nodes eliminates cloud egress ($\mathbf{\$0.00}$) while preserving $97.33\%$ plant continuity (Table~\ref{tab:utility_economics}). Table~\ref{tab:artifact_provenance} records live SHA-256 cryptographic prefixes and exact byte sizes of every executed binary artifact.
 
 \begin{table}[H]
 \centering
