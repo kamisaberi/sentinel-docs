@@ -71,7 +71,7 @@ Let $\mathcal{C} = \{\mathbf{x} \in \mathbb{R}^D : h(\mathbf{x}) \ge 0\}$ denote
 \end{proof}
 
 \subsection{Temporal Sequence \texttt{TemporalNeuralShapleyXAINet} (Pre-Trained + Fine-Tuned)}
-For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ on real hardware (SKAB $W=12$, UCI 6-Axis Robot $W=15$, Wire PCAPs $W=16$), \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ parameters) combines two dilated causal 1D convolutions (dilations $1$ and $2$, $d_{\text{model}}=48$), 4-head Multi-Head Self-Attention, sequence reconstruction $\hat{\mathbf{X}}_t$, and a fine-tunable inverse-coupling & channel-gated explainer:
+For multivariate time-series windows $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ on real hardware (SKAB $W=12$, UCI 6-Axis Robot $W=15$, Wire PCAPs $W=16$), \texttt{TemporalNeuralShapleyXAINet} ($43{,}032\text{--}45{,}384$ parameters) combines two dilated causal 1D convolutions (dilations $1$ and $2$, $d_{\text{model}}=48$), 4-head Multi-Head Self-Attention, sequence reconstruction $\hat{\mathbf{X}}_t$, and a fine-tunable inverse-coupling \& channel-gated explainer:
 \begin{equation}
     \mathbf{s}_{\text{de-smear}} = |\mathbf{W}_{\text{inv}}\bar{\mathbf{d}}_t| \odot \mathbf{g}_c, \qquad \hat{\boldsymbol{\phi}}_t = \mathrm{Softplus}\!\big(\mathrm{MLP}_{\text{xai}}([\bar{\mathbf{a}}_t\,\|\,\bar{\mathbf{r}}_t\,\|\,\mathbf{s}_{\text{de-smear}}\,\|\,\mathbf{z}_t]) + 1.25\mathbf{s}_{\text{de-smear}} + 0.85\bar{\mathbf{a}}_t\odot\mathbf{g}_c\big).
 \end{equation}
