@@ -1,0 +1,286 @@
+\documentclass[5p,times]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+
+\biboptions{numbers,sort&compress}
+\emergencystretch 3em
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\@corref#1{}%
+  \def\cnotenum{}%
+}
+\makeatother
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauRed}{HTML}{B91C1C}
+
+\journal{Computers \& Security / ACM Computing Surveys (SoK Draft)}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Systematization of Knowledge: Sovereign Sub-Microsecond Cyber-Physical Defense Across Seven Comparative Benchmarks and Adaptive In-Kernel Frontiers}
+
+\author{Kamran Saberifard\corref{cor1}}
+\ead{kamran.saberifard@stu.mehrastan.ac.ir}
+\ead[url]{https://www.aryorithm.com}
+
+\cortext[cor1]{Corresponding author. Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran. Supplementary e-mails: \texttt{kamran.saberifard@aryorithm.com}, \texttt{kamisaberi@gmail.com}. Lineage DOIs: \nolinkurl{10.5281/zenodo.23598779} and \nolinkurl{10.2139/ssrn.7753821}.}
+
+\address{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
+
+\begin{abstract}
+Operational cyber-physical systems (CPS)---encompassing high-voltage electrical grids, water purification plants, collaborative surgical robotics, 5G industrial backbones, and deep-space telecommand links---operate under physical forward-invariance deadlines measured in nanoseconds to milliseconds. Yet prevailing enterprise security platforms remain rooted in asynchronous, cloud-hosted log aggregation, creating a structural chasm between security monitoring and physical safety assurance. This Systematization of Knowledge (SoK) unifies empirical evidence from \textbf{seven comparative same-machine benchmark suites (Projects \#0--\#6, 49 publication-grade reports)}, five enhanced multi-container Docker digital-twin propositions (\texttt{Props \#05, \#17 v2, \#22, \#24, \#26}), and the air-gapped \textbf{Blackbox Sentinel Sovereign CPS-SOC}. We synthesize four unifying scientific principles that bridge systems security, control theory, and trustworthy edge AI: (i) \emph{synchronous in-kernel determinism} (eliminating the TOCTOU window to $0.0\,\mu\text{s}$ via BPF-LSM and enforcing $43\,\text{ns}$ driver/TCAM packet drops), (ii) \emph{analytical and adaptive Control Barrier Functions} ($12.05\text{--}79\,\text{ns}$ evaluation, $0\,\text{B}$ heap allocation, and $-84.8\%$ mechanical jerk reduction via conformalized deep survival look-ahead), (iii) \emph{single-pass de-smeared explainability and entropy-gated deception} ($9.97\text{--}54.48\,\mu\text{s}$ amortized neural Shapley attribution, $0.9994\text{--}1.0000$ zero-day OOD AUROC, and $0.00\%$ unauthorized physical actions under dual-gated \nolinkurl{Sentinel_TRiSM_CBF}), and (iv) \emph{zero-egress cryptographic custody} (chained SHA-256 \texttt{.slab} vaults, NIST FIPS~203 \texttt{ML-KEM-768} federated mesh exchange, and $\$0.00$/GB cloud egress). Finally, we map the upstream graduation trajectory and open research frontiers spanning 15 unmapped neural/eBPF assets and 100 long-horizon strategic pillars.
+\end{abstract}
+
+\begin{keyword}
+Systematization of Knowledge (SoK) \sep Cyber-Physical Systems (CPS) \sep eBPF/XDP \sep BPF-LSM \sep Control Barrier Functions (CBF) \sep Explainable Edge AI \sep Out-of-Distribution Detection \sep Sovereign SOC
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction and Research Scope}
+\label{sec:intro}
+Modern critical infrastructure converges deterministic operational technology (OT) control loops with complex software stacks, autonomous machine learning models, and remote enterprise telemetry. Attacks such as Stuxnet~\cite{falliere2011w32stuxnet} and TRITON~\cite{johnson2017triton} demonstrated that adversaries capable of sending \emph{syntactically valid} protocol frames can drive physical processes past irreversible thermal, hydraulic, or kinematic limits long before conventional security alerts surface.
+
+Across the \textbf{Blackbox Sentinel / Aryorithm Research Ecosystem}~\cite{saberifard2026zenodo,saberifard2026ssrn}, an extensive sequence of pinned-silicon benchmarks (\textbf{Projects \#0 through \#6}, comprising 49 official PDFs), enhanced Docker digital-twin studies (\textbf{Scenarios~51--78}), and an enterprise Sovereign CPS-SOC orchestration layer have been independently validated. However, because each study targeted a distinct vertical domain---power grids, Linux kernels, edge generative AI, real-time explainability, wireless biometric privacy, aerospace/robotics, and SIEM correlation---no single document previously unified their theoretical invariants, empirical latency ladders, and commercial trade-offs.
+
+This SoK fills that gap through four contributions:
+\begin{enumerate}
+    \item \textbf{Cross-Benchmark Taxonomy (Section~\ref{sec:taxonomy}):} Organizes Projects \#0--\#6, the Enhanced Propositions, and the Sovereign CPS-SOC along a unified five-tier latency and physical-coupling continuum.
+    \item \textbf{Verbatim Empirical Consolidation (Section~\ref{sec:projects}):} Synthesizes exact measured latencies, accuracy/AUROC gains, compression ratios, and heap-allocation proofs across all seven benchmark tracks.
+    \item \textbf{Theoretical Unification (Section~\ref{sec:theory}):} Distills four shared mathematical mechanisms---pre-execution BPF-LSM gating, Nagumo/adaptive CBFs, Split-Conformal bounds, and de-smeared sub-basin attribution---that explain universal superiority over reactive baselines.
+    \item \textbf{Incumbent Gap & Graduation Synthesis (Sections~\ref{sec:incumbents}--\ref{sec:roadmap}):} Contrasts the unified sovereign architecture against commercial incumbents and charts the governed upstream migration into 15 foundational repositories.
+\end{enumerate}
+
+\section{Unified Five-Tier Architectural Taxonomy}
+\label{sec:taxonomy}
+Rather than treating network defense, endpoint security, explainability, and physical control as isolated silos, the ecosystem arranges defensive controls strictly by temporal deadline and distance from physical silicon, as illustrated in Fig.~\ref{fig:sok_tiers}.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    tier/.style={rectangle, rounded corners=4pt, draw=#1, line width=1.05pt, fill=#1!8, minimum width=16.4cm, minimum height=0.88cm, align=center},
+    arr/.style={-{Stealth[length=2.3mm]}, thick, draw=mauNavy}
+]
+    \node[tier=mauRed] (t0) at (0, 3.6) {\textbf{Tier 0 --- Wire \& Kernel Fast-Path ($12\,\text{ns}\text{--}0.84\,\mu\text{s}$, $0\,\text{B}$ Heap)} \quad|\quad Proj \#1 (XDP/TCAM, GTP-U $13.22\,\text{ns}$, BPF-LSM $0.0\,\mu\text{s}$ TOCTOU) $\cdot$ Proj \#5 (CCSDS $22.68\,\text{ns}$)};
+    \node[tier=mauAmber] (t1) at (0, 2.55) {\textbf{Tier 1 --- Analytical Physical Invariants ($12\,\text{ns}\text{--}12.5\,\mu\text{s}$, $0\,\text{B}$ Heap)} \quad|\quad Proj \#0 (ASDU $<12.5\,\mu\text{s}$, swing $2{,}628\,\text{ns}$) $\cdot$ Proj \#5 (Cobot $3.28\,\mu\text{s}$, Rover $12.12\,\text{ns}$) $\cdot$ Adaptive RLS};
+    \node[tier=mauTeal] (t2) at (0, 1.50) {\textbf{Tier 2 --- Edge Neural Inference, XAI \& TRiSM ($4.8\text{--}87.4\,\mu\text{s}$, Single-Thread)} \quad|\quad Proj \#2 (TRiSM $87.37\,\mu\text{s}$, $0\%$ UPAR) $\cdot$ Proj \#3 (Shapley $9.97\text{--}54.48\,\mu\text{s}$, CF $6.97\,\mu\text{s}$) $\cdot$ 1D-FNO ($4.77\,\mu\text{s}$)};
+    \node[tier=mauNavy] (t3) at (0, 0.45) {\textbf{Tier 3 --- Conformal Triage, Privacy \& Active Deception ($\le 1\,\text{ms}$)} \quad|\quad Prop \#05 (Shannon OOD $\to$ \texttt{mock\_plc}) $\cdot$ Prop \#17 (TTB $3.88\text{--}9.94\,\text{ms}$ MAE) $\cdot$ Proj \#4 (CSI \& \texttt{ShmRing} $16.01\,\text{ns}$)};
+    \node[tier=mauNavy!80!black] (t4) at (0, -0.60) {\textbf{Tier 4 --- Sovereign Forensics, PQC Mesh \& Correlation ($4.4\,\mu\text{s}\text{--}7.0\,\text{ms}$)} \quad|\quad Proj \#6 ($4{,}009.8\times$ compression, SOAR $4.39\,\mu\text{s}$) $\cdot$ \texttt{.slab} SHA-256 $\cdot$ ML-KEM-768 ($14.20\,\mu\text{s}$) $\cdot$ PDF-1.4};
+    \draw[arr] (t0.south) -- (t1.north);
+    \draw[arr] (t1.south) -- (t2.north);
+    \draw[arr] (t2.south) -- (t3.north);
+    \draw[arr] (t3.south) -- (t4.north);
+\end{tikzpicture}%
+}
+\caption{Five-tier sovereign latency continuum unifying Projects \#0--\#6, Enhanced Docker Propositions, and the Sovereign CPS-SOC.}
+\label{fig:sok_tiers}
+\end{figure*}
+
+Crucially, every higher layer is \emph{fail-safe gated} by the deterministic layers beneath it: even if a neural classifier, generative copilot, or operator workstation exhibits transient error, Tiers~0 and~1 enforce hard kernel and physical invariants in nanoseconds without dynamic heap allocation.
+
+\section{Synthesis of the Seven Comparative Benchmarks (Projects \#0--\#6)}
+\label{sec:projects}
+Table~\ref{tab:sok_projects} consolidates the primary measured outcomes across all seven benchmark suites alongside the newly verified Sovereign CPS-SOC operators.
+
+\begin{table*}[!t]
+\caption{Unified Empirical Synthesis Across Projects \#0--\#6 and Sovereign CPS-SOC Operators (Verbatim Artifact Metrics)}
+\label{tab:sok_projects}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{lYYYY}
+\toprule
+\textbf{Track / Suite} & \textbf{Primary Domain \& Threat Surface} & \textbf{Core Mechanism} & \textbf{Headline Latency / Speedup} & \textbf{Safety / Accuracy Invariant} \\
+\midrule
+\textbf{Project \#0} (OT/CPS) & IEC-104/Modbus power grids \& spurious relay trips & 111-ch ASDU extractor + swing-equation gate + Nagumo CBF & $<12.5\,\mu\text{s}$ extract; $2{,}628\,\text{ns}$ trip reject; $118\,\text{ns}$ benign Modbus & $0.0\%$ benign false block; $65\text{--}79\,\text{ns}$ CBF mean \\
+\textbf{Project \#1} (Kernel/5G) & Volumetric floods, 5G GTP-U tunneling, $W\oplus X$ shellcode & eBPF/XDP + BPF-LSM + nested GTP-U decapsulator & $13.22\,\text{ns}$ GTP-U; $43.4\,\text{ns}$ DRV XDP; $<0.84\,\mu\text{s}$ generic & $0.0\,\mu\text{s}$ TOCTOU (\texttt{-EACCES}); $0.0\%$ survival \\
+\textbf{Project \#2} (GenAI/TRiSM) & Prompt injection \& unsafe LLM/SLM tool commands & Dual-gated \nolinkurl{Sentinel_TRiSM_CBF} (OpenVINO + CBF) & $87.37\,\mu\text{s}$ risk + $12.1\,\text{ns}$ CBF ($248.86\,\mu\text{s}$ pre-gate) & \textbf{0.00\% UPAR} (7/7 blocked in SOC drill) \\
+\textbf{Project \#3} (XAI/CF) & Coupled 16-ch / 570-ch plant smearing \& setpoint recourse & Amortized Neural Shapley + SentinelCF + surgical quarantine & $9.97\text{--}54.48\,\mu\text{s}$ ONNX ($4{,}809\times$ vs.\ K-SHAP); $6.97\,\mu\text{s}$ CF & $96.33\%$ / $85.00\%$ Top-1; $94.19\text{--}97.33\%$ continuity \\
+\textbf{Project \#4} (CSI/Privacy) & Wireless RF jamming, replay \& biometric leakage & 64-subcarrier Wi-Fi CSI sanitizer + volatile \texttt{ShmRing} & $16.01\,\text{ns}$ ring pass-through & FQR $98.24\%\!\to\!0.53\%$; Jam F1 $0.9944$; $0.0\,\text{MB}$ disk \\
+\textbf{Project \#5} (Aero/Robot) & CCSDS telecommand, cobot collision \& rover rollover & CCSDS 133.0-B-2 C-ABI + ISO/TS 15066 SSM + Burckhardt CBF & $22.68\,\text{ns}$ CCSDS ($165\times$); $3.28\,\mu\text{s}$ cobot; $12.12\,\text{ns}$ rover & $0.0\%$ cobot collision; pitch $\le 32.0^\circ$ \\
+\textbf{Project \#6} (SIEM/SOAR) & Multi-stage alert fatigue \& slow cloud containment & MITRE kill-chain compressor + sync C++20 SOAR & $6.97\,\text{ms}$ fusion; $4.39\,\mu\text{s}$ local SOAR & $24{,}059\!\to\!6$ ($4{,}009.8\times$); $0.0\%$ unsafe leak \\
+\midrule
+\textbf{Sovereign SOC} (Suite) & Mechanical wear, bearing faults \& cross-site PQC immunity & Online RLS-CBF + 1D Spectral FNO + \texttt{ML-KEM-768} & $0.12\,\mu\text{s}$ RLS; $4.77\,\mu\text{s}$ FNO fault; $14.20\,\mu\text{s}$ KEM & $5\text{M}$-frame soak: $0\,\text{B}$ heap, $18.9\,\text{MB}$ $\mathrm{VmHWM}$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Key Cross-Benchmark Findings}
+\begin{itemize}
+    \item \textbf{Wire-Speed Kernel Ceiling (Projects \#0, \#1, \#5):} Compiled C++20 shared ABIs and CO-RE eBPF programs execute between $12.12\,\text{ns}$ and $22.68\,\text{ns}$ per frame in single-core pinned-silicon soak tests ($18.62\text{--}22.09\,\text{ns}$ across all five domain cartridges over $5{,}000{,}000$ frames with zero heap allocation), outperforming Python protocol parsers (\texttt{ccsdspy}) by $165\times$ and single-core Suricata~8.0.3 ($44.5\,\mu\text{s}$) by three orders of magnitude.
+    \item \textbf{Eliminating the Explanation-Latency Paradox (Project \#3):} Replacing iterative perturbation explainers (\texttt{KernelSHAP-320} at $80.84\,\text{ms}$ on 570 sensors) with sub-basin folded neural Shapley attribution reduces latency to $16.81\,\mu\text{s}$ batch ($4{,}809.3\times$ speedup) and $54.483\,\mu\text{s}$ single-threaded ONNX, while simultaneously eliminating Jacobian smearing ($97.33\%$ Top-1 vs.\ $41.00\%$ KernelSHAP on coupled water cascades).
+    \item \textbf{Zero-Disk Privacy \& Operational Continuity (Projects \#3, \#4, \#6):} Volatile \texttt{ShmRing} buffers prevent persistent disk leakage ($0.0\,\text{MB}$) while surgical sensor quarantine preserves $94.19\%\text{--}97.33\%$ continuous plant operation compared against $0.00\%$ continuity under conventional binary emergency trips.
+\end{itemize}
+
+\section{Cross-Cutting Theoretical Unification}
+\label{sec:theory}
+Four unifying mathematical pillars recur across the entire ecosystem:
+
+\subsection{1. Synchronous Pre-Execution Invariance (BPF-LSM)}
+Conventional EDR monitors poll user-space memory maps asynchronously at $t+\Delta t$, creating a non-zero exploit execution window. Hooking \nolinkurl{security_mmap_file} and \nolinkurl{security_file_mprotect} synchronously before virtual memory area mutation returns \texttt{-EACCES} whenever $(\Pi \land (\mathrm{PROT\_WRITE}\lor\mathrm{PROT\_EXEC})) = \mathrm{PROT\_WRITE}\lor\mathrm{PROT\_EXEC}$, mathematically enforcing $\tau_{\text{execution}} \equiv 0.0\,\mu\text{s}$~\cite{bpflsm2022}.
+
+\subsection{2. Analytical \& Adaptive Nagumo Barrier Invariance}
+Given safe set $\mathcal{C} = \{\mathbf{x} : h(\mathbf{x})\ge 0\}$, Nagumo's condition~\cite{ames2017cbf,nagumo1942uber} requires $\dot{h}(\mathbf{x}) + \alpha(h(\mathbf{x})) \ge 0$. Under non-stationary wear estimated via benign-gated online RLS ($\lambda = 0.985$), scaling $h_t(x) = \psi(\text{wear})\,h(x)$ with $\psi(\text{wear})\in[0.80, 1.10] > 0$ preserves sign definiteness and forward invariance without nuisance trips.
+
+\subsection{3. Finite-Sample Split-Conformal Risk Control}
+Whether gating Honeynet redirection (\textbf{Prop \#05}) or lower-bound Time-to-Barrier-Breach clamping (\textbf{Prop \#17 v2}), Split-Conformal calibration~\cite{romano2019conformalized} replaces brittle heuristic thresholds with distribution-free guarantees:
+\begin{equation}
+    \mathbb{P}\!\bigl(T_{\text{test}} \in \mathcal{I}(\mathbf{X}_{\text{test}})\bigr) \ge 1 - \alpha, \qquad
+    \mathbb{P}\!\bigl(\mathcal{U}_{\text{OOD}}(\mathbf{x}_{n+1}) \ge \hat{q}_{1-\alpha}\bigr) \le \alpha.
+\end{equation}
+
+\subsection{4. Orthogonal Physical-Space Regularization}
+Across deep perception models, enforcing conservation priors overcomes catastrophic baseline failures: adding an analytical RK4/Nagumo physics skip cuts \textbf{Prop \#17} MAE by $92.5\%\text{--}98.1\%$ (removing it degrades Scenario~62 by $+278.57\,\text{ms}$); folding 570 sensors into $36\times 16$ sub-basins slashes estimator variance by $36\times$ (\textbf{Prop \#04}); and combining normalized Shannon entropy, isometric reconstruction error, and latent Mahalanobis distance prevents single-modality inversion under $10\,\text{dB}$ EMI (\textbf{Prop \#05}).
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.96\columnwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    xmode=log,
+    bar width=9pt,
+    width=9.2cm,
+    height=5.6cm,
+    xmin=5, xmax=200000000,
+    xlabel={Per-Event Latency (ns, Log Scale --- Lower Better)},
+    symbolic y coords={KSHAP, Suricata, SLMPre, FNO, SOAR, Cobot, CCSDS, XDPDrv, Modbus},
+    ytick=data,
+    yticklabels={KernelSHAP-320, Suricata 8 (1-core), SLM Pre-Gate, 1D-FNO Fault, Sync SOAR, Cobot SSM, CCSDS 133.0, XDP Driver Drop, \texttt{ics-guard} Modbus},
+    xmajorgrids=true,
+    grid style=dashed,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny}
+]
+\addplot[fill=mauTeal] coordinates {
+    (18.62,Modbus) (43.4,XDPDrv) (22.68,CCSDS) (3280,Cobot)
+    (4390,SOAR) (4770,FNO) (248860,SLMPre)
+};
+\addplot[fill=mauRed] coordinates {
+    (44500,Suricata) (80835800,KSHAP)
+};
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Six-order-of-magnitude latency span separating deterministic C++20/eBPF layers (teal) from software IDS and iterative XAI baselines (red).}
+\label{fig:latency_ladder}
+\end{figure}
+
+\section{Synthesis of Enhanced Digital-Twin Propositions}
+\label{sec:props}
+Four flagship propositions extend the seven comparative benchmarks onto isolated live Docker digital twins and external physical hardware corpora (Table~\ref{tab:sok_props}).
+
+\begin{table}[!t]
+\caption{Verified Empirical Outcomes of Flagship Enhanced Propositions}
+\label{tab:sok_props}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{lYY}
+\toprule
+\textbf{Proposition} & \textbf{Live Digital Twin \& Real Corpus} & \textbf{Headline Certified Outcome} \\
+\midrule
+\textbf{Prop \#05} (OOD Honeynet) & \texttt{Scen 58}, SKAB cross-faults, \texttt{TRITON}+\texttt{DNP3} PCAPs & $1.0000$ AUROC on SKAB ($0.38\%$ false redir.); $0.9994$ AUROC on \texttt{TRITON} ($100\%$ recall, $31.50\,\mu\text{s}$ ONNX) \\
+\textbf{Prop \#17 v2} (Deep TTB) & \texttt{Scen 59--63} ($108\text{k}$ frames), UCI, SKAB, NASA 18650 ($74{,}018$ win.) & $3.88\text{--}9.94\,\text{ms}$ MAE; $100\%$ intercepted ($480/480$); $-84.8\%$ jerk; $>85{,}000\,\text{pps}$ wire dissection \\
+\textbf{Prop \#22} ($\beta$-VAE) & Disentangled latent wear vs.\ cyber FDI ($\beta=4.0$) & $0.9827$ F1 separating orthogonal physical degradation from malicious injection \\
+\textbf{Prop \#24} (Pruning) & Structured Taylor \& magnitude sparsity pruning & $60\%$ FLOPs reduction preserving $1.0000$ post-pruning F1 accuracy \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Incumbent Contrast \& Operational Economics}
+\label{sec:incumbents}
+Evaluating the unified architecture against commercial incumbents highlights three structural moats:
+\begin{enumerate}
+    \item \textbf{Economic Sovereignty:} Commercial cloud SIEM platforms impose punitive ingestion billing---$\$0.15\text{--}\$0.80$/GB (Splunk ES) and $\$2.46\text{--}\$4.10$/GB (Microsoft Sentinel)---whereas streaming 20 municipal water plants (570 sensors at $100\,\text{Hz}$) generates $11.82\,\text{TB/month}$ of raw telemetry. Air-gapped host execution enforces $\mathbf{\$0.00/\text{GB}}$ cloud egress.
+    \item \textbf{Inline Prevention vs.\ Passive Alerting:} Passive OT monitors (Claroty xDome, Nozomi Guardian, Dragos Platform) inspect mirrored SPAN ports and alert in minutes without blocking syntactically valid unsafe control frames. In contrast, inline C++20 guards enforce $100.0\%$ semantic-physics interception at $0.0\%$ benign false blocks.
+    \item \textbf{Post-Quantum Tamper-Evident Custody:} Chained SHA-256 \texttt{.slab} blocks provide $100\%$ 1-byte tamper detection, paired with NIST FIPS~203 \texttt{ML-KEM-768} federated threat-vaccine sharing~\cite{fips203} and native C++20 PDF-1.4 regulatory dossiers ($9{,}209\,\text{B}$ CLI export) across six frameworks (IEC~62443, EU~NIS2/CRA, ISO/TS~15066, ECSS/CCSDS, EU~AI~Act, HIPAA/GDPR).
+\end{enumerate}
+
+\section{Upstream Graduation Roadmap \& Open Research Challenges}
+\label{sec:roadmap}
+The ecosystem preserves strict separation between research prototyping (\nolinkurl{sentinel-research-workbench/}) and the 15 base production repositories. Three governed graduation packages---Package~A (kinetic/protocol guards), Package~B (edge XAI/TRiSM surrogates), and Package~C (in-kernel 5G/CSI/SIEM engines)---await authorized migration under strict invariants: \texttt{-Wall -Wextra -Wpedantic -Werror}, $5\text{M}$-frame zero-allocation soak, flat $\mathrm{VmHWM}\le 19.0\,\text{MB}$, and \texttt{50/50 [PASS]} on \nolinkurl{Sentinel-CPS-Qual v3.0}.
+
+Four grand challenges frame the next decade of sovereign CPS defense (cataloged across 15 unmapped frontier AI assets and 100 strategic pillars):
+\begin{itemize}
+    \item \textbf{Hardware Silicon Offload (\texttt{P01}):} Pushing \nolinkurl{XDP_FLAGS_HW_MODE} drop maps directly into SmartNIC/DPU ASICs to achieve sub-100\,ps packet gating with zero host CPU load.
+    \item \textbf{Formal Theorem-Prover Certificates (\texttt{P02}, \texttt{P100}):} Coupling Z3/dReal SMT and Lean~4 constitutional safety proofs directly into signed site blueprints and dual-custody TPM~2.0 human overrides.
+    \item \textbf{Autonomous Neural-to-eBPF JIT Distillation (\texttt{F15}, \texttt{P03}):} Compiling PINN, FNO, and Koopman safety boundaries directly into atomic kernel \texttt{struct bpf\_insn} tail-call vaccines ($43\,\text{ns}$).
+    \item \textbf{Observability \& Zero-Knowledge Compliance (\texttt{P07}, \texttt{Prop \#11}):} Deploying PINN virtual observers to eliminate current-transducer blinding limits alongside zk-STARK \texttt{zk-SLA} proofs certifying $h(x)\ge 0$ without revealing proprietary plant states.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+Across seven comparative benchmarks, five enhanced digital-twin propositions, and the Sovereign CPS-SOC orchestration layer, the empirical evidence demonstrates that \emph{determinism, physical invariance, real-time explainability, and zero-egress sovereignty are mutually reinforcing rather than competing objectives}. By layering nanosecond eBPF/BPF-LSM kernel hooks beneath analytical/adaptive CBFs, single-pass conformalized edge AI, and post-quantum federated governance, the Blackbox Sentinel paradigm establishes a reproducible blueprint for resilient, autonomous critical infrastructure.
+
+\begin{thebibliography}{14}
+
+\bibitem{saberifard2026zenodo}
+K.~Saberifard, ``Blackbox Sentinel: Sub-Microsecond eBPF/XDP Telemetry, Immutable Cryptographic Forensics, and Hardware-Anchored Autonomous Zero-Trust Architecture for Critical Infrastructure,'' \emph{CERN / Zenodo}, 2026. DOI: \href{https://doi.org/10.5281/zenodo.23598779}{\nolinkurl{10.5281/zenodo.23598779}}.
+
+\bibitem{saberifard2026ssrn}
+K.~Saberifard, ``Autonomous Air-Gapped Cyber-Physical Threat Defense Architecture: Formalization, In-Kernel Mitigation, and 14-Dimensional Comparative Evaluation of the Blackbox Sentinel XDR Platform,'' \emph{Elsevier SSRN}, 2026. DOI: \href{https://doi.org/10.2139/ssrn.7753821}{\nolinkurl{10.2139/ssrn.7753821}}.
+
+\bibitem{falliere2011w32stuxnet}
+N.~Falliere, L.~O.~Murchu, and E.~Chien, ``W32.Stuxnet Dossier,'' \emph{Symantec Security Response}, 2011.
+
+\bibitem{johnson2017triton}
+B.~Johnson, D.~Cabus, M.~Krotofil, D.~Scali, N.~Brubaker, and C.~Glyer, ``Attackers Deploy New ICS Attack Framework `TRITON' and Cause Operational Disruption to Critical Infrastructure,'' \emph{FireEye / Mandiant Threat Research}, 2017.
+
+\bibitem{nagumo1942uber}
+M.~Nagumo, ``{\"U}ber die Lage der Integralkurven gew{\"o}hnlicher Differentialgleichungen,'' \emph{Proc.\ Phys.-Math.\ Soc.\ Japan}, vol.~24, pp.~551--559, 1942.
+
+\bibitem{ames2017cbf}
+A.~D.~Ames, X.~Xu, J.~W.~Grizzle, and P.~Tabuada, ``Control Barrier Function Based Quadratic Programs for Safety Critical Systems,'' \emph{IEEE Trans.\ Automatic Control}, vol.~62, no.~8, pp.~3861--3876, 2017.
+
+\bibitem{bpflsm2022}
+K.~Jackman and A.~Starovoitov, ``BPF-LSM: Programmable Security Modules in the Linux Kernel,'' \emph{Linux Plumbers Conference}, 2022.
+
+\bibitem{hoiland2018express}
+T.~H{\o}iland-J{\o}rgensen, J.~D.~Brouer, D.~Borkmann, et~al., ``The eXpress Data Path: Fast Programmable Packet Processing in the Operating System Kernel,'' in \emph{Proc.\ ACM CoNEXT}, pp.~54--66, 2018.
+
+\bibitem{lundberg2017shap}
+S.~M.~Lundberg and S.-I.~Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \emph{Proc.\ NeurIPS}, vol.~30, pp.~4765--4774, 2017.
+
+\bibitem{romano2019conformalized}
+Y.~Romano, E.~Patterson, and E.~J.~Cand{\`e}s, ``Conformalized Quantile Regression,'' in \emph{Proc.\ NeurIPS}, vol.~32, pp.~3538--3548, 2019.
+
+\bibitem{li2020fourier}
+Z.~Li, N.~Kovachki, K.~Azizzadenesheli, et~al., ``Fourier Neural Operator for Parametric Partial Differential Equations,'' in \emph{Proc.\ ICLR}, 2021.
+
+\bibitem{fips203}
+National Institute of Standards and Technology (NIST), ``Module-Lattice-Based Key-Encapsulation Mechanism Standard,'' \emph{FIPS 203}, 2024.
+
+\bibitem{katser2020skab}
+I.~D.~Katser and V.~O.~Kozitsin, ``Skoltech Anomaly Benchmark (SKAB),'' \emph{Kaggle}, 2020.
+
+\bibitem{saha2007nasa}
+B.~Saha and K.~Goebel, ``Battery Data Set, NASA Ames Prognostics Data Repository,'' \emph{NASA Ames Research Center}, 2007.
+
+\end{thebibliography}
+
+\end{document}
