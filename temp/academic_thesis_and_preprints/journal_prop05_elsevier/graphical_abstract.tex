@@ -1,0 +1,94 @@
+\documentclass[tikz,border=8pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauPurple}{HTML}{5B21B6}
+\definecolor{mauRed}{HTML}{B91C1C}
+\definecolor{bandBg}{HTML}{E2E8F0}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily,
+    hdr/.style={rectangle, rounded corners=4pt, fill=mauNavy, text=white, minimum width=18.4cm, minimum height=1.18cm, align=center},
+    card/.style={rectangle, rounded corners=5pt, draw=#1, line width=1.15pt, fill=#1!6, minimum width=5.7cm, minimum height=4.1cm, inner sep=7pt},
+    pill/.style={rectangle, rounded corners=3pt, fill=#1, text=white, font=\bfseries\scriptsize, minimum width=5.3cm, minimum height=0.52cm, align=center},
+    kpi/.style={rectangle, rounded corners=4pt, fill=white, draw=mauNavy!35, line width=0.8pt, minimum width=3.46cm, minimum height=0.98cm, align=center},
+    arr/.style={-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.4pt, draw=mauNavy}
+]
+
+    % Top Title Banner
+    \node[hdr] (banner) at (0, 3.35) {%
+        {\large\bfseries Entropy-Gated XDR: Conformalized Single-Pass Shannon Uncertainty for ICS Triage}\\[2pt]
+        {\scriptsize Out-of-Distribution Zero-Day Triage, Autonomous HoneyNet Redirection, and In-Kernel Containment $\cdot$ K.~Saberifard, Mehr Astan University}%
+    };
+
+    % Card 1: Problem
+    \node[card=mauRed] (c1) at (-6.2, 0.35) {};
+    \node[pill=mauRed] at (-6.2, 2.02) {1.\ OPEN-WORLD OVERCONFIDENCE CRISIS};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (-6.2, 1.58) {%
+        \textbf{Closed-World Softmax Pathologies}\\
+        Collapses on unseen zero-day attacks:\\
+        $\bullet$ \textbf{0.1011} AUROC on SKAB cross-faults (TCN-MSP)\\
+        $\bullet$ \textbf{0.5464} AUROC on real TRITON wire PCAPs\\
+        $\bullet$ Pathological $79.18\%$ FPR95 on 5 domains\\[5pt]
+        \textbf{Existing Remedy Failures}\\
+        $\bullet$ \textbf{MC-Dropout (10x):} $12.25\,\mu\text{s}$ (violates loop)\\
+        $\bullet$ \textbf{Static HoneyPLCs:} Divert benign flows without finite-sample false-redirection bounds%
+    };
+
+    % Card 2: Method
+    \node[card=mauTeal] (c2) at (0.0, 0.35) {};
+    \node[pill=mauTeal] at (0.0, 2.02) {2.\ TRI-MODAL CONFORMAL ROUTER};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (0.0, 1.58) {%
+        \textbf{Single-Pass Epistemic Fusion ($\mathcal{U}_{\text{OOD}}$)}\\
+        $w_H \tilde{H}(\mathbf{p}; T^*) + w_{\text{AE}} \tilde{e}_{\text{rec}} + w_M \tilde{D}_M(\mathbf{z})$:\\[4pt]
+        1.\ \textbf{Shannon Entropy:} NLL temperature $T^*=0.25$\\
+        2.\ \textbf{AE Manifold Surprise:} $\|\mathbf{x} - \hat{\mathbf{x}}\|_2^2$ departure\\
+        3.\ \textbf{Latent Mahalanobis:} Tied precision $(\Sigma + \epsilon I)^{-1}$\\[5pt]
+        \textbf{Split-Conformal Risk Bounding}\\
+        Quantile cutoff $\hat{q}_{1-\alpha}$ on calibration split:\\
+        $\mathbb{P}(\text{Benign Redirection}) \le \alpha \in \{1\%, 2\%, 5\%\}$%
+    };
+
+    % Card 3: Action
+    \node[card=mauNavy] (c3) at (6.2, 0.35) {};
+    \node[pill=mauNavy] at (6.2, 2.02) {3.\ 3-WAY TRIAGE \& SAFETY BACKSTOP};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (6.2, 1.58) {%
+        \textbf{Deterministic Routing Actions}\\
+        $\bullet$ \textbf{Known Benign:} \texttt{XDP\_PASS} wire transit\\
+        $\bullet$ \textbf{Known Attack:} $<0.84\,\mu\text{s}$ \texttt{XDP\_DROP}\\
+        $\bullet$ \textbf{High Uncertainty ($\mathcal{U}\ge \hat{q}$):} Transparent redirection to \texttt{mock\_plc} HoneyNet\\[5pt]
+        \textbf{Autonomous Self-Healing}\\
+        $\bullet$ Forensic \texttt{.slab} $\to$ \texttt{.spkg} kernel vaccine\\
+        $\bullet$ \texttt{ics-guard} CBF backstop: $12.05\,\text{ns}$ ($0\,\text{B}$ heap)\\
+        $\bullet$ \textbf{Zero physical process breaches}%
+    };
+
+    % Arrows connecting cards
+    \draw[arr] (c1.east) -- (c2.west);
+    \draw[arr] (c2.east) -- (c3.west);
+
+    % Bottom KPI Ribbon
+    \node[rectangle, rounded corners=4pt, fill=bandBg, minimum width=18.4cm, minimum height=1.42cm] (ribbon) at (0, -2.75) {};
+
+    \node[kpi] at (-7.35, -2.75) {{\large\bfseries\color{mauTeal} $1.0000$}\\{\tiny SKAB Cross-Fault AUROC}};
+    \node[kpi] at (-3.68, -2.75) {{\large\bfseries\color{mauNavy} $0.9994$}\\{\tiny Wire TRITON AUROC}};
+    \node[kpi] at (0.0, -2.75) {{\large\bfseries\color{mauTeal} $100.0\%$}\\{\tiny TRITON Capture Recall}};
+    \node[kpi] at (3.68, -2.75) {{\large\bfseries\color{mauAmber} $8.79\,\mu\text{s}$}\\{\tiny 1-Thread ONNX Streaming}};
+    \node[kpi] at (7.35, -2.75) {{\large\bfseries\color{mauPurple} $\$0.00$}\\{\tiny Cloud Telemetry Egress}};
+
+    % Footer Provenance
+    \node[font=\tiny\color{mauNavy!80}] at (0, -3.72) {%
+        Validated on Live Docker Twin \texttt{Scenario 58} (\texttt{10.240.158.0/24}), Real SKAB Physical Loops, and Genuine \texttt{TRITON} Wire PCAPs $\cdot$ DOI: \texttt{10.5281/zenodo.23598779}%
+    };
+
+\end{tikzpicture}
+\end{document}
