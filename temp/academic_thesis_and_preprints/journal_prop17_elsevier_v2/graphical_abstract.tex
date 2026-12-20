@@ -1,0 +1,97 @@
+\documentclass[tikz,border=8pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauRed}{HTML}{B91C1C}
+\definecolor{mauPurple}{HTML}{5B21B6}
+\definecolor{bandBg}{HTML}{E2E8F0}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily,
+    hdr/.style={rectangle, rounded corners=4pt, fill=mauNavy, text=white, minimum width=18.2cm, minimum height=1.18cm, align=center},
+    card/.style={rectangle, rounded corners=5pt, draw=#1, line width=1.15pt, fill=#1!6, minimum width=5.65cm, minimum height=4.05cm, inner sep=7pt},
+    pill/.style={rectangle, rounded corners=3pt, fill=#1, text=white, font=\bfseries\scriptsize, minimum width=5.25cm, minimum height=0.52cm, align=center},
+    kpi/.style={rectangle, rounded corners=4pt, fill=white, draw=mauNavy!35, line width=0.8pt, minimum width=3.42cm, minimum height=0.98cm, align=center},
+    arr/.style={-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.4pt, draw=mauNavy}
+]
+
+    % Top Title Banner
+    \node[hdr] (banner) at (0, 3.35) {%
+        {\large\bfseries Physics-Guided Deep Survival Forecasting \& Conformalized Control Barrier Functions}\\[2pt]
+        {\scriptsize Predicting the Exact Millisecond of Safety Violation ($\text{TTB}$) for Low-Jerk CPS Protection $\cdot$ K.~Saberifard, Mehr Astan University}%
+    };
+
+    % Card 1: The Problem
+    \node[card=mauRed] (c1) at (-6.15, 0.35) {};
+    \node[pill=mauRed] at (-6.15, 2.00) {1.\ CONVENTIONAL PROTECTION CRISIS};
+    \node[text width=5.2cm, align=left, font=\scriptsize, anchor=north] at (-6.15, 1.56) {%
+        \textbf{Reactive Binary Interlocks (SIS / CBF)}\\
+        Wait until $h(\mathbf{x}_t)\to 0$ over $\Delta t = 10\,\text{ms}$:\\
+        $\bullet$ Peak shock: \textbf{$J = 245.0\,\text{m/s}^3$}\\
+        $\bullet$ \textbf{0.0\%} pre-breach interception ($0/480$)\\
+        $\bullet$ Gear fracture, $>1{,}500\,\text{PSI}$ burst, arc weld\\[7pt]
+        \textbf{Naive Linear Extrapolation ($h / |\dot{h}|$)}\\
+        Fails under quadratic drift \& Arrhenius heat:\\
+        $\bullet$ \textbf{$132.6\text{--}271.6\,\text{ms}$} MAE on 5 twins\\
+        $\bullet$ \textbf{$1{,}857.99\,\text{s}$} MAE on NASA 18650 (C-Idx $0.463$)\\
+        $\bullet$ \textbf{$4.0\%\text{--}16.7\%$} spurious false trips%
+    };
+
+    % Card 2: Proposed Architecture
+    \node[card=mauNavy] (c2) at (0.0, 0.35) {};
+    \node[pill=mauNavy] at (0.0, 2.00) {2.\ \texttt{PhysicsGuidedTCNQuantile} + CQR};
+    \node[text width=5.2cm, align=left, font=\scriptsize, anchor=north] at (0.0, 1.56) {%
+        \textbf{24-Channel Causal Window ($W=12$, $120\,\text{ms}$)}\\
+        Kinematics, currents, $\Delta^2\mathbf{x}$, Nagumo $h/\dot{h}$\\[6pt]
+        \textbf{Dilated Causal TCN + Physics-Residual Skip}\\
+        $d\in\{1,2\}$, 32 ch, GELU fused with $\mathbf{W}_{\text{phys}}\mathbf{x}_t$:\\
+        $\mathbf{z}_t = \mathrm{ReLU}\!\bigl(\mathbf{W}_{\text{phys}}\mathbf{x}_t + 0.70\,\phi_{\text{MLP}}([\mathbf{h}_{\text{pool}};\mathbf{x}_t])\bigr)$\\[6pt]
+        \textbf{Censoring-Aware Monotonic Quantiles}\\
+        $[\hat{q}_{10},\hat{q}_{50},\hat{q}_{90}]$ trained w/ Huber + Hinge + Rank + Pinball\\
+        \textbf{Split-Conformal Bound ($\alpha = 0.10$):}\\
+        $T_{10}^{\text{conf}} = \max(0,\,\hat{q}_{10} - \hat{q}_{\text{conf}})$ (\textbf{91.5\%} coverage)%
+    };
+
+    % Card 3: 3-Stage Graded CBF Mitigation
+    \node[card=mauTeal] (c3) at (6.15, 0.35) {};
+    \node[pill=mauTeal] at (6.15, 2.00) {3.\ 3-STAGE GRADED CBF MITIGATION};
+    \node[text width=5.2cm, align=left, font=\scriptsize, anchor=north] at (6.15, 1.56) {%
+        \textbf{\color{mauAmber}Stage 1 --- Early Warning} ($\hat{q}_{50} \le 250\,\text{ms}$)\\
+        SOC alert \& mirror flow to HoneyNet / \texttt{mock\_plc}\\[8pt]
+        \textbf{\color{mauTeal}Stage 2 --- Smooth Clamping} ($T_{10}^{\text{conf}} \le 155\,\text{ms}$)\\
+        Exponential decay $\mathbf{u}_t = \gamma_t\,\mathbf{u}_{\text{nom}}$:\\
+        $\gamma_t = \exp\!\bigl(-(155 - T_{10}^{\text{conf}})/45\bigr)$\\[8pt]
+        \textbf{\color{mauRed}Stage 3 --- Hard Containment} ($T_{10}^{\text{conf}} \le 15\,\text{ms}$)\\
+        $<0.84\,\mu\text{s}$ eBPF \texttt{XDP\_DROP} + breaker latch\\
+        $\bullet$ BESS switchgear life: \textbf{$12 \to >450$ trips ($37.5\times$)}%
+    };
+
+    % Arrows between cards
+    \draw[arr] (c1.east) -- (c2.west);
+    \draw[arr] (c2.east) -- (c3.west);
+
+    % Bottom KPI Ribbon
+    \node[rectangle, rounded corners=4pt, fill=bandBg, minimum width=18.2cm, minimum height=1.42cm] (ribbon) at (0, -2.75) {};
+
+    \node[kpi] at (-7.2, -2.75) {{\large\bfseries\color{mauNavy} $3.88\text{--}9.94\,\text{ms}$}\\{\tiny MAE ($-92.5\%$ to $-98.1\%$)}};
+    \node[kpi] at (-3.6, -2.75) {{\large\bfseries\color{mauTeal} $0.9916\text{--}0.9979$}\\{\tiny Harrell's C-Index (10-Fold)}};
+    \node[kpi] at (0.0, -2.75) {{\large\bfseries\color{mauTeal} $100.0\%$}\\{\tiny Intercepted ($480/480$, $0\%$ False)}};
+    \node[kpi] at (3.6, -2.75) {{\large\bfseries\color{mauAmber} $-84.8\%$}\\{\tiny Peak Jerk ($37.4\,\text{m/s}^3$)}};
+    \node[kpi] at (7.2, -2.75) {{\large\bfseries\color{mauPurple} $12.75\text{--}14.09\,\mu\text{s}$}\\{\tiny 1-Thread ONNX ($>85\text{k pps}$)}};
+
+    % Footer Provenance
+    \node[font=\tiny\color{mauNavy!80}] at (0, -3.72) {%
+        5 Live Docker Twins (\texttt{Scenarios 59--63}, $120{,}000$ frames) $\cdot$ $74{,}018$ Real Hardware Windows (UCI, SKAB, NASA 18650) $\cdot$ $24{,}214$ OT Packets $\cdot$ DOIs: \texttt{10.5281/zenodo.23598779} $\cdot$ \texttt{10.2139/ssrn.7753821}%
+    };
+
+\end{tikzpicture}
+\end{document}
