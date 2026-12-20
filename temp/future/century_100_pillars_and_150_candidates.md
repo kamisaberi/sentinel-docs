@@ -1,19 +1,3 @@
-### C1-Level Reformulation of Your Input
-> *"Proceed with our remaining non-code scholarly refinement tracks, and additionally produce a complete, unexpurgated Markdown companion edition of `century_100_pillars_and_150_candidates` suitable for direct integration into our documentation portal."*
-
----
-
-# `ACAD-06` Markdown Edition Delivered & Optional Polish Audit Queued
-
-Below is the complete, standalone Markdown companion **`/home/kami/sentinel-docs/temp/future/century_100_pillars_and_150_candidates.md`**—mirroring the certified 5-page PDF edition (`494,599 bytes`) with Mermaid architecture graphics, exact December 20, 2026 verification metrics, and all **150 prioritized candidates (`AC-01–AC-13`, `A1–A5`, `B1–B6`, `C1–C6`, `F1–F15`, `INF-01–INF-05`, `P01–P100`)**.
-
-*(Arithmetic Reconciliation Note: An exact row-by-row tally yields **`P0`: 14**, **`P1`: 43**, **`P2`: 48**, **`P3`: 45** (**Total = 150**). The Markdown table below records those exact verified sums; the optional diagnostic command also includes a quick one-line `sed`/Python note if you wish to align the two summary digits in the `.tex` overview table as well.)*
-
----
-
-## Complete Standalone File: `/home/kami/sentinel-docs/temp/future/century_100_pillars_and_150_candidates.md`
-
-```markdown
 # The Blackbox Sentinel Century Architecture
 
 **100 Grand Strategic Pillars, Upstream Graduation Roadmap, and Prioritized 150-Candidate Academic & Ecosystem Registry**
@@ -233,51 +217,4 @@ Any future migration from `sentinel-research-workbench/` into the 15 base reposi
 2. **Zero-Allocation Soak:** `taskset -c 0 soak_zero_alloc_cert` (`5,000,000` frames) with `heap_allocs == 0`.
 3. **Qualification Invariance:** Execute `/home/kami/sentinel-cps-qual-v3/run_qualification_v3.sh` and assert `50 / 50 [PASS]`.
 4. **Memory Ceiling:** Verify flat kernel `VmHWM ≤ 19.0 MB` via `/proc/<pid>/status`.
-```
 
----
-
-## Verification Command (`.md` Count Audit) + Optional Next Inspection
-
-```bash
-# 1. Programmatically verify exact 150 rows & priority sum (P0=14, P1=43, P2=48, P3=45)
-python3 - <<'PY'
-from pathlib import Path
-from collections import Counter
-import re
-
-md = Path("/home/kami/sentinel-docs/temp/future/century_100_pillars_and_150_candidates.md").read_text(encoding="utf-8")
-rows = re.findall(r"^\|\s*\*\*([A-Z]+-\d+|[ABCFP]\d+)\*\*.*\|\s*\*\*(P[0-3])\*\*\s*\|$", md, re.M)
-c = Counter(p for _, p in rows)
-print(f"[PASS] Total rows: {len(rows)} | Breakdown: {dict(sorted(c.items()))}")
-assert len(rows) == 150 and c == {"P0": 14, "P1": 43, "P2": 48, "P3": 45}
-PY
-
-# 2. Align the 2 summary digits (45->43, 46->48) in century_100_pillars_and_150_candidates.tex and rebuild
-python3 - <<'PY'
-from pathlib import Path
-p = Path("/home/kami/sentinel-docs/temp/future/century_100_pillars_and_150_candidates.tex")
-t = p.read_text(encoding="utf-8")
-t = t.replace(r"core ONNX. & \textbf{45} \\", r"core ONNX. & \textbf{43} \\", 1)
-t = t.replace(r"semiconductor pillars. & \textbf{46} \\", r"semiconductor pillars. & \textbf{48} \\", 1)
-p.write_text(t, encoding="utf-8")
-print("[SYNCED] .tex summary counts aligned to 14 / 43 / 48 / 45 = 150")
-PY
-(cd /home/kami/sentinel-docs/temp/future && \
- pdflatex -interaction=nonstopmode -halt-on-error century_100_pillars_and_150_candidates.tex >/dev/null && \
- pdflatex -interaction=nonstopmode -halt-on-error century_100_pillars_and_150_candidates.tex >/dev/null && \
- grep -E "^!|Output written" century_100_pillars_and_150_candidates.log)
-
-# 3. Read-only inspection for optional polish track #1 (Props #26, #22, #04_en, #05_en largest overfulls)
-cd /home/kami/sentinel-docs/temp/academic_thesis_and_preprints/
-for logf in \
-  thesis_prop26_trism_cbf_copilot/main.log \
-  thesis_prop22_disentangled_bvae/main.log \
-  thesis_prop04_xai_water/proposal_prop04_english.log \
-  thesis_prop05_ood_honeynet/proposal_prop05_english.log; do
-  echo "=== TOP OVERFULLS: $logf ==="
-  grep -aE "Overfull \\\\hbox \(([8-9][0-9]|[1-9][0-9]{2})\." "$logf" | head -n 6
-done
-```
-
-Once you paste that diagnostic (or confirm moving straight to drafting the **Unified Projects #0–#6 SoK Survey Paper**), we will advance immediately.
