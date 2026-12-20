@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+
+\emergencystretch 3em
+
+\begin{document}
+
+% =============================================================================
+% Page 1: Formal Cover Letter for EAAI / MSSP
+% =============================================================================
+\thispagestyle{empty}
+
+{\Large\bfseries\color{mauNavy} Kamran Saberifard}\\[2pt]
+{\footnotesize Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+Primary E-mail: \texttt{kamran.saberifard@stu.mehrastan.ac.ir} $\;\mid\;$ Web: \nolinkurl{https://www.aryorithm.com}\\
+Supplementary E-mails: \texttt{kamran.saberifard@aryorithm.com} $\;\mid\;$ \texttt{kamisaberi@gmail.com}}
+
+\vspace{6pt}
+{\color{mauTeal}\hrule height 1.2pt}
+\vspace{14pt}
+
+\textbf{Date:} December 20, 2026
+
+\textbf{To:} The Editor-in-Chief and Editorial Board\\
+\emph{Engineering Applications of Artificial Intelligence} / \emph{Mechanical Systems and Signal Processing} (Elsevier)
+
+\textbf{Subject:} Original Research Manuscript Submission --- \emph{``Physics-Disentangled Temporal $\beta$-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation''}
+
+Dear Editor-in-Chief,
+
+I am pleased to submit the original full-length research manuscript titled \emph{``Physics-Disentangled Temporal $\beta$-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation''} for consideration for publication.
+
+Deep anomaly detection in Industrial Control Systems (ICS) faces an entrenched operational challenge: standard reconstruction models conflate benign physical equipment aging (bearing wear, impeller cavitation, valve stiction) with malicious False Data Injection (FDI) attacks whenever both phenomena excite overlapping physical sensors. This conflation triggers 34.59\%--100.00\% Benign-Wear False Quarantine Rates (FQR), causing operator alarm fatigue and spurious plant shutdowns. Conversely, unsupervised disentanglement models (FactorVAE, $\beta$-TCVAE) lack physical conservation and temporal smoothness priors, breaking down under accelerated mechanical degradation.
+
+We introduce \texttt{PhysicsDisentangledTemporalBVAE}, a 261,830-parameter multi-scale dilated Temporal Convolutional $\beta$-VAE partitioning the latent manifold into nominal physics ($\mathbf{z}_{\text{phys}} \in \mathbb{R}^8$), monotonic mechanical wear ($\mathbf{z}_{\text{wear}} \in \mathbb{R}^4$), and cyber injections ($\mathbf{z}_{\text{cyber}} \in \mathbb{R}^4$). Key empirical highlights include:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Nonlinear Manifold Independence:} Enforces zero cross-covariance across 32 overlapping wear-and-cyber sensors via a differentiable RBF-kernel Hilbert--Schmidt Independence Criterion (HSIC), frame-level wear monotonicity priors, and Split-Conformal calibration ($\alpha=0.01$).
+    \item \textbf{Decisive False Quarantine Reduction:} Across five non-saturated stress regimes---including $3\times$ accelerated wear and 10~dB EMI---the model achieves \textbf{0.9827 macro F1} and \textbf{2.81\% FQR}, cutting false quarantines by \textbf{8.9$\times$--35.6$\times$} over all five SOTA baselines ($p \le 5.86 \times 10^{-3}$).
+    \item \textbf{Sub-50 Microsecond Edge Streaming:} Exported to a self-contained 589.88~KB ONNX binary that streams on a single-threaded CPU in \textbf{42.10~$\mu$s} (23,753.1~fps) alongside our 12.05~ns C++20 \texttt{ics-guard} Control Barrier Function interlock.
+    \item \textbf{Authentic Physical Hardware Validation:} Demonstrates high generalization across NASA 18650 Li-Ion aging cycles (\textbf{0.9639 F1}, $r_{\text{wear}}=0.9988$), real SKAB water loops (\textbf{0.8301 F1} vs.\ 0.1056 USAD), and UCI 6-axis robotics (\textbf{0.9503 F1}).
+\end{itemize}
+
+This manuscript represents original, unpublished work, is not under consideration elsewhere, and entails zero competing financial or personal interests. Supporting research artifacts are archived under permanent DOI \nolinkurl{10.5281/zenodo.23598779}.
+
+Thank you very much for your editorial review and consideration.
+
+Sincerely,
+
+\vspace{10pt}
+\textbf{Kamran Saberifard}\\
+Corresponding Author \& Principal Systems Architect\\
+Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+\texttt{kamran.saberifard@stu.mehrastan.ac.ir}
+
+% =============================================================================
+% Page 2: Elsevier Research Highlights (Strictly <= 85 Characters Per Bullet)
+% =============================================================================
+\newpage
+\thispagestyle{empty}
+
+{\Large\bfseries\color{mauNavy} Research Highlights}\\[8pt]
+\begin{minipage}{\linewidth}
+\small\textbf{Manuscript:}\\[3pt]
+\emph{Physics-Disentangled Temporal $\beta$-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation}
+\end{minipage}
+
+\vspace{8pt}
+{\color{mauTeal}\hrule height 1.0pt}
+\vspace{12pt}
+
+\emph{Elsevier Editorial Manager Submission Checklist: 5 bullets, each strictly $\le 85$ characters including spaces.}
+
+\vspace{10pt}
+\begin{itemize}[leftmargin=1.4em,itemsep=8pt]
+    \item Partitions latent space into nominal physics, mechanical wear, and cyber FDI.
+    \item RBF-HSIC kernel penalty enforces nonlinear independence across 32 sensors.
+    \item Cuts benign-wear false quarantines by 8.9x-35.6x across 5 SOTA baselines.
+    \item Sustains 0.9827 macro F1 and 2.81% FQR under 3x wear and 10 dB noise stress.
+    \item Single-threaded ONNX streams in 42.10 us (23,753 fps) with \$0.00 cloud egress.
+\end{itemize}
+
+\vspace{16pt}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Highlight \#} & \textbf{Char Count} & \textbf{Limit Check ($\le 85$ chars)} \\
+\midrule
+Highlight 1 & 77 & \textbf{[PASS]} \\
+Highlight 2 & 74 & \textbf{[PASS]} \\
+Highlight 3 & 74 & \textbf{[PASS]} \\
+Highlight 4 & 76 & \textbf{[PASS]} \\
+Highlight 5 & 78 & \textbf{[PASS]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{16pt}
+{\bfseries\color{mauNavy} Plain-Text Paste Block for Editorial Manager:}
+
+\begin{verbatim}
+* Partitions latent space into nominal physics, mechanical wear, and cyber FDI.
+* RBF-HSIC kernel penalty enforces nonlinear independence across 32 sensors.
+* Cuts benign-wear false quarantines by 8.9x-35.6x across 5 SOTA baselines.
+* Sustains 0.9827 macro F1 and 2.81% FQR under 3x wear and 10 dB noise stress.
+* Single-threaded ONNX streams in 42.10 us (23,753 fps) with $0.00 cloud egress.
+\end{verbatim}
+
+\end{document}
