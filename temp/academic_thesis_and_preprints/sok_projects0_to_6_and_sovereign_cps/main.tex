@@ -139,10 +139,10 @@ Between September and December 2026, the research team conducted seven empirical
 \textbf{Project \#0} (OT/CPS Wire-to-HIL) & IEC 60870-5-104 ASDU, Modbus/TCP, spurious breaker trips & 111-ch ASDU extractor, swing-equation gate, analytical Nagumo CBF & $<12.5\,\mu\text{s}$ extraction; $2{,}628\,\text{ns}$ trip reject; $118\,\text{ns}$ benign Modbus & $0.0\%$ benign false blocks; $65\text{--}79\,\text{ns}$ CBF mean; $0\,\text{B}$ heap soak \\
 \textbf{Project \#1} (Kernel \& 5G Security) & 5G GTP-U encapsulation, volumetric UDP floods, $W\oplus X$ shellcode & CO-RE eBPF/XDP, BPF-LSM pre-exec hook, nested GTP-U dissector & $13.22\,\text{ns}$ GTP-U; $43.4\,\text{ns}$ driver XDP; $<0.84\,\mu\text{s}$ generic XDP & $0.0\,\mu\text{s}$ TOCTOU (\texttt{-EACCES}); $0.0\%$ exploit survival; 0 pkt leak \\
 \textbf{Project \#2} (Edge GenAI Guardrails) & Prompt injection, jailbreaking, unauthorized physical action sets & Dual-gated \nolinkurl{Sentinel_TRiSM_CBF} (OpenVINO SLM + physical CBF) & $87.37\,\mu\text{s}$ risk score + $12.1\,\text{ns}$ CBF; $248.86\,\mu\text{s}$ pre-gate & \textbf{0.00\% UPAR} across 7/7 attack vectors; grounded C++20 fallback ($115\,\mu\text{s}$) \\
-\textbf{Project \#3} (Explainable AI & CF) & Cross-sensor Jacobian smearing, coupled 16-ch \& 570-ch water plant & Amortized Neural Shapley, SentinelCF QP, surgical sensor quarantine & $9.97\,\mu\text{s}$ (16-ch), $54.48\,\mu\text{s}$ (570-ch, $4{,}809\times$ vs.\ K-SHAP); $6.97\,\mu\text{s}$ CF & $96.33\%$ (16-ch) / $85.00\%$ (570-ch) Top-1; $94.19\text{--}97.33\%$ plant continuity \\
-\textbf{Project \#4} (RF Privacy & CSI) & Wireless RF jamming, telemetry replay, contactless biometric eavesdropping & 64-subcarrier Wi-Fi CSI sanitizer, lock-free volatile \texttt{ShmRing} & $16.01\,\text{ns}$ shared-memory pass-through & FQR $98.24\%\to 0.53\%$; Jam F1 $=0.9944$; $0.0\,\text{MB}$ persistent disk footprint \\
-\textbf{Project \#5} (Aerospace & Robotics) & CCSDS 133.0-B-2 telecommands, cobot collisions, Mars rover regolith slip & CCSDS frame dissector C-ABI, ISO/TS 15066 SSM, Burckhardt soil-slip CBF & $22.68\,\text{ns}$ CCSDS ($165\times$ vs.\ \texttt{ccsdspy}); $3.28\,\mu\text{s}$ cobot; $12.12\,\text{ns}$ rover & $0.0\%$ cobot collision; rover pitch bounded $\le 32.0^\circ$; 44.1\,Mpps dissection \\
-\textbf{Project \#6} (SIEM & SOAR Engine) & High-volume alert fatigue, multi-stage kill-chains, slow cloud SOAR response & MITRE ATT\&CK incident compressor, synchronous C++20 action dispatcher & $6.97\,\text{ms}$ fusion pass; $4.39\,\mu\text{s}$ local synchronous SOAR dispatch & $24{,}059\to 6$ alerts ($4{,}009.8\times$ compression); $0.0\%$ unsafe containment leak \\
+\textbf{Project \#3} (Explainable AI \& CF) & Cross-sensor Jacobian smearing, coupled 16-ch \& 570-ch water plant & Amortized Neural Shapley, SentinelCF QP, surgical sensor quarantine & $9.97\,\mu\text{s}$ (16-ch), $54.48\,\mu\text{s}$ (570-ch, $4{,}809\times$ vs.\ K-SHAP); $6.97\,\mu\text{s}$ CF & $96.33\%$ (16-ch) / $85.00\%$ (570-ch) Top-1; $94.19\text{--}97.33\%$ plant continuity \\
+\textbf{Project \#4} (RF Privacy \& CSI) & Wireless RF jamming, telemetry replay, contactless biometric eavesdropping & 64-subcarrier Wi-Fi CSI sanitizer, lock-free volatile \texttt{ShmRing} & $16.01\,\text{ns}$ shared-memory pass-through & FQR $98.24\%\to 0.53\%$; Jam F1 $=0.9944$; $0.0\,\text{MB}$ persistent disk footprint \\
+\textbf{Project \#5} (Aerospace \& Robotics) & CCSDS 133.0-B-2 telecommands, cobot collisions, Mars rover regolith slip & CCSDS frame dissector C-ABI, ISO/TS 15066 SSM, Burckhardt soil-slip CBF & $22.68\,\text{ns}$ CCSDS ($165\times$ vs.\ \texttt{ccsdspy}); $3.28\,\mu\text{s}$ cobot; $12.12\,\text{ns}$ rover & $0.0\%$ cobot collision; rover pitch bounded $\le 32.0^\circ$; 44.1\,Mpps dissection \\
+\textbf{Project \#6} (SIEM \& SOAR Engine) & High-volume alert fatigue, multi-stage kill-chains, slow cloud SOAR response & MITRE ATT\&CK incident compressor, synchronous C++20 action dispatcher & $6.97\,\text{ms}$ fusion pass; $4.39\,\mu\text{s}$ local synchronous SOAR dispatch & $24{,}059\to 6$ alerts ($4{,}009.8\times$ compression); $0.0\%$ unsafe containment leak \\
 \midrule
 \textbf{Sovereign SOC} (Cluster Suite) & Multi-node cluster fire-drills, APT campaigns, mechanical wear drift & Online RLS-CBF, 1D Spectral FNO, TPM 2.0 attestation, \texttt{ML-KEM-768} & $0.12\,\mu\text{s}$ RLS step; $4.77\,\mu\text{s}$ FNO fault; $14.20\,\mu\text{s}$ PQC encaps & $5\text{M}$-frame soak: $0\,\text{B}$ heap, $18.9\,\text{MB}$ flat $\mathrm{VmHWM}$; $5.0\times$ alert fusion \\
 \bottomrule
@@ -152,7 +152,7 @@ Between September and December 2026, the research team conducted seven empirical
 \subsection{Project \#0: OT Wire-to-HIL Defense}
 Project~\#0 established baseline physical protection over electrical grid protocols (IEC~60870-5-104 and Modbus/TCP). By implementing zero-heap protocol parsers in native C++20, the engine extracts 111 electrical features in under $12.5\,\mu\text{s}$ and evaluates generator swing equations ($M \ddot{\delta} + D \dot{\delta} = P_m - P_e$) to reject spurious trip commands in $2{,}628\,\text{ns}$. Benign holding register reads pass in $118\,\text{ns}$ with zero false blocks.
 
-\subsection{Project \#1: In-Kernel 5G & BPF-LSM Memory Protection}
+\subsection{Project \#1: In-Kernel 5G \& BPF-LSM Memory Protection}
 Project~\#1 explored line-rate packet mitigation and memory integrity. Utilizing Extended Berkeley Packet Filters (eBPF) and the eXpress Data Path (XDP), malicious traffic is dropped at the network interface card driver level within $43.4\,\text{ns}$ ($<0.84\,\mu\text{s}$ generic). In parallel, Linux Security Module (BPF-LSM) hooks intercept \nolinkurl{security_file_mprotect} and \nolinkurl{security_mmap_file}, blocking $W\oplus X$ shellcode allocations synchronously (\texttt{-EACCES}) with a provable $0.0\,\mu\text{s}$ TOCTOU execution window.
 
 \subsection{Project \#2: Dual-Gated Edge Generative AI}
@@ -161,13 +161,13 @@ Project~\#2 addressed vulnerabilities arising from Large and Small Language Mode
 \subsection{Project \#3: Real-Time Explainability and Counterfactual Recourse}
 Project~\#3 resolved the explanation-latency paradox in high-dimensional plants. Traditional KernelSHAP requires hundreds of forward passes ($80.84\,\text{ms}$ on 570 sensors). Project~\#3 introduced Amortized Neural Shapley surrogates that output exact attribution vectors in a single forward pass ($9.97\,\mu\text{s}$ on 16 channels; $54.48\,\mu\text{s}$ on 570 channels, representing a $4{,}809.3\times$ speedup). Furthermore, by training a sub-basin inverse Jacobian de-smearing head, root-cause localization rose from $41.00\%$ to $97.33\%$, enabling surgical sensor quarantine that preserves $94.19\%\text{--}97.33\%$ plant operational uptime.
 
-\subsection{Project \#4: Contactless Cyber-Health & Zero-Disk Privacy}
+\subsection{Project \#4: Contactless Cyber-Health \& Zero-Disk Privacy}
 Project~\#4 evaluated non-invasive physical monitoring via 64-subcarrier Wi-Fi Channel State Information (CSI). The engine detects physical presence and RF jamming attacks ($F1 = 0.9944$) while reducing the False Quarantine Rate (FQR) from $98.24\%$ to $0.53\%$. Telemetry streams pass through lock-free volatile shared-memory rings (\texttt{ShmRing}) in $16.01\,\text{ns}$, maintaining a verified $0.0\,\text{MB}$ persistent disk footprint to satisfy strict data privacy requirements.
 
-\subsection{Project \#5: Aerospace Telecommands & Cobot Functional Safety}
+\subsection{Project \#5: Aerospace Telecommands \& Cobot Functional Safety}
 Project~\#5 benchmarked mission-critical aerospace and collaborative robotics protocols. A native C-ABI dissector parses NASA Europa Clipper CCSDS 133.0-B-2 telecommands and validates CCITT CRC-16 checksums in $22.68\,\text{ns}$ ($165\times$ faster than \texttt{ccsdspy}). In robotics, a continuous ISO/TS 15066 Speed and Separation Monitoring (SSM) barrier halts collaborative manipulators in $3.28\,\mu\text{s}$ with zero boundary breaches, while a Burckhardt regolith slip barrier evaluates rover pitch constraints in $12.12\,\text{ns}$.
 
-\subsection{Project \#6: Sovereign SIEM Correlation & Synchronous SOAR}
+\subsection{Project \#6: Sovereign SIEM Correlation \& Synchronous SOAR}
 Project~\#6 evaluated high-volume incident triage. A MITRE ATT\&CK causal aggregator compresses $24{,}059$ raw security alerts into 6 multi-stage incidents ($4{,}009.8\times$ compression) in $6.97\,\text{ms}$. A synchronous C++20 Security Orchestration, Automation, and Response (SOAR) dispatcher executes local containment actions in $4.39\,\mu\text{s}$ with $0.0\%$ unsafe leakage, recording all forensic evidence into SHA-256 chained binary \texttt{.slab} blocks.
 
 \section{Cross-Cutting Theoretical Formulations}
@@ -210,6 +210,40 @@ By exchangeability, any future benign state $\mathbf{x}_{n+1}$ satisfies $\mathb
 
 \subsection{Principle 4: Sub-Basin Folded Smearing Elimination}
 In physically coupled infrastructure, primary faults cascade through the plant Jacobian $(\mathbf{I}+\mathbf{C})$, contaminating downstream sensor readings. Traditional autoencoders smear reconstruction errors across healthy channels. By partitioning $D=570$ channels into $B_{\text{sub}} = \lceil D/16 \rceil = 36$ parallel 16-channel sub-basins conditioned on global latent context $\mathbf{z}$, parameter cardinality is reduced by $1{,}296\times$ and sample efficiency is increased by $36\times$, eliminating cross-sensor attribution smearing.
+
+\begin{figure}[!t]
+\centering
+\resizebox{0.96\columnwidth}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+    xbar,
+    xmode=log,
+    bar width=9pt,
+    width=9.2cm,
+    height=5.6cm,
+    xmin=5, xmax=200000000,
+    xlabel={Per-Event Latency (ns, Log Scale --- Lower Better)},
+    symbolic y coords={KSHAP, Suricata, SLMPre, FNO, SOAR, Cobot, CCSDS, XDPDrv, Modbus},
+    ytick=data,
+    yticklabels={KernelSHAP-320, Suricata 8 (1-core), SLM Pre-Gate, 1D-FNO Fault, Sync SOAR, Cobot SSM, CCSDS 133.0, XDP Driver Drop, \texttt{ics-guard} Modbus},
+    xmajorgrids=true,
+    grid style=dashed,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny}
+]
+\addplot[fill=mauTeal] coordinates {
+    (18.62,Modbus) (43.4,XDPDrv) (22.68,CCSDS) (3280,Cobot)
+    (4390,SOAR) (4770,FNO) (248860,SLMPre)
+};
+\addplot[fill=mauRed] coordinates {
+    (44500,Suricata) (80835800,KSHAP)
+};
+\end{axis}
+\end{tikzpicture}%
+}
+\caption{Six-order-of-magnitude latency span separating deterministic C++20/eBPF layers (teal) from software IDS and iterative XAI baselines (red).}
+\label{fig:latency_ladder}
+\end{figure}
 
 \section{Synthesis of Enhanced Digital-Twin Propositions}
 \label{sec:props}
