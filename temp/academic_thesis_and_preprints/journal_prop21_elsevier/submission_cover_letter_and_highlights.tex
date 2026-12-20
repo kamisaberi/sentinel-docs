@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+
+\emergencystretch 3em
+
+\begin{document}
+
+% =============================================================================
+% Page 1: Formal Cover Letter for EAAI / RESS
+% =============================================================================
+\thispagestyle{empty}
+
+{\Large\bfseries\color{mauNavy} Kamran Saberifard}\\[2pt]
+{\footnotesize Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+Primary E-mail: \texttt{kamran.saberifard@stu.mehrastan.ac.ir} $\;\mid\;$ Web: \nolinkurl{https://www.aryorithm.com}\\
+Supplementary E-mails: \texttt{kamran.saberifard@aryorithm.com} $\;\mid\;$ \texttt{kamisaberi@gmail.com}}
+
+\vspace{6pt}
+{\color{mauTeal}\hrule height 1.2pt}
+\vspace{14pt}
+
+\textbf{Date:} December 20, 2026
+
+\textbf{To:} The Editor-in-Chief and Editorial Board\\
+\emph{Engineering Applications of Artificial Intelligence} / \emph{Reliability Engineering \& System Safety} (Elsevier)
+
+\textbf{Subject:} Original Research Manuscript Submission --- \emph{``Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery''}
+
+Dear Editor-in-Chief,
+
+I am pleased to submit the original full-length research manuscript titled \emph{``Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery''} for consideration for publication.
+
+Explainable Artificial Intelligence (XAI) in Industrial Control Systems (ICS) has predominantly focused on post-hoc feature attribution, leaving plant operators with a binary choice between tolerating physical sabotage or triggering whole-plant emergency shutdowns. Conversely, conventional counterfactual recourse algorithms (Wachter, DiCE, REVISE, C-CHVAE) rely on slow iterative optimization ($40\text{--}320$ passes) that violates 10~ms programmable logic controller (PLC) scan cycles while ignoring coupled physical dynamics and actuator degradation.
+
+This paper introduces \texttt{DTC-CBFNet}, a 267,577-parameter multi-scale dilated Temporal Convolutional Network (TCN) and Transformer incorporating a differentiable two-step Input-to-State Stable (ISS) Projected Nagumo Control Barrier Function (CBF) layer calibrated via finite-sample Split-Conformal prediction. Key empirical highlights include:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+    \item \textbf{Sub-Millisecond Single-Pass Recourse:} Streams in \textbf{172.61~$\mu$s} (5,793.5~fps) on a single-threaded CPU edge gateway via a self-contained 375.09~KB ONNX binary, delivering \textbf{66.0$\times$--191.4$\times$} speedups over iterative SOTA baselines.
+    \item \textbf{Guaranteed Physical Feasibility:} Across five non-saturated stress regimes on a 64-sensor, 8-actuator coupled plant---including 30\% actuator degradation and 10~dB EMI---the model achieves \textbf{100.00\% physical CBF feasibility} and \textbf{100.00\% plant uptime} at \textbf{1.98$\times$ lower $L_1$ control cost} than Wachter ($p = 1.95 \times 10^{-3}$).
+    \item \textbf{Authentic Physical Hardware Validation:} Generalizes across real SKAB water loops (\textbf{100.00\%} feasibility, 19.02~$\mu$s inference), NASA 18650 Li-Ion discharge cycles (\textbf{93.44\%} vs.\ 32.46\% Wachter), and UCI 6-axis robotics (\textbf{62.75\%} vs.\ 45.10\% Wachter).
+    \item \textbf{Deterministic In-Kernel Enforcement:} Tightly integrates with our 12.05~ns C++20 \texttt{ics-guard} Control Barrier Function interlock, mathematically guaranteeing forward invariance under bounded adversarial disturbances.
+\end{itemize}
+
+This manuscript represents original, unpublished work, is not under consideration elsewhere, and entails zero competing financial or personal interests. Supporting research artifacts are archived under permanent DOI \nolinkurl{10.5281/zenodo.23598779}.
+
+Thank you very much for your editorial review and consideration.
+
+Sincerely,
+
+\vspace{10pt}
+\textbf{Kamran Saberifard}\\
+Corresponding Author \& Principal Systems Architect\\
+Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+\texttt{kamran.saberifard@stu.mehrastan.ac.ir}
+
+% =============================================================================
+% Page 2: Elsevier Research Highlights (Strictly <= 85 Characters Per Bullet)
+% =============================================================================
+\newpage
+\thispagestyle{empty}
+
+{\Large\bfseries\color{mauNavy} Research Highlights}\\[8pt]
+\begin{minipage}{\linewidth}
+\small\textbf{Manuscript:}\\[3pt]
+\emph{Amortized Input-to-State Stable Conformal Counterfactual Recourse for Zero-Trip Cyber-Physical Recovery}
+\end{minipage}
+
+\vspace{8pt}
+{\color{mauTeal}\hrule height 1.0pt}
+\vspace{12pt}
+
+\emph{Elsevier Editorial Manager Submission Checklist: 5 bullets, each strictly $\le 85$ characters including spaces.}
+
+\vspace{10pt}
+\begin{itemize}[leftmargin=1.4em,itemsep=8pt]
+    \item DTC-CBFNet delivers real-time counterfactual recourse in 172.61 us on CPU.
+    \item Guarantees 100.00\% physical CBF feasibility under 30\% actuator degradation.
+    \item Split-conformal prediction bounds recourse error without heuristic scaling.
+    \item Achieves 100.00\% plant uptime at 1.98x lower L1 control cost than Wachter.
+    \item Generalizes to real SKAB water loops (19.02 us) and NASA 18650 Li-ion cells.
+\end{itemize}
+
+\vspace{16pt}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Highlight \#} & \textbf{Char Count} & \textbf{Limit Check ($\le 85$ chars)} \\
+\midrule
+Highlight 1 & 74 & \textbf{[PASS]} \\
+Highlight 2 & 75 & \textbf{[PASS]} \\
+Highlight 3 & 76 & \textbf{[PASS]} \\
+Highlight 4 & 74 & \textbf{[PASS]} \\
+Highlight 5 & 76 & \textbf{[PASS]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{16pt}
+{\bfseries\color{mauNavy} Plain-Text Paste Block for Editorial Manager:}
+
+\begin{verbatim}
+* DTC-CBFNet delivers real-time counterfactual recourse in 172.61 us on CPU.
+* Guarantees 100.00% physical CBF feasibility under 30% actuator degradation.
+* Split-conformal prediction bounds recourse error without heuristic scaling.
+* Achieves 100.00% plant uptime at 1.98x lower L1 control cost than Wachter.
+* Generalizes to real SKAB water loops (19.02 us) and NASA 18650 Li-ion cells.
+\end{verbatim}
+
+\end{document}
