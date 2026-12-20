@@ -15,6 +15,7 @@
 
 \biboptions{numbers,sort&compress}
 \emergencystretch 3em
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
 
 \hypersetup{
     colorlinks=true,
@@ -379,7 +380,7 @@ Compliance auditors require signed, human-readable documentation. Rather than re
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{lXXXXXXXX}
+\begin{tabularx}{\textwidth}{lYYYYYYYY}
 \toprule
 \textbf{Evaluation Dimension} & \textbf{Blackbox Sentinel} & \textbf{Splunk ES} & \textbf{Microsoft Sentinel} & \textbf{CrowdStrike Falcon} & \textbf{Claroty xDome} & \textbf{Nozomi Guardian} & \textbf{Dragos Platform} & \textbf{Suricata 8 / Falco} \\
 \midrule
@@ -411,7 +412,7 @@ Table~\ref{tab:comp_matrix} provides a comprehensive comparative evaluation acro
 \subsection{Experimental Environment}
 Evaluations were conducted across a dual-environment configuration:
 \begin{enumerate}
-    \item \textbf{Host Silicon Hardware-in-the-Loop (HIL) Rig:} Bare-metal Intel Core i9-14900K processor (24 cores, 32 threads, up to 6.0\,GHz), 64\,GB DDR5-5600 RAM, executing Ubuntu 26.04 LTS under Linux kernel \texttt{7.0.0-48-generic} with active \texttt{bpf\_lsm} and Linux IMA.
+    \item \textbf{Host Silicon Hardware-in-the-Loop (HIL) Rig:} Bare-metal Intel Core i9-14900K processor (24 cores, 32 threads, up to 6.0\,GHz), 64\,GB DDR5-5600 RAM, executing Ubuntu 26.04 LTS under Linux kernel \nolinkurl{7.0.0-48-generic} with active \texttt{bpf\_lsm} and Linux IMA.
     \item \textbf{Isolated Multi-Node VMware Segment:} An isolated virtual Layer-2/Layer-3 network (\nolinkurl{10.50.0.0/24}) interconnecting VM-1 (Manager, \texttt{10.50.0.10}), VM-2 (IT/Canary Client, \texttt{10.50.0.20}), VM-3 (OT/CPS Client, \texttt{10.50.0.30}), and VM-4 (Kali Adversary, \texttt{10.50.0.40--43}).
 \end{enumerate}
 
@@ -504,9 +505,9 @@ Future extensions will explore the formal integration of Physics-Informed Neural
 \label{sec:conclusion}
 The Blackbox Sentinel Sovereign Cyber-Physical SOC resolves the foundational trade-offs that have long constrained critical infrastructure security: latency versus depth of inspection, automated response versus physical safety, and artificial intelligence integration versus data sovereignty. By unifying synchronous in-kernel BPF-LSM and eBPF/XDP mitigation, online parameter-adaptive Control Barrier Functions, 1D Spectral Fourier Neural Operators, post-quantum ML-KEM-768 federated mesh networking, and court-admissible PDF-1.4 audit generation, the platform demonstrates that zero-cloud-egress architectures establish an unassailable defensive moat.
 
-The complete software suite is commercially packaged into standalone Ubuntu 26.04 LTS Debian archives (\texttt{sentinel-soc-manager\_1.0.0\_amd64.deb}, \texttt{sentinel-soc-client\_1.0.0\_amd64.deb}, and \texttt{sentinel-studio-qt\_1.0.0\_amd64.deb}). All reported empirical figures, ONNX models, eBPF C sources, and test scripts are available on disk within the repository.
+The complete software suite is commercially packaged into standalone Ubuntu 26.04 LTS Debian archives (\nolinkurl{sentinel-soc-manager_1.0.0_amd64.deb}, \nolinkurl{sentinel-soc-client_1.0.0_amd64.deb}, and \nolinkurl{sentinel-studio-qt_1.0.0_amd64.deb}). All reported empirical figures, ONNX models, eBPF C sources, and test scripts are available on disk within the repository.
 
-\begin{thebibliography}{25}
+\begin{thebibliography}{22}
 
 \bibitem{saberifard2026ssrn}
 K.~Saberifard, ``Autonomous Air-Gapped Cyber-Physical Threat Defense Architecture: Formalization, In-Kernel Mitigation, and 14-Dimensional Comparative Evaluation of the Blackbox Sentinel XDR Platform,'' \emph{Elsevier SSRN Electronic Journal}, 2026. DOI: \href{https://doi.org/10.2139/ssrn.7753821}{\nolinkurl{10.2139/ssrn.7753821}}.
