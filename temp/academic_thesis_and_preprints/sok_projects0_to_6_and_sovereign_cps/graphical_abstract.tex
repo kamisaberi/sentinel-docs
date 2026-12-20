@@ -1,0 +1,91 @@
+\documentclass[tikz,border=8pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauPurple}{HTML}{5B21B6}
+\definecolor{mauRed}{HTML}{B91C1C}
+\definecolor{bandBg}{HTML}{E2E8F0}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily,
+    hdr/.style={rectangle, rounded corners=4pt, fill=mauNavy, text=white, minimum width=18.4cm, minimum height=1.18cm, align=center},
+    card/.style={rectangle, rounded corners=5pt, draw=#1, line width=1.15pt, fill=#1!6, minimum width=5.7cm, minimum height=4.1cm, inner sep=7pt},
+    pill/.style={rectangle, rounded corners=3pt, fill=#1, text=white, font=\bfseries\scriptsize, minimum width=5.3cm, minimum height=0.52cm, align=center},
+    kpi/.style={rectangle, rounded corners=4pt, fill=white, draw=mauNavy!35, line width=0.8pt, minimum width=3.46cm, minimum height=0.98cm, align=center},
+    arr/.style={-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.4pt, draw=mauNavy}
+]
+
+    % Top Title Banner
+    \node[hdr] (banner) at (0, 3.35) {%
+        {\large\bfseries Systematization of Knowledge: Sovereign Sub-Microsecond Cyber-Physical Defense}\\[2pt]
+        {\scriptsize Pinned-Silicon Synthesis of Projects \#0--\#6, Five Enhanced Live Digital Twins, and the Sovereign CPS-SOC $\cdot$ K.~Saberifard, Mehr Astan University}%
+    };
+
+    % Card 1: Wire & Kernel Fast-Path
+    \node[card=mauRed] (c1) at (-6.2, 0.35) {};
+    \node[pill=mauRed] at (-6.2, 2.02) {TIER 0--1: KERNEL \& HARDWARE FAST-PATH};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (-6.2, 1.58) {%
+        \textbf{SmartNIC TCAM \& Driver XDP (Proj \#1)}\\
+        $43.4\,\text{ns}$ driver drop $\cdot$ line-rate hardware offload\\[5pt]
+        \textbf{BPF-LSM Synchronous W$\oplus$X Block}\\
+        \texttt{-EACCES} pre-execution $\cdot$ \textbf{0.0\,$\mu$s TOCTOU}\\[5pt]
+        \textbf{Space \& OT Wire Dissectors (Proj \#0, \#5)}\\
+        CCSDS 133.0 in $22.68\,\text{ns}$ ($165\times$) $\cdot$ 5G GTP-U $13.22\,\text{ns}$\\
+        Modbus 118\,ns $\cdot$ 111-ch ASDU $<12.5\,\mu\text{s}$%
+    };
+
+    % Card 2: Analytical Invariants & Edge AI
+    \node[card=mauTeal] (c2) at (0.0, 0.35) {};
+    \node[pill=mauTeal] at (0.0, 2.02) {TIER 1--2: ANALYTICAL CBFs \& EDGE AI};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (0.0, 1.58) {%
+        \textbf{Analytical Nagumo CBFs (Proj \#0, \#5)}\\
+        Zero-heap $12.05\text{--}79\,\text{ns}$ gate $\cdot$ Cobot SSM $3.28\,\mu\text{s}$\\[5pt]
+        \textbf{Amortized Neural Shapley (Proj \#3, Prop \#04)}\\
+        $9.97\text{--}54.48\,\mu\text{s}$ single-pass ($4{,}809\times$ vs.\ K-SHAP)\\
+        $96.33\%$ Top-1 $\cdot$ $97.33\%$ surgical continuity\\[5pt]
+        \textbf{Dual-Gated TRiSM+CBF Copilot (Proj \#2)}\\
+        $87.37\,\mu\text{s}$ risk score + $12.1\,\text{ns}$ CBF $\cdot$ \textbf{0.00\% UPAR}%
+    };
+
+    % Card 3: Deception, TTB & Governance
+    \node[card=mauNavy] (c3) at (6.2, 0.35) {};
+    \node[pill=mauNavy] at (6.2, 2.02) {TIER 3--4: DECEPTION, PQC \& GOVERNANCE};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (6.2, 1.58) {%
+        \textbf{Conformalized Deep Survival TTB (Prop \#17 v2)}\\
+        $3.88\text{--}9.94\,\text{ms}$ MAE $\cdot$ \textbf{-84.8\% jerk cut} $\cdot$ 0\% false\\[5pt]
+        \textbf{Entropy-Gated RK4 HoneyNet (Prop \#05)}\\
+        Tri-modal OOD ($0.9994\text{--}1.0000$ AUROC on SKAB/TRITON)\\[5pt]
+        \textbf{Sovereign SIEM \& PQC Mesh (Proj \#6, SOC)}\\
+        $4{,}009.8\times$ alert compression $\cdot$ SOAR in $4.39\,\mu\text{s}$\\
+        NIST FIPS 203 \texttt{ML-KEM-768} $\cdot$ Native PDF-1.4%
+    };
+
+    % Arrows connecting cards
+    \draw[arr] (c1.east) -- (c2.west);
+    \draw[arr] (c2.east) -- (c3.west);
+
+    % Bottom KPI Ribbon
+    \node[rectangle, rounded corners=4pt, fill=bandBg, minimum width=18.4cm, minimum height=1.42cm] (ribbon) at (0, -2.75) {};
+
+    \node[kpi] at (-7.35, -2.75) {{\large\bfseries\color{mauRed} $0.0\,\mu\text{s}$}\\{\tiny TOCTOU Window (BPF-LSM)}};
+    \node[kpi] at (-3.68, -2.75) {{\large\bfseries\color{mauNavy} $43.4\,\text{ns}$}\\{\tiny XDP Driver-Mode Drop}};
+    \node[kpi] at (0.0, -2.75) {{\large\bfseries\color{mauTeal} $0.00\%$}\\{\tiny UPAR (Dual-Gated SLM)}};
+    \node[kpi] at (3.68, -2.75) {{\large\bfseries\color{mauAmber} $-84.8\%$}\\{\tiny Peak Jerk Reduction}};
+    \node[kpi] at (7.35, -2.75) {{\large\bfseries\color{mauPurple} $\$0.00$}\\{\tiny Cloud Egress / GB}};
+
+    % Footer Provenance
+    \node[font=\tiny\color{mauNavy!80}] at (0, -3.72) {%
+        Synthesizing Projects \#0--\#6 (49 Benchmark Reports), 5 Live Enhanced Propositions (Scenarios 51--78), and Sovereign SOC $\cdot$ DOIs: \texttt{10.5281/zenodo.23598779} $\cdot$ \texttt{10.2139/ssrn.7753821}%
+    };
+
+\end{tikzpicture}
+\end{document}
