@@ -5,6 +5,9 @@ to sentinel-docs and registers it in mkdocs.yml.
 Author: Kamran Saberifard — Mehr Astan University (kamran.saberifard@stu.mehrastan.ac.ir)
 """
 
+
+
+
 from pathlib import Path
 
 DOCS_ROOT = Path("/home/kami/sentinel-docs")
