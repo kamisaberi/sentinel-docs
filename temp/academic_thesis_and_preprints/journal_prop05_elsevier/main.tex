@@ -21,6 +21,14 @@
 \usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\@corref#1{}%
+  \def\cnotenum{}%
+}
+\makeatother
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{definition}{Definition}
 \newtheorem{lemma}{Lemma}
@@ -390,7 +398,7 @@ Deep\_Mahalanobis\_OOD & 1.0000 & 1.0000 & 0.00\% & $4.331\,\mu\text{s}$ \\
 }
 \end{table}
 
-\subsection{Hard Near-OOD & Industrial EMI Stress Testing}
+\subsection{Hard Near-OOD \& Industrial EMI Stress Testing}
 Because clean synthetic splits saturate all detectors at $1.0000$ AUROC ($p=1.0$), Stage~6 subjects all six SOTA detectors to five realistic Near-OOD mimicry and electromagnetic interference (EMI) regimes (\cref{tab:near_ood}). Under low-amplitude drift, protocol replay with jitter, and $20\text{--}10\,\text{dB}$ EMI, logit-based MSP, ODIN, Energy-OOD, and even 10-pass MC-Dropout collapse into the $0.3831\text{--}0.7451$ AUROC range ($57.19\%\text{--}88.52\%$ FPR95), while latent Mahalanobis falls to $0.3743$ ($76.35\%$ FPR95) under $10\,\text{dB}$ EMI. In stark contrast, \textbf{Proposed Shannon-AE-Conformal XDR} sustains $\mathbf{0.9996\text{--}1.0000}$ AUROC with $\mathbf{0.00\%\text{--}0.03\%}$ FPR95 across all five regimes ($p = 1.95 \times 10^{-3}$, 10-fold paired Wilcoxon vs.\ MSP and Energy).
 
 \begin{table*}[t]
@@ -412,7 +420,7 @@ Severe EMI ($\text{SNR} = 10\,\text{dB}$) & 0.4212 / 75.36\% & 0.4730 / 65.28\% 
 }
 \end{table*}
 
-\subsection{Component Ablation & Closed-Loop Deception}
+\subsection{Component Ablation \& Closed-Loop Deception}
 \Cref{tab:ablation} isolates the contribution of each modality on the combined Mimicry + Drift workload. Shannon entropy alone attains $0.8022$ AUROC ($85.25\%$ FPR95) and Mahalanobis alone reaches $0.9679$ ($19.17\%$ FPR95), confirming that manifold reconstruction surprise is indispensable against coordinate-level mimicry ($1.0000$ AUROC, $0.00\%$ FPR95), while Shannon entropy and Mahalanobis provide discriminative separation on temporal semantic shifts. Across $3{,}186$ unseen zero-day frames spanning Triton, Stuxnet, mimicry, drift, and replay attacks, Split-Conformal gating at $\alpha = 0.02$ ($\hat{q}=2.0650$) isolates $\mathbf{3{,}185/3{,}186}$ ($\mathbf{99.97\%}$) into \texttt{mock\_plc} with $2.89\%$ benign redirection and $\mathbf{0}$ unauthorized physical breaches.
 
 \begin{table}[htbp]
@@ -440,7 +448,7 @@ $\alpha = 0.05$ ($\hat{q}=1.4766$) & $3{,}185/3{,}186$ ($99.97\%$) & $6.00\%$ & 
 }
 \end{table}
 
-\subsection{Real SKAB Cross-Faults & Genuine \texttt{TRITON} Wire Traffic}
+\subsection{Real SKAB Cross-Faults \& Genuine \texttt{TRITON} Wire Traffic}
 \Cref{tab:real_ics} and \cref{fig:real_bars} evaluate temporal SOTA architectures—\texttt{1D-TCN}, \texttt{PatchTST} \cite{nie2023patchtst}, and \texttt{Selective-SSM (Mamba)} \cite{gu2023mamba}—on authentic real-world datasets using gap-separated exchangeable block splits:
 \begin{itemize}
     \item \textbf{Real SKAB Physical Cross-Faults:} When Valve-2 hydraulic faults and Rotor Imbalance faults ($658$ windows) are held out as unseen zero-days, logit-only \texttt{TCN-MSP} ($0.1011$ AUROC, $99.62\%$ FPR95) and \texttt{PatchTST-Energy} ($0.2786$ AUROC, $80.30\%$ FPR95) fail catastrophically due to boundary overconfidence, while \texttt{Selective-SSM (Mamba)} reaches only $0.5289$ AUROC ($56.82\%$ FPR95). Our proposed temporal Shannon-AE-Conformal model achieves $\mathbf{1.0000}$ AUROC and $\mathbf{0.00\%}$ FPR95 ($p = 1.95 \times 10^{-3}$), capturing $100.0\%$ of unseen Valve-2 and Rotor faults at just $\mathbf{0.38\%}$ empirical benign redirection ($\alpha = 0.02$) and streaming at $31.795\,\mu\text{s}$/window ($31{,}451.4\,\text{wps}$).
