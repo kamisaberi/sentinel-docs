@@ -91,7 +91,7 @@ Critical infrastructure operators require an open-set defense mechanism capable 
     \item Implement the 3-way autonomous \texttt{ModelRouter} dispatching packets across \texttt{XDP\_PASS} (low entropy + benign), $<0.84\,\mu\text{s}$ \texttt{XDP\_DROP} (low entropy + known attack), and \texttt{mock\_plc} HoneyNet redirection (high epistemic uncertainty).
     \item Apply distribution-free Split-Conformal calibration on a held-out calibration split ($\alpha \in \{0.01, 0.02, 0.05\}$) to rigorously bound benign false-redirection rates without heuristic ECE scaling.
     \item Validate across five hard Near-OOD/EMI stress regimes (stealthy coil mimicry, low-amplitude drift, protocol replay with jitter, $20\,\text{dB}$ and $10\,\text{dB}$ SNR) inside live Docker twin \texttt{Scenario 58} (\texttt{58\_dl\_shannon\_ood\_honeynet}).
-    \item Benchmark temporal extensions (\texttt{1D-TCN}, \texttt{PatchTST} \cite{nie2023patchtst}, \texttt{Mamba-SSM} \cite{gu2023mamba}, and \nolinkurl{Proposed_Temporal_Shannon_AE_Conformal}) on authentic \textbf{SKAB} physical cross-faults \cite{katser2020skab} and real \textbf{\texttt{triton\_malware\_exec.pcap}} ($896$ \texttt{pcapng} packets) + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures.
+    \item Benchmark temporal models (\texttt{1D-TCN}, \texttt{PatchTST} \cite{nie2023patchtst}, \texttt{Mamba} \cite{gu2023mamba}, \\\nolinkurl{Proposed_Temporal_Shannon_AE_Conformal}) on authentic \textbf{SKAB} physical cross-faults \cite{katser2020skab} and real \textbf{\texttt{triton\_malware\_exec.pcap}} ($896$ \texttt{pcapng} packets) + \textbf{\texttt{dnp3\_pipe.pcap}} wire captures.
 \end{enumerate}
 
 \subsection*{I. Research Questions (\textit{Porsesh-haye Pazhoohesh})}

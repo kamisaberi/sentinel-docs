@@ -87,7 +87,7 @@ Critical infrastructure operators require an explainable defense layer that pinp
 
 \textbf{Specific Objectives:}
 \begin{enumerate}
-    \item Formulate \nolinkurl{AmortizedNeuralShapleyXAINet} (and its temporal sequence extension \nolinkurl{TemporalNeuralShapleyXAINet}), combining a residual reconstruction autoencoder $f_\theta$ with a sub-basin folded de-smearing neural explainer head $g_\psi$ trained under root-cause supervision, Shapley completeness, and off-target $\ell_1$ smearing suppression.
+    \item Formulate the dual-head network \nolinkurl{AmortizedNeuralShapleyXAINet} \\(and temporal extension \nolinkurl{TemporalNeuralShapleyXAINet}), combining a residual reconstruction autoencoder $f_\theta$ with a sub-basin folded de-smearing neural explainer head $g_\psi$ trained under root-cause supervision, Shapley completeness, and off-target $\ell_1$ smearing suppression.
     \item Scale single-pass XAI attribution from a 16-channel live water-dosing bus ($30{,}264$ params, $126\,\text{KB}$ ONNX) to a full 570-sensor municipal water plant ($271{,}066$ params, $36$ parallel 16-channel sub-basins).
     \item Benchmark seven XAI paradigms (\texttt{Raw\_AE\_Residual}, \texttt{Grad\_x\_Input}, \texttt{IG-40}, \texttt{GradientSHAP}, \texttt{LIME-200}, \texttt{KernelSHAP-320}, and \texttt{Proposed}) across five coupled-physics and EMI stress regimes ($10\,\text{dB}$ SNR).
     \item Implement and validate closed-loop Surgical Sensor Quarantine inside \texttt{ics-guard} ($12.05\,\text{ns}$) to prevent whole-plant shutdowns.
@@ -122,7 +122,7 @@ This research bridges three established scholarly streams:
 Executed under Design Science Research Methodology (DSRM) across a 9-stage automated pipeline (\texttt{run\_enhanced\_prop04.sh}):
 \begin{itemize}
     \item \textbf{Stages 0--4 (Live Digital Twin \texttt{Scenario 57}):} Provisions \texttt{57\_dl\_xai\_water\_dosing} on \texttt{10.240.157.0/24} with \texttt{ics-guard} ($12.05\,\text{ns}$), polls live water anchors ($74.50\,^\circ\text{C}$, $1.24\,\text{mm/s}$, $\text{pH }7.32$), and evaluates baseline isometric residual XAI ($68.4\,\text{ns}$ SIMD gate, $7{,}755\times$ vs.\ SHAP).
-    \item \textbf{Stage 5 (Amortized Neural Shapley \& 570-Sensor Scaling):} Trains \nolinkurl{AmortizedNeuralShapleyXAINet} at $D=16$ ($30{,}264$ params, $96.33\%$ Top-1, $9.972\,\mu\text{s}$ ONNX) and $D=570$ ($271{,}066$ params, $85.00\%$ Top-1, $54.483\,\mu\text{s}$ ONNX, $4{,}809\times$ vs.\ SHAP).
+    \item \textbf{Stage 5 (Amortized Neural Shapley \& 570-Sensor Scaling):} \\Trains \nolinkurl{AmortizedNeuralShapleyXAINet} at $D=16$ ($30{,}264$ params, $96.33\%$ Top-1, $9.972\,\mu\text{s}$ ONNX) and $D=570$ ($271{,}066$ params, $85.00\%$ Top-1, $54.483\,\mu\text{s}$ ONNX, $4{,}809\times$ vs.\ SHAP).
     \item \textbf{Stage 6 (Coupled Smearing Stress, Ablation \& Surgical Quarantine):} Benchmarks 7 XAI methods across 5 coupled-physics/EMI regimes ($10$-fold Wilcoxon), 5-variant ablation, and closed-loop surgical quarantine ($97.33\%$ continuity).
     \item \textbf{Stages 7--8 (Fine-Tuning on Real SKAB, UCI Robot \& Wire PCAPs):} Pre-trains and fine-tunes 5 temporal XAI architectures on real \textbf{SKAB} loops ($100.0\%$ Top-1), real \textbf{UCI 6-Axis Robot} collisions ($88.44\%$ Top-1, $100.0\%$ Top-3), and real \textbf{\texttt{triton\_malware\_exec.pcap}} ($896$ \texttt{pcapng} packets, $100.0\%$ Top-1).
 \end{itemize}
