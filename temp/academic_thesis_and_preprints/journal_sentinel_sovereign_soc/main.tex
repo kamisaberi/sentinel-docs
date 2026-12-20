@@ -146,7 +146,7 @@ Unlike monolithic security applications that couple data ingestion, analytics, a
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\columnwidth}{lX}
+\begin{tabularx}{\columnwidth}{lY}
 \toprule
 \textbf{Symbol} & \textbf{Operational Physical Definition} \\
 \midrule
@@ -168,11 +168,11 @@ $H_k, \Sigma_{\text{dossier}}$ & SHA-256 chained block digest and Ed25519 audito
 \subsection{Synchronous BPF-LSM Pre-Execution Memory Blocking}
 To eliminate the classical user-space EDR TOCTOU vulnerability, our engine hooks directly into the Linux Security Module (LSM) dispatch layer. Let $\mathcal{T}$ denote a user-space thread issuing an allocation or permission-mutation syscall:
 \begin{equation}
-\sigma \in \{\texttt{security\_mmap\_file}, \texttt{security\_file\_mprotect}\}
+\sigma \in \{\nolinkurl{security_mmap_file}, \nolinkurl{security_file_mprotect}\}
 \end{equation}
 The requested virtual memory protection bitmask is defined as $\Pi = \text{reqprot} \lor \text{prot}$. Under conventional architectures, memory is allocated, and an asynchronous audit daemon inspects \texttt{/proc/<pid>/maps} at time $t + \Delta t$, resulting in a non-zero exploit survival window.
 
-\textbf{Theorem 1 (Synchronous Pre-Execution Invariance).} \emph{Let $\mathcal{P}_{\text{scope}}$ denote the set of monitored task command prefixes. Attaching in-kernel BPF-LSM hooks to $\texttt{security\_mmap\_file}$ and $\texttt{security\_file\_mprotect}$ guarantees that if $\text{comm}(\mathcal{T}) \in \mathcal{P}_{\text{scope}}$ and $(\Pi \land (\text{PROT\_WRITE} \lor \text{PROT\_EXEC})) = (\text{PROT\_WRITE} \lor \text{PROT\_EXEC})$, the kernel denies execution before returning to user space:}
+\textbf{Theorem 1 (Synchronous Pre-Execution Invariance).} \emph{Let $\mathcal{P}_{\text{scope}}$ denote the set of monitored task command prefixes. Attaching in-kernel BPF-LSM hooks to \nolinkurl{security_mmap_file} and \nolinkurl{security_file_mprotect} guarantees that whenever $\text{comm}(\mathcal{T}) \in \mathcal{P}_{\text{scope}}$ and the requested protection bitmask satisfies $\Pi \land (\text{PROT\_WRITE} \lor \text{PROT\_EXEC}) = \text{PROT\_WRITE} \lor \text{PROT\_EXEC}$, the kernel denies execution prior to returning to user space:}
 \begin{equation}
 \mathcal{R}(\sigma) = -\text{EACCES} \implies \tau_{\text{execution}} \equiv 0.0\,\mu\text{s}
 \end{equation}
@@ -182,7 +182,10 @@ The requested virtual memory protection bitmask is defined as $\Pi = \text{reqpr
 Flow filtering is offloaded across a deterministic three-tier hierarchy: Hardware ASIC TCAM (\texttt{XDP\_FLAGS\_HW\_MODE}), Native Driver (\texttt{XDP\_FLAGS\_DRV\_MODE}), and Generic SKB (\texttt{XDP\_FLAGS\_SKB\_MODE}).
 For SmartNICs supporting hardware TCAM tables (e.g., Intel E810 \texttt{ice}, NVIDIA BlueField \texttt{mlx5\_core}), the drop map is bound to the interface index before program loading:
 \begin{equation}
-\text{bpf\_map\_\_set\_ifindex}(\mathcal{M}_{\text{block}}, \text{ifindex}) \implies \Delta t_{\text{drop}} \approx 0\,\text{ns}, \; \Delta \text{CPU}_{\text{host}} \equiv 0.0\%
+\begin{aligned}
+\text{bpf\_map\_\_set\_ifindex}&(\mathcal{M}_{\text{block}}, \text{ifindex}) \implies \\
+&\Delta t_{\text{drop}} \approx 0\,\text{ns}, \; \Delta \text{CPU}_{\text{host}} \equiv 0.0\%
+\end{aligned}
 \end{equation}
 
 To guarantee supply-chain integrity, appliance enrollment requires cryptographic sealing against discrete TPM 2.0 PCR banks:
@@ -226,7 +229,7 @@ The causal ancestry graph $\mathcal{G}_{\text{causal}} = (\mathcal{V}, \mathcal{
 \label{alg:causal_dag}
 \centering
 \scriptsize
-\begin{tabularx}{\columnwidth}{lX}
+\begin{tabularx}{\columnwidth}{lY}
 \toprule
 \textbf{Step} & \textbf{Algorithmic Execution Procedure} \\
 \midrule
@@ -258,7 +261,8 @@ To support natural language operational reasoning without cloud egress, an embed
     \item \textbf{Post-Generation Gate:} Synthesized SLM tokens $y_{\text{slm}}$ are evaluated against physical barrier invariants before issuance:
     \begin{equation}
     \mathcal{S}(y_{\text{slm}}) = \begin{cases}
-    y_{\text{slm}}, & \text{if } \text{Risk}(y_{\text{slm}}) < 0.70 \land h_{\text{plant}}(u_{\text{cmd}}) \ge 0 \\
+    y_{\text{slm}}, & \text{if } \text{Risk}(y_{\text{slm}}) < 0.70 \\
+    & \quad \land\; h_{\text{plant}}(u_{\text{cmd}}) \ge 0 \\
     \text{VETO}, & \text{otherwise}
     \end{cases}
     \end{equation}
@@ -284,7 +288,7 @@ where $\lambda = 0.985$ is the exponential forgetting factor.
 \label{alg:rls_cbf}
 \centering
 \scriptsize
-\begin{tabularx}{\columnwidth}{lX}
+\begin{tabularx}{\columnwidth}{lY}
 \toprule
 \textbf{Step} & \textbf{Mathematical Adaptation Procedure} \\
 \midrule
@@ -350,7 +354,7 @@ Anonymized threat vaccines $V_{\text{pkt}}$ (containing blocked IPs, MITRE IDs, 
 \label{alg:pqc_mesh}
 \centering
 \scriptsize
-\begin{tabularx}{\columnwidth}{lX}
+\begin{tabularx}{\columnwidth}{lY}
 \toprule
 \textbf{Step} & \textbf{PQC Cryptographic Exchange Protocol} \\
 \midrule
