@@ -17,6 +17,14 @@
 \emergencystretch 3em
 \newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
 
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\@corref#1{}%
+  \def\cnotenum{}%
+}
+\makeatother
+
 \hypersetup{
     colorlinks=true,
     linkcolor=blue,
@@ -168,7 +176,7 @@ $H_k, \Sigma_{\text{dossier}}$ & SHA-256 chained block digest and Ed25519 audito
 \subsection{Synchronous BPF-LSM Pre-Execution Memory Blocking}
 To eliminate the classical user-space EDR TOCTOU vulnerability, our engine hooks directly into the Linux Security Module (LSM) dispatch layer. Let $\mathcal{T}$ denote a user-space thread issuing an allocation or permission-mutation syscall:
 \begin{equation}
-\sigma \in \{\nolinkurl{security_mmap_file}, \nolinkurl{security_file_mprotect}\}
+\sigma \in \{\texttt{security\_mmap\_file}, \texttt{security\_file\_mprotect}\}
 \end{equation}
 The requested virtual memory protection bitmask is defined as $\Pi = \text{reqprot} \lor \text{prot}$. Under conventional architectures, memory is allocated, and an asynchronous audit daemon inspects \texttt{/proc/<pid>/maps} at time $t + \Delta t$, resulting in a non-zero exploit survival window.
 
