@@ -1,0 +1,312 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm, headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauRed}{HTML}{B91C1C}
+\definecolor{mauPurple}{HTML}{5B21B6}
+\definecolor{mauSlate}{HTML}{F1F5F9}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\newcommand{\prioZero}{\textbf{\color{mauRed}P0}}
+\newcommand{\prioOne}{\textbf{\color{mauAmber}P1}}
+\newcommand{\prioTwo}{\textbf{\color{mauTeal}P2}}
+\newcommand{\prioThree}{\textbf{\color{mauPurple}P3}}
+
+\emergencystretch 3em
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\scriptsize\color{mauNavy} Blackbox Sentinel / Aryorithm Research Ecosystem --- Century Master Blueprint}
+\fancyhead[R]{\scriptsize\color{mauNavy} Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% =============================================================================
+% Title Block
+% =============================================================================
+\thispagestyle{empty}
+\begin{center}
+    {\color{mauTeal}\rule{\textwidth}{1.5pt}}\\[0.4cm]
+    {\LARGE\bfseries\color{mauNavy} The Blackbox Sentinel Century Architecture}\\[0.25cm]
+    {\large\bfseries 100 Grand Strategic Pillars, Upstream Graduation Roadmap,\\and Prioritized 150-Candidate Academic \& Ecosystem Registry}\\[0.35cm]
+    {\color{mauTeal}\rule{\textwidth}{1.0pt}}\\[0.5cm]
+    {\normalsize\textbf{Kamran Saberifard}}\\
+    {\small Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+    \texttt{kamran.saberifard@stu.mehrastan.ac.ir} $\;\mid\;$ \texttt{kamran.saberifard@aryorithm.com} $\;\mid\;$ \texttt{kamisaberi@gmail.com}\\
+    Research Lineage DOIs: \nolinkurl{10.5281/zenodo.23598779} $\;\cdot\;$ \nolinkurl{10.2139/ssrn.7753821}\\[4pt]
+    \textbf{Archival Sandbox:} \nolinkurl{sentinel-docs/temp/future/} $\;\cdot\;$ \textbf{Edition:} December 20, 2026}
+\end{center}
+
+\vspace{0.4cm}
+\begin{center}
+\fcolorbox{mauNavy}{mauSlate}{%
+\begin{minipage}{0.95\textwidth}
+\small\textbf{Governing Sovereign Invariants:} Zero heap allocations on hot path (\texttt{0 B alloc}) $\cdot$ Sub-microsecond determinism ($<0.84\,\mu\text{s}$ generic / $43\,\text{ns}$ driver-mode XDP drops; $0.0\,\mu\text{s}$ BPF-LSM TOCTOU window) $\cdot$ Flat peak memory ($\mathrm{VmHWM}\le 19.0\,\text{MB}$ across $5{,}000{,}000$-frame pinned soak) $\cdot$ Zero regression on \texttt{Sentinel-CPS-Qual v3.0} (\texttt{50/50 [PASS]}) $\cdot$ $\$0.00$/GB cloud telemetry egress.
+\end{minipage}%
+}
+\end{center}
+
+\vspace{0.5cm}
+\section{Executive Summary \& Five-Tier Architectural Continuum}
+This monograph consolidates every verified academic dossier, benchmark-validated upstream graduation candidate (Packages A--C), unmapped frontier AI asset (\texttt{F1--F15}, Scenarios~51--74), ecosystem governance task (\texttt{INF-01--INF-05}), and all \textbf{100 Grand Strategic Pillars (\texttt{P01--P100})} of the Blackbox Sentinel / Aryorithm Research Ecosystem into a single, formally prioritized reference registry totaling \textbf{150 distinct candidates}.
+
+\vspace{0.3cm}
+\begin{center}
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    band/.style={rectangle, rounded corners=4pt, draw=#1, line width=1.0pt, fill=#1!8, minimum width=16.2cm, minimum height=0.82cm, align=center},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, draw=mauNavy}
+]
+    \node[band=mauNavy] (t0) at (0, 4.0) {\textbf{TIER 0 --- Extreme Physics, Quantum, Bio, Silicon \& Metrology Ingress (20 Pillars)} \quad|\quad P05, P08, P10, P12, P18, P27, P34, P36, P39, P42, P51, P57, P61, P66, P69--P73, P97};
+    \node[band=mauTeal] (t1) at (0, 3.0) {\textbf{TIER 1 --- Kernel Fast-Path, Hot-Patching, Propulsion \& Accelerators (20 Pillars)} \quad|\quad P01, P03, P11, P22, P24, P31, P43, P53, P54, P56, P60, P65, P67, P68, P75--P77, P89, P98, P99};
+    \node[band=mauAmber] (t2) at (0, 2.0) {\textbf{TIER 2 --- Trust Enclaves, PQC Mesh, High-Speed Transit \& Fab Gates (15 Pillars)} \quad|\quad P04, P06, P07, P25, P38, P45, P47, P58, P84--P87, P95, P96, P100};
+    \node[band=mauPurple] (t3) at (0, 1.0) {\textbf{TIER 3 --- Formal Mathematics, Planetary Systems \& Biomanufacturing (20 Pillars)} \quad|\quad P02, P09, P15, P21, P26, P28, P33, P35, P37, P44, P48, P50, P52, P55, P59, P62--P64, P78, P94};
+    \node[band=mauRed] (t4) at (0, 0.0) {\textbf{TIER 4 --- Planetary Critical Infrastructure \& Strategic Hegemony (25 Pillars)} \quad|\quad P13, P14, P16, P17, P19, P20, P23, P29, P30, P32, P40, P41, P46, P49, P74, P79--P83, P88, P90--P93};
+    \draw[arr] (t0.south) -- (t1.north);
+    \draw[arr] (t1.south) -- (t2.north);
+    \draw[arr] (t2.south) -- (t3.north);
+    \draw[arr] (t3.south) -- (t4.north);
+\end{tikzpicture}%
+}
+\end{center}
+
+\vspace{0.3cm}
+\section{Priority Distribution \& Verified December 20, 2026 Academic Baseline}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}clL{8.8cm}c@{}}
+\toprule
+\textbf{Badge} & \textbf{Classification} & \textbf{Strategic \& Engineering Rationale} & \textbf{Count} \\
+\midrule
+\prioZero & Immediate Critical & Degree/Q1 milestones, archival parity, proven low-risk C++20/eBPF graduations, PQC \& SMT foundations. & \textbf{14} \\
+\prioOne & High Near-Term & Open benchmarks (\nolinkurl{Sentinel-78-CPS}, \nolinkurl{Qual v4.0}, \nolinkurl{Project #7}), harvestable papers, Packages A--C, core ONNX. & \textbf{45} \\
+\prioTwo & Medium Expansion & Secondary papers, domain-guard deepening, industrial/maritime/biotech/semiconductor pillars. & \textbf{46} \\
+\prioThree & Long-Horizon R\&D & Quantum hardware, fusion/fission space power, hypersonics, neuromorphic \& planetary-scale frontiers. & \textbf{45} \\
+\midrule
+\textbf{Total} & \textbf{Master Registry} & \textbf{AC (13) + Pkg A--C (17) + Frontier AI (15) + INF (5) + Pillars (100)} & \textbf{150} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textbf{Verified Academic Baseline (Dec 20, 2026):}
+\begin{itemize}
+    \item \textbf{All 12 / 12 Journal Manuscripts Error-Free (0 \texttt{>50pt} Overfulls):} \nolinkurl{journal_sentinel_sovereign_soc} (9\,p, 290{,}672\,B, PDF v1.7), \nolinkurl{journal_prop17_elsevier_v2} (13\,p, 602{,}864\,B), \nolinkurl{prop04_mdpi} (10\,p), \nolinkurl{prop05_elsevier} (10\,p), \nolinkurl{prop21_elsevier} (10\,p), \nolinkurl{prop22_elsevier} (10\,p), \nolinkurl{prop26_elsevier} (10\,p), plus \nolinkurl{prop04_elsevier} and \nolinkurl{prop{05,21,22,26}_mdpi}.
+    \item \textbf{Both Flagship Elsevier Submission Triads Complete:} Cover Letter, $\le 85$-char Research Highlights (5/5 \texttt{[PASS]}), and vector Graphical Abstracts compiled cleanly for both \nolinkurl{journal_sentinel_sovereign_soc} (213{,}077\,B) and \nolinkurl{journal_prop17_elsevier_v2} (256{,}267\,B).
+    \item \textbf{Prop \#17 v2 Thesis \& Defense Kit Certified:} 111-p monograph (1{,}020{,}797\,B; 518 table \texttt{\&} delimiters repaired across 20 files), 9-p Persian Form No.\ 2, 10-p English Form No.\ 2, and 14-slide Beamer deck (371{,}156\,B).
+    \item \textbf{Archival Parity (\texttt{INF-01}):} All 15 residual \texttt{temp/} directories verified byte-identical inside \nolinkurl{sentinel-docs/temp/} (including \nolinkurl{file_structure.md} and 101 nested \nolinkurl{sentinel-stack/src/*/temp} files).
+\end{itemize}
+
+\clearpage
+\section{Unified 150-Candidate Master Prioritized Registry}
+
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{1.15cm}L{2.3cm}L{4.8cm}L{7.2cm}C{0.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Tier / Domain} & \textbf{Candidate Name} & \textbf{Target / Verified Metric \& Technical Scope} & \textbf{Prio.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Tier / Domain} & \textbf{Candidate Name} & \textbf{Target / Verified Metric \& Technical Scope} & \textbf{Prio.} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\emph{Continued on next page\ldots}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+% --- ACADEMIC (13) ---
+AC-01 & Academic Suite & Proposition \#17 v2 Suite & 111-p monograph, 13-p RESS, Form No.\ 2, 14-slide Beamer (certified) & \prioZero \\
+AC-02 & Academic Treatise & Sovereign CPS-SOC Treatise & \nolinkurl{journal_sentinel_sovereign_soc} (9\,p, 290{,}672\,B, triad certified) & \prioZero \\
+AC-03 & Academic Paper & 14-Dim Sentinel-Lab Extension & Extended IEEE/ACM synthesis of SSRN \nolinkurl{10.2139/ssrn.7753821} & \prioOne \\
+AC-04 & Open Dataset & \nolinkurl{Sentinel-78-CPS v2.0.0} & Expands \nolinkurl{Sentinel-50-CPS} (47.31\,MB) with Scenarios 51--78 & \prioOne \\
+AC-05 & Qualification & \nolinkurl{Sentinel-CPS-Qual v4.0} & Extends \texttt{50/50 [PASS]} harness with Tier 1--4 \& Pkg A--C gates & \prioOne \\
+AC-06 & Benchmark & Comparative Benchmark Project \#7 & Sovereign SOC vs.\ Splunk, CrowdStrike, Suricata 8.0, Falco & \prioOne \\
+AC-07 & Paper Candidate & Paper P-A: Real-Time XAI \& CBFs & $2{,}215\times$ Shapley speedup; $6.97\,\mu\text{s}$ SentinelCF; $94.19\%$ uptime & \prioOne \\
+AC-08 & Paper Candidate & Paper P-B: \nolinkurl{Sentinel_TRiSM_CBF} & $87.37\,\mu\text{s}$ risk + $12.1\,\text{ns}$ CBF gate; $0.00\%$ UPAR & \prioOne \\
+AC-09 & Paper Candidate & Paper P-C: Wi-Fi CSI \& \texttt{ShmRing} & FQR $98.24\%\to 0.53\%$; Jamming F1 $=0.9944$; $16.01\,\text{ns}$ ring & \prioTwo \\
+AC-10 & Paper Candidate & Paper P-D: Aerospace \& Cobot Guards & $22.68\,\text{ns}$ CCSDS ($165\times$); $3.28\,\mu\text{s}$ cobot; $12.12\,\text{ns}$ rover & \prioOne \\
+AC-11 & Paper Candidate & Paper P-E: Neural-to-eBPF Vaccines & JIT \nolinkurl{xdp_vaccine_*.bpf.c} ($43\,\text{ns}$ drops) + OOD honeynet & \prioOne \\
+AC-12 & Paper Candidate & Paper P-F: PINNs, FNO \& Koopman & Props \#11--\#13: PDE surrogates \& global Koopman CBFs & \prioTwo \\
+AC-13 & Paper Candidate & Paper P-G: Neuro-Symbolic/Causal CPS & Props \#01, 06--09, 14--16, 18--19, 22, 24 unified defense & \prioTwo \\
+\midrule
+% --- PACKAGE A (5) ---
+A1 & Graduation Pkg A & 111-Ch ASDU Extractor \& Trip Gate & \nolinkurl{ics-guard/src/protocols/iec104.cpp}; $<12.5\,\mu\text{s}$ / $2{,}628\,\text{ns}$ & \prioZero \\
+A2 & Graduation Pkg A & CCSDS 133.0-B-2 Dissector (Proj \#5) & \nolinkurl{ccsds-guard/src/ccsds/tc_frame.cpp}; $22.68\,\text{ns}$ ($165\times$) & \prioOne \\
+A3 & Graduation Pkg A & 1 kHz ISO/TS 15066 Cobot SSM & \nolinkurl{motion-guard/src/defense/motion_cbf_gate.cpp}; $3.28\,\mu\text{s}$, 0\% breach & \prioOne \\
+A4 & Graduation Pkg A & Mars Rover Regolith Slip CBF & \nolinkurl{ccsds-guard/src/defense/rover_slip_cbf.cpp}; $12.12\,\text{ns}$, $\le 32^\circ$ & \prioOne \\
+A5 & Graduation Pkg A & Deep Survival TTB Tripwire (Prop \#17) & \nolinkurl{ics-guard/src/defense/plant_ode.c}; $15\,\text{s}$ Cox-Weibull warning & \prioOne \\
+% --- PACKAGE B (6) ---
+B1 & Graduation Pkg B & Amortized Neural Shapley Surrogate & \nolinkurl{ResidualAttributor.hpp}; $22.37\text{--}53.34\,\mu\text{s}$ ($2{,}215\times$) & \prioZero \\
+B2 & Graduation Pkg B & SentinelCF Counterfactual CBF & \nolinkurl{ics-guard/src/defense/cbf_safety_gate.cpp}; $6.97\,\mu\text{s}$, 100\% feas. & \prioZero \\
+B3 & Graduation Pkg B & Surgical Sensor Quarantine & \nolinkurl{ics-guard/src/defense/actuator_airgap.cpp}; $45.24\,\mu\text{s}$, $94.19\%$ up & \prioOne \\
+B4 & Graduation Pkg B & Disentangled Physics $\beta$-VAE Head & \nolinkurl{xinfer-forge/forge/models/autoencoder.py}; $\beta=4.0$, 0.9827 F1 & \prioOne \\
+B5 & Graduation Pkg B & Taylor \& Magnitude Sparsity Pruning & \nolinkurl{xinfer-forge/forge/quantization/ptq_engine.py}; $-60\%$ FLOPs, 1.0 F1 & \prioOne \\
+B6 & Graduation Pkg B & \nolinkurl{Sentinel_TRiSM_CBF} GenAI Governor & \nolinkurl{blackbox-sentinel/src/modules/23_ai_trism/}; $87.37\,\mu\text{s}+12.1\,\text{ns}$ & \prioZero \\
+% --- PACKAGE C (6) ---
+C1 & Graduation Pkg C & In-Kernel 5G GTP-U Decapsulator & \nolinkurl{net-guard/src/protocols/gtpu_pfcp.cpp}; $13.22\,\text{ns}$ parsing & \prioOne \\
+C2 & Graduation Pkg C & 64-Subcarrier Wi-Fi CSI Sanitizer & \nolinkurl{vision-guard} \& \nolinkurl{net-guard}; FQR $0.53\%$, Jam F1 $=0.9944$ & \prioOne \\
+C3 & Graduation Pkg C & Volatile \texttt{ShmRing} Privacy Sentry & \nolinkurl{vision-guard/src/protocols/shm_vision.cpp}; $16.01\,\text{ns}$, 0\,MB disk & \prioOne \\
+C4 & Graduation Pkg C & Kill-Chain Incident Compressor & \nolinkurl{MitreAggregator.cpp}; $24{,}059\to 6$ ($4{,}009.8\times$, $6.97\,\text{ms}$) & \prioZero \\
+C5 & Graduation Pkg C & Synchronous C++20 SOAR Dispatcher & \nolinkurl{sentinel-nexus/src/core/}; $4.39\,\mu\text{s}$, 0.0\% unsafe leak & \prioZero \\
+C6 & Graduation Pkg C & Shannon OOD Dynamic Decoy & \nolinkurl{active_deception_plugin.cpp}; entropy ODE twin diversion & \prioOne \\
+\midrule
+% --- FRONTIER AI (15) ---
+F1 & Frontier AI (S51) & Neuro-Symbolic CBF (Z3 + Neural) & \nolinkurl{scenario51_ics_{fp32,int8}.onnx} $\to$ \nolinkurl{ics-guard} & \prioOne \\
+F2 & Frontier AI (S58) & Causal DAG Fault vs.\ Attack & \nolinkurl{causal_dag_net.onnx} $\to$ \nolinkurl{ThreatCorrelator.cpp} & \prioOne \\
+F3 & Frontier AI (S73) & Persistent Homology Sentry & \nolinkurl{topological_sentinel.onnx}; Betti invariants ($\beta_0,\beta_1$) & \prioTwo \\
+F4 & Frontier AI (S56) & 9-Node Substation GNN & \nolinkurl{prop06_gnn_9node_synchrophasor/} $\to$ \nolinkurl{synchrophasor.cpp} & \prioOne \\
+F5 & Frontier AI (S61) & Physics-Informed NNs (PINNs) & BESS, Nuclear, PEM electrolyzer PINNs $\to$ \nolinkurl{plant_ode.c} & \prioOne \\
+F6 & Frontier AI (S62) & FNO Gas Pipeline PDE Solver & \nolinkurl{fno_gas_pipeline.onnx} $\to$ \nolinkurl{ics-guard/plant_ode.c} & \prioOne \\
+F7 & Frontier AI (S63) & Deep Koopman Linearizer CBF & \nolinkurl{deep_koopman_cbf.onnx} $\to$ \nolinkurl{ics-guard} \& \nolinkurl{motion-guard} & \prioOne \\
+F8 & Frontier AI (S72) & Wavelet Harmonic Autoencoder & \nolinkurl{wavelet_wind_thd.onnx}; sub-cycle turbine THD/bearing & \prioTwo \\
+F9 & Frontier AI (S57) & Packet-MAE Byte Transformers & 5 protocol student ONNX models $\to$ \nolinkurl{blackbox-sentinel} & \prioOne \\
+F10 & Frontier AI (S59) & Cross-Bus InfoNCE Vision Interlock & \nolinkurl{crossbus_infonce_surgical.onnx} $\to$ \nolinkurl{vision-guard} & \prioTwo \\
+F11 & Frontier AI (S60) & Safe RL UAV/Surgical/BESS Shield & 3 policy ONNX models $\to$ \nolinkurl{motion_cbf_gate.cpp} & \prioOne \\
+F12 & Frontier AI (S64) & Liquid State-Space Models & \nolinkurl{liquid_ssm.onnx}; IEEE 1588 PTP jitter resilience & \prioTwo \\
+F13 & Frontier AI (S65) & Physics Tabular Diffusion & \nolinkurl{physics_diffusion.onnx} $\to$ \nolinkurl{xinfer-forge/datasets/} & \prioTwo \\
+F14 & Frontier AI (S66) & Safety-Bounded Test-Time Training & \nolinkurl{ttt_ae.onnx} $\to$ \nolinkurl{xinfer-forge/finetune_engine.py} & \prioTwo \\
+F15 & Frontier AI (S74) & Neural-to-eBPF JIT Vaccine Distill & 5 \nolinkurl{xdp_vaccine_*.bpf.c} compilers; $43\,\text{ns}$ kernel drops & \prioZero \\
+\midrule
+% --- INFRASTRUCTURE (5) ---
+INF-01 & Governance & Archival \texttt{temp/} & Metric Audit & 15 paths verified byte-identical in \nolinkurl{sentinel-docs/temp/} (done) & \prioZero \\
+INF-02 & Portal & Zensical Knowledge Portal Sync & Integrate Tier 1--4, Future Roadmap \& 100-Pillar specs (1{,}230+ vols) & \prioOne \\
+INF-03 & Edge AI & Offline SLM INT4 Copilot Audit & \nolinkurl{provision_copilot_slm_int4.py} (\texttt{Qwen2.5-0.5B/1.5B}) & \prioOne \\
+INF-04 & Workbench & Scenarios 51--78 \& 120+ ONNX Audit & Health, latency \& quantization audit across 28 Docker twins & \prioOne \\
+INF-05 & Base Stack & Domain-Guard Protocol Deepening & Authorized extensions across \texttt{ics/ccsds/net/motion/vision-guard} & \prioTwo \\
+\midrule
+% --- 100 GRAND STRATEGIC PILLARS (P01-P100) ---
+P01 & Pillar: Kernel & SmartNIC / DPU eBPF Offload & \nolinkurl{XDP_FLAGS_HW_MODE} (BlueField-3 / IPU); sub-100\,ps ASIC drop & \prioZero \\
+P02 & Pillar: Formal & SMT Formal CBF Certificates & \nolinkurl{aryo verify-proof} (Z3/dReal) in \nolinkurl{manifest.json} & \prioZero \\
+P03 & Pillar: Kernel & In-Kernel eBPF Vaccine JIT & Direct \texttt{struct bpf\_insn} atomic tail-call swap ($<0.84\,\mu\text{s}$) & \prioZero \\
+P04 & Pillar: Crypto & Fleet Hybrid PQC Wire Mesh & X25519+ML-KEM-1024; Ed25519+ML-DSA-65 on \texttt{:50051} gRPC & \prioZero \\
+P05 & Pillar: Hardware & ``Sentinel IPC-1000'' Hardware BOM & Meteor Lake/i.MX95 + OPTIGA TPM 2.0 + PTP + dry-contact relays & \prioOne \\
+P06 & Pillar: Enclave & TDX / SEV-SNP Confidential Enclaves & Hardware-encrypted ONNX/ODEs; $<100\,\text{ns}$ PCR-bound zeroize & \prioOne \\
+P07 & Pillar: Privacy & Zero-Knowledge \texttt{zk-SLA} (zk-STARKs) & Proves $<120\,\text{ns}$ SLA \& $h(x)\ge 0$ without leaking telemetry & \prioOne \\
+P08 & Pillar: Physical & TEMPEST / EMSEC Side-Channel Sentry & CPU PMU/rail entropy + active dithering (SDIP-27 Level A) & \prioTwo \\
+P09 & Pillar: Red-Team & Autonomous RL Resonance Fuzzing & \nolinkurl{aryo redteam} causal exploit discovery + auto \texttt{.spkg} clamp & \prioOne \\
+P10 & Pillar: Quantum & ETSI GS QKD 014 Optical Interface & Photon-entangled OTP AES-256-GCM re-seed every $10\,\text{s}$ & \prioTwo \\
+P11 & Pillar: Kernel & Zero-Reboot eBPF Live-Patching & \nolinkurl{BPF_PROG_TYPE_EXT} / \texttt{freplace} + atomic RCU ($<2\,\text{ms}$) & \prioOne \\
+P12 & Pillar: Neuromorph & DVS Event-Stream \& SNN Engine & Asynchronous LIF spiking core; $<50\,\mu\text{s}$ at $<10\,\text{mW}$ & \prioThree \\
+P13 & Pillar: Space & SAGIN aBFT Swarm Consensus & Zero-heap $n\ge 3f+1$ DAG consensus across disconnected swarms & \prioTwo \\
+P14 & Pillar: Subsea & Subsea Cable \& Acoustic Guard & DAS fiber \& hydrophone cavitation detection ($<2\,\text{s}$) & \prioTwo \\
+P15 & Pillar: Deception & Generative Physics Deception Mesh & Coupled RK4 ODE \nolinkurl{mock_plc} cognitive labyrinths & \prioOne \\
+P16 & Pillar: Actuarial & Cyber-Insurance Risk Pricing Engine & Real-time PML/OpVaR underwriting dossier (\nolinkurl{insurance_audit.p7b}) & \prioOne \\
+P17 & Pillar: Fab & High-NA EUV Lithography Sentry & $<0.5\,\text{nm}$ interferometer gate; $<10\,\text{ns}$ vacuum interlock & \prioOne \\
+P18 & Pillar: Biosec & DNA Synthesis Screening Sentry & Shift-add $k$-mer Select Agent check ($<100\,\mu\text{s}$) pre-reagent & \prioTwo \\
+P19 & Pillar: Space & Inter-Constellation Lasercom Sentry & 100\,Gbps SerDes + piezo FSM CBF ($<5\,\mu\text{s}$ dump baffle) & \prioTwo \\
+P20 & Pillar: Aviation & eVTOL Fly-By-Wire Envelope Guard & ARINC 664/CANaerospace 6-DOF recovery ($<20\,\mu\text{s}$) & \prioTwo \\
+P21 & Pillar: Pharma & Cryogenic mRNA Biomanufacturing & RK4 dual-phase thermal inertia guard ($-80$ to $-196^\circ\text{C}$) & \prioTwo \\
+P22 & Pillar: Defense & Directed Energy Weapon (DEW) Guard & 50--300\,kW HEL optic ablation drop in $<840\,\text{ns}$ & \prioTwo \\
+P23 & Pillar: Fusion & Nuclear Fusion Plasma Stability & 1\,MHz MHD Grad-Shafranov pellet trip ($<100\,\mu\text{s}$, $q_{95}>2.0$) & \prioThree \\
+P24 & Pillar: Hypersonic & Scramjet Shock-Train Unstart Guard & Kantrowitz FADS CBF clamping bleed doors ($<50\,\mu\text{s}$) & \prioThree \\
+P25 & Pillar: Transit & High-Speed Rail ETCS L3 / CBTC & Euroradio + RK4 braking-curve headway gate ($<10\,\text{ms}$, SIL-4) & \prioOne \\
+P26 & Pillar: Geo & Enhanced Geothermal Seismicity Gate & 1\,kHz geophone Coulomb failure stress ($<100\,\text{ms}$, $M_L<3.5$) & \prioTwo \\
+P27 & Pillar: Quantum & Superconducting Qubit Pulse Sentry & 10\,mK AWG I/Q Bloch-sphere gate ($<20\,\text{ns}$) & \prioThree \\
+P28 & Pillar: Space & Space SSA \& Debris Collision Shield & CCSDS 508.0-B CDM astrodynamic verification & \prioTwo \\
+P29 & Pillar: Water & SWRO Desalination Membrane Shield & Kedem-Katchalsky $70\text{--}85\,\text{bar}$ surge dump ($<80\,\text{ms}$) & \prioTwo \\
+P30 & Pillar: Space Pwr & Space-Based Solar Power Beam Sentry & GEO $2.45/5.8\,\text{GHz}$ retrodirective phase-scramble ($<200\,\text{ns}$) & \prioThree \\
+P31 & Pillar: Grid & HVDC Interconnector \& Valve Sentry & $\pm 525\text{--}800\,\text{kV}$ MMC Lyapunov IGBT clamp ($<5\,\mu\text{s}$) & \prioOne \\
+P32 & Pillar: Space Nuc & Nuclear Thermal Propulsion (NTP) & 6-group point-kinetics ($>2{,}700\,\text{K}$); drum trip ($<10\,\text{ms}$) & \prioThree \\
+P33 & Pillar: Subsea & Abyssal Mining Crawler \& Riser & 4--6\,km slurry VIV hydraulic valve override ($<40\,\text{ms}$) & \prioThree \\
+P34 & Pillar: Border & Sovereign Biometric E-Gate Enclave & RGB/NIR/SWIR + PUF + \texttt{VIS1} zero-retention ($<150\,\text{ms}$) & \prioTwo \\
+P35 & Pillar: Planetary & Asteroid Deflection $B$-Plane Guard & $N$-body relativistic CBF vetoing $P_{\text{impact}}>10^{-6}$ ($<10\,\mu\text{s}$) & \prioThree \\
+P36 & Pillar: Neurotech & Brain-Computer Interface (BCI) & Shannon limit $k\le 1.85$; biphasic crowbar shunt ($<1\,\mu\text{s}$) & \prioThree \\
+P37 & Pillar: Nuclear & Gen-IV SMR Passive Decay-Heat & Rayleigh-B\'enard buoyancy damper latch ($<50\,\text{ms}$) & \prioTwo \\
+P38 & Pillar: Logistics & Autonomous Port STS Crane Gate & Variable-$L$ pendulum input shaping ($<2\,\text{ms}$, $|\theta|\le 1.5^\circ$) & \prioTwo \\
+P39 & Pillar: Metrology & Optical Atomic Clock UTC Sentry & $10^{-18}$ Sr/Yb Allan deviation flywheel failover ($<10\,\mu\text{s}$) & \prioThree \\
+P40 & Pillar: Space & Space Station ECLSS Atmospheric & Dalton $pO_2/pCO_2$ ODE; magnetic hatch seal ($<25\,\text{ms}$) & \prioThree \\
+P41 & Pillar: Grid & Bulk Power Black-Start Sync Gate & IEEE C37.118 synchrocheck ($|\Delta\delta|\le 5^\circ$, $<500\,\text{ns}$) & \prioOne \\
+P42 & Pillar: Quant.\ Nav & Quantum Gravimetric Submarine Nav & NV-diamond ODMR + $\nabla\times B=0$ CBF ($<10\,\mu\text{s}$) & \prioThree \\
+P43 & Pillar: Physics & Synchrotron $350\,\text{MJ}$ Beam Dump & 40\,MHz BLM optical link firing kicker ($<800\,\text{ns}$) & \prioThree \\
+P44 & Pillar: Space & Deep-Space Lander Descent Sentry & Flash-LiDAR gravity-turn abort ($<15\,\text{ms}$, $s\le 8^\circ$) & \prioThree \\
+P45 & Pillar: Sovereign & Anti-Subpoena Data-Sharding Vault & Shamir $(k,n)$ $GF(2^8)$ shards; $<1\,\mu\text{s}$ zeroization & \prioTwo \\
+P46 & Pillar: Medical & Telesurgical Bilateral Haptics & 1\,kHz TDPA passivity force clamp ($<1\,\text{ms}$) & \prioTwo \\
+P47 & Pillar: Transit & Hyperloop Kantrowitz Aero Sentry & 1D Fanno/Rayleigh ($100\,\text{Pa}$); LIM eddy brake ($<15\,\text{ms}$) & \prioThree \\
+P48 & Pillar: Biotech & Perfusion Bioreactor Metabolic & Monod VCD \& $dO_2$ mass-balance override ($<5\,\text{s}$) & \prioTwo \\
+P49 & Pillar: Space Net & Satellite Optical Mesh Routing & Space BGP orbital line-of-sight graph filter ($<50\,\mu\text{s}$) & \prioTwo \\
+P50 & Pillar: AI Safety & Foundation AI Weight Backdoor Guard & Spectral radius $\sigma_{\max}(W)$ \& Hessian node isolation ($<20\,\text{ms}$) & \prioOne \\
+P51 & Pillar: Physics & Noble-Liquid Neutrino TPC Sentry & LAr/LXe $100\,\text{kV}$ dielectric crowbar shunt ($<500\,\text{ns}$) & \prioThree \\
+P52 & Pillar: Space Nuc & Lunar Fission Thermal-Stirling & NaK capillary heat-pipe reflector ejection ($<15\,\text{ms}$) & \prioThree \\
+P53 & Pillar: Grid & UHV ($800\text{--}1{,}200\,\text{kV}$) GIS Dielectric & UHF PD + Paschen's law lockout ($<120\,\text{ns}$) & \prioTwo \\
+P54 & Pillar: Hypersonic & Aerothermal TPS Stagnation Sentry & Fay-Riddell Mach 15--25 clamp ($<10\,\mu\text{s}$, $T<2{,}800\,\text{K}$) & \prioThree \\
+P55 & Pillar: Bioenergy & Continuous SAF Biorefinery Guard & 500\,kL Luedeking-Piret exothermic lock ($<2\,\text{s}$) & \prioTwo \\
+P56 & Pillar: Aviation & MW Cryo Electric Aviation Sentry & $1\text{--}3\,\text{kV}$ DC Paschen \& asymmetric yaw clamp ($<5\,\text{ms}$) & \prioTwo \\
+P57 & Pillar: Metrology & Gravitational-Wave Laser Isolation & 12-DOF pendulum voice-coil clamp ($<10\,\mu\text{s}$, $h\sim 10^{-21}$) & \prioThree \\
+P58 & Pillar: Maritime & Polar Nuclear Icebreaker Sentry & Transverse $GM$ ballast & shaft throttle ($<20\,\text{ms}$) & \prioTwo \\
+P59 & Pillar: Stratosph. & HAPS Solar Aeroelastic Flight Guard & Diurnal potential + flutter veto ($<5\,\text{ms}$, $70{,}000\,\text{ft}$) & \prioThree \\
+P60 & Pillar: Energy & Supercritical $\text{CO}_2$ Brayton Sentry & Span-Wagner EoS surge margin $\ge 15\%$ ($<2\,\text{ms}$) & \prioThree \\
+P61 & Pillar: Quantum & Space Entanglement Bell-Test Guard & CHSH $S>2.0$ SPAD shutter close ($<500\,\text{ns}$) & \prioThree \\
+P62 & Pillar: Space ISRU & Sabatier/SOEC Bi-Propellant Sentry & $800^\circ\text{C}$ Nernst stoichiometric valve cut ($<100\,\text{ms}$) & \prioThree \\
+P63 & Pillar: Space Opt. & Segmented Telescope Wavefront Gate & 6-DOF hexapod $<2\,\text{nm}$ piston clamp ($<1\,\mu\text{s}$) & \prioThree \\
+P64 & Pillar: Pharma & Vacuum Lyophilization $T_g'$ Sentry & Pikal-Roy sublimation cooling lock ($<100\,\text{ms}$) & \prioTwo \\
+P65 & Pillar: Naval & Submarine Cavitation Quieting & Bernoulli $\sigma>\sigma_{\text{inc}}$ throttle/trim ($<10\,\text{ms}$) & \prioTwo \\
+P66 & Pillar: Quantum & Cold-Atom Gravimeter Fringe Sentry & $\Delta\Phi=k_{\text{eff}} g T^2$ Raman isolation ($<5\,\mu\text{s}$) & \prioThree \\
+P67 & Pillar: Energy & Superconducting SMES Quench Guard & $100\,\text{mV}$ bridge pyrotechnic dump ($<500\,\mu\text{s}$) & \prioThree \\
+P68 & Pillar: Defense & Multi-Spectral DIRCM Dazzler Gate & 3D friendly NFZ keep-out cone diode cut ($<200\,\text{ns}$) & \prioTwo \\
+P69 & Pillar: Photonics & Photonic IC Waveguide Thermal Gate & Thermo-optic $\Delta\phi$ DAC clamp ($<1\,\mu\text{s}$, $>30\,\text{dB}$) & \prioThree \\
+P70 & Pillar: Quantum & Optical QRNG Vacuum Entropy Guard & NIST SP 800-90B $H_\infty\ge 0.999$ isolate ($<100\,\text{ns}$) & \prioThree \\
+P71 & Pillar: Quantum RF & Cold-Atom Rydberg RF Field Sentry & EIT Autler-Townes 0--100\,GHz check ($<5\,\mu\text{s}$) & \prioThree \\
+P72 & Pillar: Aero NDT & Terahertz (THz) Skin NDT Sentry & 0.1--10\,THz Kramers-Kronig dispersion verification & \prioThree \\
+P73 & Pillar: Photonics & FSO Atmospheric Turbulence Sentry & Fried $r_0$ deformable mirror stroke clamp ($<20\,\mu\text{s}$) & \prioThree \\
+P74 & Pillar: Nuclear & Thorium MSR Freeze-Valve Sentry & Stefan drain ODE; pyrotechnic latch ($<50\,\text{ms}$) & \prioThree \\
+P75 & Pillar: Physics & Spallation Neutron Target Cooling & 5\,MW proton pulse / wheel sync kicker ($<500\,\text{ns}$) & \prioThree \\
+P76 & Pillar: Fusion & ICF Cryogenic Hohlraum Symmetry & 192-beam Rayleigh-Taylor veto ($<10\,\text{ns}$, $<0.5\%$) & \prioThree \\
+P77 & Pillar: Physics & SRF Cavity Lorentz Detuning Sentry & 2\,K piezo tuner clamp ($<5\,\mu\text{s}$, $>30\,\text{MV/m}$) & \prioThree \\
+P78 & Pillar: Nuclear & Spent-Fuel Pool Natural Circulation & $h\ge 7.0\,\text{m}$ gravity make-up command ($<2\,\text{s}$) & \prioTwo \\
+P79 & Pillar: Space & Cislunar L1/L2 Halo Orbit Sentry & CR3BP invariant manifold $\Delta v$ veto ($<15\,\text{ms}$) & \prioThree \\
+P80 & Pillar: Space & Electrodynamic Space Tether Wave & 20\,km Lorentz string current clamp ($<2\,\text{ms}$) & \prioThree \\
+P81 & Pillar: Space & Planetary Aerocapture Corridor Gate & $L/D$ bank-angle roll-reversal override ($<10\,\mu\text{s}$) & \prioThree \\
+P82 & Pillar: Space & Spacecraft IDSS Docking LiDAR Gate & 6-DOF CW rendezvous RCS clamp ($<5\,\text{ms}$, $v\le 0.05$) & \prioThree \\
+P83 & Pillar: Space & SEP Hall-Thruster Discharge Sentry & 12--50\,kW xenon anode flow lock ($<50\,\mu\text{s}$) & \prioThree \\
+P84 & Pillar: Maritime & Electric Marine Hydrofoil Flap Gate & 6-DOF ride-height safe hull landing ($<15\,\text{ms}$) & \prioThree \\
+P85 & Pillar: Tunneling & TBM Earth Pressure Balance Sentry & 15\,m Rankine chamber screw lock ($<100\,\text{ms}$) & \prioTwo \\
+P86 & Pillar: Logistics & Automated Straddle Carrier Sentry & 3D LiDAR + 4WIS regen braking ($<20\,\text{ms}$) & \prioTwo \\
+P87 & Pillar: Transit & Freight Train ECP Brake Sentry & 1D 3\,km air-pipe uniform brake ($<50\,\text{ms}$) & \prioTwo \\
+P88 & Pillar: Subsea & Hydrothermal Vent Robotic Sampler & $400^\circ\text{C}$ Jacobian joint clamp ($<5\,\text{ms}$) & \prioThree \\
+P89 & Pillar: Transit & 600\,km/h Maglev Stator Inverter & Park-Clarke $dq$-axis phase cut ($<10\,\mu\text{s}$, $\le 2^\circ$) & \prioThree \\
+P90 & Pillar: Pharma & 20\,nm Viral Nanofiltration Sentry & $\Delta\mathrm{TMP}\le 1.8\,\text{bar}$ pump clamp ($<100\,\text{ms}$) & \prioTwo \\
+P91 & Pillar: Climate & Direct Air Capture (DAC) Contactor & $900^\circ\text{C}$ calciner & $L/G$ safety trip ($<500\,\text{ms}$) & \prioTwo \\
+P92 & Pillar: Biosec & BSL-4 Negative Pressure Cascade & $-15\text{ to }-65\,\text{Pa}$ gas-tight damper trip ($<20\,\text{ms}$) & \prioTwo \\
+P93 & Pillar: Water & Municipal UV-AOP Photolytic Sentry & Fluence $\ge 400\,\text{mJ/cm}^2$ peroxide cut ($<50\,\text{ms}$) & \prioTwo \\
+P94 & Pillar: Biotech & Robotic Cell Culture Incubator & $\pm 0.1^\circ\text{C}$ / $5\%\,\text{CO}_2$ attested log manifest & \prioTwo \\
+P95 & Pillar: Fab & Sub-2nm CMP Planarization Gate & Preston $MRR$ + eddy-current lift ($<5\,\text{ms}$) & \prioTwo \\
+P96 & Pillar: Fab & ALD Precursor Pulse Timing Sentry & FPGA non-overlap $\Delta t\ge 50\,\text{ms}$ cut ($<1\,\text{ms}$) & \prioTwo \\
+P97 & Pillar: Quantum & $^3\text{He}/^4\text{He}$ Dilution Fridge Sentry & $10\,\text{mK}$ mass-balance recovery dump ($<500\,\text{ms}$) & \prioThree \\
+P98 & Pillar: HPC & Exascale Direct-to-Chip Cooling & CHF $\dot{m}\ge\dot{m}_{\text{CHF}}$ GPU rail drop ($<2\,\text{ms}$) & \prioTwo \\
+P99 & Pillar: Physics & Petawatt Laser Wakefield Sentry & Bubble-regime $a_0>1$ seed veto ($<10\,\text{ns}$) & \prioThree \\
+P100 & Pillar: Constit. & Neuro-Symbolic Constitutional Guard & Lean~4 / Z3 formal invariants + TPM~2.0 dual custody & \prioOne \\
+\end{longtable}
+\normalsize
+
+\section{Formal Upstream Graduation Verification Checklist}
+Any future migration from \nolinkurl{sentinel-research-workbench/} into the 15 base repositories must satisfy:
+\begin{enumerate}
+    \item \textbf{Strict Compilation:} Clean build under \texttt{-Wall -Wextra -Wpedantic -Werror}.
+    \item \textbf{Zero-Allocation Soak:} \texttt{taskset -c 0 soak\_zero\_alloc\_cert} ($5{,}000{,}000$ frames) with \texttt{heap\_allocs == 0}.
+    \item \textbf{Qualification Invariance:} Execute \nolinkurl{/home/kami/sentinel-cps-qual-v3/run_qualification_v3.sh} and assert \texttt{50 / 50 [PASS]}.
+    \item \textbf{Memory Ceiling:} Verify flat kernel \texttt{VmHWM} $\le 19.0\,\text{MB}$ via \nolinkurl{/proc/<pid>/status}.
+\end{enumerate}
+
+\end{document}
