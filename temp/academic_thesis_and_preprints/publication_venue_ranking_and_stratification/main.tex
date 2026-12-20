@@ -1,5 +1,7 @@
 \documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage[margin=0.62in,top=0.72in,bottom=0.72in]{geometry}
 \usepackage{microtype}
 \usepackage{booktabs}
@@ -9,10 +11,11 @@
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage{lastpage}
-\usepackage{hyperref}
 \usepackage{tcolorbox}
 \usepackage{amsmath,amssymb}
 \usepackage{textcomp}
+\usepackage{xurl}
+\usepackage[hidelinks,colorlinks=true,linkcolor=secondary,urlcolor=secondary,citecolor=secondary]{hyperref}
 
 \definecolor{primary}{RGB}{12, 32, 60}     % Deep Institutional Navy
 \definecolor{secondary}{RGB}{0, 110, 160}  % Technical Cyan
@@ -26,22 +29,16 @@
 \titleformat{\subsection}{\normalsize\bfseries\color{secondary}}{\thesubsection}{0.4em}{}
 \titlespacing*{\section}{0pt}{5pt}{3pt}
 \titlespacing*{\subsection}{0pt}{4pt}{2pt}
+\emergencystretch 3em
 
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.4pt}
 \fancyhead[L]{\footnotesize\textbf{\color{primary}BLACKBOX SENTINEL RESEARCH ECOSYSTEM} \textbar\ Academic Publication Stratification}
-\fancyhead[R]{\footnotesize\color{darkgray}DOIs: \href{https://doi.org/10.5281/zenodo.23598779}{10.5281/zenodo.23598779} $\bullet$ \href{https://dx.doi.org/10.2139/ssrn.7753821}{10.2139/ssrn.7753821}}
+\fancyhead[R]{\footnotesize\color{darkgray}DOIs: \nolinkurl{10.5281/zenodo.23598779} $\bullet$ \nolinkurl{10.2139/ssrn.7753821}}
 \fancyfoot[L]{\scriptsize\color{darkgray}Mehr Astan University $\bullet$ Faculty of Computer Engineering \& IT $\bullet$ Academic Dissemination Strategy}
 \fancyfoot[R]{\scriptsize\textbf{Page \thepage\ of \pageref{LastPage}}}
-
-\hypersetup{
-    colorlinks=true,
-    linkcolor=secondary,
-    urlcolor=secondary,
-    citecolor=secondary
-}
 
 \begin{document}
 
@@ -78,11 +75,11 @@ In cybersecurity, computer systems engineering, and cyber-physical control, publ
 \toprule
 \textbf{Manuscript / Track} & \textbf{Research Scope \& Evaluated Corpora} & \textbf{Recommended Target Venue} & \textbf{Venue Tier} & \textbf{Strategic Technical Rationale \& Empirical Moat} \\
 \midrule
-\textbf{Sovereign CPS-SOC} & \textbf{Air-Gapped Sovereign SOC Paradigm} (4-VM cluster fire-drills, BPF-LSM, 1D-FNO, PQC mesh) & \textbf{Elsevier COSE} / \textbf{Elsevier RESS} \newline \textit{(Triad Certified)} & \textbf{Tier A / S} \newline \textit{(Flagship Q1)} & \textbf{100\% Portal-Ready:} 9-page certified manuscript, formal Cover Letter, 5 highlights $\le 85$ chars, and vector Graphical Abstract. Evaluates $0.0\,\mu\text{s}$ TOCTOU pre-exec block, $43.4\,\text{ns}$ TCAM drop, $0.00\%$ UPAR, and $\$0.00$ cloud egress. \\
+\textbf{Sovereign CPS-SOC} & \textbf{Air-Gapped Sovereign SOC Paradigm} (4-VM cluster fire-drills, BPF-LSM, 1D-FNO, PQC mesh) & \textbf{Elsevier COSE} / \textbf{Elsevier RESS} \newline \textit{(Triad Certified)} & \textbf{Tier A / S} \newline \textit{(Flagship Q1)} & \textbf{100\% Portal-Ready:} 9-page certified manuscript, formal Cover Letter, 5 highlights ($\le 85$ chars), and vector Graphical Abstract. Evaluates $0.0\,\mu\text{s}$ TOCTOU pre-exec block, $43.4\,\text{ns}$ TCAM drop, $0.00\%$ UPAR, and zero cloud egress cost. \\
 \midrule
 \textbf{Unified SoK (Proj \#0--\#6)} & \textbf{Systematization of Knowledge: Sub-Microsecond CPS Defense} (7 Projects, 5 Props) & \textbf{ACM CSUR} / \textbf{Elsevier COSE} \newline \textit{(Alt: IEEE CST)} & \textbf{Tier S / A} \newline \textit{(Elite Survey)} & Unifies seven comparative benchmarks (49 PDFs) and 5 live digital-twin propositions into a 5-tier latency ladder ($12\,\text{ns}$ to $7\,\text{ms}$), 4 cross-cutting theoretical theorems, and 100 strategic pillars. \\
 \midrule
-\textbf{Prop \#17 (v2)} & \textbf{Deep Cyber-Physical Survival $\text{TTB}$ \& Jerk Mitigation} (5 Twins, 74k HW, 52/55 Q1 Refs) & \textbf{Elsevier RESS} \newline \textit{(Alt: IEEE TII / IEEE TAC)} & \textbf{Tier A} \newline \textit{(Premier Q1)} & \textbf{100\% Submission Ready:} 13-p RESS manuscript, Cover Letter, highlights $\le 85$ chars, vector Graphical Abstract, cleaned BibTeX, 111-p monograph, 14-slide Beamer defense deck. Achieves $-84.8\%$ jerk cut ($37.4\,\text{m/s}^3$) and $0.0\%$ false trips. \\
+\textbf{Prop \#17 (v2)} & \textbf{Deep Cyber-Physical Survival $\text{TTB}$ \& Jerk Mitigation} (5 Twins, 74k HW, 52/55 Q1 Refs) & \textbf{Elsevier RESS} \newline \textit{(Alt: IEEE TII / IEEE TAC)} & \textbf{Tier A} \newline \textit{(Premier Q1)} & \textbf{100\% Submission Ready:} 13-p RESS manuscript, Cover Letter, highlights ($\le 85$ chars), vector Graphical Abstract, cleaned BibTeX, 111-p monograph, 14-slide Beamer defense deck. Achieves $-84.8\%$ jerk cut ($37.4\,\text{m/s}^3$) and $0.0\%$ false trips. \\
 \midrule
 \textbf{Project \#1} & \textbf{Kernel eBPF/XDP, Synchronous $W\oplus X$ \& Immutable \texttt{.slab} CAS} (\texttt{BETH} 1.14M, 120k XDP, 500k vault) & \textbf{USENIX Security 2027} / \textbf{NDSS 2027} \newline \textit{(Alt: IEEE TDSC)} & \textbf{Tier S} \newline \textit{(Elite Top-4)} & Evaluates real driver-mode drops at $\mathbf{43.4\,\text{ns/pkt}}$ ($1{,}024\times$ faster than Suricata) and proves $\mathbf{100.0\%}$ synchronous $W\oplus X$ \texttt{SIGKILL} ($\mathbf{0.0\%}$ exploit survival vs.\ $100.0\%$ on Auditd/Falco/Tetragon). Top-tier systems security conferences strongly prioritize definitive kernel defensive breakthroughs. \\
 \midrule
@@ -96,7 +93,7 @@ In cybersecurity, computer systems engineering, and cyber-physical control, publ
 \midrule
 \textbf{Project \#5} & \textbf{Space Telecommand (CCSDS/STANAG) \& Cobot Safety} (\texttt{Europa Clipper}, \texttt{MSL}, Rover) & \textbf{IEEE T-RO} / \textbf{IEEE TAES} \newline \textit{(Alt: Elsevier MSSP)} & \textbf{Tier A} \newline \textit{(Premier Q1)} & Sub-30 ns native space packet validation ($22.68\,\text{ns}$ vs.\ $158.5\,\mu\text{s}$ \texttt{ccsdspy}), $3.28\,\mu\text{s}$ 1\,kHz cobot safety loop ($0.0\%$ deadline miss), and pure C++20 Mars rover slip CBF ($12.12\,\text{ns}$, $0.0\%$ rollover breach). High leverage in aerospace/robotics. \\
 \midrule
-\textbf{Project \#6 / Prop \#05} & \textbf{Calibrated Shannon OOD Zero-Day Triage \& SIEM / HoneyNet} & \textbf{Elsevier COSE} \newline \textit{(Triad Certified)} & \textbf{Tier A} \newline \textit{(Solid Q1)} & \textbf{100\% Portal-Ready:} 10-p Elsevier COSE manuscript ($0$ fatal errors), Cover Letter, highlights $\le 85$ chars. Attains $0.9994\text{--}1.0000$ AUROC on SKAB and TRITON with $4{,}009.8\times$ alert compression. \\
+\textbf{Project \#6 / Prop \#05} & \textbf{Calibrated Shannon OOD Zero-Day Triage \& SIEM / HoneyNet} & \textbf{Elsevier COSE} \newline \textit{(Triad Certified)} & \textbf{Tier A} \newline \textit{(Solid Q1)} & \textbf{100\% Portal-Ready:} 10-p Elsevier COSE manuscript ($0$ fatal errors), Cover Letter, highlights ($\le 85$ chars). Attains $0.9994\text{--}1.0000$ AUROC on SKAB and TRITON with $4{,}009.8\times$ alert compression. \\
 \midrule
 \textbf{Prop \#22} & \textbf{Disentangled Physics $\beta$-VAE for Wear vs.\ Cyber Deception} (Twin 76) & \textbf{Elsevier MSSP} \newline \textit{(Alt: IEEE TIM)} & \textbf{Tier A} \newline \textit{(Premier Q1)} & Employs RBF-HSIC kernel regularization to decouple benign mechanical degradation from cyber-injected sensor biases ($0.9827$ macro-F1, $2.81\%$ FQR, $42.10\,\mu\text{s}$ ONNX). Certified 10-p Elsevier manuscript ($0$ fatal errors). \\
 \midrule
@@ -125,7 +122,7 @@ In cybersecurity, computer systems engineering, and cyber-physical control, publ
     \item \textbf{Target Journal \#1 (Primary Thesis Publication):} \textbf{Elsevier Reliability Engineering \& System Safety (RESS)} (CiteScore: $15.8$, Impact Factor: $\approx 9.4$, Q1 in Industrial \& Manufacturing Engineering / Safety Research).
     \begin{itemize}
         \item \textbf{Primary Manuscript:} \textbf{Proposition \#17 (Version 2)} --- \textit{Predicting the Exact Millisecond of Physical Safety Violation: Coupling Physics-Guided Deep Survival Forecasting with Conformalized Control Barrier Functions}.
-        \item \textbf{Strategic Fit:} RESS specializes in mathematical failure forecasting, hazard rate modeling, and safety-critical control under epistemic uncertainty. The upgraded Version 2 manuscript (\texttt{13 pages}, \texttt{602 KB}, $\mathbf{52/55}$ verified peer-reviewed citations across four literature streams, five live Docker digital twins, and $74{,}018$ physical hardware windows from NASA and SKAB) addresses the core scope of RESS directly. Fully accompanied by submission-ready Cover Letter, highlights $\le 85$ chars, graphical abstract, and 14-slide defense deck.
+        \item \textbf{Strategic Fit:} RESS specializes in mathematical failure forecasting, hazard rate modeling, and safety-critical control under epistemic uncertainty. The upgraded Version 2 manuscript (\texttt{13 pages}, \texttt{602 KB}, $\mathbf{52/55}$ verified peer-reviewed citations across four literature streams, five live Docker digital twins, and $74{,}018$ physical hardware windows from NASA and SKAB) addresses the core scope of RESS directly. Fully accompanied by submission-ready Cover Letter, highlights ($\le 85$ chars), graphical abstract, and 14-slide defense deck.
     \end{itemize}
     \item \textbf{Target Journal \#2:} \textbf{Elsevier Computers \& Security (COSE)} or \textbf{IEEE Transactions on Industrial Informatics (TII)}.
     \begin{itemize}
@@ -144,7 +141,7 @@ In cybersecurity, computer systems engineering, and cyber-physical control, publ
 \vspace{-4pt}
 \section{Actionable Publication \& Defense Sequencing Strategy}
 \begin{enumerate}
-    \item \textbf{Phase 1 (Immediate Thesis Submission):} Submit \textbf{Proposition \#17 Version 2} to \textbf{Elsevier RESS}. The official Elsevier template package (\texttt{journal\_prop17\_elsevier\_v2/main.pdf}), Cover Letter, highlights $\le 85$ chars, and graphical abstract are 100\% compiled and verified for supervisor sign-off.
+    \item \textbf{Phase 1 (Immediate Thesis Submission):} Submit \textbf{Proposition \#17 Version 2} to \textbf{Elsevier RESS}. The official Elsevier template package (\texttt{journal\_prop17\_elsevier\_v2/main.pdf}), Cover Letter, highlights ($\le 85$ chars), and graphical abstract are 100\% compiled and verified for supervisor sign-off.
     \item \textbf{Phase 2 (Master and Doctoral Defense Alignment):} Defend the M.Sc.\ thesis based on the comprehensive 111-page monograph (\texttt{thesis\_prop17\_integrated\_5scenarios\_v2/main.pdf}), official Form No.~2 proposals (English and Persian versions, $42$ references each), and the certified 14-slide Beamer presentation deck (\texttt{defense\_prop17\_mehrastan.pdf}), citing companion submissions across all 12 certified journal papers.
     \item \textbf{Phase 3 (Top-4 Systems Conference Execution):} Format \textbf{Project \#1} into the official two-column USENIX Security template (\texttt{same\_machine\_kernel\_ebpf\_benchmark\_papers/usenix/main.pdf}) and submit to the upcoming USENIX Security 2027 review cycle, backed by the portable \texttt{Sentinel-CPS-Qual v3.0} artifact package.
 \end{enumerate}
