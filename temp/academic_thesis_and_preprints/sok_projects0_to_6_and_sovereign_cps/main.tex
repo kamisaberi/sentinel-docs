@@ -134,7 +134,7 @@ Between September and December 2026, the research team conducted seven empirical
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabularx}{\textwidth}{lYYYY}
 \toprule
-\textbf{Suite / Focus} & \textbf{Target Protocol \& Threat Surface} & \textbf{Core Architectural Engine} & \textbf{Headline Latency / Speedup} & \textbf{Empirical Invariant / Accuracy} \\
+\textbf{Suite / Focus} & \textbf{Primary Domain \& Threat Surface} & \textbf{Core Architectural Engine} & \textbf{Headline Latency / Speedup} & \textbf{Empirical Invariant / Accuracy} \\
 \midrule
 \textbf{Project \#0} (OT/CPS Wire-to-HIL) & IEC 60870-5-104 ASDU, Modbus/TCP, spurious breaker trips & 111-ch ASDU extractor, swing-equation gate, analytical Nagumo CBF & $<12.5\,\mu\text{s}$ extraction; $2{,}628\,\text{ns}$ trip reject; $118\,\text{ns}$ benign Modbus & $0.0\%$ benign false blocks; $65\text{--}79\,\text{ns}$ CBF mean; $0\,\text{B}$ heap soak \\
 \textbf{Project \#1} (Kernel \& 5G Security) & 5G GTP-U encapsulation, volumetric UDP floods, $W\oplus X$ shellcode & CO-RE eBPF/XDP, BPF-LSM pre-exec hook, nested GTP-U dissector & $13.22\,\text{ns}$ GTP-U; $43.4\,\text{ns}$ driver XDP; $<0.84\,\mu\text{s}$ generic XDP & $0.0\,\mu\text{s}$ TOCTOU (\texttt{-EACCES}); $0.0\%$ exploit survival; 0 pkt leak \\
@@ -178,7 +178,7 @@ Underlying the empirical results are four cross-cutting mathematical principles:
 Let $\mathcal{T}$ denote a thread executing on host silicon. Conventional user-space monitoring inspects process maps at discrete intervals $t + \Delta t$, creating an exploit survival window $\tau > 0$.
 
 \begin{theorem}[Pre-Execution Invariance~\cite{bpflsm2022}]
-Let $\sigma \in \{\nolinkurl{security_mmap_file}, \nolinkurl{security_file_mprotect}\}$ denote the kernel LSM dispatch hook, and $\Pi = \mathrm{reqprot} \lor \mathrm{prot}$ denote the requested memory protection mask. If $\mathrm{comm}(\mathcal{T}) \in \mathcal{P}_{\text{scope}}$ and $(\Pi \land (\mathrm{PROT\_WRITE} \lor \mathrm{PROT\_EXEC})) = (\mathrm{PROT\_WRITE} \lor \mathrm{PROT\_EXEC})$, returning $-\mathrm{EACCES}$ from the LSM hook ensures that the virtual memory mapping is aborted prior to page table mutation, enforcing:
+Let $\sigma \in \{\texttt{security\_mmap\_file}, \texttt{security\_file\_mprotect}\}$ denote the kernel LSM dispatch hook, and $\Pi = \mathrm{reqprot} \lor \mathrm{prot}$ denote the requested memory protection mask. If $\mathrm{comm}(\mathcal{T}) \in \mathcal{P}_{\text{scope}}$ and $(\Pi \land (\mathrm{PROT\_WRITE} \lor \mathrm{PROT\_EXEC})) = (\mathrm{PROT\_WRITE} \lor \mathrm{PROT\_EXEC})$, returning $-\mathrm{EACCES}$ from the LSM hook ensures that the virtual memory mapping is aborted prior to page table mutation, enforcing:
 \begin{equation}
     \tau_{\text{execution}} \equiv 0.0\,\mu\text{s}.
 \end{equation}
