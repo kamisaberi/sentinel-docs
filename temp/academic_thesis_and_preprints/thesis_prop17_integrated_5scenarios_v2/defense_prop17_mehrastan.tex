@@ -1,0 +1,486 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xurl}
+
+% Sovereign Navy & Teal Academic Palette
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauRed}{HTML}{B91C1C}
+\definecolor{mauSlate}{HTML}{F1F5F9}
+
+\usetheme{Madrid}
+\usecolortheme[named=mauNavy]{structure}
+\setbeamercolor{palette primary}{bg=mauNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=mauTeal,fg=white}
+\setbeamercolor{palette tertiary}{bg=mauNavy!85!black,fg=white}
+\setbeamercolor{frametitle}{bg=mauNavy,fg=white}
+\setbeamercolor{block title}{bg=mauNavy,fg=white}
+\setbeamercolor{block body}{bg=mauSlate,fg=black}
+\setbeamercolor{block title alerted}{bg=mauRed,fg=white}
+\setbeamercolor{block body alerted}{bg=mauRed!6,fg=black}
+\setbeamercolor{block title example}{bg=mauTeal,fg=white}
+\setbeamercolor{block body example}{bg=mauTeal!6,fg=black}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\title[Conformal Deep Survival CBFs]{Deep Cyber-Physical Survival Analysis and\\Time-to-Barrier-Breach ($\text{TTB}$) Forecasting}
+\subtitle{Proactive Multi-Step Interception of Stealthy Drift Attacks}
+\author[K.\ Saberifard]{Kamran Saberifard}
+\institute[Mehr Astan Univ.]{%
+    Department of Computer Engineering\\
+    Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\[4pt]
+    \scriptsize\texttt{kamran.saberifard@stu.mehrastan.ac.ir} $\;\mid\;$ DOIs: \nolinkurl{10.5281/zenodo.23598779} $\cdot$ \nolinkurl{10.2139/ssrn.7753821}
+}
+\date{M.Sc.\ Thesis Defense --- December 2026}
+
+\titlegraphic{%
+    \IfFileExists{mehrastan_logo.png}{%
+        \includegraphics[height=1.15cm]{mehrastan_logo.png}%
+    }{}%
+}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% Slide 1: Title
+% -----------------------------------------------------------------------------
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 2: Outline
+% -----------------------------------------------------------------------------
+\begin{frame}{Defense Outline}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \begin{block}{Part I: Problem \& Foundations}
+            \begin{enumerate}
+                \item The Mechanical Jerk Crisis
+                \item Failure of Naive Linear Extrapolation
+                \item PRISMA 2020 Research Gap (55 Studies)
+                \item Mathematical & Conformal Foundations
+            \end{enumerate}
+        \end{block}
+        \column{0.48\textwidth}
+        \begin{block}{Part II: Architecture \& Verification}
+            \begin{enumerate}
+                \setcounter{enumi}{4}
+                \item \texttt{PhysicsGuidedTCNQuantile} \& 3-Stage CBF
+                \item Three-Tier Empirical Evaluation (Scenarios 59--63)
+                \item Real Hardware (UCI, SKAB, NASA) \& Wire PCAPs
+                \item GSN Safety Case, Edge Sizing \& Conclusions
+            \end{enumerate}
+        \end{block}
+    \end{columns}
+    \vspace{0.5em}
+    \begin{exampleblock}{Headline Result Across 600 Closed-Loop Episodes}
+        \centering
+        \textbf{100.0\%} Catastrophe Interception ($480/480$) \quad$\cdot$\quad
+        \textbf{$-84.8\%$} Peak Jerk ($37.4\,\text{m/s}^3$) \quad$\cdot$\quad
+        \textbf{0.0\%} False Trips \quad$\cdot$\quad
+        \textbf{$12.75\text{--}14.09\,\mu\text{s}$} ONNX
+    \end{exampleblock}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 3: Motivation & The Mechanical Jerk Crisis
+% -----------------------------------------------------------------------------
+\begin{frame}{Problem Statement: The Mechanical Jerk Crisis}
+    \begin{columns}[T]
+        \column{0.54\textwidth}
+        \begin{alertblock}{Why Reactive Binary Safety Gates Fail}
+            Conventional Control Barrier Functions (CBFs) and Safety Instrumented Systems (SIS) act as binary trips (\texttt{Safe=1} vs.\ \texttt{Trip=0}) at $h(\mathbf{x}_t) \to 0$ over a single cycle ($\Delta t = 10\,\text{ms}$):
+            \begin{equation*}
+                J_{\text{peak}}(T_{\text{mit}}) \propto \frac{v_{\max}}{T_{\text{mit}}^2} \;\implies\; \frac{J_{\text{graded}}}{J_{\text{abrupt}}} \approx \left(\frac{\Delta t}{T_{\text{mit}}}\right)^2.
+            \end{equation*}
+        \end{alertblock}
+        \begin{itemize}
+            \item \textbf{Peak Shock:} $J_{\text{abrupt}} = \mathbf{245.0\,\text{m/s}^3}$
+            \item \textbf{Surgical Robotics:} Gear-tooth fracture & artery intrusion
+            \item \textbf{SCADA Pipelines:} Joukowsky surge $>1{,}500\,\text{PSI}$ burst limit
+            \item \textbf{Grid BESS:} DC contactor arc-flash welding ($\approx 12$ trips)
+        \end{itemize}
+        \column{0.44\textwidth}
+        \begin{block}{Quadratic Collapse of Linear Look-Ahead}
+            \begin{equation*}
+                \text{TTB}_{\text{lin}}(\mathbf{x}_t) = \frac{h(\mathbf{x}_t)}{\max(\epsilon, -\dot{h}(\mathbf{x}_t))}
+            \end{equation*}
+            Under stealthy quadratic drift or Arrhenius self-heating ($\dot{Q}_{\text{exo}} = A e^{-E_a / R T_{\text{core}}}$):
+            \begin{itemize}
+                \item \textbf{Tier 1 Baseline:} $411.00\,\text{ms}$ MAE (C-Idx $0.5347$)
+                \item \textbf{Live Twins (59--63):} $132.58\text{--}271.64\,\text{ms}$ MAE
+                \item \textbf{NASA 18650 Cells:} $1{,}857.99\,\text{s}$ MAE (C-Idx $0.4630$)
+                \item \textbf{Spurious Outages:} $4.0\%\text{--}16.7\%$ false trips
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 4: Research Questions & PRISMA 2020 Gap
+% -----------------------------------------------------------------------------
+\begin{frame}{Research Questions \& PRISMA 2020 Literature Gap}
+    \begin{columns}[T]
+        \column{0.43\textwidth}
+        \begin{block}{Core Research Questions}
+            \begin{itemize}
+                \item \textbf{RQ1:} Millisecond $\text{TTB}$ accuracy under hidden nonlinear acceleration across 5 CPS domains?
+                \item \textbf{RQ2:} Right-censoring awareness + finite-sample conformal coverage ($\ge 90\%$)?
+                \item \textbf{RQ3:} $100\%$ interception & $>84\%$ jerk cut via 3-stage graded CBF?
+                \item \textbf{RQ4:} Real-world generalization across hardware telemetry & OT wire traffic ($<15\,\mu\text{s}$)?
+            \end{itemize}
+        \end{block}
+        \column{0.55\textwidth}
+        \textbf{PRISMA 2020 Screening:} $412$ records $\longrightarrow$ \textbf{55 core studies} (monograph) / \textbf{52} (Elsevier *RESS*)
+        \vspace{0.3em}
+        \resizebox{\linewidth}{!}{%
+        \begin{tabular}{@{}lcccc@{}}
+            \toprule
+            \textbf{Research Stream} & \textbf{Nonlin.\ TTB} & \textbf{Cens.} & \textbf{CQR} & \textbf{Jerk Cut} \\
+            \midrule
+            CBF / FT Control & No & No & No & No \\
+            ICS / SCADA Deep IDS & No & No & No & No \\
+            Deep Survival (Cox/DeepSurv) & Partial & Yes & No & No \\
+            PHM / RUL Prognostics & Yes & No & No & No \\
+            Conformal Uncertainty & N/A & No & Yes & No \\
+            BESS Runaway Physics & No & No & No & No \\
+            \midrule
+            \textbf{Proposed (Prop \#17 v2)} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes ($-84.8\%$)} \\
+            \bottomrule
+        \end{tabular}%
+        }
+    \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 5: Theoretical Foundations
+% -----------------------------------------------------------------------------
+\begin{frame}{Theoretical Foundations: Nagumo CBFs \& Split-Conformal Bounds}
+    \begin{block}{Theorem 1: Nagumo Forward Invariance (Safe Set $\mathcal{C} = \{\mathbf{x} : h(\mathbf{x}) \ge 0\}$)}
+        A continuously differentiable barrier $h:\mathcal{D}\to\mathbb{R}$ ensures $\mathbf{x}(0)\in\mathcal{C}\implies\mathbf{x}(t)\in\mathcal{C}\;\forall t\ge 0$ iff:
+        \begin{equation*}
+            \sup_{\mathbf{u}\in\mathcal{U}}\bigl[L_f h(\mathbf{x}) + L_g h(\mathbf{x})\mathbf{u} + \alpha(h(\mathbf{x}))\bigr] \ge 0, \quad \forall \mathbf{x}\in\mathcal{C}.
+        \end{equation*}
+    \end{block}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \begin{exampleblock}{Theorem 2: Finite-Sample CQR Coverage}
+            For exchangeable calibration pairs $\{(\mathbf{X}_i, T_i)\}_{i\in\mathcal{D}_{\text{cal}}}$, conformalized quantile interval $\mathcal{I}(\mathbf{X}_{\text{test}}) = [\max(0, \hat{q}_{10}-\hat{q}_{\text{conf}}),\, \hat{q}_{90}+\hat{q}_{\text{conf}}]$ satisfies:
+            \begin{equation*}
+                \mathbb{P}\bigl(T_{\text{test}} \in \mathcal{I}(\mathbf{X}_{\text{test}})\bigr) \ge 1 - \alpha = 90\%.
+            \end{equation*}
+        \end{exampleblock}
+        \column{0.48\textwidth}
+        \begin{block}{Electro-Thermal BESS ODE (Arrhenius)}
+            \begin{equation*}
+                C_c \dot{T}_{\text{core}} = I^2 R + A\exp\!\left(-\frac{E_a}{R_g T_{\text{core}}}\right) - \frac{T_{\text{core}} - T_{\text{surf}}}{R_{\text{th}}}.
+            \end{equation*}
+            \scriptsize Right-censoring indicator $\delta_i \in \{0,1\}$ handles safe recoveries without inducing false alarms.
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 6: Proposed Architecture (Vector TikZ)
+% -----------------------------------------------------------------------------
+\begin{frame}{Proposed Architecture: \texttt{PhysicsGuidedTCNQuantile} + 3-Stage CBF}
+    \centering
+    \resizebox{0.96\textwidth}{!}{%
+    \begin{tikzpicture}[
+        box/.style={rectangle, draw=mauNavy, fill=mauNavy!8, rounded corners=3pt, minimum width=3.3cm, minimum height=0.95cm, align=center, font=\footnotesize},
+        phys/.style={rectangle, draw=mauTeal, fill=mauTeal!10, rounded corners=3pt, minimum width=3.3cm, minimum height=0.95cm, align=center, font=\footnotesize},
+        outb/.style={rectangle, draw=mauAmber, fill=mauAmber!10, rounded corners=3pt, minimum width=3.5cm, minimum height=0.95cm, align=center, font=\footnotesize},
+        warn/.style={rectangle, draw=mauAmber, fill=mauAmber!12, rounded corners=3pt, minimum width=3.5cm, minimum height=0.85cm, align=center, font=\footnotesize},
+        crit/.style={rectangle, draw=mauRed, fill=mauRed!12, rounded corners=3pt, minimum width=3.5cm, minimum height=0.85cm, align=center, font=\footnotesize},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, draw=mauNavy}
+    ]
+        \node[box] (inp) at (0.0,0.0) {Causal Window\\$\mathbf{X}_t \in \mathbb{R}^{12 \times 24}$ ($120\,\text{ms}$)};
+        \node[box] (tcn) at (4.1,0.0) {Dilated Causal TCN\\$d \in \{1,2\}$, 32 ch, GELU};
+        \node[box] (pool) at (8.2,0.0) {Dual Temporal Pooling\\$0.5\mathbf{H}_W + 0.5\bar{\mathbf{H}}$};
+        \node[outb] (head) at (12.4,0.0) {Monotonic 3-Quantile Head\\$[\hat{q}_{10},\hat{q}_{50},\hat{q}_{90}] \xrightarrow{\hat{q}_{\text{conf}}} T_{10}^{\text{conf}}$};
+
+        \node[phys] (skip) at (4.1,-1.7) {Analytical RK4 / Nagumo\\Physics-Residual Skip $\mathbf{W}_{\text{phys}}\mathbf{x}_t$};
+
+        \node[warn] (s1) at (2.2,-3.3) {\textbf{Stage 1} ($\hat{q}_{50} \le 250\,\text{ms}$)\\SOC Alert \& HoneyNet};
+        \node[warn] (s2) at (6.8,-3.3) {\textbf{Stage 2} ($T_{10}^{\text{conf}} \le 155\,\text{ms}$)\\Smooth Exponential Clamp};
+        \node[crit] (s3) at (11.4,-3.3) {\textbf{Stage 3} ($T_{10}^{\text{conf}} \le 15\,\text{ms}$)\\$<0.84\,\mu\text{s}$ eBPF \texttt{XDP\_DROP}};
+
+        \draw[arr] (inp) -- (tcn);
+        \draw[arr] (tcn) -- (pool);
+        \draw[arr] (pool) -- (head);
+        \draw[arr] (inp.south) |- (skip.west);
+        \draw[arr] (skip.east) -- (9.6,-1.7) |- ([xshift=-10pt]head.south);
+        \draw[arr] ([xshift=10pt]head.south) -- (12.75,-2.5) -| (s1.north);
+        \draw[arr] (s1) -- (s2);
+        \draw[arr] (s2) -- (s3);
+    \end{tikzpicture}%
+    }
+    \vspace{0.6em}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \begin{block}{Composite Censoring-Aware Objective}
+            $\mathcal{L} = \mathcal{L}_{\text{unc}} + 0.50\,\mathcal{L}_{\text{cens}} + 0.15\,\mathcal{L}_{\text{rank}} + 0.35\,\mathcal{L}_{\text{Pinball}}$
+        \end{block}
+        \column{0.48\textwidth}
+        \begin{exampleblock}{Smooth Stage-2 Control Law ($\Delta t = 10\,\text{ms}$)}
+            $\mathbf{u}_t = \gamma_t \mathbf{u}_{\text{nom}},\;\; \gamma_t = \exp\!\bigl(-(155 - T_{10}^{\text{conf}})/45\bigr)$
+        \end{exampleblock}
+    \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 7: Tier 1 Baseline & Tier 2 Docker Digital Twins
+% -----------------------------------------------------------------------------
+\begin{frame}{Three-Tier Evaluation Protocol: 5 Live Docker Digital Twins}
+    \begin{block}{Tier 1 --- Five-Domain Baseline Workbench ($12{,}000$ Test Frames)}
+        Deep-TTB achieves \textbf{$3.48\,\text{ms}$ MAE} ($118\times$ better than Linear $411.00\,\text{ms}$, Wilcoxon $p = 1.425 \times 10^{-246}$) and \textbf{$0.9938$ C-Index}.
+    \end{block}
+    \vspace{0.4em}
+    \textbf{Tier 2 --- Scenarios 59--63 ($108{,}000$ Simulation Frames, $600$ Episodes, $30$ Fault Regimes, \texttt{batch=1} ONNX):}
+    \vspace{0.3em}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lllcccccc@{}}
+        \toprule
+        \textbf{Scenario} & \textbf{Physical Domain} & \textbf{Cartridge} & \textbf{Linear MAE} & \textbf{Proposed MAE} & \textbf{C-Index} & \textbf{IBS ($\downarrow$)} & \textbf{Jerk Red.} & \textbf{ORT Lat.} \\
+        \midrule
+        \texttt{Scenario 59} & Grid-Scale Li-Ion BESS & \texttt{ics-guard} & $132.58\,\text{ms}$ & $\mathbf{9.94\,\text{ms}}$ ($-92.5\%$) & $\mathbf{0.9916}$ & $0.0169$ & $-84.5\%$ & $14.09\,\mu\text{s}$ \\
+        \texttt{Scenario 60} & Surgical \& Cobot Robotics & \texttt{motion-guard} & $271.64\,\text{ms}$ & $\mathbf{7.69\,\text{ms}}$ ($-97.2\%$) & $\mathbf{0.9950}$ & $0.0112$ & $-84.7\%$ & $13.79\,\mu\text{s}$ \\
+        \texttt{Scenario 61} & SCADA Pipeline \& Valves & \texttt{ics-guard} & $203.13\,\text{ms}$ & $\mathbf{3.88\,\text{ms}}$ ($-98.1\%$) & $\mathbf{0.9979}$ & $0.0164$ & $-85.0\%$ & $13.47\,\mu\text{s}$ \\
+        \texttt{Scenario 62} & Aerospace UAV \& Rover & \texttt{ccsds-guard} & $233.18\,\text{ms}$ & $\mathbf{5.57\,\text{ms}}$ ($-97.6\%$) & $\mathbf{0.9977}$ & $0.0160$ & $-84.9\%$ & $12.75\,\mu\text{s}$ \\
+        \texttt{Scenario 63} & Universal Heavy Machinery & All 5 Unified & $254.93\,\text{ms}$ & $\mathbf{6.59\,\text{ms}}$ ($-97.4\%$) & $\mathbf{0.9960}$ & $0.0138$ & $-84.8\%$ & $13.17\,\mu\text{s}$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \vspace{0.3em}
+    \footnotesize Paired Wilcoxon $p = 1.953 \times 10^{-3}$ across 10 folds in every scenario; empirical conformal coverage \textbf{$90.95\%\text{--}91.5\%$}.
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 8: Cross-Scenario Error & Jerk Charts (Vector PGFPlots)
+% -----------------------------------------------------------------------------
+\begin{frame}{Cross-Scenario Visual Results: MAE Reduction \& Peak Jerk Cut}
+    \begin{columns}[T]
+        \column{0.49\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{%
+        \begin{tikzpicture}
+        \begin{axis}[
+            ybar, bar width=10pt, width=7.4cm, height=4.8cm, ymin=0, ymax=310,
+            ylabel={Uncensored $\text{TTB}$ MAE (ms $\downarrow$)},
+            symbolic x coords={S59,S60,S61,S62,S63}, xtick=data,
+            xticklabels={Scen 59,Scen 60,Scen 61,Scen 62,Scen 63},
+            legend style={at={(0.5,1.15)},anchor=south,legend columns=2,font=\scriptsize},
+            nodes near coords, every node near coord/.append style={font=\tiny},
+            ymajorgrids=true, grid style=dashed
+        ]
+        \addplot[fill=mauRed] coordinates {(S59,132.58)(S60,271.64)(S61,203.13)(S62,233.18)(S63,254.93)};
+        \addplot[fill=mauTeal] coordinates {(S59,9.94)(S60,7.69)(S61,3.88)(S62,5.57)(S63,6.59)};
+        \legend{Naive Linear, \textbf{Proposed TCN}}
+        \end{axis}
+        \end{tikzpicture}%
+        }
+        \column{0.49\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{%
+        \begin{tikzpicture}
+        \begin{axis}[
+            ybar, bar width=10pt, width=7.4cm, height=4.8cm, ymin=0, ymax=285,
+            ylabel={Peak Actuator Jerk ($\text{m/s}^3$ $\downarrow$)},
+            symbolic x coords={S59,S60,S61,S62,S63}, xtick=data,
+            xticklabels={Scen 59,Scen 60,Scen 61,Scen 62,Scen 63},
+            legend style={at={(0.5,1.15)},anchor=south,legend columns=2,font=\scriptsize},
+            nodes near coords, every node near coord/.append style={font=\tiny},
+            ymajorgrids=true, grid style=dashed
+        ]
+        \addplot[fill=mauRed] coordinates {(S59,245.0)(S60,245.0)(S61,245.0)(S62,245.0)(S63,245.0)};
+        \addplot[fill=mauTeal] coordinates {(S59,37.4)(S60,69.9)(S61,37.4)(S62,37.4)(S63,46.1)};
+        \legend{Binary Trip, \textbf{Conformal CBF}}
+        \end{axis}
+        \end{tikzpicture}%
+        }
+    \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 9: Closed-Loop Safety Outcomes
+% -----------------------------------------------------------------------------
+\begin{frame}{Closed-Loop Policy Comparison \& Physical Safety Outcomes}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcccc@{}}
+        \toprule
+        \textbf{Mitigation Policy (600 Episodes: 480 Attacks + 120 Safe)} & \textbf{Catastrophe Prevention ($\uparrow$)} & \textbf{Peak Jerk ($\downarrow$)} & \textbf{Jerk Reduction} & \textbf{False Trips ($\downarrow$)} \\
+        \midrule
+        Policy A: Reactive Binary Slam & $0.0\%$ ($0/480$) & $245.0\,\text{m/s}^3$ & $0.0\%$ & $0.0\%$ \\
+        Policy B: Naive Linear-$\text{TTB}$ & $76.9\%$ ($369/480$) & $63.8\text{--}114.7\,\text{m/s}^3$ & $-53.2\%\text{--}-74.0\%$ & $4.0\%\text{--}16.7\%$ \\
+        \textbf{Policy C: Proposed Conformal CBF} & $\mathbf{100.0\%}$ \textbf{($480/480$)} & $\mathbf{37.4\text{--}46.1\,\text{m/s}^3}$ & $\mathbf{-81.2\%\text{--}-85.0\%}$ & $\mathbf{0.0\%}$ \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \vspace{0.7em}
+    \begin{columns}[T]
+        \column{0.48\textwidth}
+        \begin{exampleblock}{Key Physical Protection Gains}
+            \begin{itemize}
+                \item \textbf{Surgical (\texttt{Scen 60}):} $0.00\,\text{mm}$ artery intrusion (vs.\ $+3.26\,\text{mm}$)
+                \item \textbf{Pipelines (\texttt{Scen 61}):} Peak $1{,}312.1\,\text{PSI}$ (vs.\ $1{,}662.5\,\text{PSI}$ burst)
+                \item \textbf{400T Haul Trucks (\texttt{Scen 63}):} $0.00\,\text{m}$ overrun (vs.\ $+14.8\,\text{m}$)
+            \end{itemize}
+        \end{exampleblock}
+        \column{0.48\textwidth}
+        \begin{block}{Operational Longevity}
+            \begin{itemize}
+                \item \textbf{BESS Switchgear (\texttt{Scen 59}):} $12 \to >450$ trips ($\mathbf{37.5\times}$ life)
+                \item \textbf{Warning Lead Time:} $93.4\text{--}131.8\,\text{ms}$ prior to breach
+                \item \textbf{Causal GRU Instability:} $5.2\times$ worse on multi-domain \texttt{Scen 63} ($34.54\,\text{ms}$)
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 10: Tier 3 Real Hardware & Genuine Wire Traffic
+% -----------------------------------------------------------------------------
+\begin{frame}{Tier 3: Real-World Hardware \& Authentic OT Wire Traffic}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccccc@{}}
+        \toprule
+        \textbf{Real Hardware Corpus} & \textbf{Physical Target} & \textbf{Windows} & \textbf{Linear MAE / C-Idx} & \textbf{Mamba SSM MAE / C-Idx} & \textbf{Proposed TCN MAE / C-Idx} & \textbf{Latency} \\
+        \midrule
+        UCI 6-Axis Robot & Manipulator Force/Torque & $33{,}177$ & $82.80\,\text{ms}$ / $0.7808$ & $\mathbf{15.14\,\text{ms}}$ / $\mathbf{0.9491}$ & $24.51\,\text{ms}$ / $0.9216$ & $7.13\,\mu\text{s}$ \\
+        UCI 6-DOF Attitude IMU & Rover/UAV Attitude & $27{,}642$ & $90.93\,\text{ms}$ / $0.7767$ & $\mathbf{11.65\,\text{ms}}$ / $\mathbf{0.9621}$ & $24.20\,\text{ms}$ / $0.9172$ & $5.18\,\mu\text{s}$ \\
+        SKAB Valve-1 \& 2 & Motorized Hydraulic Loop & $17{,}846$ & $48.76\text{--}53.66\,\text{ms}$ / $0.7623$ & $\mathbf{28.49\text{--}30.68\,\text{ms}}$ / $\mathbf{0.6607}$ & $29.60\text{--}35.52\,\text{ms}$ / $0.6104$ & $9.45\,\mu\text{s}$ \\
+        NASA Ames PCoE 18650 & Run-to-Failure Li-Ion & $16{,}932$ & $1{,}857.99\,\text{s}$ / $0.4630$ & $\mathbf{31.83\,\text{s}}$ / $\mathbf{0.9962}$ & $76.04\,\text{s}$ / $0.9918$ & $11.37\,\mu\text{s}$ \\
+        \midrule
+        \textbf{Genuine OT Packets} & \textbf{Protocol} & \textbf{Packets} & \textbf{16-Pkt Windows} & \textbf{Throughput} & \textbf{Latency} & \textbf{Status} \\
+        \midrule
+        \texttt{dnp3\_pipe.pcap} & DNP3 Port \texttt{20000} & $214$ & $199$ & $83{,}510\,\text{pps}$ & $<0.15\,\mu\text{s}$ & Verified \\
+        \texttt{modbus.pcap} & Modbus/TCP \texttt{502} & $12{,}000$ & $11{,}985$ & $80{,}559\,\text{pps}$ & $<0.15\,\mu\text{s}$ & Verified \\
+        \texttt{ModbusTCP.pcap} & Modbus/TCP \texttt{502} & $12{,}000$ & $11{,}985$ & $85{,}831\,\text{pps}$ & $<0.15\,\mu\text{s}$ & Verified \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \vspace{0.5em}
+    \begin{exampleblock}{NASA 18650 Generalization Takeaway}
+        Naive Linear collapses below random chance (\textbf{C-Index $= 0.4630$}, $1{,}857.99\,\text{s}$ MAE), whereas deep survival models sustain \textbf{C-Index $= 0.9918\text{--}0.9962$} (up to \textbf{$58\times$ lower error}) and \textbf{$>85{,}000\,\text{pps}$} wire dissection.
+    \end{exampleblock}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 11: Ablation & Observability Boundaries
+% -----------------------------------------------------------------------------
+\begin{frame}{Systematic Ablation \& Physical Observability Limits}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lccp{6.4cm}@{}}
+        \toprule
+        \textbf{Configuration / Stress Condition} & \textbf{MAE (ms $\downarrow$)} & \textbf{C-Index ($\uparrow$)} & \textbf{Physical Consequence} \\
+        \midrule
+        \textbf{Full Proposed Model} & $\mathbf{3.88\text{--}9.94}$ & $\mathbf{0.9916\text{--}0.9979}$ & Optimal accuracy, calibration & zero false trips \\
+        w/o Physics-Residual Skip & $4.06\text{--}284.14$ & $0.5000\text{--}0.9979$ & Unconstrained neural divergence on nonlinear transients \\
+        w/o Temporal Window ($W=1$) & $10.39\text{--}41.92$ & $0.9652\text{--}0.9912$ & Blind to second-order acceleration $\Delta^2\mathbf{x}$ \\
+        w/o Pairwise Ranking Loss & $4.07\text{--}373.56$ & $0.5000\text{--}0.9980$ & Survival concordance collapses under multi-regime skew \\
+        w/o Censoring Hinge Loss & $4.21\text{--}8.54$ & $0.9788\text{--}0.9961$ & Spurious emergency trips on safe recoveries \\
+        \midrule
+        AWGN ($30\,\text{dB}$ / $10\,\text{dB}$) & $4.17\text{--}12.80$ / $14.59\text{--}65.89$ & $0.9895\text{--}0.9977$ / $0.9335\text{--}0.9830$ & Graceful degradation under heavy EMI \\
+        Surface Sensor Blinded & $14.62\text{--}24.08$ & $0.9625\text{--}0.9956$ & Absorbed by coupled power/current channels \\
+        \textbf{Current Transducer Blinded} & $12.62\text{--}243.73$ & $0.8300\text{--}0.9096$ & Primary observability limit; motivates redundant/PINN observer \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 12: GSN Safety Case & Edge Hardware Sizing
+% -----------------------------------------------------------------------------
+\begin{frame}{GSN Safety Case \& Edge Deployment Sizing}
+    \begin{columns}[T]
+        \column{0.52\textwidth}
+        \centering
+        \resizebox{\linewidth}{!}{%
+        \begin{tikzpicture}[
+            goal/.style={rectangle,draw=mauNavy,fill=mauNavy!8,text width=6.6cm,align=center,font=\scriptsize,inner sep=4pt},
+            strat/.style={trapezium,trapezium left angle=75,trapezium right angle=105,draw=mauTeal,fill=mauTeal!10,text width=5.8cm,align=center,font=\scriptsize,inner sep=3pt},
+            subgoal/.style={rectangle,draw=mauNavy,fill=mauNavy!6,text width=3.3cm,align=center,font=\tiny,inner sep=3pt},
+            sol/.style={circle,draw=mauAmber,fill=mauAmber!12,minimum size=1.05cm,align=center,font=\tiny,inner sep=1pt},
+            arr/.style={-{Stealth[length=1.8mm]},thick,draw=mauNavy}
+        ]
+            \node[goal] (g1) at (0,0) {\textbf{G1:} Zero barrier breaches ($h\ge 0$) \& $<40\,\text{m/s}^3$ jerk};
+            \node[strat] (s1) at (0,-1.15) {\textbf{S1:} Conformal look-ahead (\texttt{Stage 2}) + kernel CBF (\texttt{Stage 3})};
+            \node[subgoal] (g2) at (-2.1,-2.3) {\textbf{G2:} $\ge 90\%$ CQR coverage};
+            \node[subgoal] (g3) at (2.1,-2.3) {\textbf{G3:} $<15\,\mu\text{s}$ edge budget};
+            \node[sol] (sn1) at (-3.1,-3.8) {\textbf{Sn1}\\MAE $<10$ms};
+            \node[sol] (sn2) at (-1.1,-3.8) {\textbf{Sn2}\\CQR $91.5\%$};
+            \node[sol] (sn3) at (1.1,-3.8) {\textbf{Sn3}\\ORT $13.5\mu$s};
+            \node[sol] (sn4) at (3.1,-3.8) {\textbf{Sn4}\\XDP $0.84\mu$s};
+            \draw[arr](g1)--(s1); \draw[arr](s1)--(g2); \draw[arr](s1)--(g3);
+            \draw[arr](g2)--(sn1); \draw[arr](g2)--(sn2); \draw[arr](g3)--(sn3); \draw[arr](g3)--(sn4);
+        \end{tikzpicture}%
+        }
+        \column{0.46\textwidth}
+        \textbf{Deterministic Edge Footprint ($10\,\text{ms}$ Cycle):}
+        \vspace{0.3em}
+        \resizebox{\linewidth}{!}{%
+        \begin{tabular}{@{}llccc@{}}
+            \toprule
+            \textbf{Platform} & \textbf{Engine} & \textbf{RAM} & \textbf{Lat.} & \textbf{Load} \\
+            \midrule
+            Core i7-12700E & OpenVINO & $<2\,\text{MB}$ & $13.47\,\mu\text{s}$ & $0.13\%$ \\
+            Jetson Orin NX & TensorRT & $<4\,\text{MB}$ & $8.50\,\mu\text{s}$ & $0.09\%$ \\
+            Rockchip RK3588 & RKNN NPU & $<2\,\text{MB}$ & $24.80\,\mu\text{s}$ & $0.25\%$ \\
+            \bottomrule
+        \end{tabular}%
+        }
+        \vspace{0.6em}
+        \begin{block}{Standards Alignment}
+            IEC 61508 $\cdot$ ISO 13849 $\cdot$ UL 9540A $\cdot$ Zero Cloud Egress ($\$0.00$)
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 13: Conclusions & Publications
+% -----------------------------------------------------------------------------
+\begin{frame}{Conclusions \& Research Outputs}
+    \begin{block}{Principal Scientific Contributions}
+        \begin{enumerate}
+            \item Replaced reactive binary trips ($245.0\,\text{m/s}^3$ shock) with proactive, censoring-aware conformal $\text{TTB}$ survival forecasting and 3-stage graded CBF actuation.
+            \item Achieved \textbf{$3.88\text{--}9.94\,\text{ms}$ MAE} ($-92.5\%$ to $-98.1\%$ vs.\ Linear), \textbf{$0.9916\text{--}0.9979$ C-Index}, \textbf{$100.0\%$ interception}, \textbf{$-84.8\%$ peak jerk}, and \textbf{$0.0\%$ false trips} across 5 live Docker twins ($108{,}000$ frames).
+            \item Verified real-world generalization across \textbf{$74{,}018$ hardware windows} and \textbf{$24{,}214$ authentic OT packets} at \textbf{$>85{,}000\,\text{pps}$} and \textbf{$12.75\text{--}14.09\,\mu\text{s}$} streaming latency.
+        \end{enumerate}
+    \end{block}
+    \begin{exampleblock}{Certified Deliverables}
+        \begin{itemize}
+            \item \textbf{M.Sc.\ Thesis Monograph:} 111 pages (55 PRISMA references, bilingual Form No.\ 2 proposals)
+            \item \textbf{Journal Manuscript:} 13-page Elsevier \emph{Reliability Engineering \& System Safety} paper
+            \item \textbf{Open Lineage:} Zenodo \nolinkurl{10.5281/zenodo.23598779} $\cdot$ SSRN \nolinkurl{10.2139/ssrn.7753821}
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Slide 14: Thank You / Q&A
+% -----------------------------------------------------------------------------
+\begin{frame}[plain]
+    \centering
+    \vspace{1.2cm}
+    \IfFileExists{mehrastan_logo.png}{\includegraphics[height=1.5cm]{mehrastan_logo.png}\\[0.5cm]}{}
+    {\Huge\bfseries\color{mauNavy} Thank You for Your Attention}\\[0.4cm]
+    {\Large\color{mauTeal} Questions \& Discussion}\\[0.8cm]
+    \textbf{Kamran Saberifard}\\
+    Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+    \texttt{kamran.saberifard@stu.mehrastan.ac.ir} $\;\mid\;$ \nolinkurl{https://www.aryorithm.com}
+\end{frame}
+
+\end{document}
