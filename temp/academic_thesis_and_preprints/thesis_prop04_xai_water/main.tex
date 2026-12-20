@@ -130,13 +130,13 @@ $\mathbf{X}_t \in \mathbb{R}^{W \times D}$ & Causal temporal window of length $W
 $\mathbf{C} \in \mathbb{R}^{D \times D}$ & Cross-sensor physical coupling Jacobian matrix ($\mathbf{x}_{\text{obs}} = \mathbf{x}_{\text{clean}} + (\mathbf{I}+\mathbf{C})^\top \boldsymbol{\delta}_{\text{root}}$) \\
 $S^* \subset \{1,\dots,D\}$ & Ground-truth compromised root-cause sensor set ($|S^*| = k \in \{1, 2, 3\}$) \\
 $f_\theta(\mathbf{x}_t) = (\hat{\mathbf{x}}_t, \mathbf{z}_t)$ & Head~1 coupled reconstruction autoencoder and latent bottleneck embedding \\
-$g_\psi(\mathbf{x}_t, \hat{\mathbf{x}}_t, \mathbf{z}_t) = \hat{\boldsymbol{\phi}}_t$ & Head~2 sub-basin folded Amortized Neural Shapley & Jacobian De-Smearing explainer \\
+$g_\psi(\mathbf{x}_t, \hat{\mathbf{x}}_t, \mathbf{z}_t) = \hat{\boldsymbol{\phi}}_t$ & Head~2 sub-basin folded Amortized Neural Shapley \& Jacobian De-Smearing explainer \\
 $\phi_i(\mathbf{x}_t)$ & Exact game-theoretic Shapley attribution value for sensor channel $i$ \\
 $\mathrm{SSR} \in [0, 1]$ & Cross-Sensor Smearing Ratio (fraction of attribution energy leaked onto $j \notin S^*$) \\
 $\mathrm{MRR}$ / $\mathrm{NDCG@3}$ & Mean Reciprocal Rank and Normalized Discounted Cumulative Gain at rank $3$ \\
 $h(\mathbf{x}_t) \ge 0$ & Control Barrier Function (CBF) safety invariant enforced by \texttt{ics-guard} ($12.05\,\text{ns}$) \\
 $\tilde{\mathbf{x}}_t$ & Surgically healed telemetry vector ($\tilde{x}_{t,j^*} \leftarrow \hat{x}_{t,j^*}$ on quarantined channel $j^*$) \\
-\texttt{libxinfer.so} & Zero-allocation C++20 ONNX Runtime & $68.4\,\text{ns}$ AVX2/AVX-512 SIMD top-$k$ engine \\
+\texttt{libxinfer.so} & Zero-allocation C++20 ONNX Runtime \& $68.4\,\text{ns}$ AVX2/AVX-512 SIMD top-$k$ engine \\
 \texttt{.slab} / \texttt{.spkg} & Immutable binary forensic vault (\texttt{0x534C4142}) and signed eBPF vaccine bundle \\
 \bottomrule
 \end{tabular}
