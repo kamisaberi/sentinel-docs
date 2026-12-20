@@ -150,7 +150,11 @@ Between September and December 2026, the research team conducted seven empirical
 \end{table*}
 
 \subsection{Project \#0: OT Wire-to-HIL Defense}
-Project~\#0 established baseline physical protection over electrical grid protocols (IEC~60870-5-104 and Modbus/TCP). By implementing zero-heap protocol parsers in native C++20, the engine extracts 111 electrical features in under $12.5\,\mu\text{s}$ and evaluates generator swing equations ($M \ddot{\delta} + D \dot{\delta} = P_m - P_e$) to reject spurious trip commands in $2{,}628\,\text{ns}$. Benign holding register reads pass in $118\,\text{ns}$ with zero false blocks.
+Project~\#0 established baseline physical protection over electrical grid protocols (IEC~60870-5-104 and Modbus/TCP). By implementing zero-heap protocol parsers in native C++20, the engine extracts 111 electrical features in under $12.5\,\mu\text{s}$ and evaluates generator swing equations:
+\begin{equation}
+    M \ddot{\delta} + D \dot{\delta} = P_m - P_e
+\end{equation}
+to reject spurious trip commands in $2{,}628\,\text{ns}$. Benign holding register reads pass in $118\,\text{ns}$ with zero false blocks.
 
 \subsection{Project \#1: In-Kernel 5G \& BPF-LSM Memory Protection}
 Project~\#1 explored line-rate packet mitigation and memory integrity. Utilizing Extended Berkeley Packet Filters (eBPF) and the eXpress Data Path (XDP), malicious traffic is dropped at the network interface card driver level within $43.4\,\text{ns}$ ($<0.84\,\mu\text{s}$ generic). In parallel, Linux Security Module (BPF-LSM) hooks intercept \nolinkurl{security_file_mprotect} and \nolinkurl{security_mmap_file}, blocking $W\oplus X$ shellcode allocations synchronously (\texttt{-EACCES}) with a provable $0.0\,\mu\text{s}$ TOCTOU execution window.
