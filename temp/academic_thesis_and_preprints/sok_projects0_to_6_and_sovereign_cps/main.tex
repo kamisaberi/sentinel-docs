@@ -195,7 +195,11 @@ Let $\hat{\boldsymbol{\theta}}_k$ denote the online parameter estimates obtained
 \begin{equation}
     h_t(\mathbf{x}) = \left(\frac{T_{\max} - T(t)}{T_{\max}}\right) \cdot \psi(\text{wear})
 \end{equation}
-with adaptive dissipation constant $\alpha_t = \mathrm{clamp}(0.5\,\psi(\text{wear}), 0.25, 0.85)$ guarantees that forward invariance is preserved under mechanical wear drift without inducing false trips.
+with adaptive dissipation constant:
+\begin{equation}
+    \alpha_t = \mathrm{clamp}\bigl(0.5\,\psi(\text{wear}),\, 0.25,\, 0.85\bigr)
+\end{equation}
+guarantees that forward invariance is preserved under mechanical wear drift without inducing false trips.
 \end{theorem}
 \begin{proof}
 Differentiating yields $\dot{h}_t(\mathbf{x}) = \psi(\text{wear})\,\dot{h}(\mathbf{x})$. Substituting into the Nagumo condition yields $\dot{h}_t(\mathbf{x}) + \alpha_t h_t(\mathbf{x}) = \psi(\text{wear})[\dot{h}(\mathbf{x}) + \alpha_t h(\mathbf{x})]$. Because $\psi(\text{wear}) \in [0.80, 1.10] > 0$, sign definiteness is preserved: $\dot{h}_t(\mathbf{x}) + \alpha_t h_t(\mathbf{x}) \ge 0 \iff \dot{h}(\mathbf{x}) + \alpha_t h(\mathbf{x}) \ge 0$, maintaining forward invariance for all $t \ge 0$.
