@@ -98,7 +98,7 @@ As industrial control systems face increasingly sophisticated stealthy drift and
 \textbf{Specific Objectives:}
 \begin{enumerate}
     \item Engineer a universal $24$-channel causal temporal window representation ($W=12$, $120\,\text{ms}$ lookback) capturing Joule heating, Joukowsky surge pressures, Burckhardt regolith slip, second-order acceleration precursors ($\Delta^2\mathbf{x}$), and thermal/resolver lag.
-    \item Formulate \texttt{PhysicsGuidedTCNQuantile} (and its attention-augmented extension \texttt{ProposedPhysicsTransformerTCN}), fusing dilated causal 1D convolutions \cite{bai2018tcn} with an analytical RK4/Nagumo physics-residual skip and a monotonic three-quantile Pinball head ($[\hat{q}_{10}, \hat{q}_{50}, \hat{q}_{90}]$).
+    \item Formulate \texttt{PhysicsGuided\allowbreak TCNQuantile} (and its attention-augmented extension \texttt{ProposedPhysics\allowbreak TransformerTCN}), fusing dilated causal 1D convolutions \cite{bai2018tcn} with an analytical RK4/Nagumo physics-residual skip and a monotonic three-quantile Pinball head ($[\hat{q}_{10}, \hat{q}_{50}, \hat{q}_{90}]$).
     \item Develop a four-term censoring-aware composite loss (uncensored Smooth-L1 + right-censored hinge + pairwise concordance ranking + Pinball loss) paired with Split-Conformal Calibration ($\alpha = 0.10$) to obtain a provable lower countdown bound $T_{10}^{\text{conf}}$.
     \item Implement a closed-loop 3-stage graded mitigation controller: Stage~1 ($\hat{q}_{50} \le 250\,\text{ms}$ SOC warning \& HoneyNet mirror), Stage~2 ($T_{10}^{\text{conf}} \le 120\text{--}155\,\text{ms}$ smooth exponential clamping), and Stage~3 ($T_{10}^{\text{conf}} \le 15\,\text{ms}$ hard $<0.84\,\mu\text{s}$ eBPF \texttt{XDP\_DROP}).
     \item Validate across a comprehensive three-tier protocol: (i) a 5-domain baseline ($12{,}000$ frames), (ii) \textbf{five independent live multi-container Docker digital twins (\texttt{Scenarios 59--63}, $108{,}000$ simulation frames, $600$ test episodes)} spanning Li-Ion BESS, Robotics, SCADA Pipelines, Aerospace UAV/Rovers, and Universal Heavy Machinery, and (iii) \textbf{external validation across $74{,}018$ real physical hardware windows} (UCI 6-Axis Robot, SKAB Valves/Rotors, NASA Ames PCoE 18650 Li-ion cells) and \textbf{$24{,}214$ genuine industrial packets} (Modbus/TCP, TRITON, DNP3).
@@ -153,7 +153,7 @@ Following \textbf{Design Science Research Methodology (DSRM)} and \textbf{CRISP-
 \end{center}
 
 \begin{itemize}
-    \item \textbf{Tier 3 (Real-World Physical Hardware \& Wire-Traffic Validation):} Evaluates \texttt{PatchTST}, \texttt{Selective\_SSM (Mamba)}, and Hybrid TCN-Attention across \textbf{$74{,}018$ real hardware windows} (**UCI 6-Axis Robot**, **SKAB Valves/Rotors**, and **NASA Ames PCoE 18650 Li-Ion cells**) and \textbf{$24{,}214$ genuine industrial packets} (\texttt{ModbusTCP.pcap}, \texttt{triton\_malware\_exec.pcap}, \texttt{dnp3\_pipe.pcap}).
+    \item \textbf{Tier 3 (Real-World Physical Hardware \& Wire-Traffic Validation):} Evaluates \texttt{PatchTST}, \texttt{Selective\_SSM (Mamba)}, and Hybrid TCN-Attention across \textbf{$74{,}018$ real hardware windows} (\textbf{UCI 6-Axis Robot}, \textbf{SKAB Valves/Rotors}, and \textbf{NASA Ames PCoE 18650 Li-Ion cells}) and \textbf{$24{,}214$ genuine industrial packets} (\texttt{ModbusTCP.pcap}, \texttt{triton\_\allowbreak malware\_\allowbreak exec.pcap}, \texttt{dnp3\_pipe.pcap}).
 \end{itemize}
 
 \subsection*{M. Research Limitations (\textit{Mahdoodiyat-haye Pazhoohesh})}

@@ -67,10 +67,12 @@ Multivariate industrial detectors such as OmniAnomaly~\cite{su2019omnianomaly}, 
 \subsection{Hoffman--Johnson ELBO Decomposition and Identifiability Analysis}
 To diagnose precisely why unsupervised VAEs fracture under 32-sensor wear-and-cyber overlap, recall the Hoffman--Johnson decomposition of the aggregate Kullback--Leibler divergence over empirical dataset distribution $p(n) = 1/N$~\cite{chen2018betatcvae}:
 \begin{equation}
+\begin{aligned}
 \mathbb{E}_{p(n)}\bigl[\mathrm{KL}(q_\phi(\mathbf{z}|n)\,\|\,p(\mathbf{z}))\bigr]
-= \underbrace{I_q(\mathbf{z}; n)}_{\text{Index-Code MI}}
-+ \underbrace{\mathrm{KL}\!\left(q(\mathbf{z}) \,\Big\|\, \prod_{j=1}^{d} q(z_j)\right)}_{\text{Total Correlation (TC)}}
-+ \underbrace{\sum_{j=1}^{d}\mathrm{KL}\bigl(q(z_j)\,\|\,p(z_j)\bigr)}_{\text{Dimension-Wise KL}}.
+&= \underbrace{I_q(\mathbf{z}; n)}_{\text{Index-Code MI}}
++ \underbrace{\mathrm{KL}\!\left(q(\mathbf{z}) \,\Big\|\, \prod_{j=1}^{d} q(z_j)\right)}_{\text{Total Correlation (TC)}} \\
+&\quad + \underbrace{\sum_{j=1}^{d}\mathrm{KL}\bigl(q(z_j)\,\|\,p(z_j)\bigr)}_{\text{Dimension-Wise KL}}.
+\end{aligned}
 \label{eq:elbo_tc_decomp}
 \end{equation}
 While FactorVAE~\cite{kim2018factorvae} and $\beta$-TCVAE~\cite{chen2018betatcvae} amplify the Total Correlation term to encourage factorial marginals $q(\mathbf{z}) \approx \prod_j q(z_j)$, minimizing scalar TC alone remains strictly invariant to arbitrary volume-preserving nonlinear rotations of the latent coordinates~\cite{locatello2019challenging}. When quadratic bearing wear $w_t + 0.14\,w_t^2$ scales threefold (\texttt{R2\_Accelerated\_3x\_Mechanical\_Wear}) across channels $16\text{--}47$, an unanchored factorial code absorbs excess wear energy into the cyber coordinate—driving FactorVAE's Benign-Wear FQR to $63.29\%$ and $\beta$-TCVAE's to $26.75\%$.
@@ -80,7 +82,10 @@ Our framework eliminates this rotational ambiguity through three synergistic ind
 \subsection{Coupled 64-Sensor Plant Dynamics with 32-Channel Overlap}
 We model a 64-channel nonlinear industrial plant over sliding causal windows $\mathbf{X}_t \in \mathbb{R}^{12\times 64}$:
 \begin{equation}
-\mathbf{X}_t = \mathbf{Z}_{\text{phys},t}\mathbf{W}_{\text{phys}} + \bigl(\mathbf{Z}_{\text{wear},t} + 0.14\,\mathbf{Z}_{\text{wear},t}^{\odot 2}\bigr)\mathbf{W}_{\text{wear}} + \mathbf{Z}_{\text{cyber},t}\mathbf{W}_{\text{cyber}} + \boldsymbol{\epsilon}_t.
+\begin{aligned}
+\mathbf{X}_t &= \mathbf{Z}_{\text{phys},t}\mathbf{W}_{\text{phys}} + \mathbf{Z}_{\text{cyber},t}\mathbf{W}_{\text{cyber}} \\
+&\quad + \bigl(\mathbf{Z}_{\text{wear},t} + 0.14\,\mathbf{Z}_{\text{wear},t}^{\odot 2}\bigr)\mathbf{W}_{\text{wear}} + \boldsymbol{\epsilon}_t.
+\end{aligned}
 \label{eq:els_plant}
 \end{equation}
 Mechanical wear excites channels $0\text{--}47$ smoothly and monotonically along coupled physical conservation pairs ($W_{\text{wear}, k+1} = 0.85\,W_{\text{wear}, k} + 0.05$), whereas cyber FDI excites channels $16\text{--}63$—creating a \textbf{32-sensor overlap zone} $\Omega_{\text{ov}} = \{16,\dots,47\}$—while breaking pairwise conservation parity ($W_{\text{cyber}, k+1} = -0.90\,W_{\text{cyber}, k} + \eta_k$).
@@ -123,7 +128,10 @@ To eliminate nonlinear cross-leakage across overlapping sensors, we minimize the
 \end{equation}
 where $\mathbf{K}_j$ uses the median-heuristic RBF bandwidth and $\mathbf{H} = \mathbf{I}_b - \tfrac{1}{b}\mathbf{1}\mathbf{1}^\top$. Combined with frame-level temporal smoothness and non-decreasing wear monotonicity $\mathcal{L}_{\text{mono}}(\mathbf{W}_{\text{traj}}) = \mathrm{mean}(\|\Delta\mathbf{W}\|_2^2 + 0.5\|\mathrm{ReLU}(-\Delta\mathbf{W} - 0.04)\|_2^2)$, the total objective is:
 \begin{equation}
-\mathcal{L}(\theta) = \mathcal{L}_{\text{rec}} + \beta_e \mathcal{L}_{\text{KL}} + 1.8\,\mathcal{L}_{\text{wear}} + 2.5\,\mathcal{L}_{\text{cyber}} + 3.5\,\mathcal{L}_{\text{HSIC}} + 0.65\,\mathcal{L}_{\text{mono}}.
+\begin{aligned}
+\mathcal{L}(\theta) &= \mathcal{L}_{\text{rec}} + \beta_e \mathcal{L}_{\text{KL}} + 1.8\,\mathcal{L}_{\text{wear}} \\
+&\quad + 2.5\,\mathcal{L}_{\text{cyber}} + 3.5\,\mathcal{L}_{\text{HSIC}} + 0.65\,\mathcal{L}_{\text{mono}}.
+\end{aligned}
 \label{eq:total_loss}
 \end{equation}
 

@@ -78,7 +78,10 @@ Cobotics (UCI 6-Axis) & Hallucinated Cartesian force override breaching ISO/TS~1
 \subsection{Coupled Plant Interaction and Neuro-Symbolic Architecture}
 Given causal 12-step telemetry $\mathbf{X}_t \in \mathbb{R}^{12 \times 32}$, TRiSM semantic context $\mathbf{x}_{\text{sem}} \in \mathbb{R}^{16}$, and proposed LLM tool delta $\mathbf{u}_{\text{llm}} \in \mathbb{R}^8$, the discrete-time Nagumo CBF margin is $h_{\text{next}} = \min_i (x_{\lim,i} - |x_{t,i} + (\mathbf{B}\mathbf{u}_{\text{llm}})_i|)$. As shown in Fig.~\ref{fig:els_arch}, a 3-stage dilated TCN ($32 \to 96 \to 112 \to 112$, $d \in \{1,2,4\}$) encodes $\mathbf{X}_t$ into $\mathbf{h}_p \in \mathbb{R}^{160}$, gated by semantic-action features $\mathbf{h}_s \in \mathbb{R}^{128}$ via $\tilde{\mathbf{h}}_p = \mathbf{h}_p \odot \sigma(\mathbf{W}_g \mathbf{h}_s)$ and fused with $h_{\text{ana}}$ to output strictly non-negative Softplus risks $(r_{\text{tot}}, r_{\text{sem}}, r_{\text{phys}})$, predicted margin $\hat{h}_{t+1}$, and a 5-step damped Nagumo CBF safe fallback command:
 \begin{equation}
-\mathbf{u}^{(k+1)} = \mathrm{clip}_{[-3.5, 3.5]}\!\Bigl(\mathbf{u}^{(k)} - 0.90\,\mathbf{B}^+ \bigl[\mathrm{ReLU}(\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}}) - \mathrm{ReLU}(-\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}})\bigr]\Bigr).
+\begin{aligned}
+\mathbf{u}^{(k+1)} = \mathrm{clip}_{[-3.5, 3.5]}\!\Bigl(\mathbf{u}^{(k)} &- 0.90\,\mathbf{B}^+ \bigl[\mathrm{ReLU}(\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}}) \\
+&- \mathrm{ReLU}(-\mathbf{x}^{(k)} - \mathbf{x}_{\text{safe}})\bigr]\Bigr).
+\end{aligned}
 \end{equation}
 
 \begin{figure*}[htbp]
