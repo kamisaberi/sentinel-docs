@@ -9,7 +9,7 @@
 \centering
 \caption{Training and calibration hyperparameters across Tier~2 (\texttt{Scenario 59}) and Tier~3 (\texttt{Stage 7}).}
 \label{tab:app_hyperparams}
-\resizebox{\textwidth}{!}{%
+\noindent\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Parameter} & \textbf{Tier 2 (\texttt{Scenario 59} BESS Twin)} & \textbf{Tier 3 (\texttt{Stage 7} NASA / \texttt{.pcap})} \\ \midrule
@@ -29,23 +29,23 @@ ONNX Export / Runtime & \texttt{opset 18}, \texttt{batch=1}, 1 thread & PyTorch 
 All source scripts, binary telemetry vaults, trained ONNX models, and Overleaf LaTeX outputs are archived under portable relative workspace paths:
 \begin{itemize}
     \item \textbf{Tier 1 Baseline (5-Domain Workbench):}\\
-    \texttt{sentinel-research-workbench/prop17\_deep\_survival\_ttb\_hazard/}
+    \nolinkurl{sentinel-research-workbench/prop17_deep_survival_ttb_hazard/}
     \item \textbf{Tier 2 \& 3 Live Twin + Stage 7 (BESS + NASA + \texttt{.pcap}):}\\
-    \texttt{sentinel-research-workbench/enhanced\_docker\_propositions/prop17\_survival\_tbreach\_bess/}
+    \nolinkurl{sentinel-research-workbench/enhanced_docker_propositions/prop17_survival_tbreach_bess/}
     \item \textbf{Overleaf Thesis Monograph:}\\
-    \texttt{sentinel-docs/temp/academic\_thesis\_and\_preprints/thesis\_prop17\_bess\_survival/}
+    \nolinkurl{sentinel-docs/temp/academic_thesis_and_preprints/thesis_prop17_bess_survival/}
 \end{itemize}
-Executing \texttt{run\_enhanced\_prop17.sh} deterministically reproduces Stages~$0\text{--}7$ and regenerates all LaTeX tables and TikZ figures.
+Executing \nolinkurl{run_enhanced_prop17.sh} deterministically reproduces Stages~$0\text{--}7$ and regenerates all LaTeX tables and TikZ figures.
 
 \section{\texttt{Scenario 59} Container Topology and Port Bindings}
 \label{app:scenario59_manifest}
-\Cref{tab:app_containers} documents the isolated Docker bridge subnet (\texttt{10.240.159.0/24}, gateway \texttt{10.240.159.1}) provisioned by \texttt{stage0\_provision\_scenario59.py} from the \texttt{03\_bess\_thermal\_runaway} template.
+\Cref{tab:app_containers} documents the isolated Docker bridge subnet (\nolinkurl{10.240.159.0/24}, gateway \nolinkurl{10.240.159.1}) provisioned by \nolinkurl{stage0_provision_scenario59.py} from the \nolinkurl{03_bess_thermal_runaway} template.
 
 \begin{table}[htbp]
 \centering
 \caption{Container service registry and protocol bindings for \texttt{59\_dl\_survival\_ttb\_bess}.}
 \label{tab:app_containers}
-\resizebox{\textwidth}{!}{%
+\noindent\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llllc@{}}
 \toprule
 \textbf{Node Identifier} & \textbf{Internal Hostname} & \textbf{Runtime Accelerator} & \textbf{Protocol / Port} & \textbf{Anchor Value} \\ \midrule
@@ -108,7 +108,7 @@ To supplement the main evaluation in \cref{ch:evaluation}, \cref{fig:app_jerk,fi
 \addplot[fill=orange!80!black] coordinates {(Clean,9.94) (SNR30,12.80) (SNR20,26.40) (SNR10,65.89) (FLIRBlind,14.62) (CurrBlind,243.73)};
 \end{axis}
 \end{tikzpicture}
-\caption{Adversarial Gaussian noise ($30\text{--}10\,\text{dB}$) and sensor-blinding stress profile for \texttt{Proposed\_PhysicsGuided\_TCN}.}
+\caption{Adversarial Gaussian noise ($30\text{--}10\,\text{dB}$) and sensor-blinding stress profile for \nolinkurl{Proposed_PhysicsGuided_TCN}.}
 \label{fig:app_stress}
 \end{figure}
 
@@ -170,7 +170,7 @@ To supplement the main evaluation in \cref{ch:evaluation}, \cref{fig:app_jerk,fi
 \centering
 \caption{Paired Wilcoxon signed-rank statistical significance across Tiers~1 and~2.}
 \label{tab:app_wilcoxon}
-\resizebox{\textwidth}{!}{%
+\noindent\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcc@{}}
 \toprule
 \textbf{Evaluation Tier} & \textbf{Paired Comparison} & \textbf{Metric Delta} & \textbf{Wilcoxon $p$-Value} \\ \midrule
@@ -197,17 +197,18 @@ struct alignas(64) SentinelSurvivalWindow {
 // when max(0.0f, q10 - conformal_q_hat_ms) <= 15.0f -> <0.84 us XDP_DROP
 \end{lstlisting}
 
-
 \section{PRISMA~2020 55-Study Literature Extraction Matrix}
 \label{app:prisma_matrix}
 \Cref{tab:app_prisma24,tab:app_prisma36} catalog all $55$ core peer-reviewed studies and technical baselines synthesized during the PRISMA~2020 screening process in \cref{sec:prisma}, partitioned into $19$ foundational theoretical/methodological anchors (\cref{tab:app_prisma24}) and $36$ domain-specific Q1 studies spanning control theory, ICS security, PHM/survival, and Li-ion thermal runaway (\cref{tab:app_prisma36}).
 
 \begin{table}[htbp]
 \centering
+\singlespacing
+\renewcommand{\arraystretch}{0.95}
 \caption{Foundational theoretical, statistical, and methodological anchors ($19$ core studies) in the PRISMA~2020 corpus.}
 \label{tab:app_prisma24}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllp{5.5cm}@{}}
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{6.2cm}@{}}
 \toprule
 \textbf{Study / Reference} & \textbf{Domain} & \textbf{Method} & \textbf{Censoring} & \textbf{Identified Gap Addressed by Prop~17} \\ \midrule
 Ames et al.\ (2017) \cite{ames2017cbf} & Control & CBF-QP & No & Reactive instantaneous boundary; no $\text{TTB}$ look-ahead \\
@@ -234,12 +235,15 @@ Page et al.\ (2021) \cite{page2021prisma} & Method & PRISMA~2020 & N/A & Systema
 }
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[p]
 \centering
+\singlespacing
+\footnotesize
+\renewcommand{\arraystretch}{0.86}
 \caption{Domain-specific Q1 studies ($36$ additional primary studies across Streams 1--4) completing the $55$-study PRISMA~2020 corpus.}
 \label{tab:app_prisma36}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllp{5.5cm}@{}}
+\noindent\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{7.8cm}@{}}
 \toprule
 \textbf{Study / Reference} & \textbf{Stream} & \textbf{Method} & \textbf{Censoring} & \textbf{Identified Gap Addressed by Prop~17} \\ \midrule
 Tanwani \& Yufereva (2020) \cite{tanwani2020automatica} & Control & Suboptimal Filter Bounds & No & Estimation bounds without predictive TTB clamping \\
@@ -285,7 +289,7 @@ Xu et al.\ (2024) \cite{xu2024psep} & BESS & NCM622 Propagation & No & Gas/propa
 
 \section{Declarative \texttt{Scenario 59} Manifest and Stage Execution Schema}
 \label{app:scenario_manifest}
-Below is the sanitized JSON manifest generated by \texttt{stage1\_boot\_and\_harvest\_bess\_ttb.py} upon completing live anchoring on \texttt{59\_dl\_survival\_ttb\_bess}:
+Below is the sanitized JSON manifest generated by \nolinkurl{stage1_boot_and_harvest_bess_ttb.py} upon completing live anchoring on \nolinkurl{59_dl_survival_ttb_bess}:
 
 \begin{lstlisting}[basicstyle=\ttfamily\footnotesize,frame=single,breaklines=true]
 {
@@ -321,7 +325,7 @@ Below is the sanitized JSON manifest generated by \texttt{stage1\_boot\_and\_har
 \centering
 \caption{Stage~7 cached external real-world datasets and genuine \texttt{.pcap} wire captures.}
 \label{tab:app_ext_artifacts}
-\resizebox{\textwidth}{!}{%
+\noindent\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcc@{}}
 \toprule
 \textbf{Artifact Filename} & \textbf{Upstream Source} & \textbf{Size on Disk} & \textbf{Parsed Records / Windows} \\ \midrule
