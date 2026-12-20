@@ -21,6 +21,14 @@
 \usepackage[hidelinks,colorlinks=true,linkcolor=blue!70!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\@corref#1{}%
+  \def\cnotenum{}%
+}
+\makeatother
+
 \newtheorem{theorem}{Theorem}
 \newtheorem{definition}{Definition}
 \newtheorem{lemma}{Lemma}
@@ -133,8 +141,11 @@ We evaluate physical drift across two coupled dynamical frameworks:
     \item \textbf{Runge-Kutta 4th-Order (RK4) Kinematic \& Hydraulic ODEs:} End-effector radial position $r(t)$ and pipeline head pressure $P(t)$ evolve under latent acceleration $a(t)$ driven by motor phase current surges, valve differential pressures, and Joukowsky shockwaves $\Delta P = \rho c \Delta v$, integrated via standard RK4 steps at $\Delta t = 10\,\text{ms}$.
     \item \textbf{Coupled Electro-Thermal Li-Ion BESS ODEs:} Internal core temperature $T_{\text{core}}(t)$ and casing surface temperature $T_{\text{surf}}(t)$ evolve under Joule heating ($I_{\text{pack}}^2 R_{\text{int}}$) and Arrhenius self-heating \cite{feng2018thermal}:
     \begin{equation}
-        C_{\text{c}} \dot{T}_{\text{core}} = I^2 R + A \exp\!\left(-\frac{E_a}{R_g T_{\text{core}}}\right) - \frac{T_{\text{core}} - T_{\text{surf}}}{R_{\text{th}}}.
-        \label{eq:bess_ode}
+    \begin{aligned}
+        C_{\text{c}} \dot{T}_{\text{core}} = I^2 R &+ A \exp\!\left(-\frac{E_a}{R_g T_{\text{core}}}\right) \\
+        &- \frac{T_{\text{core}} - T_{\text{surf}}}{R_{\text{th}}}.
+    \end{aligned}
+    \label{eq:bess_ode}
     \end{equation}
 \end{itemize}
 
@@ -237,8 +248,11 @@ At discrete cycle $t$, the controller constructs $\mathbf{x}_t \in \mathbb{R}^{2
 \subsection{\texttt{PhysicsGuidedTCNQuantile} Architecture}
 As depicted in \cref{fig:tcn_arch}, two causal 1D convolutional layers with dilations $1$ and $2$ ($32$ channels, kernel size $3$) extract multi-scale temporal features $\mathbf{H} \in \mathbb{R}^{W \times 32}$. The terminal hidden state and temporal mean are pooled ($\mathbf{h}_{\text{pool}} = 0.5\mathbf{H}_W + 0.5\bar{\mathbf{H}}$) and concatenated with $\mathbf{x}_t$, fusing with an analytical physics-residual skip:
 \begin{equation}
-    \mathbf{z}_t = \text{ReLU}\!\Big(\mathbf{W}_{\text{phys}}\mathbf{x}_t + 0.70\,\phi_{\text{MLP}}\big([\mathbf{h}_{\text{pool}};\,\mathbf{x}_t]\big)\Big) \in \mathbb{R}_{\ge 0}^3.
-    \label{eq:fusion}
+\begin{aligned}
+    \mathbf{z}_t = \text{ReLU}\!\Big(&\mathbf{W}_{\text{phys}}\mathbf{x}_t \\
+    &+ 0.70\,\phi_{\text{MLP}}\big([\mathbf{h}_{\text{pool}};\,\mathbf{x}_t]\big)\Big) \in \mathbb{R}_{\ge 0}^3.
+\end{aligned}
+\label{eq:fusion}
 \end{equation}
 Monotonic quantile estimates ($\hat{q}_{10} \le \hat{q}_{50} \le \hat{q}_{90}$) are strictly enforced via positive \texttt{softplus} increments:
 \begin{equation}
@@ -331,7 +345,7 @@ Before examining individual scenario benchmarks, we clarify the mathematical mec
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    ybar, bar width=9pt, width=0.48\textwidth, height=4.8cm, ymin=0, ymax=300,
+    ybar, bar width=9pt, width=0.88\columnwidth, height=4.8cm, ymin=0, ymax=300,
     ylabel={Uncensored $\text{TTB}$ MAE (ms $\downarrow$)},
     symbolic x coords={Scen60, Scen61, Scen62, Scen63, Scen59},
     xtick=data, xticklabels={Scen 60, Scen 61, Scen 62, Scen 63, Scen 59},
@@ -465,7 +479,7 @@ Pulsed Ramp-and-Hold & $110.12$ & $28.92$ & $\mathbf{10.64}$ & $11.11$ \\
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.48\textwidth, height=4.8cm,
+    width=0.88\columnwidth, height=4.8cm,
     xlabel={Forecast Horizon $\tau$ (ms)}, ylabel={Brier Score ($\downarrow$)},
     xmin=50, xmax=250, ymin=0, ymax=0.35,
     legend pos=north east, legend style={font=\scriptsize},
@@ -530,7 +544,7 @@ Policy B: Naive Linear-$TTB$ & $76.9\%$ ($369/480$) & $63.8\text{--}114.7\,\text
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    ybar, bar width=9pt, width=0.48\textwidth, height=4.8cm, ymin=0, ymax=280,
+    ybar, bar width=9pt, width=0.88\columnwidth, height=4.8cm, ymin=0, ymax=280,
     ylabel={Peak Actuator Jerk ($\text{m/s}^3$ $\downarrow$)},
     symbolic x coords={Scen60, Scen61, Scen62, Scen63, Scen59},
     xtick=data, xticklabels={Scen 60, Scen 61, Scen 62, Scen 63, Scen 59},
