@@ -43,8 +43,17 @@ for repo in "${CORE_REPOS[@]}"; do
     fi
 done
 
-# 2. Sync Cartridge & Tier 0 READMEs
-EXTRA_REPOS=("sentinel-fs" "ics-guard" "ccsds-guard" "net-guard" "motion-guard" "vision-guard" "sentinel-hub")
+# 2. Sync Flagship Cartridge, Shared Century SDK & Tier 0 READMEs
+EXTRA_REPOS=(
+    "sentinel-fs"
+    "sentinel-century-pillars"
+    "ics-guard"
+    "ccsds-guard"
+    "net-guard"
+    "motion-guard"
+    "vision-guard"
+    "sentinel-hub"
+)
 for repo in "${EXTRA_REPOS[@]}"; do
     if [[ -f "${WORKSPACE_ROOT}/${repo}/README.md" ]]; then
         mkdir -p "${COMP_DIR}/${repo}"
@@ -75,14 +84,14 @@ cp -u "${WORKSPACE_ROOT}/sentinel-lab/ACADEMIC_KIT.md" "${ARCH_DIR}/academic_pap
 cat << 'EOF' > "${COMP_DIR}/README.md"
 # Component Documentation Suites (Auto-Synced)
 
-This section aggregates the native `docs/` suites and `README.md` specifications across all 14 ecosystem repositories.
+This section aggregates the native `docs/` suites and `README.md` specifications across the consolidated ecosystem repositories (including `sentinel-century-pillars` and the five Option A flagship cartridges).
 Run `./sync_docs.sh` at the repository root to pull the latest documentation updates from sibling repositories.
 EOF
 
 cat << 'EOF' > "${ARCH_DIR}/README.md"
 # Business Plans, Startup Kits & Academic Archive
 
-Consolidated repository of Aryorithm Technologies B.V. commercial documents:
+Consolidated repository of Aryorithm Technologies B.V. / Mehr Astan University research and commercial documents:
 - `business_plans/`: Master Business Plans (Markdown & LaTeX)
 - `startup_kits/`: Silicon vendor applications, shadow pilot LOI agreements, and subscription models
 - `academic_papers/`: CERN / Zenodo Preprint (`10.5281/zenodo.23598779`) and Academic Kit
