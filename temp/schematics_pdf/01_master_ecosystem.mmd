@@ -1,0 +1,71 @@
+flowchart TB
+    subgraph P0["PLANE 0 - PHYSICAL, VIRTUAL EDGE AND SYNTHETIC RANGE"]
+        NIC["NIC / SmartNIC / DPU<br/>(XDP / AF_XDP / P01 Probe)"]
+        BUS["OT / Space / Telecom / Vision Buses<br/>(Modbus, IEC-104, CCSDS, GTP-U, EtherCAT, CAN-FD, V4L2)"]
+        TWIN["sentinel-matrix Twin Devices<br/>(mock_plc, device-runtime, apparatus-runtime, media/LiDAR)"]
+    end
+
+    subgraph P1["PLANE 1 - SOVEREIGN SUBSTRATE AND ARTIFACT FILESYSTEM"]
+        SFS["sentinel-fs (libsentinelfs.so and Python)<br/>~/.sentinel/scenarios/catalog and workspaces<br/>pack:// URI Resolution"]
+        BBE["blackbox-essential (libblackbox.so.1)<br/>AF_XDP UMEM - eBPF Drops - P01, P08, P11"]
+        XIE["xinfer-essential (libxinfer.so.1)<br/>OpenVINO CPU Fallback - Offline ModelHub"]
+        SDK["sentinel-century-pillars (century/*.hpp)<br/>P01-P100 - F1-F14 - 12 RK4 Twins - P45 Shamir CLI"]
+    end
+
+    subgraph P2["PLANE 2 - CONSOLIDATED OPTION A FLAGSHIP CARTRIDGES"]
+        direction LR
+        G1["ics-guard (18)<br/>P02 CBF + 17 wire + HVDC/SYNC"]
+        G2["ccsds-guard (26)<br/>CCSDS + UDP 50050 + HVDC/SYNC"]
+        G3["net-guard (14)<br/>GTP-U, GOOSE, ITCH, xdp_drop.o"]
+        G4["motion-guard (14)<br/>EtherCAT, CAN-FD, A3"]
+        G5["vision-guard (14)<br/>GigE, RTSP, V4L2 reserved!=4"]
+    end
+
+    subgraph P3["PLANE 3 - APPLIANCE ENFORCEMENT (blackbox-sentinel)"]
+        SUP["PluginSupervisor (dispatch_core_pillars)<br/>10 Core Wire + 85 Flagship + 0xCA00U Veto"]
+        CORR["ThreatCorrelator<br/>F1-F14 - F2 Causal - NaN/Inf/OOB Fail-Closed"]
+        SEC["XAI (B1) - AI TRiSM (B6) - Active Deception (C6)<br/>EbpfVaccineSynthesizer (P03/F15) - live_sbom.o"]
+    end
+
+    subgraph P4["PLANE 4 - FLEET CONTROL, ENTERPRISE SOC AND FORGE"]
+        NEXUS["sentinel-nexus (matrix-nexus :50051/:9443/:19443)<br/>P04 Hybrid PQC - P07/P16 - C4/C5 - Hardened HttpServer"]
+        ENT["sentinel-soc-enterprise<br/>FindSentinelEcosystem.cmake (5 Guards + Century SDK)"]
+        FORGE["xinfer-forge (matrix-forge)<br/>beta-VAE (B4) - Pruning (B5) - INT8 PTQ"]
+    end
+
+    subgraph P5["PLANE 5 - ORCHESTRATION, CYBER-RANGE, LAB AND QUALIFICATION"]
+        STACK["sentinel-stack (aryo Master CLI)<br/>aryo scenario / matrix / century (posix_spawn)"]
+        MATRIX["sentinel-matrix<br/>scenario_engine.py - provision_option_a_scenarios.py<br/>run_option_a_docker_suite.py (79-90) - 570+ Sensors"]
+        LAB["sentinel-lab<br/>14-Dim Evaluation - HIL/CBF/FDIA/Fuzzer<br/>Uses lab_plugins JSON and posix_spawn Discovery"]
+        WB["sentinel-research-workbench<br/>Enhanced Docker Twins (51-78) and .slab/.pcap Harvest"]
+        QUAL["sentinel-cps-qual-v3 (50/50)<br/>Sentinel-50-CPS Dataset and Sealed SHA-256 Artifacts"]
+        DOCS["sentinel-docs (sync_docs.sh + Zensical)<br/>Harvests matrix, nexus, stack, 5 guards, SDK"]
+    end
+
+    NIC --> BBE
+    BUS --> BBE
+    TWIN --> BBE
+    BBE --> SUP
+    XIE --> SEC
+    SDK --> G1 & G2 & G3 & G4 & G5 & SUP & ENT
+    G1 & G2 & G3 & G4 & G5 --> SUP
+    SUP --> CORR --> SEC
+    SEC -->|"P03/F15 BPF / XDP"| BBE
+    SEC -->|"P04 Hybrid PQC gRPC"| NEXUS
+    NEXUS --> ENT & FORGE
+    FORGE -->|"INT8 ONNX / .spkg"| NEXUS
+
+    SFS -->|"libsentinelfs.so"| SUP
+    SFS -->|"libsentinelfs.so"| NEXUS
+    SFS -->|"catalog and pack://"| MATRIX
+    STACK -->|"aryo scenario / matrix"| MATRIX
+    STACK -->|"aryo century"| SDK
+    MATRIX -->|"mounts :ro Option A bins and libs"| TWIN
+    MATRIX -->|"boots matrix-nexus and edge-01..03"| NEXUS
+    MATRIX -->|"lab_plugins + sensor_attack_matrix"| LAB
+    NEXUS -->|"REST /api/v1/sensors and /lab"| LAB
+    WB -->|"clones 01-50 to 51-78"| SFS
+    WB -->|"aryo scenario up / harvest"| MATRIX
+    MATRIX -->|"JSON ledger and .slab/.pcap"| QUAL
+    LAB -->|"metrics and benchmarks"| QUAL
+    MATRIX & NEXUS & STACK & SDK --> DOCS

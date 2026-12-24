@@ -1,0 +1,46 @@
+sequenceDiagram
+    participant CLI as aryo or run_option_a_docker_suite.py
+    participant Mat as sentinel-matrix - scenario_engine.py
+    participant FS as sentinel-fs - catalog and pack URI
+    participant Sim as Twin Devices - mock_plc and Sensors
+    participant XDP as Kernel XDP and eBPF - P01 and P03
+    participant Core as blackbox-essential - AF_XDP
+    participant Cart as Flagship Guard .so and Century SDK
+    participant AI as xinfer-essential - ONNX CPU
+    participant Sens as blackbox-sentinel - Correlator, TRiSM, F15
+    participant Nex as matrix-nexus - P04, C4, C5, Hardened HTTP
+    participant Lab as sentinel-lab - 14-Dim Evaluation
+    participant Forge as matrix-forge - B4, B5, PTQ
+
+    CLI->>Mat: load scenario slug (79-90)
+    Mat->>FS: resolve catalog YAML and workspaces
+    FS-->>Mat: scenario.yaml + lab_plugins + sensor_attack_matrix
+    Mat->>Nex: boot isolated 10.240.x.0/24 bridge (:15051/:19443)
+    Mat->>Sens: boot edge-01..03 with :ro Option A mounts
+    Sens->>Nex: register 3/3 quorum over P04 Hybrid PQC gRPC
+    Sim->>XDP: live Modbus, IEC-104, CCSDS, GTP-U, or fault frames
+    alt Known-bad IP, rogue TEID, or vaccine match
+        XDP-->>Sim: XDP_DROP (under 0.84 us generic, 43.4 ns driver)
+    else Allowed to userspace
+        XDP->>Core: zero-copy UMEM ring descriptor
+        Core->>Cart: dissect_fn(SentinelRawPacket)
+        Note over Cart: Tier-1 check and Century CBF (under 120 ns, 0 B heap, NaN fail-closed)
+        alt Safety or malformed CART 0xCA00U violation
+            Cart-->>Sens: SENTINEL_VERDICT_KERNEL_DROP and rule_id
+            Sens->>XDP: KernelDropInjector (block_ip or vaccine)
+        else Syntax valid - behavioral and frontier check
+            Cart-->>AI: feature vector (offline XINFER_OFFLINE=1)
+            AI-->>Sens: anomaly score and residual vector
+            opt Anomaly, OOD, or prompt injection detected
+                Sens->>Sens: B1 XAI, B6 TRiSM, C6 Decoy, P03/F15 Vaccine
+                Sens->>Nex: alert and SHA-256 .slab digest over P04 PQC
+                Nex->>Nex: C4 Kill-Chain, C5 SOAR, CWE-22 403 gate
+                Nex-->>Lab: telemetry, fault proxy, and live sensor JSON
+                Nex->>Forge: curated anomaly datasets
+                Forge-->>Nex: INT8 ONNX candidate to shared-models
+            end
+        end
+    end
+    CLI->>Nex: verify 3/3 quorum, GET / 200, 4x CWE-22 403
+    CLI->>Sens: exec aryo-century audit-all and P45 Shamir lifecycle
+    CLI->>Mat: teardown scenario cleanly

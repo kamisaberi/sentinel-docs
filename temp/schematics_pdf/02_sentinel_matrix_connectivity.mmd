@@ -1,0 +1,34 @@
+flowchart LR
+    subgraph MAT["sentinel-matrix Core"]
+        ENG["tools/scenario_engine.py"]
+        PROV["tools/provision_option_a_scenarios.py<br/>(Scenarios 79-90)"]
+        RUN["tools/run_option_a_docker_suite.py<br/>(12/12, 104/104, 36/36)"]
+        COMP["docker-compose.yml and shared/"]
+        CAT["catalogs/ (570+ Sensors)<br/>configs/pcaps/ and web/"]
+    end
+
+    SFS["sentinel-fs<br/>(~/.sentinel/scenarios/catalog<br/>and workspaces + libsentinelfs.so)"]
+    ARYO["sentinel-stack<br/>(aryo domain_router.hpp<br/>and 01-50 recipe scripts)"]
+    LAB["sentinel-lab<br/>(14-Dim Bench, common.hpp<br/>posix_spawn Discovery)"]
+    WB["sentinel-research-workbench<br/>(enhanced_docker_propositions<br/>51-78)"]
+    NEX["sentinel-nexus<br/>(HttpServer.cpp, P04/P07/P16<br/>CWE-22 Closed, posix_spawnp)"]
+    HOST["Host Option A Install<br/>(/usr/local/bin/* and<br/>/usr/local/lib/*_guard.so)"]
+    FORGE["xinfer-forge<br/>(matrix-forge daemon)"]
+    QUAL["sentinel-cps-qual-v3<br/>(50/50 Portable Suite)"]
+    DOCS["sentinel-docs<br/>(sync_docs.sh line 28<br/>Zensical mkdocs.yml)"]
+
+    ARYO -->|"subprocess load/down/status"| ENG
+    WB -->|"provisions 51-78 YAML"| SFS
+    PROV -->|"provisions 79-90 YAML"| SFS
+    SFS -->|"SentinelPathResolver + pack://"| ENG
+    HOST -->|"bind mount :ro (Scenarios 79-90)"| PROV
+    HOST -->|"aryo-century and shamir-vault exec"| RUN
+    ENG -->|"compiles Compose on 10.240.x.0/24"| NEX
+    RUN -->|"REST :19443 + raw CWE-22 HTTP"| NEX
+    RUN -->|"host aryo guard verify"| ARYO
+    NEX -->|"REST /api/v1/sensors and /lab"| LAB
+    CAT -->|"lab_plugins JSON and sensor_attack_matrix"| LAB
+    COMP -->|"shared-datasets / shared-models"| FORGE
+    FORGE -->|"NEXUS_REST_URL"| NEX
+    RUN -->|"option_a_docker_suite_report.json"| QUAL
+    MAT -->|"README.md harvest"| DOCS
