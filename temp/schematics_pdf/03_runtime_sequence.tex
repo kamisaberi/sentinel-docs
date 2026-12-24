@@ -1,0 +1,102 @@
+% File: /home/kami/sentinel-docs/temp/schematics_pdf/03_runtime_sequence.tex
+% Author: Kamran Saberifard
+% Affiliation: Department of Computer Engineering, Mehr Astan University,
+%              Astaneh-ye Ashrafiyeh, Iran
+\documentclass[tikz,border=14pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{lifecol}{RGB}{120,130,145}
+\definecolor{pbox}{RGB}{236,243,252}
+\definecolor{pdraw}{RGB}{55,95,155}
+\definecolor{dropbg}{RGB}{254,238,238}
+\definecolor{userbg}{RGB}{238,248,241}
+\definecolor{anombc}{RGB}{246,240,254}
+\definecolor{hdrcol}{RGB}{30,41,59}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    part/.style={
+        draw=pdraw, fill=pbox, rounded corners=3pt, line width=0.8pt,
+        text width=2.45cm, minimum height=1.1cm, align=center,
+        font=\sffamily\bfseries\scriptsize
+    },
+    msg/.style={
+        -{Stealth[length=4.5pt,width=3.6pt]}, line width=0.75pt, draw=black!80
+    },
+    rmsg/.style={
+        -{Stealth[length=4.5pt,width=3.6pt]}, line width=0.75pt, dashed, draw=black!65
+    },
+    mlbl/.style={
+        font=\sffamily\scriptsize, fill=white, inner sep=1.2pt, anchor=south
+    }
+]
+
+% Title Banner
+\node[font=\sffamily\bfseries\Large, text=hdrcol] at (12.0, 15.65)
+    {Runtime Hot Path, Live Docker Execution \& Lab/Forge Closed Loop (Dec 24, 2026)};
+\node[font=\sffamily\small, text=black!70] at (12.0, 15.0)
+    {Kamran Saberifard $\cdot$ Dept.\ of Computer Engineering, Mehr Astan University $\cdot$ Option A Scenarios 79--90};
+
+% Lifeline positions
+\def\yTop{13.7}
+\def\yBot{-0.5}
+
+\foreach \x/\txt in {
+    0.0/{CLI / Harness\\aryo / suite.py},
+    3.0/{sentinel-matrix\\scenario\_engine},
+    6.0/{sentinel-fs\\catalog / pack://},
+    9.0/{Twin Devices\\mock\_plc / Sensors},
+    12.0/{Kernel XDP/eBPF\\P01 \& P03},
+    15.0/{Flagship .so\\\& Century SDK},
+    18.0/{blackbox-sentinel\\XAI / TRiSM / F15},
+    21.0/{matrix-nexus\\P04 / C4 / C5 / HTTP},
+    24.0/{Lab \& Forge\\14-Dim / PTQ}
+} {
+    \draw[dashed, color=lifecol, line width=0.6pt] (\x, \yTop-0.55) -- (\x, \yBot);
+    \node[part] at (\x, \yTop) {\txt};
+}
+
+% Shaded semantic phase bands behind messages
+\fill[dropbg, rounded corners=3pt, opacity=0.75] (-0.9, 8.75) rectangle (24.9, 7.65);
+\node[font=\sffamily\bfseries\scriptsize, text=red!65!black, anchor=west] at (-0.75, 8.48) {[ALT] Fast-Path Kernel Drop};
+
+\fill[userbg, rounded corners=3pt, opacity=0.80] (-0.9, 7.45) rectangle (24.9, 5.45);
+\node[font=\sffamily\bfseries\scriptsize, text=green!45!black, anchor=west] at (-0.75, 7.18) {[ELSE] Tier-1 Guard + Zero-Heap CBF};
+
+\fill[anombc, rounded corners=3pt, opacity=0.85] (-0.9, 5.25) rectangle (24.9, 1.95);
+\node[font=\sffamily\bfseries\scriptsize, text=violet!70!black, anchor=west] at (-0.75, 4.98) {[OPT] Anomaly, OOD, Vaccine, PQC, Lab \& Forge Loop};
+
+% Messages (strictly top to bottom, generous 0.68cm spacing)
+\draw[msg] (0.0, 12.60) -- node[mlbl]{1. load scenario slug (79--90)} (3.0, 12.60);
+\draw[msg] (3.0, 11.90) -- node[mlbl]{2. resolve catalog YAML \& pack://} (6.0, 11.90);
+\draw[rmsg] (6.0, 11.20) -- node[mlbl]{3. scenario.yaml + lab\_plugins} (3.0, 11.20);
+\draw[msg] (3.0, 10.50) -- node[mlbl]{4. boot matrix-nexus (:15051/:19443)} (21.0, 10.50);
+\draw[msg] (3.0, 9.80) -- node[mlbl]{5. boot edge-01..03 (:ro Option A mounts)} (18.0, 9.80);
+\draw[msg] (18.0, 9.10) -- node[mlbl]{6. register 3/3 quorum (P04 Hybrid PQC gRPC)} (21.0, 9.10);
+
+% Fast-path XDP_DROP
+\draw[msg] (9.0, 8.05) -- node[mlbl]{7a. live Modbus/IEC-104/CCSDS/GTP-U} (12.0, 8.05);
+\draw[rmsg, draw=red!70!black] (12.0, 7.80) -- ++(-1.5,0) |- node[mlbl, pos=0.25, left]{XDP\_DROP ($<$0.84 $\mu$s)} (9.0, 7.80);
+
+% Tier-1 guard
+\draw[msg] (12.0, 6.80) -- node[mlbl]{7b. zero-copy AF\_XDP UMEM frame} (15.0, 6.80);
+\node[draw=green!50!black, fill=white, rounded corners=2pt, inner sep=2.5pt, font=\sffamily\scriptsize]
+    at (15.0, 6.20) {Tier-1 CBF ($<$120 ns, 0 B heap, NaN fail-closed)};
+\draw[rmsg] (15.0, 5.68) -- node[mlbl]{8. verdict / rule\_id / 0xCA00U veto} (18.0, 5.68);
+
+% Anomaly / Closed Loop
+\draw[msg] (18.0, 4.55) -- node[mlbl]{9. P03/F15 Q16.16 vaccine / block\_ip} (12.0, 4.55);
+\draw[msg] (18.0, 3.92) -- node[mlbl]{10. B1 XAI, B6 TRiSM, C6 Decoy, .slab digest} (21.0, 3.92);
+\draw[msg] (21.0, 3.25) -- node[mlbl]{11. REST /sensors \& /lab + curated datasets} (24.0, 3.25);
+\draw[rmsg] (24.0, 2.52) -- node[mlbl]{12. INT8 ONNX / .spkg OTA candidate} (21.0, 2.52);
+
+% Harness Verification & Teardown
+\draw[msg] (0.0, 1.45) -- node[mlbl]{13. verify 3/3 quorum, GET / 200, 4x CWE-22 403} (21.0, 1.45);
+\draw[msg] (0.0, 0.78) -- node[mlbl]{14. exec aryo-century audit-all \& P45 Shamir lifecycle} (18.0, 0.78);
+\draw[msg] (0.0, 0.12) -- node[mlbl]{15. clean scenario teardown (report JSON)} (3.0, 0.12);
+
+\end{tikzpicture}
+\end{document}
