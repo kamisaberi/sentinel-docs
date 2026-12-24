@@ -1,0 +1,106 @@
+% File: /home/kami/sentinel-docs/temp/schematics_pdf/02_sentinel_matrix_connectivity.tex
+% Author: Kamran Saberifard
+% Affiliation: Department of Computer Engineering, Mehr Astan University,
+%              Astaneh-ye Ashrafiyeh, Iran
+\documentclass[tikz,border=14pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+
+\definecolor{hubfill}{RGB}{232,245,248}
+\definecolor{hubdraw}{RGB}{32,124,142}
+\definecolor{leftfill}{RGB}{235,246,238}
+\definecolor{leftdraw}{RGB}{52,130,85}
+\definecolor{rightfill}{RGB}{241,235,252}
+\definecolor{rightdraw}{RGB}{108,72,168}
+\definecolor{hdrcol}{RGB}{30,41,59}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    box/.style={
+        draw, rounded corners=3pt, fill=white, line width=0.75pt,
+        align=center, inner sep=4.5pt, minimum height=1.25cm
+    },
+    arr/.style={
+        -{Stealth[length=5pt,width=4pt]}, line width=0.85pt, draw=black!75
+    },
+    darr/.style={
+        -{Stealth[length=5pt,width=4pt]}, line width=0.75pt, dashed, draw=black!60
+    },
+    elbl/.style={
+        font=\sffamily\scriptsize, fill=white, inner sep=1.5pt
+    }
+]
+
+% Title Banner
+\node[font=\sffamily\bfseries\Large, text=hdrcol] at (12.6, 13.65)
+    {sentinel-matrix Connectivity \& Library-Contract Map (Dec 24, 2026)};
+\node[font=\sffamily\small, text=black!70] at (12.6, 12.95)
+    {Kamran Saberifard $\cdot$ Dept.\ of Computer Engineering, Mehr Astan University $\cdot$ Exact File, IPC, Mount, REST \& gRPC Contracts};
+
+% ================= CENTER HUB: sentinel-matrix =================
+\node[box, draw=hubdraw, text width=6.4cm] (ENG) at (12.6, 10.6)
+    {\textbf{tools/scenario\_engine.py}\\Compose Compiler \& SSFS Resolver};
+\node[box, draw=hubdraw, text width=6.4cm] (PROV) at (12.6, 8.85)
+    {\textbf{tools/provision\_option\_a\_scenarios.py}\\Scenarios 79--90 (:ro Host Mounts)};
+\node[box, draw=hubdraw, text width=6.4cm] (RUN) at (12.6, 7.1)
+    {\textbf{tools/run\_option\_a\_docker\_suite.py}\\PASS=12/12 $\cdot$ 104/104 $\cdot$ 36/36 Quorum};
+\node[box, draw=hubdraw, text width=6.4cm] (COMP) at (12.6, 5.35)
+    {\textbf{docker-compose.yml \& shared/}\\shared-datasets $\cdot$ shared-models $\cdot$ logs};
+\node[box, draw=hubdraw, text width=6.4cm] (CAT) at (12.6, 3.6)
+    {\textbf{catalogs/ (570+ Sensors)}\\configs/pcaps/ $\cdot$ lab\_plugins $\cdot$ web/};
+
+\begin{scope}[on background layer]
+    \node[draw=hubdraw, fill=hubfill, rounded corners=6pt, line width=1.2pt,
+          fit=(ENG)(PROV)(RUN)(COMP)(CAT), inner xsep=12pt, inner ysep=18pt, yshift=4pt] (HUB) {};
+    \node[font=\sffamily\bfseries\small, text=hubdraw, anchor=north] at ($(HUB.north)+(0,-0.12)$)
+        {sentinel-matrix Core};
+\end{scope}
+
+% ================= LEFT COLUMN =================
+\node[box, draw=leftdraw, fill=leftfill, text width=5.6cm] (SFS) at (2.2, 10.6)
+    {\textbf{sentinel-fs}\\\textasciitilde/.sentinel/scenarios/catalog\\\& workspaces + libsentinelfs.so};
+\node[box, draw=leftdraw, fill=leftfill, text width=5.6cm] (ARYO) at (2.2, 8.4)
+    {\textbf{sentinel-stack (aryo)}\\domain\_router.hpp $\cdot$ 01--50 Recipes\\aryo-century CLI Plugin};
+\node[box, draw=leftdraw, fill=leftfill, text width=5.6cm] (WB) at (2.2, 6.2)
+    {\textbf{sentinel-research-workbench}\\enhanced\_docker\_propositions\\(Scenarios 51--78)};
+\node[box, draw=leftdraw, fill=leftfill, text width=5.6cm] (HOST) at (2.2, 4.0)
+    {\textbf{Host Option A Install}\\usr/local/bin/* \& usr/local/lib/*\\lib*\_guard.so, xdp\_drop.o, model.onnx};
+
+% ================= RIGHT COLUMN =================
+\node[box, draw=rightdraw, fill=rightfill, text width=5.6cm] (NEX) at (23.0, 11.0)
+    {\textbf{sentinel-nexus (matrix-nexus)}\\HttpServer.cpp $\cdot$ P04/P07/P16\\CWE-22 Closed $\cdot$ posix\_spawnp};
+\node[box, draw=rightdraw, fill=rightfill, text width=5.6cm] (LAB) at (23.0, 9.0)
+    {\textbf{sentinel-lab}\\14-Dim Evaluation $\cdot$ common.hpp\\posix\_spawn Plugin Discovery};
+\node[box, draw=rightdraw, fill=rightfill, text width=5.6cm] (FORGE) at (23.0, 7.0)
+    {\textbf{xinfer-forge}\\matrix-forge Continuous Training\\$\beta$-VAE (B4) $\cdot$ Pruning (B5)};
+\node[box, draw=rightdraw, fill=rightfill, text width=5.6cm] (QUAL) at (23.0, 5.0)
+    {\textbf{sentinel-cps-qual-v3}\\50/50 Portable Qual Suite\\24/24 SHA-256 Sealed Artifacts};
+\node[box, draw=rightdraw, fill=rightfill, text width=5.6cm] (DOCS) at (23.0, 3.0)
+    {\textbf{sentinel-docs}\\sync\_docs.sh (lines 27--28)\\Zensical mkdocs.yml (1.22s)};
+
+% ================= LEFT <-> HUB ARROWS =================
+\draw[arr, draw=leftdraw] (SFS.east) -- node[elbl, above]{PathResolver + pack://} (ENG.west);
+\draw[arr, draw=leftdraw] (ARYO.east) -- ++(0.95,0) |- node[elbl, pos=0.72, above]{load / down / status} ($(ENG.west)+(0,-0.3)$);
+\draw[arr, draw=leftdraw] (RUN.west) -- ++(-1.1,0) |- node[elbl, pos=0.7, below]{host aryo verify} ($(ARYO.east)+(0,-0.35)$);
+\draw[darr, draw=leftdraw] (WB.west) -- ++(-0.65,0) |- node[elbl, pos=0.5, rotate=90]{provisions 51--78} ($(SFS.west)+(0,0.2)$);
+\draw[arr, draw=leftdraw] (HOST.east) -- ++(1.1,0) |- node[elbl, pos=0.72, above]{:ro bind mount} (PROV.west);
+\draw[arr, draw=leftdraw] ($(HOST.east)+(0,-0.32)$) -- ++(1.4,0) |- node[elbl, pos=0.72, below]{exec audit/shamir} (RUN.west);
+
+% ================= HUB <-> RIGHT ARROWS =================
+\draw[arr, draw=rightdraw] (ENG.east) -- ++(0.9,0) |- node[elbl, pos=0.72, above]{10.240.x.0/24} (NEX.west);
+\draw[arr, draw=rightdraw] ($(RUN.east)+(0,0.25)$) -- ++(1.2,0) |- node[elbl, pos=0.72, below]{:19443 + CWE-22 HTTP} ($(NEX.west)+(0,-0.35)$);
+\draw[arr, draw=rightdraw] (CAT.east) -- ++(1.5,0) |- node[elbl, pos=0.7, above]{lab\_plugins JSON} (LAB.west);
+\draw[darr, draw=rightdraw] (NEX.east) -- ++(0.55,0) |- node[elbl, pos=0.5, rotate=-90]{REST /sensors \& /lab} (LAB.east);
+\draw[arr, draw=rightdraw] ($(COMP.east)+(0,0.25)$) -- ++(1.1,0) |- node[elbl, pos=0.72, above]{shared datasets/models} (FORGE.west);
+\draw[arr, draw=rightdraw] ($(RUN.east)+(0,-0.25)$) -- ++(1.75,0) |- node[elbl, pos=0.72, above]{JSON report ledger} (QUAL.west);
+\draw[arr, draw=rightdraw] ($(CAT.east)+(0,-0.3)$) -- ++(1.1,0) |- node[elbl, pos=0.72, below]{README.md harvest} (DOCS.west);
+
+% Footer Note
+\node[draw=black!40, rounded corners=3pt, fill=black!3, text width=26.6cm,
+      align=center, inner sep=4.5pt, font=\sffamily\scriptsize] at (12.6, 1.35)
+    {\textbf{Note:} Scenarios 79--90 mount host Dec 23--24 Option A artifacts read-only (\texttt{LD\_LIBRARY\_PATH=/usr/local/lib:/usr/lib/x86\_64-linux-gnu:/usr/local/lib/matrix-deps}) and isolate Nexus host ports to \texttt{15051/19443/19444}. Legacy scenarios 01--78 remain untouched on \texttt{sentinel-matrix/shared/}.};
+
+\end{tikzpicture}
+\end{document}
