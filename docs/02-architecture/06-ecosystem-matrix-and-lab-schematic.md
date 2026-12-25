@@ -6,6 +6,18 @@
 
 ---
 
+<!-- BEGIN PDF-DOWNLOADS-2026-12-25 -->
+
+### Vector PDF Downloads (Native LaTeX / TikZ, December 25, 2026)
+
+| Document | Scope | Download |
+| :--- | :--- | :--- |
+| **Combined Booklet (`all_ecosystem_schematics.pdf`)** | All three schematics in one multi-page vector PDF | [Download Combined PDF](pdf/all_ecosystem_schematics.pdf) |
+| **Master Architecture (`01_master_ecosystem.pdf`)** | 6-Plane ecosystem, `sentinel-fs`, Option A cartridges, `30/30` plugins & `34` modules | [Download Diagram 1 PDF](pdf/01_master_ecosystem.pdf) |
+| **Matrix & Artifact Map (`02_sentinel_matrix_connectivity.pdf`)** | `sentinel-matrix`, `23` `ObjectClass` paths, `.spkg`/`.slab`/`.spcap`/`.aryopack` bridges | [Download Diagram 2 PDF](pdf/02_sentinel_matrix_connectivity.pdf) |
+| **Runtime & `.spkg` Sequence (`03_runtime_sequence.pdf`)** | End-to-end hot path, 4-way Merkle `.spkg` lifecycle, `P04` PQC & `sentinel-lab` | [Download Diagram 3 PDF](pdf/03_runtime_sequence.pdf) |
+
+<!-- END PDF-DOWNLOADS-2026-12-25 -->
 ## 1. Core Architectural Designation (Four-Layer Separation + Signed Artifact Contract)
 
 | Architectural Layer | Primary Responsibility | Authoritative Projects / Artifacts | Changes When Adding New Scenarios, Policies or Pillars? |
