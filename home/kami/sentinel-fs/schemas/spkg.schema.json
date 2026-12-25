@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aryorithm.com/schemas/spkg.schema.json",
+  "title": "Aryorithm Sentinel Distribution Package (.spkg) Manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "tier"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "ebpf_vaccine",
+        "hot_rule",
+        "onnx_model",
+        "cbf_policy",
+        "ui_plugin",
+        "cartridge_release"
+      ]
+    },
+    "tier": {
+      "oneOf": [
+        { "type": "integer", "enum": [0, 1, 2] },
+        { "type": "string", "enum": ["native", "wasm", "lua"] }
+      ]
+    },
+    "author": { "type": "string" },
+    "affiliation": { "type": "string" },
+    "target_protocol": { "type": "string" },
+    "default_port": { "type": "integer", "minimum": 0, "maximum": 65535 },
+    "sla_budget_ns": { "type": "integer", "minimum": 0 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" },
+    "created_utc": { "type": "string" }
+  },
+  "additionalProperties": true
+}
