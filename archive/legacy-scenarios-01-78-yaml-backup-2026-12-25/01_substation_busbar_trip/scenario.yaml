@@ -1,0 +1,173 @@
+version: "1.0"
+scenario:
+  name: "01_substation_busbar_trip"
+  description: "IEC 61850 / IEC-104 110kV-330kV busbar differential protection & trip guard."
+
+networks:
+  01_substation_busbar_trip-net:
+    driver: bridge
+    subnet: "10.240.101.0/24"
+    gateway: "10.240.101.1"
+    internal: false
+
+volumes:
+  shared-datasets: { driver: local }
+  shared-logs: { driver: local }
+  shared-can-bus: { driver: local }
+
+services:
+  nexus:
+    build: { context: ., dockerfile: docker/Dockerfile.nexus }
+    container_name: matrix-nexus
+    hostname: nexus.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.10" }
+    ports: ["50051:50051", "9443:9443", "9444:9444"]
+    volumes:
+      - ./configs:/opt/sentinel-nexus/configs:ro
+      - ./models:/opt/sentinel-nexus/models
+      - ./pcaps:/opt/sentinel-nexus/pcaps:ro
+      - shared-datasets:/var/lib/sentinel-nexus/forge_datasets
+      - shared-logs:/var/log/sentinel-nexus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel-nexus:/usr/local/bin/sentinel-nexus:ro
+      - ./web:/opt/sentinel-nexus/web
+      - pack://ics-guard/web:/opt/sentinel-nexus/web/plugins:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib/matrix-deps
+      - NEXUS_ENV=simulation
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9443/api/v1/fleet/nodes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  edge-01:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-01-01_substation_busbar_trip
+    hostname: hv-relay-01.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.101" }
+    volumes:
+      - ./configs/nodes/node_01_HV-Relay-Bay01.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libics_guard.so:/usr/local/lib/libics_guard.so:ro
+      - /usr/local/lib/blackbox/ics_guard_dissector_plugin.so:/etc/sentinel/plugins.d/ics_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=HV-Relay-Bay01
+      - SITE_IDENTIFIER=HV-Relay-Bay01
+      - PRIMARY_BACKEND=INTEL_OPENVINO
+      - NEXUS_HOST=10.240.101.10
+      - NEXUS_PORT=50051
+
+  device-01:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-01-01_substation_busbar_trip
+    restart: unless-stopped
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.141" }
+    ports: ["15701:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Busbar-Diff-Relay-01"]
+
+  edge-02:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-02-01_substation_busbar_trip
+    hostname: mu-02.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.102" }
+    volumes:
+      - ./configs/nodes/node_02_Merging-Unit-02.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libics_guard.so:/usr/local/lib/libics_guard.so:ro
+      - /usr/local/lib/blackbox/ics_guard_dissector_plugin.so:/etc/sentinel/plugins.d/ics_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Merging-Unit-02
+      - SITE_IDENTIFIER=Merging-Unit-02
+      - PRIMARY_BACKEND=NVIDIA_TENSORRT
+      - NEXUS_HOST=10.240.101.10
+      - NEXUS_PORT=50051
+
+  device-02:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-02-01_substation_busbar_trip
+    restart: unless-stopped
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.142" }
+    ports: ["15702:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Busbar-CT-PT-MU-02"]
+
+  edge-03:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-03-01_substation_busbar_trip
+    hostname: rtu-03.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.103" }
+    volumes:
+      - ./configs/nodes/node_03_Substation-RTU-03.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libics_guard.so:/usr/local/lib/libics_guard.so:ro
+      - /usr/local/lib/blackbox/ics_guard_dissector_plugin.so:/etc/sentinel/plugins.d/ics_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Substation-RTU-03
+      - SITE_IDENTIFIER=Substation-RTU-03
+      - PRIMARY_BACKEND=ROCKCHIP_RKNN
+      - NEXUS_HOST=10.240.101.10
+      - NEXUS_PORT=50051
+
+  device-03:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-03-01_substation_busbar_trip
+    restart: unless-stopped
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.143" }
+    ports: ["15703:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Breaker-Interlock-RTU-03"]
+
+  apparatus-01:
+    image: sentinel-matrix/apparatus-runtime:latest
+    container_name: matrix-apparatus-01_substation_busbar_trip
+    restart: unless-stopped
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      01_substation_busbar_trip-net: { ipv4_address: "10.240.101.131" }
+    ports: ["18201:8090"]
+    volumes:
+      - ./pcaps:/app/pcaps:ro
+      - pack://ics-guard/apparatus_plugins:/app/apparatus_plugins:ro
+    command: ["--type", "synchrophasor", "--name", "High-Voltage Substation Busbar Trip Engine", "--nominal-pcap", "/app/pcaps/iec104_grid.pcap", "--target-ip", "10.240.101.101", "--target-port", "2404", "--api-port", "8090"]

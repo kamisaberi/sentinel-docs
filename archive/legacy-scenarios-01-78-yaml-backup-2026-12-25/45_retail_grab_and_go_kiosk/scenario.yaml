@@ -1,0 +1,175 @@
+version: "1.0"
+scenario:
+  name: "45_retail_grab_and_go_kiosk"
+  description: "Ceiling camera grid + shelf weight fusion with zero customer facial storage."
+
+networks:
+  45_retail_grab_and_go_kiosk-net:
+    driver: bridge
+    subnet: "10.240.145.0/24"
+    gateway: "10.240.145.1"
+    internal: false
+
+volumes:
+  shared-datasets: { driver: local }
+  shared-logs: { driver: local }
+  shared-can-bus: { driver: local }
+
+services:
+  nexus:
+    build: { context: ., dockerfile: docker/Dockerfile.nexus }
+    container_name: matrix-nexus
+    hostname: nexus.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.10" }
+    ports: ["50051:50051", "9443:9443", "9444:9444"]
+    volumes:
+      - ./configs:/opt/sentinel-nexus/configs:ro
+      - ./models:/opt/sentinel-nexus/models
+      - ./pcaps:/opt/sentinel-nexus/pcaps:ro
+      - shared-datasets:/var/lib/sentinel-nexus/forge_datasets
+      - shared-logs:/var/log/sentinel-nexus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel-nexus:/usr/local/bin/sentinel-nexus:ro
+      - ./web:/opt/sentinel-nexus/web
+      - pack://vision-guard/web:/opt/sentinel-nexus/web/plugins:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib/matrix-deps
+      - NEXUS_ENV=simulation
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9443/api/v1/fleet/nodes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  edge-01:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-01-45_retail_grab_and_go_kiosk
+    hostname: kiosk-cam-01.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    ipc: shareable
+    shm_size: "256mb"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.101" }
+    volumes:
+      - ./configs/nodes/node_01_Ceiling-Grid-Cam-01.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Ceiling-Grid-Cam-01
+      - SITE_IDENTIFIER=Ceiling-Grid-Cam-01
+      - PRIMARY_BACKEND=ROCKCHIP_RKNN
+      - NEXUS_HOST=10.240.145.10
+      - NEXUS_PORT=50051
+      - SENTINEL_SHM_RING=/sentinel_motion_ring
+
+  device-01:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-01-45_retail_grab_and_go_kiosk
+    restart: unless-stopped
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.141" }
+    ports: ["15701:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "RAMOnly-Ceiling-Track-01"]
+
+  edge-02:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-02-45_retail_grab_and_go_kiosk
+    hostname: kiosk-wt-02.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.102" }
+    volumes:
+      - ./configs/nodes/node_02_Shelf-Weight-Mat-02.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Shelf-Weight-Mat-02
+      - SITE_IDENTIFIER=Shelf-Weight-Mat-02
+      - PRIMARY_BACKEND=INTEL_OPENVINO
+      - NEXUS_HOST=10.240.145.10
+      - NEXUS_PORT=50051
+
+  device-02:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-02-45_retail_grab_and_go_kiosk
+    restart: unless-stopped
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.142" }
+    ports: ["15702:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Shelf-Force-Array-02"]
+
+  edge-03:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-03-45_retail_grab_and_go_kiosk
+    hostname: kiosk-exit-03.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.103" }
+    volumes:
+      - ./configs/nodes/node_03_Exit-Gate-NFC-03.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Exit-Gate-NFC-03
+      - SITE_IDENTIFIER=Exit-Gate-NFC-03
+      - PRIMARY_BACKEND=NVIDIA_TENSORRT
+      - NEXUS_HOST=10.240.145.10
+      - NEXUS_PORT=50051
+
+  device-03:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-03-45_retail_grab_and_go_kiosk
+    restart: unless-stopped
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.143" }
+    ports: ["15703:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Checkout-Exit-Gate-03"]
+
+  apparatus-01:
+    image: sentinel-matrix/apparatus-runtime:latest
+    container_name: matrix-apparatus-45_retail_grab_and_go_kiosk
+    restart: unless-stopped
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      45_retail_grab_and_go_kiosk-net: { ipv4_address: "10.240.145.131" }
+    ports: ["18245:8090"]
+    volumes:
+      - ./pcaps:/app/pcaps:ro
+      - pack://vision-guard/apparatus_plugins:/app/apparatus_plugins:ro
+    command: ["--type", "vision_hipaa_fall_shm", "--name", "Zero-Cloud Frictionless Grab-and-Go Micro-Store Kiosk", "--nominal-pcap", "/app/pcaps/kiosk_stream.pcap", "--target-ip", "10.240.145.101", "--target-port", "8554", "--api-port", "8090"]

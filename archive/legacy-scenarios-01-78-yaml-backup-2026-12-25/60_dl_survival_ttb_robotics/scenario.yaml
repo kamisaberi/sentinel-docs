@@ -1,0 +1,173 @@
+version: "1.0"
+scenario:
+  name: "60_dl_survival_ttb_robotics"
+  description: "Live Digital Twin Deep Survival TTB & RK4 Kinematic Jerk Guard (Prop 17 Subject #1)."
+
+networks:
+  60_dl_survival_ttb_robotics-net:
+    driver: bridge
+    subnet: "10.240.160.0/24"
+    gateway: "10.240.160.1"
+    internal: false
+
+volumes:
+  shared-datasets: { driver: local }
+  shared-logs: { driver: local }
+  shared-can-bus: { driver: local }
+
+services:
+  nexus:
+    build: { context: ., dockerfile: docker/Dockerfile.nexus }
+    container_name: matrix-nexus
+    hostname: nexus.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.10" }
+    ports: ["50051:50051", "9443:9443", "9444:9444"]
+    volumes:
+      - ./configs:/opt/sentinel-nexus/configs:ro
+      - ./models:/opt/sentinel-nexus/models
+      - ./pcaps:/opt/sentinel-nexus/pcaps:ro
+      - shared-datasets:/var/lib/sentinel-nexus/forge_datasets
+      - shared-logs:/var/log/sentinel-nexus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel-nexus:/usr/local/bin/sentinel-nexus:ro
+      - ./web:/opt/sentinel-nexus/web
+      - pack://motion-guard/web:/opt/sentinel-nexus/web/plugins:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib/matrix-deps
+      - NEXUS_ENV=simulation
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9443/api/v1/fleet/nodes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  edge-01:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-01-60_dl_survival_ttb_robotics
+    hostname: cobot-ecat-01.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.101" }
+    volumes:
+      - ./configs/nodes/node_01_Cobot-EtherCAT-Master-01.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libmotion_guard.so:/usr/local/lib/libmotion_guard.so:ro
+      - /usr/local/lib/blackbox/motion_guard_dissector_plugin.so:/etc/sentinel/plugins.d/motion_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Cobot-EtherCAT-Master-01
+      - SITE_IDENTIFIER=Cobot-EtherCAT-Master-01
+      - PRIMARY_BACKEND=INTEL_OPENVINO
+      - NEXUS_HOST=10.240.160.10
+      - NEXUS_PORT=50051
+
+  device-01:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-01-60_dl_survival_ttb_robotics
+    restart: unless-stopped
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.141" }
+    ports: ["15701:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "6Axis-Servo-Bus-01"]
+
+  edge-02:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-02-60_dl_survival_ttb_robotics
+    hostname: cobot-ft-02.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.102" }
+    volumes:
+      - ./configs/nodes/node_02_Force-Torque-Wrist-02.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libmotion_guard.so:/usr/local/lib/libmotion_guard.so:ro
+      - /usr/local/lib/blackbox/motion_guard_dissector_plugin.so:/etc/sentinel/plugins.d/motion_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Force-Torque-Wrist-02
+      - SITE_IDENTIFIER=Force-Torque-Wrist-02
+      - PRIMARY_BACKEND=NVIDIA_TENSORRT
+      - NEXUS_HOST=10.240.160.10
+      - NEXUS_PORT=50051
+
+  device-02:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-02-60_dl_survival_ttb_robotics
+    restart: unless-stopped
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.142" }
+    ports: ["15702:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "ISO15066-ForceLim-02"]
+
+  edge-03:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-03-60_dl_survival_ttb_robotics
+    hostname: cobot-sto-03.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.103" }
+    volumes:
+      - ./configs/nodes/node_03_Safety-PLC-STO-03.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libmotion_guard.so:/usr/local/lib/libmotion_guard.so:ro
+      - /usr/local/lib/blackbox/motion_guard_dissector_plugin.so:/etc/sentinel/plugins.d/motion_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Safety-PLC-STO-03
+      - SITE_IDENTIFIER=Safety-PLC-STO-03
+      - PRIMARY_BACKEND=ROCKCHIP_RKNN
+      - NEXUS_HOST=10.240.160.10
+      - NEXUS_PORT=50051
+
+  device-03:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-03-60_dl_survival_ttb_robotics
+    restart: unless-stopped
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.143" }
+    ports: ["15703:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "SafeTorqueOff-Relay-03"]
+
+  apparatus-01:
+    image: sentinel-matrix/apparatus-runtime:latest
+    container_name: matrix-apparatus-60_dl_survival_ttb_robotics
+    restart: unless-stopped
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      60_dl_survival_ttb_robotics-net: { ipv4_address: "10.240.160.131" }
+    ports: ["18228:8090"]
+    volumes:
+      - ./pcaps:/app/pcaps:ro
+      - pack://motion-guard/apparatus_plugins:/app/apparatus_plugins:ro
+    command: ["--type", "cobot_ethercat_scope", "--name", "Collaborative Robot ISO 13849 PL-e Safety Governor", "--nominal-pcap", "/app/pcaps/ethercat_cobot.pcap", "--target-ip", "10.240.160.101", "--target-port", "502", "--api-port", "8090"]

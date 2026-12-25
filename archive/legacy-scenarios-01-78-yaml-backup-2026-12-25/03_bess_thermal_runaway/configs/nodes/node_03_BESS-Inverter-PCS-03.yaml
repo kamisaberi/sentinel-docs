@@ -1,0 +1,33 @@
+node:
+  identifier: "BESS-Inverter-PCS-03"
+  site_identifier: "BESS-Inverter-PCS-03"
+  hardware:
+    type: "DEVICE_VIRTUAL_TPM"
+    primary_backend: "ROCKCHIP_RKNN"
+    xdp_driver_mode: "SKB"
+
+nexus:
+  enabled: true
+  host: "10.240.103.10"
+  port: 50051
+  nexus_http_port: 9443
+  active_model_name: "bess_thermal_ae.onnx"
+  local_models_dir: "/etc/sentinel/models"
+
+routes:
+  - sensor_id: PCS-Impedance-03
+    sensor_type: GRID_PAC3200_METER
+    driver_mode: AF_XDP_UMEM
+    match:
+      port: 15501
+      transport: tcp
+      package_id: org.aryorithm.package.03_bess_thermal_runaway_3
+      plugin_id: ics_guard_dissector_plugin.so
+      owner_subsystem: 18_cps_sec
+      execution_mode: CASCADE_SHORT_CIRCUIT
+      model_id: bess_thermal_ae.onnx
+      silicon_target: ROCKCHIP_RKNN
+      format: ONNX
+      precision: INT8
+      latency_budget_ns: 15000
+      threshold_drop: 0.85

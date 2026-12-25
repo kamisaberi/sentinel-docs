@@ -1,0 +1,173 @@
+version: "1.0"
+scenario:
+  name: "24_fintech_pretrade_risk_firewall"
+  description: "SEC Rule 15c3-5 fat-finger share cap & price collar enforcement in < 15 ns."
+
+networks:
+  24_fintech_pretrade_risk_firewall-net:
+    driver: bridge
+    subnet: "10.240.124.0/24"
+    gateway: "10.240.124.1"
+    internal: false
+
+volumes:
+  shared-datasets: { driver: local }
+  shared-logs: { driver: local }
+  shared-can-bus: { driver: local }
+
+services:
+  nexus:
+    build: { context: ., dockerfile: docker/Dockerfile.nexus }
+    container_name: matrix-nexus
+    hostname: nexus.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.10" }
+    ports: ["50051:50051", "9443:9443", "9444:9444"]
+    volumes:
+      - ./configs:/opt/sentinel-nexus/configs:ro
+      - ./models:/opt/sentinel-nexus/models
+      - ./pcaps:/opt/sentinel-nexus/pcaps:ro
+      - shared-datasets:/var/lib/sentinel-nexus/forge_datasets
+      - shared-logs:/var/log/sentinel-nexus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel-nexus:/usr/local/bin/sentinel-nexus:ro
+      - ./web:/opt/sentinel-nexus/web
+      - pack://net-guard/web:/opt/sentinel-nexus/web/plugins:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib/matrix-deps
+      - NEXUS_ENV=simulation
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9443/api/v1/fleet/nodes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  edge-01:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-01-24_fintech_pretrade_risk_firewall
+    hostname: sor-01.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.101" }
+    volumes:
+      - ./configs/nodes/node_01_Algo-SOR-Ingress-01.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libnet_guard.so:/usr/local/lib/libnet_guard.so:ro
+      - /usr/local/lib/blackbox/net_guard_dissector_plugin.so:/etc/sentinel/plugins.d/net_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Algo-SOR-Ingress-01
+      - SITE_IDENTIFIER=Algo-SOR-Ingress-01
+      - PRIMARY_BACKEND=INTEL_OPENVINO
+      - NEXUS_HOST=10.240.124.10
+      - NEXUS_PORT=50051
+
+  device-01:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-01-24_fintech_pretrade_risk_firewall
+    restart: unless-stopped
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.141" }
+    ports: ["15701:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "NASDAQ-OUCH-Gate-01"]
+
+  edge-02:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-02-24_fintech_pretrade_risk_firewall
+    hostname: collar-02.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.102" }
+    volumes:
+      - ./configs/nodes/node_02_Risk-Collar-Engine-02.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libnet_guard.so:/usr/local/lib/libnet_guard.so:ro
+      - /usr/local/lib/blackbox/net_guard_dissector_plugin.so:/etc/sentinel/plugins.d/net_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Risk-Collar-Engine-02
+      - SITE_IDENTIFIER=Risk-Collar-Engine-02
+      - PRIMARY_BACKEND=NVIDIA_TENSORRT
+      - NEXUS_HOST=10.240.124.10
+      - NEXUS_PORT=50051
+
+  device-02:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-02-24_fintech_pretrade_risk_firewall
+    restart: unless-stopped
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.142" }
+    ports: ["15702:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Margin-Collar-Check-02"]
+
+  edge-03:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-03-24_fintech_pretrade_risk_firewall
+    hostname: match-03.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.103" }
+    volumes:
+      - ./configs/nodes/node_03_Exchange-Match-03.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libnet_guard.so:/usr/local/lib/libnet_guard.so:ro
+      - /usr/local/lib/blackbox/net_guard_dissector_plugin.so:/etc/sentinel/plugins.d/net_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Exchange-Match-03
+      - SITE_IDENTIFIER=Exchange-Match-03
+      - PRIMARY_BACKEND=ROCKCHIP_RKNN
+      - NEXUS_HOST=10.240.124.10
+      - NEXUS_PORT=50051
+
+  device-03:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-03-24_fintech_pretrade_risk_firewall
+    restart: unless-stopped
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.143" }
+    ports: ["15703:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Matching-Core-GW-03"]
+
+  apparatus-01:
+    image: sentinel-matrix/apparatus-runtime:latest
+    container_name: matrix-apparatus-24_fintech_pretrade_risk_firewall
+    restart: unless-stopped
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      24_fintech_pretrade_risk_firewall-net: { ipv4_address: "10.240.124.131" }
+    ports: ["18224:8090"]
+    volumes:
+      - ./pcaps:/app/pcaps:ro
+      - pack://net-guard/apparatus_plugins:/app/apparatus_plugins:ro
+    command: ["--type", "itch_orderbook", "--name", "Nanosecond FinTech ITCH / OUCH Pre-Trade Risk Firewall", "--nominal-pcap", "/app/pcaps/itch_feed.pcap", "--target-ip", "10.240.124.101", "--target-port", "9001", "--api-port", "8090"]

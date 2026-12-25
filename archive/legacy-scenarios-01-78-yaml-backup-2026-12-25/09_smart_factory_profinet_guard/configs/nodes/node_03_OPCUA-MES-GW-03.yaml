@@ -1,0 +1,33 @@
+node:
+  identifier: "OPCUA-MES-GW-03"
+  site_identifier: "OPCUA-MES-GW-03"
+  hardware:
+    type: "DEVICE_VIRTUAL_TPM"
+    primary_backend: "ROCKCHIP_RKNN"
+    xdp_driver_mode: "SKB"
+
+nexus:
+  enabled: true
+  host: "10.240.109.10"
+  port: 50051
+  nexus_http_port: 9443
+  active_model_name: "mobilenetv2-7.onnx"
+  local_models_dir: "/etc/sentinel/models"
+
+routes:
+  - sensor_id: OPCUA-Historian-GW-03
+    sensor_type: OPCUA_TCP
+    driver_mode: AF_XDP_UMEM
+    match:
+      port: 4840
+      transport: tcp
+      package_id: org.aryorithm.package.09_smart_factory_profinet_guard_3
+      plugin_id: ics_guard_dissector_plugin.so
+      owner_subsystem: 18_cps_sec
+      execution_mode: CASCADE_SHORT_CIRCUIT
+      model_id: mobilenetv2-7.onnx
+      silicon_target: ROCKCHIP_RKNN
+      format: ONNX
+      precision: INT8
+      latency_budget_ns: 15000
+      threshold_drop: 0.85

@@ -1,0 +1,178 @@
+version: "1.0"
+scenario:
+  name: "29_amr_3d_pallet_obstacle"
+  description: "Zero-copy POSIX ShmRing (MOT1) + 3D LiDAR spatial obstacle avoidance."
+
+networks:
+  29_amr_3d_pallet_obstacle-net:
+    driver: bridge
+    subnet: "10.240.129.0/24"
+    gateway: "10.240.129.1"
+    internal: false
+
+volumes:
+  shared-datasets: { driver: local }
+  shared-logs: { driver: local }
+  shared-can-bus: { driver: local }
+
+services:
+  nexus:
+    build: { context: ., dockerfile: docker/Dockerfile.nexus }
+    container_name: matrix-nexus
+    hostname: nexus.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.10" }
+    ports: ["50051:50051", "9443:9443", "9444:9444"]
+    volumes:
+      - ./configs:/opt/sentinel-nexus/configs:ro
+      - ./models:/opt/sentinel-nexus/models
+      - ./pcaps:/opt/sentinel-nexus/pcaps:ro
+      - shared-datasets:/var/lib/sentinel-nexus/forge_datasets
+      - shared-logs:/var/log/sentinel-nexus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel-nexus:/usr/local/bin/sentinel-nexus:ro
+      - ./web:/opt/sentinel-nexus/web
+      - pack://motion-guard/web:/opt/sentinel-nexus/web/plugins:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib/matrix-deps
+      - NEXUS_ENV=simulation
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9443/api/v1/fleet/nodes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  edge-01:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-01-29_amr_3d_pallet_obstacle
+    hostname: amr-lidar-01.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    ipc: shareable
+    shm_size: "256mb"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.101" }
+    volumes:
+      - ./configs/nodes/node_01_AMR-LiDAR-3D-01.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libmotion_guard.so:/usr/local/lib/libmotion_guard.so:ro
+      - /usr/local/lib/blackbox/motion_guard_dissector_plugin.so:/etc/sentinel/plugins.d/motion_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=AMR-LiDAR-3D-01
+      - SITE_IDENTIFIER=AMR-LiDAR-3D-01
+      - PRIMARY_BACKEND=NVIDIA_TENSORRT
+      - NEXUS_HOST=10.240.129.10
+      - NEXUS_PORT=50051
+      - SENTINEL_SHM_RING=/sentinel_motion_ring
+
+  device-01:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-01-29_amr_3d_pallet_obstacle
+    restart: unless-stopped
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.141" }
+    ports: ["15701:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Ouster-3D-LiDAR-01"]
+
+  edge-02:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-02-29_amr_3d_pallet_obstacle
+    hostname: amr-dds-02.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    ipc: shareable
+    shm_size: "256mb"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.102" }
+    volumes:
+      - ./configs/nodes/node_02_AMR-DDS-Planner-02.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libmotion_guard.so:/usr/local/lib/libmotion_guard.so:ro
+      - /usr/local/lib/blackbox/motion_guard_dissector_plugin.so:/etc/sentinel/plugins.d/motion_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=AMR-DDS-Planner-02
+      - SITE_IDENTIFIER=AMR-DDS-Planner-02
+      - PRIMARY_BACKEND=INTEL_OPENVINO
+      - NEXUS_HOST=10.240.129.10
+      - NEXUS_PORT=50051
+      - SENTINEL_SHM_RING=/sentinel_motion_ring
+
+  device-02:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-02-29_amr_3d_pallet_obstacle
+    restart: unless-stopped
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.142" }
+    ports: ["15702:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "CycloneDDS-Path-02"]
+
+  edge-03:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-03-29_amr_3d_pallet_obstacle
+    hostname: amr-fork-03.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.103" }
+    volumes:
+      - ./configs/nodes/node_03_AMR-Fork-Actuator-03.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libmotion_guard.so:/usr/local/lib/libmotion_guard.so:ro
+      - /usr/local/lib/blackbox/motion_guard_dissector_plugin.so:/etc/sentinel/plugins.d/motion_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=AMR-Fork-Actuator-03
+      - SITE_IDENTIFIER=AMR-Fork-Actuator-03
+      - PRIMARY_BACKEND=ROCKCHIP_RKNN
+      - NEXUS_HOST=10.240.129.10
+      - NEXUS_PORT=50051
+      - SENTINEL_CAN_UNIX_SOCK=/var/run/sentinel-bus/can.sock
+
+  device-03:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-03-29_amr_3d_pallet_obstacle
+    restart: unless-stopped
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.143" }
+    ports: ["15703:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Pallet-Lift-CAN-03"]
+
+  apparatus-01:
+    image: sentinel-matrix/apparatus-runtime:latest
+    container_name: matrix-apparatus-29_amr_3d_pallet_obstacle
+    restart: unless-stopped
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      29_amr_3d_pallet_obstacle-net: { ipv4_address: "10.240.129.131" }
+    ports: ["18229:8090"]
+    volumes:
+      - ./pcaps:/app/pcaps:ro
+      - pack://motion-guard/apparatus_plugins:/app/apparatus_plugins:ro
+    command: ["--type", "amr_shm_lidar", "--name", "Warehouse AMR 3D Pallet & Obstacle Avoidance Engine", "--nominal-pcap", "/app/pcaps/amr_dds.pcap", "--target-ip", "10.240.129.101", "--target-port", "2368", "--api-port", "8090"]

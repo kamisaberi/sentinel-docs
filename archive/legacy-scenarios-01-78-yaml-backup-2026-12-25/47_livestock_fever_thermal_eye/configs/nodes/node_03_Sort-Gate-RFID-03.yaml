@@ -1,0 +1,33 @@
+node:
+  identifier: "Sort-Gate-RFID-03"
+  site_identifier: "Sort-Gate-RFID-03"
+  hardware:
+    type: "DEVICE_VIRTUAL_TPM"
+    primary_backend: "NVIDIA_TENSORRT"
+    xdp_driver_mode: "SKB"
+
+nexus:
+  enabled: true
+  host: "10.240.147.10"
+  port: 50051
+  nexus_http_port: 9443
+  active_model_name: "livestock_lwir_ae.onnx"
+  local_models_dir: "/etc/sentinel/models"
+
+routes:
+  - sensor_id: Biosecurity-Gate-03
+    sensor_type: SCADA_MODBUS_TCP
+    driver_mode: AF_XDP_UMEM
+    match:
+      port: 502
+      transport: tcp
+      package_id: org.aryorithm.package.47_livestock_fever_thermal_eye_3
+      plugin_id: vision_guard_dissector_plugin.so
+      owner_subsystem: 17_iot_sec
+      execution_mode: CASCADE_SHORT_CIRCUIT
+      model_id: livestock_lwir_ae.onnx
+      silicon_target: NVIDIA_TENSORRT
+      format: ONNX
+      precision: INT8
+      latency_budget_ns: 15000
+      threshold_drop: 0.85

@@ -1,0 +1,33 @@
+node:
+  identifier: "gNodeB-N3-Ingress-01"
+  site_identifier: "gNodeB-N3-Ingress-01"
+  hardware:
+    type: "DEVICE_VIRTUAL_TPM"
+    primary_backend: "INTEL_OPENVINO"
+    xdp_driver_mode: "SKB"
+
+nexus:
+  enabled: true
+  host: "10.240.121.10"
+  port: 50051
+  nexus_http_port: 9443
+  active_model_name: "upf_gtpu_ae.onnx"
+  local_models_dir: "/etc/sentinel/models"
+
+routes:
+  - sensor_id: N3-GTPU-Tunnel-01
+    sensor_type: 5G_GTPU_SLICE
+    driver_mode: AF_XDP_UMEM
+    match:
+      port: 2152
+      transport: udp
+      package_id: org.aryorithm.package.21_5g_upf_slicing_governor_1
+      plugin_id: net_guard_dissector_plugin.so
+      owner_subsystem: 03_ndr
+      execution_mode: CASCADE_SHORT_CIRCUIT
+      model_id: upf_gtpu_ae.onnx
+      silicon_target: INTEL_OPENVINO
+      format: ONNX
+      precision: INT8
+      latency_budget_ns: 15000
+      threshold_drop: 0.85

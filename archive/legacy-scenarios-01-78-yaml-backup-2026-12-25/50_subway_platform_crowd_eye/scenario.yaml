@@ -1,0 +1,175 @@
+version: "1.0"
+scenario:
+  name: "50_subway_platform_crowd_eye"
+  description: "Real-time optical flow crowd crush & yellow-line fall detection on local NPU."
+
+networks:
+  50_subway_platform_crowd_eye-net:
+    driver: bridge
+    subnet: "10.240.150.0/24"
+    gateway: "10.240.150.1"
+    internal: false
+
+volumes:
+  shared-datasets: { driver: local }
+  shared-logs: { driver: local }
+  shared-can-bus: { driver: local }
+
+services:
+  nexus:
+    build: { context: ., dockerfile: docker/Dockerfile.nexus }
+    container_name: matrix-nexus
+    hostname: nexus.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.10" }
+    ports: ["50051:50051", "9443:9443", "9444:9444"]
+    volumes:
+      - ./configs:/opt/sentinel-nexus/configs:ro
+      - ./models:/opt/sentinel-nexus/models
+      - ./pcaps:/opt/sentinel-nexus/pcaps:ro
+      - shared-datasets:/var/lib/sentinel-nexus/forge_datasets
+      - shared-logs:/var/log/sentinel-nexus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel-nexus:/usr/local/bin/sentinel-nexus:ro
+      - ./web:/opt/sentinel-nexus/web
+      - pack://vision-guard/web:/opt/sentinel-nexus/web/plugins:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib/matrix-deps
+      - NEXUS_ENV=simulation
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9443/api/v1/fleet/nodes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  edge-01:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-01-50_subway_platform_crowd_eye
+    hostname: sub-cam-01.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.101" }
+    volumes:
+      - ./configs/nodes/node_01_Platform-Edge-Cam-01.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Platform-Edge-Cam-01
+      - SITE_IDENTIFIER=Platform-Edge-Cam-01
+      - PRIMARY_BACKEND=INTEL_OPENVINO
+      - NEXUS_HOST=10.240.150.10
+      - NEXUS_PORT=50051
+
+  device-01:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-01-50_subway_platform_crowd_eye
+    restart: unless-stopped
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.141" }
+    ports: ["15701:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "YellowLine-OpticalFlow-01"]
+
+  edge-02:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-02-50_subway_platform_crowd_eye
+    hostname: sub-conc-02.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    ipc: shareable
+    shm_size: "256mb"
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.102" }
+    volumes:
+      - ./configs/nodes/node_02_Concourse-Density-02.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Concourse-Density-02
+      - SITE_IDENTIFIER=Concourse-Density-02
+      - PRIMARY_BACKEND=ROCKCHIP_RKNN
+      - NEXUS_HOST=10.240.150.10
+      - NEXUS_PORT=50051
+      - SENTINEL_SHM_RING=/sentinel_motion_ring
+
+  device-02:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-02-50_subway_platform_crowd_eye
+    restart: unless-stopped
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.142" }
+    ports: ["15702:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Crowd-Density-Grid-02"]
+
+  edge-03:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-03-50_subway_platform_crowd_eye
+    hostname: sub-psd-03.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.103" }
+    volumes:
+      - ./configs/nodes/node_03_Platform-Door-PSD-03.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Platform-Door-PSD-03
+      - SITE_IDENTIFIER=Platform-Door-PSD-03
+      - PRIMARY_BACKEND=NVIDIA_TENSORRT
+      - NEXUS_HOST=10.240.150.10
+      - NEXUS_PORT=50051
+
+  device-03:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-03-50_subway_platform_crowd_eye
+    restart: unless-stopped
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.143" }
+    ports: ["15703:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "ScreenDoor-Interlock-03"]
+
+  apparatus-01:
+    image: sentinel-matrix/apparatus-runtime:latest
+    container_name: matrix-apparatus-50_subway_platform_crowd_eye
+    restart: unless-stopped
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      50_subway_platform_crowd_eye-net: { ipv4_address: "10.240.150.131" }
+    ports: ["18250:8090"]
+    volumes:
+      - ./pcaps:/app/pcaps:ro
+      - pack://vision-guard/apparatus_plugins:/app/apparatus_plugins:ro
+    command: ["--type", "vision_weapon_rtsp", "--name", "Subway Platform Crowd Surge & Track-Intrusion Eye", "--nominal-pcap", "/app/pcaps/transit_cctv.pcap", "--target-ip", "10.240.150.101", "--target-port", "8554", "--api-port", "8090"]

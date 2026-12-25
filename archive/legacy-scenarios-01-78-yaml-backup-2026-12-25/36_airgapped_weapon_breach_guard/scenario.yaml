@@ -1,0 +1,173 @@
+version: "1.0"
+scenario:
+  name: "36_airgapped_weapon_breach_guard"
+  description: "Zero-cloud RTSP/ONVIF 4K weapon detection & stream teardown prevention."
+
+networks:
+  36_airgapped_weapon_breach_guard-net:
+    driver: bridge
+    subnet: "10.240.136.0/24"
+    gateway: "10.240.136.1"
+    internal: false
+
+volumes:
+  shared-datasets: { driver: local }
+  shared-logs: { driver: local }
+  shared-can-bus: { driver: local }
+
+services:
+  nexus:
+    build: { context: ., dockerfile: docker/Dockerfile.nexus }
+    container_name: matrix-nexus
+    hostname: nexus.matrix.internal
+    restart: unless-stopped
+    privileged: true
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.10" }
+    ports: ["50051:50051", "9443:9443", "9444:9444"]
+    volumes:
+      - ./configs:/opt/sentinel-nexus/configs:ro
+      - ./models:/opt/sentinel-nexus/models
+      - ./pcaps:/opt/sentinel-nexus/pcaps:ro
+      - shared-datasets:/var/lib/sentinel-nexus/forge_datasets
+      - shared-logs:/var/log/sentinel-nexus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel-nexus:/usr/local/bin/sentinel-nexus:ro
+      - ./web:/opt/sentinel-nexus/web
+      - pack://vision-guard/web:/opt/sentinel-nexus/web/plugins:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib/matrix-deps
+      - NEXUS_ENV=simulation
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9443/api/v1/fleet/nodes"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  edge-01:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-01-36_airgapped_weapon_breach_guard
+    hostname: sec-cam-01.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.101" }
+    volumes:
+      - ./configs/nodes/node_01_Lobby-4K-RTSP-01.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Lobby-4K-RTSP-01
+      - SITE_IDENTIFIER=Lobby-4K-RTSP-01
+      - PRIMARY_BACKEND=INTEL_OPENVINO
+      - NEXUS_HOST=10.240.136.10
+      - NEXUS_PORT=50051
+
+  device-01:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-01-36_airgapped_weapon_breach_guard
+    restart: unless-stopped
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.141" }
+    ports: ["15701:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Entrance-H265-Cam-01"]
+
+  edge-02:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-02-36_airgapped_weapon_breach_guard
+    hostname: sec-onvif-02.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.102" }
+    volumes:
+      - ./configs/nodes/node_02_Perimeter-ONVIF-02.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Perimeter-ONVIF-02
+      - SITE_IDENTIFIER=Perimeter-ONVIF-02
+      - PRIMARY_BACKEND=NVIDIA_TENSORRT
+      - NEXUS_HOST=10.240.136.10
+      - NEXUS_PORT=50051
+
+  device-02:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-02-36_airgapped_weapon_breach_guard
+    restart: unless-stopped
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.142" }
+    ports: ["15702:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Gate-PTZ-ONVIF-02"]
+
+  edge-03:
+    build: { context: ., dockerfile: docker/Dockerfile.sentinel }
+    container_name: matrix-edge-03-36_airgapped_weapon_breach_guard
+    hostname: sec-gate-03.matrix.internal
+    restart: unless-stopped
+    privileged: true
+
+    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN, BPF]
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.103" }
+    volumes:
+      - ./configs/nodes/node_03_Turnstile-Access-03.yaml:/etc/sentinel/sentinel.yaml:ro
+      - ./configs:/etc/sentinel/configs:ro
+      - ./models:/etc/sentinel/models:rw
+      - shared-logs:/var/log/sentinel
+      - shared-can-bus:/var/run/sentinel-bus
+      - ./shared/lib:/usr/local/lib/matrix-deps:ro
+      - ./shared/bin/sentinel:/usr/local/bin/sentinel:ro
+      - /usr/local/lib/libvision_guard.so:/usr/local/lib/libvision_guard.so:ro
+      - /usr/local/lib/blackbox/vision_guard_dissector_plugin.so:/etc/sentinel/plugins.d/vision_guard_dissector_plugin.so:ro
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib/matrix-deps
+      - NODE_IDENTIFIER=Turnstile-Access-03
+      - SITE_IDENTIFIER=Turnstile-Access-03
+      - PRIMARY_BACKEND=ROCKCHIP_RKNN
+      - NEXUS_HOST=10.240.136.10
+      - NEXUS_PORT=50051
+
+  device-03:
+    image: sentinel-matrix/device-runtime:latest
+    container_name: matrix-device-03-36_airgapped_weapon_breach_guard
+    restart: unless-stopped
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.143" }
+    ports: ["15703:502"]
+    command: ["--archetype", "sensor", "--protocol", "modbus", "--port", "502", "--name", "Mantrap-Lock-PLC-03"]
+
+  apparatus-01:
+    image: sentinel-matrix/apparatus-runtime:latest
+    container_name: matrix-apparatus-36_airgapped_weapon_breach_guard
+    restart: unless-stopped
+    depends_on: { nexus: { condition: service_healthy } }
+    networks:
+      36_airgapped_weapon_breach_guard-net: { ipv4_address: "10.240.136.131" }
+    ports: ["18236:8090"]
+    volumes:
+      - ./pcaps:/app/pcaps:ro
+      - pack://vision-guard/apparatus_plugins:/app/apparatus_plugins:ro
+    command: ["--type", "vision_weapon_rtsp", "--name", "Air-Gapped 4K Concealed Weapon & Perimeter Breach Guard", "--nominal-pcap", "/app/pcaps/rtsp_security.pcap", "--target-ip", "10.240.136.101", "--target-port", "8554", "--api-port", "8090"]
