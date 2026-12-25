@@ -845,6 +845,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3-declarative-topology-portability-artifacts-blueprint-scenario-aryopack-pshard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Declarative Topology &amp; Portability Artifacts (<code>.blueprint</code>, <code>scenario</code>, <code>.aryopack</code>, <code>.pshard</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-authoritative-sentinel-fs-objectclass-registry-23-directories-9-families" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Authoritative <code>sentinel-fs</code> <code>ObjectClass</code> Registry (<code>23</code> Directories, <code>9</code> Families)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-governance-rule-option-a-flagship-cartridges-vs-spkg-envelopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Governance Rule: Option A Flagship Cartridges vs. <code>.spkg</code> Envelopes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1362,6 +1395,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#3-declarative-topology-portability-artifacts-blueprint-scenario-aryopack-pshard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Declarative Topology &amp; Portability Artifacts (<code>.blueprint</code>, <code>scenario</code>, <code>.aryopack</code>, <code>.pshard</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-authoritative-sentinel-fs-objectclass-registry-23-directories-9-families" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Authoritative <code>sentinel-fs</code> <code>ObjectClass</code> Registry (<code>23</code> Directories, <code>9</code> Families)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-governance-rule-option-a-flagship-cartridges-vs-spkg-envelopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Governance Rule: Option A Flagship Cartridges vs. <code>.spkg</code> Envelopes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1534,6 +1600,117 @@
 </tr>
 </tbody>
 </table>
+<!-- BEGIN ARTIFACT-GOVERNANCE-2026-12-25 -->
+
+<hr />
+<h2 id="3-declarative-topology-portability-artifacts-blueprint-scenario-aryopack-pshard">3. Declarative Topology &amp; Portability Artifacts (<code>.blueprint</code>, <code>scenario</code>, <code>.aryopack</code>, <code>.pshard</code>)</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Format</th>
+<th style="text-align: left;">Primary Location (<code>sentinel-fs</code>)</th>
+<th style="text-align: left;">Role in Ecosystem</th>
+<th style="text-align: left;">Relationship to <code>.spkg</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong><code>.blueprint</code></strong></td>
+<td style="text-align: left;"><code>blueprints/{hardware,apparatus,tsn}</code></td>
+<td style="text-align: left;">Declarative hardware, TSN, and apparatus DAG definitions.</td>
+<td style="text-align: left;">Topology configuration only; never packaged as executable code.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>scenario</code></strong> (<code>scenario.yaml</code> + <code>manifest.json</code> + <code>.tar.gz</code>)</td>
+<td style="text-align: left;"><code>scenarios/{catalog,workspaces,snapshots}</code></td>
+<td style="text-align: left;">Cyber-range topologies (<code>01–50</code> recipes, <code>51–78</code> enhanced twins, <code>79–90</code> Option A Docker suite).</td>
+<td style="text-align: left;">Orchestration metadata consumed by <code>sentinel-matrix/tools/scenario_engine.py</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>.aryopack</code></strong></td>
+<td style="text-align: left;">Exported/imported via <code>aryo system</code></td>
+<td style="text-align: left;">Full offline appliance migration bundle for air-gapped hosts.</td>
+<td style="text-align: left;">Superset archive above models, configs, scenarios, and <code>.spkg</code> packages.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>.pshard</code></strong></td>
+<td style="text-align: left;">Managed via <code>sentinel-shamir-vault</code> (<code>P45</code>)</td>
+<td style="text-align: left;">Authenticated Shamir threshold key-recovery shards (<code>split</code>/<code>reconstruct</code>/<code>zeroize</code>).</td>
+<td style="text-align: left;">Trust-root custody only; never bundled inside <code>.spkg</code> or <code>.aryopack</code>.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-authoritative-sentinel-fs-objectclass-registry-23-directories-9-families">4. Authoritative <code>sentinel-fs</code> <code>ObjectClass</code> Registry (<code>23</code> Directories, <code>9</code> Families)</h2>
+<p>Defined in <code>/home/kami/sentinel-fs/python/sentinel_fs/resolver.py</code> (root resolved via <code>SENTINEL_ROOT</code>, <code>/var/lib/sentinel</code> for root, or <code>~/.sentinel</code> for standard users):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Family</th>
+<th style="text-align: left;"><code>ObjectClass</code> Sub-Paths</th>
+<th style="text-align: left;">Native Artifact(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Packages</strong></td>
+<td style="text-align: left;"><code>spkg/installed</code>, <code>spkg/cache</code>, <code>spkg/staging</code></td>
+<td style="text-align: left;"><code>.spkg</code> signed hot-patch / OTA envelopes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Scenarios</strong></td>
+<td style="text-align: left;"><code>scenarios/catalog</code>, <code>scenarios/workspaces</code>, <code>scenarios/snapshots</code></td>
+<td style="text-align: left;"><code>scenario.yaml</code>, <code>manifest.json</code>, <code>.tar.gz</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Blueprints</strong></td>
+<td style="text-align: left;"><code>blueprints/hardware</code>, <code>blueprints/apparatus</code>, <code>blueprints/tsn</code></td>
+<td style="text-align: left;"><code>.blueprint</code> DAG descriptors</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>AI Models</strong></td>
+<td style="text-align: left;"><code>models/registry</code>, <code>models/calibrated</code>, <code>models/forge/checkpoints</code></td>
+<td style="text-align: left;"><code>.onnx</code> (+ <code>.onnx.data</code> sidecars)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Telemetry Vaults</strong></td>
+<td style="text-align: left;"><code>slab/experiments</code>, <code>slab/benchmarks</code>, <code>slab/trajectories</code></td>
+<td style="text-align: left;"><code>.slab</code> (<code>0x534C4142</code>) zero-copy vaults</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Raw Artifacts</strong></td>
+<td style="text-align: left;"><code>artifacts/pcaps</code>, <code>artifacts/downloads</code></td>
+<td style="text-align: left;"><code>.pcap</code>, <code>.csv</code>, downloaded assets</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PKI &amp; Identity</strong></td>
+<td style="text-align: left;"><code>pki/ca</code>, <code>pki/certs</code>, <code>pki/tpm</code></td>
+<td style="text-align: left;"><code>.crt</code>, <code>.pem</code>, attestation identity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Runtime</strong></td>
+<td style="text-align: left;"><code>runtime/sockets</code>, <code>runtime/locks</code></td>
+<td style="text-align: left;">Ephemeral Unix sockets &amp; lock files</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Config</strong></td>
+<td style="text-align: left;"><code>config</code></td>
+<td style="text-align: left;">Node YAML, credentials (<code>0600</code>), matrices</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-governance-rule-option-a-flagship-cartridges-vs-spkg-envelopes">5. Governance Rule: Option A Flagship Cartridges vs. <code>.spkg</code> Envelopes</h2>
+<ul>
+<li><strong>Keep all native payload formats distinct:</strong> <code>.slab</code>, <code>.pcap</code>, <code>.csv</code>, <code>.onnx</code>, <code>.blueprint</code>, <code>scenario</code>, <code>.aryopack</code>, <code>.pshard</code>, and PKI keys each retain their specialized binary or declarative layout.</li>
+<li><strong>Keep <code>.spkg</code> as the unified signed delivery/OTA envelope</strong> (not a replacement for the five compiled Option A flagship <code>.so</code> cartridges: <code>ics-guard</code>, <code>ccsds-guard</code>, <code>net-guard</code>, <code>motion-guard</code>, <code>vision-guard</code>). Do not ship duplicate Tier-1 C++ protocol parsers as competing <code>.spkg</code> plugins.</li>
+<li><strong>Recommended <code>.spkg</code> payload scope:</strong> <code>ebpf_vaccine</code> (<code>P03/F15</code>), <code>hot_rule</code> (LuaJIT/Wasm), <code>onnx_model</code> (<code>xinfer-forge</code> INT8 updates), <code>cbf_policy</code> (site safety limits), <code>ui_plugin</code> (<code>web/plugins/</code>), and optional versioned <code>cartridge_release</code> delivery wrappers.</li>
+<li><strong>Tracked implementation caveats:</strong></li>
+<li><code>sentinel-nexus/src/api/HttpServer.cpp:4494–4540</code> (<code>handle_post_extension_deploy()</code>): currently returns a hardcoded <code>"fanout_latency_ms": 38.4</code> simulation payload rather than executing real <code>.spkg</code> verification and gRPC fan-out.</li>
+<li><code>sentinel-fs/python/sentinel_fs/resolver.py</code>: <code>resolve_pack_uri()</code> and <code>resolve_scenario_workspace()</code> do not yet assert resolved paths remain strictly confined under <code>root</code>/<code>base</code>.</li>
+</ul>
+<p><em>Attribution: Kamran Saberifard, Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran.</em></p>
+<!-- END ARTIFACT-GOVERNANCE-2026-12-25 -->
 
 
 
