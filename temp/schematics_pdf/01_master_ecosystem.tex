@@ -1,0 +1,171 @@
+% File: /home/kami/sentinel-docs/temp/schematics_pdf/01_master_ecosystem.tex
+% Author: Kamran Saberifard
+% Affiliation: Department of Computer Engineering, Mehr Astan University,
+%              Astaneh-ye Ashrafiyeh, Iran
+\documentclass[tikz,border=14pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+
+\definecolor{p0fill}{RGB}{235,243,252}
+\definecolor{p0draw}{RGB}{65,115,175}
+\definecolor{p1fill}{RGB}{232,246,238}
+\definecolor{p1draw}{RGB}{52,130,85}
+\definecolor{p2fill}{RGB}{254,244,227}
+\definecolor{p2draw}{RGB}{194,122,34}
+\definecolor{p3fill}{RGB}{252,235,235}
+\definecolor{p3draw}{RGB}{176,58,58}
+\definecolor{p4fill}{RGB}{241,235,252}
+\definecolor{p4draw}{RGB}{108,72,168}
+\definecolor{p5fill}{RGB}{232,245,248}
+\definecolor{p5draw}{RGB}{32,124,142}
+\definecolor{hdrcol}{RGB}{30,41,59}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    box/.style={
+        draw, rounded corners=3pt, fill=white, line width=0.75pt,
+        align=center, inner sep=4.5pt, minimum height=1.35cm
+    },
+    plane/.style={
+        draw, rounded corners=6pt, line width=1.1pt, inner sep=10pt
+    },
+    plabel/.style={
+        font=\sffamily\bfseries\footnotesize, anchor=west
+    },
+    arr/.style={
+        -{Stealth[length=5pt,width=4pt]}, line width=0.8pt, draw=black!75
+    },
+    darr/.style={
+        -{Stealth[length=5pt,width=4pt]}, line width=0.75pt, dashed, draw=black!60
+    },
+    elbl/.style={
+        font=\sffamily\scriptsize, fill=white, inner sep=1.5pt
+    }
+]
+
+\node[font=\sffamily\bfseries\Large, text=hdrcol] at (15.0, 23.05)
+    {Aryorithm / Blackbox Sentinel -- Master Ecosystem Architecture (Dec 26, 2026)};
+\node[font=\sffamily\small, text=black!70] at (15.0, 22.35)
+    {Kamran Saberifard $\cdot$ Dept.\ of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran $\cdot$ Option A + .spkg Unified};
+
+% PLANE 0
+\node[box, draw=p0draw, text width=7.2cm] (NIC) at (4.5, 19.9)
+    {\textbf{NIC / SmartNIC / DPU}\\(XDP / AF\_XDP / P01 Probe)};
+\node[box, draw=p0draw, text width=10.6cm] (BUS) at (15.0, 19.9)
+    {\textbf{OT / Space / Telecom / Vision Buses}\\(Modbus, IEC-104, CCSDS, GTP-U, EtherCAT, CAN-FD, V4L2)};
+\node[box, draw=p0draw, text width=7.4cm] (TWIN) at (25.5, 19.9)
+    {\textbf{sentinel-matrix Twin Devices}\\(mock\_plc, device-runtime, apparatus-runtime)};
+
+% PLANE 1
+\node[box, draw=p1draw, text width=6.1cm] (SFS) at (3.7, 16.3)
+    {\textbf{sentinel-fs (23 ObjectClass / 9 Families)}\\libsentinelfs.so $\cdot$ confined resolver.py\\spkg.schema.json $\cdot$ pack:// URI};
+\node[box, draw=p1draw, text width=6.1cm] (BBE) at (11.2, 16.3)
+    {\textbf{blackbox-essential (6/6 CTest)}\\AF\_XDP UMEM $\cdot$ P01/P08/P11\\Hardened gpio\_relay.cpp};
+\node[box, draw=p1draw, text width=6.1cm] (XIE) at (18.7, 16.3)
+    {\textbf{xinfer-essential (3/3 CTest)}\\15/15 Backends $\cdot$ OpenVINO CPU\\4 Hardened Sec/SHM Plugins};
+\node[box, draw=p1draw, text width=6.2cm] (SDK) at (26.2, 16.3)
+    {\textbf{sentinel-century-pillars (8/8, -Werror)}\\P01--P100 $\cdot$ F1--F14 $\cdot$ 24 RK4 Twins\\P45 Shamir CLI $\cdot$ 2M Zero-Heap};
+
+% PLANE 2
+\node[box, draw=p2draw, text width=4.9cm] (G1) at (3.2, 12.7)
+    {\textbf{ics-guard (18, 10/10)}\\P02 CBF + 17 wire\\HVDC/SYNC $\cdot$ 10 ONNX};
+\node[box, draw=p2draw, text width=4.9cm] (G2) at (9.1, 12.7)
+    {\textbf{ccsds-guard (26, 9/9)}\\CCSDS + UDP 50050\\HVDC/SYNC $\cdot$ 3 ONNX};
+\node[box, draw=p2draw, text width=4.9cm] (G3) at (15.0, 12.7)
+    {\textbf{net-guard (14, 10/10)}\\GTP-U, GOOSE, ITCH\\xdp\_drop.o $\cdot$ 4 ONNX};
+\node[box, draw=p2draw, text width=4.9cm] (G4) at (20.9, 12.7)
+    {\textbf{motion-guard (14, 10/10)}\\EtherCAT, CAN-FD\\A3 Guard $\cdot$ 3 ONNX};
+\node[box, draw=p2draw, text width=4.9cm] (G5) at (26.8, 12.7)
+    {\textbf{vision-guard (14, 9/9)}\\GigE, RTSP, V4L2\\reserved!=4 $\cdot$ 3 ONNX};
+
+% PLANE 3
+\node[box, draw=p3draw, text width=8.2cm] (SUP) at (5.4, 9.1)
+    {\textbf{PluginSupervisor (dispatch\_core\_pillars)}\\10 Core Wire + 85 Flagship Pillars\\Malformed CART 0xCA00U Veto};
+\node[box, draw=p3draw, text width=7.9cm] (CORR) at (15.0, 9.1)
+    {\textbf{30/30 Hardened Plugins + 34 Modules}\\127/127 TestModulesHardened [PASS]\\F1--F14 $\cdot$ NaN/Inf/OOB Fail-Closed};
+\node[box, draw=p3draw, text width=8.2cm] (SEC) at (24.6, 9.1)
+    {\textbf{Signed .spkg / .splugin Toolchain}\\sentinel-artifact (ARYOSPKG 4-Way Merkle)\\sentinel-plugin-pack (ARYOSPL1, 0600)};
+
+% PLANE 4
+\node[box, draw=p4draw, text width=9.4cm] (NEXUS) at (6.0, 5.5)
+    {\textbf{sentinel-nexus (4/4 CTest, :15051/:19443)}\\P04 Hybrid PQC $\cdot$ P07/P16 $\cdot$ C4/C5\\CWE-22 Closed $\cdot$ Hardened Ext Deploy};
+\node[box, draw=p4draw, text width=7.5cm] (ENT) at (16.1, 5.5)
+    {\textbf{sentinel-soc-enterprise (9/9 CTest)}\\FindSentinelEcosystem.cmake\\(5 Flagship Guards + Century SDK)};
+\node[box, draw=p4draw, text width=7.2cm] (FORGE) at (25.1, 5.5)
+    {\textbf{xinfer-forge (matrix-forge)}\\$\beta$-VAE (B4) $\cdot$ Pruning (B5)\\INT8 PTQ $\cdot$ GoldenGate};
+
+% PLANE 5
+\node[box, draw=p5draw, text width=8.2cm] (STACK) at (5.4, 2.0)
+    {\textbf{sentinel-stack (aryo Master CLI)}\\aryo scenario (62) / matrix / century / artifact\\(shell-free posix\_spawn)};
+\node[box, draw=p5draw, text width=8.4cm] (MATRIX) at (15.0, 2.0)
+    {\textbf{sentinel-matrix (Cyber-Range)}\\90/90 Docker (0 reg; 79--90: 12/12)\\Full Local Artifact Pack (104/104)};
+\node[box, draw=p5draw, text width=8.2cm] (LAB) at (24.6, 2.0)
+    {\textbf{sentinel-lab (14-Dim Evaluation)}\\HIL / CBF / FDIA / Fuzzer\\lab\_plugins JSON $\cdot$ posix\_spawn};
+
+\node[box, draw=p5draw, text width=8.2cm] (WB) at (5.4, -0.05)
+    {\textbf{sentinel-research-workbench}\\Enhanced Docker Twins (51--78)\\.slab / .pcap / .csv Harvest};
+\node[box, draw=p5draw, text width=8.4cm] (QUAL) at (15.0, -0.05)
+    {\textbf{sentinel-cps-qual-v3 (50/50 PASS)}\\Sentinel-50-CPS $\cdot$ 24/24 SHA-256 Sealed};
+\node[box, draw=p5draw, text width=8.2cm] (DOCS) at (24.6, -0.05)
+    {\textbf{sentinel-docs (sync\_docs.sh + Zensical)}\\Clean Build (1.45s, No issues)};
+
+\begin{scope}[on background layer]
+    \node[plane, fill=p0fill, draw=p0draw, fit=(NIC)(BUS)(TWIN), inner ysep=13pt, yshift=3pt] (PL0) {};
+    \node[plabel, text=p0draw] at ($(PL0.north west)+(0.25,-0.27)$) {PLANE 0 -- PHYSICAL, VIRTUAL EDGE AND SYNTHETIC RANGE};
+    \node[plane, fill=p1fill, draw=p1draw, fit=(SFS)(BBE)(XIE)(SDK), inner ysep=13pt, yshift=3pt] (PL1) {};
+    \node[plabel, text=p1draw] at ($(PL1.north west)+(0.25,-0.27)$) {PLANE 1 -- SOVEREIGN SUBSTRATE AND 23-PATH ARTIFACT FILESYSTEM};
+    \node[plane, fill=p2fill, draw=p2draw, fit=(G1)(G2)(G3)(G4)(G5), inner ysep=13pt, yshift=3pt] (PL2) {};
+    \node[plabel, text=p2draw] at ($(PL2.north west)+(0.25,-0.27)$) {PLANE 2 -- CONSOLIDATED OPTION A FLAGSHIP CARTRIDGES (48/48 CTest, 23/23 ONNX)};
+    \node[plane, fill=p3fill, draw=p3draw, fit=(SUP)(CORR)(SEC), inner ysep=13pt, yshift=3pt] (PL3) {};
+    \node[plabel, text=p3draw] at ($(PL3.north west)+(0.25,-0.27)$) {PLANE 3 -- APPLIANCE ENFORCEMENT (blackbox-sentinel, 6/6 CTest, 0 warn)};
+    \node[plane, fill=p4fill, draw=p4draw, fit=(NEXUS)(ENT)(FORGE), inner ysep=13pt, yshift=3pt] (PL4) {};
+    \node[plabel, text=p4draw] at ($(PL4.north west)+(0.25,-0.27)$) {PLANE 4 -- FLEET CONTROL, ENTERPRISE SOC AND MODEL FORGE};
+    \node[plane, fill=p5fill, draw=p5draw, fit=(STACK)(MATRIX)(LAB)(WB)(QUAL)(DOCS), inner ysep=14pt, yshift=4pt] (PL5) {};
+    \node[plabel, text=p5draw] at ($(PL5.north west)+(0.25,-0.27)$) {PLANE 5 -- ORCHESTRATION, CYBER-RANGE, LAB AND QUALIFICATION};
+\end{scope}
+
+% Edges
+\draw[arr, draw=p0draw] (NIC.south) -- ++(0,-0.45) -| ($(BBE.north)+(-1.0,0)$);
+\draw[arr, draw=p0draw] (BUS.south) -- ++(0,-0.45) -| (BBE.north);
+\draw[arr, draw=p0draw] (TWIN.south) -- ++(0,-0.45) -| ($(BBE.north)+(1.0,0)$);
+
+\draw[arr, draw=p1draw] (SDK.south) -- ++(0,-0.42) -| (G1.north);
+\draw[arr, draw=p1draw] (SDK.south) -- ++(0,-0.42) -| (G2.north);
+\draw[arr, draw=p1draw] (SDK.south) -- ++(0,-0.42) -| (G3.north);
+\draw[arr, draw=p1draw] (SDK.south) -- ++(0,-0.42) -| (G4.north);
+\draw[arr, draw=p1draw] (SDK.south) -- ++(0,-0.42) -| (G5.north);
+
+\draw[arr, draw=p2draw] (G1.south) -- ++(0,-0.45) -| (SUP.north);
+\draw[arr, draw=p2draw] (G2.south) -- ++(0,-0.45) -| (SUP.north);
+\draw[arr, draw=p2draw] (G3.south) -- ++(0,-0.45) -| (SUP.north);
+\draw[arr, draw=p2draw] (G4.south) -- ++(0,-0.45) -| (SUP.north);
+\draw[arr, draw=p2draw] (G5.south) -- ++(0,-0.45) -| (SUP.north);
+
+\draw[arr, draw=p3draw] (SUP.east) -- (CORR.west);
+\draw[arr, draw=p3draw] (CORR.east) -- (SEC.west);
+
+\draw[arr, draw=p3draw] (SEC.south) -- ++(0,-0.55) -| node[elbl, pos=0.25]{.spkg / .slab over P04 PQC} (NEXUS.north);
+\draw[arr, draw=p4draw] (NEXUS.east) -- (ENT.west);
+\draw[arr, draw=p4draw] ($(FORGE.west)+(0,0.22)$) -- node[elbl, above]{INT8 ONNX / .spkg} ($(ENT.east)+(0,0.22)$);
+
+\draw[darr, draw=p1draw] (SFS.west) -- ++(-0.85,0) |- node[elbl, pos=0.25, rotate=90]{23 ObjectClass \& pack://} (MATRIX.west);
+\draw[arr, draw=p3draw] (SEC.east) -- ++(1.1,0) |- node[elbl, pos=0.25, rotate=-90]{P03/F15 BPF / XDP} (BBE.east |- {0,18.2}) -- (BBE.east |- {0,18.2}) -| ($(BBE.north)+(2.2,0)$);
+\draw[darr, draw=p1draw] (XIE.south) -- ++(0,-0.32) -| ++(11.7,-5.2) |- ($(SEC.east)+(0,0.3)$);
+
+\draw[arr, draw=p5draw] (STACK.east) -- node[elbl, above]{aryo} (MATRIX.west);
+\draw[arr, draw=p5draw] (MATRIX.east) -- node[elbl, above]{lab JSON} (LAB.west);
+\draw[arr, draw=p5draw] (WB.north) -- (STACK.south);
+\draw[arr, draw=p5draw] (WB.east) -- ++(0.35,0) |- ($(MATRIX.south west)+(0,0.3)$);
+\draw[arr, draw=p5draw] (MATRIX.south) -- node[elbl, right]{ledger} (QUAL.north);
+\draw[darr, draw=p5draw] (LAB.south) -- node[elbl, right]{sync} (DOCS.north);
+\draw[arr, draw=p5draw] (NEXUS.south) -- ++(0,-0.55) -| node[elbl, pos=0.25]{REST /sensors \& /lab} (LAB.north);
+
+\node[draw=black!40, rounded corners=3pt, fill=black!3, text width=29.2cm,
+      align=center, inner sep=5pt, font=\sffamily\scriptsize] at (15.0, -1.55)
+    {\textbf{Dec 26, 2026 Verified:} 84/84 Active CTest $\cdot$ 24/24 RK4 Twins $\cdot$ 23/23 L3 ONNX $\cdot$ 30/30 Plugins + 34 Modules (127/127) $\cdot$ 90/90 Docker (0 reg) $\cdot$ Pack 104/104 $\cdot$ Host 42G Free / RTC Synced\\
+     \textbf{L4 Absent Locally:} Z3, dReal, Lean 4, zk-STARK, BlueField-3, TDX/SEV-SNP, QKD-014, TPM 2.0, physical plant rigs.};
+
+\end{tikzpicture}
+\end{document}
