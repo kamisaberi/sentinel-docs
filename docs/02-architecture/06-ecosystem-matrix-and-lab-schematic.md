@@ -8,7 +8,7 @@
 
 <!-- BEGIN PDF-DOWNLOADS-2026-12-25 -->
 
-### Vector PDF Downloads (Native LaTeX / TikZ, December 25, 2026)
+### Vector PDF Downloads (Native LaTeX / TikZ, December 26, 2026)
 
 | Document | Scope | Download |
 | :--- | :--- | :--- |
