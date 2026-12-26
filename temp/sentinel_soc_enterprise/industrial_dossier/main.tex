@@ -92,7 +92,7 @@ Cloud-first SIEM and SOAR platforms stream raw industrial telemetry off-site, in
 {\color{sNavy}\bfseries\large Core Value Pillars at a Glance}
 \vspace{4pt}
 
-\begin{tabularx}{\textwidth}{>{\bfseries\color{sNavy}}p{3.9cm} Y >{\centering\arraybackslash\bfseries}p{2.9cm}}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{sNavy}\raggedright\arraybackslash}p{4.3cm} Y >{\centering\arraybackslash\bfseries}p{2.9cm}}
 \toprule
 Capability Pillar & Operational Delivery & Verified Metric \\
 \midrule
@@ -220,7 +220,7 @@ PQC Mesh \& Custody & NIST FIPS~203 \texttt{ML-KEM-768} + Ed25519 threat vaccine
     \node[nodebox=sNavy]   (vm1) at (-6.75, 0) {{\bfseries\color{sNavy} VM-1 $\cdot$ \texttt{10.50.0.10}}\\Sovereign Manager\\$\bullet$ \texttt{sentinel-managerd}\\$\bullet$ gRPC \texttt{:50051} / HTTPS \texttt{:8443}\\$\bullet$ PKI, RBAC, \texttt{.slab} Vault\\$\bullet$ \texttt{xinfer-forge} NNCF INT8\\$\bullet$ Qt 6.10.2 + ECharts 5};
     \node[nodebox=sTeal]   (vm2) at (-2.25, 0) {{\bfseries\color{sTeal} VM-2 $\cdot$ \texttt{10.50.0.20}}\\Client \#1 (IT / Canary)\\$\bullet$ \texttt{sentinel-agentd}\\$\bullet$ CO-RE eBPF/XDP + $W\oplus X$\\$\bullet$ HoneyNet + Local XAI/CBF\\$\bullet$ \texttt{sentinel-vm2-it-target}\\$\bullet$ HTTP Target (\texttt{:8080})};
     \node[nodebox=sAmber]  (vm3) at (2.25, 0)  {{\bfseries\color{sAmber} VM-3 $\cdot$ \texttt{10.50.0.30}}\\Client \#2 (OT / CPS)\\$\bullet$ \texttt{sentinel-agentd}\\$\bullet$ 5-Guard Hub + Nagumo CBF\\$\bullet$ \texttt{sentinel-vm3-ot-plant}\\$\bullet$ Modbus \texttt{:5020}, IEC-104 \texttt{:2404}\\$\bullet$ Production OTA Cohort};
-    \node[nodebox=sRed]    (vm4) at (6.75, 0)  {{\bfseries\color{sRed} VM-4 $\cdot$ \texttt{10.50.0.40}}\\Kali Red-Team Suite\\$\bullet$ 7-Module Automated Attack\\$\bullet$ Multi-Stage APT & Drift\\$\bullet$ Prompt-Injection Battery\\$\bullet$ Volumetric Flood Tests\\$\bullet$ Closed-Loop Validation};
+    \node[nodebox=sRed]    (vm4) at (6.75, 0)  {{\bfseries\color{sRed} VM-4 $\cdot$ \texttt{10.50.0.40}}\\Kali Red-Team Suite\\$\bullet$ 7-Module Automated Attack\\$\bullet$ Multi-Stage APT \& Drift\\$\bullet$ Prompt-Injection Battery\\$\bullet$ Volumetric Flood Tests\\$\bullet$ Closed-Loop Validation};
 
     \draw[link, draw=sNavy] (vm2.west) -- node[above, font=\tiny]{mTLS gRPC} (vm1.east);
     \draw[link, draw=sAmber] (vm3.north) -- ++(0,0.45) -| node[pos=0.25, above, font=\tiny]{OTA Promotion / Telemetry} (vm1.north);
