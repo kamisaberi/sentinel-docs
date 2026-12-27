@@ -1,0 +1,208 @@
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix2019_v3}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,colortbl,xcolor,pgfplots,xurl}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\newtheorem{btheorem}{Theorem}
+
+\definecolor{aryoblue}{HTML}{0F3D6E}
+\definecolor{aryocrimson}{HTML}{B8293D}
+\definecolor{aryotint}{HTML}{EBF3FA}
+\definecolor{slatebar}{HTML}{8A9BAE}
+\definecolor{aryogreen}{HTML}{1B6B50}
+\definecolor{aryogold}{HTML}{C68B17}
+
+\begin{document}
+\title{\Large\bf Cryptographically Sealed Multi-Tier Bytecode Hot-Patching for Cyber-Physical Edge Appliances: Same-Machine Evaluation of CO-RE eBPF Vaccines, Panic-Elided Rust WebAssembly, and Native Dissectors}
+\author{{\rm Kamran Saberifard}\\ Mehr Astan University \\ \texttt{kamran.saberifard@stu.mehrastan.ac.ir} \\ \small \texttt{kamran.saberifard@aryorithm.com} \;|\; \texttt{kamisaberi@gmail.com}}
+\date{}
+\maketitle
+
+\begin{abstract}
+Critical infrastructure edge appliances require rapid security rule updates across industrial, aerospace, telecom, and clinical protocols without kernel instability, memory-safety regressions, or disruptive daemon restarts. Extending our sovereign Blackbox Sentinel research lineage (CERN/Zenodo \texttt{10.5281/zenodo.23598779}, SSRN \texttt{10.2139/ssrn.7753821}, Sentinel-50-CPS v1.0.0, Sentinel-CPS-Qual v2.0, and Projects~\#0/\#1/\#3/\#6), we present a four-stage same-machine empirical evaluation comparing our ecosystem \emph{without} \texttt{.spkg} \emph{against} signed \texttt{ARYOSPKG} (\texttt{.spkg}) multi-tier bytecode hot-patching---\textbf{12 CO-RE eBPF kernel vaccines} (\texttt{tier 0}) and \textbf{25 Rust \texttt{\#![no\_std]} WebAssembly dissectors} (\texttt{tier 1})---and against \textbf{Suricata~8.0.3}, \textbf{Zeek~9.0.2}, \textbf{Linux \texttt{nftables}}, \textbf{CNCF Falco}, \textbf{Cilium Tetragon~v1.8.0}, and \textbf{\texttt{auditd}}. Live \texttt{bpftool prog loadall} verifies that $12/12$ CO-RE eBPF objects pass the Ubuntu~26.04 Linux~7.0 kernel verifier in $10.89\text{--}14.79\,\text{ms}$, JIT-compiling to $227\text{--}739\,\text{B}$ of native x86\_64 kernel code. Eliminating hidden \texttt{libcore} panic formatting shrinks bloated \texttt{.wasm} modules by $862\times\text{--}1{,}109\times$ ($620\,\text{KB} \to 559\text{--}720\,\text{B}$), yielding $1{,}910\text{--}2{,}890\,\text{B}$ \texttt{.spkg} bundles ($8.2\times\text{--}12.4\times$ smaller than native \texttt{.so} plugins). Whereas an unsigned 1-byte-tampered \texttt{.wasm} loads silently into \texttt{wasm3} ($0.0\%$ rejection without \texttt{.spkg}), \texttt{.spkg} rejects $37/37$ ($100.0\%$) tampered bundles in $2.80\text{--}3.00\,\text{ms}$ with $0.0\,\text{ms}$ packet-loop restart downtime. Across $2{,}500{,}000$ live \texttt{libm3.a} executions, 21 binary dissectors achieve $37.9\text{--}61.3\,\text{ns}$ core-pinned mean latency ($2.13\times\text{--}3.36\times$ native C++20) versus $12{,}952.9\,\text{ms}$ ($626.5\,\text{MiB}$ RSS) for Suricata~8.0.3 and $42.1\,\mu\text{s/pkt}$ for Zeek~9.0.2.
+\end{abstract}
+
+\section{Introduction}
+Cyber-physical edge appliances cannot tolerate multi-second control-loop restarts during rule deployment~\cite{saberifard2026zenodo,saberifard2026sentinel14d}. Legacy native \texttt{.so} plugins risk memory-safety blast radius~\cite{cowan1998stackguard,abadi2009cfi}, unsigned binaries fail supply-chain tamper detection, and heavyweight external monitors such as Suricata~\cite{albin2012suricata}, Zeek, Falco~\cite{falco2025}, and default Tetragon~\cite{tetragon2025} execute outside the synchronous fast path or consume hundreds of megabytes of RAM~\cite{saberifard2026otbench}.
+
+Extending our Blackbox Sentinel lineage~\cite{saberifard2026zenodo,saberifard2026sentinel14d,saberifard2026sentinel50,saberifard2026qualv2,saberifard2026otbench,saberifard2026socbench,saberifard2026xaibench}, we answer four questions on identical Linux silicon: (\textbf{RQ1}) footprint, reload downtime, and 1-byte tamper rejection \emph{without} vs.\ \emph{with} \texttt{.spkg}; (\textbf{RQ2}) live Linux~7.0 kernel verifier acceptance across 12 CO-RE eBPF hooks; (\textbf{RQ3}) \texttt{libcore} panic-elision and Wasm3 vs.\ native C++20 latency across 25 protocols; and (\textbf{RQ4}) external world comparisons and CPU-pinning tail behavior.
+
+\section{Research History and Multi-Tier Design}
+Kernel security evolved from BSD Packet Filters~\cite{mccanne1993bpf} and userspace mediation~\cite{provos2003systrace,garfinkel2003traps,watson2007exploiting} to eBPF/XDP~\cite{hoiland2018xdp,bertrone2018accelerating,vieira2020ebpf,jia2023eBPF}, alongside zero-JIT \texttt{wasm3} sandboxing~\cite{haas2017wasm,wasm3_2025}. Each \texttt{ARYOSPKG} envelope seals manifest, bytecode, source, and test vector under 4-way SHA-256 + Ed25519~\cite{rfc8032} (Fig.~\ref{fig:arch}, Algorithm~\ref{alg:hotpatch}). Replacing unchecked Rust slice indexing with \texttt{slice::get} elides \texttt{panic\_bounds\_check}, shrinking bloated \texttt{.wasm} files from $\sim 620\,\text{KB}$ to $559\text{--}720\,\text{B}$ and aligning verdicts strictly to \texttt{abi.hpp} (\texttt{0/2/3}).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    box/.style={draw=aryoblue, fill=aryotint!45, rounded corners=2pt, line width=0.65pt,
+                text width=7.2cm, align=center, inner sep=4pt},
+    arr/.style={-{Stealth[length=4pt,width=3pt]}, line width=0.75pt, draw=aryoblue}
+]
+    \node[box] (src) at (0, 2.7) {\textbf{1. Authoring:} 12 CO-RE \texttt{.bpf.c} (\texttt{clang 21.1.8}) + 25 Rust \texttt{no\_std} \texttt{.rs} (\texttt{rustc 1.99.0})};
+    \node[box] (bin) at (0, 1.8) {\textbf{2. Stripped \& Elided Payloads:} \texttt{.bpf.o} ($4.3\text{--}8.4\,\text{KB}$, \texttt{.BTF}) $\;\cdot\;$ \texttt{.wasm} ($425\text{--}720\,\text{B}$)};
+    \node[box, draw=aryogreen, fill=aryogreen!8] (pkg) at (0, 0.9) {\textbf{3. Ed25519 \texttt{ARYOSPKG} Seal:} Verify $2.46\text{--}6.41\,\text{ms}$, $100\%$ 1B tamper catch};
+    \node[box, draw=aryocrimson, fill=aryocrimson!7] (run) at (0, 0.0) {\textbf{4. Live Execution:} Tier~0 Kernel BPF JIT ($227\text{--}739\,\text{B}$) $\;\cdot\;$ Tier~1 \texttt{libm3.a} (\texttt{0x1000})};
+    \draw[arr] (src) -- (bin); \draw[arr] (bin) -- (pkg); \draw[arr] (pkg) -- (run);
+\end{tikzpicture}
+\caption{Multi-tier \texttt{.spkg} compilation, cryptographic verification, and dual runtime dispatch.}
+\label{fig:arch}
+\end{figure}
+
+\begin{btheorem}[Pre-Load Integrity Invariance]
+Under SHA-256 collision resistance and Ed25519 EUF-CMA~\cite{rfc8032}, any $\ge 1$-bit mutation to \texttt{ARYOSPKG} fails verification prior to \texttt{m3\_ParseModule} or \texttt{bpf\_prog\_load}.
+\end{btheorem}
+
+\begin{btheorem}[Panic-Elided \texttt{\#![no\_std]} Bounded Execution]
+Total \texttt{slice::get} lookups eliminate \texttt{panic\_bounds\_check}, bounding static memory strictly below \texttt{0x1000} and guaranteeing deterministic execution across all packet lengths.
+\end{btheorem}
+
+\begin{algorithm}[!t]
+\caption{Zero-Restart Multi-Tier \texttt{.spkg} Hot-Patching}
+\label{alg:hotpatch}
+\scriptsize
+\KwIn{Signed package $P$, Ed25519 public key $pk$, runtime sandbox $S$.}
+\KwOut{Active rule handle or \texttt{REJECT\_TAMPER}.}
+Verify \texttt{ARYOSPKG} magic, 4-way Merkle SHA-256, and $\text{Verify}_{pk}(\Sigma)$\;
+\If{verification fails}{\Return \texttt{REJECT\_TAMPER} \;}
+\eIf{$P.\text{tier} == 0$}{
+    Load \texttt{.bpf.o} via \texttt{bpftool}/libbpf CO-RE BTF relocation\;
+}{
+    Parse \texttt{.wasm} via \texttt{m3\_ParseModule} + \texttt{m3\_LoadModule} ($29\text{--}118\,\mu\text{s}$)\;
+    Bind \texttt{sentinel\_dissect(0x1000, len)} and swap handle atomically\;
+}
+\end{algorithm}
+
+\section{Evaluation and Results}
+On a 16-vCPU VMware guest (\texttt{i9-14900K}, $60\,\text{GiB}$ RAM, Ubuntu~26.04, Linux~7.0+ with active \texttt{bpf} LSM), Table~\ref{tab:without_vs_with} confirms unsigned 1-byte-tampered \texttt{.wasm} loads silently ($0.0\%$ rejection) while \texttt{.spkg} rejects $37/37$ ($100.0\%$) with $0.0\,\text{ms}$ restart downtime.
+
+\begin{table}[!t]
+\caption{Same-Machine Comparison: \emph{Without} \texttt{.spkg} vs.\ \emph{With} \texttt{.spkg}}
+\label{tab:without_vs_with}
+\centering
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}lYY@{}}
+\toprule
+\textbf{Dimension} & \textbf{Without \texttt{.spkg}} & \textbf{With \texttt{.spkg}} \\
+\midrule
+Payload Size & \texttt{sentinel} 2.34\,MB; \texttt{.so} 21.8--26.3\,KB & Wasm3 1.91--2.89\,KB; eBPF 6.35--10.76\,KB \\
+1B Tamper Catch & \textbf{0.0\%} (loaded by \texttt{wasm3}) & \textbf{100.0\% (37/37)} rejected \\
+Verify + Load & \texttt{dlopen} 0.67--3.41\,ms; CLI 8.32\,ms & Verify 2.8--3.0\,ms; Wasm 29--118\,$\mu$s \\
+Loop Downtime & Process restart / \texttt{dlclose} & \textbf{0.0\,ms} (atomic swap) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:ebpf12} verifies $12/12$ live Linux~7.0 kernel BPF verifier acceptance ($10.89\text{--}14.79\,\text{ms}$, $227\text{--}739\,\text{B}$ JITed). Table~\ref{tab:wasm25} and Fig.~\ref{fig:native_vs_wasm} confirm $37.9\text{--}61.3\,\text{ns}$ pinned binary Wasm3 latency ($2.13\times\text{--}3.36\times$ native C++20), with hypervisor preemption spikes ($10.9\text{--}970.9\,\mu\text{s}$ Wasm3; $20.3\text{--}77.5\,\mu\text{s}$ native) motivating $k$-of-$n$ hysteresis. External 10K PCAP and ruleset baselines appear in Table~\ref{tab:world}.
+
+\begin{table*}[!t]
+\caption{All 12 CO-RE eBPF Vaccines: Packaging Metrics and Live Linux 7.0 Kernel Verifier (\texttt{bpftool prog loadall})}
+\label{tab:ebpf12}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Artifact} & \textbf{Hook / Protocol} & \textbf{.bpf.o (B)} & \textbf{.spkg (B)} & \textbf{Verify (ms)} & \textbf{Kernel Load (ms)} & \textbf{Xlated (B)} & \textbf{JITed (B)} & \textbf{Verifier} \\
+\midrule
+\texttt{lsm\_bprm\_zero\_toctou} & \texttt{lsm/file\_mprotect}, \texttt{bprm} & 6,352 & 9,247 & 6.41 & 13.94 & 1,112 & 662 & \textbf{PASS} \\
+\texttt{lsm\_file\_open\_canary} & \texttt{lsm/file\_open} canary & 8,392 & 10,764 & 2.54 & 13.38 & 808 & 474 & \textbf{PASS} \\
+\texttt{cgroup\_sock\_addr\_imds\_block} & \texttt{cgroup/connect4,6} & 4,336 & 6,354 & 2.66 & 11.67 & 712 & 419 & \textbf{PASS} \\
+\texttt{cgroup\_egress\_tor\_socks\_drop} & \texttt{cgroup\_skb/egress} & 6,056 & 8,333 & 2.58 & 13.24 & 680 & 400 & \textbf{PASS} \\
+\texttt{tc\_ingress\_ddos\_policer} & \texttt{tc} SYN LRU policer & 7,112 & 9,844 & 2.99 & 14.79 & 600 & 357 & \textbf{PASS} \\
+\texttt{xdp\_cpumap\_rss\_pinner} & \texttt{xdp} \texttt{CPUMAP} steer & 4,832 & 6,870 & 2.53 & 13.01 & 368 & 227 & \textbf{PASS} \\
+\texttt{xdp\_goose\_sv\_allowlist} & \texttt{xdp} IEC~61850 \texttt{0x88B8/BA} & 5,856 & 8,829 & 2.47 & 12.68 & 1,272 & 739 & \textbf{PASS} \\
+\texttt{xdp\_ethercat\_wkc\_guard} & \texttt{xdp} EtherCAT \texttt{0x88A4} & 5,272 & 8,046 & 2.58 & 11.90 & 1,240 & 725 & \textbf{PASS} \\
+\texttt{xdp\_gtpu\_teid\_slice\_guard} & \texttt{xdp} 3GPP GTP-U \texttt{:2152} & 6,688 & 9,672 & 2.59 & 12.39 & 1,136 & 670 & \textbf{PASS} \\
+\texttt{xdp\_ptp\_grandmaster\_pin} & \texttt{xdp} IEEE~1588v2 \texttt{0x88F7} & 5,088 & 7,592 & 2.47 & 11.28 & 952 & 545 & \textbf{PASS} \\
+\texttt{xdp\_quic\_amplification\_guard} & \texttt{xdp} QUIC Initial & 5,472 & 8,346 & 3.01 & 13.68 & 624 & 399 & \textbf{PASS} \\
+\texttt{tracepoint\_live\_sbom\_exec} & \texttt{tp/execve}, \texttt{mprotect} & 5,264 & 7,746 & 3.18 & 10.89 & 680 & 411 & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, ymode=log, log origin=infty,
+    width=\columnwidth, height=4.2cm, bar width=5.5pt,
+    ylabel={\scriptsize Mean Latency (ns, log)},
+    symbolic x coords={IEC104,Modbus,DNP3,CANFD,GTPU,HL7}, xtick=data,
+    x tick label style={font=\sffamily\scriptsize},
+    legend style={at={(0.03,0.96)}, anchor=north west, font=\scriptsize, legend columns=2},
+    ymin=10, ymax=2000, grid=major, grid style={slatebar!30}
+]
+\addplot[fill=aryoblue] coordinates {(IEC104,17.8) (Modbus,17.4) (DNP3,17.9) (CANFD,16.6) (GTPU,18.2) (HL7,30.5)};
+\addplot[fill=aryocrimson] coordinates {(IEC104,37.9) (Modbus,50.4) (DNP3,47.9) (CANFD,46.1) (GTPU,61.2) (HL7,627.9)};
+\legend{Tier A Native C++20, Tier 1 Rust Wasm3}
+\end{axis}
+\end{tikzpicture}
+\caption{Matched \texttt{taskset -c 0} mean latency ($100{,}000$ frames): Native C++20 vs.\ Rust \texttt{no\_std} Wasm3.}
+\label{fig:native_vs_wasm}
+\end{figure}
+
+\begin{table}[!t]
+\caption{Same-Machine External World Baselines (10K PCAP, Ruleset Load, and Prior Kernel Soak)}
+\label{tab:world}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrr@{}}
+\toprule
+\textbf{System} & \textbf{Workload} & \textbf{Time / Latency} & \textbf{RAM / Notes} \\
+\midrule
+Suricata~8.0.3 & 10K PCAP (incl.\ init) & 12,952.94 ms & 641,520 KB RSS \\
+Zeek~9.0.2 & 10K PCAP (inner) & 421 ms (42.1 $\mu$s/pkt) & 664.07 ms Docker \\
+\texttt{nftables} & 100 IP drop rules & 9.02 ms atomic & Kernel table \\
+Falco~\cite{saberifard2026zenodo} & Live W\textasciicircum X race & 61.4 ms (userspace) & 147.5 MB, 100\% surv. \\
+Tetragon~\cite{saberifard2026zenodo} & Live W\textasciicircum X race & 61.57 ms (default) & 104.9 MB, 100\% surv. \\
+Sentinel XDP~\cite{saberifard2026zenodo} & \texttt{xdp\_drop.o} flood & 43.4 ns/pkt & 0 MB userspace \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\caption{Complete 25/25 Rust \texttt{\#![no\_std]} Wasm3 Dissectors (\texttt{100K} Frames Each, Unpinned vs.\ \texttt{taskset -c 0})}
+\label{tab:wasm25}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Module} & \textbf{Sector} & \textbf{.wasm (B)} & \textbf{.spkg (B)} & \textbf{Ver (ms)} & \textbf{Load ($\mu$s)} & \textbf{Unpin (ns)} & \textbf{Pin Mean (ns)} & \textbf{Pin p99 (ns)} & \textbf{Pin Max (ns)} \\
+\midrule
+\texttt{iec104\_guard} & Energy/OT & 484 & 2,789 & 3.08 & 117.6 & 41.8 & 37.9 & 51.0 & 20,712 \\
+\texttt{dnp3\_crc\_guard} & Energy/OT & 535 & 2,715 & 2.96 & 45.2 & 48.2 & 47.9 & 60.0 & 77,954 \\
+\texttt{modbus\_mbap\_guard} & Energy/OT & 493 & 2,685 & 4.00 & 51.0 & 52.6 & 50.4 & 64.0 & 23,036 \\
+\texttt{opcua\_binary\_guard} & Energy/OT & 564 & 2,380 & 2.81 & 34.1 & 58.0 & 61.3 & 67.0 & 314,932 \\
+\texttt{bacnet\_bvll\_guard} & Energy/OT & 523 & 2,392 & 2.82 & 60.5 & 49.0 & 50.9 & 66.0 & 47,095 \\
+\texttt{profinet\_dcp\_guard} & Energy/OT & 459 & 2,174 & 2.63 & 43.0 & 52.8 & 51.4 & 62.0 & 75,167 \\
+\texttt{ethercat\_lrw\_guard} & Energy/OT & 483 & 2,212 & 2.74 & 72.1 & 49.3 & 56.9 & 63.0 & 127,798 \\
+\texttt{goose\_ber\_guard} & Energy/OT & 464 & 2,162 & 2.81 & 55.2 & 49.3 & 48.6 & 62.0 & 57,397 \\
+\texttt{knxnet\_ip\_guard} & Energy/OT & 457 & 2,078 & 2.90 & 41.9 & 50.2 & 53.1 & 64.0 & 70,938 \\
+\texttt{mqtt\_sparkplugb\_guard} & Energy/OT & 539 & 2,397 & 3.21 & 49.7 & 243.7 & 250.6 & 266.0 & 85,709 \\
+\texttt{ccsds\_tm\_tc\_guard} & Aero/Veh & 449 & 2,211 & 2.72 & 46.1 & 45.7 & 43.3 & 57.0 & 10,938 \\
+\texttt{stanag\_4586\_guard} & Aero/Veh & 455 & 2,127 & 2.58 & 37.1 & 49.9 & 50.8 & 64.0 & 82,204 \\
+\texttt{mavlink\_v2\_sig\_guard} & Aero/Veh & 467 & 2,279 & 2.80 & 63.5 & 54.1 & 60.0 & 77.0 & 28,436 \\
+\texttt{canfd\_j1939\_guard} & Aero/Veh & 462 & 2,134 & 2.62 & 46.0 & 50.3 & 46.1 & 57.0 & 74,365 \\
+\texttt{gtpu\_ext\_hdr\_guard} & Telco/Fin & 559 & 2,824 & 2.51 & 46.4 & 49.6 & 61.2 & 81.0 & 172,328 \\
+\texttt{bgp\_bmp\_guard} & Telco/Fin & 537 & 2,475 & 2.70 & 76.1 & 96.2 & 107.3 & 158.0 & 83,605 \\
+\texttt{ptp\_v2\_sync\_guard} & Telco/Fin & 473 & 2,072 & 2.55 & 48.0 & 45.1 & 45.1 & 59.0 & 39,372 \\
+\texttt{fix\_itch\_guard} & Telco/Fin & 463 & 2,187 & 2.46 & 43.3 & 51.9 & 51.0 & 65.0 & 20,300 \\
+\texttt{coap\_dtls\_guard} & Telco/Fin & 425 & 1,910 & 2.66 & 41.8 & 51.8 & 47.1 & 60.0 & 33,955 \\
+\texttt{lorawan\_phy\_guard} & Telco/Fin & 445 & 2,126 & 2.92 & 39.4 & 47.3 & 46.5 & 60.0 & 21,184 \\
+\texttt{zigbee\_zcl\_guard} & Telco/Fin & 442 & 2,045 & 2.49 & 35.8 & 43.4 & 43.7 & 58.0 & 19,224 \\
+\texttt{gige\_gvsp\_guard} & Vis/Med & 429 & 2,002 & 2.49 & 37.4 & 47.5 & 49.3 & 62.0 & 28,662 \\
+\texttt{rtsp\_sdp\_guard} & Vis/Med & 703 & 2,495 & 2.52 & 59.2 & 579.8 & 591.3 & 679.0 & 102,008 \\
+\texttt{dicom\_dimse\_guard} & Vis/Med & 481 & 2,191 & 2.80 & 48.7 & 48.9 & 50.0 & 64.0 & 32,088 \\
+\texttt{hl7\_mllp\_guard} & Vis/Med & 720 & 2,890 & 2.52 & 96.2 & 634.7 & 627.9 & 686.0 & 970,892 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Conclusion}
+Sealed \texttt{.spkg} hot-patching achieves $100.0\%$ tamper rejection, $12/12$ live Linux~7.0 kernel verifier acceptance ($227\text{--}739\,\text{B}$ JITed), sub-kilobyte panic-elided Wasm3 dissectors ($37.9\text{--}61.3\,\text{ns}$), and $0.0\,\text{ms}$ packet-loop downtime. LuaJIT (\texttt{tier 2}), physical SmartNIC offload, and physical \texttt{aarch64} edge targets remain future work.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
