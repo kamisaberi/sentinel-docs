@@ -9,9 +9,19 @@ fn panic(_info: &core::panic::PanicInfo) -> ! { loop {} }
 
 fn has_sub(h: &[u8], n: &[u8]) -> bool {
     if n.is_empty() || h.len() < n.len() { return false; }
+    let limit = h.len() - n.len();
     let mut i = 0;
-    while i <= h.len() - n.len() {
-        if &h[i..i + n.len()] == n { return true; }
+    while i <= limit {
+        let mut j = 0;
+        let mut eq = true;
+        while j < n.len() {
+            if h.get(i + j).copied() != n.get(j).copied() {
+                eq = false;
+                break;
+            }
+            j += 1;
+        }
+        if eq { return true; }
         i += 1;
     }
     false
