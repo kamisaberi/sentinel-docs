@@ -14,9 +14,9 @@ target_compile_options(bench_wasm3 PRIVATE -O3 -Wall -Wextra -Wpedantic -Werror)
 
 enable_testing()
 add_test(
-    NAME TestWasm3Slice1
+    NAME TestWasm3All25
     COMMAND bench_wasm3
-        "${CMAKE_CURRENT_SOURCE_DIR}/../build/modbus_mbap_guard.wasm"
-        "${CMAKE_CURRENT_SOURCE_DIR}/../build/iec104_guard.wasm"
+        "${CMAKE_CURRENT_SOURCE_DIR}/../build"
+        "${CMAKE_CURRENT_SOURCE_DIR}/../track1_wasm_bench_all25.json"
         100000
 )
