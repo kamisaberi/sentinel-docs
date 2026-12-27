@@ -8,9 +8,9 @@ set(WASM3_ROOT "/home/kami/blackbox-sentinel/third_party/wasm3")
 set(WASM3_LIB "${WASM3_ROOT}/build/source/libm3.a")
 
 add_executable(bench_wasm3 bench_wasm3.cpp)
-target_include_directories(bench_wasm3 PRIVATE "${WASM3_ROOT}/source")
+target_include_directories(bench_wasm3 SYSTEM PRIVATE "${WASM3_ROOT}/source")
 target_link_libraries(bench_wasm3 PRIVATE "${WASM3_LIB}" m)
-target_compile_options(bench_wasm3 PRIVATE -O3 -Wall -Wextra -Wpedantic)
+target_compile_options(bench_wasm3 PRIVATE -O3 -Wall -Wextra -Wpedantic -Werror)
 
 enable_testing()
 add_test(
