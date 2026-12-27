@@ -13,6 +13,8 @@
 \definecolor{aryogold}{HTML}{C68B17}
 
 \journal{Computers \& Security}
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+
 \begin{document}
 \begin{frontmatter}
 \title{Cryptographically Sealed Multi-Tier Bytecode Hot-Patching for Cyber-Physical Edge Appliances: Same-Machine Evaluation of CO-RE eBPF Vaccines, Panic-Elided Rust WebAssembly, and Native Dissectors}
@@ -63,7 +65,7 @@ Figure~\ref{fig:arch} illustrates the two-tier \texttt{.spkg} authoring, cryptog
     arr/.style={-{Stealth[length=4pt,width=3pt]}, line width=0.75pt, draw=aryoblue}
 ]
     \node[box] (src) at (0, 3.0) {\textbf{1. Authoring:} 12 CO-RE \texttt{.bpf.c} (\texttt{clang 21.1.8}) + 25 Rust \texttt{no\_std} \texttt{.rs} (\texttt{rustc 1.99.0})};
-    \node[box] (bin) at (0, 2.0) {\textbf{2. Stripped & Elided Artifacts:} \texttt{.bpf.o} ($4.3\text{--}8.4\,\text{KB}$, \texttt{.BTF}) $\;\cdot\;$ \texttt{.wasm} ($425\text{--}720\,\text{B}$)};
+    \node[box] (bin) at (0, 2.0) {\textbf{2. Stripped \& Elided Artifacts:} \texttt{.bpf.o} ($4.3\text{--}8.4\,\text{KB}$, \texttt{.BTF}) $\;\cdot\;$ \texttt{.wasm} ($425\text{--}720\,\text{B}$)};
     \node[box, draw=aryogreen, fill=aryogreen!8] (pkg) at (0, 1.0) {\textbf{3. Ed25519 \texttt{ARYOSPKG} Seal:} Verify $2.46\text{--}6.41\,\text{ms}$, $100\%$ 1B tamper catch};
     \node[box, draw=aryocrimson, fill=aryocrimson!7] (run) at (0, 0.0) {\textbf{4. Live Execution:} Tier~0 Kernel BPF JIT ($227\text{--}739\,\text{B}$) $\;\cdot\;$ Tier~1 \texttt{libm3.a} (\texttt{0x1000})};
     \draw[arr] (src) -- (bin);
@@ -131,7 +133,7 @@ Loop Downtime & Process restart / \texttt{dlclose} & \textbf{0.0\,ms} (atomic sw
 \end{tabularx}
 \end{table}
 
-\subsection{RQ2: Live Linux 7.0 Kernel Verifier & Panic-Elision Impact (Stage~3)}
+\subsection{RQ2: Live Linux 7.0 Kernel Verifier \& Panic-Elision Impact (Stage~3)}
 Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu~26.04 Kernel~7.0 in $10.89\text{--}14.79\,\text{ms}$, compiling down to $368\text{--}1{,}272\,\text{B}$ xlated BPF instructions and $227\text{--}739\,\text{B}$ native x86\_64 JITed machine code (Table~\ref{tab:ebpf12}). Meanwhile, eliminating \texttt{libcore} panic-formatting codegen shrank \texttt{gtpu\_ext\_hdr\_guard} ($620{,}026\,\text{B} \to 559\,\text{B}$, $1{,}109\times$), \texttt{rtsp\_sdp\_guard} ($620{,}493\,\text{B} \to 703\,\text{B}$, $882\times$), and \texttt{hl7\_mllp\_guard} ($620{,}537\,\text{B} \to 720\,\text{B}$, $862\times$).
 
 \begin{table*}[!t]
