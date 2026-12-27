@@ -42,7 +42,12 @@ static bool load_wasm(const std::string &path, WasmHandle &h) {
         std::cerr << "[FAIL] Cannot open " << path << "\n";
         return false;
     }
-    const auto sz = static_cast<size_t>(ifs.tellg());
+    const std::streamoff pos = ifs.tellg();
+    if (pos <= 0 || pos > 16 * 1024 * 1024) {
+        std::cerr << "[FAIL] Invalid file size for " << path << "\n";
+        return false;
+    }
+    const auto sz = static_cast<size_t>(pos);
     ifs.seekg(0);
     h.bytes.resize(sz);
     ifs.read(reinterpret_cast<char *>(h.bytes.data()), static_cast<std::streamsize>(sz));
@@ -95,13 +100,19 @@ struct ModuleSpec {
     std::vector<VectorCase> cases;
 };
 
-static std::vector<uint8_t> bytes_of(const char *s) {
-    return std::vector<uint8_t>(s, s + std::strlen(s));
+static std::vector<uint8_t> bytes_of(const char *s, size_t n) {
+    return std::vector<uint8_t>(reinterpret_cast<const uint8_t *>(s),
+                                reinterpret_cast<const uint8_t *>(s) + n);
+}
+
+static std::vector<uint8_t> str_of(const char *s) {
+    return bytes_of(s, std::strlen(s));
 }
 
 static std::vector<uint8_t> hl7_frame(const char *body) {
     std::vector<uint8_t> v{0x0B};
-    v.insert(v.end(), body, body + std::strlen(body));
+    const auto *p = reinterpret_cast<const uint8_t *>(body);
+    v.insert(v.end(), p, p + std::strlen(body));
     v.push_back(0x1C);
     v.push_back(0x0D);
     return v;
@@ -146,9 +157,9 @@ int main(int argc, char **argv) {
             {"attack_fc05", {0x00,0x01,0x00,0x00,0x00,0x06, 0x01,0x05,0x00,0x01,0xFF,0x00}, V_DROP}
         }},
         {"opcua_binary_guard", {
-            {"short", {b'H',b'E',b'L'}, V_ALERT},
-            {"benign_hel", {b'H',b'E',b'L',b'F', 0x20,0x00,0x00,0x00}, V_PASS},
-            {"attack_clo", {b'C',b'L',b'O',b'F', 0x10,0x00,0x00,0x00}, V_DROP}
+            {"short", {'H','E','L'}, V_ALERT},
+            {"benign_hel", {'H','E','L','F', 0x20,0x00,0x00,0x00}, V_PASS},
+            {"attack_clo", {'C','L','O','F', 0x10,0x00,0x00,0x00}, V_DROP}
         }},
         {"bacnet_bvll_guard", {
             {"short", {0x81,0x0A}, V_ALERT},
@@ -177,8 +188,8 @@ int main(int argc, char **argv) {
         }},
         {"mqtt_sparkplugb_guard", {
             {"short", {0x30,0x02}, V_ALERT},
-            {"benign_ndata", bytes_of("\x30\x16\x00\x14spBv1.0/g/NDATA/n1"), V_PASS},
-            {"attack_ncmd", bytes_of("\x30\x15\x00\x13spBv1.0/g/NCMD/n1"), V_DROP}
+            {"benign_ndata", bytes_of("\x30\x16\x00\x14spBv1.0/g/NDATA/n1", 24), V_PASS},
+            {"attack_ncmd", bytes_of("\x30\x15\x00\x13spBv1.0/g/NCMD/n1", 23), V_DROP}
         }},
         {"ccsds_tm_tc_guard", {
             {"short", {0x08,0x01}, V_ALERT},
@@ -212,13 +223,13 @@ int main(int argc, char **argv) {
         }},
         {"ptp_v2_sync_guard", {
             {"short", {0x00,0x02}, V_ALERT},
-            {"benign_sync", std::vector<uint8_t>(44, 0x00) , V_PASS},
+            {"benign_sync", std::vector<uint8_t>(44, 0x00), V_PASS},
             {"attack_ann_p0", std::vector<uint8_t>(64, 0x00), V_DROP}
         }},
         {"fix_itch_guard", {
-            {"short", {b'A',0}, V_ALERT},
-            {"benign_add", {b'A',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 0,0,0,100, 0,0,0,0,0,0,0,0, 0,0,0x27,0x10}, V_PASS},
-            {"attack_fatfinger", {b'A',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 0x01,0x00,0x00,0x00, 0,0,0,0,0,0,0,0, 0,0,0x27,0x10}, V_DROP}
+            {"short", {'A',0}, V_ALERT},
+            {"benign_add", {'A',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 0,0,0,100, 0,0,0,0,0,0,0,0, 0,0,0x27,0x10}, V_PASS},
+            {"attack_fatfinger", {'A',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0, 0x01,0x00,0x00,0x00, 0,0,0,0,0,0,0,0, 0,0,0x27,0x10}, V_DROP}
         }},
         {"coap_dtls_guard", {
             {"short", {0x40,0x01}, V_ALERT},
@@ -241,9 +252,9 @@ int main(int argc, char **argv) {
             {"attack_writereg", {0x42,0x01, 0x00,0x82, 0x00,0x00, 0x00,0x02}, V_DROP}
         }},
         {"rtsp_sdp_guard", {
-            {"short", {b'O',b'P'}, V_ALERT},
-            {"benign_opt", bytes_of("OPTIONS * RTSP/1.0\r\nCSeq: 1\r\n"), V_PASS},
-            {"attack_teardown", bytes_of("TEARDOWN rtsp://cam/stream RTSP/1.0\r\n"), V_DROP}
+            {"short", {'O','P'}, V_ALERT},
+            {"benign_opt", str_of("OPTIONS * RTSP/1.0\r\nCSeq: 1\r\n"), V_PASS},
+            {"attack_teardown", str_of("TEARDOWN rtsp://cam/stream RTSP/1.0\r\n"), V_DROP}
         }},
         {"dicom_dimse_guard", {
             {"short", {0x01,0x00}, V_ALERT},
@@ -251,17 +262,16 @@ int main(int argc, char **argv) {
             {"attack_abort", {0x07,0x00, 0x00,0x00,0x00,0x02, 0x00,0x00}, V_DROP}
         }},
         {"hl7_mllp_guard", {
-            {"short", {0x0B,b'M'}, V_ALERT},
+            {"short", {0x0B,'M'}, V_ALERT},
             {"benign_orm", hl7_frame("MSH|^~\\&|HIS||LAB||2026||ORM^O01|1|P|2.5"), V_PASS},
             {"attack_override", hl7_frame("MSH|^~\\&|HIS||LAB||2026||RXO|OVERRIDE"), V_DROP}
         }},
     };
 
-    // Fix PTP benign vs attack vectors cleanly (msg_type + version=2 at byte 1)
     for (auto &s : specs) {
         if (s.name == "ptp_v2_sync_guard") {
-            s.cases[1].frame[0] = 0x00; s.cases[1].frame[1] = 0x02; // Sync v2
-            s.cases[2].frame[0] = 0x0B; s.cases[2].frame[1] = 0x02; s.cases[2].frame[47] = 0x00; // Announce prio1=0
+            s.cases[1].frame[0] = 0x00; s.cases[1].frame[1] = 0x02;
+            s.cases[2].frame[0] = 0x0B; s.cases[2].frame[1] = 0x02; s.cases[2].frame[47] = 0x00;
         }
     }
 
@@ -282,7 +292,7 @@ int main(int argc, char **argv) {
             ok_cnt++;
         }
 
-        const auto &bench_frame = s.cases[1].frame; // benign nominal frame
+        const auto &bench_frame = s.cases[1].frame;
         int32_t sink = 0;
         for (size_t i = 0; i < 1000; ++i) {
             if (!call_dissect(h, bench_frame, sink)) return 1;
