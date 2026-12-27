@@ -1,9 +1,4 @@
-\documentclass[sensors,article,submit,moreauthors,pdftex]{Definitions/mdpi}
-\usepackage{siunitx}
-\usepackage{tikz,pgfplots}
-\pgfplotsset{compat=1.18}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\documentclass[sensors,article,submit,pdftex,moreauthors]{Definitions/mdpi}
 \firstpage{1}
 \makeatletter
 \setcounter{page}{\@firstpage}
@@ -13,6 +8,32 @@
 \articlenumber{0}
 \pubyear{2026}
 \copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+\usepackage{colortbl,pgfplots,tabularx,xurl}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\emergencystretch=3.0em
+\sloppy
+\newtheorem{btheorem}{Theorem}
+
+\definecolor{aryoblue}{HTML}{0F3D6E}
+\definecolor{aryocrimson}{HTML}{B8293D}
+\definecolor{aryotint}{HTML}{EBF3FA}
+\definecolor{slatebar}{HTML}{8A9BAE}
+\definecolor{aryogreen}{HTML}{1B6B50}
+\definecolor{aryogold}{HTML}{C68B17}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+
+\usepackage{siunitx}
+\newtheorem{pbtheorem}{Theorem}
+\newcommand{\figw}{0.92\textwidth}
+
 \Title{From Synthetic Manifolds to Real Public Telemetry: Calibrated 100-Pillar L3 ONNX Anomaly Detection and Adversarial Robustness}
 \Author{Kamran Saberifard $^{1,*}$}
 \AuthorNames{Kamran Saberifard}
@@ -20,10 +41,6 @@
 \corres{Correspondence: kamran.saberifard@stu.mehrastan.ac.ir}
 \abstract{We audit 23 legacy synthetic ONNX placeholders and construct a backward-compatible suite of 100 single-file opset-17 $[1,32]\!\to\![1,32]$ ONNX autoencoders (\nolinkurl{962,600}\,B total) trained strictly on 11 verified real public benchmarks (ESA OPSSAT-AD, NASA MSL, HAI 23.05, BATADAL, ELECTRON IEC-104, BETH eBPF, Loghub HDFS/BGL, Zenodo WiFi CSI, Industrial 570-ch, and coupled GenAI guardrails). Across all 100/100 pillars we confirm ORT/OpenVINO parity ($\max|\Delta|\le 1.07\times 10^{-6}$), cut mean ECE by $3.37\times$ ($0.23909\to 0.07102$), formalize rare-class negative-slope Platt inversion, report uninflated noise/drift/dropout/FGSM/PGD-10 results, and compare against four external ML baselines.}
 \keyword{cyber-physical systems; ONNX Runtime; anomaly detection; Platt calibration; adversarial robustness; Control Barrier Functions}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\newtheorem{pbtheorem}{Theorem}
-\newcommand{\figw}{0.92\textwidth}
-\emergencystretch=3.0em \sloppy
 \begin{document}
 \input{../body_onecol.tex}
 \reftitle{References}

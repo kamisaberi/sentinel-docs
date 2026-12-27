@@ -40,7 +40,6 @@
 \citation{ke2017lightgbm}
 \citation{hundman2018detecting}
 \citation{ruszczak2025opssat}
-\citation{ames2019control}
 \@writefile{toc}{\contentsline {section}{\numberline {II}Five-Era History and Related Work (1987--2026)}{2}{section.2}\protected@file@percent }
 \newlabel{sec:history}{{II}{2}{Five-Era History and Related Work (1987--2026)}{section.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {III}System Architecture and Canonical Reconciliation}{2}{section.3}\protected@file@percent }
@@ -49,11 +48,12 @@
 \newlabel{fig:arch}{{1}{2}{Three-plane Paper B architecture coupling zero-leakage L3 ONNX training/calibration with deterministic L2-CBF invariance}{figure.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Formal Guarantees and Algorithm}{2}{section.4}\protected@file@percent }
 \newlabel{sec:formal}{{IV}{2}{Formal Guarantees and Algorithm}{section.4}{}}
-\newlabel{thm:sign}{{1}{2}{Rare-Class Platt Sign-Consistency Guard}{section.4}{}}
+\newlabel{thm:sign}{{1}{2}{Platt Sign Guard}{section.4}{}}
+\citation{ames2019control}
 \@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Five-Era Positioning Matrix Across Ten Representative Systems and Eight Technical Axes (1987--2026).}}{3}{table.1}\protected@file@percent }
 \newlabel{tab:eras}{{I}{3}{Five-Era Positioning Matrix Across Ten Representative Systems and Eight Technical Axes (1987--2026)}{table.1}{}}
-\newlabel{thm:cbf}{{2}{3}{Forward Invariance Under Fallible L3 ML}{section.4}{}}
-\newlabel{thm:parity}{{3}{3}{Cross-Runtime Opset-17 Parity Bound}{section.4}{}}
+\newlabel{thm:cbf}{{2}{3}{CBF Invariance}{section.4}{}}
+\newlabel{thm:parity}{{3}{3}{Opset-17 Parity}{section.4}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {V}Empirical Evaluation (Stages 0--4, Verbatim)}{3}{section.5}\protected@file@percent }
 \newlabel{sec:eval}{{V}{3}{Empirical Evaluation (Stages 0--4, Verbatim)}{section.5}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Stage 1: 100/100 Real-Dataset Performance \& Calibration}{3}{subsection.5.1}\protected@file@percent }
@@ -72,10 +72,6 @@
 \newlabel{fig:base}{{4}{4}{Unsupervised same-machine comparison across seven key real-data pillars (identical held-out test splits, no point-adjust)}{figure.4}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion, Threats to Validity and Honest Boundaries}{4}{section.6}\protected@file@percent }
 \newlabel{sec:limits}{{VI}{4}{Discussion, Threats to Validity and Honest Boundaries}{section.6}{}}
-\bibstyle{IEEEtran}
-\bibdata{references}
-\bibcite{ames2019control}{1}
-\bibcite{saberifard2026sentinel}{2}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Stage 2 Stress, Concept Drift, Dropout, FGSM ($\varepsilon \!\in \!\{0.05,0.15\}$), and PGD-10 Evasion AUROC (Verbatim \nolinkurl  {stage2}).}}{5}{table.3}\protected@file@percent }
 \newlabel{tab:s2}{{III}{5}{Stage 2 Stress, Concept Drift, Dropout, FGSM ($\varepsilon \!\in \!\{0.05,0.15\}$), and PGD-10 Evasion AUROC (Verbatim \nolinkurl {stage2})}{table.3}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Stages 3--4 Same-Machine Ablation, External Baselines, and Batch-1 CPU Latency (\nolinkurl  {stage3}/\nolinkurl  {stage4} Verbatim).}}{5}{table.4}\protected@file@percent }
@@ -84,7 +80,10 @@
 \newlabel{fig:lat}{{5}{5}{Single-frame $[1,32]$ CPU dispatch latency: ONNX Runtime outperforms OpenVINO CPU by $3.0\times $--$3.8\times $ due to plugin dispatch overhead on tiny models}{figure.5}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{5}{section.7}\protected@file@percent }
 \newlabel{sec:conc}{{VII}{5}{Conclusion}{section.7}{}}
-\@writefile{toc}{\contentsline {section}{References}{5}{section*.1}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{ames2019control}{1}
+\bibcite{saberifard2026sentinel}{2}
 \bibcite{wu2023current}{3}
 \bibcite{kim2022rigorous}{4}
 \bibcite{hotelling1947multivariate}{5}
@@ -105,4 +104,15 @@
 \bibcite{he2020loghub}{20}
 \bibcite{ruszczak2025opssat}{21}
 \bibcite{ke2017lightgbm}{22}
-\gdef \@abspage@last{6}
+\@writefile{toc}{\contentsline {section}{Appendix}{6}{section*.1}\protected@file@percent }
+\newlabel{app:provenance}{{A}{6}{\appendixname }{section*.1}{}}
+\@writefile{toc}{\contentsline {section}{References}{6}{section*.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Table A1: All Eleven Verified Real Public Datasets, Exact Split Counts (Total and Anomalies), and Truncated SHA-256 Digests.}}{7}{table.5}\protected@file@percent }
+\newlabel{tab:a1}{{V}{7}{Table A1: All Eleven Verified Real Public Datasets, Exact Split Counts (Total and Anomalies), and Truncated SHA-256 Digests}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Table A2: Complete Reconciliation of Eleven Legacy Filename Mismatches (\nolinkurl  {train_l3_onnx_models.py} vs.\ Canonical \nolinkurl  {century.hpp}).}}{7}{table.6}\protected@file@percent }
+\newlabel{tab:a2}{{VI}{7}{Table A2: Complete Reconciliation of Eleven Legacy Filename Mismatches (\nolinkurl {train_l3_onnx_models.py} vs.\ Canonical \nolinkurl {century.hpp})}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Table A3: All Fifteen Unconstrained Negative-Slope Platt Flips (\texttt  {v1} Raw vs.\ \texttt  {v2} Raw RMSE vs.\ \texttt  {v2} Negative-Slope Platt).}}{7}{table.7}\protected@file@percent }
+\newlabel{tab:a3}{{VII}{7}{Table A3: All Fifteen Unconstrained Negative-Slope Platt Flips (\texttt {v1} Raw vs.\ \texttt {v2} Raw RMSE vs.\ \texttt {v2} Negative-Slope Platt)}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces Table A4: Complete Uninflated Metric and Latency Breakdown for All Fifteen Deep-Benchmark Pillars (Verbatim \nolinkurl  {stage1}/\nolinkurl  {stage3}).}}{8}{table.8}\protected@file@percent }
+\newlabel{tab:a4}{{VIII}{8}{Table A4: Complete Uninflated Metric and Latency Breakdown for All Fifteen Deep-Benchmark Pillars (Verbatim \nolinkurl {stage1}/\nolinkurl {stage3})}{table.8}{}}
+\gdef \@abspage@last{8}

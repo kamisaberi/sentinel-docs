@@ -5,7 +5,7 @@
 
 Cyber-physical edge defenders increasingly pair deterministic safety monitors with lightweight neural anomaly detectors to detect multi-variate stealth attacks that evade single-channel range checks~\cite{ames2019control,saberifard2026sentinel}. Yet deployed neural pipelines in critical infrastructure suffer from four persistent methodological defects: (i)~training and reporting on synthetic periodic manifolds that inflate AUROC toward $1.0000$~\cite{wu2023current}; (ii)~point-adjusted evaluation protocols that reward trivial threshold guessing~\cite{kim2022rigorous}; (iii)~uncalibrated reconstruction errors whose nominal confidence collapses under extreme class imbalance ($<1\%$ attack prevalence); and (iv)~opaque runtime parity between PyTorch training graphs, ONNX Runtime (ORT), and OpenVINO CPU execution engines.
 
-In our own baseline ecosystem (\nolinkurl{train_l3_onnx_models.py}), all 23 legacy Level-3 (L3) autoencoders in \nolinkurl{~/.sentinel/models/calibrated/} were trained on parameterized sinusoidal manifolds (\nolinkurl{_synthesize_domain_manifold}), and 11 of their legacy pillar filenames diverged from the compile-time \nolinkurl{kPillarRegistry} declarations in \nolinkurl{century.hpp}. This paper replaces that synthetic baseline end-to-end—without mutating a single legacy binary or breaking backward compatibility—by establishing a reproducible, zero-leakage, **100-pillar (`P01`--`P100`) L3 ONNX calibration and robustness benchmark** stored inside \nolinkurl{~/.sentinel/models/calibrated_real_v2/} and evaluated across **11 verified real-world public datasets**.
+In our own baseline ecosystem (\nolinkurl{train_l3_onnx_models.py}\allowbreak{}), all 23 legacy Level-3 (L3) autoencoders in \nolinkurl{~/.sentinel/models/calibrated/} were trained on parameterized sinusoidal manifolds (\nolinkurl{_synthesize_domain_manifold}), and 11 of their legacy pillar filenames diverged from the compile-time \nolinkurl{kPillarRegistry} declarations in \nolinkurl{century.hpp}. This paper replaces that synthetic baseline end-to-end—without mutating a single legacy binary or breaking backward compatibility—by establishing a reproducible, zero-leakage, \textbf{100-pillar (\nolinkurl{P01}--\nolinkurl{P100}) L3 ONNX calibration and robustness benchmark} stored inside \nolinkurl{calibrated_real_v2/} and evaluated across \textbf{11 verified real-world public datasets}.
 
 \noindent\textbf{Contributions.}
 \begin{enumerate}
@@ -76,40 +76,41 @@ Figure~\ref{fig:arch} illustrates the three-plane defense architecture preservin
   \draw[arrow] (ae) -- (cal);
   \draw[arrow] (cal) -- (fuse);
   \draw[arrow] (l2) -- (fuse);
-  \node[font=\tiny\itshape, align=center] at (3.2,-0.25) {Outputs strictly isolated in \nolinkurl{~/.sentinel/models/calibrated_real_v2/} (legacy \nolinkurl{calibrated/} untouched)};
+  \node[font=\tiny\itshape, align=center] at (3.2,-0.25) {Outputs strictly isolated in \nolinkurl{calibrated_real_v2/} (legacy \nolinkurl{calibrated/} untouched)};
 \end{tikzpicture}}
 \caption{Three-plane Paper B architecture coupling zero-leakage L3 ONNX training/calibration with deterministic L2-CBF invariance.}
 \label{fig:arch}
 \end{figure}
 
-\textbf{Compile-Time Pillar Accounting.} Reading \nolinkurl{kPillarRegistry} directly from \nolinkurl{sentinel-century-pillars/include/century/century.hpp} establishes exactly 100 pillars: 86 across five flagship wire cartridges (\nolinkurl{ics-guard}: 18, \nolinkurl{ccsds-guard}: 26, \nolinkurl{net-guard}: 14, \nolinkurl{motion-guard}: 14, \nolinkurl{vision-guard}: 14) and 14 across core hosts (\nolinkurl{blackbox-essential}: 3, \nolinkurl{blackbox-sentinel}: 7, \nolinkurl{sentinel-nexus}: 3, \nolinkurl{sentinel-shamir-vault}: 1). Every legacy filename mismatch discovered in \nolinkurl{train_l3_onnx_models.py} (11 files: \nolinkurl{p12}, \nolinkurl{p24}, \nolinkurl{p25}, \nolinkurl{p31}, \nolinkurl{p37}, \nolinkurl{p40}, \nolinkurl{p41}, \nolinkurl{p48}, \nolinkurl{p74}, \nolinkurl{p89}, \nolinkurl{p92}) is recorded explicitly in \nolinkurl{stage0_pillar_and_dataset_ledger.json} without renaming any deployed binary.
+\textbf{Compile-Time Pillar Accounting.} Reading \nolinkurl{kPillarRegistry} directly from \nolinkurl{century.hpp} establishes exactly 100 pillars: 86 across five flagship wire cartridges (\nolinkurl{ics-guard}: 18, \nolinkurl{ccsds-guard}: 26, \nolinkurl{net-guard}: 14, \nolinkurl{motion-guard}: 14, \nolinkurl{vision-guard}: 14) and 14 across core hosts (\nolinkurl{blackbox-essential}: 3, \nolinkurl{blackbox-sentinel}: 7, \nolinkurl{sentinel-nexus}: 3, \nolinkurl{sentinel-shamir-vault}: 1). Every legacy filename mismatch discovered in \nolinkurl{train_l3_onnx_models.py} (11 files: \nolinkurl{p12}, \nolinkurl{p24}, \nolinkurl{p25}, \nolinkurl{p31}, \nolinkurl{p37}, \nolinkurl{p40}, \nolinkurl{p41}, \nolinkurl{p48}, \nolinkurl{p74}, \nolinkurl{p89}, \nolinkurl{p92}) is recorded explicitly in \nolinkurl{stage0_pillar_and_dataset_ledger.json}\allowbreak{} without renaming any deployed binary.
 
 \textbf{Dataset Provenance \& Honesty Tags.} Ten datasets were already cached locally inside \nolinkurl{sentinel-research-workbench/} (HAI 23.05, ELECTRON IEC-104, Industrial 570-ch, BATADAL, NASA MSL with boolean labels parsed cleanly to recover all 7,766 anomalies, BETH eBPF, Loghub BGL, Loghub HDFS v1, Zenodo WiFi CSI 64-subcarrier, and coupled GenAI guardrail R1/R4/R6). One new open benchmark—ESA OPSSAT-AD~\cite{ruszczak2025opssat} (\nolinkurl{dataset.csv} SHA-256 \nolinkurl{da20bc4bd3f3...c5e619b}, \nolinkurl{segments.csv} SHA-256 \nolinkurl{dab2e01e873c...a8ffb97b}, CC-BY-4.0)—was fetched directly from Zenodo, honoring its official \nolinkurl{train==1}/\nolinkurl{train==0} split. Thirty-one pillars with domain-matched captures carry \texttt{L3-EMPIRICAL}; 69 extreme-physics pillars lacking public captures (e.g., tokamak $q_{95}$, scramjet unstart, BSL-4 pressure cascade, EUV lithography, dilution refrigerator) carry \texttt{L3-DOMAIN-PROXY}. Gated datasets (SWaT/WADI) are excluded transparently.
 
 \section{Formal Guarantees and Algorithm}
 \label{sec:formal}
 
-\begin{pbtheorem}[Rare-Class Platt Sign-Consistency Guard]
+\begin{pbtheorem}[Platt Sign Guard]
 \label{thm:sign}
-Let $s:\mathbb{R}^{32}\!\to\!\mathbb{R}_{\ge 0}$ be the reconstruction RMSE of an autoencoder trained on nominal data, and let $\{(s_i,y_i)\}_{i=1}^{n_{\mathrm{cal}}}$ be a calibration sample with $n_1 = \sum y_i$ positives and $n_0 = n_{\mathrm{cal}} - n_1$ negatives. Fitting unconstrained Platt scaling $p(y\!=\!1|s) = \sigma(w s + b)$ yields a negative slope $\hat{w} < 0$ with Wald variance $\widehat{\mathrm{Var}}(\hat{w}) = \big(\sum_i p_i(1-p_i)(s_i-\bar{s}_p)^2\big)^{-1}$. Under the null hypothesis of nominal monotonicity ($w \ge 0$), accepting $\hat{w} < 0$ only when
-\[
-  \hat{w} < -z_{1-\alpha}\sqrt{\widehat{\mathrm{Var}}(\hat{w})} \quad\text{and}\quad n_1 \ge n_{\min}
-\]
+Let $s:\mathbb{R}^{32}\!\to\!\mathbb{R}_{\ge 0}$ be the reconstruction RMSE of an autoencoder trained on nominal data, and let $\{(s_i,y_i)\}_{i=1}^{n_{\mathrm{cal}}}$ be a calibration sample with $n_1 = \sum y_i$ positives and $n_0 = n_{\mathrm{cal}} - n_1$ negatives. Fitting unconstrained Platt scaling $p(y\!=\!1|s) = \sigma(w s + b)$ yields a negative slope $\hat{w} < 0$ with Wald variance \[\widehat{\mathrm{Var}}(\hat{w}) = \Bigl(\sum_i p_i(1-p_i)(s_i-\bar{s}_p)^2\Bigr)^{-1}.\] Under the null hypothesis of nominal monotonicity ($w \ge 0$), accepting $\hat{w} < 0$ only when
+\begin{multline*}
+  \hat{w} < -z_{1-\alpha}\sqrt{\widehat{\mathrm{Var}}(\hat{w})}, \\
+  \text{and}\quad n_1 \ge n_{\min}
+\end{multline*}
 bounds the probability of spurious calibration-induced AUROC inversion ($A \mapsto 1-A$) by $\alpha$.
 \end{pbtheorem}
 
 \noindent\textit{Proof sketch.} Because $\sigma(ws+b)$ is strictly decreasing in $s$ whenever $w<0$, the induced ROC curve reflects across the diagonal, replacing AUROC $A$ with $1-A$. For strictly regular logistic likelihoods, the maximum likelihood estimator $\hat{w}$ is asymptotically normal with variance $\mathcal{I}_{ww}^{-1} = \widehat{\mathrm{Var}}(\hat{w})$ (bounded below as $\Omega(1/n_1)$ when $n_1 \ll n_0$). Under $w \ge 0$, $\Pr[\hat{w} < -z_{1-\alpha}\widehat{\mathrm{SE}}(\hat{w})] \le \alpha$ asymptotically. Empirically, \nolinkurl{hai_86ch} has $n_1=34$ ($0.425\%$ prevalence), triggering spurious flips on 6/7 pillars, whereas \nolinkurl{bgl_128ch} has $n_1=2493$, where genuine silent-anomaly inversion yields massive separation (\nolinkurl{P01}: $0.0238 \to 0.9762$). \hfill$\square$
 
-\begin{pbtheorem}[Forward Invariance Under Fallible L3 ML]
+\begin{pbtheorem}[CBF Invariance]
 \label{thm:cbf}
-Let $\mathcal{C} = \{x \in \mathbb{R}^n : h(x) \ge 0\}$ be a forward-invariant safe set enforced by an L2 Control Barrier Function clamp~\cite{ames2019control} executing after any L3 verdict $u_{\mathrm{gate}} = \Phi_{\mathrm{CBF}}(u_{\mathrm{nom}}, a_{\mathrm{L3}}(x))$, where $a_{\mathrm{L3}}\in[0,1]$ is the calibrated ONNX probability. Even under arbitrary white-box evasion ($\mathrm{AUROC}_{\mathrm{PGD}}\!<\!0.5$, as observed on \nolinkurl{P31}), $\dot{h}(x, u_{\mathrm{gate}}) \ge -\gamma(h(x))$ holds for every admissible trajectory starting in $\mathcal{C}$, so $x(t)\!\in\!\mathcal{C}\;\forall t\ge 0$.
+Let $\mathcal{C} = \{x \in \mathbb{R}^n : h(x) \ge 0\}$ be a forward-invariant safe set enforced by an L2 Control Barrier Function clamp~\cite{ames2019control} executing after any L3 verdict \[u_{\mathrm{gate}} = \Phi_{\mathrm{CBF}}\bigl(u_{\mathrm{nom}},\, a_{\mathrm{L3}}(x)\bigr),\] where $a_{\mathrm{L3}}\!\in\![0,1]$ is the calibrated ONNX score. Even under white-box evasion ($\mathrm{AUROC}_{\mathrm{PGD}} < 0.5$, as on \nolinkurl{P31}), $\dot{h}(x, u_{\mathrm{gate}}) \ge -\gamma(h(x))$ holds for every admissible trajectory starting in $\mathcal{C}$, so $x(t)\!\in\!\mathcal{C}\;\forall t\ge 0$.
 \end{pbtheorem}
 
-\noindent\textit{Proof sketch.} The L3 alarm enters $\Phi_{\mathrm{CBF}}$ solely as a monotone tightening/trigger input into the admissible set $\mathcal{K}_{\mathrm{cbf}}(x) = \{u\in U : L_f h(x) + L_g h(x) u + \gamma(h(x)) \ge 0\}$. Because $\mathcal{K}_{\mathrm{cbf}}(x)$ is enforced unconditionally whenever $u_{\mathrm{gate}}\!\in\!\mathcal{K}_{\mathrm{cbf}}(x)$, adversarial suppression of $a_{\mathrm{L3}}(x)$ cannot cause $u_{\mathrm{gate}}$ to exit $\mathcal{K}_{\mathrm{cbf}}(x)$, preserving Nagumo's boundary condition. \hfill$\square$
+\noindent\textit{Proof sketch.} The L3 alarm enters $\Phi_{\mathrm{CBF}}$ solely as a monotone tightening/trigger input into the admissible set $\mathcal{K}_{\mathrm{cbf}}(x)\!=\!\{u\!\in\!U : L_f h(x)\!+\!L_g h(x)u\!+\!\gamma(h(x))\!\ge\!0\}$. Because $\mathcal{K}_{\mathrm{cbf}}(x)$ is enforced unconditionally whenever $u_{\mathrm{gate}}\!\in\!\mathcal{K}_{\mathrm{cbf}}(x)$, adversarial suppression of $a_{\mathrm{L3}}(x)$ cannot cause $u_{\mathrm{gate}}$ to exit $\mathcal{K}_{\mathrm{cbf}}(x)$, preserving Nagumo's boundary condition. \hfill$\square$
 
-\begin{pbtheorem}[Cross-Runtime Opset-17 Parity Bound]
+\begin{pbtheorem}[Opset-17 Parity]
 \label{thm:parity}
-For a feed-forward $L$-layer \nolinkurl{LeakyReLU} autoencoder exported as a single self-contained opset-17 graph (\nolinkurl{save_as_external_data=False}) with bounded input $\|x\|_\infty \le 8$ and weight spectral bounds $\rho_\ell$, the IEEE-754 float32 deviation between ONNX Runtime and OpenVINO CPU satisfies $\|\hat{y}_{\mathrm{ORT}} - \hat{y}_{\mathrm{OV}}\|_\infty \le c\,u_{\mathrm{fp32}}\prod_{\ell=1}^L \rho_\ell$, where $u_{\mathrm{fp32}} = 2^{-24}$. Across all 100 exported models, the measured supremum is $1.07\times 10^{-6}$.
+For a feed-forward $L$-layer \nolinkurl{LeakyReLU} autoencoder exported as a single self-contained opset-17 graph (\nolinkurl{save_as_external_data=False}) with bounded input $\|x\|_\infty \le 8$ and weight spectral bounds $\rho_\ell$, the IEEE-754 float32 deviation between ONNX Runtime and OpenVINO CPU satisfies $\|\hat{y}_{\mathrm{ORT}}\!-\!\hat{y}_{\mathrm{OV}}\|_\infty \!\le\! c\,u_{\mathrm{fp32}}\!\prod_{\ell=1}^L \rho_\ell$, where $u_{\mathrm{fp32}} = 2^{-24}$. Across all 100 exported models, the measured supremum is $1.07\times 10^{-6}$.
 \end{pbtheorem}
 
 \noindent\textit{Proof sketch.} Standard backward error analysis for matrix--vector accumulation with differing AVX2/VNNI FMA reduction orders introduces relative perturbation $O(u_{\mathrm{fp32}})$ per affine layer; 0.1-slope \nolinkurl{LeakyReLU} is 1-Lipschitz, yielding the product bound. Verified empirically on 100/100 pillars. \hfill$\square$
@@ -141,7 +142,7 @@ All measurements ran on Ubuntu 26.04 LTS (Linux 7.0+, 16 vCPUs on Intel Core i9-
 
 \subsection{Stage 1: 100/100 Real-Dataset Performance \& Calibration}
 
-All 100/100 canonical pillars passed export, schema, and parity checks (\nolinkurl{962,600} B total, \SI{68.37}{\second} wall time, \SI{1169.0}{MB} peak RSS). Overall raw RMSE AUROC averaged $0.76065$; calibrated AUROC averaged $0.75729$ (median **$0.84141$**), PR-AUC $0.60994$, F1 $0.60638$, while mean ECE fell $3.37\times$ from **$0.23909 \to 0.07102$**. Separated honestly by maturity, \texttt{L3-EMPIRICAL} (31 pillars) achieved mean AUROC **$0.79149$** vs.\ \texttt{L3-DOMAIN-PROXY} (69 pillars) **$0.74193$**. Table~\ref{tab:ds} and Figure~\ref{fig:ds} summarize all 11 real datasets verbatim.
+All 100/100 canonical pillars passed export, schema, and parity checks (\nolinkurl{962,600} B total, \SI{68.37}{\second} wall time, \SI{1169.0}{MB} peak RSS). Overall raw RMSE AUROC averaged $0.76065$; calibrated AUROC averaged $0.75729$ (median \textbf{$0.84141$}), PR-AUC $0.60994$, F1 $0.60638$, while mean ECE fell $3.37\times$ from \textbf{$0.23909 \to 0.07102$}. Separated honestly by maturity, \texttt{L3-EMPIRICAL} (31 pillars) achieved mean AUROC \textbf{$0.79149$} vs.\ \texttt{L3-DOMAIN-PROXY} (69 pillars) \textbf{$0.74193$}. Table~\ref{tab:ds} and Figure~\ref{fig:ds} summarize all 11 real datasets verbatim.
 
 \begin{table}[t]
 \centering
@@ -262,7 +263,7 @@ P100 & \nolinkurl{genai_coupled} & 0.8444 & 0.8400 & 0.8237 & 0.8511 & 0.8337 & 
 
 Figure~\ref{fig:base} and Table~\ref{tab:s34} juxtapose L2-only rules (\nolinkurl{L2_max}, \nolinkurl{L2_norm}), calibrated L3-AE, L2+L3 fusion, and four external ML baselines (\nolinkurl{IsolationForest}, \nolinkurl{PCA-RE}, supervised \nolinkurl{HistGradientBoosting}~\cite{ke2017lightgbm}-equivalent, and \nolinkurl{RandomForest}) on identical splits:
 \begin{itemize}
-  \item \textbf{Clear Unsupervised L3 Wins:} On \nolinkurl{P25} (\nolinkurl{wifi_csi_64}), L3-AE reaches $0.9995$ vs.\ \nolinkurl{L2_max} $0.8000$ ($+0.1995$), \nolinkurl{IFo} $0.5501$ ($+0.4494$), and \nolinkurl{PCA} $0.6867$ ($+0.3128$). On \nolinkurl{P40}/\nolinkurl{P49} (ESA OPSSAT-AD), L3-AE achieves $0.9582$/$0.9604$ vs.\ \nolinkurl{L2_max} $0.8371$ ($+0.1233$), \nolinkurl{IFo} $0.7950$/$0.7600$, and legacy synthetic \nolinkurl{p40_orbital_cbf_ae.onnx} ($0.78965$, **$+0.1686$ gain**). On \nolinkurl{P01} (\nolinkurl{bgl_128ch}), Platt-oriented L3-AE hits $0.9762$ vs.\ \nolinkurl{L2_max} $0.0235$, \nolinkurl{IFo} $0.0242$, \nolinkurl{PCA} $0.0246$, and imbalanced \nolinkurl{HGBDT} $0.5001$.
+  \item \textbf{Clear Unsupervised L3 Wins:} On \nolinkurl{P25} (\nolinkurl{wifi_csi_64}), L3-AE reaches $0.9995$ vs.\ \nolinkurl{L2_max} $0.8000$ ($+0.1995$), \nolinkurl{IFo} $0.5501$ ($+0.4494$), and \nolinkurl{PCA} $0.6867$ ($+0.3128$). On \nolinkurl{P40}/\nolinkurl{P49} (ESA OPSSAT-AD), L3-AE achieves $0.9582$/$0.9604$ vs.\ \nolinkurl{L2_max} $0.8371$ ($+0.1233$), \nolinkurl{IFo} $0.7950$/$0.7600$, and legacy synthetic \nolinkurl{p40_orbital_cbf_ae.onnx} ($0.78965$, \textbf{$+0.1686$ gain}). On \nolinkurl{P01} (\nolinkurl{bgl_128ch}), Platt-oriented L3-AE hits $0.9762$ vs.\ \nolinkurl{L2_max} $0.0235$, \nolinkurl{IFo} $0.0242$, \nolinkurl{PCA} $0.0246$, and imbalanced \nolinkurl{HGBDT} $0.5001$.
   \item \textbf{Extreme Imbalance Advantage:} On \nolinkurl{P04} (\nolinkurl{beth_ebpf}, only 33 anomalies in 20k train rows), unsupervised L3-AE achieves $0.9741$ vs.\ collapsed supervised \nolinkurl{HGBDT} $0.4916$.
   \item \textbf{Legacy Synthetic Collapse:} Zero-shot evaluation of old sine-wave models confirms near-random real-world transfer on \nolinkurl{P24} (\nolinkurl{p24_uav_swarm_ae.onnx}: $0.50134$ vs.\ real \nolinkurl{0.6186}) and \nolinkurl{P31} (\nolinkurl{p31_nuclear_rod_ae.onnx}: $0.51030$ vs.\ real \nolinkurl{0.5743}), proving why real-dataset retraining is indispensable.
 \end{itemize}
@@ -360,4 +361,119 @@ P100 & \nolinkurl{genai_coupled} & 0.6709 & 0.7111 & 0.8444 & 0.8335 & 0.8031 & 
 \section{Conclusion}
 \label{sec:conc}
 
-We replaced synthetic-manifold L3 placeholders with a complete, backward-compatible, **100/100 real-data-trained opset-17 ONNX suite** (\nolinkurl{calibrated_real_v2/}, \nolinkurl{962,600} B total, $\max|\Delta|\le 1.07\times 10^{-6}$) evaluated across 11 verified public benchmarks without point-adjust inflation. Platt calibration cut mean ECE by $3.37\times$ ($0.23909 \to 0.07102$) while uncovering a rare-class negative-slope inversion regime formalized in Theorem~\ref{thm:sign}. Strong gains over L2-only rules and external unsupervised baselines on OPSSAT-AD ($0.9604$), WiFi CSI ($0.9995$), BETH ($0.9741$), HDFS ($0.9341$), and GenAI guardrails ($0.8444$)—paired with honest reporting of PGD-10 fragility ($0.3058$ on Industrial 570-ch) and ORT's $3.0\times$--$3.8\times$ batch-1 latency advantage—establish a rigorous empirical foundation for sovereign edge cyber-physical defense.
+We replaced synthetic-manifold L3 placeholders with a complete, backward-compatible, \textbf{100/100 real-data-trained opset-17 ONNX suite} (\nolinkurl{calibrated_real_v2/}, \nolinkurl{962,600} B total, $\max|\Delta|\le 1.07\times 10^{-6}$) evaluated across 11 verified public benchmarks without point-adjust inflation. Platt calibration cut mean ECE by $3.37\times$ ($0.23909 \to 0.07102$) while uncovering a rare-class negative-slope inversion regime formalized in Theorem~\ref{thm:sign}. Strong gains over L2-only rules and external unsupervised baselines on OPSSAT-AD ($0.9604$), WiFi CSI ($0.9995$), BETH ($0.9741$), HDFS ($0.9341$), and GenAI guardrails ($0.8444$)—paired with honest reporting of PGD-10 fragility ($0.3058$ on Industrial 570-ch) and ORT's $3.0\times$--$3.8\times$ batch-1 latency advantage—establish a rigorous empirical foundation for sovereign edge cyber-physical defense.
+
+
+\appendix
+\section{Complete Verbatim Provenance and Reconciliation Ledgers}
+\label{app:provenance}
+
+Tables~\ref{tab:a1}--\ref{tab:a3} are extracted verbatim from \nolinkurl{stage0_pillar_and_dataset_ledger.json}, \nolinkurl{stage1_l3_onnx_training_and_calibration.json}, and the archived \nolinkurl{json_ledgers_v1_unfixed/} snapshot to ensure complete reproducibility without external network access.
+
+\begin{table*}[t]
+\centering
+\caption{Table A1: All Eleven Verified Real Public Datasets, Exact Split Counts (Total and Anomalies), and Truncated SHA-256 Digests.}
+\label{tab:a1}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{Dataset Key} & \textbf{Domain} & \textbf{Dim} & \textbf{Train (+Anom)} & \textbf{Cal (+Anom)} & \textbf{Test (+Anom)} & \textbf{Source File SHA-256} \\
+\midrule
+\nolinkurl{hai_86ch} & ics & 86 & 20000 (+377) & 8000 (+34) & 10000 (+562) & \nolinkurl{d93f130a0a21...577e5b} \\
+\nolinkurl{electron_111ch} & ics & 111 & 1744 (+603) & 305 (+202) & 541 (+335) & \nolinkurl{7e7fad46824f...921b9c} \\
+\nolinkurl{industrial_570ch} & ics & 570 & 20000 (+4975) & 8000 (+1962) & 10000 (+2533) & \nolinkurl{22a09d28a76e...588edb} \\
+\nolinkurl{batadal} & ics & 43 & 8761 (+0) & 2088 (+42) & 2089 (+177) & \nolinkurl{4746beab2cfc...87068b} \\
+\nolinkurl{nasa_msl} & aerospace & 55 & 20000 (+0) & 8000 (+869) & 10000 (+1134) & \nolinkurl{c66b6143b4b5...7f3fe4} \\
+\nolinkurl{opssat_ad} & aerospace & 32 & 1196 (+241) & 398 (+80) & 529 (+113) & \nolinkurl{da20bc4bd3f3...5e619b} \\
+\nolinkurl{beth_ebpf} & net & 32 & 20000 (+33) & 8000 (+30) & 10000 (+9016) & \nolinkurl{911d1bff4515...a6a584} \\
+\nolinkurl{bgl_128ch} & net & 128 & 20000 (+8786) & 7499 (+2493) & 10000 (+3073) & \nolinkurl{94804e1a4f24...2a9508} \\
+\nolinkurl{hdfs_v1} & net & 32 & 16000 (+737) & 5000 (+219) & 8000 (+377) & \nolinkurl{c36cd1c659c6...dbd497} \\
+\nolinkurl{wifi_csi_64} & motion & 32 & 20000 (+9170) & 3921 (+906) & 9043 (+6031) & \nolinkurl{7738e6fe7bd3...7d77e5} \\
+\nolinkurl{genai_coupled} & core & 32 & 6400 (+3038) & 1600 (+778) & 1800 (+800) & \nolinkurl{ff1713f01336...468696} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Table A2: Complete Reconciliation of Eleven Legacy Filename Mismatches (\nolinkurl{train_l3_onnx_models.py} vs.\ Canonical \nolinkurl{century.hpp}).}
+\label{tab:a2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Legacy Model Filename (Preserved Untouched)} & \textbf{Legacy Trainer Label} & \textbf{Canonical \nolinkurl{kPillarRegistry} Meaning} \\
+\midrule
+\nolinkurl{p12_ptp_jitter_ae.onnx} & PTP Jitter (net) & P12: Neuromorphic LIF SNN Core \\
+\nolinkurl{p24_uav_swarm_ae.onnx} & UAV Swarm (aerospace) & P24: Hypersonic Scramjet Kantrowitz \\
+\nolinkurl{p25_cobot_kinematics_ae.onnx} & Cobot Kinematics (motion) & P25: High-Speed Rail ETCS Level 3 \\
+\nolinkurl{p31_nuclear_rod_ae.onnx} & Nuclear Rod (ics) & P31: HVDC MMC/VSC Lyapunov \\
+\nolinkurl{p37_bess_thermal_ae.onnx} & BESS Thermal (ics) & P37: SMR Passive Decay-Heat \\
+\nolinkurl{p40_orbital_cbf_ae.onnx} & Orbital CBF (aerospace) & P40: Space Station ECLSS \\
+\nolinkurl{p41_hvdc_synchro_ae.onnx} & HVDC Synchro (ics) & P41: Bulk Power Black-Start Synchrocheck \\
+\nolinkurl{p48_surgical_vision_ae.onnx} & Surgical Vision (vision) & P48: Perfusion Bioreactor Monod \\
+\nolinkurl{p74_turbine_thd_ae.onnx} & Turbine THD (ics) & P74: Thorium MSR Freeze-Valve \\
+\nolinkurl{p89_surgical_clamp_ae.onnx} & Surgical Clamp (motion) & P89: 600 km/h Maglev dq-Phase \\
+\nolinkurl{p92_cleanroom_vision_ae.onnx} & Cleanroom Vision (vision) & P92: BSL-4 Negative Pressure Cascade \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Table A3: All Fifteen Unconstrained Negative-Slope Platt Flips (\texttt{v1} Raw vs.\ \texttt{v2} Raw RMSE vs.\ \texttt{v2} Negative-Slope Platt).}
+\label{tab:a3}
+\resizebox{\figw}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Pillar} & \textbf{Dataset} & \textbf{v1 Raw} & \textbf{v2 Raw} & \textbf{v2 Platt} & \textbf{v2 ECE} \\
+\midrule
+P01 & \nolinkurl{bgl_128ch} & 0.9972 & 0.0238 & 0.9762 & 0.2102 \\
+P05 & \nolinkurl{bgl_128ch} & 0.0236 & 0.6057 & 0.3936 & 0.3464 \\
+P09 & \nolinkurl{bgl_128ch} & 0.5274 & 0.6064 & 0.3936 & 0.3471 \\
+P10 & \nolinkurl{bgl_128ch} & 0.5004 & 0.0239 & 0.9761 & 0.2087 \\
+P34 & \nolinkurl{hai_86ch} & 0.7243 & 0.6152 & 0.3848 & 0.0528 \\
+P43 & \nolinkurl{bgl_128ch} & 0.9994 & 0.1794 & 0.8206 & 0.2090 \\
+P45 & \nolinkurl{bgl_128ch} & 0.9964 & 0.6041 & 0.3958 & 0.3514 \\
+P52 & \nolinkurl{hai_86ch} & 0.8419 & 0.6192 & 0.3808 & 0.0522 \\
+P55 & \nolinkurl{hai_86ch} & 0.8806 & 0.7162 & 0.2838 & 0.0518 \\
+P64 & \nolinkurl{hai_86ch} & 0.8730 & 0.6529 & 0.3471 & 0.0530 \\
+P70 & \nolinkurl{bgl_128ch} & 0.5302 & 0.5303 & 0.4696 & 0.1059 \\
+P73 & \nolinkurl{bgl_128ch} & 0.6058 & 0.5275 & 0.4725 & 0.1010 \\
+P76 & \nolinkurl{hai_86ch} & 0.7393 & 0.6975 & 0.3025 & 0.0521 \\
+P94 & \nolinkurl{hai_86ch} & 0.7734 & 0.7692 & 0.2308 & 0.0519 \\
+P97 & \nolinkurl{bgl_128ch} & 0.9994 & 0.4969 & 0.5031 & 0.0246 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{table*}[t]
+\centering
+\caption{Table A4: Complete Uninflated Metric and Latency Breakdown for All Fifteen Deep-Benchmark Pillars (Verbatim \nolinkurl{stage1}/\nolinkurl{stage3}).}
+\label{tab:a4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+\textbf{Pillar} & \textbf{Dataset} & \textbf{AUROC} & \textbf{PR-AUC} & \textbf{F1} & \textbf{Prec.} & \textbf{Rec.} & \textbf{FPR@95} & \textbf{ECE pre$\to$post} & \textbf{ORT p50/p95/p99 ($\mu$s)} & \textbf{OV p50 ($\mu$s)} \\
+\midrule
+P01 & \nolinkurl{bgl_128ch} & 0.9762 & 0.9058 & 0.9503 & 0.9064 & 0.9987 & 0.0458 & 0.9570$\to$0.2102 & 19.51/36.93/100.94 & 51.98 \\
+P02 & \nolinkurl{batadal} & 0.8452 & 0.5231 & 0.4765 & 0.6600 & 0.3729 & 0.6088 & 0.3244$\to$0.0521 & 4.81/25.08/53.15 & 16.76 \\
+P04 & \nolinkurl{beth_ebpf} & 0.9741 & 0.9972 & 0.9394 & 0.9990 & 0.8865 & 0.1921 & 0.0420$\to$0.1217 & 5.06/32.82/78.80 & 16.64 \\
+P24 & \nolinkurl{nasa_msl} & 0.6186 & 0.1669 & 0.2037 & 0.1134 & 1.0000 & 0.9153 & 0.1528$\to$0.0050 & 19.94/35.77/90.34 & 52.17 \\
+P25 & \nolinkurl{wifi_csi_64} & 0.9995 & 0.9996 & 0.9616 & 0.9995 & 0.9265 & 0.0010 & 0.2284$\to$0.0952 & 5.09/15.03/23.18 & 16.69 \\
+P29 & \nolinkurl{electron_111ch} & 1.0000 & 1.0000 & 0.9970 & 0.9941 & 1.0000 & 0.0000 & 0.0712$\to$0.0213 & 8.12/14.34/40.77 & 24.53 \\
+P31 & \nolinkurl{industrial_570ch} & 0.5743 & 0.3464 & 0.4042 & 0.2533 & 1.0000 & 0.9259 & 0.2434$\to$0.0154 & 5.21/8.26/24.11 & 16.95 \\
+P34 & \nolinkurl{hai_86ch} & 0.3848 & 0.0713 & 0.0000 & 0.0000 & 0.0000 & 0.9993 & 0.8326$\to$0.0528 & 5.64/7.03/18.58 & 18.17 \\
+P40 & \nolinkurl{opssat_ad} & 0.9582 & 0.8860 & 0.7822 & 0.7857 & 0.7788 & 0.1947 & 0.0541$\to$0.0709 & 5.55/26.65/60.39 & 19.62 \\
+P41 & \nolinkurl{electron_111ch} & 0.9948 & 0.9954 & 0.9941 & 0.9882 & 1.0000 & 0.0097 & 0.0835$\to$0.0193 & 4.93/19.44/25.55 & 16.49 \\
+P49 & \nolinkurl{opssat_ad} & 0.9604 & 0.8903 & 0.7787 & 0.7252 & 0.8407 & 0.1779 & 0.0492$\to$0.0721 & 5.64/23.51/55.75 & 18.12 \\
+P50 & \nolinkurl{genai_coupled} & 0.8416 & 0.8151 & 0.7192 & 0.5639 & 0.9925 & 0.5410 & 0.2452$\to$0.0667 & 20.35/31.11/54.83 & 53.53 \\
+P70 & \nolinkurl{bgl_128ch} & 0.4696 & 0.2950 & 0.4270 & 0.2918 & 0.7956 & 1.0000 & 0.1104$\to$0.1059 & 9.41/27.07/54.82 & 28.69 \\
+P71 & \nolinkurl{hdfs_v1} & 0.9341 & 0.7492 & 0.7500 & 0.9474 & 0.6207 & 0.4214 & 0.3132$\to$0.0037 & 9.82/33.06/84.43 & 37.71 \\
+P100 & \nolinkurl{genai_coupled} & 0.8444 & 0.8140 & 0.7172 & 0.5591 & 1.0000 & 0.5420 & 0.2493$\to$0.0760 & 8.58/13.95/30.67 & 26.30 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\section{Reproducibility \& Ecosystem Artifact Note}
+All 100 newly calibrated single-file opset-17 models reside in \nolinkurl{~/.sentinel/models/calibrated_real_v2/} (\nolinkurl{962,600}\,B total), leaving legacy \nolinkurl{~/.sentinel/models/calibrated/} untouched. The five stage JSON ledgers (\nolinkurl{stage0}--\nolinkurl{stage4}) are co-located with the Industrial Dossier PDF for automated auditing. No point-adjustment, test-set threshold tuning, or synthetic-wave substitution was used in any reported metric.
