@@ -1,5 +1,5 @@
 \documentclass[3p,twocolumn]{elsarticle}
-\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,colortbl,xcolor,pgfplots,hyperref,xurl}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,colortbl,xcolor,pgfplots,tabularx,hyperref,xurl}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
@@ -103,7 +103,7 @@ Verify \texttt{ARYOSPKG} magic, 4-way Merkle SHA-256, and $\text{Verify}_{pk}(\S
 All experiments ran on the identical host: a 16-vCPU VMware guest (\texttt{Intel Core i9-14900K} with \texttt{avx2}/\texttt{avx\_vnni}, $60\,\text{GiB}$ RAM) running Ubuntu~26.04~LTS, Linux kernel~7.0+ with active \texttt{bpf} LSM (\texttt{lockdown,capability,landlock,yama,apparmor,bpf,ima,evm}), \texttt{clang 21.1.8}, \texttt{llvm-strip}, \texttt{bpftool v7.7.0}, \texttt{rustc 1.99.0}, GCC~15.2.0, Suricata~8.0.3, Zeek~9.0.2 (\texttt{zeek/zeek:latest}), and \texttt{nftables}. We executed four self-contained stages whose raw JSON outputs reside in \texttt{industrial\_dossier/}:
 \begin{enumerate}
     \item \textbf{Stage~1 (\texttt{without} vs.\ \texttt{with .spkg}):} Measured full daemon/plugin binary footprints, cold launch and \texttt{dlopen} reload times, and real \texttt{m3\_ParseModule} execution of a 1-byte-tampered unsigned \texttt{.wasm} versus \texttt{sentinel-artifact verify}.
-    \item \textbf{Stage~2 (Three-Tier & Pinning Ablation):} Executed 100,000 timed iterations (after 1,000 warmups) on all 25 \texttt{.wasm} modules both unpinned and \texttt{taskset -c 0} pinned, plus 6 matched native C++20 dissectors (\texttt{bench\_native}, \texttt{-O3 -Werror}).
+    \item \textbf{Stage~2 (Three-Tier \& Pinning Ablation):} Executed 100,000 timed iterations (after 1,000 warmups) on all 25 \texttt{.wasm} modules both unpinned and \texttt{taskset -c 0} pinned, plus 6 matched native C++20 dissectors (\texttt{bench\_native}, \texttt{-O3 -Werror}).
     \item \textbf{Stage~3 (Live Kernel Verifier):} Loaded all 12 CO-RE \texttt{.bpf.o} objects via \texttt{sudo bpftool prog loadall} and recorded verifier pass/fail, load time, and native \texttt{xlated}/\texttt{jited} sizes.
     \item \textbf{Stage~4 (External World Baselines):} Replayed a generated 10,000-packet PCAP (5,000 Modbus TCP, 3,000 IEC-104, 2,000 GTP-U) through Suricata~8.0.3 and Zeek~9.0.2, timed a 100-rule \texttt{nftables} atomic apply, and cross-referenced our prior Falco/Tetragon/XDP baselines~\cite{saberifard2026zenodo}.
 \end{enumerate}

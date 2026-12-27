@@ -1,5 +1,5 @@
 \documentclass[journal]{IEEEtran}
-\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,colortbl,xcolor,pgfplots,hyperref,xurl}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,colortbl,xcolor,pgfplots,tabularx,hyperref,xurl}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric}
 \usepackage[ruled,vlined,linesnumbered]{algorithm2e}
@@ -42,7 +42,7 @@ Extending our Blackbox Sentinel lineage~\cite{saberifard2026zenodo,saberifard202
 Programmable filtering evolved from BSD Packet Filters (1993)~\cite{mccanne1993bpf} and userspace syscall interposition~\cite{provos2003systrace,garfinkel2003traps,watson2007exploiting} into eBPF/XDP~\cite{hoiland2018xdp,bertrone2018accelerating,vieira2020ebpf,jia2023eBPF} and BPF-LSM. Parallel work brought WebAssembly~\cite{haas2017wasm} into zero-JIT interpreters such as \texttt{wasm3}~\cite{wasm3_2025}. Prior same-machine benchmarks on this host showed \texttt{xdp\_drop.o} at $43.4\,\text{ns/pkt}$ and synchronous eBPF \texttt{SIGKILL} at $0.0\%$ exploit survival versus $100.0\%$ survival under \texttt{auditd}, Falco, and default Tetragon~\cite{saberifard2026zenodo}. This paper directly measures the **signed hot-patch lifecycle** across 37 real compiled payloads and 2.5M live interpreter frames.
 
 \section{Architecture, Formal Guarantees, and Compiler Discipline}
-Figure~\ref{fig:arch} shows the two-tier \texttt{.spkg} authoring, Ed25519 sealing~\cite{rfc8032}, and sandboxed dispatch flow (`PKT\_OFFSET = 0x1000`, `abi.hpp` verdicts `PASS=0`, `ALERT=2`, `KERNEL_DROP=3`). Eliminating unchecked slice expressions (`&buf[1..5]`, `buf[off]`) via `slice::get(...)` and `checked_add` strips `core::panicking::panic_bounds_check` from `libcore`, cutting bloated `.wasm` modules by up to $1{,}109\times$.
+Figure~\ref{fig:arch} shows the two-tier \texttt{.spkg} authoring, Ed25519 sealing~\cite{rfc8032}, and sandboxed dispatch flow (\texttt{PKT\_OFFSET = 0x1000}, \texttt{abi.hpp} verdicts \texttt{PASS=0}, \texttt{ALERT=2}, \texttt{KERNEL\_DROP=3}). Eliminating unchecked slice expressions (\texttt{\&buf[1..5]}, \texttt{buf[off]}) via \texttt{slice::get(...)} and \texttt{checked\_add} strips \texttt{core::panicking::panic\_bounds\_check} from \texttt{libcore}, cutting bloated \texttt{.wasm} modules by up to $1{,}109\times$.
 
 \begin{figure}[!t]
 \centering
