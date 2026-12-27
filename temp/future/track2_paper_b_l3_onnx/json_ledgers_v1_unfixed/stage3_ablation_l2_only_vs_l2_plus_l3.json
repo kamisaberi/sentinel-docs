@@ -1,0 +1,790 @@
+{
+  "suite": "paper-b-stage3-ablation-l2-only-vs-l2-plus-l3",
+  "timestamp_utc": "2026-12-27T10:00:03Z",
+  "count": 14,
+  "evaluations": [
+    {
+      "pillar": "P01",
+      "dataset_key": "bgl_128ch",
+      "host_layer": "blackbox-essential",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.99308,
+        "pr_auc": 0.97412,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr95": 0.006929,
+        "ece": 0.133365
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.99308,
+        "pr_auc": 0.97532,
+        "f1": 0.00256,
+        "precision": 0.07692,
+        "recall": 0.0013,
+        "fpr95": 0.006929,
+        "ece": 0.250986
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.99721,
+        "pr_auc": 0.99333,
+        "f1": 0.99049,
+        "precision": 0.98116,
+        "recall": 1.0,
+        "fpr95": 0.006929,
+        "ece": 0.003287
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.99643,
+        "pr_auc": 0.99045,
+        "f1": 0.99225,
+        "precision": 0.98462,
+        "recall": 1.0,
+        "fpr95": 0.006929,
+        "ece": 0.298391
+      },
+      "ort_latency_us": {
+        "mean_us": 6.49,
+        "p50_us": 4.88,
+        "p95_us": 11.49,
+        "p99_us": 42.46
+      },
+      "openvino_latency_us": {
+        "mean_us": 23.5,
+        "p50_us": 16.2,
+        "p95_us": 49.26,
+        "p99_us": 191.4
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1118.5
+    },
+    {
+      "pillar": "P02",
+      "dataset_key": "batadal",
+      "host_layer": "ics-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.78816,
+        "pr_auc": 0.40242,
+        "f1": 0.44444,
+        "precision": 0.52713,
+        "recall": 0.38418,
+        "fpr95": 0.854603,
+        "ece": 0.189841
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.7244,
+        "pr_auc": 0.4045,
+        "f1": 0.48505,
+        "precision": 0.58871,
+        "recall": 0.41243,
+        "fpr95": 0.91841,
+        "ece": 0.147037
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.77039,
+        "pr_auc": 0.46836,
+        "f1": 0.39648,
+        "precision": 0.32491,
+        "recall": 0.50847,
+        "fpr95": 0.820607,
+        "ece": 0.03784
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.76061,
+        "pr_auc": 0.48005,
+        "f1": 0.42691,
+        "precision": 0.3622,
+        "recall": 0.51977,
+        "fpr95": 0.88546,
+        "ece": 0.450257
+      },
+      "ort_latency_us": {
+        "mean_us": 5.71,
+        "p50_us": 5.05,
+        "p95_us": 6.83,
+        "p99_us": 14.94
+      },
+      "openvino_latency_us": {
+        "mean_us": 18.18,
+        "p50_us": 16.48,
+        "p95_us": 19.74,
+        "p99_us": 49.47
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P04",
+      "dataset_key": "beth_ebpf",
+      "host_layer": "sentinel-nexus",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.94227,
+        "pr_auc": 0.99056,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr95": 0.196138,
+        "ece": 0.042301
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.96642,
+        "pr_auc": 0.99646,
+        "f1": 0.93566,
+        "precision": 0.99799,
+        "recall": 0.88066,
+        "fpr95": 0.220528,
+        "ece": 0.131393
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.97396,
+        "pr_auc": 0.99723,
+        "f1": 0.96511,
+        "precision": 0.986,
+        "recall": 0.9451,
+        "fpr95": 0.191057,
+        "ece": 0.123153
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.97251,
+        "pr_auc": 0.99708,
+        "f1": 0.96549,
+        "precision": 0.98714,
+        "recall": 0.94476,
+        "fpr95": 0.229675,
+        "ece": 0.027924
+      },
+      "ort_latency_us": {
+        "mean_us": 6.18,
+        "p50_us": 4.87,
+        "p95_us": 9.73,
+        "p99_us": 24.79
+      },
+      "openvino_latency_us": {
+        "mean_us": 24.41,
+        "p50_us": 16.42,
+        "p95_us": 37.55,
+        "p99_us": 189.2
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P19",
+      "dataset_key": "nasa_msl",
+      "host_layer": "ccsds-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "without_l3_norm_z": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "ort_latency_us": {
+        "mean_us": 15.33,
+        "p50_us": 19.08,
+        "p95_us": 25.7,
+        "p99_us": 47.88
+      },
+      "openvino_latency_us": {
+        "mean_us": 51.93,
+        "p50_us": 51.15,
+        "p95_us": 71.42,
+        "p99_us": 163.86
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P25",
+      "dataset_key": "wifi_csi_64",
+      "host_layer": "motion-guard",
+      "maturity": "L3-DOMAIN-PROXY",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.79998,
+        "pr_auc": 0.90733,
+        "f1": 0.0548,
+        "precision": 0.98266,
+        "recall": 0.02819,
+        "fpr95": 0.99502,
+        "ece": 0.317762
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.67451,
+        "pr_auc": 0.84076,
+        "f1": 0.03645,
+        "precision": 0.97391,
+        "recall": 0.01857,
+        "fpr95": 1.0,
+        "ece": 0.416623
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.99927,
+        "pr_auc": 0.99948,
+        "f1": 0.90361,
+        "precision": 0.9994,
+        "recall": 0.82457,
+        "fpr95": 0.002988,
+        "ece": 0.113835
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.96322,
+        "pr_auc": 0.97964,
+        "f1": 0.95086,
+        "precision": 0.97211,
+        "recall": 0.93053,
+        "fpr95": 0.054449,
+        "ece": 0.192514
+      },
+      "ort_latency_us": {
+        "mean_us": 11.11,
+        "p50_us": 5.23,
+        "p95_us": 24.32,
+        "p99_us": 57.98
+      },
+      "openvino_latency_us": {
+        "mean_us": 31.7,
+        "p50_us": 17.38,
+        "p95_us": 62.8,
+        "p99_us": 165.62
+      },
+      "legacy_synthetic_audit": {
+        "legacy_file": "p25_cobot_kinematics_ae.onnx",
+        "real_auroc": null,
+        "real_pr_auc": null,
+        "note": "Legacy synthetic sine-wave AE evaluated zero-shot on real public test split"
+      },
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P29",
+      "dataset_key": "electron_111ch",
+      "host_layer": "ics-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.99515,
+        "pr_auc": 0.99407,
+        "f1": 0.99702,
+        "precision": 0.99407,
+        "recall": 1.0,
+        "fpr95": 0.009709,
+        "ece": 0.083743
+      },
+      "without_l3_norm_z": {
+        "auroc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.99554,
+        "precision": 0.99112,
+        "recall": 1.0,
+        "fpr95": 0.0,
+        "ece": 0.176392
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.95442,
+        "precision": 0.91281,
+        "recall": 1.0,
+        "fpr95": 0.0,
+        "ece": 0.025256
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.98385,
+        "precision": 0.96821,
+        "recall": 1.0,
+        "fpr95": 0.0,
+        "ece": 0.294828
+      },
+      "ort_latency_us": {
+        "mean_us": 10.2,
+        "p50_us": 5.08,
+        "p95_us": 29.87,
+        "p99_us": 69.03
+      },
+      "openvino_latency_us": {
+        "mean_us": 29.32,
+        "p50_us": 16.72,
+        "p95_us": 75.73,
+        "p99_us": 172.54
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P31",
+      "dataset_key": "industrial_570ch",
+      "host_layer": "ics-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.56521,
+        "pr_auc": 0.35334,
+        "f1": 0.11256,
+        "precision": 0.70136,
+        "recall": 0.06119,
+        "fpr95": 0.94536,
+        "ece": 0.046797
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.53924,
+        "pr_auc": 0.28794,
+        "f1": 0.03477,
+        "precision": 0.40708,
+        "recall": 0.01816,
+        "fpr95": 0.948708,
+        "ece": 0.029172
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.56996,
+        "pr_auc": 0.34691,
+        "f1": 0.39751,
+        "precision": 0.26004,
+        "recall": 0.84327,
+        "fpr95": 0.945226,
+        "ece": 0.023684
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.56551,
+        "pr_auc": 0.34279,
+        "f1": 0.40183,
+        "precision": 0.25462,
+        "recall": 0.95263,
+        "fpr95": 0.942012,
+        "ece": 0.24924
+      },
+      "ort_latency_us": {
+        "mean_us": 5.84,
+        "p50_us": 5.0,
+        "p95_us": 6.98,
+        "p99_us": 19.76
+      },
+      "openvino_latency_us": {
+        "mean_us": 18.98,
+        "p50_us": 16.54,
+        "p95_us": 26.25,
+        "p99_us": 67.69
+      },
+      "legacy_synthetic_audit": {
+        "legacy_file": "p31_nuclear_rod_ae.onnx",
+        "real_auroc": 0.52673,
+        "real_pr_auc": 0.29124,
+        "note": "Legacy synthetic sine-wave AE evaluated zero-shot on real public test split"
+      },
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P34",
+      "dataset_key": "hai_86ch",
+      "host_layer": "vision-guard",
+      "maturity": "L3-DOMAIN-PROXY",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.67738,
+        "pr_auc": 0.41636,
+        "f1": 0.45431,
+        "precision": 0.85294,
+        "recall": 0.30961,
+        "fpr95": 0.991947,
+        "ece": 0.19255
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.71548,
+        "pr_auc": 0.37007,
+        "f1": 0.31746,
+        "precision": 0.83969,
+        "recall": 0.19573,
+        "fpr95": 0.869676,
+        "ece": 0.146108
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.72431,
+        "pr_auc": 0.41991,
+        "f1": 0.11038,
+        "precision": 0.05852,
+        "recall": 0.96975,
+        "fpr95": 0.897118,
+        "ece": 0.05189
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.73756,
+        "pr_auc": 0.43032,
+        "f1": 0.10697,
+        "precision": 0.05655,
+        "recall": 0.98754,
+        "fpr95": 0.926997,
+        "ece": 0.412568
+      },
+      "ort_latency_us": {
+        "mean_us": 11.06,
+        "p50_us": 5.37,
+        "p95_us": 24.21,
+        "p99_us": 55.14
+      },
+      "openvino_latency_us": {
+        "mean_us": 29.33,
+        "p50_us": 17.76,
+        "p95_us": 59.57,
+        "p99_us": 126.48
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P41",
+      "dataset_key": "electron_111ch",
+      "host_layer": "ics-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.99515,
+        "pr_auc": 0.99407,
+        "f1": 0.99407,
+        "precision": 0.9882,
+        "recall": 1.0,
+        "fpr95": 0.009709,
+        "ece": 0.083998
+      },
+      "without_l3_norm_z": {
+        "auroc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.99702,
+        "precision": 0.99407,
+        "recall": 1.0,
+        "fpr95": 0.0,
+        "ece": 0.180377
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.98966,
+        "precision": 0.97953,
+        "recall": 1.0,
+        "fpr95": 0.0,
+        "ece": 0.024065
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 1.0,
+        "pr_auc": 1.0,
+        "f1": 0.99554,
+        "precision": 0.99112,
+        "recall": 1.0,
+        "fpr95": 0.0,
+        "ece": 0.278854
+      },
+      "ort_latency_us": {
+        "mean_us": 10.85,
+        "p50_us": 5.36,
+        "p95_us": 25.27,
+        "p99_us": 53.34
+      },
+      "openvino_latency_us": {
+        "mean_us": 30.8,
+        "p50_us": 17.46,
+        "p95_us": 62.94,
+        "p99_us": 126.52
+      },
+      "legacy_synthetic_audit": {
+        "legacy_file": "p41_hvdc_synchro_ae.onnx",
+        "real_auroc": 1.0,
+        "real_pr_auc": 1.0,
+        "note": "Legacy synthetic sine-wave AE evaluated zero-shot on real public test split"
+      },
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P44",
+      "dataset_key": "nasa_msl",
+      "host_layer": "ccsds-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "without_l3_norm_z": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": null,
+        "pr_auc": null,
+        "f1": null,
+        "fpr95": null,
+        "ece": null
+      },
+      "ort_latency_us": {
+        "mean_us": 5.95,
+        "p50_us": 5.08,
+        "p95_us": 9.88,
+        "p99_us": 13.62
+      },
+      "openvino_latency_us": {
+        "mean_us": 19.85,
+        "p50_us": 16.63,
+        "p95_us": 35.83,
+        "p99_us": 62.46
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P50",
+      "dataset_key": "genai_coupled",
+      "host_layer": "blackbox-sentinel",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.67087,
+        "pr_auc": 0.68751,
+        "f1": 0.20513,
+        "precision": 0.94845,
+        "recall": 0.115,
+        "fpr95": 0.858,
+        "ece": 0.103367
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.71111,
+        "pr_auc": 0.73129,
+        "f1": 0.23322,
+        "precision": 0.97248,
+        "recall": 0.1325,
+        "fpr95": 0.922,
+        "ece": 0.216598
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.8416,
+        "pr_auc": 0.81502,
+        "f1": 0.71705,
+        "precision": 0.56008,
+        "recall": 0.99625,
+        "fpr95": 0.541,
+        "ece": 0.066318
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.83201,
+        "pr_auc": 0.81218,
+        "f1": 0.72038,
+        "precision": 0.58444,
+        "recall": 0.93875,
+        "fpr95": 0.584,
+        "ece": 0.161732
+      },
+      "ort_latency_us": {
+        "mean_us": 20.63,
+        "p50_us": 21.14,
+        "p95_us": 37.28,
+        "p99_us": 64.27
+      },
+      "openvino_latency_us": {
+        "mean_us": 66.96,
+        "p50_us": 57.2,
+        "p95_us": 112.44,
+        "p99_us": 169.71
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P70",
+      "dataset_key": "bgl_128ch",
+      "host_layer": "net-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.53025,
+        "pr_auc": 0.32351,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr95": 1.0,
+        "ece": 0.331931
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.5302,
+        "pr_auc": 0.32336,
+        "f1": 0.26615,
+        "precision": 0.38614,
+        "recall": 0.20306,
+        "fpr95": 1.0,
+        "ece": 0.248758
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.53024,
+        "pr_auc": 0.32345,
+        "f1": 0.26786,
+        "precision": 0.38627,
+        "recall": 0.20501,
+        "fpr95": 1.0,
+        "ece": 0.09082
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.5302,
+        "pr_auc": 0.32336,
+        "f1": 0.26689,
+        "precision": 0.3869,
+        "recall": 0.20371,
+        "fpr95": 1.0,
+        "ece": 0.225767
+      },
+      "ort_latency_us": {
+        "mean_us": 8.98,
+        "p50_us": 5.15,
+        "p95_us": 24.38,
+        "p99_us": 43.68
+      },
+      "openvino_latency_us": {
+        "mean_us": 27.24,
+        "p50_us": 16.89,
+        "p95_us": 63.62,
+        "p99_us": 133.62
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P71",
+      "dataset_key": "hdfs_v1",
+      "host_layer": "net-guard",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.88625,
+        "pr_auc": 0.64066,
+        "f1": 0.69481,
+        "precision": 0.8954,
+        "recall": 0.56764,
+        "fpr95": 0.660632,
+        "ece": 0.323633
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.89149,
+        "pr_auc": 0.68737,
+        "f1": 0.6881,
+        "precision": 0.87347,
+        "recall": 0.56764,
+        "fpr95": 0.585203,
+        "ece": 0.211542
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.9357,
+        "pr_auc": 0.75718,
+        "f1": 0.73364,
+        "precision": 0.86071,
+        "recall": 0.63926,
+        "fpr95": 0.431589,
+        "ece": 0.003957
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.93043,
+        "pr_auc": 0.75163,
+        "f1": 0.72381,
+        "precision": 0.90119,
+        "recall": 0.60477,
+        "fpr95": 0.455857,
+        "ece": 0.442457
+      },
+      "ort_latency_us": {
+        "mean_us": 14.96,
+        "p50_us": 10.09,
+        "p95_us": 26.14,
+        "p99_us": 52.64
+      },
+      "openvino_latency_us": {
+        "mean_us": 42.73,
+        "p50_us": 30.68,
+        "p95_us": 71.0,
+        "p99_us": 181.48
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    },
+    {
+      "pillar": "P100",
+      "dataset_key": "genai_coupled",
+      "host_layer": "blackbox-sentinel",
+      "maturity": "L3-EMPIRICAL",
+      "without_l3_trivial_max_z": {
+        "auroc": 0.67087,
+        "pr_auc": 0.68751,
+        "f1": 0.20513,
+        "precision": 0.94845,
+        "recall": 0.115,
+        "fpr95": 0.858,
+        "ece": 0.103367
+      },
+      "without_l3_norm_z": {
+        "auroc": 0.71111,
+        "pr_auc": 0.73129,
+        "f1": 0.23322,
+        "precision": 0.97248,
+        "recall": 0.1325,
+        "fpr95": 0.922,
+        "ece": 0.216598
+      },
+      "with_l3_ae_calibrated": {
+        "auroc": 0.84439,
+        "pr_auc": 0.814,
+        "f1": 0.71878,
+        "precision": 0.56101,
+        "recall": 1.0,
+        "fpr95": 0.538,
+        "ece": 0.074302
+      },
+      "with_l2_plus_l3_fused": {
+        "auroc": 0.83348,
+        "pr_auc": 0.81162,
+        "f1": 0.70853,
+        "precision": 0.56672,
+        "recall": 0.945,
+        "fpr95": 0.613,
+        "ece": 0.168181
+      },
+      "ort_latency_us": {
+        "mean_us": 21.23,
+        "p50_us": 21.05,
+        "p95_us": 35.74,
+        "p99_us": 67.36
+      },
+      "openvino_latency_us": {
+        "mean_us": 60.15,
+        "p50_us": 56.44,
+        "p95_us": 100.41,
+        "p99_us": 245.96
+      },
+      "legacy_synthetic_audit": null,
+      "rss_mb": 1127.8
+    }
+  ]
+}
