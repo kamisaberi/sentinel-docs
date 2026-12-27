@@ -1,0 +1,409 @@
+\section{Introduction}
+\label{sec:intro}
+Critical infrastructure edge appliances---encompassing electrical substation relays, aerospace telecommand ground stations, 5G User Plane Functions (UPFs), industrial robotics cells, and clinical HL7/DICOM brokers---operate under deterministic real-time availability requirements~\cite{saberifard2026zenodo,saberifard2026sentinel14d,cisa2024cross}. Interrupting a $1\,\text{kHz}$ physical control loop for multi-second software restarts or container redeployments during security rule updates violates operational safety envelopes and exposes physical actuators to unmonitored drift~\cite{saberifard2026otbench}. At the same time, perimeter and host threat vectors evolve continuously across dozens of specialized industrial, aerospace, financial, and medical wire protocols.
+
+Conventional update mechanisms impose an acute engineering trade-off across execution latency, memory isolation, update compactness, and supply-chain verification:
+\begin{enumerate}
+  \item \textbf{Monolithic Binary & Container Updates (\emph{Without} \texttt{.spkg}):} Shipping recompiled C++20 daemons (several megabytes) or full container layers consumes scarce industrial/satellite link bandwidth and forces process restarts that interrupt inline inspection.
+  \item \textbf{Unsigned Native Shared Libraries (\texttt{.so}):} Loading dynamically compiled native dissectors via \texttt{dlopen} reduces transfer size to tens of kilobytes, yet exposes host process memory to parser buffer defects~\cite{cowan1998stackguard,abadi2009cfi} and offers zero cryptographic proof against supply-chain tampering prior to execution.
+  \item \textbf{Heavyweight Userspace Monitors & Policy Daemons:} Established engines such as Suricata~\cite{albin2012suricata}, Zeek, CNCF Falco~\cite{falco2025}, Linux \texttt{auditd}, and default Cilium Tetragon telemetry~\cite{tetragon2025} either incur hundreds of megabytes of resident memory (RAM) or evaluate events asynchronously in userspace milliseconds after exploit completion~\cite{watson2007exploiting,garfinkel2003traps}.
+\end{enumerate}
+
+To resolve these constraints simultaneously, this paper designs, implements, and empirically evaluates **cryptographically sealed multi-tier bytecode hot-patching via \texttt{ARYOSPKG} (\texttt{.spkg}) envelopes** inside the Blackbox Sentinel ecosystem. Extending our open research lineage---Blackbox Sentinel (CERN/Zenodo \texttt{10.5281/zenodo.23598779})~\cite{saberifard2026zenodo}, 14-Dimensional Sentinel-Lab (SSRN \texttt{10.2139/ssrn.7753821})~\cite{saberifard2026sentinel14d}, \texttt{Sentinel-50-CPS v1.0.0}~\cite{saberifard2026sentinel50}, \texttt{Sentinel-CPS-Qual v2.0}~\cite{saberifard2026qualv2}, and our same-machine OT/SOC/XAI benchmarks~\cite{saberifard2026otbench,saberifard2026socbench,saberifard2026xaibench}---we construct **37 real executable \texttt{.spkg} payloads** spanning **12 CO-RE eBPF kernel vaccines (\texttt{tier 0})** and **25 Rust \texttt{\#![no\_std]} WebAssembly dissectors (\texttt{tier 1})**, and evaluate them on identical Linux silicon against legacy un-packaged deployments and established world applications.
+
+Specifically, we answer four concrete research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Without vs.\ With \texttt{.spkg}):} What concrete payload footprint, reload downtime, and 1-byte tamper-detection advantages arise between unsigned/native updates and Ed25519-sealed \texttt{.spkg} hot-patches?
+  \item \textbf{RQ2 (Kernel Verifier \& JIT Footprint):} Do all 12 CO-RE eBPF vaccines pass the live Linux~7.0 kernel BPF verifier across LSM, cgroup, tc, XDP, and tracepoint hooks while preserving compact \texttt{.BTF} relocations?
+  \item \textbf{RQ3 (Sandboxed Wasm3 vs.\ Native C++20):} What latency and code-size trade-offs govern panic-elided Rust \texttt{\#![no\_std]} dissectors inside embedded \texttt{wasm3} (\texttt{libm3.a}) across 25 protocols compared against identical native C++20 dissectors?
+  \item \textbf{RQ4 (External World Comparisons \& Tail Stability):} How do multi-tier \texttt{.spkg} guards compare head-to-head against Suricata~8.0.3, Zeek~9.0.2, \texttt{nftables}, \texttt{auditd}, Falco, and Cilium Tetragon on the same machine, and does CPU pinning eliminate hypervisor preemption tails?
+\end{itemize}
+
+\section{Research History and Related Work}
+\label{sec:history}
+Kernel-level packet filtering, memory containment, sandboxed extensibility, and real-time intrusion analytics have evolved across nearly four decades and five distinct architectural eras. Each era emerged to close latency, safety, or supply-chain blind spots exploited in preceding generations.
+
+\subsection{Era I (1987--2007): Syscall Auditing, N-Grams, and Interposition Race Vulnerabilities}
+Host-based intrusion detection originated with Denning's statistical audit framework~\cite{denning1987intrusion} and Forrest et~al.'s seminal demonstration~\cite{forrest1996sense} that short $n$-gram sequences of system calls form a compact behavioral baseline ("sense of self") for Unix processes. Subsequent modeling explored hidden Markov models and rule induction (Warrender et~al.~\cite{warrender1999detecting}) and finite-state automata anchored to program-counter call sites (Sekar et~al.~\cite{sekar2001fast}) to curb false positives. To bridge passive logging into active prevention, Provos introduced \textbf{Systrace}~\cite{provos2003systrace}, interposing on system calls via userspace policy daemons. Crucially, however, Garfinkel~\cite{garfinkel2003traps} and Watson~\cite{watson2007exploiting} demonstrated fundamental time-of-check-to-time-of-use (TOCTOU) race vulnerabilities in asynchronous userspace syscall wrappers: fast exploit threads mutate arguments or finish shellcode execution before an external daemon completes policy evaluation.
+
+\subsection{Era II (1993--2015): Memory Enforcement, BSD BPF, and Netfilter/Userspace DPI Bottlenecks}
+Concurrently, buffer overflows and memory-corruption exploits motivated compiler and virtual-memory mitigations, including \textbf{StackGuard}~\cite{cowan1998stackguard}, the \textbf{PaX} $W\oplus X$ page-protection model~\cite{pax2000wx}, Return-Oriented Programming (ROP) defenses~\cite{shacham2007rop}, and Control-Flow Integrity (CFI)~\cite{abadi2009cfi}. Yet dynamic runtimes and loaders still invoke \texttt{mprotect}, permitting fileless \texttt{memfd\_create} + $W\oplus X$ staging when monitored only asynchronously. On the network plane, McCanne and Jacobson's BSD Packet Filter (BPF)~\cite{mccanne1993bpf} pioneered in-kernel bytecode filtering, yet legacy Linux \texttt{iptables} and \texttt{nftables}~\cite{nftables2024} execute downstream of expensive \texttt{sk\_buff} kernel allocations and lack deep protocol-state awareness. Specialized kernel-bypass engines such as \textbf{netmap}~\cite{rizzo2012netmap} and userspace DPI platforms such as \textbf{Suricata}~\cite{albin2012suricata} and \textbf{Zeek} provide rich inspection but consume hundreds of megabytes of RAM, incur tens-to-hundreds of microseconds per packet on startup/inspection, or require daemon reloads for rule updates.
+
+\subsection{Era III (2015--2022): eBPF/XDP, WebAssembly Sandboxing, and Cloud-Native Runtime Agents}
+The rise of extended BPF (eBPF) with static kernel verification, BTF Compile Once--Run Everywhere (CO-RE) relocations, and native JIT compilation reshaped Linux observability and packet processing. H{\o}iland-J{\o}rgensen et~al.~\cite{hoiland2018xdp} introduced the \textbf{eXpress Data Path (XDP)} executing programmable filters in NIC receive rings prior to \texttt{sk\_buff} allocation, while Karlsson and T{\"o}pel~\cite{karlsson2018afxdp} enabled zero-copy \texttt{AF\_XDP} user-space rings. Miano et~al.~\cite{miano2018creating}, Bertrone et~al.~\cite{bertrone2018accelerating}, Scholz et~al.~\cite{scholz2018xdpperf}, Vieira et~al.~\cite{vieira2020ebpf}, and Jia et~al.~\cite{jia2023eBPF} established multi-million-packet-per-second eBPF/XDP dataplanes, inspiring cloud-native agents like \textbf{CNCF Falco}~\cite{falco2025} and \textbf{Cilium Tetragon}~\cite{tetragon2025}. In parallel, Haas et~al.~\cite{haas2017wasm} formalized \textbf{WebAssembly (Wasm)} as a portable, linearly sandboxed bytecode, and embedded zero-JIT interpreters such as \textbf{Wasm3}~\cite{wasm3_2025} brought Wasm down to constrained edge footprints. Nevertheless, prior architectures rarely combine verified CO-RE eBPF kernel vaccines and panic-elided \texttt{\#![no\_std]} Wasm3 dissectors under a single cryptographically signed hot-patch container.
+
+\subsection{Era IV (2021--2026): Real-World Telemetry, Cryptographic Custody, and Evaluation Rigor}
+Modern intrusion evaluation shifted from dated corpora such as ADFA-LD~\cite{creech2014adfa} toward real-world kernel and network telemetry including \textbf{BETH} ($1.14\text{M}$ labeled AWS eBPF events)~\cite{highnam2021beth}, \textbf{CTU-13}~\cite{garcia2014ctu13}, and \textbf{CIC-IDS2017}~\cite{sharafaldin2018cicids}, spanning tree ensembles, Isolation Forest, DeepLog, LightGBM, and Transformers~\cite{liu2008isolation,du2017deeplog,ke2017lightgbm,meng2019loganomaly,le2021neurallog}. Simultaneously, Tatbul et~al.~\cite{tatbul2018range} and Kim et~al.~\cite{kim2022towards} exposed range/point-adjustment inflation, driving stricter chronological and calibration discipline~\cite{guo2017calibration,romano2019conformal}. On the regulatory and supply-chain side, IEC~62443~\cite{iec62443}, IEC~61508~\cite{iec61508}, 3GPP TS~29.281~\cite{3gpp29281}, EU~NIS2~\cite{eunis2}, and the EU~AI~Act~\cite{euaiact2024} mandate verifiable cryptographic update provenance (such as Ed25519~\cite{rfc8032}) before edge rule activation.
+
+\subsection{Era V (2025--2026): Sovereign Multi-Tier Bytecode Hot-Patching (Blackbox Sentinel Lineage)}
+Era~V unifies deterministic sub-microsecond containment, zero-heap edge AI, and signed hot-patch portability. Our prior same-machine evaluations established $43.4\,\text{ns/pkt}$ XDP flood/slice drops ($1{,}024\times$ faster than Suricata~8.0.3), $435.7\,\text{ns}$ synchronous eBPF \texttt{SIGKILL} W\textasciicircum X containment ($0.0\%$ exploit survival vs.\ $100.0\%$ for \texttt{auditd}, Falco, and default Tetragon), $0.9570$ Point-F1 syscall inference inside $60.4\,\text{MB}$ RAM, and $3.68\text{M}$ EPS \texttt{.slab} v2 vault ingestion~\cite{saberifard2026zenodo,saberifard2026sentinel14d,saberifard2026sentinel50,saberifard2026qualv2,saberifard2026otbench,saberifard2026socbench,saberifard2026xaibench}. The present work completes the **update and multi-protocol extensibility layer** across 37 real compiled CO-RE eBPF and Wasm3 payloads. Table~\ref{tab:era_pos} positions all five eras across eight architectural and security properties.
+
+\begin{table*}[!t]
+\caption{Research-Lineage Positioning Across Five Eras of Packet Filtering, Runtime Containment, and Hot-Patch Extensibility}
+\label{tab:era_pos}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+\textbf{Era} & \textbf{System / Paradigm} & \textbf{Pre-\texttt{sk\_buff}} & \textbf{Sync W\textasciicircum X} & \textbf{Sandboxed} & \textbf{Ed25519} & \textbf{Zero-Restart} & \textbf{Hot-Patch} & \textbf{Audit Src} & \textbf{RAM} \\
+ &  & \textbf{Drop} & \textbf{Kernel Kill} & \textbf{Bytecode} & \textbf{1B Reject} & \textbf{Swap} & \textbf{Size} & \textbf{Embedded} & \textbf{Footprint} \\
+\midrule
+Era I & \texttt{Systrace} / \texttt{auditd}~\cite{provos2003systrace,watson2007exploiting} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & Config text & N/A & Host daemon \\
+Era II & \texttt{iptables} / \texttt{nftables}~\cite{nftables2024} & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ (table) & Ruleset & N/A & Kernel table \\
+Era II & Suricata~8.0.3~\cite{albin2012suricata} & $\times$ & $\times$ & $\times$ & $\times$ & $\triangle$ (reload) & Rule file & $\checkmark$ & 530--627\,MB \\
+Era II & Zeek~9.0.2 & $\times$ & $\times$ & Script VM & $\times$ & $\times$ (restart) & Zeek script & $\checkmark$ & Container/host \\
+Era III & CNCF Falco (\texttt{modern\_ebpf})~\cite{falco2025} & $\times$ & $\times$ & CO-RE eBPF & $\times$ & $\triangle$ (reload) & YAML rules & $\checkmark$ & 147.5\,MB \\
+Era III & Cilium Tetragon~v1.8.0~\cite{tetragon2025} & $\times$ & $\triangle$ (policy) & CO-RE eBPF & $\times$ & $\checkmark$ (CRD) & YAML policy & $\checkmark$ & 104.9\,MB \\
+Era IV & Raw Native \texttt{.so} (\texttt{dlopen}) & $\times$ & $\times$ & $\times$ (unsafe) & $\times$ & $\triangle$ (\texttt{dlclose}) & 21.8--26.3\,KB & $\times$ & Host process \\
+Era IV & Unsigned \texttt{wasm3} Binary & $\times$ & $\times$ & $\checkmark$ (Wasm3) & $\times$ (0.0\%) & $\checkmark$ & 425--720\,B & $\times$ & $<1\,\text{MB}$ \\
+\rowcolor{aryotint} \textbf{Era V} & \textbf{Blackbox Sentinel (\texttt{.spkg} Tier~0+1)} & \textbf{$\checkmark$ (43.4\,ns)} & \textbf{$\checkmark$ (435.7\,ns)} & \textbf{$\checkmark$ (eBPF+Wasm3)} & \textbf{$\checkmark$ (100\%)} & \textbf{$\checkmark$ (0.0\,ms)} & \textbf{1.9--10.8\,KB} & \textbf{$\checkmark$} & \textbf{0--60\,MB} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Architecture, Formal Guarantees, and Compiler Discipline}
+\label{sec:arch}
+Figure~\ref{fig:arch} depicts the multi-tier \texttt{.spkg} pipeline. Each \texttt{ARYOSPKG} container follows \nolinkurl{spkg.schema.json} (Draft~2020-12) and packs four length-prefixed sections---\emph{manifest JSON}, \emph{compiled bytecode}, \emph{auditable source}, and \emph{test vector}---sealed by a 4-way Merkle SHA-256 digest and an Ed25519 signature~\cite{rfc8032} created with \texttt{0600}-permissioned developer keys.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    box/.style={draw=aryoblue, fill=aryotint!45, rounded corners=2pt, line width=0.65pt,
+                text width=7.4cm, align=center, inner sep=4pt},
+    arr/.style={-{Stealth[length=4pt,width=3pt]}, line width=0.75pt, draw=aryoblue}
+]
+    \node[box] (src) at (0, 3.0) {\textbf{1. Authoring:} 12 CO-RE \texttt{.bpf.c} (\texttt{clang 21.1.8}) + 25 Rust \texttt{no\_std} \texttt{.rs} (\texttt{rustc 1.99.0})};
+    \node[box] (bin) at (0, 2.0) {\textbf{2. Stripped \& Elided Artifacts:} \texttt{.bpf.o} ($4.3\text{--}8.4\,\text{KB}$, \texttt{.BTF}) $\;\cdot\;$ \texttt{.wasm} ($425\text{--}720\,\text{B}$)};
+    \node[box, draw=aryogreen, fill=aryogreen!8] (pkg) at (0, 1.0) {\textbf{3. Ed25519 \texttt{ARYOSPKG} Seal:} Verify $2.46\text{--}6.41\,\text{ms}$, $100\%$ 1B tamper catch};
+    \node[box, draw=aryocrimson, fill=aryocrimson!7] (run) at (0, 0.0) {\textbf{4. Live Execution:} Tier~0 Kernel BPF JIT ($227\text{--}739\,\text{B}$) $\;\cdot\;$ Tier~1 \texttt{libm3.a} (\texttt{0x1000})};
+    \draw[arr] (src) -- (bin); \draw[arr] (bin) -- (pkg); \draw[arr] (pkg) -- (run);
+\end{tikzpicture}
+\caption{Multi-tier \texttt{.spkg} compilation, cryptographic verification, and dual runtime dispatch.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Formal Guarantees and Zero-Restart Hot-Patch Algorithm}
+\begin{btheorem}[Pre-Load Integrity Invariance]
+Let $H_{\text{merkle}}$ denote the 4-way SHA-256 digest binding manifest, payload, source, and test vector inside \texttt{ARYOSPKG}, and let $\Sigma = \text{Sign}_{\text{Ed25519}}(H_{\text{merkle}})$. Assuming collision resistance of SHA-256 and EUF-CMA security of Ed25519~\cite{rfc8032}, any $k$-bit ($k \ge 1$) unauthorized mutation to the bytecode payload fails verification prior to \texttt{m3\_ParseModule} or \texttt{bpf\_prog\_load}, guaranteeing zero execution of tampered rules.
+\end{btheorem}
+
+\begin{btheorem}[Panic-Elided \texttt{\#![no\_std]} Bounded Execution]
+Let a Wasm3 dissector \texttt{sentinel\_dissect(ptr, len)} allocate zero heap memory and replace all unchecked slice indexing with total \texttt{slice::get} lookups and \texttt{checked\_add}. Then LLVM eliminates \texttt{core::panicking::panic\_bounds\_check}, bounding static linear-memory usage strictly below scratch offset \texttt{PKT\_OFFSET = 0x1000} and guaranteeing deterministic termination across all packet lengths.
+\end{btheorem}
+
+\begin{algorithm}[!t]
+\caption{Zero-Restart Multi-Tier \texttt{.spkg} Hot-Patching}
+\label{alg:hotpatch}
+\scriptsize
+\KwIn{Signed package $P$, Ed25519 public key $pk$, runtime sandbox $S$.}
+\KwOut{Active kernel/Wasm3 rule handle or Fail-Closed rejection.}
+Verify \texttt{ARYOSPKG} magic, 4-way Merkle SHA-256, and $\text{Verify}_{pk}(\Sigma)$\;
+\If{verification fails}{\Return \texttt{REJECT\_TAMPER} (never invoke \texttt{wasm3} or \texttt{bpf()}) \;}
+\eIf{$P.\text{tier} == 0$}{
+    Load \texttt{.bpf.o} via \texttt{bpftool}/libbpf CO-RE BTF relocation\;
+}{
+    Parse \texttt{.wasm} via \texttt{m3\_ParseModule} + \texttt{m3\_LoadModule} ($29\text{--}118\,\mu\text{s}$)\;
+    Bind \texttt{sentinel\_dissect(0x1000, len)} and swap handle atomically\;
+}
+\end{algorithm}
+
+\subsection{37-Payload Protocol Taxonomy and \texttt{libcore} Panic-Elision Case Study}
+Table~\ref{tab:taxonomy} maps all 37 executable \texttt{.spkg} payloads across five operational domains, highlighting the concrete attack class enforced at either Tier~0 (kernel CO-RE hooks) or Tier~1 (sandboxed Rust \texttt{\#![no\_std]} Wasm3 returning \texttt{abi.hpp} verdicts \texttt{PASS=0}, \texttt{ALERT=2}, \texttt{KERNEL\_DROP=3}).
+
+\begin{table*}[!t]
+\caption{Complete 37-Payload Multi-Tier Protocol Coverage and Blocked Threat Taxonomy}
+\label{tab:taxonomy}
+\centering
+\scriptsize
+\begin{tabular}{@{}lccl@{}}
+\toprule
+\textbf{Domain / Sector} & \textbf{Tier~0 eBPF} & \textbf{Tier~1 Wasm3} & \textbf{Enforced Inline Mitigations \& Protocol Checks} \\
+\midrule
+Energy \& Industrial OT & 3 (XDP) & 10 & Modbus MBAP length/FC05-10, IEC-104 COT 6/8 trip, DNP3 CRC/Direct-Op, OPC~UA, BACnet, Profinet DCP, EtherCAT WKC, GOOSE/SV APPID \& BER, KNXnet, SparkplugB NCMD/DCMD \\
+Aerospace \& Ground Vehicles & --- & 4 & CCSDS~133.0-B-2 TC APID gate, STANAG~4586 DLI seq=0/steering, MAVLink~v2 unsigned \texttt{COMMAND\_LONG}, CAN-FD/J1939 PGN \texttt{0xEF00/FE00} override \\
+Telecom, Timing \& Finance & 3 (XDP) & 7 & 3GPP GTP-U TEID/ext-hdr bounds, BGP NOTIFICATION/path-len, PTPv2 priority1=0 hijack, NASDAQ ITCH~5.0 fat-finger collar, CoAP, LoRaWAN, Zigbee ZCL \\
+Clinical \& Edge Vision & --- & 4 & GigE Vision GVCP \texttt{WRITEREG/WRITEMEM}, RTSP \texttt{TEARDOWN}/traversal, DICOM \texttt{A-ABORT}, HL7 MLLP \texttt{RXO|OVERRIDE} / \texttt{OBX|TAMPER} \\
+Host Kernel, Cgroup \& TC & 6 & --- & BPF-LSM \texttt{file\_mprotect}/\texttt{bprm} $W\oplus X$, canary \texttt{file\_open}, IMDS \texttt{169.254.169.254} SSRF, Tor/SOCKS egress, \texttt{tc} SYN policer, \texttt{CPUMAP} steering, Live-SBOM tracepoints \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Eliminating Hidden \texttt{libcore} Panic Bloat.} Even with \texttt{-C panic=abort}, unchecked slice patterns (\texttt{\&buf[1..5]}, \texttt{buf[off]}, or \texttt{h.len() - n.len()}) inside loops link \texttt{core::panicking::panic\_bounds\_check} and \texttt{core::fmt} from \texttt{libcore}. Table~\ref{tab:elision} records our exact before/after optimization on the three affected modules, cutting payload size by $862\times\text{--}1{,}109\times$ and reducing signed \texttt{.spkg} bundle size from $\sim 622\,\text{KB}$ to $2.5\text{--}2.9\,\text{KB}$.
+
+\begin{table}[!t]
+\caption{Measured \texttt{libcore} Panic-Formatting Elision Impact (\texttt{rustc 1.99.0})}
+\label{tab:elision}
+\centering
+\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Module} & \textbf{Before (B)} & \textbf{After (B)} & \textbf{.spkg After (B)} & \textbf{Reduction} \\
+\midrule
+\texttt{gtpu\_ext\_hdr\_guard} & 620,026 & 559 & 2,824 & \textbf{1,109.2$\times$} \\
+\texttt{rtsp\_sdp\_guard} & 620,493 & 703 & 2,495 & \textbf{882.6$\times$} \\
+\texttt{hl7\_mllp\_guard} & 620,537 & 720 & 2,890 & \textbf{861.9$\times$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Setup and Benchmark Suite}
+\label{sec:setup}
+All builds and measurements ran on the identical host: a 16-vCPU VMware guest (\texttt{Intel Core i9-14900K}, \texttt{avx2}/\texttt{avx\_vnni}, $60\,\text{GiB}$ RAM) running Ubuntu~26.04~LTS, Linux kernel~7.0+ with active \texttt{bpf} LSM (\texttt{lockdown,capability,landlock,yama,apparmor,bpf,ima,evm}), \texttt{clang 21.1.8}, \texttt{llvm-strip}, \texttt{bpftool v7.7.0}, \texttt{rustc 1.99.0}, GCC~15.2.0, Suricata~8.0.3, Zeek~9.0.2 (\texttt{zeek/zeek:latest}), and \texttt{nftables}. Four self-contained test stages generated eight machine-verified JSON ledgers archived in \texttt{industrial\_dossier/}:
+\begin{enumerate}
+  \item \textbf{Stage~1 (\emph{Without} vs.\ \emph{With} \texttt{.spkg}):} Measured \texttt{sentinel} and native \texttt{.so} footprints, \texttt{dlopen} and cold launch latencies, and live \texttt{m3\_ParseModule} acceptance of a 1-byte-tampered unsigned \texttt{.wasm} versus \texttt{sentinel-artifact verify}.
+  \item \textbf{Stage~2 (Three-Tier \& Core-Pinning Ablation):} Executed 100,000 timed invocations (after 1,000 warmups) on all 25 \texttt{.wasm} modules unpinned and \texttt{taskset -c 0} pinned inside \texttt{libm3.a} (\texttt{bench\_wasm3}), plus 6 matched native C++20 dissectors (\texttt{bench\_native}, \texttt{-O3 -Werror}).
+  \item \textbf{Stage~3 (Live Kernel Verifier):} Loaded all 12 CO-RE \texttt{.bpf.o} objects via \texttt{sudo bpftool prog loadall}, recording pass/fail, verifier load time, and kernel \texttt{xlated}/\texttt{jited} sizes before immediate unpinning.
+  \item \textbf{Stage~4 (External World Baselines):} Replayed a generated 10,000-packet PCAP (5,000 Modbus TCP, 3,000 IEC-104, 2,000 GTP-U) through Suricata~8.0.3 and Zeek~9.0.2, timed a 100-rule \texttt{nftables} apply, and cross-referenced our prior same-machine Falco/Tetragon/XDP/\texttt{.slab} baselines~\cite{saberifard2026zenodo}.
+\end{enumerate}
+
+\section{Empirical Results and World Application Comparisons}
+\label{sec:results}
+
+\subsection{RQ1: Without \texttt{.spkg} vs.\ With \texttt{.spkg} (Stage~1)}
+Table~\ref{tab:without_vs_with} and Figure~\ref{fig:size_tamper} quantify the operational leap from legacy/unsigned deployments to \texttt{.spkg}. Without \texttt{.spkg}, updating native rules requires distributing $21.8\text{--}26.3\,\text{KB}$ \texttt{.so} libraries (mean $23{,}724.8\,\text{B}$) or rebuilding the $2.34\,\text{MB}$ daemon, incurring $0.67\text{--}3.41\,\text{ms}$ \texttt{dlopen} or $8.32\,\text{ms}$ cold launch overhead, and **silently loading a 1-byte-corrupted unsigned \texttt{.wasm} binary into \texttt{wasm3} ($0.0\%$ rejection)**. With \texttt{.spkg}, Wasm3 patches shrink to $1.91\text{--}2.89\,\text{KB}$ ($8.2\times\text{--}12.4\times$ smaller than \texttt{.so}), reject $37/37$ ($100.0\%$) tampered bundles in $2.80\text{--}3.00\,\text{ms}$, and eliminate packet-loop restart downtime ($0.0\,\text{ms}$).
+
+\begin{table}[!t]
+\caption{Same-Machine Comparison: \emph{Without} \texttt{.spkg} vs.\ \emph{With} \texttt{.spkg}}
+\label{tab:without_vs_with}
+\centering
+\scriptsize
+\begin{tabularx}{\columnwidth}{@{}lYY@{}}
+\toprule
+\textbf{Dimension} & \textbf{Without \texttt{.spkg}} & \textbf{With \texttt{.spkg}} \\
+\midrule
+Payload Size & \texttt{sentinel} 2.34\,MB; \texttt{.so} 21.8--26.3\,KB & Wasm3 1.91--2.89\,KB; eBPF 6.35--10.76\,KB \\
+1B Tamper Catch & \textbf{0.0\%} (loaded by \texttt{wasm3}) & \textbf{100.0\% (37/37)} rejected \\
+Verify + Load & \texttt{dlopen} 0.67--3.41\,ms; CLI 8.32\,ms & Verify 2.8--3.0\,ms; Wasm 29--118\,$\mu$s \\
+Loop Downtime & Process restart / \texttt{dlclose} & \textbf{0.0\,ms} (atomic swap) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, ymode=log, log origin=infty,
+    width=\columnwidth, height=4.3cm, bar width=9pt,
+    ylabel={\scriptsize Artifact Size (KB, log)},
+    symbolic x coords={Daemon,BloatedWasm,NativeSO,eBPF-SPKG,Wasm-SPKG,ElidedWasm}, xtick=data,
+    x tick label style={font=\sffamily\scriptsize, rotate=18, anchor=east},
+    nodes near coords, nodes near coords style={font=\ttfamily\tiny, color=aryoblue},
+    point meta=explicit symbolic,
+    ymin=0.2, ymax=6000, grid=major, grid style={slatebar!30}
+]
+\addplot[fill=aryoblue] coordinates {
+    (Daemon,2284.1) [2.23MB]
+    (BloatedWasm,605.8) [606KB]
+    (NativeSO,23.2) [23.2KB]
+    (eBPF-SPKG,8.3) [8.3KB]
+    (Wasm-SPKG,2.2) [2.2KB]
+    (ElidedWasm,0.49) [0.49KB]
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Mean payload footprint comparison (\emph{without} vs.\ \emph{with} \texttt{.spkg} and panic elision).}
+\label{fig:size_tamper}
+\end{figure}
+
+\subsection{RQ2: Live Linux 7.0 Kernel Verifier \& JIT Footprint (Stage~3)}
+Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu~26.04 Kernel~7.0 in $10.89\text{--}14.79\,\text{ms}$ (mean $12.74\,\text{ms}$), compiling to $10{,}184\,\text{B}$ total xlated BPF instructions ($368\text{--}1{,}272\,\text{B}$) and **$6{,}028\,\text{B}$ total native x86\_64 JITed code** ($227\text{--}739\,\text{B}$ per vaccine; Table~\ref{tab:ebpf12} and Figure~\ref{fig:kernel_jit}).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, width=\columnwidth, height=4.3cm, bar width=3.5pt,
+    ylabel={\scriptsize Kernel Program Size (B)},
+    symbolic x coords={lsmB,lsmF,cg46,cgTor,tcSyn,xdpCpu,xdpGsv,xdpEcat,xdpGtp,xdpPtp,xdpQuic,tpSbom},
+    xtick=data, x tick label style={font=\sffamily\tiny, rotate=28, anchor=east},
+    legend style={at={(0.03,0.96)}, anchor=north west, font=\scriptsize, legend columns=2},
+    ymin=0, ymax=1500, grid=major, grid style={slatebar!30}
+]
+\addplot[fill=slatebar] coordinates {(lsmB,1112) (lsmF,808) (cg46,712) (cgTor,680) (tcSyn,600) (xdpCpu,368) (xdpGsv,1272) (xdpEcat,1240) (xdpGtp,1136) (xdpPtp,952) (xdpQuic,624) (tpSbom,680)};
+\addplot[fill=aryogreen] coordinates {(lsmB,662) (lsmF,474) (cg46,419) (cgTor,400) (tcSyn,357) (xdpCpu,227) (xdpGsv,739) (xdpEcat,725) (xdpGtp,670) (xdpPtp,545) (xdpQuic,399) (tpSbom,411)};
+\legend{BPF Xlated (B), Native x86\_64 JIT (B)}
+\end{axis}
+\end{tikzpicture}
+\caption{Live Linux~7.0 verifier footprint (\texttt{bpftool prog loadall}) across all 12 CO-RE eBPF vaccines.}
+\label{fig:kernel_jit}
+\end{figure}
+
+\begin{table*}[!t]
+\caption{All 12 CO-RE eBPF Vaccines: Packaging Metrics and Live Linux 7.0 Kernel Verifier (\texttt{bpftool prog loadall})}
+\label{tab:ebpf12}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Artifact} & \textbf{Hook / Protocol} & \textbf{.bpf.o (B)} & \textbf{.spkg (B)} & \textbf{Verify (ms)} & \textbf{Kernel Load (ms)} & \textbf{Xlated (B)} & \textbf{JITed (B)} & \textbf{Verifier} \\
+\midrule
+\texttt{lsm\_bprm\_zero\_toctou} & \texttt{lsm/file\_mprotect}, \texttt{bprm} & 6,352 & 9,247 & 6.41 & 13.94 & 1,112 & 662 & \textbf{PASS} \\
+\texttt{lsm\_file\_open\_canary} & \texttt{lsm/file\_open} canary & 8,392 & 10,764 & 2.54 & 13.38 & 808 & 474 & \textbf{PASS} \\
+\texttt{cgroup\_sock\_addr\_imds\_block} & \texttt{cgroup/connect4,6} & 4,336 & 6,354 & 2.66 & 11.67 & 712 & 419 & \textbf{PASS} \\
+\texttt{cgroup\_egress\_tor\_socks\_drop} & \texttt{cgroup\_skb/egress} & 6,056 & 8,333 & 2.58 & 13.24 & 680 & 400 & \textbf{PASS} \\
+\texttt{tc\_ingress\_ddos\_policer} & \texttt{tc} SYN LRU policer & 7,112 & 9,844 & 2.99 & 14.79 & 600 & 357 & \textbf{PASS} \\
+\texttt{xdp\_cpumap\_rss\_pinner} & \texttt{xdp} \texttt{CPUMAP} steer & 4,832 & 6,870 & 2.53 & 13.01 & 368 & 227 & \textbf{PASS} \\
+\texttt{xdp\_goose\_sv\_allowlist} & \texttt{xdp} IEC~61850 \texttt{0x88B8/BA} & 5,856 & 8,829 & 2.47 & 12.68 & 1,272 & 739 & \textbf{PASS} \\
+\texttt{xdp\_ethercat\_wkc\_guard} & \texttt{xdp} EtherCAT \texttt{0x88A4} & 5,272 & 8,046 & 2.58 & 11.90 & 1,240 & 725 & \textbf{PASS} \\
+\texttt{xdp\_gtpu\_teid\_slice\_guard} & \texttt{xdp} 3GPP GTP-U \texttt{:2152} & 6,688 & 9,672 & 2.59 & 12.39 & 1,136 & 670 & \textbf{PASS} \\
+\texttt{xdp\_ptp\_grandmaster\_pin} & \texttt{xdp} IEEE~1588v2 \texttt{0x88F7} & 5,088 & 7,592 & 2.47 & 11.28 & 952 & 545 & \textbf{PASS} \\
+\texttt{xdp\_quic\_amplification\_guard} & \texttt{xdp} QUIC Initial & 5,472 & 8,346 & 3.01 & 13.68 & 624 & 399 & \textbf{PASS} \\
+\texttt{tracepoint\_live\_sbom\_exec} & \texttt{tp/execve}, \texttt{mprotect} & 5,264 & 7,746 & 3.18 & 10.89 & 680 & 411 & \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ3: Wasm3 vs.\ Native C++20 and Core-Pinning Tail Analysis (Stage~2)}
+Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} present all 25 Wasm3 modules across $2{,}500{,}000$ unpinned and $2{,}500{,}000$ \texttt{taskset -c 0} pinned frames:
+\begin{itemize}
+  \item \textbf{Binary vs.\ Text Scaling:} Fixed-offset binary protocols ($21/25$) run in $37.9\text{--}61.3\,\text{ns}$ pinned mean ($37.0\text{--}60.0\,\text{ns}$ p50; $51.0\text{--}81.0\,\text{ns}$ p99)---just $2.13\times\text{--}3.36\times$ slower than native C++20 ($16.6\text{--}18.2\,\text{ns}$). Linear marker scan (\texttt{bgp\_bmp\_guard}) takes $107.3\,\text{ns}$, while substring scanners (\texttt{mqtt\_sparkplugb}, \texttt{rtsp\_sdp}, \texttt{hl7\_mllp}) take $250.6\text{--}627.9\,\text{ns}$ ($20.59\times$ native on HL7).
+  \item \textbf{Hypervisor Preemption Tails:} Although pinning reduced \texttt{iec104} mean ($41.8 \to 37.9\,\text{ns}$) and \texttt{ccsds} max ($95.8 \to 10.9\,\mu\text{s}$), single-frame \texttt{max} spikes persisted across both Wasm3 ($10.9\text{--}970.9\,\mu\text{s}$) and native C++20 ($20.3\text{--}77.5\,\mu\text{s}$), proving virtualized host preemption rather than interpreter overhead triggers isolated $>50\,\mu\text{s}$ outliers and motivating $k$-of-$n$ hysteresis in watchdog sandboxes.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, ymode=log, log origin=infty,
+    width=\columnwidth, height=4.3cm, bar width=5.5pt,
+    ylabel={\scriptsize Mean Latency (ns, log)},
+    symbolic x coords={IEC104,Modbus,DNP3,CANFD,GTPU,HL7}, xtick=data,
+    x tick label style={font=\sffamily\scriptsize},
+    legend style={at={(0.03,0.96)}, anchor=north west, font=\scriptsize, legend columns=2},
+    ymin=10, ymax=2000, grid=major, grid style={slatebar!30}
+]
+\addplot[fill=aryoblue] coordinates {(IEC104,17.8) (Modbus,17.4) (DNP3,17.9) (CANFD,16.6) (GTPU,18.2) (HL7,30.5)};
+\addplot[fill=aryocrimson] coordinates {(IEC104,37.9) (Modbus,50.4) (DNP3,48.0) (CANFD,46.1) (GTPU,61.2) (HL7,627.9)};
+\legend{Tier A Native C++20, Tier 1 Rust Wasm3}
+\end{axis}
+\end{tikzpicture}
+\caption{Matched \texttt{taskset -c 0} mean latency ($100{,}000$ frames): Native C++20 vs.\ Rust \texttt{no\_std} Wasm3.}
+\label{fig:native_vs_wasm}
+\end{figure}
+
+\begin{table*}[!t]
+\caption{Complete 25/25 Rust \texttt{\#![no\_std]} Wasm3 Dissectors (\texttt{100K} Frames Each, Unpinned vs.\ \texttt{taskset -c 0})}
+\label{tab:wasm25}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+\textbf{Module} & \textbf{Sector} & \textbf{.wasm (B)} & \textbf{.spkg (B)} & \textbf{Load ($\mu$s)} & \textbf{Unpin (ns)} & \textbf{Pin Mean} & \textbf{Pin p50} & \textbf{Pin p95} & \textbf{Pin p99} & \textbf{Pin Max} \\
+\midrule
+\texttt{iec104\_guard} & Energy/OT & 484 & 2,789 & 117.6 & 41.8 & 37.9 & 37.0 & 38.0 & 51.0 & 20,712 \\
+\texttt{dnp3\_crc\_guard} & Energy/OT & 535 & 2,715 & 45.2 & 48.2 & 48.0 & 45.0 & 47.0 & 60.0 & 77,954 \\
+\texttt{modbus\_mbap\_guard} & Energy/OT & 493 & 2,685 & 51.0 & 52.5 & 50.4 & 49.0 & 54.0 & 64.0 & 23,036 \\
+\texttt{opcua\_binary\_guard} & Energy/OT & 564 & 2,380 & 34.1 & 58.0 & 61.3 & 52.0 & 64.0 & 67.0 & 314,932 \\
+\texttt{bacnet\_bvll\_guard} & Energy/OT & 523 & 2,392 & 60.5 & 49.0 & 50.9 & 47.0 & 60.0 & 66.0 & 47,095 \\
+\texttt{profinet\_dcp\_guard} & Energy/OT & 459 & 2,174 & 43.0 & 52.8 & 51.4 & 47.0 & 52.0 & 62.0 & 75,167 \\
+\texttt{ethercat\_lrw\_guard} & Energy/OT & 483 & 2,212 & 72.1 & 49.3 & 56.9 & 48.0 & 59.0 & 63.0 & 127,798 \\
+\texttt{goose\_ber\_guard} & Energy/OT & 464 & 2,162 & 55.2 & 49.3 & 48.6 & 47.0 & 59.0 & 62.0 & 57,397 \\
+\texttt{knxnet\_ip\_guard} & Energy/OT & 457 & 2,078 & 41.9 & 50.2 & 53.1 & 49.0 & 61.0 & 64.0 & 70,938 \\
+\texttt{mqtt\_sparkplugb\_guard} & Energy/OT & 539 & 2,397 & 49.7 & 243.7 & 250.6 & 238.0 & 257.0 & 266.0 & 85,709 \\
+\texttt{ccsds\_tm\_tc\_guard} & Aero/Veh & 449 & 2,211 & 46.1 & 45.8 & 43.3 & 42.0 & 44.0 & 57.0 & 10,938 \\
+\texttt{stanag\_4586\_guard} & Aero/Veh & 455 & 2,127 & 37.1 & 49.9 & 50.8 & 48.0 & 60.0 & 64.0 & 82,204 \\
+\texttt{mavlink\_v2\_sig\_guard} & Aero/Veh & 467 & 2,279 & 63.5 & 54.1 & 60.0 & 60.0 & 67.0 & 77.0 & 28,436 \\
+\texttt{canfd\_j1939\_guard} & Aero/Veh & 462 & 2,134 & 46.0 & 50.3 & 46.1 & 41.0 & 44.0 & 57.0 & 74,365 \\
+\texttt{gtpu\_ext\_hdr\_guard} & Telco/Fin & 559 & 2,824 & 46.4 & 49.6 & 61.2 & 45.0 & 60.0 & 81.0 & 172,328 \\
+\texttt{bgp\_bmp\_guard} & Telco/Fin & 537 & 2,475 & 76.1 & 96.2 & 107.3 & 93.0 & 109.0 & 158.0 & 83,605 \\
+\texttt{ptp\_v2\_sync\_guard} & Telco/Fin & 473 & 2,072 & 48.0 & 45.1 & 45.1 & 43.0 & 46.0 & 59.0 & 39,372 \\
+\texttt{fix\_itch\_guard} & Telco/Fin & 463 & 2,187 & 43.3 & 51.9 & 51.0 & 50.0 & 62.0 & 65.0 & 20,300 \\
+\texttt{coap\_dtls\_guard} & Telco/Fin & 425 & 1,910 & 41.8 & 51.8 & 47.1 & 45.0 & 47.0 & 60.0 & 33,955 \\
+\texttt{lorawan\_phy\_guard} & Telco/Fin & 445 & 2,126 & 39.4 & 47.3 & 46.5 & 45.0 & 47.0 & 60.0 & 21,184 \\
+\texttt{zigbee\_zcl\_guard} & Telco/Fin & 442 & 2,045 & 35.8 & 43.4 & 43.7 & 42.0 & 44.0 & 58.0 & 19,224 \\
+\texttt{gige\_gvsp\_guard} & Vis/Med & 429 & 2,002 & 37.4 & 47.5 & 49.3 & 47.0 & 49.0 & 62.0 & 28,662 \\
+\texttt{rtsp\_sdp\_guard} & Vis/Med & 703 & 2,495 & 59.2 & 579.8 & 591.3 & 548.0 & 643.0 & 679.0 & 102,008 \\
+\texttt{dicom\_dimse\_guard} & Vis/Med & 481 & 2,191 & 48.7 & 48.9 & 50.0 & 46.0 & 59.0 & 64.0 & 32,088 \\
+\texttt{hl7\_mllp\_guard} & Vis/Med & 720 & 2,890 & 96.2 & 634.7 & 627.9 & 580.0 & 608.0 & 686.0 & 970,892 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{RQ4: Head-to-Head Comparison Against External World Applications (Stage~4)}
+Figure~\ref{fig:world_cmp} and Table~\ref{tab:world_full} contrast our multi-tier architecture against six established open-source world tools on the identical Linux platform. On the 10,000-packet mixed OT/5G PCAP, \textbf{Suricata~8.0.3} required $12{,}952.94\,\text{ms}$ ($1{,}295.29\,\mu\text{s/pkt}$ incl.\ initialization) and $641{,}520\,\text{KB}$ ($626.5\,\text{MiB}$) peak RSS ($44.44\,\mu\text{s/pkt}$ steady-state~\cite{saberifard2026zenodo}), while \textbf{Zeek~9.0.2} required $421\,\text{ms}$ ($42.1\,\mu\text{s/pkt}$ inner runtime; $664.07\,\text{ms}$ Docker wall). \textbf{\texttt{nftables}} applied 100 drop rules in $9.02\,\text{ms}$, comparable to loading a full verified CO-RE eBPF object ($10.89\text{--}14.79\,\text{ms}$) yet lacking L7 protocol parsing. In contrast, our Tier~A native C++20 and Tier~1 Wasm3 dissectors evaluate binary OT/5G frames in $16.6\text{--}61.3\,\text{ns}$---roughly **$700\times$--$2{,}500\times$ faster per packet than Zeek/Suricata**---while our prior kernel measurements confirm $43.4\,\text{ns/pkt}$ XDP drops, $435.7\,\text{ns}$ $W\oplus X$ \texttt{SIGKILL} ($0.0\%$ exploit survival vs.\ $100.0\%$ for \texttt{auditd}, Falco, and default Tetragon), and $3.68\text{M}$ EPS \texttt{.slab} v2 custody vaults ($5.0\times$ faster than Falco JSONL with $100\%$ 1-byte tamper catch)~\cite{saberifard2026zenodo}. Table~\ref{tab:reg_map} maps these capabilities onto five industrial and regulatory standards.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar, ymode=log, log origin=infty,
+    width=\columnwidth, height=4.4cm, bar width=6.5pt,
+    ylabel={\scriptsize Latency per Event ($\mu$s, log)},
+    symbolic x coords={TierA,XDP,Wasm3-Bin,Wasm3-Txt,Zeek,Suricata-SS,Auditd,Suricata-10K,Falco,Tetragon},
+    xtick=data, x tick label style={font=\sffamily\tiny, rotate=25, anchor=east},
+    nodes near coords, nodes near coords style={font=\ttfamily\tiny, rotate=90, anchor=west},
+    point meta=explicit symbolic,
+    ymin=0.01, ymax=800000, grid=major, grid style={slatebar!30}
+]
+\addplot[fill=aryogreen] coordinates {
+    (TierA,0.0174) [17.4ns]
+    (XDP,0.0434) [43.4ns]
+    (Wasm3-Bin,0.0479) [47.9ns]
+    (Wasm3-Txt,0.6279) [628ns]
+};
+\addplot[fill=aryocrimson] coordinates {
+    (Zeek,42.1) [42.1us]
+    (Suricata-SS,44.44) [44.4us]
+    (Auditd,510) [0.51ms]
+    (Suricata-10K,1295.3) [1.30ms]
+    (Falco,61400) [61.4ms]
+    (Tetragon,61570) [61.6ms]
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Head-to-head same-machine latency (log scale): Sentinel Tier~A/0/1 (\textcolor{aryogreen}{green}) vs.\ Zeek~9.0.2, Suricata~8.0.3, \texttt{auditd}, Falco, and Tetragon~v1.8.0 (\textcolor{aryocrimson}{crimson}).}
+\label{fig:world_cmp}
+\end{figure}
+
+\begin{table*}[!t]
+\caption{Comprehensive Head-to-Head Evaluation Against Established World Applications (Same Linux Host)}
+\label{tab:world_full}
+\centering
+\scriptsize
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+\textbf{System / Engine} & \textbf{Evaluated Workload} & \textbf{Latency / Time} & \textbf{Memory / Footprint} & \textbf{Inline Block} & \textbf{1B Tamper Catch} \\
+\midrule
+\textbf{Sentinel Tier~A Native C++20} & 100K binary CPS frames & \textbf{16.6--18.2\,ns} & 21.8--26.3\,KB \texttt{.so} & $\checkmark$ & $\times$ (raw \texttt{.so}) \\
+\textbf{Sentinel Tier~0 \texttt{xdp\_drop.o}~\cite{saberifard2026zenodo}} & IP flood + GTP-U slice & \textbf{43.4\,ns/pkt} & 227--739\,B JIT & $\checkmark$ (Pre-\texttt{sk\_buff}) & $\checkmark$ (\texttt{.spkg} 100\%) \\
+\textbf{Sentinel Tier~1 Wasm3 (\texttt{21} bin)} & 2.5M \texttt{libm3.a} frames & \textbf{37.9--61.3\,ns} & 1.91--2.89\,KB \texttt{.spkg} & $\checkmark$ (Sandbox) & $\checkmark$ (\texttt{.spkg} 100\%) \\
+\textbf{Sentinel Tier~0 \texttt{SIGKILL}~\cite{saberifard2026zenodo}} & Live $W\oplus X$ race & \textbf{435.7\,ns/call} & 0\,MB userspace & $\checkmark$ (0.0\% surv.) & $\checkmark$ (\texttt{.spkg} 100\%) \\
+\midrule
+Linux \texttt{nftables} & 100 IP drop rules & 9.02\,ms apply & Kernel table & $\checkmark$ (L3/L4 only) & Host root only \\
+Zeek~9.0.2 (\texttt{zeek/zeek}) & 10K mixed OT/5G PCAP & 42.1\,$\mu$s/pkt (421\,ms) & 701\,MB container & $\times$ (Passive) & $\times$ \\
+Suricata~8.0.3 (10K / SS~\cite{saberifard2026zenodo}) & 10K PCAP / steady-state & 1,295.3 / 44.44\,$\mu$s/pkt & 529.9--626.5\,MiB RSS & $\triangle$ (AF\_Pkt/NFQ) & $\times$ \\
+Linux \texttt{auditd}~\cite{saberifard2026zenodo} & Live $W\oplus X$ / 500K vault & 0.51\,ms / 2.20M EPS & 46.41\,MB log & $\times$ (100\% surv.) & 0.0\% \\
+CNCF Falco~\cite{falco2025,saberifard2026zenodo} & Live $W\oplus X$ / 500K JSONL & 61.4\,ms / 731.5K EPS & 147.5\,MB RSS & $\times$ (100\% surv.) & 0.0\% \\
+Cilium Tetragon~v1.8.0~\cite{tetragon2025,saberifard2026zenodo} & Default $W\oplus X$ telemetry & 61.57\,ms & 104.9\,MB RSS & $\triangle$ (policy req.) & $\times$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Standards and Regulatory Traceability of Signed Multi-Tier \texttt{.spkg} Hot-Patching}
+\label{tab:reg_map}
+\centering
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Standard / Mandate} & \textbf{Control Requirement} & \textbf{Verified Sentinel \texttt{.spkg} Artifact \& Evidence} \\
+\midrule
+IEC~62443-4-2~\cite{iec62443} & Software integrity \& L7 OT filtering & Ed25519 \texttt{ARYOSPKG} ($100\%$ 1B catch) + 10 OT Wasm3 guards ($37.9\text{--}250.6\,\text{ns}$) \\
+EU NIS2 / CRA~\cite{eunis2} & Rapid vulnerability patching \& provenance & \texttt{0.0\,ms} loop-restart hot-swap + auditable source + \texttt{tracepoint\_live\_sbom\_exec} \\
+3GPP TS~29.281~\cite{3gpp29281} & GTP-U TEID \& slice boundary isolation & \texttt{xdp\_gtpu\_teid\_slice\_guard} ($670\,\text{B}$ JIT) + \texttt{gtpu\_ext\_hdr\_guard} ($61.2\,\text{ns}$) \\
+IEC~61508 / IEEE~1588~\cite{iec61508} & Determinism \& clock integrity & \texttt{xdp\_ptp\_grandmaster\_pin} ($545\,\text{B}$ JIT) + \texttt{ethercat\_lrw\_guard} ($56.9\,\text{ns}$) \\
+HIPAA / Clinical Safety & Zero-leak privacy \& HL7/DICOM integrity & \texttt{dicom\_dimse\_guard} ($50.0\,\text{ns}$) + \texttt{hl7\_mllp\_guard} ($627.9\,\text{ns}$) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Threats to Validity, Hardware Boundaries, and Conclusion}
+\label{sec:conclusion}
+To maintain strict experimental honesty, four boundaries bound this study: (i)~CO-RE eBPF objects were verified through the live Linux~7.0 kernel verifier (\texttt{bpftool prog loadall}) rather than attached to physical SmartNIC ASICs; (ii)~\texttt{sentinel-artifact test} executes static embedded vector checks while true Wasm3 bytecode execution ran in \texttt{libm3.a}; (iii)~virtualized VMware guest scheduling explains single-frame max tail outliers across both native C++20 and Wasm3; and (iv)~LuaJIT (\texttt{tier 2}) and physical \texttt{aarch64} edge targets remain scheduled future work.
+
+In summary, cryptographically sealed \texttt{.spkg} hot-patching resolves the long-standing trade-off between update agility, memory isolation, and wire speed: achieving $100.0\%$ tamper rejection, $12/12$ live Linux~7.0 kernel verifier acceptance ($6{,}028\,\text{B}$ total native JITed code), $862\times\text{--}1{,}109\times$ \texttt{libcore} panic-elision compression ($425\text{--}720\,\text{B}$ Wasm3), $37.9\text{--}61.3\,\text{ns}$ binary execution ($700\times$--$2{,}500\times$ faster than Zeek/Suricata), and $0.0\,\text{ms}$ packet-loop downtime.
