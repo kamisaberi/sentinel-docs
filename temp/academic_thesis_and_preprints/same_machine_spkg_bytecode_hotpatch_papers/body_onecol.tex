@@ -4,9 +4,9 @@ Critical infrastructure edge appliances---encompassing electrical substation rel
 
 Conventional update mechanisms impose an acute engineering trade-off across execution latency, memory isolation, update compactness, and supply-chain verification:
 \begin{enumerate}
-  \item \textbf{Monolithic Binary & Container Updates (\emph{Without} \texttt{.spkg}):} Shipping recompiled C++20 daemons (several megabytes) or full container layers consumes scarce industrial/satellite link bandwidth and forces process restarts that interrupt inline inspection.
+  \item \textbf{Monolithic Binary \& Container Updates (\emph{Without} \texttt{.spkg}):} Shipping recompiled C++20 daemons (several megabytes) or full container layers consumes scarce industrial/satellite link bandwidth and forces process restarts that interrupt inline inspection.
   \item \textbf{Unsigned Native Shared Libraries (\texttt{.so}):} Loading dynamically compiled native dissectors via \texttt{dlopen} reduces transfer size to tens of kilobytes, yet exposes host process memory to parser buffer defects~\cite{cowan1998stackguard,abadi2009cfi} and offers zero cryptographic proof against supply-chain tampering prior to execution.
-  \item \textbf{Heavyweight Userspace Monitors & Policy Daemons:} Established engines such as Suricata~\cite{albin2012suricata}, Zeek, CNCF Falco~\cite{falco2025}, Linux \texttt{auditd}, and default Cilium Tetragon telemetry~\cite{tetragon2025} either incur hundreds of megabytes of resident memory (RAM) or evaluate events asynchronously in userspace milliseconds after exploit completion~\cite{watson2007exploiting,garfinkel2003traps}.
+  \item \textbf{Heavyweight Userspace Monitors \& Policy Daemons:} Established engines such as Suricata~\cite{albin2012suricata}, Zeek, CNCF Falco~\cite{falco2025}, Linux \texttt{auditd}, and default Cilium Tetragon telemetry~\cite{tetragon2025} either incur hundreds of megabytes of resident memory (RAM) or evaluate events asynchronously in userspace milliseconds after exploit completion~\cite{watson2007exploiting,garfinkel2003traps}.
 \end{enumerate}
 
 To resolve these constraints simultaneously, this paper designs, implements, and empirically evaluates **cryptographically sealed multi-tier bytecode hot-patching via \texttt{ARYOSPKG} (\texttt{.spkg}) envelopes** inside the Blackbox Sentinel ecosystem. Extending our open research lineage---Blackbox Sentinel (CERN/Zenodo \texttt{10.5281/zenodo.23598779})~\cite{saberifard2026zenodo}, 14-Dimensional Sentinel-Lab (SSRN \texttt{10.2139/ssrn.7753821})~\cite{saberifard2026sentinel14d}, \texttt{Sentinel-50-CPS v1.0.0}~\cite{saberifard2026sentinel50}, \texttt{Sentinel-CPS-Qual v2.0}~\cite{saberifard2026qualv2}, and our same-machine OT/SOC/XAI benchmarks~\cite{saberifard2026otbench,saberifard2026socbench,saberifard2026xaibench}---we construct **37 real executable \texttt{.spkg} payloads** spanning **12 CO-RE eBPF kernel vaccines (\texttt{tier 0})** and **25 Rust \texttt{\#![no\_std]} WebAssembly dissectors (\texttt{tier 1})**, and evaluate them on identical Linux silicon against legacy un-packaged deployments and established world applications.
@@ -44,7 +44,6 @@ Era~V unifies deterministic sub-microsecond containment, zero-heap edge AI, and 
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccccccc@{}}
 \toprule
 \textbf{Era} & \textbf{System / Paradigm} & \textbf{Pre-\texttt{sk\_buff}} & \textbf{Sync W\textasciicircum X} & \textbf{Sandboxed} & \textbf{Ed25519} & \textbf{Zero-Restart} & \textbf{Hot-Patch} & \textbf{Audit Src} & \textbf{RAM} \\
@@ -60,7 +59,7 @@ Era IV & Raw Native \texttt{.so} (\texttt{dlopen}) & $\times$ & $\times$ & $\tim
 Era IV & Unsigned \texttt{wasm3} Binary & $\times$ & $\times$ & $\checkmark$ (Wasm3) & $\times$ (0.0\%) & $\checkmark$ & 425--720\,B & $\times$ & $<1\,\text{MB}$ \\
 \rowcolor{aryotint} \textbf{Era V} & \textbf{Blackbox Sentinel (\texttt{.spkg} Tier~0+1)} & \textbf{$\checkmark$ (43.4\,ns)} & \textbf{$\checkmark$ (435.7\,ns)} & \textbf{$\checkmark$ (eBPF+Wasm3)} & \textbf{$\checkmark$ (100\%)} & \textbf{$\checkmark$ (0.0\,ms)} & \textbf{1.9--10.8\,KB} & \textbf{$\checkmark$} & \textbf{0--60\,MB} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \section{Architecture, Formal Guarantees, and Compiler Discipline}
@@ -118,7 +117,6 @@ Table~\ref{tab:taxonomy} maps all 37 executable \texttt{.spkg} payloads across f
 \label{tab:taxonomy}
 \centering
 \scriptsize
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccl@{}}
 \toprule
 \textbf{Domain / Sector} & \textbf{Tier~0 eBPF} & \textbf{Tier~1 Wasm3} & \textbf{Enforced Inline Mitigations \& Protocol Checks} \\
@@ -129,7 +127,7 @@ Telecom, Timing \& Finance & 3 (XDP) & 7 & 3GPP GTP-U TEID/ext-hdr bounds, BGP N
 Clinical \& Edge Vision & --- & 4 & GigE Vision GVCP \texttt{WRITEREG/WRITEMEM}, RTSP \texttt{TEARDOWN}/traversal, DICOM \texttt{A-ABORT}, HL7 MLLP \texttt{RXO|OVERRIDE} / \texttt{OBX|TAMPER} \\
 Host Kernel, Cgroup \& TC & 6 & --- & BPF-LSM \texttt{file\_mprotect}/\texttt{bprm} $W\oplus X$, canary \texttt{file\_open}, IMDS \texttt{169.254.169.254} SSRF, Tor/SOCKS egress, \texttt{tc} SYN policer, \texttt{CPUMAP} steering, Live-SBOM tracepoints \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \textbf{Eliminating Hidden \texttt{libcore} Panic Bloat.} Even with \texttt{-C panic=abort}, unchecked slice patterns (\texttt{\&buf[1..5]}, \texttt{buf[off]}, or \texttt{h.len() - n.len()}) inside loops link \texttt{core::panicking::panic\_bounds\_check} and \texttt{core::fmt} from \texttt{libcore}. Table~\ref{tab:elision} records our exact before/after optimization on the three affected modules, cutting payload size by $862\times\text{--}1{,}109\times$ and reducing signed \texttt{.spkg} bundle size from $\sim 622\,\text{KB}$ to $2.5\text{--}2.9\,\text{KB}$.
@@ -147,7 +145,7 @@ Host Kernel, Cgroup \& TC & 6 & --- & BPF-LSM \texttt{file\_mprotect}/\texttt{bp
 \texttt{rtsp\_sdp\_guard} & 620,493 & 703 & 2,495 & \textbf{882.6$\times$} \\
 \texttt{hl7\_mllp\_guard} & 620,537 & 720 & 2,890 & \textbf{861.9$\times$} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \section{Experimental Setup and Benchmark Suite}
@@ -239,7 +237,6 @@ Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu
 \centering
 \scriptsize
 \setlength{\tabcolsep}{4.5pt}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
 \textbf{Artifact} & \textbf{Hook / Protocol} & \textbf{.bpf.o (B)} & \textbf{.spkg (B)} & \textbf{Verify (ms)} & \textbf{Kernel Load (ms)} & \textbf{Xlated (B)} & \textbf{JITed (B)} & \textbf{Verifier} \\
@@ -257,7 +254,7 @@ Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu
 \texttt{xdp\_quic\_amplification\_guard} & \texttt{xdp} QUIC Initial & 5,472 & 8,346 & 3.01 & 13.68 & 624 & 399 & \textbf{PASS} \\
 \texttt{tracepoint\_live\_sbom\_exec} & \texttt{tp/execve}, \texttt{mprotect} & 5,264 & 7,746 & 3.18 & 10.89 & 680 & 411 & \textbf{PASS} \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \subsection{RQ3: Wasm3 vs.\ Native C++20 and Core-Pinning Tail Analysis (Stage~2)}
@@ -294,7 +291,6 @@ Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} present all 25 Wasm3 
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrrrr@{}}
 \toprule
 \textbf{Module} & \textbf{Sector} & \textbf{.wasm (B)} & \textbf{.spkg (B)} & \textbf{Load ($\mu$s)} & \textbf{Unpin (ns)} & \textbf{Pin Mean} & \textbf{Pin p50} & \textbf{Pin p95} & \textbf{Pin p99} & \textbf{Pin Max} \\
@@ -325,7 +321,7 @@ Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} present all 25 Wasm3 
 \texttt{dicom\_dimse\_guard} & Vis/Med & 481 & 2,191 & 48.7 & 48.9 & 50.0 & 46.0 & 59.0 & 64.0 & 32,088 \\
 \texttt{hl7\_mllp\_guard} & Vis/Med & 720 & 2,890 & 96.2 & 634.7 & 627.9 & 580.0 & 608.0 & 686.0 & 970,892 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \subsection{RQ4: Head-to-Head Comparison Against External World Applications (Stage~4)}
@@ -369,7 +365,6 @@ Figure~\ref{fig:world_cmp} and Table~\ref{tab:world_full} contrast our multi-tie
 \label{tab:world_full}
 \centering
 \scriptsize
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrcc@{}}
 \toprule
 \textbf{System / Engine} & \textbf{Evaluated Workload} & \textbf{Latency / Time} & \textbf{Memory / Footprint} & \textbf{Inline Block} & \textbf{1B Tamper Catch} \\
@@ -386,7 +381,7 @@ Linux \texttt{auditd}~\cite{saberifard2026zenodo} & Live $W\oplus X$ / 500K vaul
 CNCF Falco~\cite{falco2025,saberifard2026zenodo} & Live $W\oplus X$ / 500K JSONL & 61.4\,ms / 731.5K EPS & 147.5\,MB RSS & $\times$ (100\% surv.) & 0.0\% \\
 Cilium Tetragon~v1.8.0~\cite{tetragon2025,saberifard2026zenodo} & Default $W\oplus X$ telemetry & 61.57\,ms & 104.9\,MB RSS & $\triangle$ (policy req.) & $\times$ \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \begin{table}[htbp]
@@ -394,7 +389,6 @@ Cilium Tetragon~v1.8.0~\cite{tetragon2025,saberifard2026zenodo} & Default $W\opl
 \label{tab:reg_map}
 \centering
 \scriptsize
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
 \textbf{Standard / Mandate} & \textbf{Control Requirement} & \textbf{Verified Sentinel \texttt{.spkg} Artifact \& Evidence} \\
@@ -405,7 +399,7 @@ EU NIS2 / CRA~\cite{eunis2} & Rapid vulnerability patching \& provenance & \text
 IEC~61508 / IEEE~1588~\cite{iec61508} & Determinism \& clock integrity & \texttt{xdp\_ptp\_grandmaster\_pin} ($545\,\text{B}$ JIT) + \texttt{ethercat\_lrw\_guard} ($56.9\,\text{ns}$) \\
 HIPAA / Clinical Safety & Zero-leak privacy \& HL7/DICOM integrity & \texttt{dicom\_dimse\_guard} ($50.0\,\text{ns}$) + \texttt{hl7\_mllp\_guard} ($627.9\,\text{ns}$) \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
 
 \section{Threats to Validity, Hardware Boundaries, and Conclusion}
