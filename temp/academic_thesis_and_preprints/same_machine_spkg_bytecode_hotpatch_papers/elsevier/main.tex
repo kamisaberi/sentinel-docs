@@ -39,9 +39,9 @@ Traditional update mechanisms force an untenable trade-off. Shipping monolithic 
 Extending our Blackbox Sentinel research lineage---including CERN/Zenodo \texttt{10.5281/zenodo.23598779}~\cite{saberifard2026zenodo}, SSRN \texttt{10.2139/ssrn.7753821}~\cite{saberifard2026sentinel14d}, \texttt{Sentinel-50-CPS}~\cite{saberifard2026sentinel50}, \texttt{Sentinel-CPS-Qual v2.0}~\cite{saberifard2026qualv2}, and same-machine OT/SOC/XAI evaluations~\cite{saberifard2026otbench,saberifard2026socbench,saberifard2026xaibench}---this study evaluates **signed multi-tier bytecode hot-patching via \texttt{ARYOSPKG} (\texttt{.spkg})** on identical host silicon. We empirically answer four research questions:
 \begin{itemize}
   \item \textbf{RQ1 (Without vs.\ With \texttt{.spkg}):} What concrete payload size, reload downtime, and 1-byte tamper-detection differences arise between legacy native/unsigned updates and signed \texttt{.spkg} envelopes?
-  \item \textbf{RQ2 (Kernel Verifier & JIT Footprint):} Do real CO-RE eBPF \texttt{.bpf.o} vaccines pass the live Linux~7.0 kernel verifier across LSM, cgroup, tc, XDP, and tracepoint hooks while preserving compact \texttt{.BTF} relocations?
+  \item \textbf{RQ2 (Kernel Verifier \& JIT Footprint):} Do real CO-RE eBPF \texttt{.bpf.o} vaccines pass the live Linux~7.0 kernel verifier across LSM, cgroup, tc, XDP, and tracepoint hooks while preserving compact \texttt{.BTF} relocations?
   \item \textbf{RQ3 (Sandboxed Wasm3 vs.\ Native C++20):} What latency and code-size penalties arise when executing Rust \texttt{\#![no\_std]} dissectors inside embedded \texttt{wasm3} (\texttt{libm3.a}) versus native C++20 across 25 diverse protocols?
-  \item \textbf{RQ4 (External World Comparison & Tail Stability):} How do multi-tier \texttt{.spkg} guards compare against Suricata~8.0.3, Zeek~9.0.2, \texttt{nftables}, Falco, and Tetragon on the same machine, and does CPU pinning eliminate hypervisor preemption tails?
+  \item \textbf{RQ4 (External World Comparison \& Tail Stability):} How do multi-tier \texttt{.spkg} guards compare against Suricata~8.0.3, Zeek~9.0.2, \texttt{nftables}, Falco, and Tetragon on the same machine, and does CPU pinning eliminate hypervisor preemption tails?
 \end{itemize}
 
 \section{Research History and Related Work}
@@ -160,7 +160,7 @@ Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu
 \end{tabular}
 \end{table*}
 
-\subsection{RQ3 & RQ4: Wasm3 vs.\ Native C++20, Core Pinning, and External Tools (Stages~2 & 4)}
+\subsection{RQ3 & RQ4: Wasm3 vs.\ Native C++20, Core Pinning, and External Tools (Stages~2 \& 4)}
 Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} summarize all 25 Wasm3 dissectors across $2{,}500{,}000$ unpinned and $2{,}500{,}000$ core-pinned (\texttt{taskset -c 0}) frames alongside matched C++20 native baselines:
 \begin{itemize}
     \item \textbf{Binary vs.\ Text Scaling:} Fixed-offset binary dissectors ($21/25$) run in $37.9\text{--}61.3\,\text{ns}$ pinned mean ($51.0\text{--}81.0\,\text{ns}$ p99)---only $2.13\times\text{--}3.36\times$ slower than native C++20 ($16.6\text{--}18.2\,\text{ns}$). Text/substring scanners (\texttt{mqtt\_sparkplugb}, \texttt{rtsp\_sdp}, \texttt{hl7\_mllp}) take $250.6\text{--}627.9\,\text{ns}$ ($20.59\times$ native on HL7).
