@@ -1,0 +1,26 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\usepackage{booktabs,array,siunitx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{pbtheorem}{Theorem}
+\newcommand{\figw}{\columnwidth}
+\emergencystretch=3.0em \sloppy
+\begin{document}
+\title{From Synthetic Manifolds to Real Public Telemetry: Calibrated 100-Pillar L3 ONNX Anomaly Detection on Edge CPUs}
+\author{Kamran Saberifard}
+\affiliation{\institution{Department of Computer Engineering, Mehr Astan University}\city{Astaneh-ye Ashrafiyeh}\country{Iran}}
+\email{kamran.saberifard@stu.mehrastan.ac.ir}
+\begin{abstract}
+We audit 23 synthetic ONNX placeholders and train 100 backward-compatible opset-17 $[1,32]\!\to\![1,32]$ autoencoders (\nolinkurl{962,600}\,B) covering all 100 canonical pillars across 11 verified real public benchmarks (ESA OPSSAT-AD, NASA MSL, HAI 23.05, BATADAL, ELECTRON IEC-104, BETH, Loghub HDFS/BGL, WiFi CSI, Industrial 570-ch, and GenAI guardrails). We establish 100/100 ORT/OpenVINO parity, cut mean ECE $3.37\times$ ($0.23909\to 0.07102$), formalize rare-class Platt sign inversion, report noise/drift/dropout/FGSM/PGD-10 robustness without point-adjust inflation, and compare against four external baselines.
+\end{abstract}
+\keywords{cyber-physical security, anomaly detection, ONNX Runtime, Platt calibration, adversarial robustness}
+\maketitle
+\input{../body_twocol.tex}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}

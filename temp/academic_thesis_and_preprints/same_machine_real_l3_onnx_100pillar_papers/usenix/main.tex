@@ -1,0 +1,23 @@
+\documentclass[letterpaper,twocolumn,10pt]{article}
+\usepackage{usenix2019_v3}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,xcolor,siunitx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{pbtheorem}{Theorem}
+\newcommand{\figw}{\columnwidth}
+\emergencystretch=3.0em \sloppy
+\begin{document}
+\title{\Large \bf From Synthetic Manifolds to Real Public Telemetry:\\Calibrated 100-Pillar L3 ONNX Anomaly Detection on Edge CPUs}
+\author{{\rm Kamran Saberifard}\\Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
+\maketitle
+\begin{abstract}
+We present an empirical systems study replacing 23 synthetic-manifold L3 autoencoders with 100 real-data-trained single-file opset-17 $[1,32]\!\to\![1,32]$ ONNX models (\nolinkurl{962,600}\,B) evaluated across 11 verified real public benchmarks (incl.\ ESA OPSSAT-AD, NASA MSL, HAI 23.05, BATADAL, ELECTRON IEC-104, BETH, Loghub HDFS/BGL, WiFi CSI, Industrial 570-ch, and GenAI guardrails). Zero point-adjust scoring, cross-runtime parity ($\max|\Delta|\le 1.07\times 10^{-6}$), $3.37\times$ ECE reduction, rare-class negative-slope Platt inversion, FGSM/PGD-10 fragility, and ORT vs.\ OpenVINO batch-1 latency ($3.0\times$--$3.8\times$ advantage for ORT) are reported verbatim.
+\end{abstract}
+\input{../body_twocol.tex}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

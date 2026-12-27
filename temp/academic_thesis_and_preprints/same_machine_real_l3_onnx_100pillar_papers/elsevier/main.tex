@@ -1,0 +1,30 @@
+\documentclass[final,3p,times,twocolumn]{elsarticle}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,xcolor,siunitx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{pbtheorem}{Theorem}
+\newcommand{\figw}{\columnwidth}
+\emergencystretch=3.0em \sloppy
+\journal{Computers \& Security}
+\begin{document}
+\begin{frontmatter}
+\title{From Synthetic Manifolds to Real Public Telemetry: Calibrated 100-Pillar L3 ONNX Anomaly Detection, Rare-Class Platt Inversion, and Adversarial Robustness on Edge CPUs}
+\author[mau]{Kamran Saberifard\corref{cor1}}
+\ead{kamran.saberifard@stu.mehrastan.ac.ir}
+\cortext[cor1]{Corresponding author.}
+\address[mau]{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
+\begin{abstract}
+Edge cyber-physical defenders require calibrated, sub-\SI{25}{\micro\second} neural anomaly detectors backed by real-world empirical rigor rather than synthetic periodic benchmarks. We audit our 23 legacy synthetic ONNX models, reconcile all 100 compile-time pillars (\texttt{P01}--\texttt{P100}) in \nolinkurl{century.hpp}, and train 100 distinct single-file opset-17 $[1,32]\!\to\![1,32]$ autoencoders (\nolinkurl{962,600}\,B total) across 11 verified real public datasets including ESA OPSSAT-AD, NASA MSL, HAI 23.05, BATADAL, ELECTRON IEC-104, BETH eBPF, Loghub HDFS/BGL, Zenodo WiFi CSI, Industrial 570-ch, and coupled GenAI guardrails. Without point-adjust inflation, we achieve 100/100 ONNX Runtime/OpenVINO parity ($\max|\Delta|\le 1.07\times 10^{-6}$), cut mean ECE by $3.37\times$ ($0.23909 \to 0.07102$), uncover and formalize rare-class negative-slope Platt inversion, evaluate noise/drift/dropout/FGSM/PGD-10 evasion, and compare against Isolation Forest, PCA-RE, \nolinkurl{HistGradientBoosting}, and Random Forest on identical splits.
+\end{abstract}
+\begin{keyword}
+cyber-physical security \sep ONNX Runtime \sep anomaly detection \sep Platt calibration \sep adversarial robustness \sep Control Barrier Functions
+\end{keyword}
+\end{frontmatter}
+\input{../body_twocol.tex}
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,27 @@
+\documentclass[runningheads]{llncs}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,xcolor,siunitx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{pbtheorem}{Theorem}
+\newcommand{\figw}{0.94\textwidth}
+\emergencystretch=3.0em \sloppy
+\begin{document}
+\title{From Synthetic Manifolds to Real Public Telemetry: Calibrated 100-Pillar L3 ONNX Anomaly Detection on Edge CPUs}
+\titlerunning{Calibrated 100-Pillar L3 ONNX Anomaly Detection}
+\author{Kamran Saberifard}
+\authorrunning{K. Saberifard}
+\institute{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+\email{kamran.saberifard@stu.mehrastan.ac.ir}}
+\maketitle
+\begin{abstract}
+We replace 23 legacy synthetic-manifold ONNX placeholders with 100 real-data-trained opset-17 $[1,32]\!\to\![1,32]$ autoencoders (\nolinkurl{962,600}\,B) covering all 100 canonical pillars across 11 verified public datasets (ESA OPSSAT-AD, NASA MSL, HAI 23.05, BATADAL, ELECTRON IEC-104, BETH, Loghub HDFS/BGL, WiFi CSI, Industrial 570-ch, and GenAI guardrails). All 100/100 models pass ORT/OpenVINO parity ($\max|\Delta|\le 1.07\times 10^{-6}$), cut mean ECE $3.37\times$ ($0.23909\to 0.07102$), and are evaluated under uninflated stress, FGSM/PGD-10 evasion, L2-vs-L3 ablation, and four external ML baselines.
+\keywords{Anomaly detection \and ONNX Runtime \and Platt calibration \and Cyber-physical security \and Adversarial robustness}
+\end{abstract}
+\input{../body_onecol.tex}
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}
