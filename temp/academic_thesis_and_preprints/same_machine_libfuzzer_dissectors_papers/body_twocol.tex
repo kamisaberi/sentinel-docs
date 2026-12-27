@@ -149,7 +149,7 @@ Replay \nolinkurl{diff.pcap} through naive offset model, \nolinkurl{TShark 4.6.4
 
 All benchmarks ran on Ubuntu 26.04 LTS (Linux 7.0+, 16 vCPUs on Intel Core i9-14900K, 60 GiB RAM, Clang 21.1.8, TShark 4.6.4, Suricata 8.0.3).
 
-\subsection{Stage 1: 50.70M Sanitized \nolinkurl{libFuzzer} Campaign Results}
+\subsection{Stage 1: 50.70M Sanitized libFuzzer Campaign Results}
 
 Table~\ref{tab:s1} and Figure~\ref{fig:cov} present all five coverage-guided fuzzing campaigns verbatim. Total live sanitized executions reached \textbf{50,702,246} with \textbf{0 crashes, 0 UB traps, and 0 hangs}. Coverage expanded most strongly on \nolinkurl{ccsds-guard} ($129\!\to\!442$, $3.43\times$), \nolinkurl{motion-guard} ($83\!\to\!246$, $2.96\times$), \nolinkurl{vision-guard} ($128\!\to\!333$, $2.60\times$), and \nolinkurl{net-guard} ($160\!\to\!381$, $2.38\times$), while \nolinkurl{ics-guard} reached the highest raw throughput at \SI{1017746.2}{}~exec/s ($13{,}230{,}701$ runs).
 
@@ -374,6 +374,82 @@ Table~\ref{tab:covapp} records sampled \nolinkurl{libFuzzer} edge-coverage check
 \nolinkurl{vision-guard} & 149,530 & 223 & 240 & 49,843 & 62 \\
 \nolinkurl{vision-guard} & 269,204 & 244 & 261 & 89,734 & 81 \\
 \nolinkurl{vision-guard} & 454,046 & 259 & 276 & 151,348 & 108 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\caption{Table A2: Complete Inventory of All 62 Structured Golden Seed Vectors Inside \nolinkurl{~/.sentinel/fuzz_corpora/paper_c/}.}
+\label{tab:seedapp}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+\textbf{Guard} & \textbf{Seed Name} & \textbf{Selector Byte} & \textbf{Wire Bytes} & \textbf{Class} \\
+\midrule
+\nolinkurl{ics} & \nolinkurl{cart_malformed_count} & 0 & 24 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{cart_malformed_trunc} & 0 & 11 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{cart_valid_p31} & 0 & 48 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{empty_frame} & 0 & 0 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{hvdc_trunc} & 0 & 6 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{hvdc_valid} & 0 & 44 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{iec104_bad_len_tcp} & 1 & 59 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{iec104_cmd_tcp} & 1 & 70 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{iec104_startdt_tcp} & 1 & 60 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{modbus_bad_doff_tcp} & 1 & 66 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{modbus_bad_ihl_tcp} & 1 & 66 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{modbus_mbap_lie_tcp} & 1 & 66 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{modbus_read_raw} & 0 & 12 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{modbus_read_tcp} & 1 & 66 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{modbus_write_fc06_tcp} & 1 & 66 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{s7_cotp_valid_tcp} & 1 & 76 & valid/nominal \\
+\nolinkurl{ics} & \nolinkurl{s7_trunc_raw} & 0 & 6 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{s7_write_mal_tcp} & 1 & 79 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{sync_breach} & 0 & 28 & malformed/edge \\
+\nolinkurl{ics} & \nolinkurl{tiny_3b} & 0 & 3 & malformed/edge \\
+\nolinkurl{ccsds} & \nolinkurl{cart_aero_malformed} & 0 & 6 & malformed/edge \\
+\nolinkurl{ccsds} & \nolinkurl{cart_aero_nan} & 0 & 32 & malformed/edge \\
+\nolinkurl{ccsds} & \nolinkurl{ccsds_bad_ihl_udp} & 1 & 59 & malformed/edge \\
+\nolinkurl{ccsds} & \nolinkurl{ccsds_tc_raw} & 0 & 17 & valid/nominal \\
+\nolinkurl{ccsds} & \nolinkurl{ccsds_tc_trunc_udp} & 1 & 46 & malformed/edge \\
+\nolinkurl{ccsds} & \nolinkurl{ccsds_tc_udp} & 1 & 59 & valid/nominal \\
+\nolinkurl{ccsds} & \nolinkurl{coop_hvdc_passthrough} & 0 & 44 & valid/nominal \\
+\nolinkurl{ccsds} & \nolinkurl{empty_frame} & 0 & 0 & malformed/edge \\
+\nolinkurl{ccsds} & \nolinkurl{stanag_nan_udp} & 1 & 74 & malformed/edge \\
+\nolinkurl{ccsds} & \nolinkurl{stanag_safe_udp} & 1 & 74 & valid/nominal \\
+\nolinkurl{net} & \nolinkurl{cart_net_malformed} & 0 & 7 & malformed/edge \\
+\nolinkurl{net} & \nolinkurl{empty_frame} & 2 & 0 & malformed/edge \\
+\nolinkurl{net} & \nolinkurl{goose_ber_lie} & 0 & 32 & malformed/edge \\
+\nolinkurl{net} & \nolinkurl{goose_l2_valid} & 0 & 39 & valid/nominal \\
+\nolinkurl{net} & \nolinkurl{goose_l2_vlan} & 0 & 43 & valid/nominal \\
+\nolinkurl{net} & \nolinkurl{gtpu_ext_lie_udp} & 2 & 63 & malformed/edge \\
+\nolinkurl{net} & \nolinkurl{gtpu_trunc_udp} & 2 & 45 & malformed/edge \\
+\nolinkurl{net} & \nolinkurl{gtpu_valid_udp} & 2 & 58 & valid/nominal \\
+\nolinkurl{net} & \nolinkurl{itch_order_tcp} & 3 & 94 & valid/nominal \\
+\nolinkurl{net} & \nolinkurl{oran_raw_sctp} & 4 & 32 & valid/nominal \\
+\nolinkurl{net} & \nolinkurl{pqc_tls_tcp} & 3 & 123 & valid/nominal \\
+\nolinkurl{net} & \nolinkurl{pqc_tls_trunc} & 3 & 60 & malformed/edge \\
+\nolinkurl{net} & \nolinkurl{sv_l2_raw} & 1 & 32 & valid/nominal \\
+\nolinkurl{motion} & \nolinkurl{canfd_overlen} & 0 & 24 & malformed/edge \\
+\nolinkurl{motion} & \nolinkurl{canfd_valid} & 0 & 16 & valid/nominal \\
+\nolinkurl{motion} & \nolinkurl{cart_motion_malformed} & 3 & 9 & malformed/edge \\
+\nolinkurl{motion} & \nolinkurl{empty_frame} & 0 & 0 & malformed/edge \\
+\nolinkurl{motion} & \nolinkurl{ethercat_l2} & 2 & 32 & valid/nominal \\
+\nolinkurl{motion} & \nolinkurl{ethercat_lie} & 2 & 24 & malformed/edge \\
+\nolinkurl{motion} & \nolinkurl{ethercat_vlan} & 2 & 36 & valid/nominal \\
+\nolinkurl{motion} & \nolinkurl{mot1_shm} & 1 & 44 & valid/nominal \\
+\nolinkurl{motion} & \nolinkurl{surg_shm} & 1 & 44 & valid/nominal \\
+\nolinkurl{vision} & \nolinkurl{cart_vision_malformed} & 4 & 5 & malformed/edge \\
+\nolinkurl{vision} & \nolinkurl{empty_frame} & 3 & 0 & malformed/edge \\
+\nolinkurl{vision} & \nolinkurl{gige_gvcp_lie_udp} & 2 & 54 & malformed/edge \\
+\nolinkurl{vision} & \nolinkurl{gige_gvcp_udp} & 2 & 54 & valid/nominal \\
+\nolinkurl{vision} & \nolinkurl{rtsp_ok_tcp} & 3 & 110 & valid/nominal \\
+\nolinkurl{vision} & \nolinkurl{rtsp_polyglot_tcp} & 3 & 121 & malformed/edge \\
+\nolinkurl{vision} & \nolinkurl{rtsp_traversal_tcp} & 3 & 118 & malformed/edge \\
+\nolinkurl{vision} & \nolinkurl{shm_dms1} & 1 & 32 & valid/nominal \\
+\nolinkurl{vision} & \nolinkurl{shm_vis1} & 1 & 32 & valid/nominal \\
+\nolinkurl{vision} & \nolinkurl{v4l2_raw} & 0 & 128 & valid/nominal \\
 \bottomrule
 \end{tabular}}
 \end{table*}
