@@ -1,0 +1,266 @@
+\documentclass[5p,times]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\biboptions{numbers,sort&compress}
+\emergencystretch 3em
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+
+\definecolor{pNavy}{HTML}{0B2D48}
+\definecolor{pSteel}{HTML}{1E4E79}
+\definecolor{pTeal}{HTML}{0F766E}
+\definecolor{pAmber}{HTML}{B45309}
+\definecolor{pSlate}{HTML}{475569}
+
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\corref#1{}%
+  \def\@corref#1{}%
+  \def\cnotenum{}%
+}
+\makeatother
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\journal{Computers \& Security / Future Generation Computer Systems}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Signed Multi-Tier Bytecode Hot-Patching for Cyber-Physical Edge Appliances: Empirical Evaluation of CO-RE eBPF Vaccines and \texttt{\#![no\_std]} WebAssembly Dissectors}
+
+\author{Kamran Saberifard\corref{cor1}}
+\ead{kamran.saberifard@stu.mehrastan.ac.ir}
+\ead[url]{https://www.aryorithm.com}
+
+\cortext[cor1]{Corresponding author. Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran. Supplementary e-mails: \texttt{kamran.saberifard@aryorithm.com}, \texttt{kamisaberi@gmail.com}.}
+
+\address{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
+
+\begin{abstract}
+Critical infrastructure edge appliances require rapid rule and mitigation updates across heterogeneous industrial, aerospace, telecom, and clinical protocols without risking kernel instability, process crashes, or full firmware restarts. Monolithic C++ shared-library updates (\texttt{.so}) maximize hot-path throughput but expose host memory on bugs and require whole-binary validation, whereas conventional container restarts disrupt deterministic control loops. This paper designs, implements, and empirically evaluates a **signed multi-tier bytecode hot-patching architecture** unifying **12 Compile Once--Run Everywhere (CO-RE) eBPF/BTF kernel vaccines** (\texttt{tier 0}) and **25 Rust \texttt{\#![no\_std]} WebAssembly dissectors** (\texttt{tier 1}) inside Ed25519-sealed \texttt{ARYOSPKG} (\texttt{.spkg}) envelopes within the Blackbox Sentinel ecosystem. Across all 37 executable artifacts compiled with \texttt{clang 21.1.8} and \texttt{rustc 1.99.0}, stripped CO-RE eBPF ELF objects preserve \texttt{.BTF} and \texttt{.BTF.ext} metadata in $4{,}336\text{--}8{,}392\,\text{B}$ ($6{,}354\text{--}10{,}764\,\text{B}$ signed \texttt{.spkg}), while pure \texttt{\#![no\_std]} Rust dissectors compile to $425\text{--}720\,\text{B}$ (\texttt{.spkg} $1{,}910\text{--}2{,}890\,\text{B}$) after eliminating hidden \texttt{libcore} panic-formatting codegen ($862\times\text{--}1{,}109\times$ binary reduction from $\sim 620\,\text{KB}$). Every package passes Ed25519 signature verification in $2.46\text{--}6.41\,\text{ms}$ and achieves $100\%$ ($37/37$) 1-byte tamper rejection. Executing $2{,}500{,}000$ live frames ($100{,}000$ per dissector) inside the embedded \texttt{wasm3} interpreter (\texttt{libm3.a}) via \texttt{CTest} ($0.34\,\text{s}$ total) demonstrates $41.8\text{--}58.0\,\text{ns}$ mean ($52.0\text{--}68.0\,\text{ns}$ p99) enforcement across 21 binary protocols and $96.2\text{--}634.7\,\text{ns}$ mean across linear/text parsers, while revealing rare OS-scheduler preemption tail spikes ($51.8\text{--}182.8\,\mu\text{s}$ max) that motivate multi-sample hysteresis in watchdog quarantine policies.
+\end{abstract}
+
+\begin{keyword}
+eBPF CO-RE \sep WebAssembly \sep Wasm3 \sep Rust \texttt{no\_std} \sep Ed25519 \sep Hot-Patching \sep Cyber-Physical Systems \sep Protocol Dissectors
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+Operational Technology (OT), aerospace telemetry, 5G core user-plane functions, and clinical device gateways increasingly face zero-day protocol exploits and malformed-frame attacks targeting industrial stacks such as Modbus TCP, IEC~60870-5-104, DNP3, EtherCAT, IEC~61850 GOOSE, CCSDS, and HL7 MLLP \cite{saberifard2026ssrn,saberifard2026zenodo,cisa2024cross}. Deploying hot-patches to edge appliances presents a sharp systems trade-off between **execution speed**, **fault isolation**, **update compactness**, and **cryptographic supply-chain trust**.
+
+Native C++20 dissector plugins (\texttt{.so}) deliver tens-of-nanoseconds inspection latency \cite{saberifard2026ssrn}, yet distributing raw native machine code introduces architecture lock-in and memory-safety blast radius if an updated parser contains a bounds defect. Conversely, restarting user-space containers or updating full firmware images disrupts $1\,\text{kHz}$ physical control loops and requires megabyte-to-gigabyte bandwidth over constrained industrial or satellite links.
+
+To bridge this gap, the Blackbox Sentinel ecosystem partitions hot-patchable enforcement into signed \texttt{ARYOSPKG} (\texttt{.spkg}) envelopes \cite{saberifard2026zenodo} spanning:
+\begin{enumerate}
+    \item \textbf{Tier~0 --- In-Kernel CO-RE eBPF Vaccines (\texttt{ebpf\_vaccine}):} Portable \texttt{.bpf.o} ELF objects with BTF relocations enforcing pre-execution BPF-LSM memory/file locks, cgroup SSRF/egress blocks, \texttt{tc} SYN policing, tracepoint Live-SBOM monitoring, and \texttt{XDP\_DROP} filtering prior to socket-buffer allocation \cite{vieira2020fast,hoiland2018express,bpflsm2022}.
+    \item \textbf{Tier~1 --- Sandboxed Rust \texttt{\#![no\_std]} Wasm3 Dissectors (\texttt{hot\_rule}):} Sub-kilobyte WebAssembly modules running inside an embedded \texttt{wasm3} interpreter (\texttt{WasmSandbox}) with linear-memory isolation (\texttt{PKT\_OFFSET = 0x1000}), deterministic verdict enums (\texttt{PASS=0}, \texttt{ALERT=2}, \texttt{KERNEL\_DROP=3}), and execution-time watchdogs \cite{haas2017bringing,wasm3docs}.
+\end{enumerate}
+
+While prior system architectures describe these tiers conceptually, empirical end-to-end characterization across dozens of real compiled payloads remains scarce. This paper contributes:
+\begin{itemize}
+    \item Complete construction, BTF/export verification, and Ed25519 sealing of **37 real executable \texttt{.spkg} payloads** ($12$ CO-RE eBPF + $25$ Rust \texttt{\#![no\_std]} Wasm3) covering energy, aerospace, telecom, finance, robotics, vision, and medical protocols.
+    \item Quantitative identification and elimination of a **$1{,}109\times$ \texttt{libcore} panic-formatting codegen pitfall** in \texttt{\#![no\_std]} Rust Wasm3 dissectors ($620\,\text{KB} \to 559\text{--}720\,\text{B}$).
+    \item Controlled **2,500,000-frame live \texttt{wasm3} (\texttt{libm3.a}) benchmarks** ($100{,}000$ frames per module) quantifying binary vs.\ text protocol scaling ($41.8\text{--}58.0\,\text{ns}$ vs.\ $243.7\text{--}634.7\,\text{ns}$) and exposing OS-preemption tail-latency implications for \texttt{50\,$\mu$s} watchdog rules.
+    \item Honest engineering verification distinguishing static pre-flight checks inside the packaging CLI from true \texttt{libm3.a} execution and unattached ELF/BTF inspection.
+\end{itemize}
+
+\section{Architecture and Signed \texttt{.spkg} Envelope Contract}
+\label{sec:arch}
+
+Figure~\ref{fig:spkg_arch} depicts the multi-tier authoring, cryptographic sealing, and runtime dispatch architecture.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+    font=\sffamily\scriptsize,
+    box/.style={draw, rounded corners=2pt, fill=white, line width=0.7pt, align=center, inner sep=4pt, minimum height=1.1cm},
+    arr/.style={-{Stealth[length=4.5pt,width=3.6pt]}, line width=0.75pt, draw=pSlate},
+    darr/.style={-{Stealth[length=4.5pt,width=3.6pt]}, line width=0.7pt, dashed, draw=pTeal}
+]
+    \node[box, draw=pNavy, text width=3.55cm] (SRC) at (0, 1.5)
+        {\textbf{Authoring Sources}\\12 CO-RE \texttt{.bpf.c} (\texttt{clang 21.1.8})\\25 Rust \texttt{no\_std} \texttt{.rs} (\texttt{rustc 1.99.0})};
+    \node[box, draw=pSteel, text width=3.55cm] (ELF) at (4.4, 1.5)
+        {\textbf{Compiled Payloads}\\12 \texttt{.bpf.o} ($4.3\text{--}8.4\,\text{KB}$, \texttt{.BTF})\\25 \texttt{.wasm} ($425\text{--}720\,\text{B}$, 0 heap)};
+    \node[box, draw=pTeal, text width=3.75cm] (SPKG) at (8.9, 1.5)
+        {\textbf{Ed25519 \texttt{ARYOSPKG} Seal}\\\texttt{sentinel-artifact pack-raw}\\Manifest + Payload + Src + Vec\\Verify $2.46\text{--}6.41\,\text{ms}$ (1B reject)};
+    \node[box, draw=pAmber, text width=3.85cm] (RUN) at (13.6, 1.5)
+        {\textbf{Runtime Dispatch}\\Tier~0: Kernel BPF-LSM / XDP / TC\\Tier~1: \texttt{WasmSandbox} (\texttt{libm3.a})\\\texttt{PKT\_OFFSET=0x1000}, ABI \texttt{0/2/3}};
+
+    \draw[arr] (SRC.east) -- (ELF.west);
+    \draw[arr] (ELF.east) -- (SPKG.west);
+    \draw[arr] (SPKG.east) -- (RUN.west);
+\end{tikzpicture}
+\caption{End-to-end authoring, compilation, Ed25519 \texttt{ARYOSPKG} sealing, and two-tier runtime dispatch across all 37 executable hot-patch payloads.}
+\label{fig:spkg_arch}
+\end{figure*}
+
+\subsection{Cryptographic \texttt{ARYOSPKG} Container and Schema}
+Each \texttt{.spkg} bundle follows \nolinkurl{spkg.schema.json} (Draft 2020-12), storing four length-prefixed sections---\emph{JSON manifest}, \emph{compiled bytecode payload}, \emph{auditable source code}, and \emph{test vector}---sealed by an Ed25519 signature generated with \texttt{0600}-permissioned private keys (\texttt{sentinel-artifact pack-raw}). Manifests specify \texttt{id}, \texttt{name}, \texttt{version}, \texttt{kind} (\texttt{ebpf\_vaccine} or \texttt{hot\_rule}), integer \texttt{tier} (\texttt{0} or \texttt{1}), \texttt{target\_protocol}, \texttt{sla\_budget\_ns}, and the SHA-256 digest of the compiled payload.
+
+\subsection{Tier~0: CO-RE eBPF Compilation and BTF Preservation}
+All 12 kernel programs compile via \texttt{clang -g -O2 -target bpf -D\_\_TARGET\_ARCH\_x86} against kernel \texttt{vmlinux.h} BTF headers ($7{,}084{,}416\,\text{B}$ host \nolinkurl{/sys/kernel/btf/vmlinux} on Ubuntu~26.04 Linux~7.0) and are stripped with \texttt{llvm-strip -g} to discard DWARF debug tables while verifying retention of \texttt{.BTF} and \texttt{.BTF.ext} via \texttt{llvm-objdump -h}. Retaining \texttt{.BTF} allows kernel relocations across minor kernel revisions without shipping a host compiler to edge appliances.
+
+\subsection{Tier~1: Rust \texttt{\#![no\_std]} Wasm3 ABI and Panic-Elision Discipline}
+To execute safely inside \texttt{blackbox-sentinel}'s embedded \texttt{wasm3} sandbox (\nolinkurl{WasmSandbox.cpp}), each Rust dissector targets \texttt{wasm32-unknown-unknown} (\texttt{--edition 2021 --crate-type cdylib -C opt-level=s -C panic=abort}), allocates zero heap memory, and exports:
+\begin{equation}
+\texttt{sentinel\_dissect}(\texttt{ptr}: \texttt{*const u8},\; \texttt{len}: \texttt{u32}) \rightarrow \texttt{i32}
+\end{equation}
+Upon packet arrival, the host copies up to $\min(\text{len}, \text{mem\_size} - \texttt{0x1000})$ bytes into linear memory at scratch offset \texttt{0x1000} and invokes \texttt{m3\_CallV}, reading return verdicts aligned strictly to \texttt{include/sentinel/sdk/abi.hpp}:
+\begin{equation}
+\text{Verdict} \in \{\texttt{PASS}=0,\; \texttt{ALERT}=2,\; \texttt{KERNEL\_DROP}=3\}
+\end{equation}
+Note that aligning enum values early prevents silent downgrade bugs where returning \texttt{2} triggers only an alert rather than inline \texttt{KERNEL\_DROP} (\texttt{3}).
+
+\textbf{Eliminating \texttt{libcore} Panic-Formatting Codegen.} Even under \texttt{-C panic=abort}, unchecked slice expressions (\texttt{\&buf[1..5]}, \texttt{buf[off]}, or \texttt{h.len() - n.len()}) whose bounds LLVM cannot statically eliminate inside loops link \texttt{core::panicking::panic\_bounds\_check} and \texttt{core::fmt} machinery from \texttt{libcore}. Initially, three dissectors (\texttt{gtpu\_ext\_hdr\_guard}, \texttt{rtsp\_sdp\_guard}, \texttt{hl7\_mllp\_guard}) inflated from $\sim 500\,\text{B}$ to $620{,}026\text{--}620{,}537\,\text{B}$. Replacing indexed slices with \texttt{slice::get(...)} and \texttt{checked\_add} removed every panic branch cleanly, shrinking payloads to $559\,\text{B}$ ($1{,}109\times$), $703\,\text{B}$ ($882\times$), and $720\,\text{B}$ ($862\times$), respectively.
+
+\section{Experimental Evaluation}
+\label{sec:eval}
+
+\subsection{Host Toolchain and Measurement Protocol}
+All builds and benchmarks ran on a 16-vCPU VMware guest (\texttt{Intel Core i9-14900K}, \texttt{avx2}/\texttt{avx\_vnni}, $60\,\text{GiB}$ RAM, Ubuntu~26.04, GCC~15.2.0, \texttt{clang 21.1.8}, \texttt{llvm-strip}, \texttt{bpftool v7.7.0}, \texttt{rustc 1.99.0}). Each \texttt{.spkg} bundle underwent: (i) Ed25519 signature verification (\texttt{sentinel-artifact verify}), (ii) static pre-flight threat check (\texttt{sentinel-artifact test}), and (iii) 1-byte tamper rejection flipping byte $\lfloor N/2 \rfloor \oplus \texttt{0xFF}$. Because \texttt{sentinel-artifact test} performs static vector matching rather than invoking \texttt{wasm3}, all 25 Wasm3 dissectors were executed independently inside a CMake-managed C++20 harness (\texttt{bench\_wasm3}, compiled with \texttt{-O3 -Wall -Wextra -Wpedantic -Werror}, linking \texttt{libm3.a} directly) across functional PASS/ALERT/DROP vectors followed by $1{,}000$ warmup iterations and $100{,}000$ timed invocations per dissector.
+
+\subsection{Tier~0: All 12 CO-RE eBPF \texttt{.spkg} Vaccines}
+Table~\ref{tab:ebpf12} details all 12 compiled CO-RE eBPF vaccines. Debug stripping reduces raw ELF size dramatically (e.g., $950{,}216\,\text{B} \to 6{,}352\,\text{B}$ for \texttt{lsm\_bprm\_zero\_toctou}, a $99.3\%$ reduction) while retaining \texttt{.BTF} and \texttt{.BTF.ext} in $12/12$ objects. Signed \texttt{.spkg} envelopes span $6{,}354\text{--}10{,}764\,\text{B}$, compile in $211.7\text{--}298.7\,\text{ms}$, verify in $2.47\text{--}6.41\,\text{ms}$, and reject 1-byte tampering in $12/12$ cases.
+
+\begin{table*}[!t]
+\caption{Empirical Metrics Across All 12 Compiled CO-RE eBPF Vaccines (\texttt{tier 0}, \texttt{ebpf\_vaccine})}
+\label{tab:ebpf12}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrcc@{}}
+\toprule
+\textbf{Artifact Name} & \textbf{Hook / Target Protocol} & \textbf{Raw (B)} & \textbf{Stripped (B)} & \textbf{.spkg (B)} & \textbf{Compile (ms)} & \textbf{Verify (ms)} & \textbf{BTF} & \textbf{Tamper} \\
+\midrule
+\texttt{lsm\_bprm\_zero\_toctou} & \texttt{lsm/file\_mprotect}, \texttt{bprm} & 950,216 & 6,352 & 9,247 & 298.73 & 6.41 & Yes & Reject \\
+\texttt{lsm\_file\_open\_canary} & \texttt{lsm/file\_open} canary & --- & 8,392 & 10,764 & 268.55 & 2.54 & Yes & Reject \\
+\texttt{cgroup\_sock\_addr\_imds\_block} & \texttt{cgroup/connect4,6} IMDS & --- & 4,336 & 6,354 & 234.33 & 2.66 & Yes & Reject \\
+\texttt{cgroup\_egress\_tor\_socks\_drop} & \texttt{cgroup\_skb/egress} Tor/SOCKS & --- & 6,056 & 8,333 & 216.54 & 2.58 & Yes & Reject \\
+\texttt{tc\_ingress\_ddos\_policer} & \texttt{tc} LRU SYN token-bucket & --- & 7,112 & 9,844 & 214.37 & 2.99 & Yes & Reject \\
+\texttt{xdp\_cpumap\_rss\_pinner} & \texttt{xdp} \texttt{CPUMAP} core pin & --- & 4,832 & 6,870 & 224.32 & 2.53 & Yes & Reject \\
+\texttt{xdp\_goose\_sv\_allowlist} & \texttt{xdp} IEC~61850 \texttt{0x88B8/BA} & 11,840 & 5,856 & 8,829 & 222.20 & 2.47 & Yes & Reject \\
+\texttt{xdp\_ethercat\_wkc\_guard} & \texttt{xdp} EtherCAT \texttt{0x88A4} WKC & --- & 5,272 & 8,046 & 220.56 & 2.58 & Yes & Reject \\
+\texttt{xdp\_gtpu\_teid\_slice\_guard} & \texttt{xdp} 3GPP GTP-U \texttt{:2152} & --- & 6,688 & 9,672 & 213.78 & 2.59 & Yes & Reject \\
+\texttt{xdp\_ptp\_grandmaster\_pin} & \texttt{xdp} IEEE~1588v2 \texttt{0x88F7} & --- & 5,088 & 7,592 & 211.70 & 2.47 & Yes & Reject \\
+\texttt{xdp\_quic\_amplification\_guard} & \texttt{xdp} QUIC Initial $\ge 1200\,\text{B}$ & --- & 5,472 & 8,346 & 225.10 & 3.01 & Yes & Reject \\
+\texttt{tracepoint\_live\_sbom\_exec} & \texttt{tp/execve}, \texttt{mprotect} ringbuf & --- & 5,264 & 7,746 & 215.53 & 3.18 & Yes & Reject \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Tier~1: All 25 Rust \texttt{\#![no\_std]} Wasm3 Dissectors ($2.5\text{M}$ Live Frames)}
+Table~\ref{tab:wasm25} presents the complete $25/25$ Rust Wasm3 benchmark matrix, and Fig.~\ref{fig:wasm_perf} highlights the structural separation between protocol classes:
+\begin{itemize}
+    \item \textbf{Fixed-Offset Binary Protocols (21/25 modules):} Mean latency ranges tightly from **$41.8\,\text{ns}$ (\texttt{iec104\_guard}) to $58.0\,\text{ns}$ (\texttt{opcua\_binary\_guard})**, with p99 latencies between $52.0\,\text{ns}$ and $68.0\,\text{ns}$---achieving $17\text{--}24\,\text{M}$ dissections/sec inside an un-JITted interpreter.
+    \item \textbf{Linear Marker Validation (\texttt{bgp\_bmp\_guard}):} Validating the 16-byte \texttt{0xFF} BGP marker increases mean latency modestly to $96.2\,\text{ns}$ ($112.0\,\text{ns}$ p99).
+    \item \textbf{Text / Substring Scanning Protocols (3/25 modules):} Scanning payload substrings (\texttt{mqtt\_sparkplugb\_guard}: $243.7\,\text{ns}$ mean / $259.0\,\text{ns}$ p99; \texttt{rtsp\_sdp\_guard}: $579.8\,\text{ns}$ / $649.0\,\text{ns}$; \texttt{hl7\_mllp\_guard}: $634.7\,\text{ns}$ / $878.0\,\text{ns}$) incurs $4.2\times\text{--}15.2\times$ higher cost than binary offset checks.
+    \item \textbf{Tail-Latency Spikes Under Unpinned Guest Scheduling:} Although $25/25$ modules keep p99 strictly below $0.9\,\mu\text{s}$, $15/25$ modules exhibited single-frame \texttt{max} outliers between $51.8\,\mu\text{s}$ and $182.8\,\mu\text{s}$ across $100{,}000$ iterations due to VMware host preemption. Consequently, single-sample $>50\,\mu\text{s}$ quarantine watchdogs should adopt CPU core pinning or $k$-of-$n$ hysteresis to avoid false module unloads.
+\end{itemize}
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+    \draw[->, line width=0.7pt, draw=pSlate] (0,0) -- (6.3,0) node[right]{\tiny Mean Latency (ns)};
+    \draw[line width=0.7pt, draw=pSlate] (0,0) -- (0,4.1);
+    \foreach \y/\lbl/\w/\val in {
+        3.5/{\texttt{iec104} (bin)}/0.418/{41.8\,ns},
+        3.0/{\texttt{ptp\_v2} (bin)}/0.451/{45.1\,ns},
+        2.5/{\texttt{modbus} (bin)}/0.526/{52.6\,ns},
+        2.0/{\texttt{opcua} (bin)}/0.580/{58.0\,ns},
+        1.5/{\texttt{bgp\_bmp} (16B)}/0.962/{96.2\,ns},
+        1.0/{\texttt{mqtt\_spb} (scan)}/2.437/{243.7\,ns},
+        0.5/{\texttt{rtsp\_sdp} (scan)}/5.200/{579.8\,ns},
+        0.05/{\texttt{hl7\_mllp} (scan)}/5.700/{634.7\,ns}
+    } {
+        \fill[pSteel] (0.04, \y+0.06) rectangle (\w, \y+0.32);
+        \node[anchor=east, font=\sffamily\tiny] at (-0.05, \y+0.19) {\lbl};
+        \node[anchor=west, font=\ttfamily\tiny, color=pNavy] at (\w+0.08, \y+0.19) {\val};
+    }
+\end{tikzpicture}
+\caption{Measured \texttt{wasm3} (\texttt{libm3.a}) mean execution latency ($100{,}000$ frames each) comparing fixed-offset binary protocols ($41.8\text{--}58.0\,\text{ns}$) against marker/substring scanners ($96.2\text{--}634.7\,\text{ns}$). Bars for RTSP/HL7 are capped visually with exact labels printed.}
+\label{fig:wasm_perf}
+\end{figure}
+
+\begin{table*}[!t]
+\caption{Empirical Functional & Performance Matrix Across All 25 Rust \texttt{\#![no\_std]} Wasm3 Dissectors ($100{,}000$ Frames Each in \texttt{libm3.a})}
+\label{tab:wasm25}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Module Name} & \textbf{Sector} & \textbf{.wasm (B)} & \textbf{.spkg (B)} & \textbf{Verify (ms)} & \textbf{Load ($\mu$s)} & \textbf{Vec} & \textbf{Mean (ns)} & \textbf{p99 (ns)} & \textbf{Max (ns)} \\
+\midrule
+\texttt{iec104\_guard} & Energy/OT & 484 & 2,789 & 3.08 & 97.8 & 4/4 & 41.8 & 52.0 & 179,639 \\
+\texttt{dnp3\_crc\_guard} & Energy/OT & 535 & 2,715 & 2.96 & 43.7 & 3/3 & 48.2 & 60.0 & 64,866 \\
+\texttt{modbus\_mbap\_guard} & Energy/OT & 493 & 2,685 & 4.00 & 44.7 & 3/3 & 52.6 & 65.0 & 36,148 \\
+\texttt{opcua\_binary\_guard} & Energy/OT & 564 & 2,380 & 2.81 & 43.5 & 3/3 & 58.0 & 67.0 & 74,565 \\
+\texttt{bacnet\_bvll\_guard} & Energy/OT & 523 & 2,392 & 2.82 & 51.3 & 3/3 & 49.0 & 62.0 & 40,283 \\
+\texttt{profinet\_dcp\_guard} & Energy/OT & 459 & 2,174 & 2.63 & 48.6 & 3/3 & 52.8 & 64.0 & 123,308 \\
+\texttt{ethercat\_lrw\_guard} & Energy/OT & 483 & 2,212 & 2.74 & 46.8 & 3/3 & 49.3 & 62.0 & 34,397 \\
+\texttt{goose\_ber\_guard} & Energy/OT & 464 & 2,162 & 2.81 & 39.6 & 3/3 & 49.3 & 62.0 & 68,076 \\
+\texttt{knxnet\_ip\_guard} & Energy/OT & 457 & 2,078 & 2.90 & 42.0 & 3/3 & 50.2 & 63.0 & 34,513 \\
+\texttt{mqtt\_sparkplugb\_guard} & Energy/OT & 539 & 2,397 & 3.21 & 46.0 & 3/3 & 243.7 & 259.0 & 52,728 \\
+\midrule
+\texttt{ccsds\_tm\_tc\_guard} & Aero/Veh & 449 & 2,211 & 2.72 & 42.7 & 3/3 & 45.7 & 57.0 & 95,790 \\
+\texttt{stanag\_4586\_guard} & Aero/Veh & 455 & 2,127 & 2.58 & 43.2 & 3/3 & 49.9 & 63.0 & 23,833 \\
+\texttt{mavlink\_v2\_sig\_guard} & Aero/Veh & 467 & 2,279 & 2.80 & 30.3 & 3/3 & 54.1 & 63.0 & 79,782 \\
+\texttt{canfd\_j1939\_guard} & Aero/Veh & 462 & 2,134 & 2.62 & 48.0 & 3/3 & 50.3 & 61.0 & 40,434 \\
+\midrule
+\texttt{gtpu\_ext\_hdr\_guard} & Telco/Fin & 559 & 2,824 & 2.51 & 54.8 & 3/3 & 49.6 & 60.0 & 156,829 \\
+\texttt{bgp\_bmp\_guard} & Telco/Fin & 537 & 2,475 & 2.70 & 45.1 & 3/3 & 96.2 & 112.0 & 56,306 \\
+\texttt{ptp\_v2\_sync\_guard} & Telco/Fin & 473 & 2,072 & 2.55 & 49.9 & 3/3 & 45.1 & 59.0 & 24,235 \\
+\texttt{fix\_itch\_guard} & Telco/Fin & 463 & 2,187 & 2.46 & 37.6 & 3/3 & 51.9 & 66.0 & 24,117 \\
+\texttt{coap\_dtls\_guard} & Telco/Fin & 425 & 1,910 & 2.66 & 29.3 & 3/3 & 51.8 & 68.0 & 75,577 \\
+\texttt{lorawan\_phy\_guard} & Telco/Fin & 445 & 2,126 & 2.92 & 34.9 & 3/3 & 47.3 & 62.0 & 25,711 \\
+\texttt{zigbee\_zcl\_guard} & Telco/Fin & 442 & 2,045 & 2.49 & 41.0 & 3/3 & 43.4 & 56.0 & 68,274 \\
+\midrule
+\texttt{gige\_gvsp\_guard} & Vis/Med & 429 & 2,002 & 2.49 & 38.4 & 3/3 & 47.5 & 61.0 & 51,767 \\
+\texttt{rtsp\_sdp\_guard} & Vis/Med & 703 & 2,495 & 2.52 & 43.9 & 3/3 & 579.8 & 649.0 & 95,751 \\
+\texttt{dicom\_dimse\_guard} & Vis/Med & 481 & 2,191 & 2.80 & 53.9 & 3/3 & 48.9 & 62.0 & 30,687 \\
+\texttt{hl7\_mllp\_guard} & Vis/Med & 720 & 2,890 & 2.52 & 41.5 & 3/3 & 634.7 & 878.0 & 182,774 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Scope, Honest Verification Boundaries, and Future Work}
+\label{sec:limits}
+To preserve strict experimental transparency, we document four explicit boundaries of this study:
+\begin{enumerate}
+    \item \textbf{Unattached eBPF Verification:} The 12 CO-RE eBPF objects were verified at ELF/BTF/section and \texttt{.spkg} signature levels, rather than attached to physical SmartNICs or live kernel LSM hooks during this benchmark pass.
+    \item \textbf{Static Pre-Flight vs.\ Live Wasm3 Execution:} The \texttt{sentinel-artifact test} subcommand evaluates static embedded threat vectors; true Wasm3 bytecode execution and latency measurements come from our \texttt{libm3.a} \texttt{bench\_wasm3} CTest harness.
+    \item \textbf{Virtualized Timing Environment:} All 2.5M Wasm3 executions ran inside a 16-vCPU VMware guest without isolated core pinning (\texttt{taskset}), accounting for the observed OS-preemption \texttt{max} tail outliers.
+    \item \textbf{Remaining Tiers and Hardware Targets:} LuaJIT (\texttt{tier 2}) hot-rules, coverage-guided \texttt{libFuzzer} parser hardening, and physical \texttt{aarch64} edge gateway benchmarking remain scheduled next-phase work.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+We demonstrated a complete, reproducible multi-tier bytecode hot-patching pipeline across 37 signed \texttt{ARYOSPKG} artifacts: 12 BTF-relocatable CO-RE eBPF kernel vaccines ($4.3\text{--}8.4\,\text{KB}$) and 25 zero-heap Rust \texttt{\#![no\_std]} Wasm3 dissectors ($425\text{--}720\,\text{B}$). Eliminating hidden \texttt{libcore} panic formatting cuts Wasm3 footprint by up to $1{,}109\times$, while live \texttt{libm3.a} benchmarks over $2.5\,\text{M}$ frames establish sub-$60\,\text{ns}$ mean throughput for binary CPS protocols and highlight tail-latency hysteresis requirements for watchdog sandboxes.
+
+\begin{thebibliography}{8}
+\bibitem{saberifard2026ssrn} K.~Saberifard, ``Autonomous Air-Gapped Cyber-Physical Threat Defense Architecture: Formalization, In-Kernel Mitigation, and 14-Dimensional Comparative Evaluation of the Blackbox Sentinel XDR Platform,'' \emph{Elsevier SSRN}, 2026. DOI: \href{https://doi.org/10.2139/ssrn.7753821}{\nolinkurl{10.2139/ssrn.7753821}}.
+\bibitem{saberifard2026zenodo} K.~Saberifard, ``Blackbox Sentinel: Sub-Microsecond eBPF/XDP Telemetry, Immutable Cryptographic Forensics, and Hardware-Anchored Autonomous Zero-Trust Architecture for Critical Infrastructure,'' \emph{CERN / Zenodo}, 2026. DOI: \href{https://doi.org/10.5281/zenodo.23598779}{\nolinkurl{10.5281/zenodo.23598779}}.
+\bibitem{cisa2024cross} CISA, ``Cross-Sector Cybersecurity Performance Goals for Critical Infrastructure,'' Technical Report CPG-v1.2, 2024.
+\bibitem{vieira2020fast} M.~A.~Vieira et~al., ``Fast Packet Processing with eBPF and XDP,'' \emph{ACM Computing Surveys}, vol.~53, no.~1, pp.~1--36, 2020.
+\bibitem{hoiland2018express} T.~H{\o}iland-J{\o}rgensen et~al., ``The eXpress Data Path,'' in \emph{Proc. ACM CoNEXT}, pp.~54--66, 2018.
+\bibitem{bpflsm2022} K.~Jackman and A.~Starovoitov, ``BPF-LSM: Programmable Security Modules in the Linux Kernel,'' \emph{Linux Plumbers Conference}, 2022.
+\bibitem{haas2017bringing} A.~Haas et~al., ``Bringing the Web up to Speed with WebAssembly,'' in \emph{Proc. ACM PLDI}, pp.~185--200, 2017.
+\bibitem{wasm3docs} V.~Shymanskyy et~al., ``Wasm3: A High Performance WebAssembly Interpreter,'' Open-Source Embedded Runtime Specification, 2025.
+\end{thebibliography}
+
+\end{document}
