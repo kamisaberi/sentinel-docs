@@ -100,13 +100,15 @@ struct ModuleSpec {
     std::vector<VectorCase> cases;
 };
 
-static std::vector<uint8_t> bytes_of(const char *s, size_t n) {
+template <size_t N>
+static std::vector<uint8_t> bytes_lit(const char (&s)[N]) {
     return std::vector<uint8_t>(reinterpret_cast<const uint8_t *>(s),
-                                reinterpret_cast<const uint8_t *>(s) + n);
+                                reinterpret_cast<const uint8_t *>(s) + (N - 1));
 }
 
 static std::vector<uint8_t> str_of(const char *s) {
-    return bytes_of(s, std::strlen(s));
+    const auto *p = reinterpret_cast<const uint8_t *>(s);
+    return std::vector<uint8_t>(p, p + std::strlen(s));
 }
 
 static std::vector<uint8_t> hl7_frame(const char *body) {
@@ -188,8 +190,8 @@ int main(int argc, char **argv) {
         }},
         {"mqtt_sparkplugb_guard", {
             {"short", {0x30,0x02}, V_ALERT},
-            {"benign_ndata", bytes_of("\x30\x16\x00\x14spBv1.0/g/NDATA/n1", 24), V_PASS},
-            {"attack_ncmd", bytes_of("\x30\x15\x00\x13spBv1.0/g/NCMD/n1", 23), V_DROP}
+            {"benign_ndata", bytes_lit("\x30\x16\x00\x14spBv1.0/g/NDATA/n1"), V_PASS},
+            {"attack_ncmd", bytes_lit("\x30\x15\x00\x13spBv1.0/g/NCMD/n1"), V_DROP}
         }},
         {"ccsds_tm_tc_guard", {
             {"short", {0x08,0x01}, V_ALERT},
@@ -258,8 +260,8 @@ int main(int argc, char **argv) {
         }},
         {"dicom_dimse_guard", {
             {"short", {0x01,0x00}, V_ALERT},
-            {"benign_assoc", {0x01,0x00, 0x00,0x00,0x00,0x02, 0x00,0x01}, V_PASS},
-            {"attack_abort", {0x07,0x00, 0x00,0x00,0x00,0x02, 0x00,0x00}, V_DROP}
+            {"benign_assoc", {0x01,0x00, 0x00,0x00, 0x00,0x02, 0x00,0x01}, V_PASS},
+            {"attack_abort", {0x07,0x00, 0x00,0x00, 0x00,0x02, 0x00,0x00}, V_DROP}
         }},
         {"hl7_mllp_guard", {
             {"short", {0x0B,'M'}, V_ALERT},
