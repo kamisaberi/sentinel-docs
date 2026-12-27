@@ -43,7 +43,7 @@ Era~V unifies deterministic sub-microsecond containment, zero-heap edge AI, and 
 \label{tab:era_pos}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccccccc@{}}
 \toprule
 \textbf{Era} & \textbf{System / Paradigm} & \textbf{Pre-\texttt{sk\_buff}} & \textbf{Sync W\textasciicircum X} & \textbf{Sandboxed} & \textbf{Ed25519} & \textbf{Zero-Restart} & \textbf{Hot-Patch} & \textbf{Audit Src} & \textbf{RAM} \\
@@ -59,7 +59,7 @@ Era IV & Raw Native \texttt{.so} (\texttt{dlopen}) & $\times$ & $\times$ & $\tim
 Era IV & Unsigned \texttt{wasm3} Binary & $\times$ & $\times$ & $\checkmark$ (Wasm3) & $\times$ (0.0\%) & $\checkmark$ & 425--720\,B & $\times$ & $<1\,\text{MB}$ \\
 \rowcolor{aryotint} \textbf{Era V} & \textbf{Blackbox Sentinel (\texttt{.spkg} Tier~0+1)} & \textbf{$\checkmark$ (43.4\,ns)} & \textbf{$\checkmark$ (435.7\,ns)} & \textbf{$\checkmark$ (eBPF+Wasm3)} & \textbf{$\checkmark$ (100\%)} & \textbf{$\checkmark$ (0.0\,ms)} & \textbf{1.9--10.8\,KB} & \textbf{$\checkmark$} & \textbf{0--60\,MB} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \section{Architecture, Formal Guarantees, and Compiler Discipline}
@@ -71,14 +71,16 @@ Figure~\ref{fig:arch} depicts the multi-tier \texttt{.spkg} pipeline. Each \text
 \begin{tikzpicture}[
     font=\sffamily\scriptsize,
     box/.style={draw=aryoblue, fill=aryotint!45, rounded corners=2pt, line width=0.65pt,
-                text width=7.4cm, align=center, inner sep=4pt},
+                text width=0.86\columnwidth, align=center, inner sep=4.5pt},
     arr/.style={-{Stealth[length=4pt,width=3pt]}, line width=0.75pt, draw=aryoblue}
 ]
-    \node[box] (src) at (0, 3.0) {\textbf{1. Authoring:} 12 CO-RE \texttt{.bpf.c} (\texttt{clang 21.1.8}) + 25 Rust \texttt{no\_std} \texttt{.rs} (\texttt{rustc 1.99.0})};
-    \node[box] (bin) at (0, 2.0) {\textbf{2. Stripped \& Elided Artifacts:} \texttt{.bpf.o} ($4.3\text{--}8.4\,\text{KB}$, \texttt{.BTF}) $\;\cdot\;$ \texttt{.wasm} ($425\text{--}720\,\text{B}$)};
-    \node[box, draw=aryogreen, fill=aryogreen!8] (pkg) at (0, 1.0) {\textbf{3. Ed25519 \texttt{ARYOSPKG} Seal:} Verify $2.46\text{--}6.41\,\text{ms}$, $100\%$ 1B tamper catch};
-    \node[box, draw=aryocrimson, fill=aryocrimson!7] (run) at (0, 0.0) {\textbf{4. Live Execution:} Tier~0 Kernel BPF JIT ($227\text{--}739\,\text{B}$) $\;\cdot\;$ Tier~1 \texttt{libm3.a} (\texttt{0x1000})};
-    \draw[arr] (src) -- (bin); \draw[arr] (bin) -- (pkg); \draw[arr] (pkg) -- (run);
+    \node[box] (src) at (0, 4.05) {\textbf{1. Authoring:} 12 CO-RE \texttt{.bpf.c} (\texttt{clang 21.1.8})\\+ 25 Rust \texttt{no\_std} \texttt{.rs} (\texttt{rustc 1.99.0})};
+    \node[box] (bin) at (0, 2.70) {\textbf{2. Stripped \& Elided Payloads:}\\\texttt{.bpf.o} ($4.3\text{--}8.4\,\text{KB}$, \texttt{.BTF}) $\;\cdot\;$ \texttt{.wasm} ($425\text{--}720\,\text{B}$)};
+    \node[box, draw=aryogreen, fill=aryogreen!8] (pkg) at (0, 1.35) {\textbf{3. Ed25519 \texttt{ARYOSPKG} Seal:}\\Verify $2.46\text{--}6.41\,\text{ms}$, $100\%$ 1B tamper catch};
+    \node[box, draw=aryocrimson, fill=aryocrimson!7] (run) at (0, 0.00) {\textbf{4. Live Execution:}\\Tier~0 Kernel BPF JIT ($227\text{--}739\,\text{B}$) $\;\cdot\;$ Tier~1 \texttt{libm3.a} (\texttt{0x1000})};
+    \draw[arr] (src.south) -- (bin.north);
+    \draw[arr] (bin.south) -- (pkg.north);
+    \draw[arr] (pkg.south) -- (run.north);
 \end{tikzpicture}
 \caption{Multi-tier \texttt{.spkg} compilation, cryptographic verification, and dual runtime dispatch.}
 \label{fig:arch}
@@ -117,7 +119,7 @@ Table~\ref{tab:taxonomy} maps all 37 executable \texttt{.spkg} payloads across f
 \label{tab:taxonomy}
 \centering
 \scriptsize
-\begin{tabular}{@{}lccl@{}}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}ccY@{}}
 \toprule
 \textbf{Domain / Sector} & \textbf{Tier~0 eBPF} & \textbf{Tier~1 Wasm3} & \textbf{Enforced Inline Mitigations \& Protocol Checks} \\
 \midrule
@@ -127,7 +129,7 @@ Telecom, Timing \& Finance & 3 (XDP) & 7 & 3GPP GTP-U TEID/ext-hdr bounds, BGP N
 Clinical \& Edge Vision & --- & 4 & GigE Vision GVCP \texttt{WRITEREG/WRITEMEM}, RTSP \texttt{TEARDOWN}/traversal, DICOM \texttt{A-ABORT}, HL7 MLLP \texttt{RXO|OVERRIDE} / \texttt{OBX|TAMPER} \\
 Host Kernel, Cgroup \& TC & 6 & --- & BPF-LSM \texttt{file\_mprotect}/\texttt{bprm} $W\oplus X$, canary \texttt{file\_open}, IMDS \texttt{169.254.169.254} SSRF, Tor/SOCKS egress, \texttt{tc} SYN policer, \texttt{CPUMAP} steering, Live-SBOM tracepoints \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
 \textbf{Eliminating Hidden \texttt{libcore} Panic Bloat.} Even with \texttt{-C panic=abort}, unchecked slice patterns (\texttt{\&buf[1..5]}, \texttt{buf[off]}, or \texttt{h.len() - n.len()}) inside loops link \texttt{core::panicking::panic\_bounds\_check} and \texttt{core::fmt} from \texttt{libcore}. Table~\ref{tab:elision} records our exact before/after optimization on the three affected modules, cutting payload size by $862\times\text{--}1{,}109\times$ and reducing signed \texttt{.spkg} bundle size from $\sim 622\,\text{KB}$ to $2.5\text{--}2.9\,\text{KB}$.
@@ -137,6 +139,7 @@ Host Kernel, Cgroup \& TC & 6 & --- & BPF-LSM \texttt{file\_mprotect}/\texttt{bp
 \label{tab:elision}
 \centering
 \scriptsize
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 \textbf{Module} & \textbf{Before (B)} & \textbf{After (B)} & \textbf{.spkg After (B)} & \textbf{Reduction} \\
@@ -145,7 +148,7 @@ Host Kernel, Cgroup \& TC & 6 & --- & BPF-LSM \texttt{file\_mprotect}/\texttt{bp
 \texttt{rtsp\_sdp\_guard} & 620,493 & 703 & 2,495 & \textbf{882.6$\times$} \\
 \texttt{hl7\_mllp\_guard} & 620,537 & 720 & 2,890 & \textbf{861.9$\times$} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \section{Experimental Setup and Benchmark Suite}
@@ -169,7 +172,7 @@ Table~\ref{tab:without_vs_with} and Figure~\ref{fig:size_tamper} quantify the op
 \label{tab:without_vs_with}
 \centering
 \scriptsize
-\begin{tabularx}{\columnwidth}{@{}lYY@{}}
+\begin{tabularx}{\columnwidth}{@{}p{2.3cm}YY@{}}
 \toprule
 \textbf{Dimension} & \textbf{Without \texttt{.spkg}} & \textbf{With \texttt{.spkg}} \\
 \midrule
@@ -186,21 +189,22 @@ Loop Downtime & Process restart / \texttt{dlclose} & \textbf{0.0\,ms} (atomic sw
 \begin{tikzpicture}
 \begin{axis}[
     ybar, ymode=log, log origin=infty,
-    width=\columnwidth, height=4.3cm, bar width=9pt,
-    ylabel={\scriptsize Artifact Size (KB, log)},
-    symbolic x coords={Daemon,BloatedWasm,NativeSO,eBPF-SPKG,Wasm-SPKG,ElidedWasm}, xtick=data,
-    x tick label style={font=\sffamily\scriptsize, rotate=18, anchor=east},
-    nodes near coords, nodes near coords style={font=\ttfamily\tiny, color=aryoblue},
+    width=0.80\columnwidth, height=4.4cm, bar width=7pt,
+    ylabel={\scriptsize Size (KB, log)},
+    symbolic x coords={Daemon,Bloated,NativeSO,eBPF-Pkg,Wasm-Pkg,Elided}, xtick=data,
+    x tick label style={font=\sffamily\tiny, rotate=28, anchor=east},
+    nodes near coords, nodes near coords style={font=\ttfamily\tiny, color=aryoblue, yshift=1pt},
     point meta=explicit symbolic,
-    ymin=0.2, ymax=6000, grid=major, grid style={slatebar!30}
+    enlarge x limits=0.14,
+    ymin=0.2, ymax=18000, grid=major, grid style={slatebar!30}
 ]
 \addplot[fill=aryoblue] coordinates {
-    (Daemon,2284.1) [2.23MB]
-    (BloatedWasm,605.8) [606KB]
-    (NativeSO,23.2) [23.2KB]
-    (eBPF-SPKG,8.3) [8.3KB]
-    (Wasm-SPKG,2.2) [2.2KB]
-    (ElidedWasm,0.49) [0.49KB]
+    (Daemon,2284.1) [2.23M]
+    (Bloated,605.8) [606K]
+    (NativeSO,23.2) [23.2K]
+    (eBPF-Pkg,8.3) [8.3K]
+    (Wasm-Pkg,2.2) [2.2K]
+    (Elided,0.49) [0.49K]
 };
 \end{axis}
 \end{tikzpicture}
@@ -215,12 +219,13 @@ Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    ybar, width=\columnwidth, height=4.3cm, bar width=3.5pt,
-    ylabel={\scriptsize Kernel Program Size (B)},
+    ybar, width=0.80\columnwidth, height=4.4cm, bar width=2.8pt,
+    ylabel={\scriptsize Kernel Size (B)},
     symbolic x coords={lsmB,lsmF,cg46,cgTor,tcSyn,xdpCpu,xdpGsv,xdpEcat,xdpGtp,xdpPtp,xdpQuic,tpSbom},
-    xtick=data, x tick label style={font=\sffamily\tiny, rotate=28, anchor=east},
-    legend style={at={(0.03,0.96)}, anchor=north west, font=\scriptsize, legend columns=2},
-    ymin=0, ymax=1500, grid=major, grid style={slatebar!30}
+    xtick=data, x tick label style={font=\sffamily\tiny, rotate=35, anchor=east},
+    legend style={at={(0.03,0.96)}, anchor=north west, font=\tiny, legend columns=2},
+    enlarge x limits=0.07,
+    ymin=0, ymax=1550, grid=major, grid style={slatebar!30}
 ]
 \addplot[fill=slatebar] coordinates {(lsmB,1112) (lsmF,808) (cg46,712) (cgTor,680) (tcSyn,600) (xdpCpu,368) (xdpGsv,1272) (xdpEcat,1240) (xdpGtp,1136) (xdpPtp,952) (xdpQuic,624) (tpSbom,680)};
 \addplot[fill=aryogreen] coordinates {(lsmB,662) (lsmF,474) (cg46,419) (cgTor,400) (tcSyn,357) (xdpCpu,227) (xdpGsv,739) (xdpEcat,725) (xdpGtp,670) (xdpPtp,545) (xdpQuic,399) (tpSbom,411)};
@@ -236,7 +241,7 @@ Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu
 \label{tab:ebpf12}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrr@{}}
 \toprule
 \textbf{Artifact} & \textbf{Hook / Protocol} & \textbf{.bpf.o (B)} & \textbf{.spkg (B)} & \textbf{Verify (ms)} & \textbf{Kernel Load (ms)} & \textbf{Xlated (B)} & \textbf{JITed (B)} & \textbf{Verifier} \\
@@ -254,7 +259,7 @@ Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu
 \texttt{xdp\_quic\_amplification\_guard} & \texttt{xdp} QUIC Initial & 5,472 & 8,346 & 3.01 & 13.68 & 624 & 399 & \textbf{PASS} \\
 \texttt{tracepoint\_live\_sbom\_exec} & \texttt{tp/execve}, \texttt{mprotect} & 5,264 & 7,746 & 3.18 & 10.89 & 680 & 411 & \textbf{PASS} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \subsection{RQ3: Wasm3 vs.\ Native C++20 and Core-Pinning Tail Analysis (Stage~2)}
@@ -269,12 +274,13 @@ Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} present all 25 Wasm3 
 \begin{tikzpicture}
 \begin{axis}[
     ybar, ymode=log, log origin=infty,
-    width=\columnwidth, height=4.3cm, bar width=5.5pt,
+    width=0.80\columnwidth, height=4.4cm, bar width=5.5pt,
     ylabel={\scriptsize Mean Latency (ns, log)},
     symbolic x coords={IEC104,Modbus,DNP3,CANFD,GTPU,HL7}, xtick=data,
     x tick label style={font=\sffamily\scriptsize},
     legend style={at={(0.03,0.96)}, anchor=north west, font=\scriptsize, legend columns=2},
-    ymin=10, ymax=2000, grid=major, grid style={slatebar!30}
+    enlarge x limits=0.14,
+    ymin=10, ymax=2500, grid=major, grid style={slatebar!30}
 ]
 \addplot[fill=aryoblue] coordinates {(IEC104,17.8) (Modbus,17.4) (DNP3,17.9) (CANFD,16.6) (GTPU,18.2) (HL7,30.5)};
 \addplot[fill=aryocrimson] coordinates {(IEC104,37.9) (Modbus,50.4) (DNP3,48.0) (CANFD,46.1) (GTPU,61.2) (HL7,627.9)};
@@ -290,7 +296,7 @@ Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} present all 25 Wasm3 
 \label{tab:wasm25}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrrrr@{}}
 \toprule
 \textbf{Module} & \textbf{Sector} & \textbf{.wasm (B)} & \textbf{.spkg (B)} & \textbf{Load ($\mu$s)} & \textbf{Unpin (ns)} & \textbf{Pin Mean} & \textbf{Pin p50} & \textbf{Pin p95} & \textbf{Pin p99} & \textbf{Pin Max} \\
@@ -321,32 +327,33 @@ Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} present all 25 Wasm3 
 \texttt{dicom\_dimse\_guard} & Vis/Med & 481 & 2,191 & 48.7 & 48.9 & 50.0 & 46.0 & 59.0 & 64.0 & 32,088 \\
 \texttt{hl7\_mllp\_guard} & Vis/Med & 720 & 2,890 & 96.2 & 634.7 & 627.9 & 580.0 & 608.0 & 686.0 & 970,892 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \subsection{RQ4: Head-to-Head Comparison Against External World Applications (Stage~4)}
 Figure~\ref{fig:world_cmp} and Table~\ref{tab:world_full} contrast our multi-tier architecture against six established open-source world tools on the identical Linux platform. On the 10,000-packet mixed OT/5G PCAP, \textbf{Suricata~8.0.3} required $12{,}952.94\,\text{ms}$ ($1{,}295.29\,\mu\text{s/pkt}$ incl.\ initialization) and $641{,}520\,\text{KB}$ ($626.5\,\text{MiB}$) peak RSS ($44.44\,\mu\text{s/pkt}$ steady-state~\cite{saberifard2026zenodo}), while \textbf{Zeek~9.0.2} required $421\,\text{ms}$ ($42.1\,\mu\text{s/pkt}$ inner runtime; $664.07\,\text{ms}$ Docker wall). \textbf{\texttt{nftables}} applied 100 drop rules in $9.02\,\text{ms}$, comparable to loading a full verified CO-RE eBPF object ($10.89\text{--}14.79\,\text{ms}$) yet lacking L7 protocol parsing. In contrast, our Tier~A native C++20 and Tier~1 Wasm3 dissectors evaluate binary OT/5G frames in $16.6\text{--}61.3\,\text{ns}$---roughly **$700\times$--$2{,}500\times$ faster per packet than Zeek/Suricata**---while our prior kernel measurements confirm $43.4\,\text{ns/pkt}$ XDP drops, $435.7\,\text{ns}$ $W\oplus X$ \texttt{SIGKILL} ($0.0\%$ exploit survival vs.\ $100.0\%$ for \texttt{auditd}, Falco, and default Tetragon), and $3.68\text{M}$ EPS \texttt{.slab} v2 custody vaults ($5.0\times$ faster than Falco JSONL with $100\%$ 1-byte tamper catch)~\cite{saberifard2026zenodo}. Table~\ref{tab:reg_map} maps these capabilities onto five industrial and regulatory standards.
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    ybar, ymode=log, log origin=infty,
-    width=\columnwidth, height=4.4cm, bar width=6.5pt,
-    ylabel={\scriptsize Latency per Event ($\mu$s, log)},
+    ybar, ymode=log, log origin=infty, bar shift=0pt,
+    width=0.90\textwidth, height=4.8cm, bar width=11pt,
+    ylabel={\scriptsize Latency per Event ($\mu$s, log scale)},
     symbolic x coords={TierA,XDP,Wasm3-Bin,Wasm3-Txt,Zeek,Suricata-SS,Auditd,Suricata-10K,Falco,Tetragon},
-    xtick=data, x tick label style={font=\sffamily\tiny, rotate=25, anchor=east},
-    nodes near coords, nodes near coords style={font=\ttfamily\tiny, rotate=90, anchor=west},
+    xtick=data, x tick label style={font=\sffamily\scriptsize, rotate=18, anchor=east},
+    nodes near coords, nodes near coords style={font=\ttfamily\tiny, anchor=south, yshift=1pt},
     point meta=explicit symbolic,
-    ymin=0.01, ymax=800000, grid=major, grid style={slatebar!30}
+    enlarge x limits=0.07,
+    ymin=0.005, ymax=600000, grid=major, grid style={slatebar!30}
 ]
-\addplot[fill=aryogreen] coordinates {
+\addplot[fill=aryogreen, draw=aryoblue] coordinates {
     (TierA,0.0174) [17.4ns]
     (XDP,0.0434) [43.4ns]
     (Wasm3-Bin,0.0479) [47.9ns]
     (Wasm3-Txt,0.6279) [628ns]
 };
-\addplot[fill=aryocrimson] coordinates {
+\addplot[fill=aryocrimson, draw=aryocrimson!70!black] coordinates {
     (Zeek,42.1) [42.1us]
     (Suricata-SS,44.44) [44.4us]
     (Auditd,510) [0.51ms]
@@ -358,13 +365,14 @@ Figure~\ref{fig:world_cmp} and Table~\ref{tab:world_full} contrast our multi-tie
 \end{tikzpicture}
 \caption{Head-to-head same-machine latency (log scale): Sentinel Tier~A/0/1 (\textcolor{aryogreen}{green}) vs.\ Zeek~9.0.2, Suricata~8.0.3, \texttt{auditd}, Falco, and Tetragon~v1.8.0 (\textcolor{aryocrimson}{crimson}).}
 \label{fig:world_cmp}
-\end{figure}
+\end{figure*}
 
 \begin{table*}[!t]
 \caption{Comprehensive Head-to-Head Evaluation Against Established World Applications (Same Linux Host)}
 \label{tab:world_full}
 \centering
 \scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrcc@{}}
 \toprule
 \textbf{System / Engine} & \textbf{Evaluated Workload} & \textbf{Latency / Time} & \textbf{Memory / Footprint} & \textbf{Inline Block} & \textbf{1B Tamper Catch} \\
@@ -381,7 +389,7 @@ Linux \texttt{auditd}~\cite{saberifard2026zenodo} & Live $W\oplus X$ / 500K vaul
 CNCF Falco~\cite{falco2025,saberifard2026zenodo} & Live $W\oplus X$ / 500K JSONL & 61.4\,ms / 731.5K EPS & 147.5\,MB RSS & $\times$ (100\% surv.) & 0.0\% \\
 Cilium Tetragon~v1.8.0~\cite{tetragon2025,saberifard2026zenodo} & Default $W\oplus X$ telemetry & 61.57\,ms & 104.9\,MB RSS & $\triangle$ (policy req.) & $\times$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \begin{table*}[!t]
@@ -389,7 +397,7 @@ Cilium Tetragon~v1.8.0~\cite{tetragon2025,saberifard2026zenodo} & Default $W\opl
 \label{tab:reg_map}
 \centering
 \scriptsize
-\begin{tabular}{@{}lll@{}}
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}YY@{}}
 \toprule
 \textbf{Standard / Mandate} & \textbf{Control Requirement} & \textbf{Verified Sentinel \texttt{.spkg} Artifact \& Evidence} \\
 \midrule
@@ -399,7 +407,7 @@ EU NIS2 / CRA~\cite{eunis2} & Rapid vulnerability patching \& provenance & \text
 IEC~61508 / IEEE~1588~\cite{iec61508} & Determinism \& clock integrity & \texttt{xdp\_ptp\_grandmaster\_pin} ($545\,\text{B}$ JIT) + \texttt{ethercat\_lrw\_guard} ($56.9\,\text{ns}$) \\
 HIPAA / Clinical Safety & Zero-leak privacy \& HL7/DICOM integrity & \texttt{dicom\_dimse\_guard} ($50.0\,\text{ns}$) + \texttt{hl7\_mllp\_guard} ($627.9\,\text{ns}$) \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table*}
 
 \section{Threats to Validity, Hardware Boundaries, and Conclusion}
