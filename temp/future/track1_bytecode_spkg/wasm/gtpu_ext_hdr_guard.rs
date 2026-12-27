@@ -12,23 +12,21 @@ pub extern "C" fn sentinel_dissect(ptr: *const u8, len: u32) -> i32 {
     if ptr.is_null() || len == 0 { return VERDICT_PASS; }
     let buf = unsafe { core::slice::from_raw_parts(ptr, len as usize) };
     if buf.len() < 8 { return VERDICT_ALERT; }
-    if (buf[0] & 0xF0) != 0x30 { return VERDICT_ALERT; } // GTPv1 PT=1
+    let flags = match buf.first() { Some(&v) => v, None => return VERDICT_ALERT };
+    if (flags & 0xF0) != 0x30 { return VERDICT_ALERT; }
     let teid = ((buf[4] as u32) << 24) | ((buf[5] as u32) << 16) | ((buf[6] as u32) << 8) | (buf[7] as u32);
     if teid == 0 || teid == 0xFFFF_FFFF { return VERDICT_KERNEL_DROP; }
-    // If E/S/PN flags set, validate mandatory 4-byte optional header + bounded ext chain
-    if (buf[0] & 0x07) != 0 {
-        if buf.len() < 12 { return VERDICT_KERNEL_DROP; }
-        let mut next = buf[11];
+    if (flags & 0x07) != 0 {
+        let mut next = match buf.get(11) { Some(&v) => v, None => return VERDICT_KERNEL_DROP };
         let mut off = 12usize;
         let mut hops = 0u8;
         while next != 0 && hops < 8 {
-            if off >= buf.len() { return VERDICT_KERNEL_DROP; }
-            let ext_words = buf[off] as usize;
+            let ext_words = match buf.get(off) { Some(&v) => v as usize, None => return VERDICT_KERNEL_DROP };
             if ext_words == 0 { return VERDICT_KERNEL_DROP; }
             let ext_bytes = ext_words * 4;
-            if off + ext_bytes > buf.len() { return VERDICT_KERNEL_DROP; }
-            next = buf[off + ext_bytes - 1];
-            off += ext_bytes;
+            let next_off = match off.checked_add(ext_bytes) { Some(v) => v, None => return VERDICT_KERNEL_DROP };
+            next = match buf.get(next_off - 1) { Some(&v) => v, None => return VERDICT_KERNEL_DROP };
+            off = next_off;
             hops += 1;
         }
         if next != 0 { return VERDICT_KERNEL_DROP; }
