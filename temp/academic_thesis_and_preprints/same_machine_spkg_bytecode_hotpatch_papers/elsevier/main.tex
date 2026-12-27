@@ -160,7 +160,7 @@ Every CO-RE eBPF object ($12/12$) passed \texttt{bpftool prog loadall} on Ubuntu
 \end{tabular}
 \end{table*}
 
-\subsection{RQ3 & RQ4: Wasm3 vs.\ Native C++20, Core Pinning, and External Tools (Stages~2 \& 4)}
+\subsection{RQ3 \& RQ4: Wasm3 vs.\ Native C++20, Core Pinning, and External Tools (Stages~2 \& 4)}
 Figure~\ref{fig:native_vs_wasm} and Table~\ref{tab:wasm25} summarize all 25 Wasm3 dissectors across $2{,}500{,}000$ unpinned and $2{,}500{,}000$ core-pinned (\texttt{taskset -c 0}) frames alongside matched C++20 native baselines:
 \begin{itemize}
     \item \textbf{Binary vs.\ Text Scaling:} Fixed-offset binary dissectors ($21/25$) run in $37.9\text{--}61.3\,\text{ns}$ pinned mean ($51.0\text{--}81.0\,\text{ns}$ p99)---only $2.13\times\text{--}3.36\times$ slower than native C++20 ($16.6\text{--}18.2\,\text{ns}$). Text/substring scanners (\texttt{mqtt\_sparkplugb}, \texttt{rtsp\_sdp}, \texttt{hl7\_mllp}) take $250.6\text{--}627.9\,\text{ns}$ ($20.59\times$ native on HL7).
