@@ -12,16 +12,16 @@
 \journal{Computers \& Security}
 \begin{document}
 \begin{frontmatter}
-\title{50.70 Million Sanitized Executions: Coverage-Guided libFuzzer and Differential PCAP Verification of Sub-Microsecond C++20 Cyber-Physical Wire Dissectors}
+\title{134.60 Million Sanitized Executions: Dictionary-Guided libFuzzer, Production -O3 Throughput, and Differential PCAP Benchmarking of C++20 CPS Wire Dissectors}
 \author[mau]{Kamran Saberifard\corref{cor1}}
 \ead{kamran.saberifard@stu.mehrastan.ac.ir}
 \cortext[cor1]{Corresponding author.}
 \address[mau]{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
 \begin{abstract}
-Wire-speed cyber-physical protocol dissectors process untrusted binary packets directly inside sub-microsecond hot paths. We present an isolated CMake/CTest \nolinkurl{libFuzzer + ASan + UBSan} fuzzing and differential-testing study across all five flagship Blackbox Sentinel C++20 plugins (21 protocols plus \nolinkurl{CART 0xCA00U} dispatchers), executing 50,702,246 live sanitized runs (\SI{594.6}{k}--\SI{1.02}{M}~exec/s) with zero crashes, zero UB, and \SI{225}{}--\SI{296}{\nano\second} median replay latency, benchmarked differentially against a naive parser (8/33 OOB/length lies), TShark 4.6.4 (8 malformed, 13 expert error/warning frames in \SI{99.9}{\milli\second}), and Suricata 8.0.3 (72 EVE events, 50 alerts in \SI{12.1}{\second}).
+We present an expanded empirical security and performance study across all five flagship Blackbox Sentinel C++20 dissectors (21 wire protocols plus \nolinkurl{CART 0xCA00U}). Across 134,599,343 live Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} runs (zero crashes, zero UB; +91.0\% dictionary edge-coverage gain on \nolinkurl{ics-guard}) and 5,000,000 installed \nolinkurl{-O3} \nolinkurl{.so} calls (3.3--6.1\,ns/pkt amortized, 163.01--303.73\,Mpps, 13.0\,MB RSS), our chained pipeline delivers 540$\times$--47,200$\times$ lower per-packet compute cost and 14.0$\times$--48.3$\times$ lower RSS than cold batch TShark 4.6.4, Zeek 9.0.2, and Suricata 8.0.3 runs on the identical 10,000-packet mixed PCAP.
 \end{abstract}
 \begin{keyword}
-libFuzzer \sep AddressSanitizer \sep UndefinedBehaviorSanitizer \sep differential testing \sep SCADA security \sep C++20 dissectors
+libFuzzer \sep dictionary fuzzing \sep differential testing \sep cyber-physical security \sep C++20 dissectors \sep SCADA
 \end{keyword}
 \end{frontmatter}
 \input{../body_twocol.tex}

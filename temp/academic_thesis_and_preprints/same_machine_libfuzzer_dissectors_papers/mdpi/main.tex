@@ -34,13 +34,13 @@
 \newtheorem{pctheorem}{Theorem}
 \newcommand{\figw}{0.92\textwidth}
 
-\Title{50.70 Million Sanitized Executions: Coverage-Guided libFuzzer and Differential PCAP Verification of Sub-Microsecond C++20 Cyber-Physical Wire Dissectors}
+\Title{134.60 Million Sanitized Executions: Dictionary-Guided libFuzzer, Production -O3 Throughput, and Differential PCAP Benchmarking of C++20 Cyber-Physical Wire Dissectors}
 \Author{Kamran Saberifard $^{1,*}$}
 \AuthorNames{Kamran Saberifard}
 \address{$^{1}$ \quad Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran; kamran.saberifard@stu.mehrastan.ac.ir}
 \corres{Correspondence: kamran.saberifard@stu.mehrastan.ac.ir}
-\abstract{Wire-speed cyber-physical protocol dissectors process untrusted binary packets directly inside sub-microsecond actuator hot paths. We present an isolated, zero-modification CMake/CTest \nolinkurl{libFuzzer + ASan + UBSan} verification and differential-testing study across all five flagship Blackbox Sentinel C++20 plugins covering 21 industrial, aerospace, telecom, robotics, and vision protocols plus \nolinkurl{CART 0xCA00U} dispatchers. Across 50,702,246 live sanitized runs (\SI{594.6}{k}--\SI{1.02}{M}~exec/s, $1.15\times$--$3.43\times$ edge-coverage expansion) and a 62-seed CTest regression suite (\SI{225}{}--\SI{296}{\nano\second} p50), every guard achieved zero crashes, zero UB, and zero hangs—contrasting with 8/33 naive header-lie violations and complementing TShark 4.6.4 (8 malformed, 13 expert warnings, \SI{99.9}{\milli\second}) and Suricata 8.0.3 (72 EVE events, 50 alerts, \SI{12.1}{\second}).}
-\keyword{fuzzing; libFuzzer; AddressSanitizer; UndefinedBehaviorSanitizer; differential testing; cyber-physical protocol dissectors}
+\abstract{Wire-speed cyber-physical protocol dissectors operate directly on untrusted packets inside sub-microsecond actuator loops. We evaluate all five flagship Blackbox Sentinel C++20 plugins (21 protocols plus \nolinkurl{CART 0xCA00U}) via 134,599,343 live Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} executions (50.70M undirected + 83.90M dictionary-guided, zero crashes, zero UB, +91.0\% edge gain on \nolinkurl{ics-guard}), 5,000,000 installed production \nolinkurl{-O3} \nolinkurl{.so} invocations (3.3--6.1\,ns/pkt, 163.01--303.73\,Mpps, 13.0\,MB RSS), and same-machine 10K-PCAP benchmarking against TShark 4.6.4 (137.28\,ms, 182.0\,MB), Zeek 9.0.2 (487.97\,ms), and Suricata 8.0.3 (12,000.99\,ms, 627.3\,MB).}
+\keyword{libFuzzer; AddressSanitizer; differential testing; cyber-physical security; protocol dissectors; packet processing}
 \begin{document}
 \input{../body_onecol.tex}
 \reftitle{References}

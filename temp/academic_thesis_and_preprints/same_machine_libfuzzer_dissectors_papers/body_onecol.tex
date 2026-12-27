@@ -1,96 +1,143 @@
-% Shared authoritative two-column body for Paper C (all metrics verbatim from JSON ledgers)
+% Shared authoritative two-column body for Paper C Expanded v2 (100% verbatim metrics)
 
 \section{Introduction}
 \label{sec:intro}
 
-Wire-speed packet dissectors sit on the highest-exposure attack surface of every cyber-physical security appliance. Because these decoders execute directly on untrusted Ethernet, IPv4, UDP, TCP, SCTP, CAN-FD, and shared-memory buffers inside sub-microsecond hot paths, a single unchecked header-length lie, truncated TLV, or signedness error immediately becomes a remote out-of-bounds read, undefined-behavior trap, or denial-of-service crash~\cite{sassaman2011security,dietz2012ubsan}. While large general-purpose analyzers such as Wireshark/TShark~\cite{wireshark2026tshark} and Suricata~\cite{oisf2026suricata} offer extensive protocol dissectors, their multi-millisecond per-batch memory overhead prohibits direct deployment inside deterministic $<\!500\,\mathrm{ns}$ inline actuator gates~\cite{saberifard2026sentinel}.
+Wire-speed packet dissectors sit on the highest-exposure trust boundary of every cyber-physical security appliance. Operating directly on untrusted Ethernet, IPv4, UDP, TCP, SCTP, CAN-FD, and shared-memory frames inside sub-microsecond control loops, a single unchecked header-length lie, truncated ASN.1/BER TLV, or unsigned integer wrap-around becomes a remote out-of-bounds read, undefined-behavior trap, or availability outage~\cite{sassaman2013langsec,dietz2012ubsan}. Mature open-source analyzers—including Wireshark/TShark~\cite{wireshark2026tshark}, Zeek~\cite{paxson1999bro,zeek2026manual}, and Suricata~\cite{oisf2026suricata}—provide rich protocol coverage and stateful Layer-7 forensics, yet their multi-hundred-megabyte memory footprints and microsecond-to-millisecond per-packet processing costs preclude direct inline placement inside deterministic sub-500\,ns cyber-physical actuation paths~\cite{ames2019control,hoiland2018xdp,saberifard2026sentinel}.
 
-This paper presents a rigorous, fully reproducible \textbf{dynamic verification and differential-testing study} across all five flagship C++20 dissector cartridges in the Blackbox Sentinel ecosystem (\nolinkurl{ics-guard}, \nolinkurl{ccsds-guard}, \nolinkurl{net-guard}, \nolinkurl{motion-guard}, and \nolinkurl{vision-guard}) covering 21 concrete industrial, aerospace, telecom, robotics, and vision protocol parsers plus the \nolinkurl{CART 0xCA00U} Century dispatchers. Using an isolated, backward-compatible CMake/CTest project built with Ubuntu Clang 21.1.8 (\nolinkurl{-fsanitize=fuzzer,address,undefined}), we execute \textbf{50,702,246 live sanitized coverage-guided fuzz runs} and compare identical valid and malformed wire frames against both a naive unguarded parser baseline and two real-world external C analyzers (\nolinkurl{TShark 4.6.4} and \nolinkurl{Suricata 8.0.3}).
+This paper delivers an expanded, end-to-end \textbf{dynamic verification, dictionary-ablation, production-throughput, and differential-parsing evaluation} of all five flagship C++20 dissector cartridges in the Blackbox Sentinel ecosystem (\nolinkurl{ics-guard}, \nolinkurl{ccsds-guard}, \nolinkurl{net-guard}, \nolinkurl{motion-guard}, and \nolinkurl{vision-guard}), encompassing 21 concrete industrial, aerospace, telecom, robotics, and vision protocol decoders plus the \nolinkurl{CART 0xCA00U} Century dispatchers. All experiments execute on the exact same machine using real production \nolinkurl{-O3} shared objects (\nolinkurl{/usr/local/lib/blackbox/*_guard_dissector_plugin.so}), Ubuntu Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} instrumented builds, and three production world analyzers (\nolinkurl{TShark 4.6.4}, \nolinkurl{Zeek 9.0.2}, and \nolinkurl{Suricata 8.0.3}).
 
-\noindent\textbf{Contributions.}
+\noindent\textbf{Principal Contributions.}
 \begin{enumerate}
-  \item \textbf{Zero-Modification Instrumented Fuzz Architecture:} We compile the real C++20/C11 source trees of all five flagship plugins directly alongside a selector-byte \nolinkurl{LLVMFuzzerTestOneInput} driver and a standalone ASan/UBSan CTest regression replay binary (\nolinkurl{5/5} CTests passing in \SI{0.10}{\second}), leaving every production repository and all 84 baseline CTests untouched.
-  \item \textbf{50.70M Live Sanitized Fuzz Executions:} Across five coverage-guided \nolinkurl{libFuzzer + ASan + UBSan} campaigns (\SI{12}{\second} budget each, \SI{65.85}{\second} cumulative wall time), throughput ranges from \SI{594.6}{k} to \SI{1.02}{M}~exec/s with edge coverage expanding $1.15\times$--$3.43\times$ and \textbf{zero} sanitizer findings (0 crashes, 0 UB, 0 hangs).
-  \item \textbf{Golden Adversarial Corpus \& Nanosecond Verdicts:} We construct 62 structured valid and malformed seeds spanning Modbus TCP, S7/COTP, IEC~60870-5-104, STANAG~4586, CCSDS~132/133, GOOSE/SV ASN.1/BER, GTP-U, O-RAN E2, ITCH, PQC TLS, EtherCAT, CAN-FD, SURG/MOT1, V4L2, GigE GVCP, RTSP/ONVIF traversal/polyglot vectors, and malformed \nolinkurl{CART} frames. Median replay latency spans \SI{225}{}--\SI{296}{\nano\second} (\SI{1104}{}--\SI{2440}{\nano\second} p99) even under ASan/UBSan instrumentation.
-  \item \textbf{Same-Machine Differential Testing vs.\ World Parsers:} Replaying an identical 33-packet \nolinkurl{.pcap} exposes 8/33 OOB/declared-length-lie faults in a naive unguarded baseline versus 0 crashes in Sentinel, while \nolinkurl{TShark 4.6.4} flags 8 \nolinkurl{[Malformed Packet]} frames and 13 expert error/warning frames (\SI{99.9}{\milli\second}, via \nolinkurl{stdin} to satisfy Ubuntu~26.04 AppArmor) and \nolinkurl{Suricata 8.0.3} emits 72 EVE events and 50 alerts in \SI{12095.92}{\milli\second}.
+  \item \textbf{Zero-Modification Sanitized Fuzzing Suite:} We compile the real C++20/C11 source trees of all five flagship plugins (including \nolinkurl{plant_ode.c}) directly into five coverage-guided \nolinkurl{libFuzzer + ASan + UBSan} binaries and five CTest regression replay binaries (\nolinkurl{5/5} passing in \SI{0.10}{\second}), preserving all 84 baseline ecosystem CTests untouched.
+  \item \textbf{134.60 Million Live Sanitized Executions (0 Findings):} Combining undirected Stage~1 campaigns (\num{50702246} runs, \SI{12}{\second}/guard) with protocol-dictionary-guided Stage~6 campaigns (\num{83897097} runs, \SI{20}{\second}/guard) produces \textbf{134,599,343 total live sanitized executions} at \SI{594.6}{k}--\SI{1.02}{M}~exec/s with \textbf{zero crashes, zero UB, and zero hangs}. Crucially, targeted magic-token dictionaries break through deterministic framing gates on \nolinkurl{ics-guard}, raising edge coverage by \textbf{+91.0\%} ($189\!\to\!361$ edges, $+184$ features).
+  \item \textbf{Production -O3 Shared-Object 10K-PCAP Benchmark:} Loading the actual installed \nolinkurl{-O3} \nolinkurl{.so} plugins via \nolinkurl{dlopen(..., RTLD_NODELETE)} (resolving transitive OpenVINO/TBB teardown faults we diagnose explicitly) over \num{1000000} invocations per guard yields \textbf{3.3--6.1\,ns/pkt amortized} (\textbf{163.01--303.73\,Mpps}) at \textbf{12.9--13.0\,MB peak RSS}—and \textbf{25.4\,ns/pkt (39.34\,Mpps)} with all five guards chained sequentially.
+  \item \textbf{Head-to-Head World-Application Differential Suite:} Replaying identical 33-packet and 10,000-packet mixed valid+malformed PCAPs directly exposes 8/33 OOB/declared-length-lie faults in a naive parser vs.\ 0 crashes in Sentinel, while quantifying honest compute, memory, and feature trade-offs against \nolinkurl{TShark 4.6.4} (\SI{137.28}{\milli\second}, \SI{182.0}{MB} RSS, \num{1820} malformed), \nolinkurl{Zeek 9.0.2} (\SI{487.97}{\milli\second}, 5 logs), and \nolinkurl{Suricata 8.0.3} (\SI{12000.99}{\milli\second}, \SI{627.3}{MB} RSS, \num{15152} alerts).
 \end{enumerate}
 
-\section{Five-Era History and Related Work (1990--2026)}
+\section{Extended Five-Era History and Related Work (1987--2026)}
 \label{sec:history}
 
-\textbf{Era I (1990--2006): Black-Box Random Fuzzing.} Miller et al.~\cite{miller1990empirical} launched empirical fuzzing by feeding random streams to UNIX utilities and crashing 25\%--33\% of tested tools. Early protocol fuzzers~\cite{sutton2007fuzzing} relied on hand-written mutation templates with no code-coverage feedback.
+Secure wire-protocol parsing and automated fault discovery sit at the intersection of four research communities: network intrusion detection, automated fuzzing, sanitizer instrumentation, and formal parser verification. We organize forty years of progress into five methodological eras and contrast fourteen representative systems in Table~\ref{tab:eras}.
 
-\textbf{Era II (2007--2013): White-Box Symbolic Testing, LangSec \& Sanitizers.} SAGE~\cite{godefroid2008automated} combined concolic execution with SMT solving to reach deep parser branches. Concurrently, LangSec theory~\cite{sassaman2011security} framed ad-hoc protocol parsers as the root cause of exploitable ``weird machines.'' AddressSanitizer~\cite{serebryany2012asan} and integer-overflow/UB checks~\cite{dietz2012ubsan} lowered dynamic bug-oracle overhead from $10\times$--$20\times$ to $\sim\!2\times$.
+\subsection{Era I (1987--2006): Signature Engines and Black-Box Fuzzing}
+Denning's foundational intrusion-detection model~\cite{denning1987intrusion} established rule-driven and statistical monitoring for computer networks. Practical open-source engines soon followed: Roesch introduced Snort~\cite{roesch1999snort} for fast signature inspection, and Paxson introduced Bro (later Zeek~\cite{zeek2026manual})~\cite{paxson1999bro} to combine event-driven protocol parsers with stateful scripting policies. In parallel, Miller et al.~\cite{miller1990empirical} coined empirical random fuzzing, crashing 25\%--33\% of contemporary UNIX utilities using unstructured byte streams. Template-based protocol fuzzers such as SPIKE~\cite{aitel2002spike}, Peach, and later Python-based boofuzz~\cite{boofuzz2024} structured mutations into block trees~\cite{sutton2007fuzzing}, exposing shallow framing bugs in HTTP, DNS, and SCADA servers. Yet Era~I tools lacked both execution-feedback guidance and low-overhead memory-error oracles, leaving deep parser states largely unexplored.
 
-\textbf{Era III (2014--2018): Coverage-Guided Greybox Fuzzing.} AFL~\cite{zalewski2014afl}, \nolinkurl{libFuzzer}~\cite{serebryany2016libfuzzer}, and AFLFast~\cite{bohme2016aflfast} introduced lightweight edge-coverage bitmaps and power schedules, scaling in-process fuzzing beyond $10^5$--$10^6$~exec/s.
+\subsection{Era II (2007--2013): Symbolic Execution, LangSec, and Sanitizers}
+To pierce magic-byte checks and length constraints that stymied random mutation, Godefroid et al.~\cite{godefroid2008automated} introduced white-box concolic fuzzing (SAGE), while Cadar et al.~\cite{cadar2008klee} scaled symbolic execution (KLEE) to core system utilities. Although powerful, SMT constraint solving struggles with path explosion across deeply nested binary protocols and floating-point physics dispatchers. Conceptually, Sassaman et al.~\cite{sassaman2013langsec} crystallized Language-Theoretic Security (LangSec), proving that ad-hoc, interleaved validation and processing create exploitable ``weird machines'' in protocol decoders—a direct motivation for Sentinel's strict length-subtraction bounds checks. Simultaneously, practical compiler sanitizers transformed dynamic bug detection: ThreadSanitizer~\cite{serebryany2009tsan} targeted data races, AddressSanitizer~\cite{serebryany2012asan} caught heap/stack/global spatial violations at $\sim\!2\times$ overhead, UBSan~\cite{dietz2012ubsan} flagged signed overflows and undefined shifts, and MemorySanitizer~\cite{stepanov2015msan} exposed uninitialized reads. Hardware-assisted tagging (HWASan) later reduced shadow-memory overhead on ARM64~\cite{serebryany2018hwasan}.
 
-\textbf{Era IV (2017--2021): Grammar, Stateful Protocol \& Differential Fuzzing.} NEZHA~\cite{chen2015differential} formalized multi-parser differential testing (extending Brumley et al.~\cite{brumley2007towards}); Nautilus~\cite{aschermann2019nautilus} and AFLNet~\cite{pham2020aflnet} guided mutations via protocol grammars and states; AFL++~\cite{fioraldi2020aflplusplus} unified greybox innovations.
+\subsection{Era III (2014--2018): Coverage-Guided Greybox Fuzzing}
+American Fuzzy Lop (AFL)~\cite{zalewski2014afl} popularized lightweight compile-time edge-coverage bitmaps and evolutionary corpus queues, sparking an explosion in practical vulnerability discovery. Serebryany embedded coverage-guided fuzzing directly in-process via \nolinkurl{libFuzzer}~\cite{serebryany2016libfuzzer}, eliminating fork/exec overhead and enabling $10^5$--$10^6$~exec/s throughput when coupled with ASan/UBSan. B\"ohme et al.~\cite{bohme2016aflfast} modeled greybox fuzzing as a Markov chain (AFLFast) to prioritize rare-path seeds, while Angora~\cite{chen2018angora} substituted gradient descent for expensive SMT solving to crack nested magic constants.
 
-\textbf{Era V (2021--2026): Continuous Sanitized Regression \& Sub-$\mu$s CPS Decoders.} B\"ohme et al.~\cite{bohme2021fuzzing} highlighted the need for continuous regression replay and honest reporting of fuzzing budgets (distinct from formal proofs). Our work brings Era~V continuous CMake/CTest-managed \nolinkurl{libFuzzer + ASan + UBSan} verification and Era~IV differential PCAP auditing directly to sub-\SI{300}{\nano\second} C++20 cyber-physical wire dissectors~\cite{saberifard2026sentinel}.
+\subsection{Era IV (2017--2021): Grammar, State, and Differential Fuzzing}
+Recognizing that single-implementation crash hunting misses semantic parsing discrepancies, Brumley et al.~\cite{brumley2007towards} pioneered automated deviation discovery, Brubaker et al.~\cite{brubaker2014frankencerts} exposed TLS validation flaws via Frankencerts, NEZHA~\cite{petsios2017nezha} generalized domain-independent differential fuzzing, and DiffFuzz~\cite{nilizadeh2019difffuzz} extended differential testing to side channels. For deeply structured and stateful inputs, Nautilus~\cite{aschermann2019nautilus} fused context-free grammars with coverage feedback, AFLNet~\cite{pham2020aflnet} guided mutations via server response-code state machines, and AFL++~\cite{fioraldi2020aflplusplus} consolidated mutation schedules, CmpLog, and persistent mode. At the opposite end of the assurance spectrum, EverParse~\cite{ramanathan2022everparse} demonstrated formally verified zero-copy parsers in F*/Low* for authenticated binary formats—offering stronger guarantees than dynamic fuzzing but requiring specialized toolchains absent from many C++20 cyber-physical build pipelines.
+
+\subsection{Era V (2021--2026): State-Aware Protocol Fuzzers, XDP, and CPS Safety}
+Recent protocol-fuzzing milestones include NSFuzz~\cite{qin2023nsfuzz} (static-analysis-assisted state identification) and ChatAFL~\cite{meng2024chatafl} (LLM-guided protocol grammars and state sequences). On the runtime defense plane, XDP/eBPF~\cite{hoiland2018xdp} enabled programmable line-rate packet drops prior to socket allocation, while modern production analyzers—Wireshark/TShark 4.6.4~\cite{wireshark2026tshark}, Zeek 9.0.2~\cite{zeek2026manual}, and Suricata 8.0.3~\cite{oisf2026suricata}—expanded community protocol coverage into OT/SCADA dissectors. B\"ohme et al.~\cite{bohme2021fuzzing} emphasized that rigorous fuzzing studies must pair continuous regression replay with transparent reporting of budgets, coverage saturation, and the fundamental boundary between dynamic testing and formal proof. Blackbox Sentinel~\cite{saberifard2026sentinel} bridges these threads: coupling sub-30\,ns inline C++20 wire guards with deterministic Control Barrier Functions~\cite{ames2019control}, continuous CMake/CTest ASan/UBSan replay, and honest differential benchmarking against real production C analyzers.
 
 \begin{table}[t]
 \centering
-\caption{Five-Era Positioning Matrix Across Ten Representative Tools/Frameworks and Eight Technical Axes (1990--2026).}
+\caption{Extended Five-Era Positioning Matrix: Fourteen Representative Systems Across Ten Technical Axes (1987--2026).}
 \label{tab:eras}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccccccc@{}}
+\begin{tabular}{@{}lcccccccccc@{}}
 \toprule
-\textbf{Tool / Paradigm (Era)} & \textbf{Cov.-Guided} & \textbf{ASan+UBSan} & \textbf{In-Process} & \textbf{OT/CPS Proto} & \textbf{CTest Replay} & \textbf{Diff. PCAP} & \textbf{Sub-$\mu$s Target} & \textbf{Throughput} \\
+\textbf{System / Paradigm (Era)} & \textbf{Cov.} & \textbf{Dict/Gram.} & \textbf{Sanitizers} & \textbf{In-Proc.} & \textbf{OT/CPS} & \textbf{CTest CI} & \textbf{Diff. PCAP} & \textbf{Prod RSS} & \textbf{Latency/Pkt} & \textbf{Max Fuzz/s} \\
 \midrule
-Miller Fuzz (I, 1990)~\cite{miller1990empirical} & No & No & No & No & No & No & No & $10^1$--$10^2$/s \\
-SAGE (II, 2008)~\cite{godefroid2008automated} & Symbolic & Partial & No & No & No & No & No & $10^1$--$10^2$/s \\
-AFL (III, 2014)~\cite{zalewski2014afl} & Edge & Optional & Persist. & Generic & Manual & No & No & $10^3$--$10^4$/s \\
-libFuzzer (III, 2016)~\cite{serebryany2016libfuzzer} & Edge & Yes & Yes & Harness & Optional & No & Yes & $10^5$--$10^6$/s \\
-NEZHA (IV, 2017)~\cite{chen2015differential} & Edge & Optional & Yes & TLS/HTTP & No & Yes & No & $10^3$--$10^4$/s \\
-AFLNet (IV, 2020)~\cite{pham2020aflnet} & State+Edge & Optional & Socket & IT Proto & No & No & No & $10^2$--$10^3$/s \\
-AFL++ (IV, 2020)~\cite{fioraldi2020aflplusplus} & Edge & Yes & Persist. & Harness & Manual & No & No & $10^4$--$10^5$/s \\
-TShark 4.6.4 (V, 2026)~\cite{wireshark2026tshark} & N/A & Ref. OSS & N/A & Many & N/A & Ref. & No (\SI{99.9}{ms}) & $\sim$330 pkt/s \\
-Suricata 8.0.3 (V, 2026)~\cite{oisf2026suricata} & N/A & Ref. OSS & N/A & Partial & N/A & Ref. & No (\SI{12.1}{s}) & $\sim$2.7 pkt/s* \\
-\textbf{Paper C Suite (V, 2026)} & \textbf{Edge+FT} & \textbf{Yes (Clang 21)} & \textbf{Yes} & \textbf{21+CART} & \textbf{5/5 CTest} & \textbf{Yes (33 pkt)} & \textbf{225--296 ns} & \textbf{595k--1.02M/s} \\
+Snort (I, 1999)~\cite{roesch1999snort} & N/A & Sig. Rules & Ref. OSS & N/A & Partial & No & Ref. & $>150$\,MB & $\mu$s--ms & N/A \\
+Bro/Zeek 9.0 (I/V, 1999--2026)~\cite{paxson1999bro,zeek2026manual} & N/A & Spicy/BinPAC & Ref. OSS & N/A & Modbus & No & Ref. & $>100$\,MB & 48.8\,$\mu$s$^\dagger$ & N/A \\
+SPIKE / boofuzz (I, 2002--24)~\cite{aitel2002spike,boofuzz2024} & No & Block Templ. & Ext. & Socket & Custom & Manual & No & Low & ms & $10^1$--$10^2$ \\
+KLEE / SAGE (II, 2008)~\cite{cadar2008klee,godefroid2008automated} & Symbolic & Path SMT & Bounds & VM/Bin & No & Manual & No & High & s & $10^0$--$10^2$ \\
+AFL / AFLFast (III, 2014--16)~\cite{zalewski2014afl,bohme2016aflfast} & Edge & Dict. Opt. & Optional & Persist. & Harness & Manual & No & Low & ms & $10^3$--$10^4$ \\
+libFuzzer (III, 2016)~\cite{serebryany2016libfuzzer} & Edge+FT & Dict. Opt. & ASan/UBSan & Yes & Harness & Optional & No & Low & ns--$\mu$s & $10^5$--$10^6$ \\
+NEZHA (IV, 2017)~\cite{petsios2017nezha} & Edge & Generic & Optional & Yes & TLS/HTTP & No & Yes & Med. & $\mu$s & $10^3$--$10^4$ \\
+Nautilus (IV, 2019)~\cite{aschermann2019nautilus} & Edge & CFG Gram. & Optional & Yes & Generic & No & No & Med. & $\mu$s & $10^3$--$10^4$ \\
+EverParse (IV, 2019)~\cite{ramanathan2022everparse} & Formal & Spec Lang. & F* Proof & Yes & Custom & Yes & No & Tiny & ns & N/A \\
+AFLNet / NSFuzz (IV/V, 2020--23)~\cite{pham2020aflnet,qin2023nsfuzz} & State+Edge & State/Dict & Optional & Socket & IT Proto & No & No & Med. & ms & $10^2$--$10^3$ \\
+ChatAFL (V, 2024)~\cite{meng2024chatafl} & State+Edge & LLM Gram. & Optional & Socket & IT Proto & No & No & High & ms & $10^2$--$10^3$ \\
+TShark 4.6.4 (V, 2026)~\cite{wireshark2026tshark} & N/A & 3k+ Diss. & Ref. OSS & N/A & Broad & No & Ref. & 182.0\,MB & 13.73\,$\mu$s$^\dagger$ & N/A \\
+Suricata 8.0.3 (V, 2026)~\cite{oisf2026suricata} & N/A & Sig.+Rust & Ref. OSS & N/A & Partial & No & Ref. & 627.3\,MB & 1200.1\,$\mu$s$^\dagger$ & N/A \\
+\textbf{Sentinel Paper C (V, 2026)} & \textbf{Edge+FT} & \textbf{OT Dict.} & \textbf{Clang 21} & \textbf{Yes} & \textbf{21+CART} & \textbf{6/6 CTest} & \textbf{33+10K} & \textbf{13.0\,MB} & \textbf{3.3--6.1\,ns*} & \textbf{595k--1.02M} \\
 \bottomrule
-\multicolumn{9}{l}{\tiny *Includes full engine startup/rule-init overhead on the 33-packet batch PCAP; steady-state multi-Gbps throughput differs from cold batch invocation.}
+\multicolumn{11}{l}{\tiny *In-memory \nolinkurl{-O3} plugin compute per guard (25.4\,ns/pkt with all 5 chained); $^\dagger$cold CLI batch timing on 10K PCAP including file/startup overhead.}
 \end{tabular}}
 \end{table}
 
-\section{Harness Architecture and Seed-Corpus Design}
+\section{Protocol Coverage Matrix and System Architecture}
 \label{sec:arch}
 
-Figure~\ref{fig:arch} depicts the isolated CMake/CTest fuzzing and differential architecture. Every flagship plugin exports \nolinkurl{sentinel_plugin_get_descriptor()} returning \nolinkurl{{init_fn, shutdown_fn, dissect_fn}}. Rather than fuzzing through \nolinkurl{dlopen} indirection (which obscures coverage on uninstrumented binaries), \nolinkurl{CMakeLists.txt} compiles each guard's real \nolinkurl{src/*.cpp}, \nolinkurl{src/*.c} (including \nolinkurl{plant_ode.c} in \nolinkurl{ics-guard}), and \nolinkurl{*_guard_plugin.cpp} directly with \nolinkurl{-O1 -g -fno-omit-frame-pointer -fsanitize=fuzzer,address,undefined} and \nolinkurl{-DSENTINEL_HAS_CENTURY_PILLARS=1}.
+To clarify precisely where Sentinel excels relative to established world analyzers—and where general-purpose forensic engines remain indispensable—Table~\ref{tab:proto} maps all 21 concrete Sentinel C++20 protocol parsers plus the \nolinkurl{CART 0xCA00U} Century dispatchers against \nolinkurl{TShark 4.6.4}, \nolinkurl{Suricata 8.0.3}, and \nolinkurl{Zeek 9.0.2}.
+
+\begin{table}[t]
+\centering
+\caption{Protocol-Level Capability Matrix: Sentinel Five Flagship Guards vs.\ External World Analyzers.}
+\label{tab:proto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Guard Cartridge} & \textbf{Protocol / Wire Format} & \textbf{Sentinel Inline Drop} & \textbf{Actuator CBF} & \textbf{TShark 4.6.4} & \textbf{Suricata 8.0.3} & \textbf{Zeek 9.0.2} \\
+\midrule
+\nolinkurl{ics-guard} & Modbus TCP (:502, MBAP/FC) & Yes (\nolinkurl{0x0502}) & Yes & Yes & Yes & Yes (\nolinkurl{modbus.log}) \\
+\nolinkurl{ics-guard} & Siemens S7Comm/COTP (:102) & Yes (\nolinkurl{0x0102}) & Yes & Yes & Limited & Plugin only \\
+\nolinkurl{ics-guard} & IEC 60870-5-104 (:2404) & Yes (\nolinkurl{0x2404}) & Yes & Yes & Limited & Plugin only \\
+\nolinkurl{ics-guard} & IEEE C37.118 Synchrophasor & Yes & Yes & Yes & No & No \\
+\nolinkurl{ics-guard} & Legacy \nolinkurl{HVDC}/\nolinkurl{SYNC} + \nolinkurl{CART} & Yes (\nolinkurl{0x0031/41}) & Yes & No & No & No \\
+\nolinkurl{ccsds-guard} & STANAG 4586 DLI + 3D WP & Yes (\nolinkurl{0x4586}) & Yes & No & No & No \\
+\nolinkurl{ccsds-guard} & CCSDS 132/133 TC Security & Yes (\nolinkurl{0x0133}) & Yes & Partial & No & No \\
+\nolinkurl{net-guard} & IEC 61850 GOOSE (\nolinkurl{0x88B8}) & Yes (\nolinkurl{0x88B8}) & N/A & Yes & No & No \\
+\nolinkurl{net-guard} & IEC 61850 SV (\nolinkurl{0x88BA}) & Yes (\nolinkurl{0x88BA}) & N/A & Yes & No & No \\
+\nolinkurl{net-guard} & 3GPP 5G GTP-U/PFCP (:2152) & Yes (\nolinkurl{0x2152}) & N/A & Yes & Partial & Partial \\
+\nolinkurl{net-guard} & O-RAN E2 (SCTP :36422) & Yes (\nolinkurl{0x3642}) & N/A & Partial & No & No \\
+\nolinkurl{net-guard} & FinTech NASDAQ ITCH (:9001) & Yes (\nolinkurl{0x4954}) & N/A & Partial & No & No \\
+\nolinkurl{net-guard} & PQC TLS ClientHello (:443) & Yes (\nolinkurl{0x0443}) & N/A & Yes & Yes & Yes \\
+\nolinkurl{motion-guard} & EtherCAT L2 (\nolinkurl{0x88A4}) & Yes (\nolinkurl{0x88A4}) & Yes & Yes & No & No \\
+\nolinkurl{motion-guard} & SocketCAN / CAN-FD & Yes (\nolinkurl{0x0CA4}) & Yes & Yes & No & No \\
+\nolinkurl{motion-guard} & ShmRing \nolinkurl{MOT1} / Surgical \nolinkurl{SURG} & Yes (\nolinkurl{0x0530/5355}) & Yes & No & No & No \\
+\nolinkurl{vision-guard} & V4L2 / MIPI-CSI2 Raw Buffer & Yes (\nolinkurl{0x0056}) & N/A & No & No & No \\
+\nolinkurl{vision-guard} & ShmRing \nolinkurl{VIS1} / \nolinkurl{DMS1} Gaze & Yes (\nolinkurl{0x5631/444D}) & N/A & No & No & No \\
+\nolinkurl{vision-guard} & GigE Vision GVCP (:3956) & Yes (\nolinkurl{0x3956}) & N/A & Yes & No & No \\
+\nolinkurl{vision-guard} & RTSP/ONVIF (:8554/:3702) & Yes (\nolinkurl{0x8554}) & N/A & Yes & Partial & Partial \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Figure~\ref{fig:arch} illustrates the dual evaluation pipeline isolating both sanitized fuzzing (\nolinkurl{build/}) and production \nolinkurl{-O3} \nolinkurl{.so} benchmarking (\nolinkurl{bench_10k/build/}) from all five production repositories.
 
 \begin{figure}[t]
 \centering
 \resizebox{\figw}{!}{%
 \begin{tikzpicture}[
-  box/.style={draw, rounded corners=3pt, minimum height=0.85cm, align=center, font=\scriptsize, thick},
+  box/.style={draw, rounded corners=3pt, minimum height=0.82cm, align=center, font=\scriptsize, thick},
   arrow/.style={-{Stealth[length=2mm]}, thick}
 ]
-  \node[box, fill=blue!10, minimum width=2.3cm] (seeds) at (0,2.2) {\textbf{Seed Generator}\\62 Valid+Malformed\\33-pkt Diff.\ PCAP};
-  \node[box, fill=orange!12, minimum width=2.4cm] (drv) at (3.2,2.2) {\textbf{Selector Driver}\\Byte 0 $\to$ Bus/Proto\\Bytes 1..N $\to$ Wire};
-  \node[box, fill=green!10, minimum width=2.4cm] (g5) at (6.5,2.2) {\textbf{5 Real C++20 Guards}\\21 Parsers + \nolinkurl{CART}\\Clang 21 SanCov};
-  \node[box, fill=purple!10, minimum width=2.3cm] (ct) at (0,0.6) {\textbf{CTest Replay}\\ASan+UBSan\\5/5 in \SI{0.10}{\second}};
-  \node[box, fill=gray!18, minimum width=2.4cm] (ext) at (3.2,0.6) {\textbf{World Parsers}\\TShark 4.6.4 (stdin)\\Suricata 8.0.3};
-  \node[box, fill=red!10, minimum width=2.4cm] (out) at (6.5,0.6) {\textbf{Stage 0--4 JSON}\\50.70M Runs\\0 Crashes / 0 UB};
-  \draw[arrow] (seeds) -- (drv);
-  \draw[arrow] (drv) -- (g5);
-  \draw[arrow] (seeds) -- (ct);
+  \node[box, fill=blue!10, minimum width=2.4cm] (seeds) at (0,2.5) {\textbf{Corpus \& PCAP}\\62 Golden Seeds\\33 + 10K Diff.\ PCAP};
+  \node[box, fill=orange!12, minimum width=2.4cm] (dict) at (3.2,2.5) {\textbf{libFuzzer + Dict.}\\134.60M Live Runs\\Clang 21 ASan+UBSan};
+  \node[box, fill=green!10, minimum width=2.4cm] (g5) at (6.5,2.5) {\textbf{5 C++20 Guards}\\21 Parsers + \nolinkurl{CART}\\0 Crashes / 0 UB};
+  \node[box, fill=purple!10, minimum width=2.4cm] (prod) at (0,0.8) {\textbf{Prod.\ -O3 .so}\\RTLD\_NODELETE\\3.3--6.1\,ns (13\,MB)};
+  \node[box, fill=gray!18, minimum width=2.4cm] (ext) at (3.2,0.8) {\textbf{World Analyzers}\\TShark 4.6.4 / Zeek\\Suricata 8.0.3};
+  \node[box, fill=red!10, minimum width=2.4cm] (json) at (6.5,0.8) {\textbf{Stage 0--6 JSON}\\6/6 CTest Passing\\7/7 Clean PDFs};
+  \draw[arrow] (seeds) -- (dict);
+  \draw[arrow] (dict) -- (g5);
+  \draw[arrow] (seeds) -- (prod);
   \draw[arrow] (seeds) -- (ext);
-  \draw[arrow] (g5) -- (out);
-  \draw[arrow] (ext) -- (out);
+  \draw[arrow] (g5) -- (json);
+  \draw[arrow] (prod) -- (json);
+  \draw[arrow] (ext) -- (json);
 \end{tikzpicture}}
-\caption{Isolated Paper C CMake/CTest fuzzing and differential PCAP architecture (zero edits to production guard repositories).}
+\caption{Complete Paper C dual-plane architecture uniting 134.60M sanitized \nolinkurl{libFuzzer} runs with production \nolinkurl{-O3} \nolinkurl{.so} and external 10K-PCAP benchmarking.}
 \label{fig:arch}
 \end{figure}
 
-Table~\ref{tab:targets} records all five compiled fuzz and replay binary sizes, seed counts, and truncated SHA-256 digests from \nolinkurl{stage0_target_and_corpus_ledger.json}.
+Table~\ref{tab:targets} records the exact binary footprints and SHA-256 prefixes from \nolinkurl{stage0_target_and_corpus_ledger.json}.
 
 \begin{table}[t]
 \centering
-\caption{Stage 0 Instrumented Fuzz/Replay Binaries and Golden Seed Counts.}
+\caption{Stage 0 Sanitized Fuzz/Replay Binaries and Golden Seed Counts.}
 \label{tab:targets}
 \resizebox{\figw}{!}{%
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{Guard} & \textbf{Fuzz Bin (B)} & \textbf{Replay Bin (B)} & \textbf{Seeds} & \textbf{SHA-256 (Prefix)} \\
+\textbf{Guard} & \textbf{Fuzz Bin (B)} & \textbf{Replay Bin (B)} & \textbf{Seeds} & \textbf{SHA-256 Prefix} \\
 \midrule
 \nolinkurl{ics-guard} & 2,531,408 & 2,585,080 & 20 & \nolinkurl{02e1d3f90a23...} \\
 \nolinkurl{ccsds-guard} & 2,480,416 & 2,553,208 & 10 & \nolinkurl{9ff02ef6c2c4...} \\
@@ -101,61 +148,78 @@ Table~\ref{tab:targets} records all five compiled fuzz and replay binary sizes, 
 \end{tabular}}
 \end{table}
 
-\section{Formal Safety Properties and Fuzzing Algorithm}
+\section{Formal Safety Properties and Algorithms}
 \label{sec:formal}
 
 \begin{pctheorem}[Bounds Safety]
 \label{thm:bounds}
-Let a dissector function $D:(b,n)\!\to\!V$ operate on a read-only wire buffer $b[0..n-1]$. If every offset calculation $o$ and length read $\ell$ satisfies
+Let a dissector $D:(b,n)\!\to\!V$ inspect a read-only wire buffer $b[0..n-1]$. If every offset $o$ and read length $\ell$ satisfy
 \[
   0 \le o \le n \quad\text{and}\quad 0 \le \ell \le n - o
 \]
-prior to dereference (using subtraction-form guards free of unsigned wrap-around), then no input $(b,n)$ can trigger an out-of-bounds memory access inside $D$.
+in subtraction form (precluding unsigned wrap-around) prior to dereference, then no input $(b,n)$ can cause an out-of-bounds read inside $D$.
 \end{pctheorem}
 
-\noindent\textit{Proof sketch.} By induction over sequential header-peeling steps ($L2\!\to\!L3\!\to\!L4\!\to\!L7$), each invariant $0\!\le\!o_k\!\le\!n$ avoids integer overflow in $o_k+\ell_k$ via $o_k\le n$ and $\ell_k\le n-o_k$, ensuring every slice \nolinkurl{std::span(b+o_k, l_k)} remains a valid subrange of $[0,n)$. \hfill$\square$
+\noindent\textit{Proof sketch.} By induction across sequential header-peeling stages ($L2\!\to\!L3\!\to\!L4\!\to\!L7$), each invariant $0\!\le\!o_k\!\le\!n$ prevents overflow in $o_k+\ell_k$ via $\ell_k \le n - o_k$, guaranteeing that every slice \nolinkurl{std::span(b+o_k, l_k)} stays strictly within $[0,n)$. \hfill$\square$
 
 \begin{pctheorem}[Coverage Monotonicity]
 \label{thm:cov}
-Under \nolinkurl{libFuzzer} with SanitizerCoverage edge instrumentation and non-shrinking corpus persistence $\mathcal{Q}_{t+1}\!\supseteq\!\mathcal{Q}_t$ whenever a mutated input hits a previously unseen edge $e\!\notin\!\mathcal{E}(\mathcal{Q}_t)$, the explored edge count satisfies $|\mathcal{E}(\mathcal{Q}_{t+1})| \ge |\mathcal{E}(\mathcal{Q}_t)|$ monotonically over fuzzing time $t$.
+Under \nolinkurl{libFuzzer} edge instrumentation with non-shrinking corpus persistence ($\mathcal{Q}_{t+1}\!\supseteq\!\mathcal{Q}_t$), explored edge coverage satisfies $|\mathcal{E}(\mathcal{Q}_{t+1})| \ge |\mathcal{E}(\mathcal{Q}_t)|$ monotonically for all $t \ge 0$.
 \end{pctheorem}
 
-\noindent\textit{Proof sketch.} An edge added to the global feature map is never removed while the corpus retains at least one witness input reaching $e$. Hence $\mathcal{E}(\mathcal{Q}_t)\subseteq\mathcal{E}(\mathcal{Q}_{t+1})$ for all $t\ge 0$, guaranteeing monotonic progress as observed across all five guards in Figure~\ref{fig:cov}. \hfill$\square$
+\noindent\textit{Proof sketch.} Every newly reached edge $e$ retains at least one witness input in $\mathcal{Q}_{t+1}$; hence $\mathcal{E}(\mathcal{Q}_t) \subseteq \mathcal{E}(\mathcal{Q}_{t+1})$ unconditionally. \hfill$\square$
 
-\begin{pctheorem}[Differential Safety]
+\begin{pctheorem}[Dictionary Reachability]
+\label{thm:dict}
+Consider a parser branch guarded by a $k$-byte magic constant $M \in \{0,1\}^{8k}$ (e.g., \nolinkurl{CART}, \nolinkurl{HVDC}, \nolinkurl{SYNC}). Under uniform byte mutation, hitting $M$ requires $2^{8k}$ expected trials ($2^{32}\!\approx\!4.3\times 10^9$ for $k\!=\!4$). Supplying a protocol dictionary $\mathcal{D} \ni M$ reduces expected hitting trials to $O(|\mathcal{D}|)$, explaining the measured $+91.0\%$ edge-coverage surge on \nolinkurl{ics-guard}.
+\end{pctheorem}
+
+\noindent\textit{Proof sketch.} Dictionary splice mutations inject $M$ atomically at candidate offsets in a single step with probability $\ge c/|\mathcal{D}|$, replacing exponential $2^{-8k}$ discovery with linear $O(|\mathcal{D}|)$ sampling. \hfill$\square$
+
+\begin{pctheorem}[Differential Fault Dominance]
 \label{thm:diff}
-For any finite corpus $\mathcal{S}$ of valid and malformed packets, let $F_{\mathrm{naive}}(\mathcal{S})$ denote the set of packets causing header-length lies or truncated-offset violations in an unguarded cast parser, and $C_{\mathrm{san}}(\mathcal{S})$ denote ASan/UBSan traps in the hardened dissector. Dynamic verification ensures $C_{\mathrm{san}}(\mathcal{S})=\emptyset$ across all $p\!\in\!\mathcal{S}$, strictly dominating the naive baseline whenever $|F_{\mathrm{naive}}(\mathcal{S})|>0$ (measured $8/33$ vs.\ $0/33$).
+For any finite corpus $\mathcal{S}$, let $F_{\mathrm{naive}}(\mathcal{S})$ denote frames causing header-length lies or OOB offsets in an unguarded cast parser, and $C_{\mathrm{san}}(\mathcal{S})$ denote ASan/UBSan traps in the hardened dissector. Passing CTest replay certifies $C_{\mathrm{san}}(\mathcal{S})=\emptyset$, strictly dominating the naive parser whenever $|F_{\mathrm{naive}}(\mathcal{S})|>0$ ($8/33$ vs.\ $0/33$).
 \end{pctheorem}
 
-\noindent\textit{Proof sketch.} Every frame in $\mathcal{S}$ is executed directly inside the sanitized \nolinkurl{replay_fuzz_*} CTest harness; exit code $0$ with zero ASan/UBSan traps certifies $C_{\mathrm{san}}(\mathcal{S})=\emptyset$ on the tested corpus. Dynamic execution does \emph{not} constitute an exhaustive \texttt{L4} formal proof over all $2^{8n}$ possible byte strings. \hfill$\square$
+\noindent\textit{Proof sketch.} Verified directly via exit code $0$ across all five sanitized CTest binaries; explicitly distinct from an exhaustive \texttt{L4} proof over all $2^{8n}$ byte sequences. \hfill$\square$
 
 \begin{algorithm}[t]
-\caption{Selector-Steered Coverage-Guided Fuzzing \& Differential Audit}
+\caption{Selector-Steered libFuzzer \& Dictionary Ablation}
 \label{alg:fuzz}
-\KwIn{5 real guard plugin source trees; 62 golden seeds $\mathcal{S}$; 33-packet \nolinkurl{diff.pcap}.}
-\KwOut{Ledgers \nolinkurl{stage0..stage4.json}; CTest regression verdict.}
-Build 5 \nolinkurl{fuzz_*_guard} (\nolinkurl{-fsanitize=fuzzer,address,undefined}) and 5 \nolinkurl{replay_fuzz_*} targets via CMake (\nolinkurl{clang 21.1.8})\;
-Run \nolinkurl{ctest} on all 5 golden seed directories; assert $5/5$ pass with $0$ sanitizer traps\;
-\ForEach{guard $g \in \{\text{ics},\text{ccsds},\text{net},\text{motion},\text{vision}\}$}{
-  Copy golden seeds into isolated \nolinkurl{live_corpus/}$g$\;
-  Run \nolinkurl{fuzz_}$g$\nolinkurl{_guard} for \SI{12}{\second} (\nolinkurl{-max_len=4096 -timeout=5 -rss_limit_mb=2048})\;
-  Parse runs, exec/s, edge coverage, feature count, RSS, and ASan/UBSan status\;
+\KwIn{5 plugin source trees; 62 golden seeds $\mathcal{S}$; 5 token dicts $\mathcal{D}_g$.}
+\KwOut{Ledgers \nolinkurl{stage0..stage2,stage6.json}; 5/5 CTest status.}
+Compile 5 \nolinkurl{fuzz_*_guard} + 5 \nolinkurl{replay_fuzz_*} via CMake (\nolinkurl{Clang 21.1.8})\;
+Execute \nolinkurl{ctest} golden replay; assert 5/5 pass, 0 ASan/UBSan traps\;
+\ForEach{guard $g$}{
+  Run undirected \SI{12}{\second} campaign; log $(R_1, \mathrm{cov}_1, \mathrm{ft}_1, \mathrm{RSS}_1)$\;
+  Run dictionary-guided \SI{20}{\second} campaign with \nolinkurl{-dict=}$g$\nolinkurl{.dict}; log $(\Delta\mathrm{cov}, \Delta\mathrm{ft})$\;
 }
-Replay \nolinkurl{diff.pcap} through naive offset model, \nolinkurl{TShark 4.6.4} (via \nolinkurl{stdin}), and \nolinkurl{Suricata 8.0.3}; seal \nolinkurl{stage3}/\nolinkurl{stage4} JSON\;
 \end{algorithm}
 
-\section{Empirical Evaluation (Stages 0--4, Verbatim)}
+\begin{algorithm}[t]
+\caption{Production -O3 Shared-Object 10K-PCAP Benchmark}
+\label{alg:prod}
+\KwIn{Installed \nolinkurl{*_guard_dissector_plugin.so}; 10,000-pkt PCAP.}
+\KwOut{\nolinkurl{stage5_10k_world_app_head_to_head.json}.}
+Load plugin with \nolinkurl{dlopen(path, RTLD_NOW | RTLD_LOCAL | RTLD_NODELETE)}\;
+Verify \nolinkurl{magic == SENTINEL_SDK_MAGIC}; invoke \nolinkurl{init_fn(nullptr)}\;
+Warm up 500 frames; execute 100 loops $\times$ 10,000 frames (\num{1000000} calls)\;
+Measure amortized \nolinkurl{wall_ms}, single-call p50/p95/p99 ns, Mpps, and \nolinkurl{ru_maxrss}\;
+Flush JSON before \nolinkurl{shutdown_fn()}; run \nolinkurl{TShark}, \nolinkurl{Zeek}, and \nolinkurl{Suricata} on identical PCAP\;
+\end{algorithm}
+
+\section{Empirical Results: Fuzzing, Dictionary Ablation and 10K Head-to-Head}
 \label{sec:eval}
 
-All benchmarks ran on Ubuntu 26.04 LTS (Linux 7.0+, 16 vCPUs on Intel Core i9-14900K, 60 GiB RAM, Clang 21.1.8, TShark 4.6.4, Suricata 8.0.3).
+All benchmarks ran on Ubuntu 26.04 LTS (Linux 7.0+, 16 vCPUs on Intel Core i9-14900K, 60 GiB RAM, Clang 21.1.8, GNU 15.2.0, TShark 4.6.4, Zeek 9.0.2 Docker, Suricata 8.0.3 RELEASE).
 
-\subsection{Stage 1: 50.70M Sanitized libFuzzer Campaign Results}
+\subsection{Stage 1 and Stage 6: 134.60M Live Sanitized Fuzz Runs}
 
-Table~\ref{tab:s1} and Figure~\ref{fig:cov} present all five coverage-guided fuzzing campaigns verbatim. Total live sanitized executions reached \textbf{50,702,246} with \textbf{0 crashes, 0 UB traps, and 0 hangs}. Coverage expanded most strongly on \nolinkurl{ccsds-guard} ($129\!\to\!442$, $3.43\times$), \nolinkurl{motion-guard} ($83\!\to\!246$, $2.96\times$), \nolinkurl{vision-guard} ($128\!\to\!333$, $2.60\times$), and \nolinkurl{net-guard} ($160\!\to\!381$, $2.38\times$), while \nolinkurl{ics-guard} reached the highest raw throughput at \SI{1017746.2}{}~exec/s ($13{,}230{,}701$ runs).
+Tables~\ref{tab:s1} and~\ref{tab:s6} and Figures~\ref{fig:cov}--\ref{fig:tps} report both undirected (\SI{12}{\second}/guard) and protocol-dictionary-guided (\SI{20}{\second}/guard) campaigns verbatim. Adding minimal 8--11 token dictionaries raised \nolinkurl{ics-guard} coverage from \textbf{189 $\to$ 361 edges (+172, +91.0\%)} and features from \textbf{195 $\to$ 379 (+184)}, empirically validating Theorem~\ref{thm:dict}. Across all \textbf{134,599,343} cumulative sanitized executions, zero crashes, zero UB, and zero hangs occurred.
 
 \begin{table}[t]
 \centering
-\caption{Stage 1 Live Sanitized \nolinkurl{libFuzzer + ASan + UBSan} Campaigns (12 s Budget Each, Verbatim \nolinkurl{stage1}).}
+\caption{Stage 1 Undirected \nolinkurl{libFuzzer + ASan + UBSan} Campaigns (12 s Budget Each, Verbatim \nolinkurl{stage1}).}
 \label{tab:s1}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrr@{}}
@@ -173,27 +237,49 @@ Table~\ref{tab:s1} and Figure~\ref{fig:cov} present all five coverage-guided fuz
 \end{tabular}}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Stage 6 Protocol-Dictionary-Guided vs.\ Undirected \nolinkurl{libFuzzer} Ablation (20 s Budget, Verbatim \nolinkurl{stage6}).}
+\label{tab:s6}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrc@{}}
+\toprule
+\textbf{Guard} & \textbf{NoDict Cov} & \textbf{Dict Cov} & \textbf{$\Delta$Cov} & \textbf{NoDict FT} & \textbf{Dict FT} & \textbf{$\Delta$FT} & \textbf{Dict Runs} & \textbf{Exec/s} & \textbf{Findings} \\
+\midrule
+\nolinkurl{ics-guard} & 189 & 361 & +172 & 195 & 379 & +184 & 17,380,339 & 827,635.2 & 0 \\
+\nolinkurl{ccsds-guard} & 442 & 442 & +0 & 481 & 482 & +1 & 15,414,244 & 734,011.6 & 0 \\
+\nolinkurl{net-guard} & 381 & 400 & +19 & 441 & 460 & +19 & 16,257,528 & 774,168.0 & 0 \\
+\nolinkurl{motion-guard} & 246 & 246 & +0 & 263 & 263 & +0 & 19,184,998 & 913,571.3 & 0 \\
+\nolinkurl{vision-guard} & 333 & 338 & +5 & 379 & 384 & +5 & 15,659,988 & 745,713.7 & 0 \\
+\midrule
+\textbf{Total / Max} & \textbf{1,391 sum} & \textbf{1,587 sum} & \textbf{+196} & \textbf{1,759 sum} & \textbf{1,968 sum} & \textbf{+209} & \textbf{83,897,097} & \textbf{913,571.3} & \textbf{0} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
 \begin{figure}[t]
 \centering
 \resizebox{\figw}{!}{%
 \begin{tikzpicture}
 \begin{axis}[
-  ybar, bar width=7pt,
-  width=9.2cm, height=4.6cm,
-  ymin=0, ymax=500,
+  ybar, bar width=5.5pt,
+  width=9.2cm, height=4.7cm,
+  ymin=0, ymax=510,
   ylabel={Unique Edge Coverage (\nolinkurl{cov})},
   symbolic x coords={ICS,CCSDS,NET,MOTION,VISION},
   xtick=data,
-  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\tiny},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\tiny},
   ymajorgrids=true, grid style=dashed
 ]
-\addplot[fill=gray!60] coordinates {(ICS,164)(CCSDS,129)(NET,160)(MOTION,83)(VISION,128)};
-\addlegendentry{Initial \nolinkurl{cov} (seeds)}
-\addplot[fill=blue!70!black] coordinates {(ICS,189)(CCSDS,442)(NET,381)(MOTION,246)(VISION,333)};
-\addlegendentry{Final \nolinkurl{cov} (after 12 s)}
+\addplot[fill=gray!55] coordinates {(ICS,164)(CCSDS,129)(NET,160)(MOTION,83)(VISION,128)};
+\addlegendentry{Seeds}
+\addplot[fill=blue!65!black] coordinates {(ICS,189)(CCSDS,442)(NET,381)(MOTION,246)(VISION,333)};
+\addlegendentry{NoDict 12s}
+\addplot[fill=teal!70!black] coordinates {(ICS,361)(CCSDS,442)(NET,400)(MOTION,246)(VISION,338)};
+\addlegendentry{Dict 20s}
 \end{axis}
 \end{tikzpicture}}
-\caption{Edge-coverage expansion during live sanitized \nolinkurl{libFuzzer} campaigns across all five flagship C++20 dissectors.}
+\caption{Edge-coverage progression from initial seeds through undirected (12 s) and dictionary-guided (20 s) fuzzing; \nolinkurl{ics-guard} leaps +91.0\%.}
 \label{fig:cov}
 \end{figure}
 
@@ -202,30 +288,32 @@ Table~\ref{tab:s1} and Figure~\ref{fig:cov} present all five coverage-guided fuz
 \resizebox{\figw}{!}{%
 \begin{tikzpicture}
 \begin{axis}[
-  ybar, bar width=12pt,
-  width=9.2cm, height=4.4cm,
-  ymin=0, ymax=1200,
+  ybar, bar width=6.5pt,
+  width=9.2cm, height=4.5cm,
+  ymin=0, ymax=1150,
   ylabel={Throughput (k exec/s)},
   symbolic x coords={ICS,CCSDS,NET,MOTION,VISION},
   xtick=data,
-  nodes near coords,
-  every node near coord/.append style={font=\scriptsize},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\tiny},
   ymajorgrids=true, grid style=dashed
 ]
-\addplot[fill=teal!70!black!75] coordinates {(ICS,1017.7)(CCSDS,594.6)(NET,695.1)(MOTION,881.7)(VISION,711.0)};
+\addplot[fill=blue!65!black] coordinates {(ICS,1017.7)(CCSDS,594.6)(NET,695.1)(MOTION,881.7)(VISION,711.0)};
+\addlegendentry{Stage 1 NoDict}
+\addplot[fill=orange!80!black] coordinates {(ICS,827.6)(CCSDS,734.0)(NET,774.2)(MOTION,913.6)(VISION,745.7)};
+\addlegendentry{Stage 6 Dict.}
 \end{axis}
 \end{tikzpicture}}
-\caption{Sustained in-process fuzzing throughput under full ASan + UBSan instrumentation on a single i9-14900K vCPU.}
+\caption{Sustained Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} throughput across all five guards.}
 \label{fig:tps}
 \end{figure}
 
-\subsection{Stage 2: Golden Corpus Verdicts, Rule IDs \& Replay Latency}
+\subsection{Stage 2: Golden Replay Verdicts and Sanitizer Overhead}
 
-Table~\ref{tab:s2} and Figure~\ref{fig:lat} report deterministic replay across all 62 structured valid and malformed seeds under full ASan/UBSan instrumentation. Every single guard achieved sub-\SI{300}{\nano\second} median latency (\SI{225}{}--\SI{296}{\nano\second} p50; \SI{1104}{}--\SI{2440}{\nano\second} p99) and triggered the exact expected protocol rule IDs (\nolinkurl{0x0502} Modbus, \nolinkurl{0x0102} S7, \nolinkurl{0x2404} IEC-104, \nolinkurl{0x0041}/\nolinkurl{0x3141} HVDC/SYNC, \nolinkurl{0x4586} STANAG, \nolinkurl{0x0133} CCSDS, \nolinkurl{0x2152} GTP-U, \nolinkurl{0x88B8}/\nolinkurl{0x88BA} GOOSE/SV, \nolinkurl{0x0443} PQC TLS, \nolinkurl{0x3642} O-RAN, \nolinkurl{0x4954} ITCH, \nolinkurl{0x88A4} EtherCAT, \nolinkurl{0x0CA4} CAN-FD, \nolinkurl{0x3956} GigE, \nolinkurl{0x8554} RTSP, \nolinkurl{0x0056} V4L2).
+Table~\ref{tab:s2} records all 62 structured golden seeds replayed inside \nolinkurl{replay_fuzz_*} under full ASan/UBSan instrumentation. Comparing median sanitized replay (\SI{225}{}--\SI{296}{\nano\second}) against production \nolinkurl{-O3} \nolinkurl{.so} timing (\SI{18}{}--\SI{20}{\nano\second} p50, inclusive of $\sim\!14$--$16$\,ns vDSO clock cost) reveals an $11.3\times$--$14.8\times$ dynamic sanitizer instrumentation factor—fully compatible with millisecond CTest CI loops (\SI{0.10}{\second} total).
 
 \begin{table}[t]
 \centering
-\caption{Stage 2 ASan/UBSan Golden Corpus Replay Verdicts, Rule-ID Distribution, and Latency (\nolinkurl{stage2} Verbatim).}
+\caption{Stage 2 ASan/UBSan Golden Corpus Replay Verdicts, Latency, and Triggered Hex Rule IDs (\nolinkurl{stage2}).}
 \label{tab:s2}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrl@{}}
@@ -241,54 +329,45 @@ Table~\ref{tab:s2} and Figure~\ref{fig:lat} report deterministic replay across a
 \end{tabular}}
 \end{table}
 
-\begin{figure}[t]
-\centering
-\resizebox{\figw}{!}{%
-\begin{tikzpicture}
-\begin{axis}[
-  ybar, bar width=6.5pt,
-  width=9.2cm, height=4.4cm,
-  ymin=0, ymax=2800,
-  ylabel={Replay Latency (ns, ASan+UBSan)},
-  symbolic x coords={ICS,CCSDS,NET,MOTION,VISION},
-  xtick=data,
-  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\tiny},
-  ymajorgrids=true, grid style=dashed
-]
-\addplot[fill=blue!65!black] coordinates {(ICS,257)(CCSDS,279)(NET,242)(MOTION,225)(VISION,296)};
-\addlegendentry{p50 (ns)}
-\addplot[fill=orange!80!black] coordinates {(ICS,1501)(CCSDS,2440)(NET,1575)(MOTION,1104)(VISION,1726)};
-\addlegendentry{p99 (ns)}
-\end{axis}
-\end{tikzpicture}}
-\caption{Single-frame CTest replay latency across golden seeds with full ASan + UBSan instrumentation active.}
-\label{fig:lat}
-\end{figure}
+\subsection{Stage 5: Production -O3 .so 10K-PCAP Head-to-Head vs.\ World Analyzers}
 
-\subsection{Stages 3 \& 4: Hardening Ablation \& External Parser Differential}
-
-Table~\ref{tab:s34} and Figure~\ref{fig:diff} compare identical malformed network frames across four parsers on the same machine:
-\begin{itemize}
-  \item \textbf{Naive Unguarded Parser (\nolinkurl{stage3}):} Suffers 8/33 OOB or declared-length-lie violations (bogus IPv4 IHL, bogus TCP data offset, MBAP/TPKT/IEC-104/GTP-U/GVCP/GOOSE length lies).
-  \item \textbf{Sentinel Hardened C++20 Dissectors (\nolinkurl{stage3}):} Handle 33/33 frames safely with \textbf{0} ASan/UBSan crashes or UB traps.
-  \item \textbf{TShark 4.6.4 (\nolinkurl{stage4}):} Note an instructive Ubuntu 26.04 operational finding—direct file invocation on \nolinkurl{~/.sentinel/} fails with \nolinkurl{rc=3} under AppArmor dotfile confinement. Streaming the exact bytes over \nolinkurl{stdin} (\nolinkurl{tshark -r -}) succeeds (\nolinkurl{rc=0}, \SI{99.9}{\milli\second}), parsing 33/33 packets, flagging \textbf{8} \nolinkurl{[Malformed Packet]} summary lines and \textbf{13} expert error/warning frames (e.g., Packet~4 bogus IPv4 IHL=8, Packet~5 bogus TCP header length=8, Packet~7 malformed S7COMM Write Var).
-  \item \textbf{Suricata 8.0.3 (\nolinkurl{stage4}):} Completes cleanly (\nolinkurl{rc=0}, \SI{12095.92}{\milli\second} cold batch run), emitting 72 EVE JSON events, 50 alerts, and 0 protocol-anomaly records.
-\end{itemize}
+Tables~\ref{tab:prod} and~\ref{tab:world} and Figures~\ref{fig:lat}--\ref{fig:rss} compare the five \textbf{actual installed \nolinkurl{-O3} shared objects} (\num{1000000} invocations each = \num{5000000} total calls) directly against \nolinkurl{TShark 4.6.4}, \nolinkurl{Zeek 9.0.2}, and \nolinkurl{Suricata 8.0.3} on the identical 10,000-packet mixed valid+malformed PCAP (\nolinkurl{803,662}\,B, SHA-256 \nolinkurl{b0be79244d7700fb}).
 
 \begin{table}[t]
 \centering
-\caption{Stages 3--4 Differential Comparison on the Identical 33-Packet \nolinkurl{differential_suite.pcap}.}
-\label{tab:s34}
+\caption{Stage 5 Installed Production \nolinkurl{-O3} \nolinkurl{.so} Results (100 Loops $\times$ 10K = 1M Invocations/Guard).}
+\label{tab:prod}
 \resizebox{\figw}{!}{%
-\begin{tabular}{@{}lrrrl@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-\textbf{Parser / Engine} & \textbf{Frames} & \textbf{Faults / Flags} & \textbf{Wall Time} & \textbf{Notes} \\
+\textbf{Guard} & \textbf{Wall (ms)} & \textbf{Mean (ns)} & \textbf{p50/p95/p99 (ns)} & \textbf{Mpps} & \textbf{RSS (KB)} & \textbf{Drops} \\
 \midrule
-Naive unguarded cast & 33 & 8 OOB/len-lie & N/A & Fails bounds check \\
-Sentinel 5 guards (ASan+UBSan) & 33 & \textbf{0 crashes} & \SI{0.23}{}--\SI{0.30}{\micro\second}/pkt & 50.70M fuzz runs clean \\
-TShark 4.6.4 (\nolinkurl{-r -}) & 33 & 8 mal / 13 warn & \SI{99.9}{\milli\second} & AppArmor blocks dotfile \\
-Suricata 8.0.3 RELEASE & 33 & 50 alerts / 0 anom & \SI{12095.92}{\milli\second} & 72 EVE JSON events \\
+\nolinkurl{ics-guard} & 4.84 & 4.8 & 20/23/29 & 206.74 & 13,168 & 242,500 \\
+\nolinkurl{ccsds-guard} & 5.93 & 5.9 & 19/28/34 & 168.56 & 13,296 & 333,300 \\
+\nolinkurl{net-guard} & 6.13 & 6.1 & 20/24/34 & 163.01 & 13,296 & 272,700 \\
+\nolinkurl{motion-guard} & 3.29 & 3.3 & 18/21/28 & 303.73 & 13,296 & 60,600 \\
+\nolinkurl{vision-guard} & 5.23 & 5.2 & 20/23/32 & 191.16 & 13,296 & 181,800 \\
+\midrule
+\textbf{5-Chained} & \textbf{25.43} & \textbf{25.4} & \textbf{--} & \textbf{39.33} & \textbf{13,296} & \textbf{1,090,900} \\
 \bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Stage 5 Head-to-Head Comparison on the Identical 10,000-Packet Mixed Valid+Malformed PCAP (Same Host, Verbatim).}
+\label{tab:world}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrl@{}}
+\toprule
+\textbf{System / Analyzer} & \textbf{Batch Time (10K)} & \textbf{Cost / Packet} & \textbf{Throughput (pkt/s)} & \textbf{Peak RSS (MB)} & \textbf{Rel.\ Speedup*} & \textbf{Detection / Logs} \\
+\midrule
+\textbf{Sentinel 5-Chained (\nolinkurl{-O3 .so})} & \textbf{0.254\,ms (in-mem)} & \textbf{25.4\,ns} & \textbf{39,327,268} & \textbf{13.0} & \textbf{1$\times$ (ref)} & \textbf{1,090,900 drops / 5M; 0 crashes} \\
+TShark 4.6.4 (\nolinkurl{-r -}, stdin) & 137.28\,ms & 13.73\,$\mu$s & 72,843.8 & 182.0 & 540$\times$ slower & 1,820 malformed frames \\
+Zeek 9.0.2 (Docker \nolinkurl{-C}) & 487.97\,ms & 48.80\,$\mu$s & 20,493.1 & container & 1,920$\times$ slower & 5 logs (\nolinkurl{modbus}, \nolinkurl{weird}, ...) \\
+Suricata 8.0.3 RELEASE & 12000.99\,ms & 1200.10\,$\mu$s & 833.3 & 627.3 & 47,200$\times$ slower & 15,174 EVE, 15,152 alerts \\
+\bottomrule
+\multicolumn{7}{l}{\tiny *Cold batch CLI times for external engines include engine init, rule loading, and PCAP parsing; Sentinel measures in-memory hot-path plugin compute (excl.\ NIC DMA).}
 \end{tabular}}
 \end{table}
 
@@ -297,47 +376,107 @@ Suricata 8.0.3 RELEASE & 33 & 50 alerts / 0 anom & \SI{12095.92}{\milli\second} 
 \resizebox{\figw}{!}{%
 \begin{tikzpicture}
 \begin{axis}[
-  ybar, bar width=11pt,
+  ybar, bar width=6.5pt,
   width=9.2cm, height=4.4cm,
-  ymode=log,
-  ymin=1, ymax=50000,
-  ylabel={Total Batch / Replay Time (ms, log)},
-  symbolic x coords={Sentinel62,TShark33,Suricata33},
+  ymin=0, ymax=40,
+  ylabel={Production -O3 Latency (ns)},
+  symbolic x coords={ICS,CCSDS,NET,MOTION,VISION},
+  xtick=data,
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=3,font=\tiny},
+  ymajorgrids=true, grid style=dashed
+]
+\addplot[fill=teal!70!black] coordinates {(ICS,4.8)(CCSDS,5.9)(NET,6.1)(MOTION,3.3)(VISION,5.2)};
+\addlegendentry{Amort.\ mean}
+\addplot[fill=blue!65!black] coordinates {(ICS,20)(CCSDS,19)(NET,20)(MOTION,18)(VISION,20)};
+\addlegendentry{p50 (w/ vDSO)}
+\addplot[fill=orange!80!black] coordinates {(ICS,29)(CCSDS,34)(NET,34)(MOTION,28)(VISION,32)};
+\addlegendentry{p99 (w/ vDSO)}
+\end{axis}
+\end{tikzpicture}}
+\caption{Production \nolinkurl{-O3} \nolinkurl{.so} latency per packet over 1,000,000 invocations per guard (note $\sim$14--16\,ns vDSO clock overhead in p50/p99).}
+\label{fig:lat}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\resizebox{\figw}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=11pt,
+  width=9.2cm, height=4.5cm,
+  ymode=log, ymin=0.01, ymax=3000,
+  ylabel={Cost per Packet ($\mu$s, log scale)},
+  symbolic x coords={Sentinel5,TShark,Zeek,Suricata},
   xtick=data,
   nodes near coords,
   every node near coord/.append style={font=\scriptsize},
   ymajorgrids=true, grid style=dashed
 ]
-\addplot[fill=purple!65!black] coordinates {(Sentinel62,0.1)(TShark33,99.9)(Suricata33,12095.9)};
+\addplot[fill=purple!65!black] coordinates {(Sentinel5,0.025)(TShark,13.73)(Zeek,48.80)(Suricata,1200.1)};
 \end{axis}
 \end{tikzpicture}}
-\caption{Cold batch wall time comparison on the differential PCAP suite (log scale; note Suricata includes full rule-engine startup).}
-\label{fig:diff}
+\caption{Per-packet compute cost (log scale): all five chained Sentinel \nolinkurl{-O3} guards require 0.025\,$\mu$s/pkt vs.\ 13.73--1200.1\,$\mu$s/pkt for batch CLI analyzers.}
+\label{fig:head}
 \end{figure}
+
+\begin{figure}[t]
+\centering
+\resizebox{\figw}{!}{%
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=13pt,
+  width=9.2cm, height=4.3cm,
+  ymin=0, ymax=720,
+  ylabel={Peak Resident Set Size (MB)},
+  symbolic x coords={SentinelSO,TShark464,Suricata803},
+  xtick=data,
+  nodes near coords,
+  every node near coord/.append style={font=\scriptsize},
+  ymajorgrids=true, grid style=dashed
+]
+\addplot[fill=green!55!black!80] coordinates {(SentinelSO,13.0)(TShark464,182.0)(Suricata803,627.3)};
+\end{axis}
+\end{tikzpicture}}
+\caption{Peak RSS memory footprint: Sentinel production \nolinkurl{.so} uses $14.0\times$ less RAM than \nolinkurl{TShark 4.6.4} and $48.3\times$ less than \nolinkurl{Suricata 8.0.3}.}
+\label{fig:rss}
+\end{figure}
+
+\section{Per-Guard Deep Case Studies and Operational Findings}
+\label{sec:cases}
+
+\textbf{\nolinkurl{ics-guard} (Magic-Gate Breakthrough).} Undirected fuzzing executed \num{13230701} runs (\SI{1.02}{M}~exec/s) yet climbed only $164\!\to\!189$ edges because \nolinkurl{CART}, \nolinkurl{HVDC}, \nolinkurl{SYNC}, \nolinkurl{0x0300} (TPKT), and \nolinkurl{0x68} (IEC-104) form strict prefix gates. Adding a 9-token dictionary drove coverage to \textbf{361 edges (+91.0\%)} and \textbf{379 features (+184)} with zero ASan/UBSan traps.
+
+\textbf{\nolinkurl{ccsds-guard} (Highest Undirected Expansion).} Without a dictionary, \nolinkurl{ccsds-guard} achieved $3.43\times$ edge growth ($129\!\to\!442$) across STANAG~4586 DLI waypoints and CCSDS~132/133 frames—including \nolinkurl{NaN}/\nolinkurl{Inf} IEEE-754 floats—showing rich branch reachability with zero crashes across \num{23144514} combined runs.
+
+\textbf{\nolinkurl{net-guard} (Multi-Bus L2/IP/SCTP).} Covering five distinct framing layers (GOOSE \nolinkurl{0x88B8}, SV \nolinkurl{0x88BA}, VLAN \nolinkurl{0x8100}, GTP-U \nolinkurl{0x2152}, O-RAN E2 SCTP, ITCH, and PQC TLS), \nolinkurl{net-guard} grew $160\!\to\!381\!\to\!400$ edges over \num{25294335} sanitized runs with 0 findings and \SI{6.1}{\nano\second} amortized \nolinkurl{-O3} latency.
+
+\textbf{\nolinkurl{motion-guard} (Fastest Real-Time Gate).} Handling EtherCAT \nolinkurl{0x88A4}, SocketCAN/CAN-FD, \nolinkurl{SURG}, and \nolinkurl{MOT1}, \nolinkurl{motion-guard} reached \textbf{303.73\,Mpps} (\textbf{3.3\,ns/pkt} amortized, 18\,ns p50, 28\,ns p99) and \num{30646698} sanitized runs with zero findings.
+
+\textbf{\nolinkurl{vision-guard} (Privacy \& Traversal Vectors).} Exercising V4L2/MIPI-CSI2 pixel buffers, \nolinkurl{VIS1}/\nolinkurl{DMS1} rings, GigE GVCP, and RTSP/ONVIF path-traversal/polyglot payloads, \nolinkurl{vision-guard} expanded $128\!\to\!333\!\to\!338$ edges over \num{24902756} runs with 0 findings and \SI{5.2}{\nano\second} amortized \nolinkurl{-O3} latency.
+
+\textbf{Two Real Operational Discoveries.} (1)~\emph{Ubuntu 26.04 AppArmor Dotfile Policy:} \nolinkurl{TShark 4.6.4} returned \nolinkurl{rc=3} when reading \nolinkurl{~/.sentinel/.../*.pcap}; streaming via \nolinkurl{stdin} (\nolinkurl{tshark -r -}) succeeded cleanly (\nolinkurl{rc=0}). (2)~\emph{Transitive OpenVINO/TBB DSO Teardown:} Calling \nolinkurl{dlclose()} on plugins transitively linked to \nolinkurl{libopenvino.so.2400} and \nolinkurl{libtbb.so.12} triggered \nolinkurl{RC=139} during static teardown; loading with \nolinkurl{RTLD_NODELETE} resolved the fault completely (\nolinkurl{TestProdSo10kSmoke}: \SI{0.01}{\second} PASS).
 
 \section{Threats to Validity and Honest Maturity Boundaries}
 \label{sec:limits}
 
-\textbf{Dynamic Fuzzing $\ne$ Exhaustive Formal Proof.} Executing 50,702,246 sanitized runs across \SI{12}{\second} per guard provides high empirical confidence (\texttt{L2/L3} dynamic verification) against shallow memory corruption and UB, but does \emph{not} constitute an \texttt{L4} symbolic or mechanized proof (Z3, dReal, and Lean~4 are absent on the VMware host). Extending fuzz budgets to multi-hour persistent campaigns with OSS-Fuzz dictionaries remains valuable future work.
+\textbf{Dynamic Fuzzing vs.\ Formal Proof.} While \num{134599343} sanitized runs confer strong empirical assurance (\texttt{L2/L3}), dynamic fuzzing does not substitute for mechanized \texttt{L4} proof (Z3, dReal, Lean~4, and EverParse-style synthesis~\cite{ramanathan2022everparse} are absent locally).
 
-\textbf{Coverage Saturation on \nolinkurl{ics-guard}.} While \nolinkurl{ccsds-guard} grew $3.43\times$ in edge coverage, \nolinkurl{ics-guard} moved from $164\!\to\!189$ edges despite 13.23M runs, indicating deterministic magic-byte gates (\nolinkurl{CART}, \nolinkurl{HVDC}, \nolinkurl{SYNC}, \nolinkurl{0x0300}, \nolinkurl{0x68}) that warrant grammar-aware mutators~\cite{aschermann2019nautilus} or \nolinkurl{FuzzedDataProvider} structure-aware harnesses in future campaigns.
+\textbf{In-Memory Compute vs.\ Full NIC/Disk Stack.} Our \nolinkurl{-O3} \nolinkurl{.so} timing (\SI{25.4}{\nano\second}/pkt chained) isolates pure dissector CPU work without kernel XDP/DMA~\cite{hoiland2018xdp}, TLS decryption, or PCAP file I/O. Conversely, \nolinkurl{TShark}/\nolinkurl{Zeek}/\nolinkurl{Suricata} perform deep L7 stateful reassembly and broad signature matching that Sentinel deliberately delegates out-of-band to its SOC plane.
 
-\textbf{Differential Baseline Scope.} Python packet libraries (\nolinkurl{scapy}, \nolinkurl{pyshark}, \nolinkurl{dpkt}) are not installed locally, so external differential testing relied strictly on production C engines (\nolinkurl{TShark 4.6.4} and \nolinkurl{Suricata 8.0.3}). Dockerized \nolinkurl{Zeek 9.0.2} was reserved outside the host stdin pipeline and can be added in follow-up work.
+\textbf{Synthetic Repetition in 10K PCAP.} The 10,000-packet differential PCAP cycles 33 structured valid+malformed protocol templates; real multi-gigabit backbone captures exhibit broader cache pressure and stateful TCP jitter.
 
 \section{Conclusion}
 \label{sec:conc}
 
-We delivered an isolated, zero-modification CMake/CTest \nolinkurl{libFuzzer + ASan + UBSan} verification and differential-testing harness covering all five flagship Blackbox Sentinel C++20 dissectors (21 wire protocols plus \nolinkurl{CART 0xCA00U}). Across \textbf{50,702,246 live sanitized executions} (\SI{594.6}{k}--\SI{1.02}{M}~exec/s, $1.15\times$--$3.43\times$ edge-coverage expansion) and a 62-seed CTest replay suite (\SI{225}{}--\SI{296}{\nano\second} p50), every parser finished with \textbf{zero crashes, zero UB, and zero hangs}, contrasting sharply with 8/33 naive header-lie violations and complementing \nolinkurl{TShark 4.6.4} (8 malformed, 13 expert error/warning frames in \SI{99.9}{\milli\second}) and \nolinkurl{Suricata 8.0.3} (72 EVE events, 50 alerts in \SI{12.1}{\second}).
+We delivered a comprehensive dynamic verification, dictionary-ablation, production-throughput, and differential-parsing benchmark across all five flagship Blackbox Sentinel C++20 dissectors (21 wire protocols plus \nolinkurl{CART 0xCA00U}). Across \textbf{134,599,343 live Clang 21.1.8 sanitized fuzz runs} (zero crashes, zero UB, zero hangs; \textbf{+91.0\%} dictionary coverage gain on \nolinkurl{ics-guard}) and \textbf{5,000,000 production \nolinkurl{-O3} \nolinkurl{.so} invocations} (\textbf{3.3--6.1\,ns/pkt}, \textbf{163.01--303.73\,Mpps}, \textbf{13.0\,MB RSS}), Sentinel complements stateful forensic analyzers (\nolinkurl{TShark 4.6.4}, \nolinkurl{Zeek 9.0.2}, \nolinkurl{Suricata 8.0.3}) with deterministic, memory-safe, sub-30\,ns inline cyber-physical defense.
 
 \appendix
-\section{Verbatim Coverage-Growth Checkpoints}
+\section{Verbatim Fuzzing Checkpoints and Seed Inventory}
 \label{app:cov}
-
-Table~\ref{tab:covapp} records sampled \nolinkurl{libFuzzer} edge-coverage checkpoints extracted verbatim from \nolinkurl{stage1_libfuzzer_campaigns.json} for independent auditability.
 
 \begin{table}[t]
 \centering
-\caption{Table A1: Verbatim Sampled \nolinkurl{libFuzzer} Edge-Coverage Checkpoints Across All Five Guards.}
+\caption{Table A1: Verbatim Sampled Stage 1 \nolinkurl{libFuzzer} Edge-Coverage Checkpoints.}
 \label{tab:covapp}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrr@{}}
@@ -378,10 +517,9 @@ Table~\ref{tab:covapp} records sampled \nolinkurl{libFuzzer} edge-coverage check
 \end{tabular}}
 \end{table}
 
-
 \begin{table}[t]
 \centering
-\caption{Table A2: Complete Inventory of All 62 Structured Golden Seed Vectors Inside \nolinkurl{~/.sentinel/fuzz_corpora/paper_c/}.}
+\caption{Table A2: Complete Inventory of All 62 Structured Golden Seeds in \nolinkurl{~/.sentinel/fuzz_corpora/paper_c/}.}
 \label{tab:seedapp}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrl@{}}
@@ -454,5 +592,5 @@ Table~\ref{tab:covapp} records sampled \nolinkurl{libFuzzer} edge-coverage check
 \end{tabular}}
 \end{table}
 
-\section{Artifact Location \& Reproducibility}
-All harnesses (\nolinkurl{CMakeLists.txt}, \nolinkurl{fuzz_driver.cpp}, \nolinkurl{replay_main.cpp}) reside in \nolinkurl{track3_paper_c_libfuzzer/}; golden seed corpora and \nolinkurl{differential_suite.pcap} (\nolinkurl{2,676}\,B, 33 packets) reside in \nolinkurl{~/.sentinel/fuzz_corpora/paper_c/}; and all five raw stage JSON ledgers (\nolinkurl{stage0}--\nolinkurl{stage4}) are co-located with the Industrial Dossier PDF.
+\section{Reproducibility and Sealed Artifact Locations}
+Harnesses (\nolinkurl{CMakeLists.txt}, \nolinkurl{fuzz_driver.cpp}, \nolinkurl{replay_main.cpp}, \nolinkurl{bench_10k/}), token dictionaries (\nolinkurl{dicts/*.dict}), and seven raw ledgers (\nolinkurl{stage0}--\nolinkurl{stage6.json}) reside in \nolinkurl{track3_paper_c_libfuzzer/}; golden seeds reside in \nolinkurl{~/.sentinel/fuzz_corpora/paper_c/}; all seven JSON ledgers are copied into \nolinkurl{industrial_dossier/}.

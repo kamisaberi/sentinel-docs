@@ -10,11 +10,11 @@
 \newcommand{\figw}{\columnwidth}
 \emergencystretch=3.0em \sloppy
 \begin{document}
-\title{\Large \bf 50.70 Million Sanitized Executions:\\libFuzzer and Differential PCAP Verification of Sub-Microsecond C++20 CPS Dissectors}
+\title{\Large \bf 134.60 Million Sanitized Executions:\\Dictionary-Guided libFuzzer and 10K-PCAP Benchmarking of C++20 CPS Dissectors}
 \author{{\rm Kamran Saberifard}\\Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
 \maketitle
 \begin{abstract}
-We report an isolated CMake/CTest \nolinkurl{libFuzzer + ASan + UBSan} and differential PCAP study covering all five flagship Blackbox Sentinel C++20 wire dissectors (21 protocols plus \nolinkurl{CART 0xCA00U}). Executing 50,702,246 live sanitized runs (\SI{594.6}{k}--\SI{1.02}{M}~exec/s) with zero crashes and zero UB, we benchmark sub-\SI{300}{\nano\second} replay latency against a naive baseline (8/33 header-lie faults), TShark 4.6.4 (8 malformed, 13 expert error/warning frames via \nolinkurl{stdin} under AppArmor), and Suricata 8.0.3 (72 EVE events, 50 alerts).
+We report 134,599,343 live Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} executions (zero findings; +91.0\% dictionary gain on \nolinkurl{ics-guard}) and 5,000,000 installed \nolinkurl{-O3} \nolinkurl{.so} invocations (3.3--6.1\,ns/pkt, 163.01--303.73\,Mpps, 13.0\,MB RSS) across all five flagship Blackbox Sentinel C++20 dissectors, contrasted directly against TShark 4.6.4, Zeek 9.0.2, and Suricata 8.0.3 on an identical 10,000-packet mixed PCAP.
 \end{abstract}
 \input{../body_twocol.tex}
 \bibliographystyle{plain}

@@ -11,13 +11,13 @@
 \newtheorem{pctheorem}{Theorem}
 \newcommand{\figw}{\columnwidth}
 \emergencystretch=3.0em \sloppy
-\title{\color{slate}\textbf{Aryorithm Engineering Dossier — Paper C}\\\large 50.70M-Run libFuzzer + ASan/UBSan \& Differential PCAP Qualification of 5 Flagship C++20 Dissectors}
+\title{\color{slate}\textbf{Aryorithm Engineering Dossier — Paper C (Expanded v2)}\\\large 134.60M-Run libFuzzer, Dictionary Ablation \& 10K-PCAP Production -O3 Qualification}
 \author{Kamran Saberifard — Chief Systems Architect\\Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
 \date{December 27, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent\textbf{Executive Summary:} Isolated Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} fuzzing across all five flagship production dissectors (21 protocols plus \nolinkurl{CART 0xCA00U}) executed 50,702,246 live sanitized runs with zero crashes, zero UB, 5/5 CTest replay passes in \SI{0.10}{\second}, and \SI{225}{}--\SI{296}{\nano\second} p50 latency—outperforming naive header parsing (8/33 faults) and verified differentially against TShark 4.6.4 and Suricata 8.0.3. All five raw stage JSON ledgers (\nolinkurl{stage0}--\nolinkurl{stage4}) accompany this dossier.
+\noindent\textbf{Executive Summary:} Expanded engineering qualification across all five installed \nolinkurl{-O3} C++20 dissector plugins (21 protocols plus \nolinkurl{CART 0xCA00U}) verifies 134,599,343 live sanitized \nolinkurl{libFuzzer} runs (0 crashes, 0 UB; +91.0\% dict.\ edge gain on \nolinkurl{ics-guard}) and 5,000,000 production calls (3.3--6.1\,ns/pkt, 163.01--303.73\,Mpps, 13.0\,MB RSS), delivering 14.0$\times$--48.3$\times$ lower RSS than TShark 4.6.4 and Suricata 8.0.3. All seven raw JSON ledgers (\nolinkurl{stage0}--\nolinkurl{stage6}) accompany this dossier.
 \end{abstract}
 \input{../body_twocol.tex}
 \bibliographystyle{plain}
