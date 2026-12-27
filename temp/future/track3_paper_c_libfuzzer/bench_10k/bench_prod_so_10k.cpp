@@ -34,6 +34,7 @@ static std::vector<std::vector<uint8_t>> load_pcap(const char *path) {
 }
 
 static void infer_meta(const std::vector<uint8_t> &fr, SentinelRawPacket &pkt) noexcept {
+    pkt.ingress_ifindex = 0;
     pkt.transport_proto = 0;
     pkt.network_proto = 0;
     pkt.reserved = 0;
@@ -67,7 +68,8 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    void *handle = dlopen(so_path, RTLD_NOW | RTLD_LOCAL);
+    // RTLD_NODELETE prevents unsafe teardown of transitive OpenVINO/TBB globals
+    void *handle = dlopen(so_path, RTLD_NOW | RTLD_LOCAL | RTLD_NODELETE);
     if (!handle) {
         std::cerr << "dlopen failed: " << dlerror() << "\n";
         return 1;
@@ -75,15 +77,17 @@ int main(int argc, char **argv) {
     auto get_desc = reinterpret_cast<GetDescFn>(dlsym(handle, "sentinel_plugin_get_descriptor"));
     if (!get_desc) {
         std::cerr << "Missing sentinel_plugin_get_descriptor\n";
-        dlclose(handle);
         return 1;
     }
     const auto *desc = get_desc();
-    if (!desc || !desc->init_fn || !desc->dissect_fn) {
-        dlclose(handle);
+    if (!desc || desc->magic != SENTINEL_SDK_MAGIC || !desc->init_fn || !desc->dissect_fn) {
+        std::cerr << "Invalid descriptor magic or callbacks\n";
         return 1;
     }
-    desc->init_fn(nullptr);
+    if (desc->init_fn(nullptr) != 0) {
+        std::cerr << "init_fn returned non-zero\n";
+        return 1;
+    }
 
     std::vector<SentinelRawPacket> pkts(frames.size());
     for (size_t i = 0; i < frames.size(); ++i) {
@@ -93,7 +97,6 @@ int main(int argc, char **argv) {
         infer_meta(frames[i], pkts[i]);
     }
 
-    // Warmup
     volatile uint64_t sink = 0;
     for (size_t i = 0; i < std::min<size_t>(500, pkts.size()); ++i) {
         sink += desc->dissect_fn(&pkts[i]).verdict;
@@ -138,9 +141,6 @@ int main(int argc, char **argv) {
     struct rusage ru {};
     getrusage(RUSAGE_SELF, &ru);
 
-    if (desc->shutdown_fn) desc->shutdown_fn();
-    dlclose(handle);
-
     if (json_mode) {
         std::cout << "{\"plugin\":\"" << desc->plugin_id
                   << "\",\"frames\":" << pkts.size()
@@ -155,12 +155,14 @@ int main(int argc, char **argv) {
                   << ",\"p99_ns\":" << pct(0.99)
                   << ",\"mpps\":" << mpps
                   << ",\"peak_rss_kb\":" << ru.ru_maxrss
-                  << "}\n";
+                  << "}" << std::endl;
     } else {
         std::cout << "[PROD-SO] " << desc->plugin_id
                   << " inv=" << total_inv << " mean_ns=" << mean_ns
                   << " p50=" << pct(0.50) << " p99=" << pct(0.99)
-                  << " mpps=" << mpps << " rss_kb=" << ru.ru_maxrss << "\n";
+                  << " mpps=" << mpps << " rss_kb=" << ru.ru_maxrss << std::endl;
     }
+
+    if (desc->shutdown_fn) desc->shutdown_fn();
     return 0;
 }
