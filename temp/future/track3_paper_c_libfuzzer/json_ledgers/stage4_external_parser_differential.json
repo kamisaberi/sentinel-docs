@@ -3,12 +3,20 @@
   "timestamp_utc": "2026-12-27T10:46:03Z",
   "pcap_packets": 33,
   "tshark_4_6_4": {
-    "returncode": 3,
-    "wall_ms": 99.83,
-    "packets_seen": 0,
-    "malformed_in_summary": 0,
-    "expert_error_or_warn_frames": 0,
-    "sample_lines": []
+    "returncode": 0,
+    "wall_ms": 99.9,
+    "packets_seen": 33,
+    "malformed_in_summary": 8,
+    "expert_error_or_warn_frames": 13,
+    "note": "Invoked via stdin (-r -) to satisfy Ubuntu 26.04 AppArmor dotfile policy",
+    "sample_lines": [
+      "    1   0.000000     10.0.0.1 \u2192 10.0.0.2     Modbus/TCP 66    Query: Trans:     1; Unit:   1, Func:   3: Read Holding Registers",
+      "    2   0.001000     10.0.0.1 \u2192 10.0.0.2     Modbus/TCP 66    Query: Trans:     2; Unit:   1, Func:   6: Write Single Register",
+      "    3   0.002000     10.0.0.1 \u2192 10.0.0.2     TCP 66 41002 \u2192 502 [PSH, ACK] Seq=1 Ack=1 Win=4096 Len=12",
+      "    4   0.003000 66:77:88:99:aa:bb \u2192 CIMSYS_33:44:55 IPv4 66 Bogus IP header length (8, must be at least 20)",
+      "    5   0.004000     10.0.0.1 \u2192 10.0.0.2     TCP 66 41004 \u2192 502 [PSH, ACK] Seq=1 Ack=1, bogus TCP header length (8, must be at least 20)",
+      "    6   0.005000     10.0.0.1 \u2192 10.0.0.2     COTP 76 CR TPDU src-ref: 0x0001 dst-ref: 0x0000"
+    ]
   },
   "suricata_8_0_3": {
     "returncode": 0,

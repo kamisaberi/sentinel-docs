@@ -1,0 +1,25 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[margin=0.58in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,xcolor,siunitx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\definecolor{slate}{RGB}{24,44,72}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{pctheorem}{Theorem}
+\newcommand{\figw}{\columnwidth}
+\emergencystretch=3.0em \sloppy
+\title{\color{slate}\textbf{Aryorithm Engineering Dossier — Paper C}\\\large 50.70M-Run libFuzzer + ASan/UBSan \& Differential PCAP Qualification of 5 Flagship C++20 Dissectors}
+\author{Kamran Saberifard — Chief Systems Architect\\Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent\textbf{Executive Summary:} Isolated Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} fuzzing across all five flagship production dissectors (21 protocols plus \nolinkurl{CART 0xCA00U}) executed 50,702,246 live sanitized runs with zero crashes, zero UB, 5/5 CTest replay passes in \SI{0.10}{\second}, and \SI{225}{}--\SI{296}{\nano\second} p50 latency—outperforming naive header parsing (8/33 faults) and verified differentially against TShark 4.6.4 and Suricata 8.0.3. All five raw stage JSON ledgers (\nolinkurl{stage0}--\nolinkurl{stage4}) accompany this dossier.
+\end{abstract}
+\input{../body_twocol.tex}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

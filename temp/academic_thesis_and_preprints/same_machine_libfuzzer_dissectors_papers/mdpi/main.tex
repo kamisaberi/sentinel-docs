@@ -1,0 +1,49 @@
+\documentclass[sensors,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{26}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{ }
+\daterevised{ }
+\dateaccepted{ }
+\datepublished{ }
+\hreflink{https://doi.org/}
+\usepackage{colortbl,pgfplots,tabularx,xurl}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\emergencystretch=3.0em
+\sloppy
+\newtheorem{btheorem}{Theorem}
+
+\definecolor{aryoblue}{HTML}{0F3D6E}
+\definecolor{aryocrimson}{HTML}{B8293D}
+\definecolor{aryotint}{HTML}{EBF3FA}
+\definecolor{slatebar}{HTML}{8A9BAE}
+\definecolor{aryogreen}{HTML}{1B6B50}
+\definecolor{aryogold}{HTML}{C68B17}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+
+\usepackage{siunitx}
+\newtheorem{pctheorem}{Theorem}
+\newcommand{\figw}{0.92\textwidth}
+
+\Title{50.70 Million Sanitized Executions: Coverage-Guided libFuzzer and Differential PCAP Verification of Sub-Microsecond C++20 Cyber-Physical Wire Dissectors}
+\Author{Kamran Saberifard $^{1,*}$}
+\AuthorNames{Kamran Saberifard}
+\address{$^{1}$ \quad Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran; kamran.saberifard@stu.mehrastan.ac.ir}
+\corres{Correspondence: kamran.saberifard@stu.mehrastan.ac.ir}
+\abstract{Wire-speed cyber-physical protocol dissectors process untrusted binary packets directly inside sub-microsecond actuator hot paths. We present an isolated, zero-modification CMake/CTest \nolinkurl{libFuzzer + ASan + UBSan} verification and differential-testing study across all five flagship Blackbox Sentinel C++20 plugins covering 21 industrial, aerospace, telecom, robotics, and vision protocols plus \nolinkurl{CART 0xCA00U} dispatchers. Across 50,702,246 live sanitized runs (\SI{594.6}{k}--\SI{1.02}{M}~exec/s, $1.15\times$--$3.43\times$ edge-coverage expansion) and a 62-seed CTest regression suite (\SI{225}{}--\SI{296}{\nano\second} p50), every guard achieved zero crashes, zero UB, and zero hangs—contrasting with 8/33 naive header-lie violations and complementing TShark 4.6.4 (8 malformed, 13 expert warnings, \SI{99.9}{\milli\second}) and Suricata 8.0.3 (72 EVE events, 50 alerts, \SI{12.1}{\second}).}
+\keyword{fuzzing; libFuzzer; AddressSanitizer; UndefinedBehaviorSanitizer; differential testing; cyber-physical protocol dissectors}
+\begin{document}
+\input{../body_onecol.tex}
+\reftitle{References}
+\externalbibliography{yes}
+\bibliography{references}
+\end{document}

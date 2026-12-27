@@ -1,0 +1,27 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,xcolor,siunitx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{pctheorem}{Theorem}
+\newcommand{\figw}{\columnwidth}
+\emergencystretch=3.0em \sloppy
+\begin{document}
+\title{50.70 Million Sanitized Executions: libFuzzer and Differential PCAP Verification of Sub-Microsecond C++20 CPS Dissectors}
+\author{\IEEEauthorblockN{Kamran Saberifard}
+\IEEEauthorblockA{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+kamran.saberifard@stu.mehrastan.ac.ir $|$ kamran.saberifard@aryorithm.com}}
+\maketitle
+\begin{abstract}
+We present an isolated CMake/CTest \nolinkurl{libFuzzer + ASan + UBSan} fuzzing and differential PCAP study spanning all five flagship Blackbox Sentinel C++20 dissectors (21 wire protocols plus \nolinkurl{CART 0xCA00U}). Across 50,702,246 live sanitized runs (\SI{594.6}{k}--\SI{1.02}{M}~exec/s, $1.15\times$--$3.43\times$ edge-coverage gain) and 5/5 CTest replay targets (\SI{225}{}--\SI{296}{\nano\second} p50), every guard achieved zero findings—contrasting with 8/33 naive header-lie violations and compared side-by-side against TShark 4.6.4 and Suricata 8.0.3.
+\end{abstract}
+\begin{IEEEkeywords}
+libFuzzer, ASan, UBSan, differential testing, protocol dissectors, cyber-physical security
+\end{IEEEkeywords}
+\input{../body_twocol.tex}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

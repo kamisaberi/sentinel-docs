@@ -1,0 +1,27 @@
+\documentclass[runningheads]{llncs}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,url,xcolor,siunitx}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newtheorem{pctheorem}{Theorem}
+\newcommand{\figw}{0.94\textwidth}
+\emergencystretch=3.0em \sloppy
+\begin{document}
+\title{50.70 Million Sanitized Executions: libFuzzer and Differential PCAP Verification of Sub-Microsecond C++20 CPS Dissectors}
+\titlerunning{libFuzzer Verification of C++20 CPS Dissectors}
+\author{Kamran Saberifard}
+\authorrunning{K. Saberifard}
+\institute{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+\email{kamran.saberifard@stu.mehrastan.ac.ir}}
+\maketitle
+\begin{abstract}
+We present an isolated CMake/CTest \nolinkurl{libFuzzer + ASan + UBSan} fuzzing and differential PCAP verification study across all five flagship Blackbox Sentinel C++20 dissectors (21 protocols plus \nolinkurl{CART 0xCA00U}). Executing 50,702,246 live sanitized runs (\SI{594.6}{k}--\SI{1.02}{M}~exec/s) yields zero crashes, zero UB, and \SI{225}{}--\SI{296}{\nano\second} median replay latency, benchmarked against a naive baseline, TShark 4.6.4, and Suricata 8.0.3.
+\end{abstract}
+\keywords{libFuzzer \and Differential testing \and Protocol dissectors \and Sanitizers \and Cyber-physical security}
+\input{../body_onecol.tex}
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}
