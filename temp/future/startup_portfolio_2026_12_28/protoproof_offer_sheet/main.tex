@@ -1,66 +1,213 @@
-\documentclass[10pt,letterpaper]{article}
-\usepackage[margin=0.52in]{geometry}
+\documentclass[9.5pt,letterpaper]{article}
+\usepackage[top=0.32in,bottom=0.30in,left=0.40in,right=0.40in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,booktabs,array,tabularx,url}
-\usepackage[hidelinks]{hyperref}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,url,enumitem}
+\usepackage[table]{xcolor}
+\usepackage[colorlinks=true,linkcolor=steel,urlcolor=steel]{hyperref}
 
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
-\renewcommand{\arraystretch}{1.15}
+\definecolor{navy}{RGB}{20,37,59}
+\definecolor{steel}{RGB}{44,95,143}
+\definecolor{ice}{RGB}{243,246,250}
+\definecolor{border}{RGB}{206,216,227}
+\definecolor{muted}{RGB}{92,106,120}
+\definecolor{ink}{RGB}{32,38,46}
+
+\color{ink}
 \pagestyle{empty}
-\emergencystretch=3.0em \sloppy
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\emergencystretch=2.5em \sloppy
+
+\newcommand{\kpicell}[3]{%
+  \fcolorbox{border}{ice}{%
+    \begin{minipage}[t][1.32cm][c]{0.308\textwidth}\centering
+      {\fontsize{16}{18}\selectfont\bfseries\color{navy} #1}\\[2pt]
+      {\scriptsize\bfseries\color{steel} #2}\\[1pt]
+      {\fontsize{6.6}{8}\selectfont\color{muted} #3}
+    \end{minipage}%
+  }%
+}
+
+\newcommand{\seclabel}[1]{%
+  \vspace{7pt}%
+  {\footnotesize\bfseries\color{steel}\MakeUppercase{#1}}\\[1.5pt]%
+  {\color{steel!45}\hrule height 0.6pt}\vspace{4pt}%
+}
+
+\newcommand{\pricecard}[5]{%
+  % #1 bordercolor, #2 topbg, #3 title, #4 price/term, #5 body
+  \fcolorbox{#1}{white}{%
+    \begin{minipage}[t][3.22cm][t]{0.308\textwidth}
+      \colorbox{#2}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+        \vspace{3pt}\centering
+        {\footnotesize\bfseries\color{white} #3}\vspace{2pt}%
+      }}\\[-1pt]
+      \begin{minipage}[t]{\textwidth}
+        \vspace{4pt}\centering
+        {\fontsize{15}{17}\selectfont\bfseries\color{navy} #4}\\[3pt]
+        {\color{border}\hrule height 0.4pt}\vspace{4pt}
+        \raggedright\fontsize{7.3}{9.6}\selectfont\color{ink}
+        \hspace*{4pt}\parbox{\dimexpr\textwidth-8pt\relax}{#5}
+      \end{minipage}
+    \end{minipage}%
+  }%
+}
 
 \begin{document}
 
-\begin{center}
-{\Large\bfseries ProtoProof \textit{(by Aryorithm)} --- OT / CPS Protocol Parser Assurance}\\[2pt]
-{\normalsize Automated \nolinkurl{libFuzzer} + ASan/UBSan + Differential Testing Audit for EU CRA, IEC 62443 \& ISO 21434}\\[2pt]
-{\footnotesize Kamran Saberifard --- \nolinkurl{kamran.saberifard@aryorithm.com} $|$ \nolinkurl{https://www.aryorithm.com} $|$ Lineage: \nolinkurl{ssrn.7753821} $|$ \nolinkurl{zenodo.23598779}}
-\end{center}
-\vspace{2pt}\hrule\vspace{5pt}
+% ========================= MASTHEAD BAND =========================
+\noindent\colorbox{navy}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{8pt}
+    \begin{minipage}[c]{0.66\textwidth}
+      \hspace{6pt}{\fontsize{22}{24}\selectfont\bfseries\color{white} ProtoProof}\hspace{5pt}%
+      {\small\color{white!78} \textit{by Aryorithm}}\\[4pt]
+      \hspace{6pt}{\small\bfseries\color{ice} Automated OT, Aerospace \& Cyber-Physical Protocol Parser Assurance}\\[2pt]
+      \hspace{6pt}{\scriptsize\color{white!75} Pre-Audit Evidence for EU Cyber Resilience Act (CRA) $\cdot$ IEC 62443-4-1 $\cdot$ ISO/SAE 21434}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}[c]{0.31\textwidth}\raggedleft
+      {\scriptsize\color{white!90} \textbf{Kamran Saberifard}}\\[1.5pt]
+      {\scriptsize\color{white!80} Chief Systems Architect}\\[1.5pt]
+      {\scriptsize\color{ice} \nolinkurl{kamran.saberifard@aryorithm.com}}\\[1.5pt]
+      {\scriptsize\color{ice} \nolinkurl{https://www.aryorithm.com}}\hspace{6pt}
+    \end{minipage}
+    \vspace{8pt}
+  }%
+}
+\vspace{1pt}
+\noindent{\color{steel}\rule{\textwidth}{2.2pt}}
 
-\textbf{The Problem.} Industrial, aerospace, automotive, medical, and telecom OEMs ship binary C/C++ protocol parsers (Modbus TCP, S7Comm, IEC 60870-5-104, IEEE C37.118, CAN-FD, EtherCAT, CCSDS, GOOSE/SV, GTP-U, GigE Vision, RTSP) that parse untrusted wire bytes directly. A single length-lie, truncated TLV, or teardown fault creates remote crash/UB risk---and blocks procurement under the \textbf{EU Cyber Resilience Act (CRA)}, \textbf{IEC 62443-4-1}, and \textbf{ISO/SAE 21434}.
+% ========================= KPI STRIP =========================
+\vspace{7pt}
+\noindent
+\kpicell{134.60M Runs}{0 Crashes $\cdot$ 0 UB $\cdot$ 0 Hangs}{Clang 21.1.8 \nolinkurl{libFuzzer+ASan+UBSan}\\595K--1.02M exec/s across 5 flagship guards}\hfill
+\kpicell{+91.0\% Coverage}{OT Dictionary Breakthrough}{\nolinkurl{ics-guard}: 189 $\to$ 361 edges (+172)\\Custom framing tokens pierce magic gates}\hfill
+\kpicell{3.3--6.1 ns/pkt}{13.0 MB Peak RSS}{Installed \nolinkurl{-O3 .so} reference (5M calls)\\163--304 Mpps in-memory per guard}
 
-\textbf{Our Offer: Zero-Hardware, 100\% Software Parser Audit.} Send us a parser library, API header, or sample protocol specification (under NDA). Within \textbf{7--14 business days}, we deliver an isolated, CMake/CTest-managed continuous fuzzing suite, differential PCAP benchmark, sanitizer-clean reproducer pack, and an executive engineering report---with zero modifications to your production repository.
-
+% ========================= 2-COL VALUE PROP & WORKFLOW =========================
 \vspace{3pt}
-\textbf{Proven Track Record (Live Same-Machine Proof --- Paper C Expanded v2, December 27, 2026)}\\
-\begin{tabularx}{\textwidth}{@{}L{4.5cm} L{4.0cm} X@{}}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+  \seclabel{Why OEMs Fail Security Audits}
+  {\fontsize{8.0}{10.8}\selectfont
+  Industrial, aerospace, automotive, medical, and telecom OEMs expose binary C/C++ decoders directly to untrusted wire bytes. A single unchecked length field, truncated TLV, or teardown bug blocks enterprise procurement and compliance sign-off:
+  \vspace{3pt}
+  \begin{itemize}[leftmargin=11pt,itemsep=2.2pt,topsep=1pt]
+    \item \textbf{Regulatory Pressure:} EU CRA, IEC 62443-4-1, and ISO/SAE 21434 expect reproducible fuzzing and regression artifacts---not ad-hoc manual tests.
+    \item \textbf{Shallow Random Fuzzing Fails:} Undirected mutators stall behind magic headers (\nolinkurl{TPKT}, \nolinkurl{IEC-104}, \nolinkurl{CART}, \nolinkurl{RTSP}, \nolinkurl{GOOSE}).
+    \item \textbf{Zero Hardware Disruption:} Traditional lab audits require physical PLC/HIL racks; ProtoProof executes 100\% in software under NDA.
+  \end{itemize}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+  \seclabel{7--14 Day Software Delivery Workflow}
+  {\fontsize{8.0}{10.8}\selectfont
+  \begin{enumerate}[leftmargin=13pt,itemsep=2.8pt,topsep=1pt]
+    \item \textbf{Scope \& Mutual NDA (Day 1):} Share parser source/library, CMake/Make build info, or protocol specification; zero changes to your main repo.
+    \item \textbf{Isolated Harness \& Dictionary (Days 2--4):} We build standalone \nolinkurl{Clang libFuzzer+ASan+UBSan} targets, custom magic-token dictionaries, and golden/malformed corpora.
+    \item \textbf{Campaigns \& Diff.\ Testing (Days 5--10):} Execute coverage-guided campaigns plus differential PCAP benchmarking vs.\ \textbf{TShark}, \textbf{Zeek}, and \textbf{Suricata}.
+    \item \textbf{CI/CD Handoff \& Report (Days 10--14):} Receive ABI-safe fix guidance, reproducible \nolinkurl{CTest} replay targets, raw JSON ledgers, and an executive PDF report.
+  \end{enumerate}}
+\end{minipage}
+
+% ========================= VERIFIED EVIDENCE TABLE =========================
+\seclabel{Same-Machine Verified Engineering Evidence (Paper C Expanded v2 --- Dec 27, 2026)}
+{\fontsize{7.5}{9.8}\selectfont
+\renewcommand{\arraystretch}{1.22}
+\rowcolors{2}{ice}{white}
+\begin{tabularx}{\textwidth}{@{}L{4.3cm} L{3.6cm} X@{}}
 \toprule
-\textbf{Verified Metric} & \textbf{Measured Result} & \textbf{Customer Benefit} \\
+\rowcolor{white}
+\textbf{\color{navy}Verified Benchmark Metric} & \textbf{\color{navy}Measured Result (Verbatim)} & \textbf{\color{navy}Concrete Engineering Value Delivered} \\
 \midrule
-Live Sanitized Fuzz Executions & \textbf{134,599,343 runs} (0 crashes/UB) & Deep dynamic coverage under Clang 21.1.8 \nolinkurl{libFuzzer + ASan + UBSan} (595K--1.02M exec/s). \\
-Protocol Dictionary Breakthrough & \textbf{+91.0\% edge gain} (\nolinkurl{ics-guard}) & Custom magic-byte dictionaries pierce \nolinkurl{TPKT}, \nolinkurl{IEC-104}, \nolinkurl{CART}, and \nolinkurl{RTSP} framing gates (+172 edges). \\
-Real Integration Faults Caught & \textbf{2 concrete issues surfaced} & Flagged Ubuntu AppArmor dotfile restriction + transitive OpenVINO/TBB \nolinkurl{dlclose()} crash (\nolinkurl{RTLD_NODELETE} fix). \\
-Differential World-Parser Suite & \textbf{33-pkt \& 10,000-pkt PCAPs} & Side-by-side comparison vs.\ \textbf{TShark 4.6.4}, \textbf{Zeek 9.0.2}, and \textbf{Suricata 8.0.3} (8/33 naive header lies caught). \\
-Production Hot-Path Reference & \textbf{3.3--6.1\,ns/pkt} (13.0\,MB RSS) & Optional sub-microsecond C++20 hardening blueprint (163--304\,Mpps in-memory per guard; 5M calls). \\
-Automated CI/CD Regression & \textbf{6/6 CTest passing} (0.11\,s) & Ready-to-run CMake/CTest replay suite locks every discovered seed/reproducer permanently against regressions. \\
+Live Sanitized Fuzz Executions & \textbf{134,599,343 runs} (0 findings) & Continuous in-process \nolinkurl{libFuzzer+ASan+UBSan} across 21 protocols + \nolinkurl{CART 0xCA00U} (1.15$\times$--3.43$\times$ edge gain). \\
+Dictionary vs.\ Undirected Ablation & \textbf{+91.0\% edges} (\nolinkurl{ics-guard}) & Proves targeted framing tokens unlock 172 additional edges (+184 features) missed by standard mutation. \\
+Real Integration Faults Caught & \textbf{2 concrete issues fixed} & Surfaced Ubuntu 26.04 AppArmor dotfile denial + transitive OpenVINO/TBB \nolinkurl{dlclose()} crash (\nolinkurl{RTLD_NODELETE}). \\
+World-Parser 10K-PCAP Differential & \textbf{TShark $\cdot$ Zeek $\cdot$ Suricata} & Same-host comparison: TShark 4.6.4 (137.3\,ms, 182\,MB), Zeek 9.0.2 (488.0\,ms), Suricata 8.0.3 (12.0\,s, 627\,MB). \\
+Unguarded vs.\ Hardened Ablation & \textbf{8/33 naive faults vs.\ 0} & Bogus IPv4 IHL, TCP offset, MBAP/TPKT/IEC-104/GTP-U/GVCP/GOOSE length lies handled safely. \\
+Automated CI/CD Regression Gate & \textbf{6/6 CTest PASS} (0.11\,s total) & Every seed and reproducer stays locked permanently inside \nolinkurl{CMakeLists.txt} / \nolinkurl{CTest} (zero standalone scripts). \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
+\rowcolors{2}{white}{white}
 
-\vspace{3pt}
-\textbf{Supported Protocols Out of the Box (21+ Industrial, Aerospace, Telco, Motion \& Vision Formats)}\\
-{\small Modbus TCP (:502) $\cdot$ Siemens S7Comm/COTP (:102) $\cdot$ IEC 60870-5-104 (:2404) $\cdot$ IEEE C37.118 $\cdot$ STANAG 4586 DLI $\cdot$ CCSDS 132/133 $\cdot$ IEC 61850 GOOSE (\nolinkurl{0x88B8}) \& SV (\nolinkurl{0x88BA}) $\cdot$ 3GPP 5G GTP-U/PFCP (:2152) $\cdot$ O-RAN E2 (SCTP) $\cdot$ NASDAQ ITCH $\cdot$ PQC TLS ClientHello $\cdot$ EtherCAT (\nolinkurl{0x88A4}) $\cdot$ SocketCAN / CAN-FD $\cdot$ TSN/ShmRing $\cdot$ V4L2/MIPI-CSI2 $\cdot$ GigE Vision GVCP (:3956) $\cdot$ RTSP/ONVIF (:8554/:3702).}
+% ========================= PROTOCOL COVERAGE STRIP =========================
+\seclabel{Pre-Built Protocol Coverage Matrix (21+ Industrial, Aerospace, Telecom, Motion \& Vision Formats)}
+\noindent\fcolorbox{border}{ice}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{4pt}\fontsize{7.2}{9.8}\selectfont
+    \begin{tabular}{@{}L{2.55cm} L{14.2cm}@{}}
+      \textbf{\color{navy}ICS / SCADA} & Modbus TCP (\nolinkurl{:502}) $\cdot$ Siemens S7Comm/COTP (\nolinkurl{:102}) $\cdot$ IEC 60870-5-104 (\nolinkurl{:2404}) $\cdot$ IEEE C37.118 Synchrophasor $\cdot$ \nolinkurl{CART}/\nolinkurl{HVDC}/\nolinkurl{SYNC} \\
+      \textbf{\color{navy}Aerospace / UAV} & NATO STANAG 4586 DLI + IEEE-754 3D Waypoints $\cdot$ CCSDS 132/133 Telecommand Security (\nolinkurl{:50050}) \\
+      \textbf{\color{navy}5G / Grid L2 / HFT} & IEC 61850 GOOSE (\nolinkurl{0x88B8}) \& SV (\nolinkurl{0x88BA}) $\cdot$ 3GPP 5G GTP-U/PFCP (\nolinkurl{:2152}) $\cdot$ O-RAN E2 (SCTP) $\cdot$ NASDAQ ITCH $\cdot$ PQC TLS \\
+      \textbf{\color{navy}Motion / Auto} & EtherCAT L2 (\nolinkurl{0x88A4}) $\cdot$ SocketCAN / CAN-FD $\cdot$ Surgical TSN (\nolinkurl{SURG}) $\cdot$ Shared-Memory Ring (\nolinkurl{MOT1}) \\
+      \textbf{\color{navy}Vision / Camera} & V4L2 / MIPI-CSI2 Raw Frames $\cdot$ \nolinkurl{VIS1}/\nolinkurl{DMS1} ShmRing $\cdot$ GigE Vision GVCP (\nolinkurl{:3956}) $\cdot$ RTSP/ONVIF (\nolinkurl{:8554/:3702}) \\
+    \end{tabular}
+    \vspace{3pt}
+  }%
+}
 
-\vspace{3pt}
-\textbf{Fixed-Fee Engagement Packages (Zero Lock-In)}\\
-\begin{tabularx}{\textwidth}{@{}L{3.5cm} L{2.2cm} L{2.1cm} X@{}}
-\toprule
-\textbf{Package} & \textbf{Price (EUR)} & \textbf{Turnaround} & \textbf{Deliverables} \\
-\midrule
-\textbf{1. Rapid Parser Audit} & \textbf{1,500} & 5--7 days & 1 protocol parser; Clang \nolinkurl{libFuzzer+ASan+UBSan} harness; custom token dictionary; golden + malformed seed corpus; CTest regression target; 4--6\,pp.\ PDF report + JSON ledgers. \\
-\textbf{2. Multi-Protocol CRA Pack} & \textbf{3,500} & 10--14 days & Up to 4 parsers; dictionary vs.\ undirected ablation; differential PCAP benchmark vs.\ TShark/Zeek/Suricata; ABI-preserving patch guidance for discovered bugs; executive compliance summary. \\
-\textbf{3. Enterprise CI Retainer} & \textbf{5,000 / qtr} & Ongoing & Quarterly multi-hour persistent campaigns, new CVE/polyglot seed updates, \nolinkurl{-O3} latency/RSS profiling, and continuous pre-audit documentation refresh. \\
-\bottomrule
-\end{tabularx}
+% ========================= 3 PRICING CARDS =========================
+\seclabel{Fixed-Fee Engagement Packages (No Hardware Required $\cdot$ Zero Lock-In)}
+\vspace{1pt}
+\noindent
+\pricecard{border}{steel}{1. RAPID PARSER AUDIT}{\texteuro{}1,500 {\fontsize{8}{9}\selectfont\color{muted}/ 5--7 days}}{%
+  \begin{itemize}[leftmargin=9pt,itemsep=2.2pt,topsep=0pt]
+    \item \textbf{1 protocol parser} under NDA
+    \item Isolated \nolinkurl{Clang libFuzzer+ASan+UBSan} harness
+    \item Custom framing-token dictionary
+    \item Golden + malformed seed corpus
+    \item \nolinkurl{CMake/CTest} regression target
+    \item 4--6\,pp.\ PDF report + raw JSON ledgers
+  \end{itemize}
+}\hfill
+\pricecard{navy}{navy}{2. MULTI-PROTOCOL CRA PACK (POPULAR)}{\texteuro{}3,500 {\fontsize{8}{9}\selectfont\color{muted}/ 10--14 days}}{%
+  \begin{itemize}[leftmargin=9pt,itemsep=2.2pt,topsep=0pt]
+    \item \textbf{Up to 4 protocol parsers} under NDA
+    \item Dictionary vs.\ undirected coverage ablation
+    \item Differential PCAP vs.\ \textbf{TShark, Zeek \& Suricata}
+    \item ABI-preserving patch guidance for bugs found
+    \item \nolinkurl{CTest} CI regression suite + reproducers
+    \item Executive CRA / IEC 62443 pre-audit dossier
+  \end{itemize}
+}\hfill
+\pricecard{border}{steel}{3. ENTERPRISE CI RETAINER}{\texteuro{}5,000 {\fontsize{8}{9}\selectfont\color{muted}/ quarter}}{%
+  \begin{itemize}[leftmargin=9pt,itemsep=2.2pt,topsep=0pt]
+    \item \textbf{Continuous coverage} across parser fleet
+    \item Multi-hour persistent fuzz campaigns
+    \item New CVE / polyglot seed corpus updates
+    \item \nolinkurl{-O3} hot-path latency \& RSS profiling
+    \item Quarterly pre-audit evidence refresh
+    \item Direct engineer review call (2$\times$/qtr)
+  \end{itemize}
+}
 
-\vspace{3pt}
-\textbf{Scope \& Engineering Honesty.} ProtoProof delivers \textbf{dynamic sanitized verification} (L2/L3 assurance: \nolinkurl{libFuzzer}, \nolinkurl{ASan}, \nolinkurl{UBSan}, differential PCAP testing, and CTest regression replay). It does \emph{not} claim exhaustive mathematical proof (L4 formal methods such as Z3, Lean~4, or Coq) or accredited legal certification; findings serve as reproducible pre-audit engineering evidence for your internal QA team and external certifiers. All customer source code stays strictly confidential under mutual NDA.
-
-\vspace{5pt}\hrule\vspace{4pt}
-\textbf{Start a 7-Day Rapid Parser Audit:} Email \nolinkurl{kamran.saberifard@aryorithm.com} with your protocol name(s) and build system (CMake/Make/Meson) to schedule a 20-minute scoping call and mutual NDA.
+% ========================= FOOTER: HONEST SCOPE + CTA =========================
+\vspace{8pt}
+\noindent
+\fcolorbox{border}{ice}{%
+  \parbox{\dimexpr0.61\textwidth-2\fboxsep\relax}{%
+    \vspace{4pt}\hspace{3pt}%
+    \parbox{\dimexpr\textwidth-6pt\relax}{%
+      {\fontsize{6.9}{9.1}\selectfont\color{muted}%
+      \textbf{\color{navy}Scope \& Engineering Honesty.} ProtoProof provides reproducible \textbf{dynamic sanitized verification} (L2/L3 assurance: \nolinkurl{libFuzzer}, \nolinkurl{ASan}, \nolinkurl{UBSan}, differential PCAP testing, and \nolinkurl{CTest} regression replay). It does \emph{not} constitute exhaustive mathematical proof (L4 solvers such as Z3, Lean~4, or Coq) or accredited legal certification; deliverables serve as transparent pre-audit engineering evidence for your internal QA and external certifiers. All customer code remains strictly confidential under mutual NDA.}
+    }\vspace{4pt}%
+  }%
+}\hfill
+\colorbox{navy}{%
+  \parbox{\dimexpr0.365\textwidth-2\fboxsep\relax}{%
+    \vspace{4.5pt}\centering
+    {\footnotesize\bfseries\color{white} Start a 7-Day Scoping Call}\\[2.5pt]
+    {\scriptsize\color{ice} Send your protocol(s) \& build system (CMake/Make)}\\[2pt]
+    {\scriptsize\bfseries\color{white} \nolinkurl{kamran.saberifard@aryorithm.com}}\\[1.5pt]
+    {\fontsize{6.5}{8}\selectfont\color{white!75} Research DOI: \nolinkurl{10.5281/zenodo.23598779} $\cdot$ \nolinkurl{ssrn.7753821}}
+    \vspace{4.5pt}
+  }%
+}
 
 \end{document}
