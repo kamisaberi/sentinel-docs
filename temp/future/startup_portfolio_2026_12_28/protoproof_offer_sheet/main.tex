@@ -1,5 +1,5 @@
 \documentclass[10pt,letterpaper,twocolumn]{article}
-\usepackage[top=0.45in,bottom=0.44in,left=0.46in,right=0.46in,columnsep=0.22in]{geometry}
+\usepackage[top=0.40in,bottom=0.38in,left=0.42in,right=0.42in,columnsep=0.20in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -15,9 +15,19 @@
 \author{Kamran Saberifard\\Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\\nolinkurl{kamran.saberifard@aryorithm.com} $\cdot$ \nolinkurl{https://www.aryorithm.com}}
 \date{December 28, 2026 \quad|\quad Lineage: \nolinkurl{ssrn.7753821} $\cdot$ \nolinkurl{zenodo.23598779}}
 
+\setlength{\intextsep}{4pt}
+\setlength{\textfloatsep}{5pt}
+\setlength{\floatsep}{4pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\topsep}{2pt}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+\renewcommand{\arraystretch}{1.04}
 \begin{document}
-\fontsize{8.7}{10.6}\selectfont
 \maketitle
+\vspace{-14pt}
+\fontsize{8.1}{9.7}\selectfont
 \vspace{-12pt}
 
 \begin{abstract}
@@ -46,7 +56,7 @@ Each audit constructs a standalone, self-contained CMake/CTest project compiled 
 \section{Verified Reference Baseline (December 27, 2026)}
 All figures in Tables~\ref{tab:fuzz}--\ref{tab:pcap} come verbatim from our sealed \nolinkurl{Paper C Expanded v2} JSON ledgers (\nolinkurl{stage0}--\nolinkurl{stage6}), executed on Ubuntu~26.04 LTS (Linux~7.0+, Intel Core i9-14900K VMware guest, 16 vCPUs, 60\,GiB RAM, Clang~21.1.8, GNU~15.2.0).
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{Sanitized \nolinkurl{libFuzzer} Reference Campaigns (Stage~1 Undirected 12\,s + Stage~6 Dictionary 20\,s; 0 Crashes / 0 UB Across All Guards).}
 \label{tab:fuzz}
@@ -68,7 +78,7 @@ All figures in Tables~\ref{tab:fuzz}--\ref{tab:pcap} come verbatim from our seal
 
 \noindent Combined total: \textbf{134,599,343} live sanitized executions. On \nolinkurl{ics-guard}, a 9-token dictionary increased edge coverage by \textbf{+91.0\%} ($189\!\to\!361$; features $195\!\to\!379$, $+184$). All five golden-corpus CTest replay binaries passed in 0.10\,s total (62 structured seeds; sanitized p50 latency 225--296\,ns, p99 1,104--2,440\,ns).
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{10,000-Packet Mixed Valid/Malformed PCAP Comparison (Same Host).}
 \label{tab:pcap}
@@ -98,7 +108,7 @@ Suricata 8.0.3 & 12,000.99 & 1,200.1\,$\mu$s & 833.3 & 627.3 & 15,152 alerts \\
 \section{Pre-Built Protocol Coverage and Optional Extensions}
 Ready-made seed corpora, framing dictionaries, and differential PCAP templates cover 21+ binary formats across five verticals (Table~\ref{tab:proto}). Custom proprietary binary, protobuf, ASN.1/BER, or serial framing formats are supported via specification-driven harness authoring.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{Pre-Built Protocol Corpora and Framing Dictionaries.}
 \label{tab:proto}
@@ -119,7 +129,7 @@ Vision / Edge & V4L2/MIPI-CSI2, \nolinkurl{VIS1}/\nolinkurl{DMS1} ShmRing, GigE 
 \section{Fixed-Fee Engagement Specifications}
 Engagements are delivered 100\% remotely under mutual NDA with zero hardware shipping and zero lock-in. Table~\ref{tab:eng} defines the three standard fixed-fee tiers.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
 \caption{ProtoProof Standard Engagement Tiers (Zero Hardware Required).}
 \label{tab:eng}
