@@ -10,16 +10,16 @@ Once **Aryorithm Technologies B.V.** (Netherlands) is incorporated and operating
 2. **Qualify Under ICT (Specialized Knowledge or Executive):**
    * An executive co-founder (e.g., CTO/CEO) who has worked for the European parent company for **at least 1 year** (or qualifies under executive/specialized-knowledge mobility rules) transfers to lead the Canadian subsidiary.
    * **LMIA-Exempt:** Does not require a Labour Market Impact Assessment (LMIA).
-   * **Path to Permanent Residence:** After 1 year of skilled Canadian executive work, transition via **Express Entry (Canadian Experience Class)** with 50–200 arranged-employment / senior-executive points as applicable under current IRCC rules.
+   * **Path to Permanent Residence:** Note that IRCC abolished the legacy 50–200 arranged-employment CRS bonus in March 2025 and introduced the **November 3, 2026 Labour Market Integration Factor (LMIF)** (non-stackable cap up to 150 points for eligible Canadian experience / qualifying high-wage offers, without LMIA across 186 high-wage occupations—verify exact current CRS eligibility with a licensed RCIC).
 
 ## 3. Active Pathway B — Provincial Nominee Program (PNP) Entrepreneur Streams
 If entering directly without waiting 12 months on a European parent entity, target provincial streams aligned with deep-tech cybersecurity:
-* **Ontario Immigrant Nominee Program (OINP — Entrepreneur Stream / Corporate Stream):** Ideal for Greater Toronto / Waterloo industrial & financial cybersecurity (`net-guard` NASDAQ ITCH, water/grid OT). Requires formal business plan, net-worth verification, and job-creation commitment in Ontario.
+* **Ontario Notice (OINP Entrepreneur Stream — CLOSED May 30, 2026):** Ontario Regulation 47/26 formally **revoked** the legacy OINP Entrepreneur Stream effective **May 30, 2026** (replaced by the job-offer-driven *Ontario Workforce Priority Stream*, which excludes non-physician self-employed founders). Do not target legacy OINP Entrepreneur.
 * **British Columbia PNP (BC PNP — Entrepreneur Immigration):** Aligned with Vancouver/Victoria clean-tech, maritime ports, and aerospace (`ccsds-guard`).
 
 ## 4. Readiness Checklist for the Upcoming Federal *High Impact Start-up Pilot*
 Keep the following assets ready to file the moment IRCC announces the replacement pilot criteria:
 * [ ] European B.V. incorporation & active commercial revenue / pilot LOIs.
 * [ ] Subtitled live cyber-range demo videos (`04_demo_runners/output/*_subtitled.mp4`).
-* [ ] CERN/Zenodo DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821 & Tri-Pillar Q1 journal manuscripts.
+* [ ] CERN/Zenodo DOI `10.5281/zenodo.23598779` | **14-D Sentinel Paper (SSRN):** https://dx.doi.org/10.2139/ssrn.7753821 & 10 seven-venue suites (70 PDFs), 7 Elsevier submission triads, and 6 M.Sc. thesis monographs.
 * [ ] Intel Liftoff / NVIDIA Inception membership confirmations.
