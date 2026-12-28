@@ -62,7 +62,7 @@ Twenty-eight propositions and multi-domain scenarios are validated inside **live
 
 | Academic Pillar | Monograph | Bilingual Form No. 2 Proposals | Q1 Journal &amp; MDPI Manuscripts |
 | :--- | :--- | :--- | :--- |
-| **Pillar #1: Prop #17 (Survival TTB)** | `thesis_prop17_integrated_5scenarios/main.pdf` (**102 pp**) | English &amp; Persian | `journal_prop17/archive_v1_elsevier/main.pdf` (**10 pp**, *RESS*) |
+| **Pillar #1: Prop #17 (Survival TTB)** | `thesis_prop17/archive_integrated_v1/main.pdf` (**102 pp**) | English &amp; Persian | `journal_prop17/archive_v1_elsevier/main.pdf` (**10 pp**, *RESS*) |
 | **Pillar #2: Prop #05 (OOD HoneyNet)** | `thesis_prop05_ood_honeynet/main.pdf` (**91 pp**) | English (`7 pp`) &amp; Persian (`7 pp`) | `journal_prop05/elsevier/main.pdf` (*C&amp;S*) + `journal_prop05/mdpi/main.pdf` (**11 pp**, *Sensors*) |
 | **Pillar #3: Prop #04 (Shapley XAI)** | `thesis_prop04_xai_water/main.pdf` (**93 pp**) | English (`7 pp`) &amp; Persian (`6 pp`) | `journal_prop04/elsevier/main.pdf` (*EAAI*) + `journal_prop04/mdpi/main.pdf` (*Sensors*) |
 | **Pillar #4: Prop #21 (Counterfactual CBF)** | `thesis_prop21_counterfactual_cbf/main.pdf` (**94 pp**) | English (`7 pp`) &amp; Persian (`7 pp`) | `journal_prop21/elsevier/main.pdf` (**10 pp**, *EAAI*) + `journal_prop21/mdpi/main.pdf` (**11 pp**, *Sensors*) |

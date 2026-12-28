@@ -755,7 +755,7 @@ ENTITIES: list[dict[str, Any]] = [
         "arch": "Wraps motion-guard (#7, 22.1 KB .so) + ISO 15066 SSM + Prop #17 v2 survival TTB (-84.8% jerk attenuation across 5 Docker twins).",
         "proof1": "10/10 unit tests; 3.3 ns/pkt -O3 .so (303.73 Mpps); 30.65M fuzz runs (0 findings).",
         "proof2": "Prop #17 v2 (journal_prop17/elsevier_v2/, 13 pp., 52/55 Q1 refs; 111-pp. thesis): -84.8% jerk across 74,018 HW windows.",
-        "lineage": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/ + Project #5.",
+        "lineage": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/ + Project #5.",
         "buyer": "Cobot/AMR/mining/auto/surgical OEMs and robotics research labs.",
         "champion": "Functional Safety Lead", "evaluator": "Control/Motion Engineer",
         "economic": "VP Engineering / Safety Board", "blocker": "ISO cert cost & product liability",
@@ -782,7 +782,7 @@ ENTITIES: list[dict[str, Any]] = [
                   ("Long OEM cycles", "High / Med", "12-24 mo. design-ins", "Monetize audits via ProtoProof"),
                   ("Brand overlap", "Low / Low", "Wraps #7", "Keep inside Aryorithm appendix"),
                   ("Focus risk", "Med / Med", "Splits founder cycles", "Passive status only")],
-        "artifact": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/",
+        "artifact": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/",
     },
     {
         "id": 18, "name": "TwinQual / CyberActuary (Assurance & Risk Lab)", "tier": "Tier B",

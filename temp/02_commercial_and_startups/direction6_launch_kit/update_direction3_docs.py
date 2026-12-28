@@ -148,7 +148,7 @@ bash /home/kami/sentinel-research-workbench/enhanced_docker_propositions/prop05_
 
 | Academic Pillar | Monograph | Bilingual Form No. 2 Proposals | Q1 Journal & MDPI Manuscripts |
 | :--- | :--- | :--- | :--- |
-| **Pillar 1: Prop #17 (Survival TTB & CBF)** | `thesis_prop17_integrated_5scenarios/main.pdf` (**102 pp**) + 5 standalone theses (~87 pp each) | English & Persian (`XePersian`) | `journal_prop17/archive_v1_elsevier/main.pdf` (**10 pp**, *Reliability Engineering & System Safety*) |
+| **Pillar 1: Prop #17 (Survival TTB & CBF)** | `thesis_prop17/archive_integrated_v1/main.pdf` (**102 pp**) + 5 standalone theses (~87 pp each) | English & Persian (`XePersian`) | `journal_prop17/archive_v1_elsevier/main.pdf` (**10 pp**, *Reliability Engineering & System Safety*) |
 | **Pillar 2: Prop #05 (Entropy XDR & HoneyNet)** | `thesis_prop05_ood_honeynet/main.pdf` (**91 pp**, `0` undefined refs) | `proposal_prop05_english.pdf` (`7 pp`) & `persian.pdf` (`7 pp`) | `journal_prop05/elsevier/main.pdf` (*Computers & Security*) + `journal_prop05/mdpi/main.pdf` (**11 pp**, MDPI *Sensors*) |
 | **Pillar 3: Prop #04 (Amortized XAI & Quarantine)** | `thesis_prop04_xai_water/main.pdf` (**90+ pp**, formal proofs & SHA-256 audit) | `proposal_prop04_english.pdf` (`7 pp`) & `persian.pdf` (`6 pp`) | `journal_prop04/elsevier/main.pdf` (*Engineering Applications of AI*) + `journal_prop04/mdpi/main.pdf` (MDPI *Sensors*) |
 """
@@ -181,7 +181,7 @@ def main():
             "`.pcap` Forensic Captures:** `82` baseline + `13` digital-twin captures (`+896` `pcapng` `TRITON` packets)",
         ),
         (
-            "* **Master's Thesis Monograph:** 102 pages (`thesis_prop17_integrated_5scenarios/main.pdf`), 20 LaTeX tables, 16 TikZ figures\n"
+            "* **Master's Thesis Monograph:** 102 pages (`thesis_prop17/archive_integrated_v1/main.pdf`), 20 LaTeX tables, 16 TikZ figures\n"
             "* **Companion Q1 Journal Manuscript:** 10 pages, camera-ready double-column format for *Reliability Engineering & System Safety* (`elsarticle.cls`)",
             "* **Tri-Pillar Master's Thesis Monographs:** Prop #17 (`102 pp`) + Prop #05 (`91 pp`) + Prop #04 (`90+ pp`)\n"
             "* **Companion Q1 & MDPI Manuscripts:** Elsevier *RESS* (`10 pp`), Elsevier *Computers & Security*, Elsevier *EAAI*, and MDPI *Sensors* (`prop05` & `prop04`)",

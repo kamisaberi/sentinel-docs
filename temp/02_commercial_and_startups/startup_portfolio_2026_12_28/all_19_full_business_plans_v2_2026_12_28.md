@@ -3214,7 +3214,7 @@ Shares net-guard codebase identically; zero extra maintenance cost.
 
 ## Plan #17: CobotBarrier / KinemaSafe (Robotics OEM Label)
 **Tier:** Tier B | **Standalone Startup Verdict:** `NO - Embedded Robotics OEM Licensing Label Only`  
-**Tagline:** *External robotics & auto branding wrapper for motion-guard + Prop #17 v2* | **Artifact:** `motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/`
+**Tagline:** *External robotics & auto branding wrapper for motion-guard + Prop #17 v2* | **Artifact:** `motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/`
 
 ### 1. Executive Summary & Viability Determination
 Provide a focused brand label when licensing motion-guard and Prop #17 survival-TTB algorithms to robotics, AMR, automotive, or surgical OEMs who own physical safety certification. Verdict: **NO - Embedded Robotics OEM Licensing Label Only**. Primary proof anchor: 10/10 unit tests; 3.3 ns/pkt -O3 .so (303.73 Mpps); 30.65M fuzz runs (0 findings).
@@ -3232,7 +3232,7 @@ Wraps motion-guard (#7, 22.1 KB .so) + ISO 15066 SSM + Prop #17 v2 survival TTB 
 ### 5. Empirical Verification & Sealed Evidence Ledger
 - **Primary Proof:** 10/10 unit tests; 3.3 ns/pkt -O3 .so (303.73 Mpps); 30.65M fuzz runs (0 findings).
 - **Secondary Proof & Baselines:** Prop #17 v2 (journal_prop17/elsevier_v2/, 13 pp., 52/55 Q1 refs; 111-pp. thesis): -84.8% jerk across 74,018 HW windows.
-- **Provenance & Lineage:** motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/ + Project #5.
+- **Provenance & Lineage:** motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/ + Project #5.
 
 ### 6. Market Segmentation, ICP & Buying Committee
 **Target Market:** Cobot/AMR/mining/auto/surgical OEMs and robotics research labs.

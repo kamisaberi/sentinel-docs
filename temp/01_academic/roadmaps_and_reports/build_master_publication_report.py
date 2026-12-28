@@ -300,7 +300,7 @@ Table~\ref{tab:matrix} reproduces the exact page counts parsed directly from all
 \toprule
 \textbf{Artifact Name} & \textbf{Directory / File} & \textbf{Pages} & \textbf{Bytes} & \textbf{Status / Note} \\
 \midrule
-Prop \#17 v2 Integrated Thesis & \nolinkurl{thesis_prop17_integrated_5scenarios_v2/main.pdf} & 111 & 1,020,797 & Primary M.Sc.\ defense monograph \\
+Prop \#17 v2 Integrated Thesis & \nolinkurl{thesis_prop17/integrated_5scenarios_v2/main.pdf} & 111 & 1,020,797 & Primary M.Sc.\ defense monograph \\
 Prop \#17 v2 Defense Slides & \nolinkurl{defense_prop17_mehrastan.pdf} & 14 slides & 371,156 & Mehr Astan University deck \\
 Prop \#04 XAI Water Thesis & \nolinkurl{thesis_prop04_xai_water/main.pdf} & 91 & 1,032,285 & Complete monograph \\
 Prop \#05 OOD HoneyNet Thesis & \nolinkurl{thesis_prop05_ood_honeynet/main.pdf} & 93 & 978,768 & Complete monograph \\

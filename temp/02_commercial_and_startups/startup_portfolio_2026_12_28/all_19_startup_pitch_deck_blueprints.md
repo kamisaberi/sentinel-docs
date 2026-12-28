@@ -4308,7 +4308,7 @@
 ## Blueprint #17: CobotBarrier / KinemaSafe (Robotics & Auto Safety)
 **Tagline:** *Commercial OEM label for motion-guard & Prop #17 survival-TTB safety SDK*  
 **Tier:** Tier B | **Standalone Startup Verdict:** `NO - Embedded Robotics OEM Licensing Label Only` | **Slides:** 26  
-**Artifact Reference:** `motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/`
+**Artifact Reference:** `motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/`
 
 ### Slide 1/26: Cover & Thesis: CobotBarrier / KinemaSafe
 - **Core Message:** Commercial OEM label for motion-guard & Prop #17 survival-TTB safety SDK
@@ -4386,7 +4386,7 @@
   - motion_guard_dissector_plugin.so (22.1 KB) + ISO 15066 SSM + survival-hazard ONNX models.
   - Zero unnecessary external runtime dependencies inside hot enforcement paths.
   - Outputs produce structured, SHA-256-verifiable JSON ledgers or tamper-evident records for automated CI and compliance audit.
-  - Source Reference: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/
+  - Source Reference: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/
 - **Suggested Visual / Layout (for Gemini / Slides):** Layered block architecture diagram showing trust boundaries, hot path vs. cold control path, and artifact outputs.
 - **Speaker Notes:** Use this slide for CTO/architect Q&A—highlight clean boundaries and minimal attack surface.
 
@@ -4423,10 +4423,10 @@
 ### Slide 12/26: Data, Corpus & Reproducibility Lineage
 - **Core Message:** Exact provenance behind every reported result
 - **On-Slide Content:**
-  - Scholarly & Dataset Lineage: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/ + Project #5.
+  - Scholarly & Dataset Lineage: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/ + Project #5.
   - SHA-256 checksums seal benchmark binaries, datasets, seed corpora, and PDF artifacts.
   - Strict train/calibration/test splits prevent data leakage; CMakeLists.txt/CTest governs compiled harnesses.
-  - Artifact Location on Disk: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/
+  - Artifact Location on Disk: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/
 - **Suggested Visual / Layout (for Gemini / Slides):** Clean 4-column lineage table (Artifact | Source/DOI | Integrity Check | License/Status).
 - **Speaker Notes:** Emphasize reproducibility: evaluators can verify claims independently rather than taking them on faith.
 
@@ -4564,7 +4564,7 @@
 - **Core Message:** Clear closing call-to-action with verified contact references
 - **On-Slide Content:**
   - Primary Ask: Do NOT fund standalone; cite Prop #17 v2 in academic/OEM outreach.
-  - Supporting Artifacts Ready Now: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/
+  - Supporting Artifacts Ready Now: motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/
   - Contact: Kamran Saberifard | kamran.saberifard@aryorithm.com | https://www.aryorithm.com
   - DOIs: 10.5281/zenodo.23598779 | 10.2139/ssrn.7753821 | Request mutual NDA + redacted JSON ledger for technical verification.
 - **Suggested Visual / Layout (for Gemini / Slides):** Clean closing slide with 3 concise lines: Specific Ask | Next Meeting Action | Contact & DOIs.

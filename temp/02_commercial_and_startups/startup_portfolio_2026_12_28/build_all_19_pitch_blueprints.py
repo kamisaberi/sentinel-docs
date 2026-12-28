@@ -573,7 +573,7 @@ ENTITIES: list[dict[str, Any]] = [
         "innovation": "303.73 Mpps wire guard (3.3 ns/pkt) paired with predictive TTB jerk attenuation (-84.8%, 74,018 HW windows).",
         "proof1": "10/10 unit tests; 3.3 ns/pkt -O3 .so (303.73 Mpps); 30.65M fuzz runs (0 findings).",
         "proof2": "Prop #17 v2 (journal_prop17/elsevier_v2/, 13 pp., 52/55 Q1 refs; 111-pp. M.Sc. thesis): -84.8% jerk across 5 live Docker twins.",
-        "lineage": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/ + Project #5.",
+        "lineage": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/ + Project #5.",
         "neg_findings": "No physical cobot/AMR rig, EtherCAT drive, or safety-certified RTOS proof locally; high product-liability barrier.",
         "packaging": "Embedded SDK licensed to OEMs who own physical safety certification.",
         "regulation": "ISO 10218/15066, ISO 26262, IEC 61508, IEC 62304.",
@@ -588,7 +588,7 @@ ENTITIES: list[dict[str, Any]] = [
         "roadmap": "Complete M.Sc. defense & RESS submission; pursue university robotics HIL grant.",
         "team_focus": "No standalone hire.",
         "ask": "Do NOT fund standalone; cite Prop #17 v2 in academic/OEM outreach.",
-        "artifact": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17_integrated_5scenarios_v2/",
+        "artifact": "motion-guard/ + journal_prop17/elsevier_v2/ + thesis_prop17/integrated_5scenarios_v2/",
     },
     {
         "id": 18,
