@@ -7,7 +7,7 @@ This operational runbook specifies the exact bare-metal Linux kernel configurati
 
 * **Author &amp; Institutional Affiliation:** Kamran Saberifard — **Mehr Astan University** (Astaneh-ye Ashrafiyeh, Iran) | `kamran.saberifard@stu.mehrastan.ac.ir` • `kamran.saberifard@aryorithm.com` • `kamisaberi@gmail.com`
 * **Software Baseline:** `Sentinel-CPS-Qual v3.0` (`50/50 [PASS]`, `6.3 MB` archive) &bull; Objective 4 Assurance Ledger (`1.25M` ASan/UBSan mutations, `5M`-frame `0`-alloc soak)
-* **Automated Pre-Flight Auditor:** `/home/kami/sentinel-docs/temp/baremetal_edge_hil_p4/preflight_hardware_audit.sh`
+* **Automated Pre-Flight Auditor:** `/home/kami/sentinel-docs/temp/04_releases_and_assurance/baremetal_edge_hil_p4/preflight_hardware_audit.sh`
 </div>
 
 ---
@@ -27,7 +27,7 @@ This operational runbook specifies the exact bare-metal Linux kernel configurati
 Before running any physical track on a provisioned machine, execute the read-only pre-flight auditor to verify bare-metal boot status, kernel eBPF/XDP flags, `/dev/tpmrm0`, NIC driver capabilities, CPU isolation, and power sensors:
 
 ```bash
-bash /home/kami/sentinel-docs/temp/baremetal_edge_hil_p4/preflight_hardware_audit.sh
+bash /home/kami/sentinel-docs/temp/04_releases_and_assurance/baremetal_edge_hil_p4/preflight_hardware_audit.sh
 ```
 
 ---

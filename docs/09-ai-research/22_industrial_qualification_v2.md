@@ -56,5 +56,5 @@ cd /home/kami/sentinel-research-workbench/industrial_qualification_suite
 ./build_and_run_all.sh
 ```
 
-* **Flagship 23-Page Preprint Technical Report:** `/home/kami/sentinel-docs/temp/academic_thesis_and_preprints/preprint_industrial_qualification_v2/main.pdf`
-* **Source Bundle:** `/home/kami/sentinel-docs/temp/academic_thesis_and_preprints/preprint_industrial_qualification_v2/arxiv_ssrn_preprints_bundle.tar.gz`
+* **Flagship 23-Page Preprint Technical Report:** `/home/kami/sentinel-docs/temp/01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/main.pdf`
+* **Source Bundle:** `/home/kami/sentinel-docs/temp/01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/arxiv_ssrn_preprints_bundle.tar.gz`

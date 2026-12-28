@@ -46,9 +46,9 @@ All seven comparative benchmark suites execute head-to-head on identical hardwar
 
 ## 2. Archived Official-Template Publication Corpus (49 Compiled PDFs)
 
-Every benchmark suite above is archived under `/home/kami/sentinel-docs/temp/academic_thesis_and_preprints/` across seven official publisher templates (`elsevier`, `mdpi`, `ieee`, `acm`, `usenix`, `springer`, and `industrial_dossier`):
+Every benchmark suite above is archived under `/home/kami/sentinel-docs/temp/01_academic/thesis_and_preprints/` across seven official publisher templates (`elsevier`, `mdpi`, `ieee`, `acm`, `usenix`, `springer`, and `industrial_dossier`):
 
-| Project | Archived Publication Suite Path (`/home/kami/sentinel-docs/temp/academic_thesis_and_preprints/...`) | Workbench Artifact Source (`/home/kami/sentinel-research-workbench/...`) |
+| Project | Archived Publication Suite Path (`/home/kami/sentinel-docs/temp/01_academic/thesis_and_preprints/...`) | Workbench Artifact Source (`/home/kami/sentinel-research-workbench/...`) |
 | :---: | :--- | :--- |
 | **#0** | `same_machine_ot_cps_benchmark_papers/{acm,elsevier,ieee,industrial_dossier,mdpi,springer,usenix}/main.pdf` | `same_machine_public_benchmark/results/{track_a_scores,track_b_scores}.json` |
 | **#1** | `same_machine_kernel_ebpf_benchmark_papers/{acm,elsevier,ieee,industrial_dossier,mdpi,springer,usenix}/main.pdf` | `same_machine_kernel_ebpf_benchmark/results/kernel_master_scores.json` |

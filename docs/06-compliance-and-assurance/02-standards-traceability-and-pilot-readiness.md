@@ -48,8 +48,8 @@ This chapter maps six international cybersecurity, functional safety, AI governa
 | Evidence Artifact | On-Disk Path | SHA-256 Digest |
 | :--- | :--- | :--- |
 | **`Sentinel-CPS-Qual v3.0` Scorecard** | `/home/kami/sentinel-cps-qual-v3/results/v3_unified/sentinel_qual_v3_closed-loop-hil_scorecard.json` | `3844186bdd98bdc5efb8088415c9cd4b40ff1b29e1cd9921c9da177b73860642` |
-| **`Sentinel-CPS-Qual v3.0` Release Archive** | `/home/kami/sentinel-docs/temp/sentinel_cps_qual_v3/sentinel-cps-qual-v3.0.tar.gz` (`6.2 MB`) | `83e22524fc2194aedda3f19dd17499d114a4d546ad96350f904ed42847710c77` |
-| **Formal / Fuzz / Soak Assurance Ledger** | `/home/kami/sentinel-docs/temp/formal_fuzz_soak_assurance/assurance_master_ledger.json` | `934cae84df03cb018a3e2791f7c40aa26a76c70e341e708582b64093c0412c6c` |
+| **`Sentinel-CPS-Qual v3.0` Release Archive** | `/home/kami/sentinel-docs/temp/04_releases_and_assurance/sentinel_cps_qual_v3/sentinel-cps-qual-v3.0.tar.gz` (`6.2 MB`) | `83e22524fc2194aedda3f19dd17499d114a4d546ad96350f904ed42847710c77` |
+| **Formal / Fuzz / Soak Assurance Ledger** | `/home/kami/sentinel-docs/temp/04_releases_and_assurance/formal_fuzz_soak_assurance/assurance_master_ledger.json` | `934cae84df03cb018a3e2791f7c40aa26a76c70e341e708582b64093c0412c6c` |
 
 ---
 

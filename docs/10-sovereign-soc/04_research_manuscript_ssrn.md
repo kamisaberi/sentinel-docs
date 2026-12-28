@@ -24,5 +24,5 @@ The Blackbox Sentinel Sovereign Cyber-Physical SOC builds upon the verified scie
 * **Title:** *Deterministic Cyber-Physical Telemetry Containment, Continuous Neural Optimization, and Sovereign Zero-Egress SOC Architecture: The Sentinel Ecosystem Paradigm*
 * **Author:** Kamran Saberifard (Sole Author)
 * **Format:** Two-Column Elsevier Journal Standard (`elsarticle`, 8 pages, `main.pdf`)
-* **Local LaTeX Source:** `/home/kami/sentinel-docs/temp/academic_thesis_and_preprints/journal_sentinel_sovereign_soc/main.tex`
-* **Local Compiled PDF:** `/home/kami/sentinel-docs/temp/academic_thesis_and_preprints/journal_sentinel_sovereign_soc/main.pdf`
+* **Local LaTeX Source:** `/home/kami/sentinel-docs/temp/01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/main.tex`
+* **Local Compiled PDF:** `/home/kami/sentinel-docs/temp/01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/main.pdf`
