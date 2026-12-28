@@ -3,15 +3,6 @@
 # Author: Kamran Saberifard
 # Affiliation: Department of Computer Engineering, Mehr Astan University,
 #              Astaneh-ye Ashrafiyeh, Iran
-# ==============================================================================
-# Builds two clean, minimalist, plot-free, chart-free, black-and-white PDFs:
-#   1. startup_portfolio_master_table/main.pdf  (landscape longtable, all
-#      implemented & potential startups + Tier S/A/B rationale + 50 SKUs)
-#   2. protoproof_offer_sheet/main.pdf          (portrait, exact 1-page
-#      commercial offer sheet for Offer B: ProtoProof / FuzzForge OT)
-# Runs automated pdftotext checks (zero blank pages, exact 1-page offer sheet,
-# zero overfull >10pt).
-# ==============================================================================
 
 from __future__ import annotations
 
@@ -37,8 +28,8 @@ MASTER_TEX = r"""\documentclass[9pt,letterpaper,landscape]{article}
 \setlength{\parskip}{3pt}
 \setlength{\LTpre}{4pt}
 \setlength{\LTpost}{7pt}
-\renewcommand{\arraystretch}{1.14}
-\emergencystretch=2.5em \sloppy
+\renewcommand{\arraystretch}{1.13}
+\emergencystretch=3.0em \sloppy
 
 \begin{document}
 
@@ -47,15 +38,13 @@ MASTER_TEX = r"""\documentclass[9pt,letterpaper,landscape]{article}
 {\small Kamran Saberifard --- Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}\\[1pt]
 {\footnotesize \nolinkurl{https://www.aryorithm.com} $|$ \nolinkurl{kamran.saberifard@aryorithm.com} $|$ \nolinkurl{kamran.saberifard@stu.mehrastan.ac.ir} $|$ Preprints: \nolinkurl{ssrn.7753821} $|$ \nolinkurl{zenodo.23598779}}
 \end{center}
-\vspace{2pt}
-\hrule
-\vspace{4pt}
+\vspace{2pt}\hrule\vspace{4pt}
 
-{\footnotesize\textbf{Honesty \& Legal Scope Note:} Trademark clearance and domain availability for any proposed new brand name are not verified here and must be checked before incorporation. All maturity labels reflect live local VMware verification only: no physical TPM 2.0, BlueField-3 DPU, TDX/SEV-SNP, QKD-014, physical plant rigs, or L4 formal provers (Z3, dReal, Lean~4) are attached locally.}
+{\footnotesize\textbf{Honesty \& Legal Scope Note:} Trademark clearance and domain availability for proposed new brand names are not verified here and must be checked before incorporation. Maturity labels reflect live local VMware verification only: no physical TPM 2.0, BlueField-3 DPU, TDX/SEV-SNP, QKD-014, physical plant rigs, or L4 formal provers (Z3, dReal, Lean~4) are attached locally.}
 
 \subsection*{Table 0. Commercial Readiness Tier Rubric (Why Each Tier Was Assigned)}
 {\footnotesize
-\begin{longtable}{@{}L{2.3cm} L{4.6cm} L{17.6cm}@{}}
+\begin{longtable}{@{}L{2.3cm} L{4.6cm} L{17.3cm}@{}}
 \toprule
 \textbf{Tier} & \textbf{Commercial Stage} & \textbf{Objective Criteria Used for Assignment} \\
 \midrule
@@ -63,13 +52,13 @@ MASTER_TEX = r"""\documentclass[9pt,letterpaper,landscape]{article}
 \bottomrule
 \endfoot
 Tier S (Launch Now) & Revenue-ready flagship entity or pure-software B2B wedge & Verified working code/tests today, clear paying buyer with urgent regulatory/operational pain, strong same-machine margin over incumbent tools, and minimal hardware dependency to run a 14--30 day paid pilot. \\
-Tier A (High-Value Spinout) & Venture-attractive brand or focused vertical SKU line & Strong research moat and verified public-dataset benchmarks, clear distinct buyer persona (e.g., AI-safety VCs, Edge-AI teams, healthcare/elder-care), needing packaging polish or 1--2 design-partner pilots before standalone incorporation. \\
+Tier A (High-Value Spinout) & Venture-attractive brand or focused vertical SKU line & Strong research moat and verified public-dataset benchmarks, clear distinct buyer persona (AI-safety VCs, Edge-AI teams, healthcare/elder-care), needing packaging polish or 1--2 design-partner pilots before standalone incorporation. \\
 Tier B (Long-Horizon / SKU) & Licensing, research lab, or partner-dependent roadmap line & Valuable deep-tech IP best retained inside Aryorithm as a SKU catalog, grant/certification arm, or OEM licensing line because of long carrier/aerospace/medical certification cycles or physical hardware/HIL dependencies. \\
 \end{longtable}}
 
 \subsection*{Table 1. Already Implemented Umbrella Entity \& Active Ecosystem Product Lines}
 {\footnotesize
-\begin{longtable}{@{}L{0.5cm} L{3.2cm} L{1.3cm} L{2.8cm} L{2.1cm} L{6.0cm} L{6.9cm}@{}}
+\begin{longtable}{@{}L{0.5cm} L{3.1cm} L{1.3cm} L{2.7cm} L{2.1cm} L{5.9cm} L{6.8cm}@{}}
 \toprule
 \textbf{\#} & \textbf{Entity / Product Line} & \textbf{Tier} & \textbf{Status} & \textbf{Primary Buyer} & \textbf{Verified Live Proof on Disk} & \textbf{Why This Tier Was Chosen} \\
 \midrule
@@ -80,7 +69,7 @@ Tier B (Long-Horizon / SKU) & Licensing, research lab, or partner-dependent road
 \addlinespace[2pt]
 2 & Blackbox Sentinel (Core + \nolinkurl{aryo}) & Tier S & Implemented (\nolinkurl{v1.0.0}) & Utilities, critical infra, defense & 84/84 core CTests; 90/90 Docker scenarios; 43.4\,ns eBPF/XDP drop; 100\% sync W$\oplus$X SIGKILL; 62 CLI recipes in \nolinkurl{/usr/local/bin/aryo}. & Flagship technical asset with direct peer-reviewed lineage (\nolinkurl{ssrn.7753821}, \nolinkurl{zenodo.23598779}) and live passive shadow-pilot LOI kit ready. \\
 \addlinespace[2pt]
-3 & Sovereign Air-Gapped SOC (\nolinkurl{sentinel-soc-enterprise}) & Tier S & Implemented (9/9 CTest) & Defense, banks, energy, hospitals & 9/9 CTest (3.51\,s), zero-symlink \nolinkurl{sentinel-fs}, offline INF-03 Qwen2.5-1.5B INT4 SLM (1.45\,s load, 8.8\,tok/s CPU), Scenario 05 3/3 quorum, refreshed Triad 1. & Ready to deploy on-premises for organizations strictly prohibited from shipping logs to cloud SIEMs; immediate €2.5K--€10K pilot fit. \\
+3 & Sovereign Air-Gapped SOC (\nolinkurl{sentinel-soc-enterprise}) & Tier S & Implemented (9/9 CTest) & Defense, banks, energy, hospitals & 9/9 CTest (3.51\,s), zero-symlink \nolinkurl{sentinel-fs}, offline INF-03 Qwen2.5-1.5B INT4 SLM (1.45\,s load, 8.8\,tok/s CPU), Scenario 05 3/3 quorum, refreshed Triad 1. & Ready to deploy on-premises for organizations strictly prohibited from shipping logs to cloud SIEMs; immediate EUR 2.5K--10K pilot fit. \\
 \addlinespace[2pt]
 4 & \nolinkurl{ics-guard} (SKUs \#01--\#10) & Tier S & Implemented (.so + CTest) & Power, water, oil/gas, rail, manufacturing & 10/10 tests; 547.5\,ns unsafe PLC cmd block (Suricata 16.67\%, Zeek 0\%); 4.8\,ns -O3 .so; 30.6M+ fuzz runs (0 findings). & Strongest immediate critical-infrastructure wedge; plugs directly into passive 14--30 day shadow-mode OT audits with existing playbooks. \\
 \addlinespace[2pt]
@@ -97,16 +86,16 @@ Tier B (Long-Horizon / SKU) & Licensing, research lab, or partner-dependent road
 
 \subsection*{Table 2. Highest-Priority Proposed New Startup / Spinout Brands}
 {\footnotesize
-\begin{longtable}{@{}L{0.5cm} L{3.2cm} L{1.3cm} L{2.8cm} L{2.1cm} L{6.0cm} L{6.9cm}@{}}
+\begin{longtable}{@{}L{0.5cm} L{3.1cm} L{1.3cm} L{2.7cm} L{2.1cm} L{5.9cm} L{6.8cm}@{}}
 \toprule
 \textbf{\#} & \textbf{Proposed Brand Titles} & \textbf{Tier} & \textbf{Business Model} & \textbf{Target Buyer} & \textbf{Powered By (Verified Tech)} & \textbf{Why This Tier Was Chosen} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-10 & ProtoProof / FuzzForge OT / ParserShield & Tier S & Pure-software B2B CI/CD SaaS + paid audit reports (€1.5K--€5K) & PLC, drone, auto, med-device \& telecom OEMs (CRA, IEC 62443, ISO 21434) & Paper C Expanded v2: 134.60M Clang 21 libFuzzer+ASan+UBSan runs (0 findings), +91.0\% dict gain on \nolinkurl{ics}, 3.3--6.1\,ns -O3 .so, TShark/Zeek/Suricata diff, RTLD\_NODELETE CI check. & Fastest path to first pure-software revenue (14--45 days): zero plant hardware risk, deploys directly in OEM CI/CD, and monetizes mandatory EU Cyber Resilience Act / IEC 62443 deadlines. \\
+10 & ProtoProof / FuzzForge OT / ParserShield & Tier S & Pure-software B2B CI/CD SaaS + paid audit reports (EUR 1.5K--5K) & PLC, drone, auto, med-device \& telecom OEMs (CRA, IEC 62443, ISO 21434) & Paper C Expanded v2: 134.60M Clang 21 libFuzzer+ASan+UBSan runs (0 findings), +91.0\% dict gain on \nolinkurl{ics}, 3.3--6.1\,ns -O3 .so, TShark/Zeek/Suricata diff, RTLD\_NODELETE CI check. & Fastest path to first pure-software revenue (14--45 days): zero plant hardware risk, deploys directly in OEM CI/CD, and monetizes mandatory EU Cyber Resilience Act / IEC 62443 deadlines. \\
 \addlinespace[2pt]
-11 & SigPatch / ZeroReboot / HotRune & Tier A & Per-node runtime agent + signed \nolinkurl{.spkg} feed & Cloud-native infra, telecoms, critical Linux fleets & Track 1 (Paper A): 37/37 signed CO-RE eBPF + Rust \nolinkurl{#![no_std]} Wasm3 \nolinkurl{.spkg} (425--720\,B), Linux 7.0 verifier (10.89--14.79\,ms), 2.5M \nolinkurl{libm3.a} runs, vs.\ Suricata/Zeek/nftables. & High-value enterprise runtime-security brand; rated Tier A rather than S purely as a *standalone* company because cloud-native buyers compare directly against well-funded eBPF incumbents (Cilium/Falco/Isovalent). \\
+11 & SigPatch / ZeroReboot / HotRune & Tier A & Per-node runtime agent + signed \nolinkurl{.spkg} feed & Cloud-native infra, telecoms, critical Linux fleets & Track 1 (Paper A): 37/37 signed CO-RE eBPF + Rust \nolinkurl{#![no_std]} Wasm3 \nolinkurl{.spkg} (425--720\,B), Linux 7.0 verifier (10.89--14.79\,ms), 2.5M \nolinkurl{libm3.a} runs, vs.\ Suricata/Zeek/nftables. & High-value enterprise runtime-security brand; rated Tier A rather than S purely as a standalone company because cloud-native buyers compare directly against well-funded eBPF incumbents (Cilium/Falco/Isovalent). \\
 \addlinespace[2pt]
 12 & BoundAI / GuardRail Physics / TRiSMGate & Tier A & Sidecar proxy / SDK per endpoint or seat & Enterprises linking LLM agents to SCADA, APIs, or robotics (EU AI Act Art.\ 15) & Project \#2 / Prop \#26: 87.37\,us vs.\ 41.2\,ms ProtectAI DeBERTa ($471\times$), $10.3\times$ lower RAM, 0.00\% UPAR; 6 prompt regimes, 5 HIL plants. & Hottest 2026--2027 VC/accelerator narrative; cleanly separates AI-safety fundraising from traditional OT/SOC sales. Requires live-LLM enterprise design partners before spinning out legally. \\
 \addlinespace[2pt]
@@ -117,7 +106,7 @@ Tier B (Long-Horizon / SKU) & Licensing, research lab, or partner-dependent road
 
 \subsection*{Table 3. Potential Long-Horizon Deep-Tech / Strategic Licensing Lines}
 {\footnotesize
-\begin{longtable}{@{}L{0.5cm} L{3.2cm} L{1.3cm} L{2.8cm} L{2.1cm} L{6.0cm} L{6.9cm}@{}}
+\begin{longtable}{@{}L{0.5cm} L{3.1cm} L{1.3cm} L{2.7cm} L{2.1cm} L{5.9cm} L{6.8cm}@{}}
 \toprule
 \textbf{\#} & \textbf{Concept / Candidate Titles} & \textbf{Tier} & \textbf{Monetization} & \textbf{Target Partner} & \textbf{Underlying Ecosystem Assets} & \textbf{Why This Tier Was Chosen} \\
 \midrule
@@ -137,7 +126,7 @@ Tier B (Long-Horizon / SKU) & Licensing, research lab, or partner-dependent road
 
 \subsection*{Table 4. Existing 50-Product SKU Mapping Inside the Five Cartridges (\nolinkurl{03-portfolio-50-products.md})}
 {\footnotesize
-\begin{longtable}{@{}L{2.6cm} L{2.2cm} L{11.4cm} L{7.9cm}@{}}
+\begin{longtable}{@{}L{2.6cm} L{2.2cm} L{11.2cm} L{7.8cm}@{}}
 \toprule
 \textbf{Cartridge} & \textbf{SKU Count} & \textbf{Included Deployable SKUs (Verbatim Titles Condensed)} & \textbf{Maps To Startup / Brand} \\
 \midrule
@@ -153,24 +142,24 @@ Tier B (Long-Horizon / SKU) & Licensing, research lab, or partner-dependent road
 
 \subsection*{Table 5. Existing Commercial, Visa, Pilot \& Media Assets Already on Disk}
 {\footnotesize
-\begin{longtable}{@{}L{0.5cm} L{4.3cm} L{2.4cm} L{8.6cm} L{7.9cm}@{}}
+\begin{longtable}{@{}L{0.5cm} L{4.2cm} L{2.3cm} L{8.6cm} L{7.9cm}@{}}
 \toprule
 \textbf{\#} & \textbf{Asset Group} & \textbf{Readiness} & \textbf{Exact Path} & \textbf{Action / Due-Diligence Note} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-1 & Startup Visa \& Incorporation Guides & Drafted & \nolinkurl{direction6_launch_kit/01_visa_and_incorporation/} (EE, FI, NL BV, CA) & Refresh proof numbers with Dec 27 results (134.60M fuzz, 3.3--6.1\,ns, 100 ONNX, 37 .spkg). \\
-2 & Accelerator \& Grant Applications & Drafted & \nolinkurl{direction6_launch_kit/03_accelerators_and_grants/accelerators_and_grants_submissions.md} & Align claims to verified VMware proofs; inspect before submitting. \\
-3 & 30-Day Shadow Pilot LOI \& PI Letters & Compiled PDF & \nolinkurl{direction6_launch_kit/02_outreach_and_pilots/30day_shadow_pilot_loi.pdf} (+ collab letter) & Ready to pair with Aryorithm Offer A (€2.5K--€5K passive OT pilot). \\
+1 & Startup Visa \& Incorporation Guides & Drafted & \nolinkurl{direction6_launch_kit/01_visa_and_incorporation/} (EE, FI, NL BV, CA) & Refresh proofs (134.60M fuzz, 3.3--6.1\,ns, 100 ONNX, 37 .spkg); verify real co-founders/address. \\
+2 & Accelerator \& Grant Applications & Drafted & \nolinkurl{direction6_launch_kit/}\allowbreak{}\nolinkurl{03_accelerators_and_grants/}\allowbreak{}\nolinkurl{accelerators_and_grants_submissions.md} & Refresh counts + AVX-512/AMX wording before EU Digital Europe (Jan 14, 2027). \\
+3 & 30-Day Shadow Pilot LOI \& PI Letters & Compiled PDF & \nolinkurl{direction6_launch_kit/02_outreach_and_pilots/}\allowbreak{}\nolinkurl{30day_shadow_pilot_loi.pdf} (+ collab letter) & Ready to pair with Aryorithm Offer A (EUR 2.5K--5K passive OT pilot). \\
 4 & 5 Master Demo Videos + SRTs & Rendered MP4 & \nolinkurl{direction6_launch_kit/04_demo_runners/output/*.mp4} & Reuse for Intel Liftoff, NVIDIA Inception, NATO DIANA, LinkedIn. \\
-5 & Registration Roadmap & Needs 1 Edit & \nolinkurl{temp/09-archive-business-and-research/startup_kits/roadmap_to_register.md} & \textbf{Fix line 10:} soften ``physical TPM 2.0 attestation'' to ``hardware-ready TPM 2.0 interface (Ed25519 software-attested on VM).'' \\
+5 & Registration Roadmap & Needs Edit & \nolinkurl{temp/09-archive-business-and-research/}\allowbreak{}\nolinkurl{startup_kits/roadmap_to_register.md} & Fix lines 10 \& 146: soften ``physical TPM 2.0'' to ``hardware-ready TPM 2.0 interface (Ed25519 VM-attested).'' \\
 6 & Industrial Dossiers (Suite PDFs) & Compiled PDF & 10$\times$ \nolinkurl{industrial_dossier/main.pdf} + \nolinkurl{sentinel_soc_enterprise/industrial_dossier/} & Attach selectively to pilot outreach (keep outside peer-reviewed journals). \\
 \end{longtable}}
 
 \subsection*{Table 6. Recommended Corporate Structure, Wedge Offers \& Execution Waves}
 {\footnotesize
-\begin{longtable}{@{}L{2.8cm} L{7.0cm} L{14.8cm}@{}}
+\begin{longtable}{@{}L{2.8cm} L{6.8cm} L{14.8cm}@{}}
 \toprule
 \textbf{Wave / Rule} & \textbf{Brand / Legal Vehicle} & \textbf{Concrete Action \& Positioning} \\
 \midrule
@@ -178,8 +167,8 @@ Tier B (Long-Horizon / SKU) & Licensing, research lab, or partner-dependent road
 \bottomrule
 \endfoot
 Corporate Rule & 1 Entity (\textbf{Aryorithm}) & Incorporate one entity first (O\"U / Oy / BV / Corp.) so all grants, patents, papers, and pilot invoices accumulate under one company. Keep SKUs \#01--\#50 underneath it. \\
-Wave 1 (Fast Cash) & \textbf{ProtoProof / FuzzForge OT} (Offer B, €1.5K--€5K) & Sell automated Clang 21 \nolinkurl{libFuzzer+ASan+UBSan} + dictionary + TShark/Zeek/Suricata differential parser-audit reports to OT/IoT/auto OEMs facing EU CRA / IEC 62443 / ISO 21434. \\
-Wave 1 (Flagship) & \textbf{Aryorithm --- Blackbox Sentinel} (Offer A, €2.5K--€5K) & Sell 14--30 day passive shadow-mode OT + sovereign air-gapped SOC pilots (\nolinkurl{ics-guard} + offline INF-03 SLM + signed \nolinkurl{.spkg}) using existing LOI PDF. \\
+Wave 1 (Fast Cash) & \textbf{ProtoProof / FuzzForge OT} (Offer B, EUR 1.5K--5K) & Sell automated Clang 21 \nolinkurl{libFuzzer+ASan+UBSan} + dictionary + TShark/Zeek/Suricata differential parser-audit reports to OT/IoT/auto OEMs facing EU CRA / IEC 62443 / ISO 21434. \\
+Wave 1 (Flagship) & \textbf{Aryorithm --- Blackbox Sentinel} (Offer A, EUR 2.5K--5K) & Sell 14--30 day passive shadow-mode OT + sovereign air-gapped SOC pilots (\nolinkurl{ics-guard} + offline INF-03 SLM + signed \nolinkurl{.spkg}) using existing LOI PDF. \\
 Wave 2 (VC Track) & \textbf{BoundAI / GuardRail Physics} (AI-Safety Brand) & Deploy as the dedicated brand for AI-safety accelerators and seed VCs (EU AI Act Art.\ 15, 87.37\,us CBF clamp vs.\ 41.2\,ms DeBERTa). \\
 Wave 3 (Partner-Led) & \textbf{SigPatch}, \textbf{CalibEdge}, \textbf{WaveCare} & Launch only after pilot demand: keep SigPatch as enterprise feed, CalibEdge as ProtoProof add-on, WaveCare pending a clinical/elder-care LOI. \\
 \end{longtable}}
@@ -198,26 +187,26 @@ OFFER_TEX = r"""\documentclass[10pt,letterpaper]{article}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
-\renewcommand{\arraystretch}{1.16}
+\renewcommand{\arraystretch}{1.15}
 \pagestyle{empty}
-\emergencystretch=2.5em \sloppy
+\emergencystretch=3.0em \sloppy
 
 \begin{document}
 
 \begin{center}
 {\Large\bfseries ProtoProof \textit{(by Aryorithm)} --- OT / CPS Protocol Parser Assurance}\\[2pt]
 {\normalsize Automated \nolinkurl{libFuzzer} + ASan/UBSan + Differential Testing Audit for EU CRA, IEC 62443 \& ISO 21434}\\[2pt]
-{\footnotesize Kamran Saberifard --- \nolinkurl{kamran.saberifard@aryorithm.com} $|$ \nolinkurl{https://www.aryorithm.com} $|$ Research Lineage: \nolinkurl{ssrn.7753821} $|$ \nolinkurl{zenodo.23598779}}
+{\footnotesize Kamran Saberifard --- \nolinkurl{kamran.saberifard@aryorithm.com} $|$ \nolinkurl{https://www.aryorithm.com} $|$ Lineage: \nolinkurl{ssrn.7753821} $|$ \nolinkurl{zenodo.23598779}}
 \end{center}
-\vspace{2pt}\hrule\vspace{6pt}
+\vspace{2pt}\hrule\vspace{5pt}
 
 \textbf{The Problem.} Industrial, aerospace, automotive, medical, and telecom OEMs ship binary C/C++ protocol parsers (Modbus TCP, S7Comm, IEC 60870-5-104, IEEE C37.118, CAN-FD, EtherCAT, CCSDS, GOOSE/SV, GTP-U, GigE Vision, RTSP) that parse untrusted wire bytes directly. A single length-lie, truncated TLV, or teardown fault creates remote crash/UB risk---and blocks procurement under the \textbf{EU Cyber Resilience Act (CRA)}, \textbf{IEC 62443-4-1}, and \textbf{ISO/SAE 21434}.
 
 \textbf{Our Offer: Zero-Hardware, 100\% Software Parser Audit.} Send us a parser library, API header, or sample protocol specification (under NDA). Within \textbf{7--14 business days}, we deliver an isolated, CMake/CTest-managed continuous fuzzing suite, differential PCAP benchmark, sanitizer-clean reproducer pack, and an executive engineering report---with zero modifications to your production repository.
 
-\vspace{4pt}
-\textbf{Proven Track Record (Live Same-Machine Proof --- Paper C Expanded v2, December 27, 2026)}
-\begin{tabularx}{\textwidth}{@{}L{4.8cm} L{4.2cm} X@{}}
+\vspace{3pt}
+\textbf{Proven Track Record (Live Same-Machine Proof --- Paper C Expanded v2, December 27, 2026)}\\
+\begin{tabularx}{\textwidth}{@{}L{4.5cm} L{4.0cm} X@{}}
 \toprule
 \textbf{Verified Metric} & \textbf{Measured Result} & \textbf{Customer Benefit} \\
 \midrule
@@ -230,13 +219,13 @@ Automated CI/CD Regression & \textbf{6/6 CTest passing} (0.11\,s) & Ready-to-run
 \bottomrule
 \end{tabularx}
 
-\vspace{4pt}
+\vspace{3pt}
 \textbf{Supported Protocols Out of the Box (21+ Industrial, Aerospace, Telco, Motion \& Vision Formats)}\\
 {\small Modbus TCP (:502) $\cdot$ Siemens S7Comm/COTP (:102) $\cdot$ IEC 60870-5-104 (:2404) $\cdot$ IEEE C37.118 $\cdot$ STANAG 4586 DLI $\cdot$ CCSDS 132/133 $\cdot$ IEC 61850 GOOSE (\nolinkurl{0x88B8}) \& SV (\nolinkurl{0x88BA}) $\cdot$ 3GPP 5G GTP-U/PFCP (:2152) $\cdot$ O-RAN E2 (SCTP) $\cdot$ NASDAQ ITCH $\cdot$ PQC TLS ClientHello $\cdot$ EtherCAT (\nolinkurl{0x88A4}) $\cdot$ SocketCAN / CAN-FD $\cdot$ TSN/ShmRing $\cdot$ V4L2/MIPI-CSI2 $\cdot$ GigE Vision GVCP (:3956) $\cdot$ RTSP/ONVIF (:8554/:3702).}
 
-\vspace{4pt}
-\textbf{Fixed-Fee Engagement Packages (Zero Lock-In)}
-\begin{tabularx}{\textwidth}{@{}L{3.5cm} L{2.2cm} L{2.2cm} X@{}}
+\vspace{3pt}
+\textbf{Fixed-Fee Engagement Packages (Zero Lock-In)}\\
+\begin{tabularx}{\textwidth}{@{}L{3.5cm} L{2.2cm} L{2.1cm} X@{}}
 \toprule
 \textbf{Package} & \textbf{Price (EUR)} & \textbf{Turnaround} & \textbf{Deliverables} \\
 \midrule
@@ -246,10 +235,10 @@ Automated CI/CD Regression & \textbf{6/6 CTest passing} (0.11\,s) & Ready-to-run
 \bottomrule
 \end{tabularx}
 
-\vspace{4pt}
-\textbf{Scope & Engineering Honesty.} ProtoProof delivers \textbf{dynamic sanitized verification} (L2/L3 assurance: \nolinkurl{libFuzzer}, \nolinkurl{ASan}, \nolinkurl{UBSan}, differential PCAP testing, and CTest regression replay). It does \emph{not} claim exhaustive mathematical proof (L4 formal methods such as Z3, Lean~4, or Coq) or accredited legal certification; findings serve as reproducible pre-audit engineering evidence for your internal QA team and external certifiers. All customer source code stays strictly confidential under mutual NDA.
+\vspace{3pt}
+\textbf{Scope \& Engineering Honesty.} ProtoProof delivers \textbf{dynamic sanitized verification} (L2/L3 assurance: \nolinkurl{libFuzzer}, \nolinkurl{ASan}, \nolinkurl{UBSan}, differential PCAP testing, and CTest regression replay). It does \emph{not} claim exhaustive mathematical proof (L4 formal methods such as Z3, Lean~4, or Coq) or accredited legal certification; findings serve as reproducible pre-audit engineering evidence for your internal QA team and external certifiers. All customer source code stays strictly confidential under mutual NDA.
 
-\vspace{6pt}\hrule\vspace{4pt}
+\vspace{5pt}\hrule\vspace{4pt}
 \textbf{Start a 7-Day Rapid Parser Audit:} Email \nolinkurl{kamran.saberifard@aryorithm.com} with your protocol name(s) and build system (CMake/Make/Meson) to schedule a 20-minute scoping call and mutual NDA.
 
 \end{document}
