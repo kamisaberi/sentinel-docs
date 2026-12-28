@@ -7,7 +7,7 @@ You have identified the reality of the European deep-tech ecosystem: **Startup E
 
 Because they have been flooded by low-effort generative AI wrappers and "vibe-coded" CRUD apps, they now discount unverified MVPs. For deep-tech and dual-use cybersecurity, committees demand proof of **defensible intellectual property**, **hardware/silicon credibility**, and **institutional traction** (either nominal paid pilots or formal Letters of Intent/Recommendation from credible entities).
 
-The good news is that **Aryorithm is the exact opposite of a vibe-coded startup**. You have native C++20, driver-level eBPF/XDP kernel code, physical TPM 2.0 attestation, and 15 silicon backends.
+The good news is that **Aryorithm is the exact opposite of a vibe-coded startup**. You have native C++20, driver-level eBPF/XDP kernel code, hardware-ready TPM 2.0 attestation interface (Ed25519 software-attested on VM; physical TPM verification scheduled with pilot hardware), and 15 silicon backends.
 
 Here is the tactical roadmap to secure **3 paid pilots / sales** and **5 institutional recommendation letters (LoRs / LOIs)** in the shortest possible timeframe.
 
@@ -143,5 +143,5 @@ Both Estonia and Finland have committed significant resources to **sovereign dua
 
 ### Key Recommendation
 When presenting Aryorithm to European committees, **highlight the hardware-rooted nature of the tech**:
-* Lead with the **C++20 Linux kernel eBPF driver layer**, the **15 silicon backends**, and the **physical TPM 2.0 attestation**.
+* Lead with the **C++20 Linux kernel eBPF driver layer**, the **15 silicon backends**, and the **hardware-ready TPM 2.0 attestation interface (Ed25519 software-attested on VM; physical TPM verification scheduled with pilot hardware)**.
 * Present your `sentinel-matrix` live VMware dashboard during your technical interview. Showing 5 simulated edge nodes actively dropping attacks at $0.84\,\mu\text{s}$ separates you immediately from 99% of other applicants.
