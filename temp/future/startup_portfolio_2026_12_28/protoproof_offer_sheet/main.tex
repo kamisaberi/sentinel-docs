@@ -1,5 +1,5 @@
-\documentclass[9.5pt,letterpaper,twocolumn]{article}
-\usepackage[top=0.58in,bottom=0.55in,left=0.56in,right=0.56in,columnsep=0.26in]{geometry}
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[top=0.45in,bottom=0.44in,left=0.46in,right=0.46in,columnsep=0.22in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -8,7 +8,7 @@
 
 \setlength{\parindent}{10pt}
 \setlength{\parskip}{2pt}
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.08}
 \emergencystretch=3.0em \sloppy
 
 \title{\Large\bfseries ProtoProof: Automated Sanitized Fuzzing and Differential PCAP Assurance for Cyber-Physical Protocol Parsers\\\vspace{2pt}\normalsize\normalfont Technical Audit Specification \& Commercial Engagement Brief --- Aryorithm}
@@ -16,7 +16,9 @@
 \date{December 28, 2026 \quad|\quad Lineage: \nolinkurl{ssrn.7753821} $\cdot$ \nolinkurl{zenodo.23598779}}
 
 \begin{document}
+\fontsize{8.7}{10.6}\selectfont
 \maketitle
+\vspace{-12pt}
 
 \begin{abstract}
 \noindent Binary C/C++ protocol dissectors in industrial control, aerospace, automotive, medical, and telecom equipment execute directly on untrusted wire bytes inside latency-critical paths. This technical brief specifies \textbf{ProtoProof} (a software-only assurance service operated by Aryorithm), which wraps customer-supplied parsers in isolated, CMake/CTest-managed \nolinkurl{Clang libFuzzer + ASan + UBSan} harnesses augmented with protocol-specific framing dictionaries and differential PCAP benchmarking against reference analyzers (\nolinkurl{TShark 4.6.4}, \nolinkurl{Zeek 9.0.2}, and \nolinkurl{Suricata 8.0.3}). On our own five flagship C++20 dissectors (21 wire protocols plus \nolinkurl{CART 0xCA00U}), the pipeline executed \textbf{134,599,343 live sanitized runs} with zero crashes, zero undefined behavior, a \textbf{+91.0\%} dictionary-driven edge-coverage gain on \nolinkurl{ics-guard}, two real integration faults diagnosed (\nolinkurl{AppArmor} dotfile confinement and transitive \nolinkurl{dlclose()} teardown), and \textbf{3.3--6.1\,ns/pkt} amortized production \nolinkurl{-O3} throughput. Deliverables provide reproducible L2/L3 dynamic pre-audit evidence aligned with EU Cyber Resilience Act (CRA), IEC~62443-4-1, and ISO/SAE~21434 engineering reviews.
@@ -64,7 +66,7 @@ All figures in Tables~\ref{tab:fuzz}--\ref{tab:pcap} come verbatim from our seal
 \end{tabular}}
 \end{table}
 
-\noindent Combined total: \textbf{134,599,343} live sanitized executions. On \nolinkurl{ics-guard}, a 9-token dictionary increased edge coverage by \textbf{+91.0\%} ($189\!\to\!361$; features $195\!\to\!379$, $+184$). All five golden-corpus CTest replay binaries passed in \SI{0.10}{\second} total (62 structured seeds; sanitized p50 latency 225--296\,ns, p99 1,104--2,440\,ns).
+\noindent Combined total: \textbf{134,599,343} live sanitized executions. On \nolinkurl{ics-guard}, a 9-token dictionary increased edge coverage by \textbf{+91.0\%} ($189\!\to\!361$; features $195\!\to\!379$, $+184$). All five golden-corpus CTest replay binaries passed in 0.10\,s total (62 structured seeds; sanitized p50 latency 225--296\,ns, p99 1,104--2,440\,ns).
 
 \begin{table}[h]
 \centering
