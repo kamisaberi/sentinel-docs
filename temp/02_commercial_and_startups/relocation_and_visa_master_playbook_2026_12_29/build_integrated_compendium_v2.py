@@ -561,7 +561,7 @@ def render_ch_tex(title, blocks):
             out.append(r"\end{enumerate}")
         elif kind == "t":
             cspec, hdrs, rows = data
-            out.append(r"\noindent\begin{tabular}{" + cspec + "}")
+            out.append(r"\par\vspace{4pt}\noindent\begin{tabular}{" + cspec + "}")
             out.append(r"\toprule")
             out.append(" & ".join(r"\textbf{" + tex_esc(h) + "}" for h in hdrs) + r" \\")
             out.append(r"\midrule")
