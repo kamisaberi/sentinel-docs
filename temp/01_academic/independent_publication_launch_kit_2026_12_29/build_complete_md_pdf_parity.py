@@ -282,7 +282,11 @@ def inline_md_to_tex(s: str) -> str:
     out = []
     for part in parts:
         if part.startswith("`") and part.endswith("`") and len(part) >= 2:
-            out.append(r"\texttt{" + tex_esc(part[1:-1]) + "}")
+            inner = part[1:-1]
+            if ", " in inner and len(inner) > 35:
+                out.append(r"{\small " + tex_esc(inner) + "}")
+            else:
+                out.append(r"\texttt{" + tex_esc(inner) + "}")
         else:
             bparts = re.split(r"(\*\*[^*]+\*\*)", part)
             for bp in bparts:
@@ -382,7 +386,7 @@ def md_to_tex_body(md_text: str) -> str:
             out.append(r"  \item " + inline_md_to_tex(re.sub(r"^\d+\.\s+", "", st)))
         elif st.startswith(">"):
             close_lists()
-            out.append(r"\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small " + inline_md_to_tex(st.lstrip("> ").strip()) + r"}}")
+            out.append(r"\par\vspace{3pt}\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small " + inline_md_to_tex(st.lstrip("> ").strip()) + r"}}\par\vspace{3pt}")
         else:
             close_lists()
             out.append(inline_md_to_tex(st))
