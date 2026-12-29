@@ -1,6 +1,6 @@
 # Independent Publication Launch Kit & Schematic Roadmap (All 18 Non-`prop17` Papers)
 
-**Generated:** 2026-12-29 18:19 | **Author:** Kamran Saberifard (Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran)  
+**Generated:** 2026-12-29 18:22 | **Author:** Kamran Saberifard (Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran)  
 **Strict Exclusion:** `prop17` (`journal_prop17` & `thesis_prop17`) is **quarantined** for thesis/supervisor sign-off and excluded from all 18 packets below.  
 **Reusable Guides:** [01 Zenodo Ssrn Preprint Upload Checklist](templates/01_zenodo_ssrn_preprint_upload_checklist.md) | [02 Ethical Coauthor Rules And Followups](templates/02_ethical_coauthor_rules_and_followups.md) | [03 Researchgate Orcid Scholar Mirror Guide](templates/03_researchgate_orcid_scholar_mirror_guide.md) | [04 Zero Apc Journal Submission Checklist](templates/04_zero_apc_journal_submission_checklist.md) | [05 Non Thesis Independence Confirmation](templates/05_non_thesis_independence_confirmation.md)
 

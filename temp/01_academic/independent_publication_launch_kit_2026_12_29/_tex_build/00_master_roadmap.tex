@@ -14,7 +14,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\footnotesize\textsc{Independent Publication Launch Kit --- 18 Non-prop17 Papers}}
-\fancyhead[R]{\footnotesize\textsc{Updated: 2026-12-29 18:19}}
+\fancyhead[R]{\footnotesize\textsc{Updated: 2026-12-29 18:22}}
 \fancyfoot[L]{\footnotesize Kamran Saberifard --- Mehr Astan University (Pure B\&W Schematic Roadmap)}
 \fancyfoot[R]{\footnotesize Page \thepage}
 \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
@@ -29,19 +29,19 @@
 \begin{center}
 \begin{tikzpicture}[
   box/.style={draw=black, line width=0.6pt, rectangle, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=3.9cm, fill=white},
-  dash/.style={draw=black, dashed, line width=0.8pt, rectangle, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=3.9cm, fill=white},
+  quarbox/.style={draw=black, dashed, line width=0.8pt, rectangle, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=3.9cm, fill=white},
   arr/.style={-{Latex[length=2mm,width=1.4mm]}, line width=0.6pt, draw=black}
 ]
   \node[box] (s0) at (0,0) {\textbf{19 Distinct Papers}\\(Dec~29, 2026 Verified)};
-  \node[dash] (quar) at (0,-1.8) {\textbf{prop17 QUARANTINE}\\Thesis-Bound --- EXCLUDED\\10-Sec Supervisor Sign-Off};
+  \node[quarbox] (quar) at (0,-1.8) {\textbf{prop17 QUARANTINE}\\Thesis-Bound --- EXCLUDED\\10-Sec Supervisor Sign-Off};
   \node[box] (s1) at (4.7,0) {\textbf{Stage 1: Ethics Audit}\\Confirm zero supervisor input\\(\texttt{templates/05\_...})};
   \node[box] (s2) at (9.4,0) {\textbf{Stage 2: Overlap Guard}\\Pick 1 PDF/paper only!\\Check \#04/\#10 vs.\ prop17};
   \node[box] (s3) at (14.1,0) {\textbf{Stage 3: Preprint DOI}\\CERN/Zenodo (CC-BY-4.0)\\or SSRN (check double-blind)};
   \node[box] (s4) at (14.1,-1.8) {\textbf{Stage 4: Mirror Profile}\\ORCID + Scholar +\\ResearchGate (no spam DMs)};
   \node[box] (s5) at (9.4,-1.8) {\textbf{Stage 5: Collab Outreach}\\10--15 EU/UK/AU/JP/KR emails\\(Skip US OFAC freezes!)};
   \node[box] (ext) at (4.7,-1.8) {\textbf{Real Extension (Joint)}\\Z3/Lean~4, ARM64/TPM~2.0,\\HIL, clinical CSI, fuzzing};
-  \node[box] (s6) at (4.7,-3.55) {\textbf{Stage 6: Zero-APC Submit}\\Elsevier / Springer / IEEE\\USD~0 Subscription Track};
-  \node[box] (s7) at (11.7,-3.55) {\textbf{Stage 7: Mobility Leverage}\\Save ``Under Review'' Receipt + DOI\\$\rightarrow$ PhD / CYBERSURE / GTV / AU~858};
+  \node[box] (s6) at (9.4,-3.55) {\textbf{Stage 6: Zero-APC Submit}\\Elsevier / Springer / IEEE\\USD~0 Subscription Track};
+  \node[box] (s7) at (14.1,-3.55) {\textbf{Stage 7: Mobility Leverage}\\Save ``Under Review'' Receipt + DOI\\$\rightarrow$ PhD / CYBERSURE / GTV / AU~858};
 
   \draw[arr] (s0) -- node[left,font=\tiny]{prop17} (quar);
   \draw[arr] (s0) -- node[above,font=\tiny]{18 indep.} (s1);
@@ -50,8 +50,8 @@
   \draw[arr] (s3) -- (s4);
   \draw[arr] (s3) -- (s5);
   \draw[arr] (s5) -- node[above,font=\tiny]{partner} (ext);
-  \draw[arr] (ext) -- (s6);
-  \draw[arr] (s5) |- node[pos=0.72,below,font=\tiny]{or solo} (s6);
+  \draw[arr] (ext) |- (s6);
+  \draw[arr] (s5) -- node[right,font=\tiny]{or solo} (s6);
   \draw[arr] (s6) -- (s7);
 \end{tikzpicture}
 \end{center}
