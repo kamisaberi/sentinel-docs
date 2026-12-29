@@ -1,0 +1,28 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=1.55cm,top=1.65cm,bottom=1.6cm]{geometry}
+\usepackage{microtype}\usepackage{booktabs}\usepackage{array}\usepackage{enumitem}
+\usepackage{amssymb}\usepackage{parskip}\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.45em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt minus 0pt}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.14}\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize Kamran Saberifard --- Independent Publication Launch Kit (Pure B\&W)}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textsc{Title + Abstract + Results \#11}}
+\fancyhead[R]{\footnotesize\textsc{Non-prop17 Launch Kit}}
+\begin{document}
+\begin{center}{\large\bfseries Sub-Microsecond Explainable AI for High-Dimensional Cyber-Physical Systems: Amortized Neural Shapley Attribution, Cross-Sensor De-Smearing, and Surgical Quarantine}\\[3pt]\rule{\textwidth}{0.9pt}\\[2pt]\footnotesize\textbf{Paper \#11} \;|\; Wave 3 \;|\; Tier A \;|\; \textbf{Target:} Elsevier (USD 0 Subscription -- NOT both Elsevier \& MDPI)\\\textbf{Author:} Kamran Saberifard \;|\; Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\\texttt{kamran.saberifard@\allowbreak stu.mehrastan.ac.ir $|$ kamran.saberifard@\allowbreak aryorithm.com} \;|\; \textbf{DOI:} \texttt{[INSERT LIVE ZENODO / SSRN DOI]}\\[2pt]\rule{\textwidth}{0.4pt}\end{center}\par\medskip\noindent{\normalsize\bfseries Abstract}\par\vspace{1.5pt}\hrule\vspace{3pt}Deep neural anomaly detectors protecting high-dimensional Industrial Control Systems (ICS)---spanning 570-sensor municipal water treatment facilities, robotic manufacturing cells, and electrical substations---routinely suffer from two operational bottlenecks when localizing compromised sensors: (i) iterative post-hoc explainers such as KernelSHAP, LIME, and Integrated Gradients require 40--320 forward/\allowbreak backward passes (194.66 us to 80.84 ms per frame), violating microsecond PLC scan budgets; and (ii) in physically coupled plants, an attack on a primary sensor cascades through the physical Jacobian ( + ) while shared autoencoder bottlenecks smear reconstruction residuals across healthy neighbors, collapsing Top-1 localization of Raw\_\allowbreak AE\_\allowbreak Residual and KernelSHAP to 35.67\%--43.00\% (7.00\%--9.67\% under 1.4 stealthy drift). This paper introduces a Dual-Head Amortized Neural Shapley and Jacobian De-Smearing XAI framework deployed inside the five-tier Blackbox Sentinel Ecosystem (libxinfer.so, 68.4 ns SIMD top-k attribution gates, and 12.05 ns ics-guard Control Barrier Functions). By coupling a residual autoencoder f\_\allowbreak  with a sub-basin folded de-smearing neural explainer head g\_\allowbreak  trained under root-cause supervision, axiomatic Shapley completeness, and off-target \_\allowbreak 1 smearing suppression, our network inverts cross-sensor physical coupling in a single forward pass. We validate the architecture across four empirical tiers: (i) a five-domain b...
+\par\medskip\noindent{\normalsize\bfseries Key Results \& Empirical Highlights}\par\vspace{1.5pt}\hrule\vspace{2pt}\begin{itemize}
+  \item 1 Baseline \& Tier 2 Live Scenario 57 (16-Ch and 570-Sensor Scaling) On the uncoupled five-domain baseline workbench (prop04), where isolated single-channel spikes are injected without cross-channel coupling, Proposed\_\allowbreak Residual\_\allowbreak XAI, IG-40, and KernelSHAP-320 all...
+  \item Once realistic physical coupling ( + ) is enforced in Stage 5 ( :stage5\_\allowbreak scales), unamortized methods collapse: 16-Channel Coupled Water (30,264 params, 126.4 KB ONNX): Raw\_\allowbreak Isometric\_\allowbreak AE\_\allowbreak Residual (43.00\% Top-1, =0.7214), Grad\_\allowbreak x\_\allowbreak Input (46.67\%), IG-40 (37.67\%, 329...
+  \item Proposed Amortized Neural Shapley XAI achieves 96.33\% Top-1, 100.00\% Top-3, 0.9811 MRR, and 0.1200 SSR at 2.647 us batch latency (73.5x faster than KernelSHAP) and 9.972 us single-threaded ONNX streaming (100,283.8 fps).
+  \item 570-Sensor Full Municipal Water Plant (271,066 params, 1.10 MB ONNX): KernelSHAP-320 drops to 30.00\% Top-1 at 80,835.8 us (80.84 ms) and LIME-200 drops to 25.00\% at 80.14 ms.
+  \item Our sub-basin folded explainer achieves 85.00\% Top-1 and 91.67\% Top-3 ( =0.8864) in 16.808 us batch ( 4,809.3x faster than KernelSHAP) and 54.483 us single-threaded ONNX streaming (18,354.3 fps).
+\end{itemize}
+\par\medskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{Availability \& Honesty Note:} Full manuscript PDF, scripts, and JSON ledgers available upon request or via the preprint DOI above. Experiments executed on virtualized Ubuntu~26.04 (no physical TPM~2.0, ARM64, BlueField-3, TDX/SEV-SNP, Z3/Lean~4, or zk-STARK prover locally). Genuine collaborative extensions welcomed under COPE / IEEE / Elsevier authorship rules.}}
+\end{document}

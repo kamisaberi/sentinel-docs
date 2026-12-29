@@ -1,0 +1,29 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=1.55cm,top=1.65cm,bottom=1.6cm]{geometry}
+\usepackage{microtype}\usepackage{booktabs}\usepackage{array}\usepackage{enumitem}
+\usepackage{amssymb}\usepackage{parskip}\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.45em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt minus 0pt}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.14}\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize Kamran Saberifard --- Independent Publication Launch Kit (Pure B\&W)}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textsc{Title + Abstract + Results \#02}}
+\fancyhead[R]{\footnotesize\textsc{Non-prop17 Launch Kit}}
+\begin{document}
+\begin{center}{\large\bfseries 134.60 Million Sanitized Executions: Dictionary-Guided libFuzzer, Production -O3 Throughput, and Differential PCAP Benchmarking of C++20 CPS Wire Dissectors}\\[3pt]\rule{\textwidth}{0.9pt}\\[2pt]\footnotesize\textbf{Paper \#02} \;|\; Wave 1 \;|\; Tier S \;|\; \textbf{Target:} IEEE TDSC /\allowbreak  Elsevier Computers \& Security (USD 0)\\\textbf{Author:} Kamran Saberifard \;|\; Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\\texttt{kamran.saberifard@\allowbreak stu.mehrastan.ac.ir $|$ kamran.saberifard@\allowbreak aryorithm.com} \;|\; \textbf{DOI:} \texttt{[INSERT LIVE ZENODO / SSRN DOI]}\\[2pt]\rule{\textwidth}{0.4pt}\end{center}\par\medskip\noindent{\normalsize\bfseries Abstract}\par\vspace{1.5pt}\hrule\vspace{3pt}We present an expanded empirical security and performance study across all five flagship Blackbox Sentinel C++20 dissectors (21 wire protocols plus 0xCA00U). Across 134,599,343 live Clang 21.1.8 + ASan + UBSan runs (zero crashes, zero UB; +91.0\% dictionary edge-coverage gain on -guard) and 5,000,000 installed -O3 .so calls (3.3--6.1 ns/\allowbreak pkt amortized, 163.01--303.73 Mpps, 13.0 MB RSS), our chained pipeline delivers 540x--47,200x lower per-packet compute cost and 14.0x--48.3x lower RSS than cold batch TShark 4.6.4, Zeek 9.0.2, and Suricata 8.0.3 runs on the identical 10,000-packet mixed PCAP.
+\par\medskip\noindent{\normalsize\bfseries Key Results \& Empirical Highlights}\par\vspace{1.5pt}\hrule\vspace{2pt}\begin{itemize}
+  \item Updated: December 27, 2026
+  \item Toolchain: Ubuntu Clang 21.1.8 (-std=c++20 -O1 -g -fsanitize=fuzzer,address,undefined), GNU 15.2.0 (-O3), TShark 4.6.4, Zeek 9.0.2 (Docker), Suricata 8.0.3 RELEASE
+  \item Stage 1 Undirected Runs (12s/\allowbreak guard): 50,702,246
+  \item Stage 6 Dictionary-Guided Runs (20s/\allowbreak guard): 83,897,097
+  \item Grand Total Live Sanitized Runs: 134,599,343 (0 crashes /\allowbreak  UB /\allowbreak  hangs; dynamic L2/\allowbreak L3 assurance, distinct from L4 formal proof)
+  \item CTest Regression: 5/\allowbreak 5 ASan/\allowbreak UBSan golden replay targets (0.10 s) + TestProdSo10kSmoke (0.01 s, RTLD\_\allowbreak NODELETE).
+\end{itemize}
+\par\medskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{Availability \& Honesty Note:} Full manuscript PDF, scripts, and JSON ledgers available upon request or via the preprint DOI above. Experiments executed on virtualized Ubuntu~26.04 (no physical TPM~2.0, ARM64, BlueField-3, TDX/SEV-SNP, Z3/Lean~4, or zk-STARK prover locally). Genuine collaborative extensions welcomed under COPE / IEEE / Elsevier authorship rules.}}
+\end{document}

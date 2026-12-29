@@ -1,0 +1,28 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=1.55cm,top=1.65cm,bottom=1.6cm]{geometry}
+\usepackage{microtype}\usepackage{booktabs}\usepackage{array}\usepackage{enumitem}
+\usepackage{amssymb}\usepackage{parskip}\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.45em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt minus 0pt}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.14}\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize Kamran Saberifard --- Independent Publication Launch Kit (Pure B\&W)}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textsc{Title + Abstract + Results \#10}}
+\fancyhead[R]{\footnotesize\textsc{Non-prop17 Launch Kit}}
+\begin{document}
+\begin{center}{\large\bfseries Sub-30 Nanosecond C++20 Control Barrier Guards and Single-Threaded ONNX Predictors for Aerospace CCSDS Telecommand and 1 kHz Collaborative Robotics: A Same-Machine Benchmark Against QP-CBF Solvers and Deep Learning}\\[3pt]\rule{\textwidth}{0.9pt}\\[2pt]\footnotesize\textbf{Paper \#10} \;|\; Wave 2 \;|\; Tier A \;|\; \textbf{Target:} Elsevier Aerospace Sci. \& Tech. /\allowbreak  IEEE T-RO (USD 0)\\\textbf{Author:} Kamran Saberifard \;|\; Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\\texttt{kamran.saberifard@\allowbreak stu.mehrastan.ac.ir $|$ kamran.saberifard@\allowbreak aryorithm.com} \;|\; \textbf{DOI:} \texttt{[INSERT LIVE ZENODO / SSRN DOI]}\\[2pt]\rule{\textwidth}{0.4pt}\end{center}\par\medskip\noindent{\normalsize\bfseries Abstract}\par\vspace{1.5pt}\hrule\vspace{3pt}Safety-critical aerospace telecommand systems (CCSDS 133.0-B-2/\allowbreak 232.0-B-4, NATO STANAG 4586, planetary rovers) and ISO/\allowbreak TS 15066 1 kHz collaborative robotics require deterministic sub-millisecond safety interlocks and zero dynamic heap allocation. Yet existing online Quadratic Program Control Barrier Function (QP-CBF) solvers (OSQP, CVXPY/\allowbreak Clarabel, SciPy SLSQP) and deep anomaly detectors (USAD, GDN, TranAD, Anomaly Transformer) incur millisecond tail jitter and >520 MB memory overhead, while syntax-only protocol parsers (spacepackets, ccsdspy, python-can) remain blind to protocol-compliant yet physically lethal actuations. Extending our prior Blackbox Sentinel verification lineage (CERN/\allowbreak Zenodo 10.5281/\allowbreak zenodo.23598779, SSRN 10.2139/\allowbreak ssrn.7753821, Sentinel-50-CPS v1.0.0, Sentinel-CPS-Qual v2.0, and our companion OT/\allowbreak CPS benchmark), we present a strictly isolated, same-machine benchmark comparing compiled C++20 ccsds-guard (libccsds\_\allowbreak guard.so) and motion-guard (libmotion\_\allowbreak guard.so) paired with single-threaded CPU ONNX predictors (xInfer) against nine external solvers, parsers, and deep learning baselines under taskset -c 0 pinning. In 1 kHz cobot control, Static ROS 2 Clamps suffer 70.7\% ISO/\allowbreak TS 15066 safety breaches and CVXPY misses 2.1\% of 1 ms deadlines (1,115.2 us P99), whereas motion-guard enforces 0.0\% breaches in 2.56 ns native C++20 (3.28 us via Python ctypes, 4.8x--180x faster than OSQP/\allowbreak CVXPY). On real UCI 6-Axis Robot collisio...
+\par\medskip\noindent{\normalsize\bfseries Key Results \& Empirical Highlights}\par\vspace{1.5pt}\hrule\vspace{2pt}\begin{itemize}
+  \item 5A: 1 kHz Cobot CBF Determinism, UCI 6-Axis Robot, and Motion Buses Table [ref] and Figure [ref] (left) report the isolated taskset -c 0 comparison across all five 1 kHz collaborative-robotics controllers.
+  \item Because Static\_\allowbreak ROS2\_\allowbreak Clamp ignores velocity barrier forward invariance, sustained torque surges drive joint velocity past v\_\allowbreak  = 2.5 m/\allowbreak s across 70.7\% of the trajectory.
+  \item While CVXPY (Clarabel) prevents physical breaches, its conic solver averages 591.71 us with P99 latency reaching 1115.15 us---missing 2.1\% of hard 1 kHz (1,000 us) deadlines.
+  \item SciPy SLSQP requires 118.32 us (285.55 us P99) and OSQP requires 15.84 us (81.97 us P99).
+  \item In contrast, MotionGuard\_\allowbreak Cpp20 enforces 0.0\% safety breaches and 0.0\% deadline misses in 3.28 us mean (9.73 us P99) through Python ctypes---4.8x faster than OSQP (8.4x lower P99) and 180x faster than CVXPY---and executes in 2.30 ns natively in C++20 (>6,100x f...
+\end{itemize}
+\par\medskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{Availability \& Honesty Note:} Full manuscript PDF, scripts, and JSON ledgers available upon request or via the preprint DOI above. Experiments executed on virtualized Ubuntu~26.04 (no physical TPM~2.0, ARM64, BlueField-3, TDX/SEV-SNP, Z3/Lean~4, or zk-STARK prover locally). Genuine collaborative extensions welcomed under COPE / IEEE / Elsevier authorship rules.}}
+\end{document}

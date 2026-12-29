@@ -1,0 +1,29 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,margin=1.55cm,top=1.65cm,bottom=1.6cm]{geometry}
+\usepackage{microtype}\usepackage{booktabs}\usepackage{array}\usepackage{enumitem}
+\usepackage{amssymb}\usepackage{parskip}\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.45em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt plus 1pt minus 0pt}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.14}\emergencystretch=2em
+\pagestyle{fancy}\fancyhf{}
+\fancyfoot[L]{\footnotesize Kamran Saberifard --- Independent Publication Launch Kit (Pure B\&W)}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textsc{Title + Abstract + Results \#08}}
+\fancyhead[R]{\footnotesize\textsc{Non-prop17 Launch Kit}}
+\begin{document}
+\begin{center}{\large\bfseries Real-Time Edge Explainability and Safe Counterfactual Recourse for Cyber-Physical AI: Same-Machine Benchmarking of Amortized Neural Shapley ONNX and Control-Barrier Recourse Against Captum, LIME, Wachter, DiCE, and CEM}\\[3pt]\rule{\textwidth}{0.9pt}\\[2pt]\footnotesize\textbf{Paper \#08} \;|\; Wave 2 \;|\; Tier A \;|\; \textbf{Target:} Elsevier EAAI /\allowbreak  ESWA (USD 0)\\\textbf{Author:} Kamran Saberifard \;|\; Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\\texttt{kamran.saberifard@\allowbreak stu.mehrastan.ac.ir $|$ kamran.saberifard@\allowbreak aryorithm.com} \;|\; \textbf{DOI:} \texttt{[INSERT LIVE ZENODO / SSRN DOI]}\\[2pt]\rule{\textwidth}{0.4pt}\end{center}\par\medskip\noindent{\normalsize\bfseries Abstract}\par\vspace{1.5pt}\hrule\vspace{3pt}Article 13 of the European Union AI Act mandates real-time transparency and human-interpretable root-cause diagnostics for high-risk Cyber-Physical Systems (CPS), while Articles 14--15 require safe fail-safe recourse. Yet mainstream post-hoc explainers (KernelSHAP, LIME, Integrated Gradients) and iterative counterfactual solvers (Wachter, DiCE, CEM) execute in 1.7--46.7 ms per sample while consuming >727--901 MB of RAM---violating 10 ms Programmable Logic Controller (PLC) scan budgets and producing physically infeasible setpoints. Extending our Blackbox Sentinel verification lineage (CERN/\allowbreak Zenodo 10.5281/\allowbreak zenodo.23598779, SSRN 10.2139/\allowbreak ssrn.7753821, Sentinel-50-CPS v1.0.0, Sentinel-CPS-Qual v2.0, and Projects \#0/\allowbreak \#6), we benchmark Amortized Neural Shapley ONNX (with an in-graph Exact Efficiency-Axiom Projection Layer) and Amortized Nagumo Control-Barrier Counterfactual ONNX against official Captum 0.9.0, LIME 0.2.0.1, Wachter, DiCE, and CEM on identical pinned single-core hardware (taskset -c 0) across four >=100 MB high-dimensional corpora (HAI 23.05 86ch, ELECTRON ASDU 111ch, Loghub BGL 128ch, and 570-sensor coupled telemetry). Sentinel Neural Shapley achieves \#1 Faithfulness Margin across every corpus (0.9163 on HAI, 0.5378 on ELECTRON, 0.9000 on BGL, 0.7822 on 570ch) with exact 0.00e+00 Efficiency-Axiom error in 20.6--50.9 us (649x--2,215x faster than KernelSHAP; 140x--238x faster than LIME) and 60.0--62.2 MB RSS (12.1x--14.4x...
+\par\medskip\noindent{\normalsize\bfseries Key Results \& Empirical Highlights}\par\vspace{1.5pt}\hrule\vspace{2pt}\begin{itemize}
+  \item $|$ Explainer $|$ Del AUC $|$ Ins AUC $|$ Margin $|$ Eff-Axiom Err $|$ Cosine $|$ Mean (us) $|$ P99 (us) $|$ Speedup $|$ RSS (MB) $|$
+  \item $|$ Captum\_\allowbreak KernelShap $|$ 0.4318 $|$ 0.4096 $|$ -0.0223 $|$ 5.00e-06 $|$ 0.6618 $|$ 45680.8 $|$ 66636.5 $|$ 2215.4x $|$ 727.4 $|$
+  \item $|$ LIME\_\allowbreak Tabular $|$ 0.1580 $|$ 0.7087 $|$ 0.5507 $|$ 6.39e-01 $|$ 0.0910 $|$ 3047.2 $|$ 5018.7 $|$ 147.8x $|$ 727.4 $|$
+  \item $|$ Captum\_\allowbreak IntegratedGrad $|$ 0.2480 $|$ 0.7197 $|$ 0.4718 $|$ 3.20e-05 $|$ 0.8103 $|$ 1732.8 $|$ 2780.9 $|$ 84.0x $|$ 727.4 $|$
+  \item $|$ Captum\_\allowbreak DeepLift $|$ 0.3407 $|$ 0.6703 $|$ 0.3296 $|$ 7.37e-01 $|$ 0.7620 $|$ 606.5 $|$ 4521.3 $|$ 29.4x $|$ 727.4 $|$
+  \item $|$ Captum\_\allowbreak GradientShap $|$ 0.3017 $|$ 0.3919 $|$ 0.0902 $|$ 1.84e-01 $|$ 0.7333 $|$ 783.1 $|$ 1525.4 $|$ 38.0x $|$ 727.4 $|$
+\end{itemize}
+\par\medskip\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{Availability \& Honesty Note:} Full manuscript PDF, scripts, and JSON ledgers available upon request or via the preprint DOI above. Experiments executed on virtualized Ubuntu~26.04 (no physical TPM~2.0, ARM64, BlueField-3, TDX/SEV-SNP, Z3/Lean~4, or zk-STARK prover locally). Genuine collaborative extensions welcomed under COPE / IEEE / Elsevier authorship rules.}}
+\end{document}
