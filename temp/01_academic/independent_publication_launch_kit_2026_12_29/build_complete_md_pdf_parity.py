@@ -266,6 +266,9 @@ def tex_esc(s: str) -> str:
     out = out.replace("-", r"-\allowbreak ")
     out = out.replace(r"-\allowbreak -\allowbreak -", "---")
     out = out.replace(r"-\allowbreak -", "--")
+    out = out.replace("-", r"-\allowbreak ")
+    out = out.replace(r"-\allowbreak -\allowbreak -", "---")
+    out = out.replace(r"-\allowbreak -", "--")
     out = out.replace("|", r"$|$")
     return out
 
