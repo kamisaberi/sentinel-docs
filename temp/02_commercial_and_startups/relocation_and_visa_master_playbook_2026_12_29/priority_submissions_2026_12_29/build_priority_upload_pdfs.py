@@ -108,7 +108,7 @@ cs_tex = (
     r"\begin{document}" + "\n"
     r"{\large\bfseries Motivation Letter --- CYBERSURE Erasmus Mundus Joint Master's}\\[4pt]" + "\n"
     r"\rule{\textwidth}{0.7pt}\\[6pt]" + "\n"
-    + "\n\n".join(tex_esc(par).replace("\n", r"\\") for par in cs_body_plain.split("\n\n"))
+    + "\n\n".join(tex_esc(par).replace("\n", r"\\{}") for par in cs_body_plain.split("\n\n"))
     + "\n" + r"\end{document}" + "\n"
 )
 
@@ -154,7 +154,7 @@ def build_sh_tex(univ, prog, courses, label):
         r"\begin{document}" + "\n"
         r"{\large\bfseries MOTIVATION LETTER --- STIPENDIUM HUNGARICUM (" + tex_esc(label) + r")}\\[3pt]" + "\n"
         r"\small\textbf{Host University:} " + tex_esc(univ) + r"\\ \textbf{Programme:} " + tex_esc(prog) + r"\\ \textbf{Date:} " + tex_esc(p["filing_date"]) + r"\\[3pt]\rule{\textwidth}{0.7pt}\normalsize\\[6pt]" + "\n"
-        + "\n\n".join(tex_esc(par).replace("\n", r"\\") for par in body.split("\n\n"))
+        + "\n\n".join(tex_esc(par).replace("\n", r"\\{}") for par in body.split("\n\n"))
         + "\n" + r"\end{document}" + "\n"
     )
     return tex, len(body)
