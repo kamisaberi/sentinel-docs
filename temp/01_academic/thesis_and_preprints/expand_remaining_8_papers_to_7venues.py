@@ -122,6 +122,8 @@ def parse_source(tex_path: Path):
         # Fallback for manual title page (e.g., preprint_industrial_qualification_v2)
         tm = re.search(r"\{\\(?:LARGE|Large|huge)\s*(?:\\bfseries)?\s*([^}]+)\}", doc)
         title = tm.group(1).strip().replace("\\\\", " ") if tm else tex_path.parent.name.replace("_", " ").title()
+    title = re.sub(r"\\vspace\*?\{[^}]*\}", " ", title)
+    title = re.sub(r"\\par\b|\\newline\b|\\noindent\b|\\\\", " ", title)
     title = re.sub(r"\s+", " ", title).strip()
 
     # Extract abstract
@@ -180,6 +182,7 @@ def parse_source(tex_path: Path):
     has_cleveref = ("cleveref" in preamble) or bool(re.search(r"\\[Cc]ref\{", body))
     has_algo2e = ("algorithm2e" in preamble) or bool(re.search(r"\\begin\{algorithm\}", body))
     has_listings = ("listings" in preamble) or bool(re.search(r"\\begin\{lstlisting\}", body))
+    has_underscore = bool(re.search(r"\\usepackage(?:\[[^\]]*\])?\{underscore\}", preamble))
     return {
         "preamble": preamble,
         "title": title,
@@ -190,6 +193,7 @@ def parse_source(tex_path: Path):
         "has_cleveref": has_cleveref,
         "has_algo2e": has_algo2e,
         "has_listings": has_listings,
+        "has_underscore": has_underscore,
     }
 
 
@@ -225,6 +229,7 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
     algo = r"\usepackage[ruled,vlined,linesnumbered]{algorithm2e}" if parsed["has_algo2e"] else ""
     lst = r"\usepackage{listings}" if parsed["has_listings"] else ""
     cref = r"\usepackage[capitalise,noabbrev]{cleveref}" if parsed["has_cleveref"] else ""
+    uscore = r"\usepackage[strings]{underscore}" if parsed.get("has_underscore") else ""
 
     common_pkgs = (
         r"\usepackage{mathtools,booktabs,colortbl,pgfplots,tabularx,multirow,array,placeins,float,xurl}" + "\n"
@@ -232,6 +237,7 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
         r"\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}" + "\n"
         + (algo + "\n" if algo else "")
         + (lst + "\n" if lst else "")
+        + (uscore + "\n" if uscore else "")
         + r"\providecommand{\btheorem}{}" + "\n"
         + r"\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}" + "\n"
         + r"\definecolor{aryoblue}{HTML}{0F3D6E}" + "\n"
@@ -316,7 +322,8 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
             + r"\end{document}" + "\n"
         )
     elif venue == "springer":
-        short_t = re.sub(r"\\[^ ]+", "", title)[:55].strip()
+        short_t = re.sub(r"[\$\\{}]", "", re.sub(r"\\[a-zA-Z]+", "", title))
+        short_t = re.sub(r"\s+", " ", short_t)[:55].strip()
         return (
             r"\documentclass[runningheads]{llncs}" + "\n"
             + r"\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}" + "\n"
@@ -352,17 +359,19 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
             + r"\end{document}" + "\n"
         )
     elif venue == "mdpi":
+        mdpi_title = re.sub(r"\\par\b|\\\\|\s+", " ", title).strip()
+        mdpi_abs = re.sub(r"\\par\b|\s+", " ", abstract).strip()
         return (
             r"\documentclass[sensors,article,submit,pdftex,moreauthors]{Definitions/mdpi}" + "\n"
             + r"\firstpage{1}\makeatletter\setcounter{page}{\@firstpage}\makeatother" + "\n"
             + r"\pubvolume{26}\issuenum{1}\articlenumber{0}\pubyear{2026}\copyrightyear{2026}" + "\n"
             + r"\datereceived{ }\daterevised{ }\dateaccepted{ }\datepublished{ }\hreflink{https://doi.org/}" + "\n"
-            + r"\Title{" + title + "}\n"
+            + r"\Title{" + mdpi_title + "}\n"
             + r"\Author{" + AUTHOR + r" $^{1}$*}" + "\n"
             + r"\AuthorNames{" + AUTHOR + "}\n"
             + r"\address{$^{1}$ \quad " + FULL_AFFIL + r"; " + EMAIL + "}\n"
             + r"\corres{Correspondence: " + EMAIL + "}\n"
-            + r"\abstract{" + abstract + "}\n"
+            + r"\abstract{" + mdpi_abs + "}\n"
             + r"\keyword{" + keywords.replace(",", "; ") + "}\n"
             + common_pkgs
             + (cref + "\n" if cref else "")
