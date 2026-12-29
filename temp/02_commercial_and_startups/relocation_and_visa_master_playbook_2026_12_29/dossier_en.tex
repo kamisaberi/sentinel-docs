@@ -1,0 +1,120 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.55cm,top=1.6cm,bottom=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Kamran Saberifard - Defensive Systems Security and Trustworthy Edge-AI Technical Dossier (EN)},
+  pdfauthor={Kamran Saberifard},
+  pdfsubject={2-Page Standalone Research and Engineering Attachment}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Kamran Saberifard --- Technical Dossier (Defensive Systems \& Edge AI)}}
+\fancyhead[R]{\footnotesize\textsc{December 2026}}
+\fancyfoot[L]{\footnotesize \texttt{kamran.saberifard@aryorithm.com} \;|\; \texttt{https://www.aryorithm.com}}
+\fancyfoot[R]{\footnotesize Page \thepage{} of 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\titleformat{\section}{\normalsize\bfseries\uppercase}{\thesection.}{0.5em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\emergencystretch=1.5em
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Kamran Saberifard}\\[2pt]
+  {\normalsize Computer Engineer \& Systems Security Architect --- Defensive Runtime Assurance \& Trustworthy Edge AI}\\[4pt]
+  \rule{\textwidth}{0.9pt}\\[3pt]
+  \footnotesize
+  Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran \;|\; M.Sc.\ Expected [Month 2027]\\
+  \texttt{kamran.saberifard@aryorithm.com} \;|\; \texttt{kamran.saberifard@stu.mehrastan.ac.ir} \;|\; \texttt{https://www.aryorithm.com}\\
+  \textbf{Languages:} Persian (Native) \;|\; \textbf{German: B2} [CONFIRM] \;|\; \textbf{English: Near-C1} [CONFIRM] \;|\; \textbf{Mobility:} DE / AT / NL / SE / EU-ready\\[2pt]
+  \rule{\textwidth}{0.5pt}
+\end{center}
+
+\section{Executive Research \& Engineering Profile}
+I design, verify, and benchmark \textbf{defensive, memory-safe Linux runtime systems and calibrated edge-AI pipelines} strictly for civil, observability, and industrial-reliability applications. My work combines kernel-level \textbf{eBPF / BPF-LSM / XDP}, panic-elided \textbf{\texttt{\#![no\_std]} Rust / Wasm3} sandboxing, sanitizer-verified differential fuzzing (\textbf{Clang~21 libFuzzer + ASan + UBSan}), and lightweight \textbf{ONNX Runtime / OpenVINO} inference backed by reproducible open datasets and automated CTest harnesses.
+
+\noindent\begin{tabular}{L{3.5cm} L{12.8cm}}
+\toprule
+\textbf{Core Domain} & \textbf{Verified Technologies \& Toolchains} \\
+\midrule
+Languages \& Build & C++20 (\texttt{-Werror}, CMake / CTest), Rust 1.99 (\texttt{\#![no\_std]}, \texttt{wasm32-\allowbreak unknown-\allowbreak unknown}), Python, Bash, Docker, LaTeX \\
+Kernel \& Runtime & Linux 7.0+ BPF-LSM / eBPF / XDP (\texttt{bpftool v7.7}), Wasm3 (\texttt{libm3.a}), \texttt{.spkg} Ed25519 + 4-way SHA-256 Merkle \\
+Assurance \& Crypto & Clang 21.1.8 (libFuzzer, ASan, UBSan), OpenSSL 3.5.5 (NIST FIPS~203 ML-KEM / FIPS~204 ML-DSA) \\
+Network \& Edge AI & TShark 4.6.4, Suricata 8.0.3, Zeek 9.0.2, Cilium Tetragon v1.8.0, CNCF Falco, ONNX Runtime, OpenVINO \\
+\bottomrule
+\end{tabular}
+
+\section{Summary of Verified Empirical Benchmarks (December 2026)}
+
+\noindent\begin{tabular}{L{4.0cm} L{3.3cm} L{9.0cm}}
+\toprule
+\textbf{Track / Output} & \textbf{Key Metric} & \textbf{Reproducible Verification Summary} \\
+\midrule
+\textbf{Memory-Safe Parsing} (\texttt{ProtoProof} / Paper~C~v2) & \textbf{134.6M} fuzz runs;\newline \textbf{3.3--6.1~ns/pkt} & 50.70M undirected + 83.90M dict-guided Clang~21 libFuzzer+ASan+UBSan (0 crashes/UB/hangs; +91.0\% edge gain). 5.0M \texttt{-O3} \texttt{.so} calls (163--304~Mpps, 13.0~MB RSS) vs.\ TShark (137.28~ms), Zeek (487.97~ms), Suricata (12,000.99~ms). \\
+\addlinespace[3pt]
+\textbf{Sandboxed Hot-Patching} (Track~1 \texttt{.spkg}) & \textbf{37/37} payloads;\newline \textbf{2.5M} Wasm3 runs & CO-RE eBPF + panic-elided \texttt{\#![no\_std]} Rust Wasm3 payloads; 2.5M \texttt{libm3.a} runs + 6$\times$100K native Tier~A benchmarks + 1-byte tamper detection. \\
+\addlinespace[3pt]
+\textbf{Calibrated Edge AI} (\texttt{BoundAI} / Paper~B~v2) & \textbf{100/100} ONNX;\newline \textbf{3.37$\times$} lower ECE & Single-file opset-17 \texttt{[1,32]$\rightarrow$[1,32]} models (9.4~KB ea.) across 11 public datasets (incl.\ ESA OPSSAT-AD 0.9444 AUROC). Max $|$ORT--OV$| \le 1.07\times 10^{-6}$; Wald guard rescued 6/6 rare pillars; 3.4--3.8~$\mu$s ORT p50. \textit{Split: 31 L3-EMPIRICAL / 69 L3-DOMAIN-PROXY.} \\
+\addlinespace[3pt]
+\textbf{Qualification \& Tests} & \textbf{92/92} CTests;\newline \textbf{50/50} Qual~v3 & 84/84 core + 2/2 Track~1 + 6/6 Paper~C CTests; 90/90 Docker scenarios clean; \texttt{sentinel-cps-qual-v3} 50/50 PASS (24/24 SHA-256 sealed artifacts). \\
+\bottomrule
+\end{tabular}
+
+\section{Open Science, Preprints \& Academic Portfolio}
+\begin{itemize}
+  \item \textbf{Preprints \& DOIs:} CERN / Zenodo \texttt{10.5281/\allowbreak zenodo.23598779} \;|\; Elsevier SSRN Base Paper \texttt{10.2139/\allowbreak ssrn.7753821}.
+  \item \textbf{Open Benchmark Dataset:} \texttt{Sentinel-50-CPS v1.0.0} (50 \texttt{.slab}/\texttt{.pcap}/\texttt{.csv} captures, 47.31~MB, CC-BY-4.0).
+  \item \textbf{Publication Portfolio:} 21 newly compiled multi-venue manuscripts (Dec~27--28, 2026: Track~1, Paper~B~v2, Paper~C~v2 across Elsevier, IEEE, ACM, USENIX, MDPI, Springer, and Industrial Dossier formats; 0.0~pt overfull), 10 seven-venue suites (70 PDFs), 7 Elsevier submission triads, and 6 M.Sc.\ thesis monographs (576~pp.\ + 14-slide defense deck).
+  \item \textbf{Engineering Diagnostics Highlight:} Independently diagnosed and fixed real-world Ubuntu~26.04 AppArmor dotfile restrictions affecting TShark and unsafe \texttt{dlclose()} teardown (\texttt{RTLD\_NODELETE}) across OpenVINO/TBB-linked \texttt{.so} plugins.
+\end{itemize}
+
+\newpage
+
+\section{Selected Technical Architecture Highlights}
+\begin{itemize}
+  \item \textbf{Zero-Downtime Verifiable Remediation (Track~1):} Designed a unified \texttt{.spkg} container (4-way Merkle SHA-256 + Ed25519 signature) governing CO-RE eBPF and panic-elided \texttt{\#![no\_std]} Rust Wasm3 modules with a stable ABI (\texttt{PKT\_OFFSET=0x1000}, \texttt{sentinel\_dissect(ptr,len)->i32}), enabling safe policy updates without kernel module reloads or process restarts.
+  \item \textbf{Sanitizer-Verified Differential Dissection (Paper~C~v2):} Combined dictionary-guided Clang~21 libFuzzer harnesses with cross-tool differential testing against TShark, Zeek, and Suricata, surfacing 8/33 naive out-of-bounds and length-lie faults while maintaining zero crashes across 134.6M executions and deterministic nanosecond-scale throughput under \texttt{-O3}.
+  \item \textbf{Statistical Reliability for Edge Anomaly Detection (Paper~B~v2):} Implemented a live Theorem~1 Wald sign-consistency guard ($z < -1.96$, $n_{1,\mathrm{cal}} \ge 100$) to prevent silent polarity inversion on rare anomaly classes (+0.2305 to +0.5384 AUROC recovery on 6/6 \texttt{hai\_86ch} pillars) while preserving genuine polarity structures on \texttt{bgl\_128ch} (0.9762 AUROC).
+  \item \textbf{Clean Deployment \& Packaging Discipline:} Maintained zero-symlink canonical model registries, CMake/CTest-governed verification suites, and reproducible container scenarios across 90 end-to-end tests.
+\end{itemize}
+
+\section{Education, Mobility Eligibility \& Target Contributions}
+\begin{itemize}
+  \item \textbf{M.Sc.\ in Computer Engineering:} Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran (expected [Month 2027]).
+  \item \textbf{B.Sc.:} [Major, University, Completion Year --- confirm prior to submission].
+  \item \textbf{Target Roles:} Systems / Security Engineer (C++20, eBPF, Rust, Fuzzing), Research Software Engineer (RSE), Edge-AI Calibration Engineer, Funded Doctoral Researcher (DE \S18d / TV-L~E13, FR \textit{Talent -- Chercheur}, AT / NL / SE), or Joint Master's Fellow (CYBERSURE EMJM, Stipendium Hungaricum).
+  \item \textbf{European Mobility Readiness:} 2027 M.Sc.\ graduation qualifies for reduced recent-graduate EU Blue Card thresholds (Germany \textbf{EUR~48,108.60/yr}; Netherlands \textbf{EUR~4,935/mo}), Germany's \textbf{\textit{Chancenkarte} (\S20a)}, Austria's \textbf{RWR Shortage Card (55/90 pts)}, and Sweden's \textbf{9-month Job-Seeker permit}. German~B2 clears the B1 fast-track for German Permanent Residency in 21 months post-Blue Card.
+\end{itemize}
+
+\section{Honest Environment \& Maturity Disclosure}
+All benchmark figures in this dossier were executed live on an Ubuntu~26.04~LTS virtualized host (Linux~7.0+, 16~vCPU Intel Core i9-14900K with AVX2/FMA/F16C/AVX-VNNI, 60~GiB RAM, GCC~15.2.0, Clang~21.1.8, Rust~1.99.0). In keeping with strict academic integrity, hardware and formal-verification components absent locally---physical TPM~2.0, physical ARM64 boards, BlueField-3/IPU, Intel~TDX / AMD~SEV-SNP, Z3/dReal/Lean~4 solvers, and standalone zk-STARK provers---are explicitly reported as unverified locally. Paper~B~v2 retains transparent labeling of 31 L3-EMPIRICAL and 69 L3-DOMAIN-PROXY pillars.
+
+\vspace{8pt}
+\rule{\textwidth}{0.4pt}\\
+\footnotesize\textit{References, full benchmark JSON ledgers, preprint PDFs, and live CTest logs available immediately upon request.}\\
+\textbf{Kamran Saberifard} \;|\; \texttt{kamran.saberifard@aryorithm.com} \;|\; \texttt{https://www.aryorithm.com}
+
+\end{document}

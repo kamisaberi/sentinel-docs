@@ -1,0 +1,120 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.55cm,top=1.6cm,bottom=1.6cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Kamran Saberifard - Technisches Dossier: Defensive Systemsicherheit und Kalibrierte Edge-KI (DE)},
+  pdfauthor={Kamran Saberifard},
+  pdfsubject={2-seitiges Bewerbungs- und Forschungsdossier (Deutsch B2)}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Kamran Saberifard --- Technisches Dossier (Systemsicherheit \& Edge-KI)}}
+\fancyhead[R]{\footnotesize\textsc{Dezember 2026}}
+\fancyfoot[L]{\footnotesize \texttt{kamran.saberifard@aryorithm.com} \;|\; \texttt{https://www.aryorithm.com}}
+\fancyfoot[R]{\footnotesize Seite \thepage{} von 2}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\titleformat{\section}{\normalsize\bfseries\uppercase}{\thesection.}{0.5em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.5pt,topsep=1.5pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\emergencystretch=1.5em
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Kamran Saberifard}\\[2pt]
+  {\normalsize Computeringenieur \& Systemsicherheits-Architekt --- Defensive Laufzeitabsicherung \& Edge-KI}\\[4pt]
+  \rule{\textwidth}{0.9pt}\\[3pt]
+  \footnotesize
+  Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran \;|\; M.Sc.\ voraussichtlich [Monat 2027]\\
+  \texttt{kamran.saberifard@aryorithm.com} \;|\; \texttt{kamran.saberifard@stu.mehrastan.ac.ir} \;|\; \texttt{https://www.aryorithm.com}\\
+  \textbf{Sprachen:} Persisch (Muttersprache) \;|\; \textbf{Deutsch: B2} [Nachweis] \;|\; \textbf{Englisch: nahe C1} [Nachweis] \;|\; \textbf{Umzug:} DE / AT / NL / SE\\[2pt]
+  \rule{\textwidth}{0.5pt}
+\end{center}
+
+\section{Kurzprofil \& Fachlicher Schwerpunkt}
+Ich entwerfe, verifiziere und messe \textbf{defensive, speichersichere Linux-Laufzeitsysteme und kalibrierte Edge-KI-Pipelines} f\"ur zivile Infrastruktur-, Observability- und Zuverl\"assigkeitsanwendungen. Mein Schwerpunkt verbindet \textbf{Linux eBPF / BPF-LSM / XDP}, panikfreies \textbf{\texttt{\#![no\_std]} Rust / Wasm3}-Sandboxing, sanitizer-gest\"utztes Differential Fuzzing (\textbf{Clang~21 libFuzzer + ASan + UBSan}) sowie leichtgewichtige \textbf{ONNX-Runtime-/OpenVINO}-Inferenz mit reproduzierbaren Open-Benchmarks.
+
+\noindent\begin{tabular}{L{3.5cm} L{12.8cm}}
+\toprule
+\textbf{Kompetenzbereich} & \textbf{Verifizierte Technologien \& Werkzeuge} \\
+\midrule
+Sprachen \& Build & C++20 (\texttt{-Werror}, CMake / CTest), Rust 1.99 (\texttt{\#![no\_std]}, \texttt{wasm32-\allowbreak unknown-\allowbreak unknown}), Python, Bash, Docker, LaTeX \\
+Kernel \& Laufzeit & Linux 7.0+ BPF-LSM / eBPF / XDP (\texttt{bpftool v7.7}), Wasm3 (\texttt{libm3.a}), \texttt{.spkg} Ed25519 + 4-fach SHA-256 Merkle \\
+Verifikation \& Krypto & Clang 21.1.8 (libFuzzer, ASan, UBSan), OpenSSL 3.5.5 (NIST FIPS~203 ML-KEM / FIPS~204 ML-DSA) \\
+Netzwerk \& Edge-KI & TShark 4.6.4, Suricata 8.0.3, Zeek 9.0.2, Cilium Tetragon v1.8.0, CNCF Falco, ONNX Runtime, OpenVINO \\
+\bottomrule
+\end{tabular}
+
+\section{Verifizierte Empirische Ergebnisse (Dezember 2026)}
+
+\noindent\begin{tabular}{L{4.0cm} L{3.3cm} L{9.0cm}}
+\toprule
+\textbf{Projekt / Modul} & \textbf{Kernkennzahl} & \textbf{Reproduzierbarer Nachweis} \\
+\midrule
+\textbf{Protokollanalyse} (\texttt{ProtoProof} / Paper~C~v2) & \textbf{134,6~Mio.}\ L\"aufe;\newline \textbf{3,3--6,1~ns/Pkt.} & 50,70~Mio.\ ungerichtet + 83,90~Mio.\ dictionary-gest\"utzt (Clang~21 libFuzzer+ASan+UBSan, 0 Abst\"urze/UB; +91,0\,\% Kantenabdeckung). 5,0~Mio.\ \texttt{-O3}-Aufrufe (163--304~Mpps, 13,0~MB RSS) vs.\ TShark (137,28~ms), Zeek (487,97~ms), Suricata (12.000,99~ms). \\
+\addlinespace[3pt]
+\textbf{Live-Patching} (Track~1 \texttt{.spkg}) & \textbf{37/37} Payloads;\newline \textbf{2,5~Mio.}\ L\"aufe & CO-RE-eBPF + panikfreies \texttt{\#![no\_std]}-Rust-Wasm3; 2,5~Mio.\ \texttt{libm3.a}-L\"aufe + 6$\times$100k native Benchmarks + 1-Byte-Manipulationserkennung. \\
+\addlinespace[3pt]
+\textbf{Kalibrierte Edge-KI} (\texttt{BoundAI} / Paper~B~v2) & \textbf{100/100} ONNX;\newline \textbf{3,37$\times$} weniger ECE & Opset-17-\texttt{[1,32]$\rightarrow$[1,32]}-Modelle (je 9,4~KB) auf 11 realen Datens\"atzen (ESA OPSSAT-AD 0,9444 AUROC). Max.\ $|$ORT--OV$| \le 1{,}07\times 10^{-6}$; Wald-Pr\"ufung rettete 6/6 seltene S\"aulen; 3,4--3,8~$\mu$s Latenz. \textit{31 L3-EMPIRICAL / 69 L3-DOMAIN-PROXY.} \\
+\addlinespace[3pt]
+\textbf{Tests \& Qualifikation} & \textbf{92/92} CTests;\newline \textbf{50/50} Qual~v3 & 84/84 Kern + 2/2 Track~1 + 6/6 Paper~C CTests; 90/90 Docker-Szenarien; \texttt{sentinel-cps-qual-v3} 50/50 PASS (24/24 SHA-256). \\
+\bottomrule
+\end{tabular}
+
+\section{Publikationen, Offene Datens\"atze \& Akademisches Portfolio}
+\begin{itemize}
+  \item \textbf{Preprints \& DOIs:} CERN / Zenodo \texttt{10.5281/\allowbreak zenodo.23598779} \;|\; Elsevier SSRN \texttt{10.2139/\allowbreak ssrn.7753821}.
+  \item \textbf{Offener Datensatz:} \texttt{Sentinel-50-CPS v1.0.0} (50 \texttt{.slab}/\texttt{.pcap}/\texttt{.csv}-Dateien, 47,31~MB, CC-BY-4.0).
+  \item \textbf{Publikationssuite:} 21 neue Multi-Venue-PDFs (Dez.~2026: Track~1, Paper~B~v2, Paper~C~v2; 0,0~pt Overfull), 10 Seven-Venue-Suites (70 PDFs), 7 Elsevier-Triaden sowie 6 M.Sc.-Monografien (576~S.\ + 14 Vortragsfolien).
+  \item \textbf{Fehlerdiagnose:} Reale Ubuntu-26.04-AppArmor-Dotfile-Beschr\"ankung (TShark) sowie unsicheres \texttt{dlclose()}-Verhalten bei OpenVINO/TBB-Plugins (\texttt{RTLD\_NODELETE}) eigenst\"andig identifiziert und behoben.
+\end{itemize}
+
+\newpage
+
+\section{Ausgew\"ahlte Architekturschwerpunkte}
+\begin{itemize}
+  \item \textbf{Verifizierbares Live-Patching (Track~1):} Entwicklung eines einheitlichen \texttt{.spkg}-Containers (4-fach SHA-256 Merkle + Ed25519) f\"ur CO-RE-eBPF- und panikfreie \texttt{\#![no\_std]}-Rust-Wasm3-Module mit stabiler ABI (\texttt{PKT\_OFFSET=0x1000}, \texttt{sentinel\_dissect(ptr,len)->i32}) f\"ur unterbrechungsfreie Regelaktualisierungen.
+  \item \textbf{Sanitizer-gest\"utztes Differential Fuzzing (Paper~C~v2):} Kombination aus dictionary-gest\"utzten Clang-21-libFuzzer-Harnesses und Werkzeugvergleich gegen TShark, Zeek und Suricata; 8/33 naive Speicher-/L\"angenfehler gefunden bei 0 eigenen Abst\"urzen in 134,6~Mio.\ Durchl\"aufen.
+  \item \textbf{Statistische Verl\"asslichkeit f\"ur Edge-KI (Paper~B~v2):} Implementierung eines Wald-Sign-Consistency-Filters ($z < -1{,}96$, $n_{1,\mathrm{cal}} \ge 100$) gegen Vorzeicheninversion bei seltenen Anomalieklassen (+0,2305 bis +0,5384 AUROC auf 6/6 \texttt{hai\_86ch}-S\"aulen) bei gleichzeitigem Erhalt echter Polarit\"at (\texttt{bgl\_128ch}: 0,9762 AUROC).
+  \item \textbf{Sauberes Packaging \& Testautomatisierung:} Symlink-freie Modell-Registries, CMake/CTest-gesteuerte Verifikation und 90 reproduzierbare Container-Szenarien.
+\end{itemize}
+
+\section{Ausbildung, Aufenthaltsstatus \& Zielpositionen}
+\begin{itemize}
+  \item \textbf{M.Sc.\ Computer Engineering:} Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran (voraussichtlich [Monat 2027]).
+  \item \textbf{B.Sc.:} [Fachrichtung, Universit\"at, Abschlussjahr --- vor Versand erg\"anzen].
+  \item \textbf{Zielpositionen:} Senior Systems / Security Engineer (C++20, eBPF, Rust, Fuzzing), Research Software Engineer (RSE), Edge-KI-Ingenieur, Doktorand (TV-L~E13 / \S18d~DE, AT / NL / SE) oder Stipendiat (CYBERSURE EMJM, Stipendium Hungaricum).
+  \item \textbf{Arbeitsmarkt- \& Visaberechtigung:} Mit Abschluss 2027 qualifiziert f\"ur die reduzierte \textbf{EU Blue Card} (DE \textbf{EUR~48.108,60/Jahr}; NL \textbf{EUR~4.935/Monat}), die deutsche \textbf{Chancenkarte (\S20a)}, die \"osterreichische \textbf{RWR-Karte Mangelberuf (55/90~Pkt.)} sowie das schwedische 9-Monats-Job-Seeker-Visum. Deutsch~B2 erf\"ullt die B1-Grenze f\"ur die deutsche \textbf{Niederlassungserlaubnis nach 21 Monaten} mit Blue Card.
+\end{itemize}
+
+\section{Ehrliche Infrastruktur- \& Reifegrad-Offenlegung}
+S\"amtliche Messwerte wurden live auf Ubuntu~26.04~LTS (Linux~7.0+, 16~vCPU Intel Core i9-14900K, 60~GiB RAM, GCC~15.2.0, Clang~21.1.8, Rust~1.99.0) verifiziert. Physisches TPM~2.0, ARM64-Boards, BlueField-3/IPU, Intel~TDX / AMD~SEV-SNP, Z3/dReal/Lean~4 sowie eigenst\"andige zk-STARK-Prover sind lokal nicht vorhanden und werden transparent als offene Hardware-/L4-Erweiterungen ausgewiesen. Paper~B~v2 kennzeichnet ausdr\"ucklich 31 L3-EMPIRICAL- und 69 L3-DOMAIN-PROXY-S\"aulen.
+
+\vspace{8pt}
+\rule{\textwidth}{0.4pt}\\
+\footnotesize\textit{Referenzen, vollst\"andige JSON-Messprotokolle, Preprint-PDFs und CTest-Logs auf Anfrage sofort verf\"ugbar.}\\
+\textbf{Kamran Saberifard} \;|\; \texttt{kamran.saberifard@aryorithm.com} \;|\; \texttt{https://www.aryorithm.com}
+
+\end{document}
