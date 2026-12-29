@@ -1,6 +1,6 @@
 # All 18 Non-`prop17` Papers: Title, Abstract & Key Results Compendium
 
-**Generated:** 2026-12-29 18:25 | **Author:** Kamran Saberifard (Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran)  
+**Generated:** 2026-12-29 18:27 | **Author:** Kamran Saberifard (Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran)  
 **Strict Exclusion:** `prop17` (`journal_prop17` / `thesis_prop17`) excluded. All abstracts/results extracted verbatim read-only from live files on disk.
 
 ---

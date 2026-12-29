@@ -263,6 +263,9 @@ def tex_esc(s: str) -> str:
     out = out.replace("ENDASHTOK", "--")
     out = out.replace("/", r"/\allowbreak ")
     out = out.replace("@", r"@\allowbreak ")
+    out = out.replace("-", r"-\allowbreak ")
+    out = out.replace(r"-\allowbreak -\allowbreak -", "---")
+    out = out.replace(r"-\allowbreak -", "--")
     out = out.replace("|", r"$|$")
     return out
 
@@ -315,8 +318,11 @@ def md_to_tex_body(md_text: str) -> str:
         if not clean:
             return
         ncols = max(len(r) for r in clean)
-        col_w = round(15.6 / max(ncols, 1), 2)
-        spec = " ".join(f"L{{{col_w}cm}}" for _ in range(ncols))
+        if ncols == 3:
+            spec = "L{10.6cm} L{2.2cm} L{2.2cm}"
+        else:
+            col_w = round(15.6 / max(ncols, 1), 2)
+            spec = " ".join(f"L{{{col_w}cm}}" for _ in range(ncols))
         out.append(r"\par\vspace{3pt}\noindent\footnotesize\begin{tabular}{" + spec + "}")
         out.append(r"\toprule")
         for ridx, r in enumerate(clean):
