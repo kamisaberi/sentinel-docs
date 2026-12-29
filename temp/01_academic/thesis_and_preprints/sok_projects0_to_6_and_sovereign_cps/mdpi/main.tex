@@ -27,7 +27,7 @@
 \usetikzlibrary{arrows.meta,positioning}
 \emergencystretch=3.0em
 \sloppy
-\begin{document}
+\ifdefined\theorem\else\let\theorem\Theorem\let\endtheorem\endTheorem\fi\n\begin{document}
 \section{Introduction and Problem Scope}
 \label{sec:intro}
 The convergence of Information Technology (IT) with Operational Technology (OT) has fundamentally transformed the threat landscape governing modern critical infrastructure~\cite{alanazi2023scada}. Contemporary critical assets---including high-voltage electrical transmission grids, nuclear generation facilities, chemical water treatment plants, autonomous robotic workcells, and aerospace communications links---rely on networked digital controllers to track aggressive operational setpoints~\cite{saberifard2026zenodo}. While modern industrial fieldbuses (e.g., Modbus/TCP, IEC~60870-5-104, DNP3, and EtherCAT) provide agile control-plane synchronization, they concurrently expose actuators to sophisticated cyber-adversaries capable of injecting subtle, below-threshold drift waveforms into turbine governor speeds, joint torques, or valve pressures~\cite{kravchik2022poisoning}.

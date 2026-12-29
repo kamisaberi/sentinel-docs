@@ -223,6 +223,7 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
     abstract = parsed["abstract"] or "Complete research manuscript formatted in the official venue template."
     keywords = parsed["keywords"]
     body = parsed["body"]
+    body = re.sub(r"\\begin\{algorithm\}\[H\]", r"\\begin{algorithm}[htbp]", body)
     inline_bib = parsed["inline_bib"]
 
     cdefs = extract_custom_defs(parsed["preamble"], venue)
@@ -375,6 +376,7 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
             + r"\keyword{" + keywords.replace(",", "; ") + "}\n"
             + common_pkgs
             + (cref + "\n" if cref else "")
+            + r"\ifdefined\theorem\else\let\theorem\Theorem\let\endtheorem\endTheorem\fi\n"
             + r"\begin{document}" + "\n"
             + body + "\n"
             + r"\begin{adjustwidth}{-\extralength}{0cm}" + "\n"

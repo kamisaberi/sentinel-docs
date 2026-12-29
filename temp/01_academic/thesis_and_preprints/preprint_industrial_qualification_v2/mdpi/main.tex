@@ -40,7 +40,7 @@
 \usetikzlibrary{arrows.meta,calc,fit,positioning,shapes.geometric}
 \emergencystretch=3.0em
 \sloppy
-\begin{document}
+\ifdefined\theorem\else\let\theorem\Theorem\let\endtheorem\endTheorem\fi\n\begin{document}
 \section{Introduction: Closing the TRL-4-to-TRL-7 Qualification Chasm}
 \label{sec:intro}
 Critical cyber-physical infrastructures—spanning municipal drinking water utilities, electrical transmission substations, grid-scale Battery Energy Storage Systems (BESS), and collaborative industrial robotics—face an unprecedented convergence of operational and adversarial risks. Classical OT sabotage campaigns such as Stuxnet~\cite{falliere2011stuxnet} and TRITON/TriStation~\cite{johnson2017triton} proved that adversaries can subvert safety-instrumented Programmable Logic Controllers (PLCs) using syntactically valid industrial protocol frames. More recently, the rapid deployment of Large Language Model (LLM) operator copilots onto SCADA and Human-Machine Interface (HMI) consoles has introduced indirect prompt injections~\cite{greshake2023indirect}, semantically polite physical hallucinations (e.g., bar-versus-PSI unit confusion), and multi-turn setpoint escalations that completely bypass text-only guardrails such as LlamaGuard~\cite{inan2023llamaguard} and NeMo Guardrails~\cite{rebedea2023nemo}.
@@ -179,7 +179,7 @@ Every campaign executes cleanly under two strictly enforced operational modes vi
     \item \textbf{Active Closed-Loop Enforcement (\texttt{--mode closed-loop-hil}):} Commits Nagumo CBF-verified compensating \texttt{FC16} setpoints in real time across virtual RK4 plants or physical OpenPLC / Siemens Modbus gateways.
 \end{itemize}
 
-\begin{algorithm}[H]
+\begin{algorithm}[htbp]
 \caption{Unified Six-Pillar Industrial Qualification Scan Cycle (\texttt{build\_and\_run\_all.sh} / \texttt{v2.0})}
 \label{alg:qual_loop}
 \KwIn{Mode $m \in \{\text{shadow-audit}, \text{closed-loop-hil}\}$, target PLC endpoint, 6 pinned single-thread ONNX sessions, native C++20 \texttt{libics\_guard.so} bridge, live \texttt{mock\_plc} decoy.}
