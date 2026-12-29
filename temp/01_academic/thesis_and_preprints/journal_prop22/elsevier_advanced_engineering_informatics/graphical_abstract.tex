@@ -1,0 +1,94 @@
+\documentclass[tikz,border=8pt]{standalone}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+
+\definecolor{mauNavy}{HTML}{0B2D48}
+\definecolor{mauTeal}{HTML}{0F766E}
+\definecolor{mauAmber}{HTML}{B45309}
+\definecolor{mauPurple}{HTML}{5B21B6}
+\definecolor{mauRed}{HTML}{B91C1C}
+\definecolor{bandBg}{HTML}{E2E8F0}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily,
+    hdr/.style={rectangle, rounded corners=4pt, fill=mauNavy, text=white, minimum width=18.4cm, minimum height=1.18cm, align=center},
+    card/.style={rectangle, rounded corners=5pt, draw=#1, line width=1.15pt, fill=#1!6, minimum width=5.7cm, minimum height=4.1cm, inner sep=7pt},
+    pill/.style={rectangle, rounded corners=3pt, fill=#1, text=white, font=\bfseries\scriptsize, minimum width=5.3cm, minimum height=0.52cm, align=center},
+    kpi/.style={rectangle, rounded corners=4pt, fill=white, draw=mauNavy!35, line width=0.8pt, minimum width=3.46cm, minimum height=0.98cm, align=center},
+    arr/.style={-{Stealth[length=2.8mm,width=2.2mm]}, line width=1.4pt, draw=mauNavy}
+]
+
+    % Top Title Banner
+    \node[hdr] (banner) at (0, 3.35) {%
+        {\large\bfseries Physics-Disentangled Temporal $\beta$-VAE for Wear-Versus-Attack Separation}\\[2pt]
+        {\scriptsize RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration $\cdot$ K.~Saberifard, Mehr Astan University}%
+    };
+
+    % Card 1: Problem
+    \node[card=mauRed] (c1) at (-6.2, 0.35) {};
+    \node[pill=mauRed] at (-6.2, 2.02) {1.\ CONFLATION OF WEAR AND CYBER FDI};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (-6.2, 1.58) {%
+        \textbf{Conventional Reconstruction Models}\\
+        USAD, TranAD, and vanilla autoencoders conflate:\\
+        $\bullet$ Benign mechanical aging (bearing wear, cavitation)\\
+        $\bullet$ Malicious False Data Injection (FDI) attacks\\
+        Triggering \textbf{34.6\%--100.0\% False Quarantine Rates}\\[5pt]
+        \textbf{Unsupervised Disentanglement VAEs}\\
+        FactorVAE and $\beta$-TCVAE lack physics priors:\\
+        $\bullet$ Collapse under $3\times$ wear ($26.8\%\text{--}63.3\%$ FQR)\\
+        $\bullet$ Causes costly spurious plant shutdowns%
+    };
+
+    % Card 2: Method
+    \node[card=mauTeal] (c2) at (0.0, 0.35) {};
+    \node[pill=mauTeal] at (0.0, 2.02) {2.\ \texttt{PhysicsDisentangledTemporalBVAE}};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (0.0, 1.58) {%
+        \textbf{Latent Manifold Subspace Partitioning}\\
+        $\mathbf{z} = [\mathbf{z}_{\text{phys}} \in \mathbb{R}^8,\, \mathbf{z}_{\text{wear}} \in \mathbb{R}^4,\, \mathbf{z}_{\text{cyber}} \in \mathbb{R}^4]$\\[5pt]
+        \textbf{RBF-HSIC Kernel Orthogonalization}\\
+        $\mathcal{L}_{\mathrm{HSIC}}(\mathbf{z}_{\text{wear}}, \mathbf{z}_{\text{cyber}}) \to 0$ enforces statistical independence across 32 overlapping sensors\\[5pt]
+        \textbf{Physical Wear Monotonicity Priors}\\
+        $\mathcal{L}_{\text{mono}}(\mathbf{W}_{\text{traj}})$ regularizes genuine degradation\\
+        \textbf{Split-Conformal Gate:} $\alpha = 0.01$ ($\tau_\alpha = 0.01183$)%
+    };
+
+    % Card 3: Action
+    \node[card=mauNavy] (c3) at (6.2, 0.35) {};
+    \node[pill=mauNavy] at (6.2, 2.02) {3.\ SUB-50\,$\mu$s EDGE STREAMING};
+    \node[text width=5.25cm, align=left, font=\scriptsize, anchor=north] at (6.2, 1.58) {%
+        \textbf{Decisive False Quarantine Reduction}\\
+        Cuts false quarantines by \textbf{8.9$\times$--35.6$\times$}:\\
+        $\bullet$ \textbf{0.9827 macro F1} and \textbf{2.81\% FQR} ($p \le 5.86 \times 10^{-3}$)\\
+        $\bullet$ Sustains immunity under 10\,dB EMI noise\\[5pt]
+        \textbf{Deterministic In-Kernel Enforcement}\\
+        $\bullet$ Self-contained $589.88\,\text{KB}$ ONNX binary\\
+        $\bullet$ Single-threaded CPU: \textbf{42.10\,$\mu$s} ($23{,}753\,\text{fps}$)\\
+        $\bullet$ Gated by $12.05\,\text{ns}$ \texttt{ics-guard} CBF interlock%
+    };
+
+    % Arrows connecting cards
+    \draw[arr] (c1.east) -- (c2.west);
+    \draw[arr] (c2.east) -- (c3.west);
+
+    % Bottom KPI Ribbon
+    \node[rectangle, rounded corners=4pt, fill=bandBg, minimum width=18.4cm, minimum height=1.42cm] (ribbon) at (0, -2.75) {};
+
+    \node[kpi] at (-7.35, -2.75) {{\large\bfseries\color{mauTeal} $0.9827$}\\{\tiny Macro F1 Score}};
+    \node[kpi] at (-3.68, -2.75) {{\large\bfseries\color{mauNavy} $2.81\%$}\\{\tiny False Quarantine Rate (FQR)}};
+    \node[kpi] at (0.0, -2.75) {{\large\bfseries\color{mauAmber} $35.6\times$}\\{\tiny Lower False Alarms}};
+    \node[kpi] at (3.68, -2.75) {{\large\bfseries\color{mauTeal} $42.10\,\mu\text{s}$}\\{\tiny Single-Thread ONNX}};
+    \node[kpi] at (7.35, -2.75) {{\large\bfseries\color{mauPurple} $\$0.00$}\\{\tiny Cloud Egress / GB}};
+
+    % Footer Provenance
+    \node[font=\tiny\color{mauNavy!80}] at (0, -3.72) {%
+        Validated on Live Docker Twin \texttt{76\_dl\_disentangled\_bvae}, NASA 18650 Battery ($0.9639$ F1), SKAB Loops ($0.8301$), and UCI Robotics $\cdot$ DOI: \texttt{10.5281/zenodo.23598779}%
+    };
+
+\end{tikzpicture}
+\end{document}
