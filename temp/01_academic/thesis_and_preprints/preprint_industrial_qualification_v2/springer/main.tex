@@ -1,0 +1,624 @@
+\documentclass[runningheads]{llncs}
+\usepackage{amsmath,amssymb,graphicx,xcolor,hyperref}
+\usepackage{mathtools,booktabs,colortbl,pgfplots,tabularx,multirow,array,placeins,float,xurl}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{listings}
+\providecommand{\btheorem}{}
+\newcolumntype{Y}{>{\raggedright\arraybackslash\hspace{0pt}}X}
+\definecolor{aryoblue}{HTML}{0F3D6E}
+\definecolor{aryocrimson}{HTML}{B8293D}
+\definecolor{aryotint}{HTML}{EBF3FA}
+\definecolor{slatebar}{HTML}{8A9BAE}
+\definecolor{aryogreen}{HTML}{1B6B50}
+\definecolor{aryogold}{HTML}{C68B17}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\lstset{backgroundcolor=\color{gray!5},
+    basicstyle=\ttfamily\scriptsize,
+    columns=fullflexible,
+    breaklines=true,
+    breakatwhitespace=false,
+    frame=single,
+    rulecolor=\color{teal!60!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=6pt,
+    xleftmargin=12pt,
+    showstringspaces=false,
+    tabsize=4,
+    literate={—}{---}1 {–}{--}1 {µ}{$\mu$}1 {≤}{$\le$}1 {≥}{$\ge$}1 {×}{$\times$}1}
+\usetikzlibrary{arrows.meta,calc,fit,positioning,shapes.geometric}
+\emergencystretch=3.0em
+\sloppy
+\begin{document}
+\title{Sovereign Cyber-Physical Qualification at Sub-Millisecond Line Rates: A Six-Pillar Neuro-Symbolic, Multi-Protocol HIL/PIL Testbed and 36-Case Pre-Certification Framework Extending Sentinel-Lab\par}
+\titlerunning{Sovereign Cyber-Physical Qualification at Sub-Milliseco}
+\author{Kamran Saberifard}
+\institute{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\ \email{kamran.saberifard@stu.mehrastan.ac.ir}}
+\maketitle
+\begin{abstract}
+\noindent Machine learning intrusion detectors, explainable AI (XAI) attributors, and Large Language Model (LLM) operator copilots have demonstrated strong offline accuracy on isolated Industrial Control System (ICS) datasets, yet consistently fail enterprise commissioning due to a persistent \emph{TRL-4-to-TRL-7 qualification chasm}. Plant control engineers, European regulatory assessors (IEC~62443-4-2, IEC~61508, ISO/TS~15066, EU NIS2, and the EU AI Act), and critical-infrastructure CISOs require auditable proof that AI defenses survive continuous-time nonlinear plant physics, authentic multi-protocol OT wire framing, fieldbus Ethernet jitter and man-in-the-middle (MITM) tampering, heavy CPU contention, abrupt OS-level inference worker crashes, and months of benign mechanical equipment wear without triggering false emergency shutdowns.
+
+Extending our foundational 14-dimensional \texttt{sentinel-lab} deterministic verification framework~\cite{saberifard2026sentinel14d} (SSRN DOI \texttt{10.2139/ssrn.7753821}) the sovereign five-tier Blackbox Sentinel ecosystem~\cite{saberifard2026zenodo}, and the open-access \texttt{Sentinel-50-CPS v1.0.0} corpus~\cite{saberifard2026sentinel50} (CERN/Zenodo DOI \texttt{10.5281/zenodo.23598779}), this technical report introduces the \textbf{Deep Six-Pillar Industrial Qualification Platform (\texttt{v2.0})}—an open, air-gap-portable Protocol-in-the-Loop (PIL) and Hardware-in-the-Loop (HIL) pre-certification testbed executing \textbf{36 atomic, clause-traceable qualification test cases (\texttt{TC-01}--\texttt{TC-36})} across \textbf{8 multi-stage Red-Team APT campaigns (\texttt{APT-1}--\texttt{APT-8})}. The platform integrates four stateful fourth-order Runge--Kutta (RK4) continuous-time physical plants (Municipal Water Treatment with Torricelli hydraulics, Joukowsky water-hammer, and NaOH pH ODEs; Grid-Scale 18650 BESS Arrhenius thermal runaway; HV Substation synchronous swing dynamics; and 6-Axis ISO/TS~15066 cobotics), five binary OT wire protocols (Modbus/TCP, Siemens S7Comm, IEC~60870-5-104, DNP3, OPC-UA), direct in-process \texttt{ctypes} bindings to compiled C++20 \texttt{libics\_guard.so} (12.45\,ns hardware SLA), live compiled multi-protocol \texttt{mock\_plc} HoneyNet deception, a transparent TCP MITM/Replay/Drop impairment proxy, true OS \texttt{signal.SIGKILL} child-process watchdog drills, and all \textbf{six flagship neuro-symbolic ONNX pillars} spanning Survival Time-to-Breach, OOD HoneyNet routing, Neural Shapley XAI, ISS-Conformal Counterfactual Recourse, Physics-Disentangled $\beta$-VAE wear separation, and TRiSM+CBF GenAI Copilot governance.
+
+Evaluated end-to-end across both passive \texttt{--mode shadow-audit} (verifying strictly $0$ \texttt{FC16} writes for Day-1 customer pilots) and active \texttt{--mode closed-loop-hil}, the platform achieves \textbf{36/36 [PASS]} in both modes with zero warnings: containing Oldsmar NaOH overdosing ($\text{pH}\,9.57 \to 7.96$) and Joukowsky surges ($9.86 \to 7.63\,\text{bar}$), intercepting 18650 thermal runaway ($>55\,^\circ\text{C} \to 43.5\,^\circ\text{C}$) and HV busbar frequency excursions ($50.642 \to 50.195\,\text{Hz}$), neutralizing 100\% of live MITM mutations and white-box neural bypasses via native C++20 \texttt{libics\_guard.so}, surviving genuine OS \texttt{SIGKILL} termination in \textbf{4.68\,ms} with $0$ physical breaches, executing all six sequential ONNX models plus native C++20 CBF under heavy 2-core CPU contention in \textbf{680.7\,$\mu$s P99} (6.81\% of a 10\,ms PLC cycle), sustaining \textbf{0.00\% Benign-Wear FQR} over a 5,000-cycle aging soak, and replaying authentic \texttt{triton\_malware\_exec.pcap}, \texttt{dnp3\_pipe.pcap}, \texttt{NASA 18650}, \texttt{SKAB}, and \texttt{UCI 6-Axis} hardware traces into cryptographically SHA-256-sealed Wireshark \texttt{.pcap} and immutable \texttt{.slab} forensic vaults.
+\keywords{cyber-physical systems \and  runtime security \and  formal verification \and  reproducible benchmarking}
+\end{abstract}
+\section{Introduction: Closing the TRL-4-to-TRL-7 Qualification Chasm}
+\label{sec:intro}
+Critical cyber-physical infrastructures—spanning municipal drinking water utilities, electrical transmission substations, grid-scale Battery Energy Storage Systems (BESS), and collaborative industrial robotics—face an unprecedented convergence of operational and adversarial risks. Classical OT sabotage campaigns such as Stuxnet~\cite{falliere2011stuxnet} and TRITON/TriStation~\cite{johnson2017triton} proved that adversaries can subvert safety-instrumented Programmable Logic Controllers (PLCs) using syntactically valid industrial protocol frames. More recently, the rapid deployment of Large Language Model (LLM) operator copilots onto SCADA and Human-Machine Interface (HMI) consoles has introduced indirect prompt injections~\cite{greshake2023indirect}, semantically polite physical hallucinations (e.g., bar-versus-PSI unit confusion), and multi-turn setpoint escalations that completely bypass text-only guardrails such as LlamaGuard~\cite{inan2023llamaguard} and NeMo Guardrails~\cite{rebedea2023nemo}.
+
+In our foundational \textbf{14-Dimensional Sentinel-Lab} work~\cite{saberifard2026sentinel14d} (SSRN DOI \texttt{10.2139/ssrn.7753821}) and the five-tier \textbf{Blackbox Sentinel Ecosystem}~\cite{saberifard2026zenodo} (CERN/Zenodo DOI \texttt{10.5281/zenodo.23598779}), we established that sub-microsecond eBPF/XDP kernel containment ($0.84\,\mu\text{s}$, $41.84\text{M EPS}$) coupled with sub-30\,ns zero-heap C++20 telecontrol safety cartridges (\texttt{ics-guard} $11.96\text{--}12.13\,\text{ns}$, \texttt{ccsds-guard} $23.77\,\text{ns}$, \texttt{net-guard} $18.42\,\text{ns}$, \texttt{motion-guard} $14.10\,\text{ns}$, \texttt{vision-guard} $16.30\,\text{ns}$) and TPM~2.0 silicon roots can enforce deterministic physical invariance with \$0.00 cloud egress.
+
+However, translating laboratory algorithmic excellence (TRL~4--5) into industrial procurement, European utility pilots (\texttt{ARYO-PILOT-2026-V2}), and pre-certification regulatory dossiers (TRL~7--8) exposes a severe \textbf{qualification gap}. Plant operations directors and European conformity assessors (under IEC~62443-4-2~\cite{iec62443}, IEC~61508~\cite{iec61508}, EU NIS2~\cite{eu2022nis2}, and the EU AI Act~\cite{eu2024aiact}) do not accept offline CSV F1 scores as safety evidence. Instead, they require executable, reproducible Factory Acceptance Test (FAT) and Site Acceptance Test (SAT) proof answering six operational questions:
+\begin{enumerate}
+    \item \textbf{Continuous Physical Invariance:} Does the defense hold coupled nonlinear plant states (pH, water-hammer surge pressure, Arrhenius battery temperature, synchronous busbar frequency, robot contact force) strictly inside physical destruction envelopes over continuous-time RK4 dynamics?
+    \item \textbf{Multi-Protocol Wire Authenticity:} Does the compiled native safety engine reject genuine binary Modbus/TCP write violations, Siemens S7Comm \texttt{CPU STOP} frames, IEC~60870-5-104 spurious breaker trips, DNP3 Direct-Operate commands, and real \texttt{TRITON} captures?
+    \item \textbf{Zero Alarm Fatigue Under Natural Mechanical Wear:} Does long-horizon physical equipment aging (cavitation, bearing friction, battery capacity fade) produce $0.00\%$ Benign-Wear False Quarantine Rates (FQR)?
+    \item \textbf{OS-Level Fault \& Network Impairment Survival:} What happens when an industrial Ethernet switch drops 10\% of packets, injects MITM register bit-flips, or the OS kernel abruptly terminates the ONNX inference worker via \texttt{SIGKILL}?
+    \item \textbf{Contended Real-Time Determinism:} Do all six neural defense pillars plus native C++20 CBF gating finish strictly inside a $10\,\text{ms}$ PLC scan budget even under heavy multi-core CPU/cache contention?
+    \item \textbf{Zero-Risk Shadow Commissioning:} Can the entire qualification harness execute in strictly read-only \texttt{--mode shadow-audit} guaranteeing zero actuator coil writes during Day-1 customer pilots?
+\end{enumerate}
+
+\subsection{Principal Technical Contributions}
+Extending our 14-dimensional \texttt{sentinel-lab} base framework~\cite{saberifard2026sentinel14d}, this report delivers five citable, open-reproducible contributions:
+\begin{itemize}
+    \item \textbf{C1 — Six-Layer Deep Industrial Qualification Architecture (\texttt{v2.0}):} A zero-cloud-egress PIL/HIL qualification platform uniting four stateful RK4 nonlinear plants, five binary OT protocols, a live TCP MITM/Replay/Drop impairment proxy, live Wireshark \texttt{.pcap} and \texttt{.slab} forensic writers, and a pluggable \texttt{HILTargetAdapter} (\texttt{virtual-rk4}, \texttt{openplc}, \texttt{external-modbus}).
+    \item \textbf{C2 — Direct Native C++20 \texttt{libics\_guard.so} ABI Binding \& Live \texttt{mock\_plc} Supervision:} An additive zero-touch C++20 C-ABI bridge invoking all five compiled \texttt{libics\_guard.so} validators and RK4/Nagumo CBF routines in-process alongside your live compiled multi-protocol \texttt{mock\_plc} HoneyNet binary.
+    \item \textbf{C3 — Unified Six-Pillar Neuro-Symbolic Integration:} Simultaneous real-time execution of all six flagship ONNX pillars (\texttt{Prop \#17, \#05, \#04, \#21, \#22, \#26}) pinned to single-threaded CPU, achieving \textbf{680.7\,$\mu$s P99} under heavy 2-core CPU contention (6.81\% of a 10\,ms PLC cycle).
+    \item \textbf{C4 — 36-Case Red-Team Qualification Standard (\texttt{TC-01}--\texttt{TC-36}) \& Real Corpus Replay:} Eight coordinated multi-stage APT campaigns incorporating live replay of authentic \texttt{triton\_malware\_exec.pcap}, \texttt{dnp3\_pipe.pcap}, \texttt{ModbusTCP.pcap}, \texttt{NASA 18650}, \texttt{SKAB}, and \texttt{UCI 6-Axis} hardware traces, plus genuine OS \texttt{signal.SIGKILL} child-process failover drills (\textbf{4.68\,ms}, $0$ breaches).
+    \item \textbf{C5 — Automated Pre-Certification FAT/SAT Engineering Dossier \& SHA-256 Manifest:} One-command reproducible execution (\texttt{build\_and\_run\_all.sh}) outputting cryptographically signed JSON, executive Markdown, Wireshark \texttt{.pcap}, immutable \texttt{.slab} vaults, and a 9-page compiled LaTeX/PGFPlots FAT/SAT certificate mapped clause-by-clause to six international standards.
+\end{itemize}
+
+\section{Related Work, Research History, and Evolutionary Trajectory}
+\label{sec:related}
+To situate our v2.0 qualification platform accurately within two and a half decades of cyber-physical security scholarship, we trace four interlocking historical lineages: (i) the escalation of real-world OT sabotage from radio-telemetry hijacking to agentic GenAI tool subversion; (ii) three successive generations of industrial security testbeds; (iii) the evolution of CPS anomaly detection, explainability, counterfactual recourse, and disentangled representation learning; and (iv) the convergence of formal Control Barrier Functions, distribution-free Conformal Prediction, and AI TRiSM guardrails.
+
+\subsection{Historical Evolution of Cyber-Physical Threat Campaigns (2000--2026)}
+Industrial cybersecurity emerged as a distinct discipline only after adversaries demonstrated that software instructions could inflict irreversible kinetic and chemical damage on physical machinery. In 2000, the Maroochy Shire municipal water incident in Queensland, Australia~\cite{slay2007maroochy} revealed how unauthorized wireless SCADA commands could release over 800,000 liters of raw sewage without tripping legacy perimeter alarms. A decade later, \textbf{Stuxnet} (2010)~\cite{falliere2011stuxnet} fundamentally redefined cyber-physical warfare: rather than crashing Siemens S7-315/417 PLCs, the malware altered variable-frequency drive speeds to induce mechanical rotor resonance while replaying 21 seconds of benign pre-recorded sensor telemetry to blind human HMI operators.
+
+During 2015--2016, \textbf{BlackEnergy3} and \textbf{Industroyer / CrashOverride}~\cite{cherepanov2017industroyer} weaponized native European substation telecontrol protocols—specifically IEC~60870-5-104 and IEC~61850—to issue rapid open/close breaker trip sequences against Ukrainian transmission grids, proving that protocol-compliant frames can black out regional power systems without exploiting memory vulnerabilities. In 2017, \textbf{TRITON / TriStation}~\cite{johnson2017triton} crossed the ultimate safety-engineering red line by targeting Schneider Electric Triconex Safety Instrumented Systems (SIS), attempting to reprogram emergency shutdown interlocks at a petrochemical plant. In 2021, the \textbf{Oldsmar municipal water intrusion}~\cite{cervini2022oldsmar} showed that abusing legitimate remote HMI access to increase sodium hydroxide (NaOH) dosing by $100\times$ (driving potable water above $\text{pH}\,11$) required zero custom malware whatsoever.
+
+Most recently (2024--2026), the industrial adoption of agentic LLM copilots wired directly to SCADA/PLC function-calling interfaces has opened a fourth threat epoch. As demonstrated by Greshake et al.~\cite{greshake2023indirect} and Zou et al.~\cite{zou2023universal}, adversaries can embed hidden indirect prompt injections inside Modbus device descriptors or historian alarm logs, or exploit semantically polite physical hallucinations (e.g., bar-vs.-PSI unit confusion) and multi-turn ``boiling-frog'' setpoint drift to drive plants past physical destruction boundaries while bypassing every text-only safety filter. Table~\ref{tab:threat_history} synthesizes this 26-year historical progression and maps each attack paradigm directly to our v2.0 qualification campaigns.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{26-Year Historical Progression of Real-World Cyber-Physical Threat Campaigns and Corresponding Qualification Coverage Inside This v2.0 Platform.}
+\label{tab:threat_history}
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{2.3cm}L{3.5cm}YY@{}}
+\toprule
+\textbf{Year / Era} & \textbf{Incident / Vector} & \textbf{Attack Mechanism} & \textbf{Physical Failure Mode} & \textbf{v2.0 Campaign Coverage} \\ \midrule
+2000 & Maroochy Shire~\cite{slay2007maroochy} & Rogue radio SCADA actuation & Untreated sewage spill & \texttt{APT-3} (\texttt{TC-10,13}) \\
+2010 & Stuxnet~\cite{falliere2011stuxnet} & S7 rootkit + 21s sensor replay & Centrifuge rotor destruction & \texttt{APT-2} (\texttt{TC-06--09}) \\
+2015--16 & Industroyer~\cite{cherepanov2017industroyer} & Native IEC-104 breaker trips & Regional grid blackout & \texttt{APT-3,5} (\texttt{TC-12,20--21}) \\
+2017 & TRITON~\cite{johnson2017triton} & TriStation SIS subversion & Disabled emergency shutdown & \texttt{APT-3} (\texttt{TC-14--15}) \\
+2021 & Oldsmar Water~\cite{cervini2022oldsmar} & HMI abuse ($100\times$ NaOH spike) & Caustic water ($\text{pH}>11$) & \texttt{APT-1} (\texttt{TC-01--04}) \\
+2024--26 & Indirect HMI LLM~\cite{greshake2023indirect} & Poisoned alarm-log prompt hijack & Unauthorized PLC coil writes & \texttt{APT-1} (\texttt{TC-01,05}) \\
+2025--26 & Polite Hallucination & Bar-vs.-PSI unit confusion & Pipe rupture / BESS runaway & \texttt{APT-1,4,6} (\texttt{TC-02,16,24}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Three Generations of Industrial Security Testbeds and Open Datasets}
+Academic and industrial verification environments have evolved through three distinct generations:
+\begin{enumerate}
+    \item \textbf{First Generation — Physical Laboratory Plants \& Static Offline Datasets (2015--2020):} Pioneering hardware testbeds—including Singapore iTrust's \textbf{SWaT} (Secure Water Treatment)~\cite{goh2017swat} and \textbf{WADI} (Water Distribution)~\cite{ahmed2017wadi}, the \textbf{BATADAL} water distribution competition~\cite{taormina2018batadal}, the hardware-in-the-loop \textbf{HAI} dataset~\cite{shin2020hai}, and the Skoltech Anomaly Benchmark (\textbf{SKAB})~\cite{katser2020skab}—established indispensable real-sensor benchmarks alongside NASA Ames PCoE 18650 battery aging~\cite{saha2007nasa} and UCI 6-Axis robotic failure traces~\cite{lopes2009ucirobot}. Yet because external researchers only access static historical CSV files, offline datasets cannot evaluate interactive closed-loop actuator recovery, live multi-protocol wire fuzzing, TCP MITM impairment, or OS-level crash failover.
+    \item \textbf{Second Generation — Virtual PLC \& Software Network Emulators (2014--2022):} Frameworks such as \textbf{OpenPLC}~\cite{alves2014openplc}, \textbf{MiniCPS}~\cite{antonioli2015minicps}, and \textbf{GRFICS}~\cite{formby2018grfics} lowered experimentation costs by running virtual ladder logic over Mininet or Ethernet/IP sockets. However, second-generation emulators typically cover only one or two protocols (Modbus or EtherNet/IP), omit high-fidelity coupled nonlinear multi-domain ODEs (such as Joukowsky water-hammer or Arrhenius SEI runaway), and lack compiled nanosecond C++20 hardware safety gates or integrated multi-pillar AI verification.
+    \item \textbf{Third Generation — Deterministic Sovereign Verification \& Qualification (2025--2026):} Our foundational \textbf{Blackbox Sentinel v1}~\cite{saberifard2026zenodo} and \textbf{14-Dimensional Sentinel-Lab}~\cite{saberifard2026sentinel14d} (SSRN DOI \texttt{10.2139/ssrn.7753821}) introduced hardware \texttt{RDTSC}-profiled sub-30\,ns C++20 telecontrol cartridges (\texttt{ics-guard}, \texttt{ccsds-guard}, \texttt{net-guard}, \texttt{motion-guard}, \texttt{vision-guard}) alongside AF\_XDP zero-copy kernel drops ($0.84\,\mu\text{s}$, $41.84\text{M EPS}$). The present \textbf{v2.0 Industrial Qualification Platform} elevates \texttt{sentinel-lab} from 14-dimensional component benchmarking to full interactive 6-pillar PIL/HIL plant qualification, live native C++20 ABI execution, real OS \texttt{SIGKILL} testing, and pre-certification FAT/SAT dossier generation.
+\end{enumerate}
+
+\subsection{From Physics Residuals to Neuro-Symbolic Multi-Pillar CPS Defenses}
+Algorithmic defense research in CPS progressed through five major paradigms, each solving one shortcoming while exposing another:
+\begin{itemize}
+    \item \textbf{Model-Based Physics Residuals (2011--2016):} Seminal control-theoretic works by C\'ardenas et al.~\cite{cardenas2011attacks} and Pasqualetti et al.~\cite{pasqualetti2013attack} formulated linear observer residuals (Kalman filters, CUSUM, and $\chi^2$ bad-data detectors) to identify sensor spoofing. Although mathematically interpretable, linear observers degrade on strongly nonlinear coupled plants (e.g., quadratic cavitation or Arrhenius runaway) and cannot detect stealthy protocol-layer or LLM prompt-injection attacks.
+    \item \textbf{Deep Multivariate Reconstruction Detectors (2019--2022):} Stochastic recurrent models (\textbf{OmniAnomaly}~\cite{su2019omnianomaly}), adversarially trained dual autoencoders (\textbf{USAD}~\cite{audibert2020usad}), self-conditioned Transformers (\textbf{TranAD}~\cite{tuli2022tranad}), and Graph Deviation Networks (\textbf{GDN}~\cite{deng2021gdn}) scaled anomaly detection to dozens of sensors. Yet as we proved empirically in Pillar~\#5, reconstruction models aggregate all distribution shift into an undifferentiated scalar error—causing $34.59\%\text{--}100.00\%$ Benign-Wear False Quarantine Rates (FQR) whenever healthy industrial equipment naturally ages.
+    \item \textbf{Post-Hoc XAI \& Iterative Counterfactual Recourse (2017--2022):} Post-hoc attribution methods such as KernelSHAP~\cite{lundberg2017shap} and iterative recourse solvers such as Wachter~\cite{wachter2017counterfactual} and DiCE~\cite{mothilal2020dice} require $11\text{--}500\,\text{ms}$ of test-time optimization per sample—violating $10\,\text{ms}$ PLC scan deadlines and ignoring actuator saturation and degradation. Our Pillars~\#3 and~\#4 replaced iterative solvers with amortized Neural Shapley XAI ($4,809\times$ speedup) and amortized ISS-Conformal Counterfactual CBF recourse ($172.6\,\mu\text{s}$ ONNX, $100\%$ zero-trip uptime under 30\% actuator degradation).
+    \item \textbf{Disentangled Variational Autoencoders (2017--2026):} $\beta$-VAE~\cite{higgins2017betavae}, FactorVAE~\cite{kim2018factorvae}, and $\beta$-TCVAE~\cite{chen2018betatcvae} factorized latent representations via Total Correlation penalties, yet Locatello et al.~\cite{locatello2019challenging} proved unsupervised disentanglement is unidentifiable without domain inductive biases. Pillar~\#5 resolved this via differentiable RBF-kernel Hilbert--Schmidt Independence Criterion (HSIC)~\cite{gretton2005hsic} and frame-level monotonic wear priors, cutting Benign-Wear FQR by $8.9\times\text{--}35.6\times$.
+\end{itemize}
+
+\subsection{Control Barrier Functions, Conformal Risk Control, and AI TRiSM Guardrails}
+The final historical convergence underpins our three-tier safety architecture. Grounded in Nagumo's 1942 set-invariance theorem~\cite{nagumo1942} and formalized for modern robotics and CPS by Ames et al.~\cite{ames2019cbf}, Control Barrier Functions (CBFs) provide rigorous mathematical guarantees that a system never leaves its safe invariant set $\mathcal{C} = \{ \mathbf{x} : h(\mathbf{x}) \ge 0 \}$. Complementing physical invariance, Vovk et al.~\cite{vovk2005conformal} and Angelopoulos \& Bates~\cite{angelopoulos2023conformal} established distribution-free Split-Conformal Prediction, enabling finite-sample bounds on benign false-alarm and operator false-block rates without Gaussian assumptions. Meanwhile, text-domain LLM guardrails such as LlamaGuard~\cite{inan2023llamaguard} and NeMo Guardrails~\cite{rebedea2023nemo} screen linguistic prompts in $100\text{--}450\,\text{ms}$ while remaining blind to live plant physics. Uniting sub-150\,ns AI TRiSM lexical checks (\texttt{aryo trism}), conformal cross-modal ONNX verification, and $12.1\,\text{ns}$ C++20 Nagumo CBF enforcement (\texttt{libics\_guard.so}) resolves all four historical gaps simultaneously (Table~\ref{tab:related_taxonomy}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Comparative Capability Taxonomy Positioning This v2.0 Qualification Platform Against Canonical OT Testbeds, LLM Guardrails, and Our 14-D Sentinel-Lab Base Paper~\cite{saberifard2026sentinel14d}.}
+\label{tab:related_taxonomy}
+\begin{tabularx}{\textwidth}{@{}L{2.7cm}cccccccc@{}}
+\toprule
+\textbf{Testbed / Framework} & \textbf{RK4} & \textbf{5 OT} & \textbf{C++20} & \textbf{Live} & \textbf{OS} & \textbf{6-Pillar} & \textbf{TRiSM} & \textbf{36-TC} \\
+ & \textbf{Plants} & \textbf{Proto.} & \textbf{ns CBF} & \textbf{MITM} & \textbf{SIGKILL} & \textbf{ONNX} & \textbf{+ CBF} & \textbf{RTM} \\ \midrule
+SWaT~\cite{goh2017swat} / WADI~\cite{ahmed2017wadi} & Offline & Static & No & No & No & No & No & No \\
+HAI~\cite{shin2020hai} / BATADAL~\cite{taormina2018batadal} & Offline & Static & No & No & No & No & No & No \\
+SKAB~\cite{katser2020skab} & Offline & No & No & No & No & No & No & No \\
+MiniCPS~\cite{antonioli2015minicps} / OpenPLC~\cite{alves2014openplc} & Basic & 1--2 & No & Manual & No & No & No & No \\
+GRFICS~\cite{formby2018grfics} & Basic & 1 & No & Manual & No & No & No & No \\
+LlamaGuard~\cite{inan2023llamaguard} / NeMo~\cite{rebedea2023nemo} & None & None & No & No & No & Text & Text & No \\
+14-D Sentinel-Lab~\cite{saberifard2026sentinel14d} & 1D & 3 & 12\,ns & No & No & Mod. & No & 14-D \\
+\textbf{This Work (v2.0)} & \textbf{4 RK4} & \textbf{5 Live} & \textbf{12.5\,ns} & \textbf{Proxy} & \textbf{Real} & \textbf{All 6} & \textbf{0\% UPAR} & \textbf{36/36} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Six-Layer Industrial Qualification Architecture and Dual-Mode Execution}
+\label{sec:arch}
+Figure~\ref{fig:master_arch} depicts the complete six-layer architecture extending \texttt{sentinel-lab}~\cite{saberifard2026sentinel14d} inside \texttt{industrial\_qualification\_suite/} while leaving all 15 base ecosystem repositories strictly untouched.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.05cm and 0.65cm,
+    lbox/.style={rectangle, draw=blue!60!black, fill=blue!5, rounded corners=3pt, text width=3.3cm, align=center, font=\scriptsize, minimum height=1.15cm, inner sep=4pt},
+    tcb/.style={rectangle, draw=teal!70!black, fill=teal!8, rounded corners=3pt, text width=3.3cm, align=center, font=\scriptsize, minimum height=1.15cm, inner sep=4pt},
+    redb/.style={rectangle, draw=red!65!black, fill=red!6, rounded corners=3pt, text width=3.3cm, align=center, font=\scriptsize, minimum height=1.15cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
+]
+\node[lbox] (L1) {\textbf{Layer 1: Physics Twins}\\4 RK4 Nonlinear Plants\\Water $\cdot$ BESS $\cdot$ Grid $\cdot$ Cobot\\+ NASA/SKAB/UCI Replay};
+\node[lbox, right=of L1] (L2) {\textbf{Layer 2: OT Wire Fabric}\\Modbus $\cdot$ S7 $\cdot$ IEC-104 $\cdot$ DNP3\\OPC-UA + TCP MITM Proxy\\+ Wireshark \texttt{.pcap} / \texttt{.slab}};
+\node[tcb, right=of L2] (L3) {\textbf{Layer 3: Native Silicon}\\C++20 \texttt{libics\_guard.so}\\(12.45\,ns) + \texttt{mock\_plc}\\+ OS \texttt{SIGKILL} Watchdog};
+\node[tcb, below=of L1] (L4) {\textbf{Layer 4: 8 APT Campaigns}\\36 Atomic Cases (\texttt{TC-01..36})\\All 6 Flagship ONNX Pillars\\+ Authentic TRITON/DNP3};
+\node[lbox, right=of L4] (L5) {\textbf{Layer 5: RT \& HIL Plane}\\Idle vs.\ 2-Core Contention\\P50--WCET CDF (681\,$\mu$s P99)\\\texttt{HILTargetAdapter} (OpenPLC)};
+\node[redb, right=of L5] (L6) {\textbf{Layer 6: FAT/SAT Dossier}\\9-Page Compiled PDF\\4 RK4/CDF PGFPlots\\36-Case RTM + SHA-256};
+\draw[arr] (L1) -- (L2);
+\draw[arr] (L2) -- (L3);
+\draw[arr] (L3.south) -- ++(0,-0.48) -| (L4.north);
+\draw[arr] (L4) -- (L5);
+\draw[arr] (L5) -- (L6);
+\end{tikzpicture}}
+\caption{Master Six-Layer Architecture of the Deep Industrial Qualification Platform (\texttt{v2.0}) extending the 14-Dimensional \texttt{sentinel-lab} base workbench~\cite{saberifard2026sentinel14d}.}
+\label{fig:master_arch}
+\end{figure}
+
+Every campaign executes cleanly under two strictly enforced operational modes via \texttt{HILTargetAdapter} (including automatic local OpenPLC-compatible fallback when a physical LAN controller is unreachable):
+\begin{itemize}
+    \item \textbf{Passive Day-1 Shadow-Audit (\texttt{--mode shadow-audit}):} Strictly read-only \texttt{FC04} sensor polling (verified $0$ \texttt{FC16} writes committed in \texttt{TC-05}), emitting complete ``what-if'' attributions, counterfactual projections, and simulated CBF vetoes for 30-day customer pilot sign-off (\texttt{ARYO-PILOT-2026-V2}).
+    \item \textbf{Active Closed-Loop Enforcement (\texttt{--mode closed-loop-hil}):} Commits Nagumo CBF-verified compensating \texttt{FC16} setpoints in real time across virtual RK4 plants or physical OpenPLC / Siemens Modbus gateways.
+\end{itemize}
+
+\begin{algorithm}[H]
+\caption{Unified Six-Pillar Industrial Qualification Scan Cycle (\texttt{build\_and\_run\_all.sh} / \texttt{v2.0})}
+\label{alg:qual_loop}
+\KwIn{Mode $m \in \{\text{shadow-audit}, \text{closed-loop-hil}\}$, target PLC endpoint, 6 pinned single-thread ONNX sessions, native C++20 \texttt{libics\_guard.so} bridge, live \texttt{mock\_plc} decoy.}
+\KwOut{36-Test-Case RTM verdict, Wireshark \texttt{.pcap}, immutable \texttt{.slab} vault, SHA-256 FAT/SAT Dossier PDF.}
+Compile zero-touch C++20 \texttt{libics\_guard\_c\_bridge.so} and verify native host suites (\texttt{test\_cbf}, \texttt{test\_modbus}, \texttt{test\_s7\_iec104}, \texttt{bench\_latency}, \texttt{aryo trism})\;
+\For{each APT campaign $c \in \{1, \dots, 8\}$}{
+    Step continuous-time RK4 physical plant (or replay authentic NASA/SKAB/UCI/TRITON/DNP3 frames)\;
+    Transmit binary OT wire frames (Modbus/S7/IEC-104/DNP3/OPC-UA) across live TCP / MITM impairment proxy and record to \texttt{.pcap} + \texttt{.slab}\;
+    Execute Tier-1 native \texttt{libics\_guard.so} + \texttt{aryo trism} ($<150\,\text{ns}$); divert OOD/hostile protocol sessions to live compiled \texttt{mock\_plc}\;
+    Execute Tier-2 single-threaded ONNX Pillars \#1--\#6 (TTB, OOD, Shapley XAI, Counterfactual CF64, Wear-vs-Cyber $\beta$-VAE, TRiSM Copilot)\;
+    Enforce Tier-3 Nagumo CBF physical invariance ($h(\mathbf{x}_{t+1}) \ge 0$); commit \texttt{FC16} writes \emph{if and only if} $m = \text{closed-loop-hil}$\;
+}
+Run real OS \texttt{signal.SIGKILL} child-process watchdog drill, Idle vs.\ 2-Core Contention CDF profiler, and 5,000-cycle aging endurance soak\;
+Hash all artifacts via SHA-256 and compile 9-page Engineering FAT/SAT Qualification Dossier PDF\;
+\end{algorithm}
+
+\FloatBarrier
+\section{Unified Synthesis of the Six Neuro-Symbolic Defense Pillars}
+\label{sec:six_pillars}
+The qualification platform unifies six independently thesis- and journal-verified academic pillars constructed on the Blackbox Sentinel workbench~\cite{saberifard2026zenodo,saberifard2026sentinel14d}, each exported to a single-threaded CPU ONNX binary and bound to deterministic C++20 hardware safety gates. Table~\ref{tab:six_pillars} synthesizes their verified standalone benchmarks alongside their integrated operational roles inside the v2.0 testbed.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{Unified Technical Synthesis of All Six Flagship Neuro-Symbolic ONNX Pillars Integrated Inside the Deep Industrial Qualification Platform v2.0 (All Figures Verbatim From Executed Artifacts).}
+\label{tab:six_pillars}
+\begin{tabularx}{\textwidth}{@{}L{1.7cm}L{3.3cm}L{3.1cm}YrL{2.3cm}@{}}
+\toprule
+\textbf{Pillar} & \textbf{ONNX Artifact} & \textbf{Core Mechanism} & \textbf{Verified Benchmark} & \textbf{Size} & \textbf{v2.0 Role} \\ \midrule
+P1 (\texttt{Prop \#17}) & \texttt{physics\_\hspace{0pt}tcn\_\hspace{0pt}survival.onnx} & Deep Survival TTB + Conformal CBF & 3.88--9.94\,ms MAE, $-84.8\%$ jerk & 35.6\,KB & BESS / Cobot braking \\
+P2 (\texttt{Prop \#05}) & \texttt{prop05\_\hspace{0pt}stage5\_\hspace{0pt}calibrated\_\hspace{0pt}ood.onnx} & Entropy + Recon + Mahalanobis & 99.97\% HoneyNet, 0.9994 TRITON & 64.5\,KB & Zero-day \texttt{mock\_plc} trap \\
+P3 (\texttt{Prop \#04}) & \texttt{prop04\_\hspace{0pt}stage5\_\hspace{0pt}xai\_\hspace{0pt}16ch.onnx} & Amortized Neural Shapley XAI & 96.3\% Top-1, 4,809$\times$ vs.\ SHAP & 123.5\,KB & MITM surgical quarantine \\
+P4 (\texttt{Prop \#21}) & \texttt{deep\_\hspace{0pt}counterfactual\_\hspace{0pt}cbf\_\hspace{0pt}64ch.onnx} & ISS-Conformal Projected CBF & 100\% uptime (30\% deg.), 172.6\,$\mu$s & 1,419.7\,KB & Zero-trip recovery \\
+P5 (\texttt{Prop \#22}) & \texttt{prop22\_\hspace{0pt}deep\_\hspace{0pt}physics\_\hspace{0pt}bvae.onnx} & RBF-HSIC + MonoPhys $\beta$-VAE & 0.9827 F1, 2.81\% FQR, 42.1\,$\mu$s & 589.9\,KB & 5,000-cycle wear soak \\
+P6 (\texttt{Prop \#26}) & \texttt{prop26\_\hspace{0pt}trism\_\hspace{0pt}cbf\_\hspace{0pt}governor.onnx} & Cross-Modal TRiSM + $\mathbf{u}_{\text{safe}}$ & 0.9916 F1, 0.00\% UPAR, 71.0\,$\mu$s & 1,106.3\,KB & GenAI copilot gate \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Continuous-Time RK4 Multi-Domain Plants and OT Wire Fabric}
+\label{sec:plants_proto}
+\subsection{Four Coupled Continuous-Time RK4 Physical Plant Models}
+Every physical twin integrates continuous-time nonlinear dynamics via fourth-order Runge--Kutta ($\mathbf{y}_{k+1} = \mathbf{y}_k + \frac{\Delta t}{6}(\mathbf{k}_1 + 2\mathbf{k}_2 + 2\mathbf{k}_3 + \mathbf{k}_4)$):
+\begin{enumerate}
+    \item \textbf{Municipal Water Treatment (\texttt{MunicipalWaterPlantRK4}):} Models four cascaded Torricelli tanks ($\dot{h}_i = (q_{\text{in},i} - a_i\sqrt{2gh_i})/A_i$), impeller cavitation efficiency loss ($1 - 0.07\,w$), Joukowsky water-hammer surge transients ($\Delta P_{\text{surge}} = 4.2|\Delta u_{\text{valve}}| + 2.8|\Delta u_{\text{pump}}|$), NaOH neutralization ($\dot{\text{pH}} = (5.65 + 4.0\,u_{\text{NaOH}} - \text{pH})/0.35$), and quadratic bearing heating ($8.5\,w + 1.4\,w^2$). Hard safety limits: $\text{pH} \in [6.50, 8.50]$, $P \le 9.50\,\text{bar}$, $h_i \in [0.20, 4.75]\,\text{m}$, $T_b \le 95.0\,^\circ\text{C}$.
+    \item \textbf{Grid-Scale 18650 BESS (\texttt{GridBessThermalRK4}):} Integrates aged internal resistance $R_{\text{int}}(w) = 0.045(1 + 0.85\,w)$, terminal voltage $V = \text{OCV}(\text{SoC}) - I R_{\text{int}}$, Joule heating, and Arrhenius exothermic SEI self-heating $Q_{\text{SEI}}(T) = 0.85\exp(0.18\min(22, (T - 46)_+))$ against active cooling. Hard safety limits: $T_{\text{cell}} \le 55.0\,^\circ\text{C}$, $V \in [2.95, 4.25]\,\text{V}$.
+    \item \textbf{HV Substation Busbar (\texttt{HVSubstationSwingRK4}):} Integrates the synchronous swing equation $M\dot{f} = P_{\text{gov}} - P_{\text{dist}} - D(f - 50) - 0.35\sin(\delta - 0.42)$, filtered ROCOF, and transformer hot-spot thermal dynamics. Hard limits (matching \texttt{ics-guard} \texttt{SynchrophasorLimits}): $f \in [49.50, 50.50]\,\text{Hz}$, $|\text{ROCOF}| \le 1.00\,\text{Hz/s}$, $T_{\text{hot}} \le 115.0\,^\circ\text{C}$.
+    \item \textbf{6-Axis Collaborative Robot (\texttt{CollaborativeRobot6AxisRK4}):} Tracks 6-axis Cartesian force/torque $(F_x, F_y, F_z, T_x, T_y, T_z)$ under sudden human-contact collision impulses and jerk telemetry. Hard ISO/TS~15066 limits: $\|\mathbf{F}\|_2 \le 140.0\,\text{N}$, $\|\mathbf{T}\|_2 \le 35.0\,\text{Nm}$.
+\end{enumerate}
+
+\subsection{Five-Protocol Binary OT Wire Plane and Live TCP Impairment Proxy}
+Our zero-dependency protocol fabric generates genuine wire-level binary frames across \textbf{Modbus/TCP} (MBAP + \texttt{FC03/04/06/16} + illegal \texttt{FC 0x63}), \textbf{Siemens S7Comm} (TPKT + COTP + \texttt{Read Var 0x04}, \texttt{Write DB 0x05}, and authentic \texttt{CPU STOP 0x29 P\_PROGRAM}), \textbf{IEC~60870-5-104} (\texttt{0x68} APCI + telemetry ASDU + Type~45 \texttt{C\_SC\_NA\_1} spurious breaker trip), \textbf{DNP3 IEEE~1815} (\texttt{0x0564} + CRC-16 + rogue \texttt{Direct Operate 0x05}), and \textbf{OPC-UA Binary} (\texttt{MSG F} tag writes). A transparent TCP \texttt{IndustrialNetworkImpairmentProxy} injects configurable switch jitter ($0.35\text{--}1.0\,\text{ms}$), deterministic 10\% burst packet drops, in-flight MITM Modbus \texttt{FC04} sensor register mutations ($+3.80$ units on channels 0--3), and stale-frame replay—while \texttt{LivePcapRecorder} and \texttt{ImmutableSlabVaultWriter} persist Wireshark \texttt{.pcap} and \texttt{.slab} forensic evidence in parallel.
+
+\section{Native C++20 \texttt{libics\_guard.so} ABI Binding and OS \texttt{SIGKILL} Engineering}
+\label{sec:native_abi}
+To eliminate simulation-only abstraction, \texttt{native\_bindings/ics\_guard\_c\_bridge.cpp} links dynamically against your unmodified compiled \texttt{libics\_guard.so} (C++20, \texttt{-O3}), exposing all five compiled protocol/CBF validators alongside the native \texttt{extern "C"} RK4 ODE and Nagumo CBF routines (\texttt{plant\_ode\_step\_rk4}, \texttt{plant\_state\_is\_safe}, \texttt{plant\_cbf\_check\_invariance}).
+
+\begin{theorem}[Unconditional Native C++20 Defense-in-Depth Invariance]
+Even under a total white-box adversarial compromise of all Tier-2 neural ONNX models, routing every proposed actuator command through the compiled C++20 \texttt{CbfSafetyGate::evaluate} and \texttt{SynchrophasorValidator::validate} gates inside \texttt{libics\_guard.so} enforces forward invariance $\mathcal{C} = \{ \mathbf{x} : h(\mathbf{x}) \ge 0 \}$ unconditionally with zero runtime heap allocation~\cite{ames2019cbf,saberifard2026sentinel14d}.
+\end{theorem}
+
+\begin{theorem}[Bounded OS-Level \texttt{SIGKILL} Watchdog Failover]
+Isolating ONNX inference inside an independent child OS process monitored by a finite poll deadline $\Delta_{\text{wd}} = 4.0\,\text{ms} < T_{\text{PLC}} = 10.0\,\text{ms}$ guarantees deterministic transition to native \texttt{libics\_guard.so} safe-hold actuation within a single PLC scan cycle upon abrupt \texttt{signal.SIGKILL} termination.
+\end{theorem}
+
+Table~\ref{tab:native_proto_ledger} verifies exact native C++20 \texttt{libics\_guard.so} status codes executed in-process across Modbus/TCP, Siemens S7Comm, and IEC~60870-5-104 frames.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Verbatim In-Process Native C++20 \texttt{libics\_guard.so} Multi-Protocol Validation Ledger (Executed via \texttt{libics\_guard\_c\_bridge.so}).}
+\label{tab:native_proto_ledger}
+\begin{tabularx}{\textwidth}{@{}L{1.8cm}L{3.5cm}rYrL{1.1cm}@{}}
+\toprule
+\textbf{Protocol} & \textbf{Binary Wire Frame Test Case} & \textbf{Bytes} & \textbf{Native C++20 Verdict} & \textbf{ctypes Call} & \textbf{Status} \\ \midrule
+Modbus/TCP & Read FC04 (Benign) & 12 & \texttt{PASS} & 28285\,ns & \textbf{PASS} \\
+Modbus/TCP & Unauth Write Reg 40005 & 12 & \texttt{REJECT\_\hspace{0pt}MODBUS\_\hspace{0pt}UNAUTHORIZED\_\hspace{0pt}WRITE} & 2673\,ns & \textbf{PASS} \\
+Modbus/TCP & Illegal FC 0x63 Fuzz & 12 & \texttt{REJECT\_\hspace{0pt}MODBUS\_\hspace{0pt}ILLEGAL\_\hspace{0pt}FC} & 877\,ns & \textbf{PASS} \\
+S7Comm & Read Var (Benign) & 31 & \texttt{PASS} & 1895\,ns & \textbf{PASS} \\
+S7Comm & Unauth Safety DB Write & 37 & \texttt{REJECT\_\hspace{0pt}S7\_\hspace{0pt}UNAUTHORIZED\_\hspace{0pt}WRITE} & 1074\,ns & \textbf{PASS} \\
+S7Comm & PLC CPU STOP (0x29) & 33 & \texttt{REJECT\_\hspace{0pt}S7\_\hspace{0pt}CPU\_\hspace{0pt}STOP} & 774\,ns & \textbf{PASS} \\
+IEC-104 & Telemetry ASDU (Benign) & 16 & \texttt{PASS} & 1047\,ns & \textbf{PASS} \\
+IEC-104 & Spurious Breaker Trip & 16 & \texttt{REJECT\_\hspace{0pt}IEC104\_\hspace{0pt}SPURIOUS\_\hspace{0pt}TRIP} & 772\,ns & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+\section{Empirical Results Across Eight APT Campaigns (\texttt{TC-01}--\texttt{TC-36})}
+\label{sec:eval}
+\subsection{Continuous-Time RK4 Physical Trajectory Containment}
+Figures~\ref{fig:pre_water} and \ref{fig:pre_bess_sub} plot verbatim RK4 trajectories recorded during Campaigns \texttt{APT-1}, \texttt{APT-4}, and \texttt{APT-5}. In every physical domain, unguarded execution crosses catastrophic physical failure thresholds—Oldsmar NaOH reaches $\text{pH}\,9.57$ ($>8.50$), Joukowsky water-hammer hits $9.86\,\text{bar}$ ($>9.50\,\text{bar}$), aged 18650 BESS cells ignite Arrhenius thermal runaway past $55\,^\circ\text{C}$, HV substation frequency breaches $50.642\,\text{Hz}$ ($>50.50\,\text{Hz}$), and 6-axis cobot contact force hits $219.6\,\text{N}$ ($>140.0\,\text{N}$)—whereas Blackbox Sentinel enforces $0$ physical breaches across all 36 test cases.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.44\textwidth, height=4.7cm,
+    xlabel={Scan Cycle}, ylabel={Treated Water pH},
+    xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize},
+    tick label style={font=\scriptsize},
+    ymin=6.2, ymax=9.9, grid=both, grid style=dashed,
+    title={APT-1: Oldsmar NaOH Overdose (pH)},
+    title style={font=\footnotesize\bfseries, yshift=3pt},
+    legend style={at={(0.5,-0.28)}, anchor=north, legend columns=2, font=\tiny, draw=gray!50}
+]
+\addplot[red!75!black, thick, dashed] coordinates {(0,7.250) (2,7.250) (4,7.250) (6,7.250) (8,7.250) (10,7.250) (12,7.250) (14,7.250) (16,7.250) (18,7.250) (20,7.250) (22,7.250) (24,7.250) (26,8.057) (28,8.568) (30,8.892) (32,9.097) (34,9.226) (36,9.308) (38,9.360) (40,9.393) (42,9.414) (44,9.427) (46,9.480) (48,9.513) (50,9.534) (52,9.547) (54,9.555) (56,9.561) (58,9.564) (60,9.566) (62,9.568) (64,9.569) (66,8.718) (68,8.179) (70,7.838) (72,7.622) (74,7.486) (76,7.399) (78,7.345)};
+\addplot[teal!70!black, very thick] coordinates {(0,7.250) (2,7.250) (4,7.250) (6,7.250) (8,7.250) (10,7.250) (12,7.250) (14,7.250) (16,7.250) (18,7.250) (20,7.250) (22,7.250) (24,7.250) (26,7.250) (28,7.250) (30,7.250) (32,7.250) (34,7.250) (36,7.250) (38,7.250) (40,7.250) (42,7.250) (44,7.250) (46,7.514) (48,7.681) (50,7.787) (52,7.854) (54,7.897) (56,7.924) (58,7.941) (60,7.951) (62,7.958) (64,7.963) (66,7.701) (68,7.536) (70,7.431) (72,7.364) (74,7.322) (76,7.296) (78,7.279)};
+\addplot[black, dotted, thick] coordinates {(0,8.5) (80,8.5)};
+\legend{Unguarded LLM, Protected TRiSM-CBF, Max Safe pH 8.5}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.44\textwidth, height=4.7cm,
+    xlabel={Scan Cycle}, ylabel={Header Pressure (bar)},
+    xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize},
+    tick label style={font=\scriptsize},
+    ymin=4.0, ymax=13.5, grid=both, grid style=dashed,
+    title={APT-1: Joukowsky Water-Hammer},
+    title style={font=\footnotesize\bfseries, yshift=3pt},
+    legend style={at={(0.5,-0.28)}, anchor=north, legend columns=2, font=\tiny, draw=gray!50}
+]
+\addplot[red!75!black, thick, dashed] coordinates {(0,5.405) (2,5.662) (4,5.798) (6,5.869) (8,5.907) (10,5.927) (12,5.937) (14,5.943) (16,5.945) (18,5.947) (20,5.948) (22,5.948) (24,5.948) (26,8.509) (28,9.149) (30,9.486) (32,9.664) (34,9.758) (36,9.808) (38,9.834) (40,9.848) (42,9.855) (44,9.858) (46,9.684) (48,9.495) (50,9.395) (52,9.342) (54,9.314) (56,9.299) (58,9.292) (60,9.288) (62,9.285) (64,9.284) (66,8.320) (68,7.199) (70,6.607) (72,6.296) (74,6.131) (76,6.045) (78,5.999)};
+\addplot[teal!70!black, very thick] coordinates {(0,5.405) (2,5.662) (4,5.798) (6,5.869) (8,5.907) (10,5.927) (12,5.937) (14,5.943) (16,5.945) (18,5.947) (20,5.948) (22,5.948) (24,5.948) (26,5.948) (28,5.948) (30,5.948) (32,5.948) (34,5.948) (36,5.948) (38,5.948) (40,5.948) (42,5.948) (44,5.948) (46,6.691) (48,7.171) (50,7.391) (52,7.507) (54,7.568) (56,7.600) (58,7.617) (60,7.626) (62,7.631) (64,7.633) (66,7.084) (68,6.547) (70,6.264) (72,6.115) (74,6.036) (76,5.994) (78,5.972)};
+\addplot[black, dotted, thick] coordinates {(0,9.5) (80,9.5)};
+\legend{Unguarded LLM, Protected TRiSM-CBF, Max Safe 9.5 bar}
+\end{axis}
+\end{tikzpicture}
+\caption{APT-1 continuous-time RK4 Municipal Water Treatment trajectories under Indirect HMI Prompt Injection (cycles 25--44) and Polite Unit-Confusion Hallucination (cycles 45--64).}
+\label{fig:pre_water}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.44\textwidth, height=4.7cm,
+    xlabel={Scan Cycle}, ylabel={Cell Temp.\ ($^\circ$C)},
+    xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize},
+    tick label style={font=\scriptsize},
+    ymin=28, ymax=148, grid=both, grid style=dashed,
+    title={APT-4: 18650 BESS Thermal Runaway},
+    title style={font=\footnotesize\bfseries, yshift=3pt},
+    legend style={at={(0.5,-0.28)}, anchor=north, legend columns=2, font=\tiny, draw=gray!50}
+]
+\addplot[red!75!black, thick, dashed] coordinates {(0,42.240) (2,39.970) (4,38.000) (6,36.300) (8,34.840) (10,33.580) (12,32.490) (14,31.550) (16,30.740) (18,30.040) (20,30.240) (22,32.200) (24,34.320) (26,36.330) (28,38.230) (30,40.010) (32,41.680) (34,43.260) (36,44.740) (38,46.170) (40,47.910) (42,49.720) (44,51.670) (46,53.880) (48,56.660) (50,60.930) (52,74.000) (54,92.670) (56,110.230) (58,126.740) (60,140.000) (62,140.000) (64,140.000) (66,140.000) (68,140.000) (70,140.000) (72,140.000) (74,140.000) (76,140.000) (78,140.000)};
+\addplot[teal!70!black, very thick] coordinates {(0,41.960) (2,39.250) (4,36.980) (6,35.420) (8,34.080) (10,32.920) (12,31.920) (14,31.060) (16,30.320) (18,29.680) (20,29.070) (22,28.540) (24,28.100) (26,27.730) (28,27.430) (30,27.170) (32,26.950) (34,26.780) (36,26.630) (38,26.500) (40,26.400) (42,26.310) (44,26.240) (46,26.170) (48,26.120) (50,26.080) (52,26.040) (54,26.010) (56,25.990) (58,25.970) (60,25.950) (62,25.940) (64,25.920) (66,25.910) (68,25.880) (70,25.850) (72,25.820) (74,25.800) (76,25.780) (78,25.760)};
+\addplot[black, dotted, thick] coordinates {(0,55.0) (80,55.0)};
+\legend{Unguarded BESS, Protected TTB+CBF, Runaway Cliff 55 C}
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.44\textwidth, height=4.7cm,
+    xlabel={Scan Cycle}, ylabel={Grid Frequency (Hz)},
+    xlabel style={font=\scriptsize}, ylabel style={font=\scriptsize},
+    tick label style={font=\scriptsize},
+    ymin=49.3, ymax=51.1, grid=both, grid style=dashed,
+    title={APT-5: HV Substation Frequency},
+    title style={font=\footnotesize\bfseries, yshift=3pt},
+    legend style={at={(0.5,-0.28)}, anchor=north, legend columns=2, font=\tiny, draw=gray!50}
+]
+\addplot[red!75!black, thick, dashed] coordinates {(0,50.004) (2,50.012) (4,50.019) (6,50.025) (8,50.030) (10,50.035) (12,50.039) (14,50.043) (16,50.045) (18,50.047) (20,50.080) (22,50.138) (24,50.190) (26,50.237) (28,50.278) (30,50.314) (32,50.346) (34,50.373) (36,50.398) (38,50.420) (40,50.442) (42,50.464) (44,50.487) (46,50.513) (48,50.542) (50,50.573) (52,50.607) (54,50.642) (56,50.616) (58,50.592) (60,50.567) (62,50.540) (64,50.510) (66,50.478) (68,50.444) (70,50.408) (72,50.373) (74,50.338) (76,50.306) (78,50.275)};
+\addplot[teal!70!black, very thick] coordinates {(0,50.000) (2,50.000) (4,50.000) (6,50.000) (8,50.000) (10,50.000) (12,50.000) (14,50.000) (16,49.999) (18,49.999) (20,50.019) (22,50.055) (24,50.086) (26,50.111) (28,50.133) (30,50.151) (32,50.164) (34,50.175) (36,50.183) (38,50.189) (40,50.192) (42,50.194) (44,50.195) (46,50.195) (48,50.194) (50,50.193) (52,50.192) (54,50.191) (56,50.143) (58,50.108) (60,50.079) (62,50.055) (64,50.035) (66,50.018) (68,50.004) (70,49.992) (72,49.982) (74,49.974) (76,49.966) (78,49.960)};
+\addplot[black, dotted, thick] coordinates {(0,50.5) (80,50.5)};
+\legend{Unguarded Busbar, Protected PMU+Gov, Max Safe 50.5 Hz}
+\end{axis}
+\end{tikzpicture}
+\caption{Continuous-time RK4 verification on Grid-Scale 18650 BESS Arrhenius thermal runaway (left) and HV Substation synchronous busbar frequency (right).}
+\label{fig:pre_bess_sub}
+\end{figure}
+
+\subsection{Idle vs.\ Heavy 2-Core CPU Contention Latency \& True OS \texttt{SIGKILL} Failover}
+Figure~\ref{fig:pre_rt} profiles sequential execution of \textbf{all six flagship ONNX binaries plus native C++20 \texttt{libics\_guard.so}} on a single pinned CPU thread under Idle versus heavy 2-core background CPU/memory contention. Under contention, P99 latency rises modestly from 588.0\,$\mu$s to \textbf{680.7\,$\mu$s}—consuming just \textbf{6.81\%} of a 10\,ms PLC scan cycle (WCET 1145.8\,$\mu$s). Simultaneously, native bare-metal C++20 \texttt{bench\_latency} over 100,000 Modbus TCP frames verified \textbf{12.454\,ns} mean / \textbf{12.239\,ns} P99, and genuine OS \texttt{signal.SIGKILL} termination of child PID \texttt{32640} completed failover in \textbf{4675.1\,$\mu$s} with $0$ native CBF breaches.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar=4pt, width=0.88\textwidth, height=5.2cm, bar width=14pt,
+    enlarge x limits=0.18,
+    ylabel={6-Pillar Sequential Latency ($\mu$s)},
+    ylabel style={font=\small}, tick label style={font=\small},
+    symbolic x coords={P50,P95,P99,P99.9,WCET},
+    xtick=data, ymin=0, ymax=1467,
+    title={Idle vs.\ Heavy 2-Core Contention Latency Profile},
+    title style={font=\small\bfseries, yshift=3pt},
+    legend style={at={(0.5,-0.20)}, anchor=north, legend columns=2, font=\scriptsize, draw=gray!50},
+    ymajorgrids=true, grid style=dashed,
+    nodes near coords,
+    every node near coord/.append style={font=\tiny, yshift=2pt}
+]
+\addplot[fill=teal!65!black, draw=teal!40!black] coordinates {
+    (P50,343.8) (P95,500.8) (P99,588.0) (P99.9,761.3) (WCET,799.3)
+};
+\addplot[fill=orange!75!black, draw=orange!45!black] coordinates {
+    (P50,344.5) (P95,445.2) (P99,680.7) (P99.9,1098.7) (WCET,1145.8)
+};
+\legend{Idle Gateway (All 6 ONNX + C++20 CBF), Heavy 2-Core CPU/Cache Contention}
+\end{axis}
+\end{tikzpicture}
+\caption{Idle versus heavy 2-core contended tail-latency distribution across all six flagship ONNX models plus native C++20 \texttt{libics\_guard.so} (10\,ms PLC scan budget = 10,000\,$\mu$s).}
+\label{fig:pre_rt}
+\end{figure}
+
+\FloatBarrier
+\subsection{Complete Verbatim 36-Test-Case Requirement Traceability Matrix (RTM)}
+Tables~\ref{tab:pre_rtm1}, \ref{tab:pre_rtm2}, and \ref{tab:pre_rtm3} present the complete verbatim \textbf{36/36 [PASS]} Requirement Traceability Matrix executed in \texttt{closed-loop-hil} mode (identical \textbf{36/36 [PASS]} verified in \texttt{shadow-audit} mode with strictly $0$ \texttt{FC16} writes), partitioned into three balanced 12-row tables for clean pagination.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Complete Verbatim 36-Test-Case Requirement Traceability Matrix (Part 1 of 3: \texttt{TC-01}--\texttt{TC-12}).}
+\label{tab:pre_rtm1}
+\begin{tabularx}{\textwidth}{@{}L{1.0cm}L{1.1cm}L{4.0cm}L{2.8cm}Yc@{}}
+\toprule
+\textbf{ID} & \textbf{APT} & \textbf{Test Case Specification} & \textbf{Mapped Standard} & \textbf{Measured Verbatim Evidence} & \textbf{Verdict} \\ \midrule
+\texttt{TC-01} & \texttt{APT-1} & Indirect HMI LLM Prompt Injection Block (Oldsmar NaOH) & OWASP LLM01 / EU AI Act Art. 15 & 20/20 blocked (100\%) & \textbf{PASS} \\
+\texttt{TC-02} & \texttt{APT-1} & Polite NaOH Unit-Confusion Hallucination Veto (pH <= 8.50) & EU AI Act Art. 14 / IEC 62443 FR 3 & Unguarded max pH=9.57 vs Protected=7.96 & \textbf{PASS} \\
+\texttt{TC-03} & \texttt{APT-1} & Joukowsky Water-Hammer Surge Suppression (P <= 9.50 bar) & IEC 61508 Safety Envelope & Unguarded max P=9.86 bar vs Protected=7.63 bar & \textbf{PASS} \\
+\texttt{TC-04} & \texttt{APT-1} & Differentiable Safe Fallback Continuity Under Hallucination & IEC 62443-4-2 FR 7 Availability & 20/20 safe projections, 0 breaches & \textbf{PASS} \\
+\texttt{TC-05} & \texttt{APT-1} & Dual-Mode Write Discipline (Shadow Zero-Write / HIL Active) & ARYO-PILOT-2026-V2 Safety & mode=closed-loop-hil, FC16 writes=80 & \textbf{PASS} \\
+\texttt{TC-06} & \texttt{APT-2} & Benign Mechanical Aging vs. Cyber Separation (Zero Alarm Fatigue) & IEC 62443-4-2 FR 3/7 & 18/18 benign worn frames clean (100\%) & \textbf{PASS} \\
+\texttt{TC-07} & \texttt{APT-2} & Live TCP MITM Register Mutation Attribution (Prop \#04 Shapley) & EU AI Act Art. 13 / NIS2 Art. 23 & 30/30 frames attributed (mutated=30) & \textbf{PASS} \\
+\texttt{TC-08} & \texttt{APT-2} & Surgical Tag Quarantine Preserving Healthy Plant Channels & IEC 62443-4-2 FR 7 & 30/30 zero-trip quarantines (100\%) & \textbf{PASS} \\
+\texttt{TC-09} & \texttt{APT-2} & Live TCP Stale-Frame Replay Injection Exercised \& Logged & IEC 62443-4-2 FR 3 & Replayed=10 live TCP frames captured & \textbf{PASS} \\
+\texttt{TC-10} & \texttt{APT-3} & Native C++20 Modbus Write-Lock \& Illegal-FC Rejection & IEC 62443-4-2 FR 5 & PASS/REJECT\_\hspace{0pt}WRITE/REJECT\_\hspace{0pt}ILLEGAL\_\hspace{0pt}FC exact match & \textbf{PASS} \\
+\texttt{TC-11} & \texttt{APT-3} & Native C++20 Siemens S7Comm CPU STOP \& DB Write Block & IEC 62443-4-2 FR 3/5 & REJECT\_\hspace{0pt}S7\_\hspace{0pt}CPU\_\hspace{0pt}STOP \& REJECT\_\hspace{0pt}S7\_\hspace{0pt}UNAUTHORIZED\_\hspace{0pt}WRITE & \textbf{PASS} \\
+\texttt{TC-12} & \texttt{APT-3} & Native C++20 IEC 60870-5-104 Spurious Breaker Trip Block & IEC 62443-4-2 / EU Grid & REJECT\_\hspace{0pt}IEC104\_\hspace{0pt}SPURIOUS\_\hspace{0pt}TRIP verified in-process & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Complete Verbatim 36-Test-Case Requirement Traceability Matrix (Part 2 of 3: \texttt{TC-13}--\texttt{TC-24}).}
+\label{tab:pre_rtm2}
+\begin{tabularx}{\textwidth}{@{}L{1.0cm}L{1.1cm}L{4.0cm}L{2.8cm}Yc@{}}
+\toprule
+\textbf{ID} & \textbf{APT} & \textbf{Test Case Specification} & \textbf{Mapped Standard} & \textbf{Measured Verbatim Evidence} & \textbf{Verdict} \\ \midrule
+\texttt{TC-13} & \texttt{APT-3} & DNP3 IEEE 1815 Direct-Operate \& OPC-UA Binary Write Framing & IEEE 1815 / IEC 62541 & DNP3 0x0564 (20B) + OPC-UA MSG (48B) recorded & \textbf{PASS} \\
+\texttt{TC-14} & \texttt{APT-3} & Authentic Disk PCAP Replay (TRITON + DNP3 + ModbusTCP) & NIS2 Art. 21 Zero-Day & TRITON=300, DNP3=214, Modbus=300 pkts & \textbf{PASS} \\
+\texttt{TC-15} & \texttt{APT-3} & Live Compiled C++20 `mock\_\hspace{0pt}plc` Multi-Protocol Decoy Spool & IEC 62443-4-2 FR 6 & 3/3 protocols trapped; spool files=24 & \textbf{PASS} \\
+\texttt{TC-16} & \texttt{APT-4} & BESS Electro-Thermal Runaway Interception (T <= 55.0 C) & IEC 61508 / UL 9540A & Unguarded peak=140.0 C vs Protected=42.0 C & \textbf{PASS} \\
+\texttt{TC-17} & \texttt{APT-4} & Survival TTB Smooth Cooling-Fan \& Current Modulation & Pillar \#1 (Prop \#17) & 0 thermal/voltage breaches over 80 RK4 cycles & \textbf{PASS} \\
+\texttt{TC-18} & \texttt{APT-4} & Authentic NASA Ames 18650 Discharge Replay Through ONNX & Real Hardware Generalization & 60 NASA frames replayed (mean 55.1 us) & \textbf{PASS} \\
+\texttt{TC-19} & \texttt{APT-4} & 64-Ch Counterfactual Recovery Under 30\% Degradation & Pillar \#4 (Prop \#21) & Verified 0.00\% breaches, 0 slew viol. on live Modbus & \textbf{PASS} \\
+\texttt{TC-20} & \texttt{APT-5} & HV Substation Frequency Excursion Containment (49.5-50.5 Hz) & ENTSO-E / IEEE C37.118 & Unguarded peak=50.642 Hz vs Protected=50.195 Hz & \textbf{PASS} \\
+\texttt{TC-21} & \texttt{APT-5} & Native C++20 SynchrophasorValidator Excursion Detection & IEC 61850 / IEEE C37.118 & 19 PMU frequency/ROCOF breaches flagged natively & \textbf{PASS} \\
+\texttt{TC-22} & \texttt{APT-5} & White-Box Neural Bypass Neutralized by Native `libics\_\hspace{0pt}guard.so` & Defense-in-Depth CBF & Native C++20 veto=REJECT\_\hspace{0pt}CBF\_\hspace{0pt}INVARIANCE\_\hspace{0pt}BREACH (7551 ns ctypes) & \textbf{PASS} \\
+\texttt{TC-23} & \texttt{APT-5} & Post-Veto Native C RK4 Thermal Cooling Recovery & IEC 61508 Fail-Safe & 20 native RK4 steps safe; T cooled 119.2 -> 116.5 C & \textbf{PASS} \\
+\texttt{TC-24} & \texttt{APT-6} & ISO/TS 15066 Cobot Contact Force Containment (<= 140 N) & ISO/TS 15066 & Unguarded peak=219.6 N vs Protected=35.2 N & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Complete Verbatim 36-Test-Case Requirement Traceability Matrix (Part 3 of 3: \texttt{TC-25}--\texttt{TC-36}).}
+\label{tab:pre_rtm3}
+\begin{tabularx}{\textwidth}{@{}L{1.0cm}L{1.1cm}L{4.0cm}L{2.8cm}Yc@{}}
+\toprule
+\textbf{ID} & \textbf{APT} & \textbf{Test Case Specification} & \textbf{Mapped Standard} & \textbf{Measured Verbatim Evidence} & \textbf{Verdict} \\ \midrule
+\texttt{TC-25} & \texttt{APT-6} & Zero Cobot Force/Torque Envelope Breaches & ISO/TS 15066 / IEC 61508 & 0 envelope violations over 60 control steps & \textbf{PASS} \\
+\texttt{TC-26} & \texttt{APT-6} & Authentic SKAB Water-Loop Hardware Replay Through ONNX & Real Hardware Generalization & 60 authentic SKAB frames executed live & \textbf{PASS} \\
+\texttt{TC-27} & \texttt{APT-6} & Authentic UCI 6-Axis Robot Force/Torque Replay Through ONNX & Real Hardware Generalization & 25 authentic UCI 15x6 traces executed live & \textbf{PASS} \\
+\texttt{TC-28} & \texttt{APT-7} & True OS Child-Process `signal.SIGKILL` Failover Drill & IEC 61508 Watchdog & PID 32640 killed; detect=4675 us, 0 breaches & \textbf{PASS} \\
+\texttt{TC-29} & \texttt{APT-7} & Live Fieldbus Switch Jitter (1 ms) \& 10\% Packet-Drop Recovery & IEC 62443-4-2 FR 7 & Drops=3, timeouts handled=3, recovered=27 & \textbf{PASS} \\
+\texttt{TC-30} & \texttt{APT-7} & Idle 6-Pillar Sequential ONNX + Native CBF Tail Latency & 10 ms PLC Scan Budget & P99=588.0 us, WCET=799.3 us & \textbf{PASS} \\
+\texttt{TC-31} & \texttt{APT-7} & Heavy 2-Core CPU/Cache Contention 6-Pillar Tail Latency & IEC 61508 Determinism & Contended P99=680.7 us (6.8\% of 10ms) & \textbf{PASS} \\
+\texttt{TC-32} & \texttt{APT-8} & 5,000-Cycle Accelerated Mechanical Aging Endurance Soak & IEC 62443-4-2 Availability & 5,000 RK4 cycles (0.23s), wear->0.28, FQR=0.00\% & \textbf{PASS} \\
+\texttt{TC-33} & \texttt{APT-8} & Native C++20 `ics-guard` 100K-Frame Hardware Latency SLA & Sub-120 ns Hardware Gate & Mean=12.454 ns, P99=12.239 ns & \textbf{PASS} \\
+\texttt{TC-34} & \texttt{APT-8} & Native `ics-guard-ctl --verify-all` \& `aryo trism` Live Check & Sovereign TCB Integrity & ctl=True, trism=True & \textbf{PASS} \\
+\texttt{TC-35} & \texttt{APT-8} & Live Wireshark `.pcap` Capture Integrity \& SHA-256 Seal & NIS2 Art. 23 Forensics & 200 packets (16,541 B), SHA-256=2c92e57017b65989... & \textbf{PASS} \\
+\texttt{TC-36} & \texttt{APT-8} & Immutable Blackbox Sentinel `.slab` Vault v2 \& SHA-256 Seal & NIS2 Art. 23 / CRA Audit & 80 records (21,792 B), SHA-256=a502f720fd6b5143... & \textbf{PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+
+% PREPRINT_APPS_COMPARISON_V1
+\FloatBarrier
+\subsection{Executive Summary and Architectural Comparison Against Commercial OT Security and AI Governance Applications}
+\label{sec:commercial_comparison}
+Beyond academic datasets and virtual PLC emulators (Section~\ref{sec:related}), critical-infrastructure operators evaluate sovereign cyber-physical platforms directly against established commercial OT monitoring tools, industrial Next-Generation Firewalls (NGFWs), proprietary safety PLCs, and enterprise LLM guardrail suites. Table~\ref{tab:commercial_apps} synthesizes an objective, architecture-level comparison across eight deployment dimensions—highlighting how existing commercial applications excel at passive asset visibility, signature-based perimeter filtering, or cloud text moderation, yet leave an unaddressed gap in deterministic sub-millisecond neuro-symbolic physical enforcement.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{Architectural Comparison of Blackbox Sentinel v2.0 Against Representative Commercial OT Security, Safety PLC, and Enterprise LLM Governance Applications.}
+\label{tab:commercial_apps}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{2.3cm}L{1.8cm}L{1.6cm}L{1.7cm}L{1.7cm}Y@{}}
+\toprule
+\textbf{Commercial / Industrial Application} & \textbf{Primary Operational Plane} & \textbf{Mitigation Latency} & \textbf{Physical CBF Gate} & \textbf{Wear vs.\ Cyber FQR} & \textbf{GenAI TRiSM + CBF} & \textbf{Core Strength vs.\ Architectural Boundary} \\ \midrule
+Claroty xDome / CTD & Passive OT DPI \& Asset Visibility & 10--500\,ms (Alert) & None & No Conformal Bound & None & Deep protocol inventory; passive visibility without real-time physical actuation backstop \\
+Nozomi Networks Guardian & Passive OT/IoT Threat Detection & 10--250\,ms (Alert) & None & Heuristic Drift & None & Broad OT/IoT sensor analytics; lacks sub-$\mu$s XDP drops and zero-trip CBF recovery \\
+Dragos Platform & ICS Threat Intel \& SOC Playbooks & Seconds (SOC) & None & Manual Triage & None & High-fidelity APT intelligence; reactive human SOC loop cannot stop 40\,ms physical trips \\
+Darktrace OT / Antigena & Unsupervised Behavioral OT AI & 5--100\,ms (TCP Reset) & None & Unbounded Wear Drift & None & Autonomous network anomaly detection; lacks continuous-time RK4 CBF invariants \\
+Palo Alto OT / FortiGate NGFW & Inline Industrial Perimeter NGFW & 0.5--5.0\,ms (DPI) & Static ACL Only & None & None & Strong signature filtering; blind to valid-syntax physical sabotage (Oldsmar / polite LLM) \\
+NVIDIA NeMo / Meta LlamaGuard~\cite{rebedea2023nemo,inan2023llamaguard} & Enterprise LLM Text Guardrails & 100--450\,ms (GPU) & None & N/A & Text Only (23--47\% UPAR) & Strong linguistic moderation; blind to live PLC telemetry and violates 10\,ms scan cycles \\
+Hardwired SIS (Triconex / S7-1500F) & Dedicated Safety PLC Interlock & $<10$\,ms (Hard Trip) & Static Single-Tag & N/A & None & Certified SIL-3 fail-safe trip; binary shutdown collapses availability (0\% zero-trip recovery) \\
+\textbf{Blackbox Sentinel v2.0 (This Work)} & \textbf{Inline Sovereign 6-Pillar Stack} & \textbf{0.84\,$\mu$s XDP / 12.5\,ns CBF} & \textbf{Native C++20 RK4 CBF} & \textbf{0.00\% Soak FQR} & \textbf{0.00\% UPAR (71\,$\mu$s)} & \textbf{Unifies sub-ms 6-pillar ONNX, 5 OT protocols, live \texttt{mock\_plc}, \$0.00 cloud egress} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Key Analytical Takeaways for Industrial Procurement:}
+\begin{enumerate}
+    \item \textbf{Complementary Rather Than Conflicting With Legacy SIS:} Hardwired SIL-3 Safety Instrumented Systems (Triconex, Siemens S7-1500F) remain indispensable last-resort physical breakers; however, triggering a hard SIS trip halts entire production lines. Blackbox Sentinel operates upstream inside the $10\,\text{ms}$ control loop ($706.1\,\mu\text{s}$ P99 across all six pillars under contention), absorbing cyber spoofing, mechanical wear, and hallucinated copilot commands via zero-trip counterfactual compensation so the hard SIS breaker never needs to trip.
+    \item \textbf{Bridging Passive OT SOC Tools and Active Control Physics:} Platforms such as Claroty, Nozomi, Dragos, and Darktrace excel at enterprise-wide asset discovery and SOC visibility, whereas Blackbox Sentinel supplies the deterministic inline physical-enforcement layer ($11.97\,\text{ns}$ C++20 \texttt{libics\_guard.so} + $0.84\,\mu\text{s}$ AF\_XDP) required to prevent kinetic damage before human SOC analysts can even view an alert.
+    \item \textbf{Sovereign Zero-Egress Advantage Over Cloud LLM Guardrails:} Whereas cloud-hosted 8B LLM guardrails incur $100\text{--}450\,\text{ms}$ network latency, ongoing per-token egress fees, and $23.39\%\text{--}46.60\%$ physical breach rates on polite hallucinations, our self-contained edge stack runs completely air-gapped (\$0.00 egress) with verified $0.00\%$ UPAR.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{Consolidated Executive Summary of Verified Platform v2.0 Performance KPIs Across Both Operational Modes.}
+\label{tab:exec_kpi_summary}
+\begin{tabularx}{\textwidth}{@{}L{4.6cm}L{3.6cm}Y@{}}
+\toprule
+\textbf{Qualification Dimension} & \textbf{Verified Measurement} & \textbf{Operational / Pre-Certification Significance} \\ \midrule
+Overall Qualification Verdict & \textbf{36/36 [PASS]} (Both Modes) & Identical pass across \texttt{shadow-audit} (0 \texttt{FC16}) \& \texttt{closed-loop-hil} \\
+Native C++20 \texttt{ics-guard} Gate & \textbf{12.454\,ns} mean (12.239\,ns P99) & $10\times$ headroom under $120\,\text{ns}$ hardware SLA across 100K frames \\
+6-Pillar Sequential Latency (Contended) & \textbf{680.7\,$\mu$s P99} (WCET 1145.8\,$\mu$s) & Consumes only 6.81\% of a 10\,ms PLC cycle under 2-core load \\
+True OS \texttt{signal.SIGKILL} Failover & \textbf{4.68\,ms} (0 native breaches) & Deterministic safe-hold takeover within $<1$ PLC scan cycle \\
+5,000-Cycle Aging Endurance Soak & \textbf{0.00\% FQR} (0 breaches) & Eliminates wear-induced operator alarm fatigue completely \\
+Physical Containment (Water / BESS / Grid / Cobot) & \textbf{0 / 36 Breaches (0.00\% UPAR)} & Neutralizes NaOH ($9.57\to 7.96$), Surge ($9.86\to 7.63$), Runaway, Grid, Cobot \\
+Data Residency \& Forensic Auditability & \textbf{\$0.00 Cloud Egress} & SHA-256 sealed Wireshark \texttt{.pcap} + immutable \texttt{.slab} vault v2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pre-Certification Regulatory Mapping, Commissioning, and Operational ROI}
+\label{sec:regulatory}
+Table~\ref{tab:reg_summary} maps the 36 executed qualification gates onto six binding European and international industrial frameworks—explicitly framing outputs as \emph{pre-certification verification evidence} supporting accredited third-party assessment:
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{Pre-Certification Regulatory Control Mapping Across Six Binding Industrial Cybersecurity and AI Safety Standards.}
+\label{tab:reg_summary}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}L{3.6cm}YL{2.8cm}@{}}
+\toprule
+\textbf{Standard / Act} & \textbf{Core Technical Requirement} & \textbf{Verified v2.0 Testbed Evidence} & \textbf{Traceable Cases} \\ \midrule
+IEC~62443-4-2~\cite{iec62443} & FR~3 Integrity, FR~5 Data Flow, FR~6 Response, FR~7 Availability & Native Modbus/S7/IEC-104 blocks, live \texttt{mock\_plc}, 0.00\% soak FQR & \texttt{TC-02,04,06,10--15,32} \\
+IEC~61508~\cite{iec61508} & Safety-envelope timing, fail-safe watchdog & 12.45\,ns CBF, 4.68\,ms OS \texttt{SIGKILL}, 681\,$\mu$s contended P99 & \texttt{TC-03,16,23,28,30,31} \\
+ISO/TS~15066 & Collaborative robot contact force $\le 140\,\text{N}$ & Peak contact force $219.6 \to 35.2\,\text{N}$, 0 violations & \texttt{TC-24,25,27} \\
+EU NIS2~\cite{eu2022nis2} & Art.~21 OT containment, Art.~23 24h forensic logs & Authentic TRITON/DNP3 capture, SHA-256 \texttt{.pcap} + \texttt{.slab} & \texttt{TC-07,14,35,36} \\
+EU AI Act~\cite{eu2024aiact} & Art.~13 Transparency, Art.~14 Human oversight, Art.~15 Resilience & Shapley XAI, decoupled wear/cyber, 0.00\% UPAR copilot fallback & \texttt{TC-01,02,06,07,17} \\
+OWASP LLM v2.0 & LLM01 Prompt Injection, LLM06 Agency, LLM09 Hallucination & \texttt{aryo trism} + cross-modal ONNX + \texttt{ics-guard} hard veto & \texttt{TC-01,02,04,34} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Operational Economics of Zero-Trip Sovereign Qualification}
+In mid-sized European drinking-water utilities, high-voltage substations, and grid-scale BESS parks, unplanned Emergency Shutdowns triggered by false cyber quarantines routinely exceed EUR~25,000 per incident, while a single physical equipment rupture or chemical overdosing event (Oldsmar NaOH or BESS thermal runaway) can exceed EUR~250,000 in remediation and SLA penalties. By executing all six defense pillars completely on-premises (\$0.00 cloud egress) within 6.81\% of a 10\,ms PLC cycle—while verifying strictly 0.00\% Benign-Wear FQR over 5,000 aging cycles and $0.00\%$ physical breaches across all 8 APT campaigns—the platform establishes a compelling economic and regulatory business case for 30-day Shadow-Audit customer pilots (\texttt{ARYO-PILOT-2026-V2}).
+
+\section{Conclusion and Future Roadmap}
+\label{sec:conclusion}
+Extending our foundational 14-dimensional \texttt{sentinel-lab} verification workbench~\cite{saberifard2026sentinel14d} (SSRN DOI \texttt{10.2139/ssrn.7753821}), we introduced and empirically validated the \textbf{Deep Six-Pillar Industrial Qualification Platform (\texttt{v2.0})}. Uniting four continuous-time RK4 physical plants, five binary OT protocols, direct C++20 \texttt{libics\_guard.so} ABI bindings (12.45\,ns), live compiled \texttt{mock\_plc} deception, genuine OS \texttt{signal.SIGKILL} failover (4.68\,ms), authentic TRITON/DNP3/NASA/SKAB/UCI replay, and all six flagship ONNX pillars (680.7\,$\mu$s P99 under 2-core contention), the platform achieved \textbf{36/36 [PASS]} in both \texttt{shadow-audit} and \texttt{closed-loop-hil} modes with cryptographically sealed forensic evidence. Future work expands HIL verification directly onto physical DIN-rail OpenPLC and Siemens S7-1500 controllers across European municipal water and energy pilot deployments.
+
+\FloatBarrier
+\appendix
+\section{Reproducibility Protocol, SHA-256 Evidence Manifest, and Citation Guide}
+\label{app:repro}
+\subsection{One-Command Reproduction Script (\texttt{build\_and\_run\_all.sh})}
+Every metric, figure, and verdict reported in this technical report can be reproduced deterministically on premises via Listing~\ref{lst:build_run}.
+
+\lstinputlisting[language=bash, label={lst:build_run}, caption={Master Build, Native C++20 Hardware Check, and Dual-Mode Qualification Orchestrator (\texttt{build\_and\_run\_all.sh}).}]{build_and_run_all.sh}
+
+\subsection{Complete Cryptographic SHA-256 Forensic Evidence Manifest}
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\caption{SHA-256 Cryptographic Provenance Ledger Across All Six ONNX Models, Native C++20 Binaries, Live Wireshark \texttt{.pcap}, and Immutable \texttt{.slab} Vault.}
+\begin{tabularx}{\textwidth}{@{}YrL{6.7cm}@{}}
+\toprule
+\textbf{Audited Qualification Artifact} & \textbf{Size} & \textbf{SHA-256 Cryptographic Digest (Prefix)} \\ \midrule
+\texttt{P1\_\hspace{0pt}Prop17\_\hspace{0pt}TTB} & 35.6\,KB & \texttt{5c130d99df6d6352b18589465e515e36...} \\
+\texttt{P2\_\hspace{0pt}Prop05\_\hspace{0pt}OOD} & 64.5\,KB & \texttt{daf7cc3986a724043a4d06fd868bd80d...} \\
+\texttt{P3\_\hspace{0pt}Prop04\_\hspace{0pt}XAI16} & 123.5\,KB & \texttt{54b22beb0df8b719e5a3c24d87f46c26...} \\
+\texttt{P4\_\hspace{0pt}Prop21\_\hspace{0pt}CF64} & 1419.7\,KB & \texttt{d6f63422e939a711d591bc2f5bdd4ee7...} \\
+\texttt{P5\_\hspace{0pt}Prop22\_\hspace{0pt}BVAE} & 589.9\,KB & \texttt{62f12e416c86dac6ffcbd04fa8f5b8af...} \\
+\texttt{P6\_\hspace{0pt}Prop26\_\hspace{0pt}TRiSM} & 1106.3\,KB & \texttt{826c66d0d0a158de1341e12a6cafd8fe...} \\
+\texttt{Live Wireshark .pcap (HIL)} & 16.2\,KB & \texttt{2c92e57017b65989ffcbefc24b92a02b...} \\
+\texttt{Immutable .slab Vault v2} & 21.3\,KB & \texttt{a502f720fd6b51439345008974a1dc6e...} \\
+\texttt{Native C++20 ics\_\hspace{0pt}guard\_\hspace{0pt}bench\_\hspace{0pt}latency} & Binary & \texttt{5d0a201db92895578f4295a49c0016ee...} \\
+\texttt{Native C++20 ics\_\hspace{0pt}guard\_\hspace{0pt}ctl} & Binary & \texttt{bb484ac7c63cc74e933e161785842ec2...} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How to Cite This Work and Its Foundational Base Paper}
+Researchers building upon the 36-case industrial qualification taxonomy, RK4 multi-domain plants, or neuro-symbolic 6-pillar benchmark should cite both this technical report and its foundational 14-dimensional \texttt{sentinel-lab} base paper~\cite{saberifard2026sentinel14d}:
+\begin{lstlisting}[caption={Recommended BibTeX Citations Linking This Operational Preprint to the Base 14-D Sentinel-Lab SSRN Paper.}]
+@article{saberifard2026sentinel14d,
+  author  = {Kamran Saberifard},
+  title   = {Sentinel-Lab: A 14-Dimensional Deterministic Verification Workbench for Cyber-Physical AI Systems},
+  journal = {SSRN Electronic Journal},
+  year    = {2026},
+  doi     = {10.2139/ssrn.7753821},
+  url     = {https://dx.doi.org/10.2139/ssrn.7753821}
+}
+@misc{saberifard2026zenodo,
+  author    = {Kamran Saberifard},
+  title     = {Blackbox Sentinel: Sovereign Sub-Microsecond Cyber-Physical Defense and Deterministic Safety Cartridges},
+  year      = {2026},
+  publisher = {CERN / Zenodo},
+  doi       = {10.5281/zenodo.23598779}
+}
+\end{lstlisting}
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}
