@@ -116,24 +116,44 @@ def extract_tex_body(tex_path: Path) -> str:
             r"Funded PhDs (DE / FR / NL / Nordics / AT)",
         )
     # Remove duplicate centered title banners only? Keep them styled nicely as section banners
-    # Demote internal \section / \subsection to unnumbered visual headings so the master TOC stays compact!
-    body = re.sub(
-        r"\\section\*?\{([^}]*)\}",
-        lambda mm: (
-            "\n\\par\\medskip\\noindent{\\normalsize\\bfseries "
-            + mm.group(1)
-            + "}\\par\\vspace{1.5pt}\\hrule\\vspace{3pt}\n"
-        ),
+    def demote_cmd(src: str, cmd: str, fmt_prefix: str, fmt_suffix: str) -> str:
+        pat = re.compile(r"\\" + cmd + r"\*?\{")
+        out = []
+        pos = 0
+        while True:
+            m = pat.search(src, pos)
+            if not m:
+                out.append(src[pos:])
+                break
+            out.append(src[pos:m.start()])
+            i = m.end()
+            depth = 1
+            while i < len(src) and depth > 0:
+                ch = src[i]
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                i += 1
+            title = src[m.end():i - 1]
+            out.append(fmt_prefix + title + fmt_suffix)
+            pos = i
+        return "".join(out)
+
+    body = demote_cmd(
         body,
+        "section",
+        "\n\\par\\medskip\\noindent{\\normalsize\\bfseries ",
+        "}\\par\\vspace{1.5pt}\\hrule\\vspace{3pt}\\normalsize\n",
     )
-    body = re.sub(
-        r"\\subsection\*?\{([^}]*)\}",
-        lambda mm: (
-            "\n\\par\\smallskip\\noindent{\\small\\bfseries "
-            + mm.group(1)
-            + "}\\par\\vspace{1.5pt}\n"
-        ),
+    body = demote_cmd(
         body,
+        "subsection",
+        "\n\\par\\smallskip\\noindent{\\small\\bfseries ",
+        "}\\par\\vspace{1.5pt}\\normalsize\n",
     )
     # Ensure short unbreakable longtable split does not complain on Vol 1/3 inside master doc
     return body
@@ -237,6 +257,7 @@ for part_title, header_lbl, items in PART_ITEMS:
         body = extract_tex_body(tp)
         tex_parts.append(
             r"\phantomsection\addcontentsline{toc}{subsection}{" + safe_tex_label(lbl) + "}\n"
+            + r"\normalsize" + "\n"
             + body + "\n"
             + r"\clearpage" + "\n"
         )
@@ -247,7 +268,7 @@ p4_title = f"Part IV -- Complete 2D Country x Topic Matrix (Index + {total_playb
 md_chunks += [f"# {p4_title}", "", "---", ""]
 tex_parts.append(
     r"\clearpage" + "\n"
-    r"\renewcommand{\CurrentPart}{Part IV: 2D Country x Topic Matrix}\n"
+    r"\renewcommand{\CurrentPart}{Part IV: 2D Country x Topic Matrix}" + "\n"
     r"\phantomsection\addcontentsline{toc}{section}{" + safe_tex_label(p4_title) + "}\n"
     r"\vspace*{0.22\textheight}" + "\n"
     r"\begin{center}" + "\n"
