@@ -224,6 +224,13 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
     keywords = parsed["keywords"]
     body = parsed["body"]
     body = re.sub(r"\\begin\{algorithm\}\[H\]", r"\\begin{algorithm}[htbp]", body)
+    def _guard_lst(m):
+        fp = m.group(1).strip()
+        if (TP / "preprint_industrial_qualification_v2" / fp).is_file():
+            return m.group(0)
+        return r"\par\noindent\texttt{[Companion listing omitted: " + fp.replace("_", r"\_") + r"]}\par"
+    if "build_and_run_all.sh" in body:
+        body = re.sub(r"\\lstinputlisting(?:\[[^\]]*\])?\{([^}]+)\}", _guard_lst, body)
     inline_bib = parsed["inline_bib"]
 
     cdefs = extract_custom_defs(parsed["preamble"], venue)
@@ -376,7 +383,7 @@ def build_tex(venue: str, parsed: dict, journal_name: str, use_bibtex: bool) -> 
             + r"\keyword{" + keywords.replace(",", "; ") + "}\n"
             + common_pkgs
             + (cref + "\n" if cref else "")
-            + r"\ifdefined\theorem\else\let\theorem\Theorem\let\endtheorem\endTheorem\fi\n"
+            + r"\ifdefined\theorem\else\let\theorem\Theorem\let\endtheorem\endTheorem\fi" + "\n"
             + r"\begin{document}" + "\n"
             + body + "\n"
             + r"\begin{adjustwidth}{-\extralength}{0cm}" + "\n"
@@ -441,6 +448,12 @@ for paper_dir, src_rel, bib_rel, venues, jname in TARGETS:
             skipped.append(f"{paper_dir}/{v}")
             continue
         copy_venue_assets(v, dest, bib_path)
+        for lst_f in re.findall(r"\\lstinputlisting(?:\[[^\]]*\])?\{([^}]+)\}", parsed["body"]):
+            src_lst = src_path.parent / lst_f.strip()
+            if src_lst.is_file():
+                dst_lst = dest / lst_f.strip()
+                dst_lst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_lst, dst_lst)
         tex = build_tex(v, parsed, jname, use_bib)
         (dest / "main.tex").write_text(tex, encoding="utf-8")
         ok, pg, info = compile_dir(dest, use_bib)
