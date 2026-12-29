@@ -354,21 +354,20 @@ def make_section_tex(title: str, rows: list) -> str:
     lines = [
         r"\section{" + tex_esc(f"{title} ({len(rows)})") + "}",
         r"\begingroup\setlength{\parskip}{0pt}\footnotesize",
-        r"\begin{longtable}{L{14.2cm} L{2.0cm} R{1.8cm} R{2.2cm} L{2.6cm}}",
+        r"\begin{longtable}{L{16.8cm} R{2.0cm} R{2.4cm} L{2.8cm}}",
         r"\toprule",
-        r"\textbf{Document (Click Title to Open)} & \textbf{Alt Link} & \textbf{Pg / Typ} & \textbf{Size} & \textbf{Modified} \\",
+        r"\textbf{Document (Click Name to Open)} & \textbf{Pg / Typ} & \textbf{Size} & \textbf{Modified} \\",
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\textbf{Document (Click Title to Open)} & \textbf{Alt Link} & \textbf{Pg / Typ} & \textbf{Size} & \textbf{Modified} \\",
+        r"\textbf{Document (Click Name to Open)} & \textbf{Pg / Typ} & \textbf{Size} & \textbf{Modified} \\",
         r"\midrule",
         r"\endhead",
     ]
     for lbl, rel_str, pg, sz, mtime in rows:
         title_link = r"\href{" + tex_run_target(rel_str) + "}{" + tex_esc(lbl) + "}"
-        uri_link = r"\href{" + tex_file_uri(rel_str) + r"}{Open URI}"
         lines.append(
-            title_link + " & " + uri_link + " & "
+            title_link + " & "
             + tex_esc(pg) + " & " + tex_esc(sz) + " & " + tex_esc(mtime) + r" \\"
         )
     lines += [r"\bottomrule", r"\end{longtable}", r"\endgroup"]
@@ -416,7 +415,7 @@ tex = (
     + r" \;|\; \textbf{Updated:} " + tex_esc(now_str)
     + r" \;|\; \href{run:00_MASTER_TEMP_CATALOG.pdf}{Full Archive Backup Catalog}"
     + r"\\[2pt]\rule{\textwidth}{0.4pt}\end{center}" + "\n"
-    r"\footnotesize\textit{Clicking any underlined title invokes the native PDF \texttt{Launch} link; \texttt{Open URI} uses a \texttt{file:///} link for Chrome/Firefox/browser viewers.}" + "\n"
+    r"\footnotesize\textit{Click any underlined document name below to open the file directly (relative \texttt{Launch} link; zero path clutter).}" + "\n"
     + body_tex + "\n"
     + r"\end{document}" + "\n"
 )
