@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-Read-only live filesystem scanner and Master Catalog generator for /home/kami/sentinel-docs/temp/.
+Read-only live filesystem scanner and CLICKABLE Master Catalog generator for /home/kami/sentinel-docs/temp/.
 Outputs:
-  /home/kami/sentinel-docs/temp/00_MASTER_TEMP_CATALOG.md
-  /home/kami/sentinel-docs/temp/00_MASTER_TEMP_CATALOG.pdf
+  /home/kami/sentinel-docs/temp/00_MASTER_TEMP_CATALOG.md  (clickable relative links)
+  /home/kami/sentinel-docs/temp/00_MASTER_TEMP_CATALOG.pdf (clickable file:/// URI links, pure B&W)
 Never moves, renames, or deletes any existing file.
 """
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 import os
 import re
 import subprocess
@@ -99,12 +100,13 @@ FILE_DESC = {
 }
 
 QUICK_FIND = [
-    ("Latest ALL-IN-ONE Mobility, Visa, Job & PhD Field Manual (V2 Expanded, 132 pp.)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/MASTER_INTEGRATED_MOBILITY_COMPENDIUM_V2_EXPANDED_2026_12_29.pdf"),
+    ("Latest ALL-IN-ONE Mobility Field Manual (V2 Expanded, 132 pp.)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/MASTER_INTEGRATED_MOBILITY_COMPENDIUM_V2_EXPANDED_2026_12_29.pdf"),
     ("Concise Integrated Mobility Edition (v1, 102 pp.)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/MASTER_INTEGRATED_MOBILITY_COMPENDIUM_2026_12_29.pdf"),
     ("Startup Visas & Committee Q&A Bank (18 countries x 19 titles, 29 pp.)", "02_commercial_and_startups/startup_portfolio_2026_12_28/global_startup_committee_qa_and_requirements.pdf"),
     ("Ready-to-Submit Priority Drafts (CYBERSURE, SH, Chancenkarte)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/"),
     ("Date-Free CVs, Cover Letters, Cold Emails, LOIs & Referee Drafts", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/reusable_application_toolkit/"),
-    ("Standalone 2-Page Attachments (EN & DE B2 Dossiers)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/outbound_dossier_{en,de}_2026_12_29.pdf"),
+    ("Standalone 2-Page Technical Dossier (English)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/outbound_dossier_en_2026_12_29.pdf"),
+    ("Standalone 2-Page Technical Dossier (German B2)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/outbound_dossier_de_2026_12_29.pdf"),
     ("69 Individual Country x Topic Playbooks (19 folders)", "02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/country_topic_matrix/"),
     ("All 19 Startup Decks (117 pp.) & Business Plans v2 (104 pp.)", "02_commercial_and_startups/startup_portfolio_2026_12_28/"),
     ("Launch-Kit Regulatory & Country Registration Guides", "02_commercial_and_startups/direction6_launch_kit/"),
@@ -130,11 +132,27 @@ def fmt_size(b: int) -> str:
 
 def clean_text(s: str, max_len: int = 120) -> str:
     s = re.sub(r"\s+", " ", s or "").strip()
-    # Keep safe printable ASCII + basic Latin-1 letters
     s = s.encode("latin-1", errors="ignore").decode("latin-1")
     if len(s) > max_len:
         s = s[: max_len - 3].rstrip() + "..."
     return s
+
+
+def md_link(label: str, rel_path: str) -> str:
+    """Create a portable percent-encoded relative Markdown link."""
+    enc = quote(rel_path, safe="/_.-~+@()")
+    safe_label = label.replace("|", "\\|")
+    return f"[{safe_label}]({enc})"
+
+
+def tex_file_uri(rel_path: str) -> str:
+    """Create a TeX-safe RFC 3986 file:/// URI for hyperref."""
+    abs_str = str(TEMP_ROOT / rel_path)
+    if rel_path.endswith("/") and not abs_str.endswith("/"):
+        abs_str += "/"
+    enc = quote(abs_str, safe="/:_.-~+@()")
+    # Escape % so TeX does not treat %20 etc. as comment starts; hyperref restores literal %
+    return "file://" + enc.replace("%", r"\%")
 
 
 def read_md_title(p: Path) -> str:
@@ -155,7 +173,6 @@ def read_md_title(p: Path) -> str:
 
 
 def probe_pdf(p: Path):
-    """Returns (pages_str, title_str) safely with short timeout."""
     pages, title = "?", ""
     try:
         res = subprocess.run(
@@ -216,11 +233,17 @@ def tex_esc(s: str) -> str:
     out = out.replace("ENDASHTOK", "--")
     out = out.replace("/", r"/\allowbreak ")
     out = out.replace("-", r"-\allowbreak ")
-    # Restore dashes broken by "-" replacement
     out = out.replace(r"-\allowbreak -\allowbreak -", "---")
     out = out.replace(r"-\allowbreak -", "--")
     out = out.replace("@", r"@\allowbreak ")
     return out
+
+
+def tex_href_cell(display: str, rel_path: str) -> str:
+    if rel_path == "(root)":
+        return tex_esc(display)
+    uri = tex_file_uri(rel_path)
+    return r"\href{" + uri + "}{" + tex_esc(display) + "}"
 
 
 print(f"Scanning {TEMP_ROOT} (read-only)...")
@@ -234,7 +257,6 @@ doc_records = []  # (rel_path, top, ext, pages, size, mtime, desc)
 
 for dirpath, dirnames, filenames in os.walk(TEMP_ROOT, followlinks=False):
     dp = Path(dirpath)
-    # Count symlinks pointing to dirs, prune build dirs
     keep_dirs = []
     for dn in sorted(dirnames):
         full_d = dp / dn
@@ -268,7 +290,6 @@ for dirpath, dirnames, filenames in os.walk(TEMP_ROOT, followlinks=False):
         top_stats[top]["bytes"] += st.st_size
         top_stats[top]["exts"][ext] += 1
 
-        # Subfolder rollup up to depth 3
         if parts:
             for d in range(1, min(len(parts), 3) + 1):
                 sk = "/".join(parts[:d])
@@ -282,7 +303,6 @@ for dirpath, dirnames, filenames in os.walk(TEMP_ROOT, followlinks=False):
 
         rel_str = str(fp.relative_to(TEMP_ROOT))
         if ext in (".pdf", ".md", ".json"):
-            # Skip huge raw json files inside non-top dirs from detailed doc list unless notable
             if ext == ".json" and rel_str not in FILE_DESC and len(parts) > 3:
                 continue
             mtime = datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d")
@@ -303,9 +323,9 @@ for dirpath, dirnames, filenames in os.walk(TEMP_ROOT, followlinks=False):
 doc_records.sort(key=lambda r: r[0])
 now_str = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-# --- WRITE MARKDOWN ---
+# --- WRITE CLICKABLE MARKDOWN ---
 md = [
-    "# Master Live Context Catalog: `/home/kami/sentinel-docs/temp/`",
+    "# Master Live Context Catalog: `/home/kami/sentinel-docs/temp/` (Clickable Edition)",
     "",
     f"**Generated:** {now_str} (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  ",
     f"**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **{total_files:,}** files (**{fmt_size(total_bytes)}**)  ",
@@ -313,15 +333,17 @@ md = [
     f"**Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **{len(doc_records):,}**  ",
     f"**LaTeX Auxiliary Files Excluded from Detailed Listing:** {aux_skipped:,}",
     "",
+    "> **How to Open Links:** Click any path link in VS Code, Obsidian, Zensical, or your local Markdown viewer to open that exact file or directory immediately (portable relative links).",
+    "",
     "---",
     "",
-    "## 1. Quick-Find Cheat Sheet (\"Looking for X? Go Here!\")",
+    "## 1. Quick-Find Cheat Sheet (\"Looking for X? Click to Open!\")",
     "",
-    "| What You Are Looking For | Exact Path Inside `sentinel-docs/temp/` |",
+    "| What You Are Looking For | Clickable Path Inside `sentinel-docs/temp/` |",
     "| :--- | :--- |",
 ]
 for label, path_str in QUICK_FIND:
-    md.append(f"| **{label}** | `{path_str}` |")
+    md.append(f"| **{label}** | {md_link(path_str, path_str)} |")
 
 md += [
     "",
@@ -332,7 +354,8 @@ md += [
 ]
 for top in sorted(top_stats.keys()):
     s = top_stats[top]
-    md.append(f"| **`{top}`** | {s['files']:,} | {fmt_size(s['bytes'])} | {s['symlinks']} | {TOP_DESC.get(top, 'Additional folder inside temp/.')} |")
+    cell = f"**{md_link(top + '/', top + '/')}**" if top != "(root)" else "`(root)`"
+    md.append(f"| {cell} | {s['files']:,} | {fmt_size(s['bytes'])} | {s['symlinks']} | {TOP_DESC.get(top, 'Additional folder inside temp/.')} |")
 
 md += [
     "",
@@ -345,26 +368,27 @@ for sk in sorted(sub_stats.keys()):
     s = sub_stats[sk]
     top_exts = ", ".join(f"{e}:{c}" for e, c in s["exts"].most_common(3))
     desc = SUBDIR_DESC.get(sk, TOP_DESC.get(sk, "Project / archive subfolder."))
-    md.append(f"| `{sk}/` | {s['files']:,} | {fmt_size(s['bytes'])} | {top_exts} | {desc} |")
+    md.append(f"| {md_link(sk + '/', sk + '/')} | {s['files']:,} | {fmt_size(s['bytes'])} | {top_exts} | {desc} |")
 
 md += [
     "",
     "## 4. Complete Live Document Index (All `.pdf`, `.md` & Notable `.json` — Including `99_archive/`)",
     "",
-    "| Relative Path | Type | Pages | Size | Modified | Description |",
+    "| Clickable File Path | Type | Pages | Size | Modified | Description |",
     "| :--- | :---: | :---: | ---: | :---: | :--- |",
 ]
 for rel_str, top, ext, pages, sz, mtime, desc in doc_records:
-    md.append(f"| `{rel_str}` | `{ext}` | {pages} | {fmt_size(sz)} | {mtime} | {desc} |")
+    md.append(f"| {md_link(rel_str, rel_str)} | `{ext}` | {pages} | {fmt_size(sz)} | {mtime} | {desc} |")
 
 OUT_MD.write_text("\n".join(md) + "\n", encoding="utf-8")
 print(f"Wrote {OUT_MD} ({OUT_MD.stat().st_size:,} bytes)")
 
-# --- WRITE PURE B&W PDF (Exclude verbose 99_archive/ file rows from PDF to keep it crisp & printable!) ---
+# --- WRITE CLICKABLE PURE B&W PDF ---
 active_docs = [r for r in doc_records if r[1] != "99_archive"]
 archive_docs_cnt = len(doc_records) - len(active_docs)
 
-def make_lt(cspec, hdrs, rows, fsize=r"\scriptsize"):
+
+def make_lt(cspec, hdrs, rows, link_cols=(), fsize=r"\scriptsize"):
     lines = [
         r"\begingroup\setlength{\parskip}{0pt}" + fsize,
         r"\begin{longtable}{" + cspec + "}",
@@ -378,22 +402,33 @@ def make_lt(cspec, hdrs, rows, fsize=r"\scriptsize"):
         r"\endhead",
     ]
     for r in rows:
-        lines.append(" & ".join(tex_esc(c) for c in r) + r" \\")
+        cells = []
+        for idx, c in enumerate(r):
+            if idx in link_cols:
+                disp, target = c
+                cells.append(tex_href_cell(disp, target))
+            else:
+                cells.append(tex_esc(c))
+        lines.append(" & ".join(cells) + r" \\")
     lines += [r"\bottomrule", r"\end{longtable}", r"\endgroup"]
     return "\n".join(lines)
 
-qf_rows = [[lbl, ps] for lbl, ps in QUICK_FIND]
+
+qf_rows = [[lbl, (ps, ps)] for lbl, ps in QUICK_FIND]
 top_rows = [
-    [top, f"{top_stats[top]['files']:,}", fmt_size(top_stats[top]['bytes']), str(top_stats[top]['symlinks']), TOP_DESC.get(top, "Additional folder.")]
+    [(top + "/" if top != "(root)" else "(root)", top + "/" if top != "(root)" else "(root)"),
+     f"{top_stats[top]['files']:,}", fmt_size(top_stats[top]['bytes']),
+     str(top_stats[top]['symlinks']), TOP_DESC.get(top, "Additional folder.")]
     for top in sorted(top_stats.keys())
 ]
 sub_rows = [
-    [sk + "/", f"{sub_stats[sk]['files']:,}", fmt_size(sub_stats[sk]['bytes']), SUBDIR_DESC.get(sk, TOP_DESC.get(sk, "Subfolder."))]
+    [(sk + "/", sk + "/"), f"{sub_stats[sk]['files']:,}", fmt_size(sub_stats[sk]['bytes']),
+     SUBDIR_DESC.get(sk, TOP_DESC.get(sk, "Subfolder."))]
     for sk in sorted(sub_stats.keys())
     if not sk.startswith("99_archive/") or sk.count("/") <= 1
 ]
 doc_rows_pdf = [
-    [rel_str, f"{pages}" if ext == ".pdf" else ext.lstrip("."), fmt_size(sz), mtime, desc]
+    [(rel_str, rel_str), f"{pages}" if ext == ".pdf" else ext.lstrip("."), fmt_size(sz), mtime, desc]
     for rel_str, top, ext, pages, sz, mtime, desc in active_docs
 ]
 
@@ -410,9 +445,9 @@ tex = (
     r"\usepackage{parskip}" + "\n"
     r"\usepackage{titlesec}" + "\n"
     r"\usepackage{fancyhdr}" + "\n"
-    r"\usepackage[hidelinks,bookmarksopen=true]{hyperref}" + "\n"
+    r"\usepackage[colorlinks=false,bookmarksopen=true,pdfborder={0 0 0.5},pdfborderstyle={/S/U/W 0.5},filebordercolor={0.35 0.35 0.35},urlbordercolor={0.35 0.35 0.35},linkbordercolor={0.35 0.35 0.35}]{hyperref}" + "\n"
     r"\maxdeadcycles=1000" + "\n"
-    r"\hypersetup{pdftitle={Master Live Context Catalog: sentinel-docs/temp},pdfauthor={Kamran Saberifard}}" + "\n"
+    r"\hypersetup{pdftitle={Master Live Context Catalog (Clickable): sentinel-docs/temp},pdfauthor={Kamran Saberifard}}" + "\n"
     r"\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}[\titlerule]" + "\n"
     r"\titlespacing*{\section}{0pt}{8pt}{3pt}" + "\n"
     r"\setlength{\parindent}{0pt}" + "\n"
@@ -423,31 +458,32 @@ tex = (
     r"\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}" + "\n"
     r"\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}" + "\n"
     r"\pagestyle{fancy}\fancyhf{}" + "\n"
-    r"\fancyhead[L]{\footnotesize\textsc{Master Live Context Catalog --- /home/kami/sentinel-docs/temp/}}" + "\n"
+    r"\fancyhead[L]{\footnotesize\textsc{Master Live Context Catalog (Clickable) --- /home/kami/sentinel-docs/temp/}}" + "\n"
     r"\fancyhead[R]{\footnotesize\textsc{Scan: " + tex_esc(now_str) + r"}}" + "\n"
-    r"\fancyfoot[L]{\footnotesize Kamran Saberifard --- Blackbox Sentinel / Aryorithm (Pure B\&W Landscape Reference)}" + "\n"
+    r"\fancyfoot[L]{\footnotesize Kamran Saberifard --- Blackbox Sentinel / Aryorithm (Pure B\&W Clickable Landscape Reference)}" + "\n"
     r"\fancyfoot[R]{\footnotesize Page \thepage}" + "\n"
     r"\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}" + "\n"
     r"\begin{document}" + "\n"
     r"\begin{center}" + "\n"
-    r"{\Large\bfseries Master Live Context Catalog: \texttt{/home/kami/sentinel-docs/temp/}}\\[3pt]" + "\n"
+    r"{\Large\bfseries Master Live Context Catalog: \texttt{/home/kami/sentinel-docs/temp/} (Clickable Edition)}\\[3pt]" + "\n"
     r"\rule{\textwidth}{0.9pt}\\[2pt]" + "\n"
     r"\footnotesize\textbf{Scanned:} " + tex_esc(now_str)
     + r" \;|\; \textbf{Total Files:} " + f"{total_files:,}"
     + r" (" + tex_esc(fmt_size(total_bytes)) + r")"
     + r" \;|\; \textbf{Symlinks:} " + str(symlink_count)
-    + r" \;|\; \textbf{Active Documents Listed Below:} " + f"{len(active_docs):,}"
+    + r" \;|\; \textbf{Active Links Below:} " + f"{len(active_docs):,}"
     + r" \;|\; \textbf{Archive Rows in MD Only:} " + f"{archive_docs_cnt:,}"
     + r"\\[2pt]\rule{\textwidth}{0.4pt}\end{center}" + "\n"
-    r"\section{Quick-Find Cheat Sheet (Looking for X? Go Here!)}" + "\n"
-    + make_lt("L{8.8cm} L{17.8cm}", ["What You Are Looking For", "Exact Path Inside sentinel-docs/temp/"], qf_rows, r"\footnotesize") + "\n"
+    r"\footnotesize\textit{All underlined paths below are clickable \texttt{file:///} links opening directly from \texttt{/home/kami/sentinel-docs/temp/} in compatible PDF viewers (Evince, Okular, Chrome, Firefox, Acrobat).}" + "\n"
+    r"\section{Quick-Find Cheat Sheet (Click Any Path to Open)}" + "\n"
+    + make_lt("L{8.8cm} L{17.8cm}", ["What You Are Looking For", "Clickable Path Inside sentinel-docs/temp/"], qf_rows, link_cols=(1,), fsize=r"\footnotesize") + "\n"
     r"\section{Top-Level Directory Map (01\_ -- 99\_)}" + "\n"
-    + make_lt("L{4.8cm} R{1.5cm} R{1.9cm} R{1.4cm} L{16.5cm}", ["Directory", "Files", "Size", "Links", "Purpose / Description"], top_rows, r"\footnotesize") + "\n"
+    + make_lt("L{4.8cm} R{1.5cm} R{1.9cm} R{1.4cm} L{16.5cm}", ["Directory", "Files", "Size", "Links", "Purpose / Description"], top_rows, link_cols=(0,), fsize=r"\footnotesize") + "\n"
     r"\clearpage\section{Subfolder Inventory (Depth 1--3)}" + "\n"
-    + make_lt("L{10.5cm} R{1.5cm} R{1.9cm} L{12.2cm}", ["Folder Path", "Files", "Size", "Description"], sub_rows, r"\scriptsize") + "\n"
-    r"\clearpage\section{Complete Active Document Catalog (All .pdf, .md \& Top .json Outside 99\_archive/)}" + "\n"
-    r"\footnotesize\textit{Note: Historical files inside \texttt{99\_archive/} (" + f"{archive_docs_cnt:,}" + r" docs) are summarized above and cataloged individually inside \texttt{00\_MASTER\_TEMP\_CATALOG.md}.}" + "\n"
-    + make_lt("L{11.6cm} L{1.3cm} R{1.5cm} L{1.9cm} L{9.6cm}", ["Relative Path", "Pg/Typ", "Size", "Modified", "Live Description / Metadata"], doc_rows_pdf, r"\scriptsize") + "\n"
+    + make_lt("L{10.5cm} R{1.5cm} R{1.9cm} L{12.2cm}", ["Folder Path", "Files", "Size", "Description"], sub_rows, link_cols=(0,), fsize=r"\scriptsize") + "\n"
+    r"\clearpage\section{Complete Active Document Catalog (Clickable .pdf, .md \& Top .json Outside 99\_archive/)}" + "\n"
+    r"\footnotesize\textit{Note: Historical files inside \texttt{99\_archive/} (" + f"{archive_docs_cnt:,}" + r" docs) are summarized above and individually linked inside \href{" + tex_file_uri("00_MASTER_TEMP_CATALOG.md") + r"}{\texttt{00\_MASTER\_TEMP\_CATALOG.md}}.}" + "\n"
+    + make_lt("L{11.6cm} L{1.3cm} R{1.5cm} L{1.9cm} L{9.6cm}", ["Clickable Relative Path", "Pg/Typ", "Size", "Modified", "Live Description / Metadata"], doc_rows_pdf, link_cols=(0,), fsize=r"\scriptsize") + "\n"
     r"\end{document}" + "\n"
 )
 
