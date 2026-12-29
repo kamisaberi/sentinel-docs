@@ -1,0 +1,95 @@
+\documentclass[9pt,a4paper,landscape]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[a4paper,landscape,margin=1.2cm,top=1.5cm,bottom=1.4cm]{geometry}
+\usepackage{microtype}\usepackage{booktabs}\usepackage{longtable}\usepackage{array}
+\usepackage{enumitem}\usepackage{parskip}\usepackage{titlesec}\usepackage{fancyhdr}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\usepackage[colorlinks=false,bookmarksopen=true,pdfborder={0 0 0.5},pdfborderstyle={/S/U/W 0.5},filebordercolor={0.35 0.35 0.35}]{hyperref}
+\maxdeadcycles=1000
+\hypersetup{pdftitle={Independent Publication Launch Kit Roadmap (18 Non-prop17 Papers)},pdfauthor={Kamran Saberifard}}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.5pt plus 1pt minus 0pt}
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.14}\emergencystretch=2em
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Independent Publication Launch Kit --- 18 Non-prop17 Papers}}
+\fancyhead[R]{\footnotesize\textsc{Updated: 2026-12-29 18:19}}
+\fancyfoot[L]{\footnotesize Kamran Saberifard --- Mehr Astan University (Pure B\&W Schematic Roadmap)}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Independent Publication Roadmap \& Launch Kit (18 Non-prop17 Papers)}\\[2pt]
+\rule{\textwidth}{0.9pt}\\[2pt]
+\footnotesize\textbf{Excluded:} \texttt{prop17} (thesis-bound --- supervisor sign-off) \;|\; \textbf{Target Outreach:} EU / UK / AU / JP / KR (avoiding Aug~24, 2026 U.S.\ OFAC GL~G/\S560.544/\S560.554 freezes) \;|\; \textbf{APC Rule:} USD~0 Subscription / Hybrid Only\\[2pt]
+\rule{\textwidth}{0.4pt}\end{center}
+\section{1. Schematic 7-Stage Publication \& Ethical Collaboration Pipeline}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=black, line width=0.6pt, rectangle, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=3.9cm, fill=white},
+  dash/.style={draw=black, dashed, line width=0.8pt, rectangle, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=3.9cm, fill=white},
+  arr/.style={-{Latex[length=2mm,width=1.4mm]}, line width=0.6pt, draw=black}
+]
+  \node[box] (s0) at (0,0) {\textbf{19 Distinct Papers}\\(Dec~29, 2026 Verified)};
+  \node[dash] (quar) at (0,-1.8) {\textbf{prop17 QUARANTINE}\\Thesis-Bound --- EXCLUDED\\10-Sec Supervisor Sign-Off};
+  \node[box] (s1) at (4.7,0) {\textbf{Stage 1: Ethics Audit}\\Confirm zero supervisor input\\(\texttt{templates/05\_...})};
+  \node[box] (s2) at (9.4,0) {\textbf{Stage 2: Overlap Guard}\\Pick 1 PDF/paper only!\\Check \#04/\#10 vs.\ prop17};
+  \node[box] (s3) at (14.1,0) {\textbf{Stage 3: Preprint DOI}\\CERN/Zenodo (CC-BY-4.0)\\or SSRN (check double-blind)};
+  \node[box] (s4) at (14.1,-1.8) {\textbf{Stage 4: Mirror Profile}\\ORCID + Scholar +\\ResearchGate (no spam DMs)};
+  \node[box] (s5) at (9.4,-1.8) {\textbf{Stage 5: Collab Outreach}\\10--15 EU/UK/AU/JP/KR emails\\(Skip US OFAC freezes!)};
+  \node[box] (ext) at (4.7,-1.8) {\textbf{Real Extension (Joint)}\\Z3/Lean~4, ARM64/TPM~2.0,\\HIL, clinical CSI, fuzzing};
+  \node[box] (s6) at (4.7,-3.55) {\textbf{Stage 6: Zero-APC Submit}\\Elsevier / Springer / IEEE\\USD~0 Subscription Track};
+  \node[box] (s7) at (11.7,-3.55) {\textbf{Stage 7: Mobility Leverage}\\Save ``Under Review'' Receipt + DOI\\$\rightarrow$ PhD / CYBERSURE / GTV / AU~858};
+
+  \draw[arr] (s0) -- node[left,font=\tiny]{prop17} (quar);
+  \draw[arr] (s0) -- node[above,font=\tiny]{18 indep.} (s1);
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+  \draw[arr] (s3) -- (s5);
+  \draw[arr] (s5) -- node[above,font=\tiny]{partner} (ext);
+  \draw[arr] (ext) -- (s6);
+  \draw[arr] (s5) |- node[pos=0.72,below,font=\tiny]{or solo} (s6);
+  \draw[arr] (s6) -- (s7);
+\end{tikzpicture}
+\end{center}
+
+\footnotesize\textbf{Execution Priority Order:} Launch first: \textbf{\#09 WiFi CSI Health} (zero dual-use risk), \textbf{\#02 Paper~C~v2} (libFuzzer), \textbf{\#01 Track~1} (.spkg eBPF/Wasm3), and \textbf{\#05 Paper~B~v2} (calibrated edge AI). Check overlap with \texttt{prop17} on \textbf{\#04} \& \textbf{\#10}, and check internal pairs (\textbf{\#06$\leftrightarrow$\#16}, \textbf{\#07$\leftrightarrow$\#15}, \textbf{\#08$\leftrightarrow$\#11}). All paper titles and ``Brief'' labels below are clickable relative links.
+\clearpage\section{2. All 18 Independent Papers --- Clickable Action Queue}
+\begingroup\setlength{\parskip}{0pt}\scriptsize
+\begin{longtable}{L{0.6cm} L{1.2cm} L{2.0cm} L{11.0cm} L{1.2cm} L{8.2cm}}
+\toprule
+\textbf{\#} & \textbf{Wave} & \textbf{Tier} & \textbf{Paper (Click Title to Open Canonical PDF)} & \textbf{Brief} & \textbf{Primary Zero-APC Target} \\
+\midrule\endfirsthead\toprule
+\textbf{\#} & \textbf{Wave} & \textbf{Tier} & \textbf{Paper (Click Title to Open Canonical PDF)} & \textbf{Brief} & \textbf{Primary Zero-APC Target} \\
+\midrule\endhead
+01 & Wave 1 & Tier S & \href{run:../thesis_and_preprints/same_machine_spkg_bytecode_hotpatch_papers/elsevier/main.pdf}{Track 1 (Paper A): .spkg Bytecode Hot-Patching (eBPF + Rust Wasm3)} & \href{run:briefs/01_track1_spkg_ebpf_wasm3_collab_brief.pdf}{Brief} & Elsevier Computers \& Security \\
+02 & Wave 1 & Tier S & \href{run:../thesis_and_preprints/same_machine_libfuzzer_dissectors_papers/elsevier/main.pdf}{Paper C v2: Sanitized libFuzzer + 10K -O3 Protocol Dissectors} & \href{run:briefs/02_paper_c_v2_libfuzzer_dissectors_collab_brief.pdf}{Brief} & IEEE TDSC /\allowbreak  Elsevier Computers \& Security \\
+03 & Wave 1 & Tier S & \href{run:../thesis_and_preprints/same_machine_kernel_ebpf_benchmark_papers/elsevier/main.pdf}{Project \#1: Kernel eBPF/\allowbreak XDP \& Synchronous W\^{}X Enforcement} & \href{run:briefs/03_project1_kernel_ebpf_xdp_collab_brief.pdf}{Brief} & Elsevier Computers \& Security /\allowbreak  IEEE TDSC \\
+04 & Wave 1 & Tier S & \href{run:../thesis_and_preprints/same_machine_ot_cps_benchmark_papers/elsevier/main.pdf}{Project \#0: Unified OT Wire, Flow/\allowbreak ASDU \& HIL CPS Benchmark} & \href{run:briefs/04_project0_ot_cps_wire_collab_brief.pdf}{Brief} & IEEE TIFS /\allowbreak  Elsevier Computers \& Security \\
+05 & Wave 2 & Tier A+ /\allowbreak  Borderline S & \href{run:../thesis_and_preprints/same_machine_real_l3_onnx_100pillar_papers/elsevier/main.pdf}{Paper B v2: Real L3 ONNX 100-Pillar Calibrated Edge AI} & \href{run:briefs/05_paper_b_v2_real_l3_onnx_collab_brief.pdf}{Brief} & Elsevier EAAI /\allowbreak  Computers \& Security /\allowbreak  JISA \\
+06 & Wave 2 & Tier A & \href{run:../thesis_and_preprints/same_machine_soc_siem_benchmark_papers/elsevier/main.pdf}{SOC /\allowbreak  SIEM Same-Machine Benchmark Suite} & \href{run:briefs/06_soc_siem_benchmark_collab_brief.pdf}{Brief} & Elsevier Computers \& Security /\allowbreak  JISA \\
+07 & Wave 2 & Tier A & \href{run:../thesis_and_preprints/same_machine_genai_copilot_benchmark_papers/elsevier/main.pdf}{GenAI Copilot Same-Machine Benchmark Suite} & \href{run:briefs/07_genai_copilot_benchmark_collab_brief.pdf}{Brief} & Elsevier EAAI /\allowbreak  Computers \& Security \\
+08 & Wave 2 & Tier A & \href{run:../thesis_and_preprints/same_machine_realtime_xai_benchmark_papers/elsevier/main.pdf}{Real-Time Explainable AI (XAI) Same-Machine Benchmark} & \href{run:briefs/08_realtime_xai_benchmark_collab_brief.pdf}{Brief} & Elsevier EAAI /\allowbreak  Expert Systems with Applications \\
+09 & Wave 2 & Tier A (Fast Civil Win) & \href{run:../thesis_and_preprints/same_machine_wifi_csi_health_papers/elsevier/main.pdf}{WiFi CSI Health Sensing Benchmark Suite} & \href{run:briefs/09_wifi_csi_health_collab_brief.pdf}{Brief} & Elsevier Pervasive \& Mobile Computing /\allowbreak  Biomedical Signal Processing (USD 0) \\
+10 & Wave 2 & Tier A & \href{run:../thesis_and_preprints/project5_aerospace_robotics_benchmark_papers/elsevier/main.pdf}{Project \#5: Aerospace \& Robotics Safety Benchmark Suite} & \href{run:briefs/10_project5_aerospace_robotics_collab_brief.pdf}{Brief} & Elsevier Aerospace Science \& Tech /\allowbreak  Robotics \& Autonomous Systems (USD 0) \\
+11 & Wave 3 & Tier A & \href{run:../thesis_and_preprints/journal_prop04/elsevier/main.pdf}{Journal Prop \#04: Explainable AI for Water Infrastructure} & \href{run:briefs/11_journal_prop04_xai_water_collab_brief.pdf}{Brief} & Elsevier (USD 0 Subscription  pick Elsevier OR MDPI, NEVER both!) \\
+12 & Wave 3 & Tier A & \href{run:../thesis_and_preprints/journal_prop05/elsevier/main.pdf}{Journal Prop \#05: OOD Detection \& Honeynet Telemetry} & \href{run:briefs/12_journal_prop05_ood_honeynet_collab_brief.pdf}{Brief} & Elsevier Computers \& Security /\allowbreak  JISA (USD 0  NOT both Elsevier \& MDPI!) \\
+13 & Wave 3 & Tier A & \href{run:../thesis_and_preprints/journal_prop21/elsevier/main.pdf}{Journal Prop \#21: Counterfactual Control Barrier Functions (CBF)} & \href{run:briefs/13_journal_prop21_counterfactual_cbf_collab_brief.pdf}{Brief} & Elsevier Automatica /\allowbreak  Control Eng. Practice /\allowbreak  MSSP (USD 0  pick 1 venue!) \\
+14 & Wave 3 & Tier A & \href{run:../thesis_and_preprints/journal_prop22/elsevier/main.pdf}{Journal Prop \#22: Disentangled Beta-VAE Representation Safety} & \href{run:briefs/14_journal_prop22_disentangled_bvae_collab_brief.pdf}{Brief} & Elsevier Neural Networks /\allowbreak  Pattern Recognition /\allowbreak  EAAI (USD 0  pick 1!) \\
+15 & Wave 3 & Tier A & \href{run:../thesis_and_preprints/journal_prop26/elsevier/main.pdf}{Journal Prop \#26: TRiSM \& CBF-Bounded AI Copilot} & \href{run:briefs/15_journal_prop26_trism_cbf_copilot_collab_brief.pdf}{Brief} & Elsevier Computers \& Security /\allowbreak  EAAI (USD 0  pick Elsevier OR MDPI!) \\
+16 & Wave 3 & Tier A & \href{run:../thesis_and_preprints/journal_sentinel_sovereign_soc/main.pdf}{Journal: Sentinel Sovereign Air-Gapped SOC} & \href{run:briefs/16_journal_sentinel_sovereign_soc_collab_brief.pdf}{Brief} & Elsevier Computers \& Security /\allowbreak  JISA \\
+17 & Wave 4 & Tier B (Hold Until Wave 1-2 DOIs) & \href{run:../thesis_and_preprints/sok_projects0_to_6_and_sovereign_cps/main.pdf}{SoK: Projects \#0-\#6 \& Sovereign CPS Synthesis} & \href{run:briefs/17_sok_projects0_to_6_collab_brief.pdf}{Brief} & Submit AFTER \#01-\#10 have preprint DOIs /\allowbreak  acceptances (ACM CSUR /\allowbreak  IEEE ComST /\allowbreak  Elsevier CSR) \\
+18 & Wave 4 & Tier B (Instant DOI Anchor) & \href{run:../thesis_and_preprints/preprint_industrial_qualification_v2/main.pdf}{Preprint: Industrial Qualification v2 Technical Report (23 pp.)} & \href{run:briefs/18_preprint_industrial_qualification_v2_collab_brief.pdf}{Brief} & Open DOI Preprint (CERN /\allowbreak  Zenodo + SSRN) for instant citations \\
+\bottomrule\end{longtable}\endgroup
+\section{3. Included Reusable Templates (\texttt{templates/}) \& Key Rules}
+\begin{itemize}
+  \item \textbf{01 Zenodo / SSRN Checklist:} Reserve DOI, CC-BY-4.0, one PDF per distinct paper, check double-blind conference rules first.
+  \item \textbf{02 Ethical Co-Author Rules \& Follow-Ups:} COPE/IEEE/Elsevier anti-gift-authorship rule, written CRediT role memo, EU/UK/AU/JP/KR focus, 10--15 targeted emails/paper, 12-day follow-up.
+  \item \textbf{03 ResearchGate / ORCID / Scholar Guide:} Mirror live DOIs passively; never spam DMs.
+  \item \textbf{04 Zero-APC Journal Checklist:} USD~0 subscription/hybrid track only; NEVER submit Elsevier + MDPI simultaneously; save every ``Under Review'' receipt.
+  \item \textbf{05 Non-Thesis Independence Audit:} Keep \texttt{prop17} strictly separate and confirm zero supervisor contribution before solo posting.
+\end{itemize}
+\end{document}

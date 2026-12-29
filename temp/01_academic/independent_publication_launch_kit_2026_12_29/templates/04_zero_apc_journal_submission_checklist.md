@@ -1,0 +1,8 @@
+# Template 04: Zero-APC Journal Submission Checklist (USD 0 Track From Iran)
+
+1. **Select Subscription / Hybrid Non-OA Track (USD 0 APC):** Never select Gold Open Access requiring credit-card/wire fees from Iran unless a verified full institutional waiver is confirmed in writing. Best zero-APC families: **Elsevier** (*Computers & Security*, *JISA*, *EAAI*, *RESS*, *MSSP*, *Control Eng. Practice*, *Pervasive & Mobile Computing*), **Springer**, and **IEEE Transactions** (*TDSC*, *TIFS*, *TII*, *T-RO*, *TAES*, *JBHI*, *TNSM*, *TNNLS*).
+2. **Strict One-Venue-Per-Paper Rule:** Submit **exactly ONE** formatted PDF per distinct paper (NEVER submit both `elsevier/main.pdf` and `mdpi/main.pdf`, or both IEEE and USENIX simultaneously!).
+3. **Mandatory Overlap & Preprint Disclosure in Cover Letter:** Explicitly disclose the Zenodo/SSRN preprint DOI and any companion related benchmark manuscripts (`#04 <-> prop17`, `#06 <-> #16`, `#07 <-> #15`, `#08 <-> #11`, `#10 <-> prop17`).
+4. **Honesty & Environment Disclosure:** Confirm hardware/L4 absences honestly (no local TPM 2.0, ARM64, BlueField-3, TDX/SEV-SNP, Z3/Lean 4, zk-STARK) and keep Paper B v2's `31 L3-EMPIRICAL / 69 L3-DOMAIN-PROXY` split intact.
+5. **Suggested Reviewers (4–5 Real Experts):** Pick active EU/UK/AU/JP/KR postdocs/faculty who published closely related papers (zero personal conflicts of interest, no fabricated emails!).
+6. **Save Every Submission Receipt:** Archive the Editorial Manager / ScholarOne PDF receipt + Manuscript ID + *"Under Review"* screenshot inside `01_academic/` — valuable proof for PhD, scholarship, UK Global Talent, and Australia Subclass 858 applications.
