@@ -566,7 +566,7 @@ def render_ch_tex(title, blocks):
             out.append(" & ".join(r"\textbf{" + tex_esc(h) + "}" for h in hdrs) + r" \\")
             out.append(r"\midrule")
             for r in rows:
-                out.append(" & ".join(tex_esc(c) for c in r) + r" \\")
+                out.append(" & ".join(("{" + tex_esc(c) + "}" if c.lstrip().startswith("[") else tex_esc(c)) for c in r) + r" \\")
             out.append(r"\bottomrule")
             out.append(r"\end{tabular}\par\vspace{4pt}")
     out.append(r"\clearpage")
