@@ -1,8 +1,8 @@
 # Main Files Index (Click Any Title to Open)
 
-**Updated:** 2026-12-30 16:21 | **Main Files:** **206** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
+**Updated:** 2026-12-30 16:23 | **Main Files:** **211** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
 
-## 1. Mobility, Relocation, Visa, Job & PhD Suite (16)
+## 1. Mobility, Relocation, Visa, Job & PhD Suite (21)
 
 | Document (Click to Open) | Pg / Type | Size | Modified |
 | :--- | :---: | ---: | :---: |
@@ -18,6 +18,11 @@
 | **[Reusable Kit 02: PhD, RSE, Scholarships & Referees](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/reusable_application_toolkit/02_phd_rse_and_scholarship_kit.pdf)** | 2 | 291.1 KB | 2026-12-29 |
 | **[Reusable Kit 03: Co-Founder Brief & Freelance LOI](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/reusable_application_toolkit/03_cofounder_freelance_and_advisory_kit.pdf)** | 2 | 377.5 KB | 2026-12-29 |
 | **[2D Country x Topic Matrix Index (69 playbooks)](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/country_topic_matrix/00_2d_matrix_index.pdf)** | 3 | 181.0 KB | 2026-12-29 |
+| **[Final PDF: CYBERSURE Motivation Letter (386/500w)](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/01_cybersure_motivation_letter.pdf)** | 1 | 33.7 KB | 2026-12-30 |
+| **[Final PDF: CYBERSURE Video Link ONLY (blank slot)](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/02_cybersure_video_link_ONLY.pdf)** | 1 | 36.9 KB | 2026-12-30 |
+| **[Final PDF: Stipendium Hungaricum 1st (ELTE)](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/03a_stipendium_hungaricum_choice1.pdf)** | 1 | 35.9 KB | 2026-12-30 |
+| **[Final PDF: Stipendium Hungaricum 2nd (BME/CrySyS)](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/03b_stipendium_hungaricum_choice2.pdf)** | 1 | 35.5 KB | 2026-12-30 |
+| **[Final PDF: Germany Chancenkarte Motivation (DE)](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/04_germany_chancenkarte_motivationsschreiben_de.pdf)** | 1 | 87.2 KB | 2026-12-30 |
 | **[Priority Draft: CYBERSURE Letter (<500 words)](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/01_cybersure_motivation_letter_under_500w.md)** | md | 2.9 KB | 2026-12-29 |
 | **[Priority Draft: CYBERSURE 1-Min Video Script](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/02_cybersure_1min_video_script.md)** | md | 941 B | 2026-12-29 |
 | **[Priority Draft: Stipendium Hungaricum Embassy Email](02_commercial_and_startups/relocation_and_visa_master_playbook_2026_12_29/priority_submissions_2026_12_29/03_stipendium_hungaricum_embassy_inquiry.md)** | md | 953 B | 2026-12-29 |
