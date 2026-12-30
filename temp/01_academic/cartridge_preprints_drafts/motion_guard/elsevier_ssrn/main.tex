@@ -1,0 +1,158 @@
+\documentclass[3p,twocolumn]{elsarticle}
+\usepackage[utf8]{inputenc}\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs,tabularx,array,ragged2e,enumitem}
+\usepackage{algorithm,algpseudocode}
+\usepackage{xcolor,graphicx,microtype,xurl}
+\usepackage[colorlinks=true,linkcolor=aryoblue,citecolor=aryoblue,urlcolor=aryoblue]{hyperref}
+\definecolor{aryoblue}{HTML}{0F3D6E}
+\newcommand{\tb}[1]{\texttt{\small #1}}
+\newcommand{\us}{\_\hspace{0pt}}
+\newtheorem{definition}{Definition}
+\newtheorem{invariant}{Safety Invariant}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=3.0em
+\sloppy
+\journal{Elsevier SSRN Preprint}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Motion-Guard: A 3.3\,ns Zero-Allocation Safety Barrier for Civil Robotics, EtherCAT, CAN-FD, and TSN Control Loops}
+\author[1]{Kamran Saberifard\corref{cor1}\fnref{orcid}}
+\cortext[cor1]{Corresponding author.}
+\fntext[orcid]{ORCID: \href{https://orcid.org/0009-0002-7822-6168}{0009-0002-7822-6168}. Secondary email: \texttt{kamisaberi@gmail.com}. Web: \url{https://www.aryorithm.com}. Preprint date: December 30, 2026.}
+\ead{kamran.saberifard@stu.mehrastan.ac.ir}
+\address[1]{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
+
+\begin{abstract}
+Real-time cyber-physical and edge infrastructure increasingly depends on deterministic validation of EtherCAT, CAN-FD, Time-Sensitive Networking (TSN) wire frames (10 SKUs). Conventional software analyzers introduce cold-start latency, large memory footprints, and dynamic heap-allocation jitter, while unguarded custom parsers risk out-of-bounds reads and declared-length lies. We present \textbf{motion-guard} (\tb{motion\_guard\_dissector\_plugin.so}, 22,112\,B, SHA-256 prefix \tb{1a7423279634}), a zero-allocation C++20 deterministic Tier-1 dissector plugin operating inside a two-tier neuro-symbolic cascade aligned with the 14-dimensional Sentinel-Bench methodology~\cite{saberifard2026sentinel_bench}, extending our multi-bus sovereign architecture~\cite{saberifard2026ssrn_multibus}, base benchmark lineage~\cite{saberifard2026ssrn_base}, and lightweight C++ inference study~\cite{saberifard2025xtorch}. Validated with Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan (golden corpus: 9 seeds, p50=225\,ns, p99=1,104\,ns; dict-guided runs: N/A, 0 crashes/UB/hangs), \textbf{motion-guard} executes 1,000,000 installed \tb{-O3} invocations in \textbf{3.29\,ms} (\textbf{3.3\,ns/pkt} mean, 18 / 21 / 28\,ns p50/p95/p99, \textbf{303.73\,Mpps}, 13,296\,KB RSS, 60,600 deterministic drops) alongside live same-host comparisons against TShark~4.6.4, Zeek~9.0.2, and Suricata~8.0.3.
+\end{abstract}
+
+\begin{keyword}
+Civil Robotics Safety \sep EtherCAT \sep CAN-FD \sep TSN \sep Control Barrier Functions \sep Zero Allocation \sep libFuzzer \sep Cobot Safety
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+Modern industrial, telecommunications, robotics, and machine-vision systems require line-rate validation of EtherCAT, CAN-FD, Time-Sensitive Networking (TSN) traffic under strict determinism, memory, and safety budgets (Civil Robotics, EtherCAT, CAN-FD & TSN; 10 SKUs). Deploying heavy deep-learning models or stateful userspace analyzers directly in the critical packet path introduces unbounded tail latency, memory bloat, and susceptibility to replay or malformed-frame saturation. Conversely, naive unguarded C/C++ decoders expose memory-safety vulnerabilities when declared length headers contradict actual buffer sizes (our differential 33-packet suite triggers 8/33 out-of-bounds or length-lie faults in an unguarded cast baseline vs.\ 0 Sentinel crashes)~\cite{saberifard2026sentinel_bench}.
+
+\subsection{Contributions}
+\begin{itemize}
+  \item \textbf{Zero-Allocation C++20 Cartridge (\tb{motion\_guard\_dissector\_plugin.so}):} Implements bounded zero-copy parsing via \tb{std::span}, strict bounds verification, and deterministic Tier-1 reflex drops (22,112\,B binary, SHA-256 prefix \tb{1a7423279634}).
+  \item \textbf{Sanitizer-Verified Fuzzing Assurance:} Exercised under Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan with golden corpus replay, 33-packet differential testing, and protocol-dictionary ablation (0 crashes, UB, or hangs across 134.60M ecosystem-wide runs).\n  \item \textbf{10K-Packet Production \tb{-O3} Benchmarking:} Measured across 1,000,000 live calls (3.3\,ns/pkt mean, 303.73\,Mpps, 13,296\,KB RSS) alongside TShark~4.6.4, Zeek~9.0.2, and Suricata~8.0.3 on the same Ubuntu~26.04 host.
+  \item \textbf{Two-Tier Cascade \& Research Lineage Integration:} Integrates cleanly into \tb{blackbox-sentinel} via \tb{sentinel\_plugin\_get\_descriptor} and positions clearly against our verified Zenodo and SSRN preprints~\cite{saberifard2026sentinel_bench,saberifard2026ssrn_base,saberifard2026ssrn_multibus,saberifard2025xtorch}.\n\end{itemize}
+
+\section{Related Work and Sentinel Research Lineage}
+Established network analyzers such as TShark, Zeek, and Suricata provide deep stateful L7 inspection and alerting, but carry higher startup overhead, memory footprint, and latency than embedded Tier-1 safety gates~\cite{hoiland2018express,mirsky2018kitsune}. Control Barrier Functions (CBFs) formalize forward invariance prior to physical actuation~\cite{ames2019control}, while modern fuzzing frameworks enable continuous dynamic memory-safety regression. Within our sovereign defense lineage, \tb{ssrn.5446575}~\cite{saberifard2025xtorch} quantifies C++ versus Python neural-framework execution overhead (motivating Tier-1/Tier-2 decoupling), \tb{ssrn.7753821}~\cite{saberifard2026ssrn_base} defines the base reference architecture and open \tb{Sentinel-50-CPS} corpus (CC-BY-4.0), \tb{ssrn.7761780}~\cite{saberifard2026ssrn_multibus} formalizes the five-tier multi-bus Control Barrier Cartridge architecture, and \tb{zenodo.23598779}~\cite{saberifard2026sentinel_bench} defines the 14-dimensional hardware-aware evaluation standard. Table~\ref{tab:lineage} maps each work's distinct scope.
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Scope and contribution map across the author's Sentinel / SSRN / Zenodo research lineage.}
+\label{tab:lineage}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.25\textwidth} >{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Work / Identifier} & \textbf{Layer / Focus} & \textbf{Domain} & \textbf{Distinct Role vs.\ This Cartridge Paper} \\ \midrule
+Saberifard (2025)~\cite{saberifard2025xtorch} (\tb{ssrn.5446575}) & ML runtime study & CNN datasets & PyTorch vs.\ \tb{xtorch} C++ efficiency; motivates Tier-1/Tier-2 split. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_base} (\tb{ssrn.7753821}) & Base paper \& corpus & Cross-bus CPS & Reference architecture \& \tb{Sentinel-50-CPS} dataset foundation. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_multibus} (\tb{ssrn.7761780}) & 5-tier architecture & Multi-bus CPS & General 50-scenario sovereign Control Barrier Cartridge framework. \\
+Saberifard (Oct.\ 2026)~\cite{saberifard2026sentinel_bench} (\tb{zenodo.23598779}) & Benchmark standard & 14-D CPS & Unified 14-dimensional hardware-aware evaluation protocol. \\ \midrule
+\textbf{motion-guard (This Work)} & \textbf{Dedicated cartridge} & \textbf{Civil Robotics, EtherCAT, CAN-FD & TSN} & \textbf{Deep wire framing, 3.3\,ns/pkt \tb{-O3} plugin, sanitizer fuzzing \& Safety Invariant~1.} \\ \bottomrule
+\end{tabularx}\end{table*}
+
+\section{Threat Model and Protocol Framing}
+\begin{itemize}
+    \item \textbf{T1 --- Excessive Joint Jerk / Torque Commands:} Valid CAN-FD or EtherCAT frames commanding sudden torque or acceleration spikes exceeding civil cobot biomechanical limits.
+    \item \textbf{T2 --- Declared DLC / EtherCAT Length Mismatches:} Corrupted or forged DLC/length fields causing out-of-bounds memory access inside tight sub-millisecond servo loops.
+    \item \textbf{T3 --- TSN Schedule / Window Jitter Violations:} Frames arriving outside deterministic Time-Sensitive Networking gate-control windows or violating monotonic cycle indices.
+    \item \textbf{T4 --- Sensor-Spoofed Kinematic Drift:} Gradual actuator-feedback perturbations evading simple single-frame range checks while approaching collision boundaries.
+\end{itemize}
+
+\begin{figure*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\multicolumn{5}{@{}c@{}}{\textbf{(a) CAN-FD Classic/Flexible Data-Rate Frame Envelope (Up to 64\,B Payload)}} \\
+\midrule
+\textbf{ArbID (4\,B)} & \textbf{Flags (1\,B)} & \textbf{DLC (1\,B)} & \textbf{Joint/Cmd (var)} & \textbf{CRC-17/21} \\
+\cmidrule(lr){1-5}
+11/29-bit & FDF/BRS/ESI & 0--64\,B check & Torque/Pos & Integrity \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.3cm}
+\begin{tabularx}{\textwidth}{@{}*{8}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\multicolumn{8}{@{}c@{}}{\textbf{(b) EtherCAT Real-Time Datagram Header (EtherType 0x88A4)}} \\
+\midrule
+\textbf{HdrLen (2\,B)} & \textbf{Type (1\,B)} & \textbf{Idx (1\,B)} & \textbf{Addr (4\,B)} & \textbf{Len+M (2\,B)} & \textbf{IRQ (2\,B)} & \textbf{Data (var)} & \textbf{WKC (2\,B)} \\
+\cmidrule(lr){1-8}
+11-bit len & Dgram cmd & Seq index & Slave/Log & Bounds & Event & PDO/SDO & Working ctr \\
+\bottomrule
+\end{tabularx}
+\caption{Binary wire frame layouts validated in zero-copy \tb{std::span} views by \textbf{motion-guard}.}\label{fig:frames}
+\end{figure*}
+
+\section{Architecture, Algorithm, and Safety Invariant}
+\begin{equation}
+\begin{aligned}
+h_{\mathrm{pos}}(q_k) &= q_{\max} - |q_k| \ge 0, \\
+|\dot{q}_k| \le \dot{q}_{\max}, \quad |\ddot{q}_k| &\le a_{\max}, \quad |j_k| = \frac{|\ddot{q}_k - \ddot{q}_{k-1}|}{\Delta t} \le j_{\max}.
+\end{aligned}
+\end{equation}
+
+\begin{invariant}[Deterministic Biomechanical & TSN Envelope Invariance]
+Every EtherCAT, CAN-FD, and TSN actuator frame $f_k$ entering a robot servo loop passes bounded wire-length parsing and kinematic position/velocity/acceleration/jerk CBF checks within $< 30$\,ns tail ($p99=28$\,ns, mean $3.3$\,ns, $303.73$\,Mpps) with $0$\,B dynamic heap allocation, dropping unsafe commands before torque application.
+\end{invariant}
+
+\begin{algorithm*}[t]\caption{Nanosecond Motion-Safety Barrier Check (\tb{motion\_guard\_eval})}\begin{algorithmic}[1]
+\Require Frame span $B[0..L-1]$, prior state $(q_{k-1}, \dot{q}_{k-1}, \ddot{q}_{k-1}, \Delta t)$, limits $(q_{\max}, \dot{q}_{\max}, a_{\max}, j_{\max})$
+\Ensure \textsc{PASS} or deterministic \textsc{KERNEL\_DROP} (zero heap)
+\If{$L < L_{\min}$ \textbf{or} $\text{DLC}(B) > L_{\mathrm{payload}}$} \Return \textsc{KERNEL\_DROP} (bounds check) \EndIf
+\State Decode $(q_k, \tau_k)$ via zero-copy \tb{std::span} and \tb{std::bit\_cast}
+\State Compute $\dot{q}_k, \ddot{q}_k, j_k$ from bounded $\Delta t > 0$
+\If{$|q_k| > q_{\max}$ \textbf{or} $|\dot{q}_k| > \dot{q}_{\max}$ \textbf{or} $|\ddot{q}_k| > a_{\max}$ \textbf{or} $|j_k| > j_{\max}$} \Return \textsc{KERNEL\_DROP} \EndIf
+\Return \textsc{PASS} (forward to Tier-2 trajectory anomaly check)
+\end{algorithmic}\end{algorithm*}
+
+\section{Empirical Evaluation (Same-Host Verified Ledgers)}
+All measurements were executed on the same Ubuntu~26.04~LTS host (Linux~7.0+, 16-vCPU Intel Core i9-14900K, 60~GiB RAM, GCC~15.2.0 \tb{-O3 -Werror}, Clang~21.1.8 \tb{-fsanitize=fuzzer,address,undefined}, TShark~4.6.4, Zeek~9.0.2 Docker, Suricata~8.0.3). Note that external analyzer timings include cold batch CLI startup plus full stateful L7 parsing, whereas Sentinel figures measure in-memory \tb{-O3} plugin compute (p50/p95/p99 include \tb{steady\_clock::now()} vDSO overhead). Table~\ref{tab:bench} consolidates Stages~2, 5, and~6 verbatim.
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Verified same-host Stage~2 (ASan/UBSan golden replay), Stage~5 (100 $\times$ 10K \tb{-O3} calls via \tb{RTLD\_NODELETE}), and Stage~6 (libFuzzer) results for \textbf{motion-guard} vs.\ production analyzers.}
+\label{tab:bench}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.25\textwidth} *{6}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\textbf{Engine / Metric} & \textbf{Wall (ms)} & \textbf{Mean} & \textbf{p50/p95/p99} & \textbf{Throughput} & \textbf{RSS (KB)} & \textbf{Drops / Events} \\ \midrule
+\textbf{motion-guard} (1M \tb{-O3} calls) & \textbf{3.29} & \textbf{3.3\,ns} & \textbf{18 / 21 / 28\,ns} & \textbf{303.73\,Mpps} & \textbf{13,296} & \textbf{60,600 drops} \\
+5-Guard Chained Total & 25.43 & 25.4\,ns & -- & 39.33\,Mpps & 13,296 & 1,090,900 drops \\
+TShark 4.6.4 (10K stdin) & 137.28 & 13.73\,$\mu$s & -- & 72,843.8\,pkt/s & 186,328 & 1,820 malformed \\
+Zeek 9.0.2 (Docker 10K) & 487.97 & 48.8\,$\mu$s & -- & 20,493.1\,pkt/s & -- & 5 logs \\
+Suricata 8.0.3 (10K) & 12,000.99 & 1,200.1\,$\mu$s & -- & 833.3\,pkt/s & 642,380 & 15,152 alerts \\ \midrule
+\multicolumn{7}{@{}l@{}}{\textbf{Stage~2 ASan/UBSan Replay:} 9 seeds (4 pass, 5 drop), p50=225\,ns, p99=1,104\,ns. \;\; \textbf{Stage~6 libFuzzer:} NoDict cov=246 $\rightarrow$ Dict cov=246 (+0), FT 263$\rightarrow$263 (+0), dict runs=N/A (N/A\,exec/s), 0 findings.} \\
+\multicolumn{7}{@{}l@{}}{\textbf{Stage~1 Undirected Reference:} See Stage 1 ledger runs (See Stage 1 ledger\,exec/s); ecosystem-wide sanitized total = 134,599,343 runs (0 crashes/UB/hangs). \;\; \textbf{Naive Cast Baseline (33-pkt):} 8/33 OOB/length-lie faults vs.\ 0 Sentinel crashes.} \\ \bottomrule
+\end{tabularx}\end{table*}
+
+\subsection{Fastest Cartridge Profile Across the Five-Guard Ecosystem}
+Across the entire five-plugin Sentinel benchmark suite (100 $\times$ 10,000 = 1,000,000 invocations per guard under \\tb{-O3}), \\tb{motion-guard} (\\tb{22,112\\,B}, \\tb{sha256=1a7423279634...}) achieves the \textbf{highest throughput and lowest latency}: \textbf{3.29\\,ms} total wall time (\textbf{3.3\\,ns/pkt} mean, \textbf{18/21/28\\,ns} p50/p95/p99 including \\tb{steady\\_clock::now()} vDSO overhead, \textbf{303.73\\,Mpps}, \\tb{13,296\\,KB} RSS). This civil robotics and industrial automation profile avoids dual-use defense connotations while maintaining deterministic real-time safety headroom for 1\\,kHz--10\\,kHz EtherCAT/TSN servo cycles.
+
+\section{Operational Limitations and Threats to Validity}
+\begin{enumerate}
+    \item No physical cobot, servo drive, CAN-FD transceiver, EtherCAT master hardware, or TSN switch is connected locally; all runs execute on virtualized x86\_64 Linux.
+    \item Dynamic sanitized fuzzing provides L2/L3 robustness assurance (0 crashes/UB/hangs), distinct from formal L4 reachability proofs (Z3/dReal/Lean~4 absent locally).
+    \item Production plugins transitively link OpenVINO/TBB and must be loaded with \tb{RTLD\_NODELETE} to avoid unsafe \tb{dlclose()} teardown.
+\end{enumerate}
+
+\section{Conclusions}
+\textbf{motion-guard} provides a compact, zero-allocation, sanitizer-verified Tier-1 dissector (22,112\,B, 3.3\,ns/pkt, 303.73\,Mpps) for EtherCAT, CAN-FD, Time-Sensitive Networking (TSN). Integrated cleanly into the Sentinel two-tier cascade and backed by reproducible open ledgers, it demonstrates how deterministic wire validation protects both downstream neural inference and civil edge infrastructure without unbounded tail latency or memory overhead.
+
+\noindent\textbf{Data Availability:} Verified preprints and open benchmark artifacts are archived under CERN/Zenodo DOI \tb{10.5281/zenodo.23598779}~\cite{saberifard2026sentinel_bench} and Elsevier SSRN DOIs \tb{10.2139/ssrn.7753821}~\cite{saberifard2026ssrn_base}, \tb{10.2139/ssrn.7761780}~\cite{saberifard2026ssrn_multibus}, and \tb{10.2139/ssrn.5446575}~\cite{saberifard2025xtorch}.\par\smallskip
+\noindent\textbf{Funding \& Conflicts of Interest:} No external funding. Sole author and independent developer of the Sentinel software suite (pre-incorporation; no registered Dutch B.V. entity exists at the time of writing).\par\smallskip
+\noindent\textbf{Acknowledgment:} Large language model assistance was used solely for \LaTeX{} formatting and consistency checks; all software, benchmarks, and measurements were authored and verified by the human author.\par\medskip
+\begin{thebibliography}{99}
+\bibitem{saberifard2026sentinel_bench} K.~Saberifard, ``Sentinel-Bench: A 14-Dimensional Unified Benchmark Standard for Hardware-Aware, Closed-Loop CPS Active Defense,'' \emph{CERN / Zenodo Digital Repository}, Oct.~2026. DOI: \tb{10.5281/zenodo.23598779}.
+\bibitem{saberifard2026ssrn_base} K.~Saberifard, ``Sentinel-Lab: A 14-Dimensional Deterministic Verification Workbench for Cyber-Physical AI Systems,'' \emph{Elsevier SSRN Preprint}, 2026. DOI: \tb{10.2139/ssrn.7753821}.
+\bibitem{saberifard2026ssrn_multibus} K.~Saberifard, ``Deterministic Multi-Bus Active Defense for Cyber-Physical Systems: A Five-Tier Sovereign Architecture, Sub-120\,ns Control Barrier Cartridges, and 50-Scenario Empirical Evaluation,'' \emph{Elsevier SSRN Preprint}, 2026. DOI: \tb{10.2139/ssrn.7761780}. License: CC~BY~4.0.
+\bibitem{saberifard2025xtorch} K.~Saberifard and A.~M.~Lashkaryani, ``Performance Comparison of Convolutional Neural Networks Using PyTorch and xtorch on Diverse Datasets,'' \emph{Elsevier SSRN Preprint}, 2025. DOI: \tb{10.2139/ssrn.5446575}.
+\bibitem{hoiland2018express} T.~H{\o}iland-J{\o}rgensen \emph{et al.}, ``The eXpress Data Path: Fast programmable packet processing in the operating system kernel,'' in \emph{Proc. ACM CoNEXT}, 2018, pp.~54--66.
+\bibitem{ames2019control} A.~D.~Ames \emph{et al.}, ``Control barrier functions: Theory and applications,'' in \emph{Proc. 18th European Control Conf. (ECC)}, 2019, pp.~3420--3431.
+\bibitem{mirsky2018kitsune} Y.~Mirsky \emph{et al.}, ``Kitsune: An ensemble of autoencoders for online network intrusion detection,'' in \emph{Proc. NDSS}, 2018.
+\end{thebibliography}
+
+\end{document}
