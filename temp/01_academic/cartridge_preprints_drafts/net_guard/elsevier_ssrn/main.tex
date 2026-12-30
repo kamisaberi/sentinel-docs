@@ -3,14 +3,15 @@
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{booktabs,tabularx,array,ragged2e,enumitem}
 \usepackage{algorithm,algpseudocode}
-\usepackage{xcolor,graphicx,microtype,xurl}
+\usepackage{xcolor,graphicx,pgfplots,microtype,xurl}
+\pgfplotsset{compat=1.18}
 \usepackage[colorlinks=true,linkcolor=aryoblue,citecolor=aryoblue,urlcolor=aryoblue]{hyperref}
 \definecolor{aryoblue}{HTML}{0F3D6E}
+\definecolor{slatebar}{HTML}{8A9BAE}
 \newcommand{\tb}[1]{\texttt{\small #1}}
 \newcommand{\us}{\_\hspace{0pt}}
-\newtheorem{definition}{Definition}
 \newtheorem{invariant}{Safety Invariant}
-\renewcommand{\arraystretch}{1.16}
+\renewcommand{\arraystretch}{1.15}
 \emergencystretch=3.0em
 \sloppy
 \journal{Elsevier SSRN Preprint}
@@ -26,7 +27,7 @@
 \address[1]{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
 
 \begin{abstract}
-Real-time cyber-physical and edge infrastructure increasingly depends on deterministic validation of GTP-U, O-RAN E2, IEC 61850 GOOSE/SV, ITCH, ML-KEM wire frames (9 SKUs). Conventional software analyzers introduce cold-start latency, large memory footprints, and dynamic heap-allocation jitter, while unguarded custom parsers risk out-of-bounds reads and declared-length lies. We present \textbf{net-guard} (\tb{net\_guard\_dissector\_plugin.so}, 26,320\,B, SHA-256 prefix \tb{5062dc9ca895}), a zero-allocation C++20 deterministic Tier-1 dissector plugin operating inside a two-tier neuro-symbolic cascade aligned with the 14-dimensional Sentinel-Bench methodology~\cite{saberifard2026sentinel_bench}, extending our multi-bus sovereign architecture~\cite{saberifard2026ssrn_multibus}, base benchmark lineage~\cite{saberifard2026ssrn_base}, and lightweight C++ inference study~\cite{saberifard2025xtorch}. Validated with Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan (golden corpus: 13 seeds, p50=242\,ns, p99=1,575\,ns; dict-guided runs: 16,257,528, 0 crashes/UB/hangs), \textbf{net-guard} executes 1,000,000 installed \tb{-O3} invocations in \textbf{6.13\,ms} (\textbf{6.1\,ns/pkt} mean, 20 / 24 / 34\,ns p50/p95/p99, \textbf{163.01\,Mpps}, 13,296\,KB RSS, 272,700 deterministic drops) alongside live same-host comparisons against TShark~4.6.4, Zeek~9.0.2, and Suricata~8.0.3.
+Real-time cyber-physical and edge platforms require deterministic, zero-allocation validation of GTP-U, O-RAN E2, IEC 61850 GOOSE/SV, ITCH, and ML-KEM framing wire frames (9 SKUs). Conventional network analyzers introduce cold-start delays, heavy memory footprints, and dynamic allocation jitter, while unhardened parsers risk out-of-bounds reads and declared-length lies (8/33 faults triggered in an unguarded cast baseline on our 33-packet differential suite vs.\ 0 Sentinel crashes). We present \textbf{net-guard} (\tb{net\_guard\_dissector\_plugin.so}, 26,320\,B, SHA-256 prefix \tb{5062dc9ca895}), a zero-allocation C++20 Tier-1 dissector plugin operating inside a two-tier neuro-symbolic cascade aligned with Sentinel-Bench~\cite{saberifard2026sentinel_bench}, extending our five-tier multi-bus sovereign architecture~\cite{saberifard2026ssrn_multibus}, base benchmark lineage~\cite{saberifard2026ssrn_base}, and C++ inference study~\cite{saberifard2025xtorch}. Across \textbf{25,294,335} combined Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan executions (9,036,807 undirected + 16,257,528 dict-guided at 774,168.0\,exec/s; cov 381$\rightarrow$400, +19; 0 crashes/UB/hangs) and 13 golden replay seeds (p50=242\,ns, p99=1575\,ns), \textbf{net-guard} completes 1,000,000 installed \tb{-O3} invocations in \textbf{6.13\,ms} (\textbf{6.1\,ns/pkt} mean, 20 / 24 / 34\,ns p50/p95/p99, \textbf{163.01\,Mpps}, 13,296\,KB RSS, 272,700 deterministic drops), benchmarked head-to-head against TShark~4.6.4, Zeek~9.0.2, and Suricata~8.0.3.
 \end{abstract}
 
 \begin{keyword}
@@ -35,59 +36,59 @@ Real-time cyber-physical and edge infrastructure increasingly depends on determi
 \end{frontmatter}
 
 \section{Introduction}
-Modern industrial, telecommunications, robotics, and machine-vision systems require line-rate validation of GTP-U, O-RAN E2, IEC 61850 GOOSE/SV, ITCH, ML-KEM traffic under strict determinism, memory, and safety budgets (5G, O-RAN E2, IEC 61850 L2, ITCH & PQC; 9 SKUs). Deploying heavy deep-learning models or stateful userspace analyzers directly in the critical packet path introduces unbounded tail latency, memory bloat, and susceptibility to replay or malformed-frame saturation. Conversely, naive unguarded C/C++ decoders expose memory-safety vulnerabilities when declared length headers contradict actual buffer sizes (our differential 33-packet suite triggers 8/33 out-of-bounds or length-lie faults in an unguarded cast baseline vs.\ 0 Sentinel crashes)~\cite{saberifard2026sentinel_bench}.
+Next-generation carrier, smart-grid, and financial infrastructure combine non-IP Layer-2 frames (IEC 61850 GOOSE and Sampled Values), tunneled 5G/O-RAN interfaces (GTP-U and E2), fixed-layout ITCH market feeds, and emerging NIST post-quantum cryptographic handshakes (FIPS 203 ML-KEM and FIPS 204 ML-DSA). IP-centric firewalls remain blind to Layer-2 EtherTypes (\tb{0x88B8}/\tb{0x88BA}), while unhardened C/C++ decoders fail catastrophically on crafted extension headers and length mismatches.
+
+Our two-tier architecture separates deterministic Tier-1 protocol and safety-envelope enforcement from adaptive Tier-2 ONNX inference, ensuring malformed frames, length lies, and obvious policy violations are short-circuited in nanoseconds before touching neural queues or actuators.
 
 \subsection{Contributions}
 \begin{itemize}
-  \item \textbf{Zero-Allocation C++20 Cartridge (\tb{net\_guard\_dissector\_plugin.so}):} Implements bounded zero-copy parsing via \tb{std::span}, strict bounds verification, and deterministic Tier-1 reflex drops (26,320\,B binary, SHA-256 prefix \tb{5062dc9ca895}).
-  \item \textbf{Sanitizer-Verified Fuzzing Assurance:} Exercised under Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan with golden corpus replay, 33-packet differential testing, and protocol-dictionary ablation (0 crashes, UB, or hangs across 134.60M ecosystem-wide runs).\n  \item \textbf{10K-Packet Production \tb{-O3} Benchmarking:} Measured across 1,000,000 live calls (6.1\,ns/pkt mean, 163.01\,Mpps, 13,296\,KB RSS) alongside TShark~4.6.4, Zeek~9.0.2, and Suricata~8.0.3 on the same Ubuntu~26.04 host.
-  \item \textbf{Two-Tier Cascade \& Research Lineage Integration:} Integrates cleanly into \tb{blackbox-sentinel} via \tb{sentinel\_plugin\_get\_descriptor} and positions clearly against our verified Zenodo and SSRN preprints~\cite{saberifard2026sentinel_bench,saberifard2026ssrn_base,saberifard2026ssrn_multibus,saberifard2025xtorch}.\n\end{itemize}
+  \item \textbf{Zero-Allocation C++20 Cartridge (\tb{net\_guard\_dissector\_plugin.so}):} Compact 26,320\,B shared plugin (SHA-256 prefix \tb{5062dc9ca895}) implementing bounded zero-copy \tb{std::span} parsing and deterministic reflex drops via \tb{sentinel\_plugin\_get\_descriptor}.
+  \item \textbf{Extensive Sanitizer-Verified Fuzzing:} 25,294,335 live Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan runs (part of 134,599,343 ecosystem-wide runs, 0 findings), 33-packet differential testing, and dictionary-ablation profiling.
+  \item \textbf{1M-Call Production \tb{-O3} Evaluation:} 6.1\,ns/pkt mean latency (163.01\,Mpps, 13,296\,KB RSS) compared on the exact same Ubuntu~26.04 host against TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3.
+  \item \textbf{Formalized Safety Invariant \& Research Lineage:} Activates a verifiable pre-actuator Safety Invariant, Algorithm~1, and clean scope mapping across our Zenodo and SSRN preprints~\cite{saberifard2026sentinel_bench,saberifard2026ssrn_base,saberifard2026ssrn_multibus,saberifard2025xtorch}.
+\end{itemize}
 
 \section{Related Work and Sentinel Research Lineage}
-Established network analyzers such as TShark, Zeek, and Suricata provide deep stateful L7 inspection and alerting, but carry higher startup overhead, memory footprint, and latency than embedded Tier-1 safety gates~\cite{hoiland2018express,mirsky2018kitsune}. Control Barrier Functions (CBFs) formalize forward invariance prior to physical actuation~\cite{ames2019control}, while modern fuzzing frameworks enable continuous dynamic memory-safety regression. Within our sovereign defense lineage, \tb{ssrn.5446575}~\cite{saberifard2025xtorch} quantifies C++ versus Python neural-framework execution overhead (motivating Tier-1/Tier-2 decoupling), \tb{ssrn.7753821}~\cite{saberifard2026ssrn_base} defines the base reference architecture and open \tb{Sentinel-50-CPS} corpus (CC-BY-4.0), \tb{ssrn.7761780}~\cite{saberifard2026ssrn_multibus} formalizes the five-tier multi-bus Control Barrier Cartridge architecture, and \tb{zenodo.23598779}~\cite{saberifard2026sentinel_bench} defines the 14-dimensional hardware-aware evaluation standard. Table~\ref{tab:lineage} maps each work's distinct scope.
+Production network analyzers such as TShark, Zeek, and Suricata deliver rich stateful L7 dissection and rule matching, yet incur cold-start costs, higher memory consumption, and dynamic allocation jitter unsuitable for embedded nanosecond safety gates~\cite{hoiland2018express,mirsky2018kitsune}. Control Barrier Functions (CBFs) formalize forward invariance of safe operating sets prior to actuation~\cite{ames2019control}, while coverage-guided sanitizer fuzzing exposes memory-corruption bugs before deployment.
+
+Table~\ref{tab:lineage} positions this cartridge paper cleanly within our verified Sentinel / SSRN / Zenodo lineage: \tb{ssrn.5446575}~\cite{saberifard2025xtorch} measures PyTorch vs.\ lightweight C++ (\tb{xtorch}) inference overhead (motivating Tier-1/Tier-2 decoupling); \tb{ssrn.7753821}~\cite{saberifard2026ssrn_base} defines the base architecture and open \tb{Sentinel-50-CPS} corpus (CC-BY-4.0); \tb{ssrn.7761780}~\cite{saberifard2026ssrn_multibus} formalizes the five-tier multi-bus Control Barrier Cartridge architecture across 50 scenarios; and \tb{zenodo.23598779}~\cite{saberifard2026sentinel_bench} specifies the 14-dimensional hardware-aware evaluation methodology.
 
 \begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
 \caption{Scope and contribution map across the author's Sentinel / SSRN / Zenodo research lineage.}
 \label{tab:lineage}
-\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.25\textwidth} >{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}X@{}}\toprule
-\textbf{Work / Identifier} & \textbf{Layer / Focus} & \textbf{Domain} & \textbf{Distinct Role vs.\ This Cartridge Paper} \\ \midrule
-Saberifard (2025)~\cite{saberifard2025xtorch} (\tb{ssrn.5446575}) & ML runtime study & CNN datasets & PyTorch vs.\ \tb{xtorch} C++ efficiency; motivates Tier-1/Tier-2 split. \\
-Saberifard (2026)~\cite{saberifard2026ssrn_base} (\tb{ssrn.7753821}) & Base paper \& corpus & Cross-bus CPS & Reference architecture \& \tb{Sentinel-50-CPS} dataset foundation. \\
-Saberifard (2026)~\cite{saberifard2026ssrn_multibus} (\tb{ssrn.7761780}) & 5-tier architecture & Multi-bus CPS & General 50-scenario sovereign Control Barrier Cartridge framework. \\
-Saberifard (Oct.\ 2026)~\cite{saberifard2026sentinel_bench} (\tb{zenodo.23598779}) & Benchmark standard & 14-D CPS & Unified 14-dimensional hardware-aware evaluation protocol. \\ \midrule
-\textbf{net-guard (This Work)} & \textbf{Dedicated cartridge} & \textbf{5G, O-RAN E2, IEC 61850 L2, ITCH & PQC} & \textbf{Deep wire framing, 6.1\,ns/pkt \tb{-O3} plugin, sanitizer fuzzing \& Safety Invariant~1.} \\ \bottomrule
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.26\textwidth} >{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Work / Identifier} & \textbf{Layer / Focus} & \textbf{Domain} & \textbf{Distinct Role vs.\ This Paper} \\ \midrule
+Saberifard (2025)~\cite{saberifard2025xtorch} (\tb{ssrn.5446575}) & ML runtime study & CNN datasets & PyTorch vs.\ \tb{xtorch} C++ efficiency; motivates decoupling. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_base} (\tb{ssrn.7753821}) & Base paper \& corpus & Cross-bus CPS & Base architecture \& \tb{Sentinel-50-CPS} foundation. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_multibus} (\tb{ssrn.7761780}) & 5-tier architecture & Multi-bus CPS & General 50-scenario sovereign CBC framework. \\
+Saberifard (Oct.\ 2026)~\cite{saberifard2026sentinel_bench} (\tb{zenodo.23598779}) & Evaluation standard & 14-D CPS & Unified hardware-aware benchmark protocol. \\ \midrule
+\textbf{net-guard (This Paper)} & \textbf{Dedicated cartridge} & \textbf{5G, O-RAN E2, IEC 61850 L2, ITCH \& PQC} & \textbf{Wire framing, 6.1\,ns/pkt \tb{-O3} plugin, 25,294,335 fuzz runs \& Invariant~1.} \\ \bottomrule
 \end{tabularx}\end{table*}
 
 \section{Threat Model and Protocol Framing}
 \begin{itemize}
-    \item \textbf{T1 --- Non-IP Layer-2 GOOSE/SV Spoofing:} Forged substation protection frames (EtherType \tb{0x88B8}/\tb{0x88BA}) bypassing IP-only firewalls with anomalous \tb{stNum}/\tb{sqNum} counters.
-    \item \textbf{T2 --- 5G GTP-U / O-RAN E2 Encapsulation Lies:} Mismatched outer tunnel lengths or forged extension headers triggering OOB reads across user-plane and RIC interfaces.
-    \item \textbf{T3 --- Ultra-Low-Latency ITCH Framing Corruption:} Truncated or malformed market-feed frames disrupting deterministic order-book parsing pipelines.
-    \item \textbf{T4 --- Post-Quantum Key-Exchange Oversize/Fragmentation:} Malformed or oversized FIPS~203 ML-KEM / FIPS~204 ML-DSA handshake payloads violating MTU bounds or parser allocations.
+    \item \textbf{T1 --- Non-IP Layer-2 GOOSE and SV Spoofing:} Forged substation protection frames (EtherType \tb{0x88B8}/\tb{0x88BA}) bypassing IP firewalls with invalid \tb{stNum}/\tb{sqNum} transitions.
+    \item \textbf{T2 --- 5G GTP-U and O-RAN E2 Encapsulation Lies:} Mismatched outer tunnel lengths or forged optional extension headers inducing out-of-bounds reads across core and RIC links.
+    \item \textbf{T3 --- Ultra-Low-Latency ITCH Framing Corruption:} Truncated or malformed market-feed messages disrupting deterministic parsing pipelines.
+    \item \textbf{T4 --- Post-Quantum Oversize and Fragmentation:} Malformed FIPS~203 ML-KEM or FIPS~204 ML-DSA handshake payloads exceeding MTU budgets or parser allocation limits.
 \end{itemize}
 
 \begin{figure*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}*{6}{>{\centering\arraybackslash}X}@{}}
 \toprule
-\multicolumn{6}{@{}c@{}}{\textbf{(a) 5G GTP-U / O-RAN E2 Encapsulation Header Envelope}} \\
-\midrule
-\textbf{Flags (1\,B)} & \textbf{MsgType (1\,B)} & \textbf{Len (2\,B)} & \textbf{TEID (4\,B)} & \textbf{Seq/Opt (4\,B)} & \textbf{Slice/E2 (var)} \\
-\cmidrule(lr){1-6}
-Ver/PT/E/S & 0xFF G-PDU & Bounds & Tunnel ID & Anti-replay & Policy check \\
-\bottomrule
+\multicolumn{6}{@{}c@{}}{\textbf{(a) 5G GTP-U / O-RAN E2 Encapsulation Header Envelope}} \\ \midrule
+\textbf{Flags (1\,B)} & \textbf{MsgType (1\,B)} & \textbf{Len (2\,B)} & \textbf{TEID (4\,B)} & \textbf{Seq/Opt (4\,B)} & \textbf{Slice/E2 (var)} \\ \cmidrule(lr){1-6}
+Ver/PT/E/S & 0xFF G-PDU & Bounds & Tunnel ID & Order & Policy \\ \bottomrule
 \end{tabularx}
 
 \vspace{0.3cm}
 \begin{tabularx}{\textwidth}{@{}*{7}{>{\centering\arraybackslash}X}@{}}
 \toprule
-\multicolumn{7}{@{}c@{}}{\textbf{(b) Non-IP Layer-2 IEC 61850 GOOSE / Sampled Values (SV) Ethernet Frame}} \\
-\midrule
-\textbf{DstMAC (6\,B)} & \textbf{SrcMAC (6\,B)} & \textbf{EtherType (2\,B)} & \textbf{APPID (2\,B)} & \textbf{Len (2\,B)} & \textbf{Res1/2 (4\,B)} & \textbf{APDU (var)} \\
-\cmidrule(lr){1-7}
-01:0C:CD & IED addr & 0x88B8/BA & App filter & Strict <= L & Zero/Sim & stNum/sqNum \\
-\bottomrule
+\multicolumn{7}{@{}c@{}}{\textbf{(b) Non-IP Layer-2 IEC 61850 GOOSE / Sampled Values (SV) Ethernet Frame}} \\ \midrule
+\textbf{DstMAC (6\,B)} & \textbf{SrcMAC (6\,B)} & \textbf{EtherType (2\,B)} & \textbf{APPID (2\,B)} & \textbf{Len (2\,B)} & \textbf{Res1/2 (4\,B)} & \textbf{APDU (var)} \\ \cmidrule(lr){1-7}
+01:0C:CD & IED addr & 0x88B8/BA & Filter & Strict <= L & Zero/Sim & stNum/sqNum \\ \bottomrule
 \end{tabularx}
-\caption{Binary wire frame layouts validated in zero-copy \tb{std::span} views by \textbf{net-guard}.}\label{fig:frames}
+\caption{Binary wire frame layouts validated via zero-copy \tb{std::span} views by \textbf{net-guard} (pure Elsevier \tb{booktabs} framing).}\label{fig:frames}
 \end{figure*}
 
 \section{Architecture, Algorithm, and Safety Invariant}
@@ -98,54 +99,129 @@ L_{\mathrm{hdr}} + L_{\mathrm{declared}} &\le L_{\mathrm{cap}}, \\
 \end{aligned}
 \end{equation}
 
-\begin{invariant}[Bounded Multi-Protocol Dissection & L2 Monotonicity]
-Every GTP-U, O-RAN E2, IEC~61850 GOOSE/SV, ITCH, and PQC handshake frame parsed by \tb{net\_guard\_dissector\_plugin.so} satisfies strict buffer-bound checking ($L_{\mathrm{hdr}}+L_{\mathrm{declared}} \le L_{\mathrm{cap}}$) prior to reading inner fields. Out-of-order or stalled L2 GOOSE \tb{stNum}/\tb{sqNum} transitions drop deterministically in Tier~1 with zero heap allocation.
+\begin{invariant}[Bounded Multi-Protocol Dissection and L2 Monotonicity]
+Every GTP-U, O-RAN E2, IEC~61850 GOOSE/SV, ITCH, and PQC handshake frame parsed by \tb{net\_guard\_dissector\_plugin.so} obeys strict header-bound checking ($L_{\mathrm{hdr}} + L_{\mathrm{declared}} \le L_{\mathrm{cap}}$) before accessing inner fields. Invalid L2 GOOSE \tb{stNum}/\tb{sqNum} transitions drop deterministically in Tier~1 with zero heap allocation.
 \end{invariant}
 
 \begin{algorithm*}[t]\caption{Unified Zero-Copy Multi-Protocol Dispatch (\tb{net\_guard\_eval})}\begin{algorithmic}[1]
 \Require Raw Ethernet/IP/UDP span $B[0..L-1]$, EtherType/Port tag $p$
 \Ensure \textsc{PASS} or deterministic \textsc{KERNEL\_DROP} (zero heap)
-\If{$p \in \{\text{0x88B8}, \text{0x88BA}\}$} \Comment{IEC 61850 L2 GOOSE/SV}
+\If{$p \in \{\text{0x88B8}, \text{0x88BA}\}$}
   \State Validate APPID, length $\le L$, and $(\text{stNum}, \text{sqNum})$ monotonicity
-\ElsIf{$p = \text{GTP-U / O-RAN E2}$} Validate outer flags, length $\le L$, TEID policy
-\ElsIf{$p = \text{ITCH / PQC}$} Validate fixed message len or ML-KEM/ML-DSA MTU bound
+\ElsIf{$p = \text{GTP-U / O-RAN E2}$}
+  \State Validate outer flags, length $\le L$, and TEID policy
+\ElsIf{$p = \text{ITCH / PQC}$}
+  \State Validate fixed message length or ML-KEM/ML-DSA MTU bound
 \EndIf
-\Return \textsc{PASS} if all checks succeed; else \textsc{KERNEL\_DROP}
+\State \Return \textsc{PASS} if valid; else \textsc{KERNEL\_DROP}
 \end{algorithmic}\end{algorithm*}
 
-\section{Empirical Evaluation (Same-Host Verified Ledgers)}
-All measurements were executed on the same Ubuntu~26.04~LTS host (Linux~7.0+, 16-vCPU Intel Core i9-14900K, 60~GiB RAM, GCC~15.2.0 \tb{-O3 -Werror}, Clang~21.1.8 \tb{-fsanitize=fuzzer,address,undefined}, TShark~4.6.4, Zeek~9.0.2 Docker, Suricata~8.0.3). Note that external analyzer timings include cold batch CLI startup plus full stateful L7 parsing, whereas Sentinel figures measure in-memory \tb{-O3} plugin compute (p50/p95/p99 include \tb{steady\_clock::now()} vDSO overhead). Table~\ref{tab:bench} consolidates Stages~2, 5, and~6 verbatim.
-
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Verified same-host Stage~2 (ASan/UBSan golden replay), Stage~5 (100 $\times$ 10K \tb{-O3} calls via \tb{RTLD\_NODELETE}), and Stage~6 (libFuzzer) results for \textbf{net-guard} vs.\ production analyzers.}
-\label{tab:bench}
-\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.25\textwidth} *{6}{>{\raggedleft\arraybackslash}X}@{}}\toprule
-\textbf{Engine / Metric} & \textbf{Wall (ms)} & \textbf{Mean} & \textbf{p50/p95/p99} & \textbf{Throughput} & \textbf{RSS (KB)} & \textbf{Drops / Events} \\ \midrule
-\textbf{net-guard} (1M \tb{-O3} calls) & \textbf{6.13} & \textbf{6.1\,ns} & \textbf{20 / 24 / 34\,ns} & \textbf{163.01\,Mpps} & \textbf{13,296} & \textbf{272,700 drops} \\
-5-Guard Chained Total & 25.43 & 25.4\,ns & -- & 39.33\,Mpps & 13,296 & 1,090,900 drops \\
-TShark 4.6.4 (10K stdin) & 137.28 & 13.73\,$\mu$s & -- & 72,843.8\,pkt/s & 186,328 & 1,820 malformed \\
-Zeek 9.0.2 (Docker 10K) & 487.97 & 48.8\,$\mu$s & -- & 20,493.1\,pkt/s & -- & 5 logs \\
-Suricata 8.0.3 (10K) & 12,000.99 & 1,200.1\,$\mu$s & -- & 833.3\,pkt/s & 642,380 & 15,152 alerts \\ \midrule
-\multicolumn{7}{@{}l@{}}{\textbf{Stage~2 ASan/UBSan Replay:} 13 seeds (2 pass, 11 drop), p50=242\,ns, p99=1,575\,ns. \;\; \textbf{Stage~6 libFuzzer:} NoDict cov=381 $\rightarrow$ Dict cov=400 (+19), FT 441$\rightarrow$460 (+19), dict runs=16,257,528 (774,168.0\,exec/s), 0 findings.} \\
-\multicolumn{7}{@{}l@{}}{\textbf{Stage~1 Undirected Reference:} See Stage 1 ledger runs (See Stage 1 ledger\,exec/s); ecosystem-wide sanitized total = 134,599,343 runs (0 crashes/UB/hangs). \;\; \textbf{Naive Cast Baseline (33-pkt):} 8/33 OOB/length-lie faults vs.\ 0 Sentinel crashes.} \\ \bottomrule
+\subsection{Two-Tier \tb{CASCADE\_SHORT\_CIRCUIT} Execution}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Incoming Packet (\tb{SentinelRawPacket}) $\longrightarrow$ \tb{net\_guard\_dissector\_plugin.so} $\longrightarrow$ Tier-2 ONNX / OpenVINO} \\ \midrule
+\textbf{Stage A --- Bounded Wire Parse:} Validate minimum header length, declared-vs.-captured bounds, and protocol identifiers in zero-copy \tb{std::span}. \\
+\textbf{Stage B --- Deterministic Reflex Gate:} Enforce Safety Invariant~1. On violation, return \tb{SENTINEL\_VERDICT\_KERNEL\_DROP} immediately (zero neural cycles consumed). \\
+\textbf{Stage C --- Tier-2 Calibrated Inference:} Frames passing Tier~1 forward normalized features to lightweight opset-17 ONNX models (\tb{Paper~B~v2} store: 100 models, 9.4\,KB ea., 3.4--3.8\,$\mu$s ORT p50, 3.37$\times$ lower ECE). \\ \bottomrule
 \end{tabularx}\end{table*}
 
-\subsection{Cross-Toolchain Post-Quantum & Library Context}
-On the verified Ubuntu~26.04 host (OpenSSL~3.5.5 with NIST FIPS~203 ML-KEM-768/1024 and FIPS~204 ML-DSA-65), \\tb{net-guard} operates as a single \\tb{26,320\\,B} shared plugin (\\tb{sha256=5062dc9ca895...}) alongside \\tb{25/25} Rust \\tb{\\#![no\\_std]} Wasm3 dissector payloads (\\tb{425--720\\,B} post panic-elision, \\tb{862$\\times$--1,109$\\times$} shrink from \\tb{620\\,KB}) in our companion Track~1 study. Under 10K-packet head-to-head benchmarking, it processes \\tb{163.01\\,Mpps} (\\tb{6.1\\,ns/pkt} mean, \\tb{13,296\\,KB} RSS) compared against cold batch CLI runs of TShark~4.6.4 (\\tb{137.28\\,ms}, \\tb{186,328\\,KB}), Zeek~9.0.2 (\\tb{487.97\\,ms}), and Suricata~8.0.3 (\\tb{12,000.99\\,ms}, \\tb{642,380\\,KB}).
+\section{Empirical Evaluation (Verified Stage 0--6 Ledgers)}
+All experiments executed live on Ubuntu~26.04~LTS (Linux~7.0+ with \tb{bpf} LSM active), 16-vCPU VMware guest (Intel Core i9-14900K, AVX2/FMA/AVX-VNNI), 60~GiB RAM, GNU~15.2.0 (\tb{-O3 -Werror}), Clang~21.1.8 (\tb{-std=c++20 -O1 -g -fsanitize=fuzzer,address,undefined}), TShark~4.6.4 (\tb{-r -} stdin under AppArmor), Zeek~9.0.2 (Docker), and Suricata~8.0.3. Differential suite: \tb{differential\_suite.pcap} (33 pkts, SHA-256 prefix \tb{a612b8abbc99}); 10K suite: \tb{/tmp/paper\_c\_diff\_10k.pcap} (10,000 pkts, 803,662\,B, SHA-256 prefix \tb{b0be79244d77}).
 
-\section{Operational Limitations and Threats to Validity}
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Stage~0 verified binary artifacts, SHA-256 prefixes, and golden corpus seed counts (verbatim ledger, Dec~27, 2026).}
+\label{tab:artifacts}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.23\textwidth} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X >{\raggedleft\arraybackslash}p{0.13\textwidth} >{\raggedleft\arraybackslash}p{0.11\textwidth}@{}}\toprule
+\textbf{Cartridge} & \textbf{Installed \tb{.so} (SHA-256)} & \textbf{Fuzz Binary (SHA-256)} & \textbf{Replay Bin} & \textbf{Seeds} \\ \midrule
+ics-guard & 21,800\,B (\tb{8f1633a7e247}) & 2,531,408\,B (\tb{02e1d3f90a23}) & 2,585,080\,B & 20 seeds \\
+ccsds-guard & 26,272\,B (\tb{77ab942daf28}) & 2,480,416\,B (\tb{9ff02ef6c2c4}) & 2,553,208\,B & 10 seeds \\
+\textbf{net-guard (this paper)} & 26,320\,B (\tb{5062dc9ca895}) & 2,516,392\,B (\tb{addf62889267}) & 2,575,120\,B & 13 seeds \\
+motion-guard & 22,112\,B (\tb{1a7423279634}) & 2,441,752\,B (\tb{a65192d23896}) & 2,529,344\,B & 9 seeds \\
+vision-guard & 22,120\,B (\tb{fe75399f636c}) & 2,434,304\,B (\tb{1822ba1ac92a}) & 2,521,240\,B & 10 seeds \\
+\bottomrule\end{tabularx}\end{table*}
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Stage~1 (12\,s undirected) and Stage~6 (20\,s protocol-dictionary-guided) Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan campaigns (0 crashes/UB/hangs across all 134,599,343 total runs).}
+\label{tab:fuzz_ablation}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.17\textwidth} *{7}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\textbf{Guard} & \textbf{S1 Runs} & \textbf{S1 Cov/FT} & \textbf{S6 Dict Runs} & \textbf{Exec/s} & \textbf{S6 Cov/FT} & \textbf{$\Delta$Cov/$\Delta$FT} & \textbf{Total Runs} \\ \midrule
+ics-guard & 13,230,701 & 189/195 & 17,380,339 & 827,635.2 & 361/379 & +172/+184 & 30,611,040 \\
+ccsds-guard & 7,730,270 & 442/481 & 15,414,244 & 734,011.6 & 442/482 & +0/+1 & 23,144,514 \\
+\textbf{net-guard} & 9,036,807 & 381/441 & 16,257,528 & 774,168.0 & 400/460 & +19/+19 & 25,294,335 \\
+motion-guard & 11,461,700 & 246/263 & 19,184,998 & 913,571.3 & 246/263 & +0/+0 & 30,646,698 \\
+vision-guard & 9,242,768 & 333/379 & 15,659,988 & 745,713.7 & 338/384 & +5/+5 & 24,902,756 \\
+\midrule\textbf{5-Guard Total} & \textbf{50,702,246} & -- & \textbf{83,897,097} & -- & -- & -- & \textbf{134,599,343} \\ \bottomrule
+\end{tabularx}
+\par\vspace{2pt}\raggedright\footnotesize\textit{Stage~2 ASan+UBSan Golden Replay for \textbf{net-guard}:} 13 seeds (2 pass, 11 drop), p50=242\,ns, p95/p99=1575\,ns; fired rule histogram: \tb{1091:2, 8530:3, 13890:1, 18772:1, 35000:3, 35002:1}; S6 peak RSS=536\,MB. \textit{Stage~3 Naive Baseline:} 8/33 OOB/length-lie faults vs.\ 0 Sentinel crashes.
+\end{table*}
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}\begin{axis}[ybar=3pt, bar width=15pt, width=0.88\textwidth, height=4.1cm,ylabel={libFuzzer Edge Coverage (cov)}, ymin=0, ymax=540,symbolic x coords={ics,motion,vision,net,ccsds},xticklabels={ics-guard (+91.0\%),motion-guard (+0),vision-guard (+5),net-guard (+19),ccsds-guard (+0)},xtick=data, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},ylabel style={font=\footnotesize}, legend pos=north west, legend style={font=\scriptsize},nodes near coords, nodes near coords style={font=\tiny}, grid=major, grid style={dashed,gray!35}]
+\addplot[fill=slatebar!75, draw=black] coordinates {(ics,189) (motion,246) (vision,333) (net,381) (ccsds,442)};
+\addplot[fill=aryoblue!85, draw=black] coordinates {(ics,361) (motion,246) (vision,338) (net,400) (ccsds,442)};
+\legend{Stage 1 Undirected (12\,s), Stage 6 Dictionary-Guided (20\,s)}
+\end{axis}\end{tikzpicture}
+\caption{Stage~1 (undirected 12\,s) vs.\ Stage~6 (protocol-dictionary-guided 20\,s) Clang~21.1.8 \tb{libFuzzer}+ASan+UBSan edge coverage across all five cartridges (134,599,343 total runs, 0 crashes/UB/hangs). Active paper: \textbf{net-guard}.}
+\label{fig:fuzz_bar}\end{figure*}
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Stage~5 head-to-head 10,000-packet benchmark: installed \tb{-O3} Sentinel plugins ($100\times 10\text{K}=1\text{M}$ calls via \tb{RTLD\_NODELETE}) vs.\ TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3.}
+\label{tab:head_to_head}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.26\textwidth} *{6}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\textbf{Engine} & \textbf{Wall (ms)} & \textbf{Mean} & \textbf{p50/p95/p99} & \textbf{Throughput} & \textbf{RSS (KB)} & \textbf{Outcome} \\ \midrule
+ics-guard (1M \tb{-O3}) & 4.84 & 4.8\,ns & 20 / 23 / 29\,ns & 206.74\,Mpps & 13,168 & 242,500 drops \\
+ccsds-guard (1M \tb{-O3}) & 5.93 & 5.9\,ns & 19 / 28 / 34\,ns & 168.56\,Mpps & 13,296 & 333,300 drops \\
+\textbf{net-guard} (1M \tb{-O3}) & 6.13 & 6.1\,ns & 20 / 24 / 34\,ns & 163.01\,Mpps & 13,296 & 272,700 drops \\
+motion-guard (1M \tb{-O3}) & 3.29 & 3.3\,ns & 18 / 21 / 28\,ns & 303.73\,Mpps & 13,296 & 60,600 drops \\
+vision-guard (1M \tb{-O3}) & 5.23 & 5.2\,ns & 20 / 23 / 32\,ns & 191.16\,Mpps & 13,296 & 181,800 drops \\
+\midrule\textbf{5-Guard Chained Total} & \textbf{25.43} & \textbf{25.4\,ns} & -- & \textbf{39.33\,Mpps} & \textbf{13,296} & \textbf{1,090,900 drops} \\
+TShark 4.6.4 (10K stdin) & 137.28 & 13.73\,$\mu$s & -- & 72,843.8\,pkt/s & 186,328 & 1,820 malformed \\
+Zeek 9.0.2 (Docker 10K) & 487.97 & 48.8\,$\mu$s & -- & 20,493.1\,pkt/s & -- & 5 logs emitted \\
+Suricata 8.0.3 (10K) & 12,000.99 & 1,200.1\,$\mu$s & -- & 833.3\,pkt/s & 642,380 & 15,152 alerts \\ \bottomrule
+\end{tabularx}
+\par\vspace{2pt}\raggedright\footnotesize\textit{Note:} Zeek emitted \tb{analyzer.log}, \tb{conn.log}, \tb{modbus.log}, \tb{packet\_filter.log}, and \tb{weird.log}. Sentinel p50/p95/p99 include \tb{steady\_clock::now()} vDSO overhead.
+\end{table*}
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}\begin{axis}[ybar, log origin=infty, ymode=log, bar width=16pt, width=0.92\textwidth, height=4.4cm,ylabel={Mean Latency (ns / pkt, log scale)}, ymin=1, ymax=5000000,symbolic x coords={motion,ics,vision,ccsds,net,chain,tshark,zeek,suricata},xticklabels={motion-guard,ics-guard,vision-guard,ccsds-guard,net-guard,5-Guard Chain,TShark 4.6.4,Zeek 9.0.2,Suricata 8.0.3},xtick=data, xticklabel style={font=\scriptsize, rotate=18, anchor=east},yticklabel style={font=\scriptsize}, ylabel style={font=\footnotesize},nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west},point meta=explicit symbolic, grid=major, grid style={dashed,gray!35}]
+\addplot[fill=aryoblue!80, draw=black] coordinates {(motion,3.3)[3.3\,ns] (ics,4.8)[4.8\,ns] (vision,5.2)[5.2\,ns] (ccsds,5.9)[5.9\,ns] (net,6.1)[6.1\,ns] (chain,25.4)[25.4\,ns] (tshark,13730)[13.7\,$\mu$s] (zeek,48800)[48.8\,$\mu$s] (suricata,1200100)[1.20\,ms]};
+\end{axis}\end{tikzpicture}
+\caption{Same-host 10K-packet mean per-packet latency (log scale): all five \tb{-O3} Sentinel cartridges (3.3--6.1\,ns, 5-guard chain 25.4\,ns) vs.\ cold batch CLI runs of TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3. Highlighted target: \textbf{net-guard}.}
+\label{fig:latency_bar}\end{figure*}
+
+\subsection{Cross-Toolchain Post-Quantum and Bytecode Context}
+On the verified Ubuntu~26.04 host (OpenSSL~3.5.5 supporting NIST FIPS~203 ML-KEM-768/1024 and FIPS~204 ML-DSA-65), \tb{net-guard} ships as a compact \tb{26,320\,B} native plugin (\tb{sha256=5062dc9ca895...}) alongside \tb{25/25} Rust \tb{\#![no\_std]} Wasm3 dissector payloads (\tb{425--720\,B} after panic elision, \tb{862$\times$--1,109$\times$} shrink from \tb{620\,KB}) in our companion Track~1 study. Under 1M \tb{-O3} invocations, it sustains \textbf{163.01\,Mpps} (\textbf{6.1\,ns/pkt} mean, \textbf{20/24/34\,ns} p50/p95/p99, \textbf{13,296\,KB} RSS, \textbf{272,700} deterministic drops).
+
+\section{Discussion, Reproducibility, and Limitations}
+Across 25,294,335 combined live sanitized libFuzzer executions (9,036,807 undirected + 16,257,528 dictionary-guided at 774,168.0\,exec/s), \tb{net-guard} recorded zero crashes, UB, or hangs, while protocol dictionaries lifted edge coverage from \textbf{381 to 400 (+19 edges)} and feature coverage from \textbf{441 to 460 (+19)}. All five replay CTests (\tb{replay\_fuzz\_*\_guard}) execute in 0.10\,s total alongside \tb{TestProdSo10kSmoke} (0.01\,s, \tb{RTLD\_NODELETE}). Stage~4 differential checks on the 33-packet corpus confirmed TShark~4.6.4 (\tb{99.9\,ms}, 8 malformed, 13 expert error/warning frames via stdin under AppArmor) and Suricata~8.0.3 (\tb{12,095.92\,ms}, 72 EVE events, 50 alerts, 0 protocol anomalies).
+
+\subsection{Operational Limitations and Threats to Validity}
 \begin{enumerate}
-    \item No physical 5G base station, O-RAN RIC, substation IED, SmartNIC/DPU (BlueField-3), or QKD-014 optical link exists on the local virtualized host.
-    \item Dynamic sanitized fuzzing ($16.25$M+ dict-guided runs, +19 new edges from 381 to 400) provides L2/L3 dynamic assurance rather than L4 formal proof.
-    \item External analyzer timings include cold CLI startup and stateful L7 logging; Sentinel figures measure in-memory \tb{-O3} plugin compute loaded with \tb{RTLD\_NODELETE}.
+    \item No physical 5G gNodeB, O-RAN RIC, substation IED, SmartNIC/DPU (BlueField-3), or QKD-014 optical link exists on the local virtualized host.
+    \item Dynamic sanitized fuzzing (25,294,335 combined runs) provides L2/L3 robustness assurance, distinct from formal L4 verification (Z3/Lean~4 absent locally).
+    \item Installed plugins transitively link OpenVINO/TBB and require \tb{RTLD\_NODELETE} to avoid unsafe \tb{dlclose()} teardown.
+    \item External analyzer timings include cold CLI startup and full L7 logging; Sentinel measures in-memory \tb{-O3} plugin compute.
 \end{enumerate}
 
 \section{Conclusions}
-\textbf{net-guard} provides a compact, zero-allocation, sanitizer-verified Tier-1 dissector (26,320\,B, 6.1\,ns/pkt, 163.01\,Mpps) for GTP-U, O-RAN E2, IEC 61850 GOOSE/SV, ITCH, ML-KEM. Integrated cleanly into the Sentinel two-tier cascade and backed by reproducible open ledgers, it demonstrates how deterministic wire validation protects both downstream neural inference and civil edge infrastructure without unbounded tail latency or memory overhead.
+\textbf{net-guard} demonstrates that deterministic validation of GTP-U, O-RAN E2, IEC 61850 GOOSE/SV, ITCH, and ML-KEM framing can execute at \textbf{6.1\,ns/pkt} (\textbf{163.01\,Mpps}, 26,320\,B plugin, 13,296\,KB RSS) with zero heap allocation and zero sanitizer findings across \textbf{25,294,335} live \tb{libFuzzer}+ASan+UBSan runs. Anchored within our verified Zenodo and SSRN lineage, it provides a reproducible, transparent Tier-1 building block for reliable cyber-physical and edge infrastructure.
 
-\noindent\textbf{Data Availability:} Verified preprints and open benchmark artifacts are archived under CERN/Zenodo DOI \tb{10.5281/zenodo.23598779}~\cite{saberifard2026sentinel_bench} and Elsevier SSRN DOIs \tb{10.2139/ssrn.7753821}~\cite{saberifard2026ssrn_base}, \tb{10.2139/ssrn.7761780}~\cite{saberifard2026ssrn_multibus}, and \tb{10.2139/ssrn.5446575}~\cite{saberifard2025xtorch}.\par\smallskip
+\noindent\textbf{Data Availability:} Open preprints and benchmark artifacts are archived under CERN/Zenodo DOI \tb{10.5281/zenodo.23598779}~\cite{saberifard2026sentinel_bench} and Elsevier SSRN DOIs \tb{10.2139/ssrn.7753821}~\cite{saberifard2026ssrn_base}, \tb{10.2139/ssrn.7761780}~\cite{saberifard2026ssrn_multibus}, and \tb{10.2139/ssrn.5446575}~\cite{saberifard2025xtorch}.\par\smallskip
 \noindent\textbf{Funding \& Conflicts of Interest:} No external funding. Sole author and independent developer of the Sentinel software suite (pre-incorporation; no registered Dutch B.V. entity exists at the time of writing).\par\smallskip
 \noindent\textbf{Acknowledgment:} Large language model assistance was used solely for \LaTeX{} formatting and consistency checks; all software, benchmarks, and measurements were authored and verified by the human author.\par\medskip
+\noindent\textbf{Abbreviations:}\\[2pt]
+{\scriptsize\begin{tabularx}{\columnwidth}{@{} l >{\RaggedRight\arraybackslash}X @{}}\toprule
+\textbf{Abbr.} & \textbf{Definition} \\ \midrule
+\tb{ASan / UBSan} & Address / UndefinedBehavior Sanitizer \\
+\tb{CBF} & Control Barrier Function \\
+\tb{CPS} & Cyber-Physical System \\
+\tb{ECE} & Expected Calibration Error \\
+\tb{FT / cov} & libFuzzer Feature / Edge Coverage \\
+\tb{OOB} & Out-of-Bounds Memory Access \\
+\tb{RSS} & Resident Set Size \\
+\tb{vDSO} & Virtual Dynamic Shared Object \\ \bottomrule
+\end{tabularx}}\par\medskip
+
 \begin{thebibliography}{99}
 \bibitem{saberifard2026sentinel_bench} K.~Saberifard, ``Sentinel-Bench: A 14-Dimensional Unified Benchmark Standard for Hardware-Aware, Closed-Loop CPS Active Defense,'' \emph{CERN / Zenodo Digital Repository}, Oct.~2026. DOI: \tb{10.5281/zenodo.23598779}.
 \bibitem{saberifard2026ssrn_base} K.~Saberifard, ``Sentinel-Lab: A 14-Dimensional Deterministic Verification Workbench for Cyber-Physical AI Systems,'' \emph{Elsevier SSRN Preprint}, 2026. DOI: \tb{10.2139/ssrn.7753821}.
