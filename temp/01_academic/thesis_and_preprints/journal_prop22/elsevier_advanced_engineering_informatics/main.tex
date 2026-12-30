@@ -68,12 +68,12 @@ Multivariate industrial detectors such as OmniAnomaly~\cite{su2019omnianomaly}, 
 \subsection{Hoffman--Johnson ELBO Decomposition and Identifiability Analysis}
 To diagnose precisely why unsupervised VAEs fracture under 32-sensor wear-and-cyber overlap, recall the Hoffman--Johnson decomposition of the aggregate Kullback--Leibler divergence over empirical dataset distribution $p(n) = 1/N$~\cite{chen2018betatcvae}:
 \begin{equation}
-\begin{aligned}
+\resizebox{0.97\columnwidth}{!}{$\displaystyle \begin{aligned}
 \mathbb{E}_{p(n)}\bigl[\mathrm{KL}(q_\phi(\mathbf{z}|n)\,\|\,p(\mathbf{z}))\bigr]
 &= \underbrace{I_q(\mathbf{z}; n)}_{\text{Index-Code MI}} \\
 &\quad + \underbrace{\mathrm{KL}\!\left(q(\mathbf{z}) \,\Big\|\, \prod_{j=1}^{d} q(z_j)\right)}_{\text{Total Correlation (TC)}} \\
 &\quad + \underbrace{\sum_{j=1}^{d}\mathrm{KL}\bigl(q(z_j)\,\|\,p(z_j)\bigr)}_{\text{Dimension-Wise KL}}.
-\end{aligned}
+\end{aligned}$}
 \label{eq:elbo_tc_decomp}
 \end{equation}
 While FactorVAE~\cite{kim2018factorvae} and $\beta$-TCVAE~\cite{chen2018betatcvae} amplify the Total Correlation term to encourage factorial marginals $q(\mathbf{z}) \approx \prod_j q(z_j)$, minimizing scalar TC alone remains strictly invariant to arbitrary volume-preserving nonlinear rotations of the latent coordinates~\cite{locatello2019challenging}. When quadratic bearing wear $w_t + 0.14\,w_t^2$ scales threefold (\texttt{R2\_Accelerated\_3x\_Mechanical\_Wear}) across channels $16\text{--}47$, an unanchored factorial code absorbs excess wear energy into the cyber coordinate—driving FactorVAE's Benign-Wear FQR to $63.29\%$ and $\beta$-TCVAE's to $26.75\%$.
@@ -99,8 +99,8 @@ Although physics-integrated generative modeling~\cite{takeishi2021physvae}, late
 \caption{Feature-level positioning of \texttt{PhysicsDisentangledTemporalBVAE} against closely related physics-integrated VAE, disentangled OOD, conformal CPS, and recent \emph{Advanced Engineering Informatics} / ICS anomaly detection studies.}
 \label{tab:prop22_related_positioning}
 \scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm} >{\centering\arraybackslash}p{1.25cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.20cm} >{\centering\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}X@{}}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.35cm} >{\centering\arraybackslash}p{1.25cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.20cm} >{\centering\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Study (Venue, Year)} &
 \shortstack{\textbf{3-Way}\\\textbf{Split\textsuperscript{a}}} &
@@ -131,7 +131,7 @@ Fernandes Novo et al.\ (PHME 2026)~\cite{fernandesnovo2026picvae} & $\times$ & \
 \subsection{Multi-Scale Dilated TCN Encoder and Partitioned Manifold}
 As depicted in Fig.~\ref{fig:els_arch}, noisy input sequences $\mathbf{X}_t^{\text{in}} = \mathbf{X}_t + \sigma_{\text{aug}}\boldsymbol{\xi}$ ($\sigma_{\text{aug}} \sim \mathcal{U}(0,0.30)$) pass through three dilated 1D convolutions ($64 \to 96 \to 112 \to 112$, $d \in \{1,2,4\}$) yielding $\mathbf{H}_t \in \mathbb{R}^{112 \times 12}$. A frame-level linear map extracts the wear trajectory $\mathbf{W}_{\text{traj}} \in \mathbb{R}^{12 \times 4}$, whose temporal average couples directly into the wear latent subspace:
 \begin{equation}
-\boldsymbol{\mu}_t = \Bigl[\mathbf{z}_{\text{phys},t} \in \mathbb{R}^8,\; \mathbf{z}_{\text{wear},t} = \tfrac{1}{2}\boldsymbol{\mu}_{8:12} + \tfrac{1}{2}\overline{\mathbf{W}}_{\text{traj}},\; \mathbf{z}_{\text{cyber},t} \in \mathbb{R}^4\Bigr].
+\resizebox{0.97\columnwidth}{!}{$\displaystyle \boldsymbol{\mu}_t = \Bigl[\mathbf{z}_{\text{phys},t} \in \mathbb{R}^8,\; \mathbf{z}_{\text{wear},t} = \tfrac{1}{2}\boldsymbol{\mu}_{8:12} + \tfrac{1}{2}\overline{\mathbf{W}}_{\text{traj}},\; \mathbf{z}_{\text{cyber},t} \in \mathbb{R}^4\Bigr].$}
 \end{equation}
 Dedicated non-negative severity heads $\hat{w}_t = \mathrm{Softplus}(g_w(\mathbf{z}_{\text{wear},t}))$ and $\hat{c}_t = \mathrm{Softplus}(g_c(\mathbf{z}_{\text{cyber},t}))$ map orthogonal subspaces to maintenance and security indicators.
 
@@ -537,7 +537,7 @@ In continuous-process water utilities, substations, and automated manufacturing 
 Two practical boundaries merit transparent documentation. First, on low-cardinality physical corpora such as UCI 6-Axis robotics (369 total windows, 89 benign), finite-sample high-load FQR stays at 25.00\% (still improving upon USAD's 33.33\%), underscoring the benefit of larger benign calibration sets in robotic deployments. Second, under extreme 10\,dB broadband EMI (\texttt{R5}), FQR rises from 0.16\% (\texttt{R1}) to 10.34\%; online sliding-window noise-variance estimation for dynamic conformal threshold adaptation constitutes a promising extension.
 
 \section{Conclusion}
-We presented \texttt{PhysicsDisentangledTemporalBVAE}, resolving the industrial trade-off between cyber-attack recall and mechanical-wear false quarantines. Uniting multi-scale dilated TCNs, RBF-HSIC nonlinear orthogonalization, physical monotonicity priors, non-negative Softplus heads, EMI-robust split-conformal calibration, and $12.05\,\text{ns}$ \texttt{ics-guard} CBF enforcement yields 0.9827 macro F1, an 8.9$\times$--35.6$\times$ FQR reduction over five SOTA baselines, sub-50\,$\mu$s single-threaded ONNX execution (42.10\,$\mu$s), and verified generalization across NASA 18650, SKAB, and UCI 6-Axis physical hardware corpora. Future work integrates this engine with our TRiSM GenAI copilot guardrails inside a unified Modbus/TCP Hardware-in-the-Loop qualification test bench.
+We presented \texttt{Physics\allowbreak Disentangled\allowbreak Temporal\allowbreak BVAE}, resolving the industrial trade-off between cyber-attack recall and mechanical-wear false quarantines. Uniting multi-scale dilated TCNs, RBF-HSIC nonlinear orthogonalization, physical monotonicity priors, non-negative Softplus heads, EMI-robust split-conformal calibration, and $12.05\,\text{ns}$ \texttt{ics-guard} CBF enforcement yields 0.9827 macro F1, an 8.9$\times$--35.6$\times$ FQR reduction over five SOTA baselines, sub-50\,$\mu$s single-threaded ONNX execution (42.10\,$\mu$s), and verified generalization across NASA 18650, SKAB, and UCI 6-Axis physical hardware corpora. Future work integrates this engine with our TRiSM GenAI copilot guardrails inside a unified Modbus/TCP Hardware-in-the-Loop qualification test bench.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
