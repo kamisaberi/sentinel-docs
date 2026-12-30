@@ -164,7 +164,10 @@ Inspired by RFC~4303/6479 anti-replay semantics~\cite{kent2005rfc4303,zhang2012r
 \subsection{Kinematic Dead-Reckoning, Control Barrier Functions, and Actuator Air-Gap}
 For consecutive valid 3D waypoints $\mathbf{p}_{k-1}, \mathbf{p}_k \in \mathbb{R}^3$ separated by $\Delta t = t_k - t_{k-1} > 0$, \tb{GpsSpoofDetector} enforces two physical invariants derived from airframe structural limits ($v_{\max} = 80.0\,\text{m/s}$, $a_{\max} = 30.0\,\text{m/s}^2$):
 \begin{equation}
-d_k = \|\mathbf{p}_k - \mathbf{p}_{k-1}\|_2 \le v_{\max}\Delta t + \frac{1}{2}a_{\max}\Delta t^2, \qquad h(\mathbf{v}_k) = v_{\max} - \frac{d_k}{\Delta t} \ge 0.
+\begin{aligned}
+d_k &= \|\mathbf{p}_k - \mathbf{p}_{k-1}\|_2 \le v_{\max}\Delta t + \tfrac{1}{2}a_{\max}\Delta t^2, \\
+h(\mathbf{v}_k) &= v_{\max} - \frac{d_k}{\Delta t} \ge 0.
+\end{aligned}
 \end{equation}
 Whenever $h(\mathbf{v}_k) < 0$ or $d_k$ violates the dead-reckoning travel bound, \tb{GuardEngine} returns \tb{REJECT\us GPS\us SPOOF\us KINEMATICS} and immediately trips \tb{ActuatorAirGap} ($< 15$\,ns atomic latch). Once latched, all subsequent telecommands return \tb{ACTUATOR\us AIRGAP\us TRIPPED}, locking servos into trim-neutral aerodynamic glide until explicit operator reset. Concurrently, \tb{TelemetryDesyncDetector} verifies $|t_{\mathrm{pkt}} - t_{\mathrm{sys}}| \le 500\,\text{ms}$.
 
