@@ -212,6 +212,17 @@ def rec_for(label: str, rel_str: str):
     return (label, rel_str, probe_pages(fp), fmt_size(st.st_size), mtime)
 
 
+CURATED_LAUNCH_AND_SPECIAL = [
+    ("Publication Progress Dashboard (19x7 Checkboxes)", "01_academic/independent_publication_launch_kit_2026_12_29/00_PUBLICATION_PROGRESS_DASHBOARD.md"),
+    ("Independent Publication Roadmap (TikZ + 18 Papers)", "01_academic/independent_publication_launch_kit_2026_12_29/00_MASTER_PUBLICATION_ROADMAP_AND_PLAYBOOK.pdf"),
+    ("All 18 Titles, Abstracts & Key Results (20 pp.)", "01_academic/independent_publication_launch_kit_2026_12_29/teasers/00_ALL_18_TITLES_ABSTRACTS_RESULTS.pdf"),
+    ("All 18 Independent Cover Letters (20 pp.)", "01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/00_ALL_18_INDEPENDENT_COVER_LETTERS.pdf"),
+    ("Platform Upload Matrix (SSRN / Zenodo / RG)", "01_academic/independent_publication_launch_kit_2026_12_29/platform_upload_packs/00_PLATFORM_SELECTION_MATRIX.pdf"),
+    ("Prop #22 AEI Complete Cover Letter (ORCID + To: EiC)", "01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf"),
+    ("CCSDS-Guard Elsevier / SSRN Preprint Copy", "01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf"),
+    ("Prop #17 10-Sec Supervisor Sign-Off Email (QUAR.)", "01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/_prop17_supervisor_only/00_10_SECOND_SUPERVISOR_SIGN_OFF_EMAIL.pdf"),
+]
+
 seen = set()
 
 # 1. Mobility & Relocation Suite
@@ -286,6 +297,10 @@ if acad_root.is_dir():
 sec_journals.sort(key=lambda r: r[1])
 sec_theses.sort(key=lambda r: r[1])
 sec_other_acad.sort(key=lambda r: r[1])
+for lbl, rel_str in CURATED_LAUNCH_AND_SPECIAL:
+    if (TEMP_ROOT / rel_str).is_file() and rel_str not in seen:
+        sec_other_acad.insert(0, rec_for(lbl, rel_str))
+        seen.add(rel_str)
 
 # 6. Engineering Tracks, Sealed Releases & Core Ops Runbooks
 sec_eng_ops = []
