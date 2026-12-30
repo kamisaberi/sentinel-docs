@@ -94,8 +94,10 @@ GVCP ack & Format & Bounds & Monotonic & Frag seq & Zero-disk \\ \bottomrule
 \section{Architecture, Algorithm, and Safety Invariant}
 \begin{equation}
 \begin{aligned}
-\text{DiskWrites}(\text{raw\_frames}) &= 0, \qquad \text{EgressBytes}(\text{raw\_frames}) = 0, \\
-L_{\mathrm{hdr}} + L_{\mathrm{rtp/gvsp}} &\le L_{\mathrm{cap}} \land \text{Slot}_{\mathrm{RAM}} \in [0, N_{\mathrm{ring}}-1].
+\text{DiskWrites}(\text{raw\_frames}) &= 0, \\
+\text{EgressBytes}(\text{raw\_frames}) &= 0, \\
+L_{\mathrm{hdr}} + L_{\mathrm{rtp/gvsp}} &\le L_{\mathrm{cap}}, \\
+\text{Slot}_{\mathrm{RAM}} &\in [0, N_{\mathrm{ring}}-1].
 \end{aligned}
 \end{equation}
 
