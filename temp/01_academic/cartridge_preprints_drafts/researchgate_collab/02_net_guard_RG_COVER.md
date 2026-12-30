@@ -10,13 +10,13 @@
 **Existing Lineage:** `ssrn.7753821` | `ssrn.7761780` | `ssrn.5446575` | Archival standard `zenodo.23598779`
 
 ## 1. Already Built & Reproducibly Verified
-26,320 B plugin (sha256: 5062dc9ca895); 25,294,335 live Clang 21 libFuzzer+ASan+UBSan runs (0 crashes/UB; cov 381 -> 400, +19); 1M -O3 calls in 6.13 ms (6.1 ns/pkt, 163.01 Mpps, 13,296 KB RSS, 272,700 drops); NIST FIPS 203/204 framing context on OpenSSL 3.5.5.
+26,320 B plugin (sha256: 5062dc9ca895); 25,294,335 live Clang 21 libFuzzer+ASan+UBSan runs (0 crashes/UB; cov 381 -> 400, +19); 1M -O3 calls in 6.13 ms (6.1 ns/pkt, 163.01 Mpps, 13,296 KB RSS, 272,700 drops); NIST FIPS 203/204 framing context on OpenSSL 3.5.5; L4 formal proofs verified via CBMC 6.6.0 (TestCbmcNetFormal, 0.32 s) and Z3 4.13.3 (TestZ3NetFormal, 0.08 s, 4 QF_BV theorems; 12/12 CTests PASS).
 
 ## 2. Open Next-Stage Extensions (Substantive Co-Authorship Opportunities)
-* **Proposed Extension Scope:** Physical 5G gNodeB / O-RAN RIC / substation IED testbeds, SmartNIC/DPU (BlueField-3) line-rate offloading, or formal state-machine verification of GOOSE/SV and PQC fragmentation.
+* **Proposed Extension Scope:** Physical 5G gNodeB / O-RAN RIC / substation IED testbeds, SmartNIC/DPU (BlueField-3) line-rate offloading, or Lean 4 / dReal proofs over full C++20 runtime paths and PQC fragmentation.
 * **Target Collaborators:** 5G/O-RAN security, smart-grid IEC 61850, SmartNIC, and post-quantum networking researchers (EU, UK, AU, JP, KR).
 * **Framing Note:** Defensive protocol parsing, interoperability, and infrastructure resilience.
 
 ## 3. Research Integrity, Ethics & Environment Disclosure
 * Co-authorship strictly follows COPE / IEEE / ACM / Elsevier intellectual-contribution rules (zero gift authorship; written CRediT role agreement before joint work).
-* Local baseline ran on virtualized Ubuntu 26.04 (no physical TPM 2.0, ARM64 boards, BlueField-3, TDX/SEV-SNP, Z3/Lean 4, zk-STARK prover, PLC/cobot/camera/RF rigs).
+* Local baseline ran on virtualized Ubuntu 26.04 (no physical TPM 2.0, ARM64 boards, BlueField-3, TDX/SEV-SNP, dReal/Lean 4, zk-STARK prover (CBMC 6.6.0 & Z3 4.13.3 now live locally), PLC/cobot/camera/RF rigs).
