@@ -91,6 +91,35 @@ We model a 64-channel nonlinear industrial plant over sliding causal windows $\m
 \end{equation}
 Mechanical wear excites channels $0\text{--}47$ smoothly and monotonically along coupled physical conservation pairs ($W_{\text{wear}, k+1} = 0.85\,W_{\text{wear}, k} + 0.05$), whereas cyber FDI excites channels $16\text{--}63$—creating a \textbf{32-sensor overlap zone} $\Omega_{\text{ov}} = \{16,\dots,47\}$—while breaking pairwise conservation parity ($W_{\text{cyber}, k+1} = -0.90\,W_{\text{cyber}, k} + \eta_k$).
 
+\paragraph{Explicit Differentiation from Prior Physics-Integrated, Disentangled, and Conformal Approaches.}
+Although physics-integrated generative modeling~\cite{takeishi2021physvae}, latent $\beta$-VAE OOD monitoring~\cite{cai2020ood,ramakrishna2022betavae,rahiminasab2022logicvae}, conformal time-series shift detection~\cite{kaur2023codit}, state-space machinery and residual monitoring~\cite{liu2025aei,xin2026aei}, and physics-informed ICS anomaly detection~\cite{chahine2026fi,fernandesnovo2026picvae} each address complementary facets of trustworthy monitoring, none jointly resolve \emph{overlapping benign wear versus malicious cyber FDI} under sub-$50\,\mu$s edge-CPU constraints. Specifically, Takeishi and Kalousis~\cite{takeishi2021physvae} formulate a \emph{two-way} $(\mathbf{z}_{\mathrm{P}},\mathbf{z}_{\mathrm{A}})$ generative VAE embedding differentiable ODE/PDE solvers inside the decoder (explicitly noting in Appendix~G that numerical solvers are computationally heavy and citing MMD-like dependence alternatives as open future work, without addressing anomaly detection, ICS wear/cyber overlap, or conformal false-alarm control). In contrast, \texttt{PhysicsDisentangledTemporalBVAE} eliminates decoder ODE solvers via a \emph{three-way} $(\mathbf{z}_{\text{phys}},\mathbf{z}_{\text{wear}},\mathbf{z}_{\text{cyber}})$ dilated TCN manifold trained with RBF-kernel HSIC and monotonic wear priors, calibrated with EMI-Robust Split-Conformal control ($\alpha=0.01$), and coupled directly to a $12.05\,\text{ns}$ C++20 CBF interlock---cutting Benign-Wear FQR by $8.9\times$--$35.6\times$ while streaming at $42.10\,\mu$s ($589.88\,\text{KB}$ ONNX) on single-threaded CPU (Table~\ref{tab:prop22_related_positioning}).
+
+\begin{table*}[t]
+\centering
+\caption{Feature-level positioning of \texttt{PhysicsDisentangledTemporalBVAE} against closely related physics-integrated VAE, disentangled OOD, conformal CPS, and recent \emph{Advanced Engineering Informatics} / ICS anomaly detection studies.}
+\label{tab:prop22_related_positioning}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}p{3.6cm} c c c c c c p{3.0cm}@{}}
+\toprule
+\textbf{Study (Venue, Year)} & \textbf{3-Way Split\textsuperscript{a}} & \textbf{Solver-Free} & \textbf{HSIC Indep.} & \textbf{Conformal FAR} & \textbf{Wear vs.\ FDI} & \textbf{CBF Interlock} & \textbf{Runtime / Scope} \\
+\midrule
+Takeishi \& Kalousis (NeurIPS 2021)~\cite{takeishi2021physvae} & 2-way & $\times$ (ODE/PDE) & $\times$ (KL/$R_{\text{DA}}$) & $\times$ & $\times$ & $\times$ & V100/Xeon; gen.\ tasks \\
+Cai \& Koutsoukos (ICCPS 2020)~\cite{cai2020ood} & $\times$ & \checkmark & $\times$ & \checkmark & $\times$ & $\times$ & AV / CPS OOD \\
+Ramakrishna et al.\ (ACM TCPS 2022)~\cite{ramakrishna2022betavae} & $\times$ & \checkmark & $\times$ ($\beta$-KL) & \checkmark & $\times$ & $\times$ & CARLA / nuImages \\
+Rahiminasab et al.\ (ICSRS 2022)~\cite{rahiminasab2022logicvae} & Partial & \checkmark & $\times$ (LTN) & $\times$ & $\times$ & $\times$ & Weakly-sup.\ OOD \\
+Kaur et al., CODiT (ICCPS 2023)~\cite{kaur2023codit} & $\times$ & \checkmark & $\times$ & \checkmark & $\times$ & $\times$ & Driving / gait TS \\
+Liu et al.\ (AEI 2025)~\cite{liu2025aei} & $\times$ & Partial & $\times$ & $\times$ & $\times$ & $\times$ & Machinery, varying ops \\
+Xin \& Goulet (AEI 2026)~\cite{xin2026aei} & $\times$ & Partial & $\times$ & $\times$ & $\times$ & $\times$ & State-space residuals \\
+Chahine \& Noura (Future Int.\ 2026)~\cite{chahine2026fi} & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & PID feat.\ + IF (HAI) \\
+Fernandes Novo et al.\ (PHME 2026)~\cite{fernandesnovo2026picvae} & $\times$ & \checkmark & $\times$ (FiLM) & $\times$ & $\times$ & $\times$ & Breaker coil currents \\
+\midrule
+\textbf{Ours (\texttt{prop22}, AEI sub.)} & \textbf{\checkmark (3-way)} & \textbf{\checkmark (TCN)} & \textbf{\checkmark (RBF)} & \textbf{\checkmark ($\alpha{=}0.01$)} & \textbf{\checkmark (FQR)} & \textbf{\checkmark (12.05\,ns)} & \textbf{42.10\,$\mu$s CPU; 3 HW corp.} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright\textsuperscript{a}Explicit partitioning into nominal physics ($\mathbf{z}_{\text{phys}}$), monotonic aging/wear ($\mathbf{z}_{\text{wear}}$), and cyber FDI ($\mathbf{z}_{\text{cyber}}$).
+\end{table*}
+
 \section{Proposed Methodology: \texttt{PhysicsDisentangledTemporalBVAE}}
 \subsection{Multi-Scale Dilated TCN Encoder and Partitioned Manifold}
 As depicted in Fig.~\ref{fig:els_arch}, noisy input sequences $\mathbf{X}_t^{\text{in}} = \mathbf{X}_t + \sigma_{\text{aug}}\boldsymbol{\xi}$ ($\sigma_{\text{aug}} \sim \mathcal{U}(0,0.30)$) pass through three dilated 1D convolutions ($64 \to 96 \to 112 \to 112$, $d \in \{1,2,4\}$) yielding $\mathbf{H}_t \in \mathbb{R}^{112 \times 12}$. A frame-level linear map extracts the wear trajectory $\mathbf{W}_{\text{traj}} \in \mathbb{R}^{12 \times 4}$, whose temporal average couples directly into the wear latent subspace:
