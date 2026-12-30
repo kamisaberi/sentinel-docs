@@ -1,6 +1,6 @@
 # Main Files Index (Click Any Title to Open)
 
-**Updated:** 2026-12-30 16:23 | **Main Files:** **211** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
+**Updated:** 2026-12-30 17:44 | **Main Files:** **219** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
 
 ## 1. Mobility, Relocation, Visa, Job & PhD Suite (21)
 
@@ -210,20 +210,28 @@
 | **[Thesis Prop #22 disentangled bvae](01_academic/thesis_and_preprints/thesis_prop22_disentangled_bvae/main.pdf)** | 92 | 987.4 KB | 2026-12-20 |
 | **[Thesis Prop #26 trism cbf copilot](01_academic/thesis_and_preprints/thesis_prop26_trism_cbf_copilot/main.pdf)** | 95 | 1.03 MB | 2026-12-20 |
 
-## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (14)
+## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (22)
 
 | Document (Click to Open) | Pg / Type | Size | Modified |
 | :--- | :---: | ---: | :---: |
 | **[Prop #17 10-Sec Supervisor Sign-Off Email (QUAR.)](01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/_prop17_supervisor_only/00_10_SECOND_SUPERVISOR_SIGN_OFF_EMAIL.pdf)** | 1 | 61.8 KB | 2026-12-29 |
 | **[CCSDS-Guard Elsevier / SSRN Preprint Copy](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf)** | 11 | 578.5 KB | 2026-12-30 |
+| **[Vision-Guard Elsevier / SSRN Preprint (5.2 ns/pkt)](01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/vision_guard_SSRN.pdf)** | 6 | 550.3 KB | 2026-12-30 |
+| **[Motion-Guard Elsevier / SSRN Preprint (3.3 ns/pkt)](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/motion_guard_SSRN.pdf)** | 6 | 558.3 KB | 2026-12-30 |
+| **[Net-Guard Elsevier / SSRN Preprint (6.1 ns/pkt)](01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/net_guard_SSRN.pdf)** | 6 | 552.6 KB | 2026-12-30 |
+| **[ICS-Guard Elsevier / SSRN Preprint (4.8 ns/pkt)](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/ics_guard_SSRN.pdf)** | 7 | 570.0 KB | 2026-12-30 |
 | **[Prop #22 AEI Complete Cover Letter (ORCID + To: EiC)](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf)** | 1 | 126.2 KB | 2026-12-30 |
-| **[Platform Upload Matrix (SSRN / Zenodo / RG)](01_academic/independent_publication_launch_kit_2026_12_29/platform_upload_packs/00_PLATFORM_SELECTION_MATRIX.pdf)** | 1 | 139.0 KB | 2026-12-29 |
+| **[Platform Upload Matrix (SSRN Primary / RG)](01_academic/independent_publication_launch_kit_2026_12_29/platform_upload_packs/00_PLATFORM_SELECTION_MATRIX.pdf)** | 1 | 139.0 KB | 2026-12-29 |
 | **[All 18 Independent Cover Letters (20 pp.)](01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/00_ALL_18_INDEPENDENT_COVER_LETTERS.pdf)** | 20 | 204.7 KB | 2026-12-29 |
 | **[All 18 Titles, Abstracts & Key Results (20 pp.)](01_academic/independent_publication_launch_kit_2026_12_29/teasers/00_ALL_18_TITLES_ABSTRACTS_RESULTS.pdf)** | 20 | 412.3 KB | 2026-12-29 |
 | **[Independent Publication Roadmap (TikZ + 18 Papers)](01_academic/independent_publication_launch_kit_2026_12_29/00_MASTER_PUBLICATION_ROADMAP_AND_PLAYBOOK.pdf)** | 2 | 270.7 KB | 2026-12-29 |
 | **[Publication Progress Dashboard (19x7 Checkboxes)](01_academic/independent_publication_launch_kit_2026_12_29/00_PUBLICATION_PROGRESS_DASHBOARD.md)** | md | 9.3 KB | 2026-12-30 |
 | **[Cartridge preprints drafts — ccsds guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf)** | 11 | 578.5 KB | 2026-12-30 |
 | **[Cartridge preprints drafts — ccsds guard](01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf)** | 14 | 616.1 KB | 2026-12-30 |
+| **[Cartridge preprints drafts — ics guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/main.pdf)** | 7 | 570.0 KB | 2026-12-30 |
+| **[Cartridge preprints drafts — motion guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/main.pdf)** | 6 | 558.3 KB | 2026-12-30 |
+| **[Cartridge preprints drafts — net guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/main.pdf)** | 6 | 552.6 KB | 2026-12-30 |
+| **[Cartridge preprints drafts — vision guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/main.pdf)** | 6 | 550.3 KB | 2026-12-30 |
 | **[Independent publication launch kit 2026 12 29 — templates — 05 non thesis independence confir...](01_academic/independent_publication_launch_kit_2026_12_29/templates/05_non_thesis_independence_confirmation.pdf)** | 1 | 220.4 KB | 2026-12-29 |
 | **[Academic master provenance manifest](01_academic/thesis_and_preprints/academic_master_provenance_manifest.json)** | json | 10.2 KB | 2026-12-29 |
 | **[Publication venue ranking and stratification](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification/main.pdf)** | 3 | 409.6 KB | 2026-12-20 |

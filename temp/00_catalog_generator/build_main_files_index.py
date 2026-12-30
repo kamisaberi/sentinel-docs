@@ -222,8 +222,12 @@ CURATED_LAUNCH_AND_SPECIAL = [
     ("Independent Publication Roadmap (TikZ + 18 Papers)", "01_academic/independent_publication_launch_kit_2026_12_29/00_MASTER_PUBLICATION_ROADMAP_AND_PLAYBOOK.pdf"),
     ("All 18 Titles, Abstracts & Key Results (20 pp.)", "01_academic/independent_publication_launch_kit_2026_12_29/teasers/00_ALL_18_TITLES_ABSTRACTS_RESULTS.pdf"),
     ("All 18 Independent Cover Letters (20 pp.)", "01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/00_ALL_18_INDEPENDENT_COVER_LETTERS.pdf"),
-    ("Platform Upload Matrix (SSRN / Zenodo / RG)", "01_academic/independent_publication_launch_kit_2026_12_29/platform_upload_packs/00_PLATFORM_SELECTION_MATRIX.pdf"),
+    ("Platform Upload Matrix (SSRN Primary / RG)", "01_academic/independent_publication_launch_kit_2026_12_29/platform_upload_packs/00_PLATFORM_SELECTION_MATRIX.pdf"),
     ("Prop #22 AEI Complete Cover Letter (ORCID + To: EiC)", "01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf"),
+    ("ICS-Guard Elsevier / SSRN Preprint (4.8 ns/pkt)", "01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/ics_guard_SSRN.pdf"),
+    ("Net-Guard Elsevier / SSRN Preprint (6.1 ns/pkt)", "01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/net_guard_SSRN.pdf"),
+    ("Motion-Guard Elsevier / SSRN Preprint (3.3 ns/pkt)", "01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/motion_guard_SSRN.pdf"),
+    ("Vision-Guard Elsevier / SSRN Preprint (5.2 ns/pkt)", "01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/vision_guard_SSRN.pdf"),
     ("CCSDS-Guard Elsevier / SSRN Preprint Copy", "01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf"),
     ("Prop #17 10-Sec Supervisor Sign-Off Email (QUAR.)", "01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/_prop17_supervisor_only/00_10_SECOND_SUPERVISOR_SIGN_OFF_EMAIL.pdf"),
 ]

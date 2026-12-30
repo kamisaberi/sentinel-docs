@@ -1,10 +1,10 @@
 # Master Live Context Catalog: `/home/kami/sentinel-docs/temp/` (Clickable Edition)
 
-**Generated:** 2026-12-30 16:21 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
-**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **6,779** files (**641.46 MB**)  
+**Generated:** 2026-12-30 17:44 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
+**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **6,811** files (**646.32 MB**)  
 **Symlinks Detected:** **0**  
-**Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **1,526**  
-**LaTeX Auxiliary Files Excluded from Detailed Listing:** 1,096
+**Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **1,534**  
+**LaTeX Auxiliary Files Excluded from Detailed Listing:** 1,108
 
 > **How to Open Links:** Click any path link in VS Code, Obsidian, Zensical, or your local Markdown viewer to open that exact file or directory immediately (portable relative links).
 
@@ -36,8 +36,8 @@
 
 | Directory | Files | Size | Symlinks | Purpose / Description |
 | :--- | ---: | ---: | ---: | :--- |
-| `(root)` | 2 | 202.3 KB | 0 | Additional folder inside temp/. |
-| **[01_academic/](01_academic/)** | 2,921 | 221.73 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| `(root)` | 2 | 205.9 KB | 0 | Additional folder inside temp/. |
+| **[01_academic/](01_academic/)** | 2,953 | 226.58 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
 | **[02_commercial_and_startups/](02_commercial_and_startups/)** | 644 | 241.55 MB | 0 | All commercial, venture, startup, business-plan, Q&A, launch-kit, and international relocation/visa/job/PhD playbooks, reusable date-free forms, 2D country x topic matrix, and priority submission drafts. |
 | **[03_engineering_tracks/](03_engineering_tracks/)** | 2,418 | 42.35 MB | 0 | Source, harness, benchmark, and JSON ledger artifacts for Track 1 (.spkg eBPF/Wasm3), Track 2 (Paper B v2 real L3 ONNX + v1 unfixed archive), and Track 3 (Paper C v2 libFuzzer + 10K -O3 dissectors). |
 | **[04_releases_and_assurance/](04_releases_and_assurance/)** | 129 | 85.55 MB | 0 | Sealed releases and assurance packages: Sentinel-50-CPS v1.0.0, sentinel-cps-qual-v3 (50/50 PASS), Hugging Face staging bundle, bare-metal HIL, formal/fuzz soak, and regulatory compliance artifacts. |
@@ -49,9 +49,13 @@
 
 | Folder Path | Files | Size | Top Types | Description |
 | :--- | ---: | ---: | :--- | :--- |
-| [01_academic/](01_academic/) | 2,921 | 221.73 MB | .tex:652, .pdf:529, .aux:267 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
-| [01_academic/cartridge_preprints_drafts/](01_academic/cartridge_preprints_drafts/) | 13 | 1.96 MB | .pdf:3, .aux:2, .log:2 | Project / archive subfolder. |
+| [01_academic/](01_academic/) | 2,953 | 226.58 MB | .tex:656, .pdf:537, .aux:271 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| [01_academic/cartridge_preprints_drafts/](01_academic/cartridge_preprints_drafts/) | 45 | 6.82 MB | .pdf:11, .aux:6, .log:6 | Project / archive subfolder. |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/](01_academic/cartridge_preprints_drafts/ccsds_guard/) | 13 | 1.96 MB | .pdf:3, .aux:2, .log:2 | Project / archive subfolder. |
+| [01_academic/cartridge_preprints_drafts/ics_guard/](01_academic/cartridge_preprints_drafts/ics_guard/) | 8 | 1.24 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
+| [01_academic/cartridge_preprints_drafts/motion_guard/](01_academic/cartridge_preprints_drafts/motion_guard/) | 8 | 1.21 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
+| [01_academic/cartridge_preprints_drafts/net_guard/](01_academic/cartridge_preprints_drafts/net_guard/) | 8 | 1.20 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
+| [01_academic/cartridge_preprints_drafts/vision_guard/](01_academic/cartridge_preprints_drafts/vision_guard/) | 8 | 1.20 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
 | [01_academic/future_concepts_and_horizons/](01_academic/future_concepts_and_horizons/) | 41 | 889.2 KB | .md:41 | Project / archive subfolder. |
 | [01_academic/future_concepts_and_horizons/extensions/](01_academic/future_concepts_and_horizons/extensions/) | 13 | 286.8 KB | .md:13 | Project / archive subfolder. |
 | [01_academic/future_concepts_and_horizons/new_systems/](01_academic/future_concepts_and_horizons/new_systems/) | 15 | 260.9 KB | .md:15 | Project / archive subfolder. |
@@ -185,11 +189,19 @@
 
 | Clickable File Path | Type | Pages | Size | Modified | Description |
 | :--- | :---: | :---: | ---: | :---: | :--- |
-| [00_MAIN_FILES_INDEX.md](00_MAIN_FILES_INDEX.md) | `.md` | - | 36.2 KB | 2026-12-30 | Main Files Index (Click Any Title to Open) |
-| [00_MAIN_FILES_INDEX.pdf](00_MAIN_FILES_INDEX.pdf) | `.pdf` | 6 | 166.1 KB | 2026-12-30 | Main Files Index (Click Any Title to Open) |
+| [00_MAIN_FILES_INDEX.md](00_MAIN_FILES_INDEX.md) | `.md` | - | 38.7 KB | 2026-12-30 | Main Files Index (Click Any Title to Open) |
+| [00_MAIN_FILES_INDEX.pdf](00_MAIN_FILES_INDEX.pdf) | `.pdf` | 6 | 167.2 KB | 2026-12-30 | Main Files Index (Click Any Title to Open) |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf) | `.pdf` | 11 | 578.5 KB | 2026-12-30 | CCSDS-Guard: A Deterministic Sub-120ns Telecommand Validation Engine and Two-Tier Neuro-Symbolic Cascade for Aut... |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf) | `.pdf` | 11 | 578.5 KB | 2026-12-30 | CCSDS-Guard: A Deterministic Sub-120ns Telecommand Validation Engine and Two-Tier Neuro-Symbolic Cascade for Aut... |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf) | `.pdf` | 14 | 616.1 KB | 2026-12-30 | PDF inside cartridge_preprints_drafts/ccsds_guard |
+| [01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/ics_guard_SSRN.pdf](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/ics_guard_SSRN.pdf) | `.pdf` | 7 | 570.0 KB | 2026-12-30 | ICS-Guard: A Sub-5ns Deterministic Semantic Safety Gate and Sanitizer-Verified Two-Tier Cascade for OT/SCADA Pro... |
+| [01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/main.pdf](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/main.pdf) | `.pdf` | 7 | 570.0 KB | 2026-12-30 | ICS-Guard: A Sub-5ns Deterministic Semantic Safety Gate and Sanitizer-Verified Two-Tier Cascade for OT/SCADA Pro... |
+| [01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/main.pdf](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/main.pdf) | `.pdf` | 6 | 558.3 KB | 2026-12-30 | Motion-Guard: A 3.3ns Zero-Allocation Safety Barrier for Civil Robotics, EtherCAT, CAN-FD, and TSN Control Loops |
+| [01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/motion_guard_SSRN.pdf](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/motion_guard_SSRN.pdf) | `.pdf` | 6 | 558.3 KB | 2026-12-30 | Motion-Guard: A 3.3ns Zero-Allocation Safety Barrier for Civil Robotics, EtherCAT, CAN-FD, and TSN Control Loops |
+| [01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/main.pdf](01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/main.pdf) | `.pdf` | 6 | 552.6 KB | 2026-12-30 | Net-Guard: A 6.1ns Multi-Protocol Defensive Dissector for 5G GTP-U, O-RAN E2, IEC 61850 Layer-2, ITCH, and Post-... |
+| [01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/net_guard_SSRN.pdf](01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/net_guard_SSRN.pdf) | `.pdf` | 6 | 552.6 KB | 2026-12-30 | Net-Guard: A 6.1ns Multi-Protocol Defensive Dissector for 5G GTP-U, O-RAN E2, IEC 61850 Layer-2, ITCH, and Post-... |
+| [01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/main.pdf](01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/main.pdf) | `.pdf` | 6 | 550.3 KB | 2026-12-30 | Vision-Guard: A 5.2ns RTSP/ONVIF/GigE Vision Protocol Hardener and Zero-Disk-Egress RAM-Only Privacy Ring |
+| [01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/vision_guard_SSRN.pdf](01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/vision_guard_SSRN.pdf) | `.pdf` | 6 | 550.3 KB | 2026-12-30 | Vision-Guard: A 5.2ns RTSP/ONVIF/GigE Vision Protocol Hardener and Zero-Disk-Egress RAM-Only Privacy Ring |
 | [01_academic/future_concepts_and_horizons/attcks_by_sensors_categories.md](01_academic/future_concepts_and_horizons/attcks_by_sensors_categories.md) | `.md` | - | 20.4 KB | 2026-11-27 | Here is the complete Multi-Category Cyber-Physical Attack Matrix. |
 | [01_academic/future_concepts_and_horizons/extensions/5_new_masterpiece_options_part02.md](01_academic/future_concepts_and_horizons/extensions/5_new_masterpiece_options_part02.md) | `.md` | - | 9.5 KB | 2026-11-27 | Here is the Next Batch of 5 Bleeding-Edge Ecosystem Features (Batch 2) designed to expand Aryorithm's core missi... |
 | [01_academic/future_concepts_and_horizons/extensions/5_new_masterpiece_options_part03.md](01_academic/future_concepts_and_horizons/extensions/5_new_masterpiece_options_part03.md) | `.md` | - | 16.8 KB | 2026-11-27 | Here is a massive, comprehensive expansion containing 10 brand-new bleeding-edge ecosystem features (Batches 3 &... |
