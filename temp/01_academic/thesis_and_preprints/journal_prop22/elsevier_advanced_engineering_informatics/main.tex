@@ -99,24 +99,31 @@ Although physics-integrated generative modeling~\cite{takeishi2021physvae}, late
 \caption{Feature-level positioning of \texttt{PhysicsDisentangledTemporalBVAE} against closely related physics-integrated VAE, disentangled OOD, conformal CPS, and recent \emph{Advanced Engineering Informatics} / ICS anomaly detection studies.}
 \label{tab:prop22_related_positioning}
 \scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}p{3.6cm} c c c c c c p{3.0cm}@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm} >{\centering\arraybackslash}p{1.25cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.45cm} >{\centering\arraybackslash}p{1.20cm} >{\centering\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Study (Venue, Year)} & \textbf{3-Way Split\textsuperscript{a}} & \textbf{Solver-Free} & \textbf{HSIC Indep.} & \textbf{Conformal FAR} & \textbf{Wear vs.\ FDI} & \textbf{CBF Interlock} & \textbf{Runtime / Scope} \\
+\textbf{Study (Venue, Year)} &
+\shortstack{\textbf{3-Way}\\\textbf{Split\textsuperscript{a}}} &
+\shortstack{\textbf{Solver-}\\\textbf{Free}} &
+\shortstack{\textbf{HSIC}\\\textbf{Indep.}} &
+\shortstack{\textbf{Conformal}\\\textbf{FAR}} &
+\shortstack{\textbf{Wear}\\\textbf{vs.\ FDI}} &
+\shortstack{\textbf{CBF}\\\textbf{Interlock}} &
+\textbf{Runtime / Scope} \\
 \midrule
-Takeishi \& Kalousis (NeurIPS 2021)~\cite{takeishi2021physvae} & 2-way & $\times$ (ODE/PDE) & $\times$ (KL/$R_{\text{DA}}$) & $\times$ & $\times$ & $\times$ & V100/Xeon; gen.\ tasks \\
+Takeishi \& Kalousis (NeurIPS 2021)~\cite{takeishi2021physvae} & 2-way & $\times$\newline(ODE/PDE) & $\times$\newline(KL/$R_{\text{DA}}$) & $\times$ & $\times$ & $\times$ & V100/Xeon; gen.\ tasks \\
 Cai \& Koutsoukos (ICCPS 2020)~\cite{cai2020ood} & $\times$ & \checkmark & $\times$ & \checkmark & $\times$ & $\times$ & AV / CPS OOD \\
-Ramakrishna et al.\ (ACM TCPS 2022)~\cite{ramakrishna2022betavae} & $\times$ & \checkmark & $\times$ ($\beta$-KL) & \checkmark & $\times$ & $\times$ & CARLA / nuImages \\
-Rahiminasab et al.\ (ICSRS 2022)~\cite{rahiminasab2022logicvae} & Partial & \checkmark & $\times$ (LTN) & $\times$ & $\times$ & $\times$ & Weakly-sup.\ OOD \\
+Ramakrishna et al.\ (ACM TCPS 2022)~\cite{ramakrishna2022betavae} & $\times$ & \checkmark & $\times$\newline($\beta$-KL) & \checkmark & $\times$ & $\times$ & CARLA / nuImages \\
+Rahiminasab et al.\ (ICSRS 2022)~\cite{rahiminasab2022logicvae} & Partial & \checkmark & $\times$\newline(LTN) & $\times$ & $\times$ & $\times$ & Weakly-sup.\ OOD \\
 Kaur et al., CODiT (ICCPS 2023)~\cite{kaur2023codit} & $\times$ & \checkmark & $\times$ & \checkmark & $\times$ & $\times$ & Driving / gait TS \\
 Liu et al.\ (AEI 2025)~\cite{liu2025aei} & $\times$ & Partial & $\times$ & $\times$ & $\times$ & $\times$ & Machinery, varying ops \\
 Xin \& Goulet (AEI 2026)~\cite{xin2026aei} & $\times$ & Partial & $\times$ & $\times$ & $\times$ & $\times$ & State-space residuals \\
 Chahine \& Noura (Future Int.\ 2026)~\cite{chahine2026fi} & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & PID feat.\ + IF (HAI) \\
-Fernandes Novo et al.\ (PHME 2026)~\cite{fernandesnovo2026picvae} & $\times$ & \checkmark & $\times$ (FiLM) & $\times$ & $\times$ & $\times$ & Breaker coil currents \\
+Fernandes Novo et al.\ (PHME 2026)~\cite{fernandesnovo2026picvae} & $\times$ & \checkmark & $\times$\newline(FiLM) & $\times$ & $\times$ & $\times$ & Breaker coil currents \\
 \midrule
-\textbf{Ours (\texttt{prop22}, AEI sub.)} & \textbf{\checkmark (3-way)} & \textbf{\checkmark (TCN)} & \textbf{\checkmark (RBF)} & \textbf{\checkmark ($\alpha{=}0.01$)} & \textbf{\checkmark (FQR)} & \textbf{\checkmark (12.05\,ns)} & \textbf{42.10\,$\mu$s CPU; 3 HW corp.} \\
+\textbf{Ours (\texttt{prop22}, AEI sub.)} & \textbf{\checkmark}\newline\textbf{(3-way)} & \textbf{\checkmark}\newline\textbf{(TCN)} & \textbf{\checkmark}\newline\textbf{(RBF)} & \textbf{\checkmark}\newline\textbf{($\alpha{=}0.01$)} & \textbf{\checkmark}\newline\textbf{(FQR)} & \textbf{\checkmark}\newline\textbf{(12.05\,ns)} & \textbf{42.10\,$\mu$s CPU; 3 HW corp.} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \par\vspace{2pt}\raggedright\textsuperscript{a}Explicit partitioning into nominal physics ($\mathbf{z}_{\text{phys}}$), monotonic aging/wear ($\mathbf{z}_{\text{wear}}$), and cyber FDI ($\mathbf{z}_{\text{cyber}}$).
 \end{table*}
 
