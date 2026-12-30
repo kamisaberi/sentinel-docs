@@ -14,6 +14,7 @@
 \newtheorem{invariant}{Safety Invariant}
 \emergencystretch=3.0em
 \sloppy
+\renewcommand{\arraystretch}{1.16}
 \journal{Elsevier SSRN Preprint}
 
 \begin{document}
@@ -27,7 +28,7 @@
 \address[1]{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
 
 \begin{abstract}
-Autonomous uncrewed aerial vehicle (UAV) swarms and spacecraft telecommand (TC) links increasingly rely on standardized command protocols---such as NATO STANAG~4586 and Consultative Committee for Space Data Systems (CCSDS) space data link protocols---operating over congested, contested wireless channels. Existing aerospace intrusion detection systems either rely on heavy deep-learning models that introduce unbounded tail latency and heap-allocation jitter, or omit closed-loop cyber-physical kinematic invariants, leaving flight controllers vulnerable to sequence replay, GNSS/GPS teleportation spoofing, clock desynchronization, and telemetry-level false data injection. To address these constraints under strict Size, Weight, and Power (SWaP) budgets, we present \textbf{CCSDS-Guard}, a zero-allocation C++20 deterministic aerospace telecommand validation engine integrated into a two-tier short-circuit defense cascade. \textbf{Tier~1} executes deterministic protocol parsing (STANAG~4586 Data Link Interface and CCSDS~132/133/355 TC security headers), a 128-bit circular bitmask anti-replay window, $\pm 500$\,ms telemetry clock-jitter verification, dead-reckoning Control Barrier Function (CBF) kinematic bounds ($\Delta V \le 80\,\text{m/s}$, $\Delta A \le 30\,\text{m/s}^2$), and a sub-15\,ns actuator air-gap cutoff latch. Frames passing Tier~1 forward a normalized kinematic envelope score to \textbf{Tier~2}, where hardware-targeted ONNX classifiers and reconstruction autoencoders detect subtle behavioral, vibrational, and spatial LiDAR anomalies. Evaluated against the 14-dimensional Sentinel-Bench methodology~\cite{saberifard2026sentinel_bench} and an 18-container dual-PCAP combat-grid digital twin, CCSDS-Guard achieves a calibrated hardware cycle mean latency of \textbf{23.36--26.60\,ns} ($p99 \le 27.92$\,ns, well within the $120$\,ns Service Level Agreement) with \textbf{0\,bytes} of runtime heap allocation, while filtering deterministic spoofing attacks with zero neural compute overhead.
+Autonomous uncrewed aerial vehicle (UAV) swarms and spacecraft telecommand (TC) links increasingly rely on standardized command protocols---such as NATO STANAG~4586 and Consultative Committee for Space Data Systems (CCSDS) space data link protocols---operating over congested, contested wireless channels. Existing aerospace intrusion detection systems either rely on heavy deep-learning models that introduce unbounded tail latency and heap-allocation jitter, or omit closed-loop cyber-physical kinematic invariants, leaving flight controllers vulnerable to sequence replay, GNSS/GPS teleportation spoofing, clock desynchronization, and telemetry-level false data injection. To address these constraints under strict Size, Weight, and Power (SWaP) budgets, we present \textbf{CCSDS-Guard}, a zero-allocation C++20 deterministic aerospace telecommand validation engine integrated into a two-tier short-circuit defense cascade. \textbf{Tier~1} executes deterministic protocol parsing (STANAG~4586 Data Link Interface and CCSDS~132/133/355 TC security headers), a 128-bit circular bitmask anti-replay window, $\pm 500$\,ms telemetry clock-jitter verification, dead-reckoning Control Barrier Function (CBF) kinematic bounds ($\Delta V \le 80\,\text{m/s}$, $\Delta A \le 30\,\text{m/s}^2$), and a sub-15\,ns actuator air-gap cutoff latch. Frames passing Tier~1 forward a normalized kinematic envelope score to \textbf{Tier~2}, where hardware-targeted ONNX classifiers and reconstruction autoencoders detect subtle behavioral, vibrational, and spatial LiDAR anomalies. Evaluated against the 14-dimensional Sentinel-Bench methodology~\cite{saberifard2026sentinel_bench} and an 18-container dual-PCAP combat-grid digital twin, CCSDS-Guard achieves a calibrated hardware cycle mean latency of \textbf{23.36--26.60\,ns} ($p99 \le 27.92$\,ns, well within the $120$\,ns Service Level Agreement) with \textbf{0\,bytes} of runtime heap allocation, while filtering deterministic spoofing attacks with zero neural compute overhead, extending the multi-bus sovereign defense architecture~\cite{saberifard2026ssrn_multibus}, base benchmark lineage~\cite{saberifard2026ssrn_base}, and C++ inference efficiency motivation~\cite{saberifard2025xtorch} to aerospace telecommand links.
 \end{abstract}
 
 \begin{keyword}
@@ -87,6 +88,26 @@ Online AE NIDS (Kitsune)~\cite{mirsky2018kitsune} & No & No & No & No & Yes & No
 \end{tabularx}
 \end{table*}
 
+\subsection{Positioning Within the Sentinel and Sovereign CPS Research Lineage}
+CCSDS-Guard builds directly upon---and specializes---three closely related SSRN preprints alongside the 14-dimensional Sentinel-Bench standard~\cite{saberifard2026sentinel_bench}. Specifically, the base sovereign-architecture paper~\cite{saberifard2026ssrn_base} defines the underlying open benchmark foundation (\tb{Sentinel-50-CPS}, CC-BY-4.0), while the five-tier multi-bus active-defense framework~\cite{saberifard2026ssrn_multibus} formalizes sub-$120$\,ns Control Barrier Cartridges across 50 cross-domain scenarios. In parallel, our empirical neural-framework study comparing PyTorch against lightweight C++ execution (\tb{xtorch})~\cite{saberifard2025xtorch} motivates isolating heavy runtime abstractions away from the hard real-time telecommand hot path. Whereas those studies establish the general multi-bus framework and ML runtime trade-offs, \textbf{the present paper contributes the aerospace-specific realization}: zero-allocation STANAG~4586 DLI and CCSDS~132/133/355 SDLS parsing, an $O(1)$ 128-bit sliding-window anti-replay register, dead-reckoning CBF kinematics, and an 18-container dual-PCAP UAV combat-grid digital twin. Table~\ref{tab:sentinel_lineage} maps each work's distinct scope to eliminate ambiguity.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Scope and contribution map across the author's Sentinel / SSRN / Zenodo research lineage.}
+\label{tab:sentinel_lineage}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.24\textwidth} >{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Work / Identifier} & \textbf{Layer / Focus} & \textbf{Protocol / Domain} & \textbf{Distinct Contribution vs.\ This Paper} \\ \midrule
+Saberifard (2025)~\cite{saberifard2025xtorch}\newline\tb{ssrn.5446575} & ML runtime\newline comparison & Diverse CNN\newline datasets & Quantifies PyTorch vs.\ C++ (\tb{xtorch}) execution trade-offs; motivates Tier-1/Tier-2 decoupling. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_base}\newline\tb{ssrn.7753821} & Base architecture\newline \& open corpus & Cross-bus CPS\newline (\tb{Sentinel-50-CPS}) & Establishes the base reference paper and CC-BY-4.0 dataset foundation. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_multibus}\newline\tb{ssrn.7761780} & Five-tier sovereign\newline defense & Multi-bus CPS\newline (50 scenarios) & General multi-bus Control Barrier Cartridge architecture; no deep STANAG/CCSDS wire framing. \\
+Saberifard (Oct.\ 2026)~\cite{saberifard2026sentinel_bench}\newline\tb{zenodo.23598779} & Evaluation\newline methodology & 14-D closed-loop\newline CPS standard & Defines the unified 14-dimensional hardware-aware active-defense benchmark protocol. \\ \midrule
+\textbf{CCSDS-Guard (This Work)} & \textbf{Aerospace Tier-1\newline + 2-tier cascade} & \textbf{STANAG~4586 \&\newline CCSDS~132/133/355} & \textbf{Zero-heap C++20 engine (23.36--26.60\,ns), 128-bit anti-replay, air-gap latch, \& 18-container dual-PCAP UAV twin.} \\ \bottomrule
+\end{tabularx}
+\end{table*}
+
 \section{Threat Model and Protocol Framing}
 
 We consider an active Electronic Warfare (EW) and cyber-physical adversary capable of eavesdropping, replaying, injecting, or corrupting wireless UDP/RF datagrams toward a multi-UAV swarm or ground data terminal (GDT), as well as blinding or saturating onboard optical/inertial sensors. We assume the adversary does \emph{not} possess physical root access to the edge TPM~2.0 module or valid SDLS private keys, and classify attacks into six concrete vectors:
@@ -106,19 +127,25 @@ Figure~\ref{fig:protocol_frames} illustrates the exact binary wire layouts parse
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{|*{8}{>{\centering\arraybackslash}X|}}
-\hline
-\multicolumn{8}{|c|}{\textbf{(a) NATO STANAG 4586 DLI + 3D Waypoint Frame (32 Bytes, Big-Endian \tb{>HIIQHfff})}} \\ \hline
-\textbf{MsgType} (2\,B) & \textbf{VehID} (4\,B) & \textbf{SeqID} (4\,B) & \textbf{Timestamp} (8\,B, $\mu$s) & \textbf{Len} (2\,B) & \textbf{Waypoint $X$} (4\,B, f32) & \textbf{Waypoint $Y$} (4\,B, f32) & \textbf{Waypoint $Z$} (4\,B, f32) \\ \hline
-\tb{0x1001} & \tb{uint32} & \tb{uint32} & \tb{uint64} & \tb{12} & IEEE-754 & IEEE-754 & IEEE-754 \\ \hline
+\begin{tabularx}{\textwidth}{@{}*{8}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\multicolumn{8}{@{}c@{}}{\textbf{(a) NATO STANAG 4586 DLI + 3D Waypoint Frame (32 Bytes, Big-Endian \tb{>HIIQHfff})}} \\
+\midrule
+\textbf{MsgType} (2\,B) & \textbf{VehID} (4\,B) & \textbf{SeqID} (4\,B) & \textbf{Timestamp} (8\,B, $\mu$s) & \textbf{Len} (2\,B) & \textbf{Waypoint $X$} (4\,B, f32) & \textbf{Waypoint $Y$} (4\,B, f32) & \textbf{Waypoint $Z$} (4\,B, f32) \\
+\cmidrule(lr){1-8}
+\tb{0x1001} & \tb{uint32} & \tb{uint32} & \tb{uint64} & \tb{12} & IEEE-754 & IEEE-754 & IEEE-754 \\
+\bottomrule
 \end{tabularx}
 
-\vspace{0.25cm}
-\begin{tabularx}{\textwidth}{|*{7}{>{\centering\arraybackslash}X|}}
-\hline
-\multicolumn{7}{|c|}{\textbf{(b) CCSDS 132 / 133 / 355 Telecommand + SDLS Transfer Frame}} \\ \hline
-\textbf{Flags+SCID} (2\,B) & \textbf{VCID+Len} (2\,B) & \textbf{FrameSeq} (1\,B) & \textbf{SDLS SPI} (2\,B) & \textbf{IV Counter} (4\,B) & \textbf{TC Payload} ($L$\,B) & \textbf{CRC-16} (2\,B) \\ \hline
-10-bit SCID & 6-bit VCID & Monotonic & \tb{0x0100} valid & Anti-replay & Command Data & Poly \tb{0x1021} \\ \hline
+\vspace{0.3cm}
+\begin{tabularx}{\textwidth}{@{}*{7}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\multicolumn{7}{@{}c@{}}{\textbf{(b) CCSDS 132 / 133 / 355 Telecommand + SDLS Transfer Frame}} \\
+\midrule
+\textbf{Flags+SCID} (2\,B) & \textbf{VCID+Len} (2\,B) & \textbf{FrameSeq} (1\,B) & \textbf{SDLS SPI} (2\,B) & \textbf{IV Counter} (4\,B) & \textbf{TC Payload} ($L$\,B) & \textbf{CRC-16} (2\,B) \\
+\cmidrule(lr){1-7}
+10-bit SCID & 6-bit VCID & Monotonic & \tb{0x0100} valid & Anti-replay & Command Data & Poly \tb{0x1021} \\
+\bottomrule
 \end{tabularx}
 \caption{Binary wire frame layouts validated by \tb{ccsds-guard} using zero-copy \tb{std::span} views.}
 \label{fig:protocol_frames}
@@ -171,21 +198,25 @@ h(\mathbf{v}_k) &= v_{\max} - \frac{d_k}{\Delta t} \ge 0.
 \end{equation}
 Whenever $h(\mathbf{v}_k) < 0$ or $d_k$ violates the dead-reckoning travel bound, \tb{GuardEngine} returns \tb{REJECT\us GPS\us SPOOF\us KINEMATICS} and immediately trips \tb{ActuatorAirGap} ($< 15$\,ns atomic latch). Once latched, all subsequent telecommands return \tb{ACTUATOR\us AIRGAP\us TRIPPED}, locking servos into trim-neutral aerodynamic glide until explicit operator reset. Concurrently, \tb{TelemetryDesyncDetector} verifies $|t_{\mathrm{pkt}} - t_{\mathrm{sys}}| \le 500\,\text{ms}$.
 
+\begin{invariant}[Pre-Actuator Kinematic Boundedness and Fail-Safe Latch]
+For every incoming STANAG~4586 waypoint frame $f_k$ processed by Tier~1, if the Euclidean displacement $d_k$ exceeds the dead-reckoning envelope or the barrier function satisfies $h(\mathbf{v}_k) < 0$, then (i)~$f_k$ is unconditionally dropped prior to Tier-2 ONNX invocation (\tb{0} neural cycles consumed), (ii)~\tb{ActuatorAirGap} transitions monotonically to the latched safe state within $< 15$\,ns, and (iii)~no subsequent command frame can reach actuator outputs until an explicit authenticated operator reset occurs.
+\end{invariant}
+
 \subsection{Two-Tier \tb{CASCADE\us SHORT\us CIRCUIT} Integration with \tb{blackbox-sentinel} and \tb{xinfer}}
 Figure~\ref{fig:two_tier_cascade} illustrates how \tb{ccsds-guard} integrates into \tb{blackbox-sentinel} via \tb{ccsds\us guard\us dissector\us plugin.so} without modifying core \tb{ModelRouter} code~\cite{saberifard2026sentinel_bench}.
 
 \begin{figure*}[t]
 \centering
 \footnotesize
-\begin{tabularx}{\textwidth}{|>{\RaggedRight\arraybackslash}X|}
-\hline
-\textbf{Incoming Frame (\tb{SentinelRawPacket}) $\longrightarrow$ \tb{ModelRouter::dispatch\us and\us evaluate()}} \\ \hline
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Incoming Frame (\tb{SentinelRawPacket}) $\longrightarrow$ \tb{ModelRouter::dispatch\us and\us evaluate()}} \\ \midrule
 \textbf{Step 1 --- Transport Guard (\tb{ccsds\us guard\us plugin.cpp}):} Verify \tb{transport\us proto == 17} (UDP) or \tb{0} (raw test frame), preventing false drops on TCP Modbus heartbeats. \\
 \textbf{Step 2 --- Tier-1 Deterministic Gate (\tb{GuardEngine}):} Validate STANAG~4586, 128-bit \tb{SlidingWindow}, \tb{GpsSpoofDetector}, \tb{TelemetryDesync}, \tb{ActuatorAirGap}, and CCSDS~132/133/355 CRC-16 + SPI. \\
 \quad $\hookrightarrow$ \textbf{If violation:} Return \tb{SENTINEL\us VERDICT\us KERNEL\us DROP} (score $980$--$990$, \tb{SPKG\us REFLEX\us GATE}). \emph{Zero AI overhead.} \\
 \quad $\hookrightarrow$ \textbf{If PASS:} Compute normalized radial perimeter score $s_1 = \mathrm{clamp}(\sqrt{x^2+y^2}/1200.0, 0, 1)$ and hand off to Tier~2. \\
 \textbf{Step 3 --- Tier-2 Neural Inference (\tb{xinfer::Engine} via \tb{libxinfer.so}):} Execute ONNX graph for target silicon (\tb{OpenVINO}, \tb{TensorRT}, \tb{RKNN}). Compute classifier score or autoencoder $\mathcal{L}_{\mathrm{RMSE}}(x, \hat{x})$. Drop if $\max(s_1, s_2) \ge 0.85$. \\
-\textbf{Step 4 --- Cross-Modal Fusion (\tb{ThreatCorrelator}):} Correlate SDR score ($\le 0.20$) against physical sensors (IMU gyro temp $\ge 45^\circ\text{C}$, LiDAR $\ge 180^\circ\text{C}$) for \tb{KERNEL\us DROP\us AND\us ISOLATE}. \\ \hline
+\textbf{Step 4 --- Cross-Modal Fusion (\tb{ThreatCorrelator}):} Correlate SDR score ($\le 0.20$) against physical sensors (IMU gyro temp $\ge 45^\circ\text{C}$, LiDAR $\ge 180^\circ\text{C}$) for \tb{KERNEL\us DROP\us AND\us ISOLATE}. \\ \bottomrule
 \end{tabularx}
 \caption{Two-tier \tb{CASCADE\us SHORT\us CIRCUIT} pipeline combining deterministic \tb{ccsds-guard} reflex gating with \tb{xinfer} ONNX inference.}
 \label{fig:two_tier_cascade}
@@ -319,6 +350,8 @@ To maintain rigorous reproducibility and avoid overclaiming beyond empirical evi
 \vspace{0.2cm}
 \noindent\textbf{Abbreviations:}\\[3pt]
 {\scriptsize\begin{tabularx}{\columnwidth}{@{} l >{\RaggedRight\arraybackslash}X @{}}
+\toprule
+\textbf{Abbr.} & \textbf{Definition} \\ \midrule
 \tb{AE} & Autoencoder \\
 \tb{AF\us XDP} & Address Family Express Data Path \\
 \tb{CBF} & Control Barrier Function \\
@@ -341,12 +374,13 @@ To maintain rigorous reproducibility and avoid overclaiming beyond empirical evi
 \tb{TC / TM} & Telecommand / Telemetry \\
 \tb{TSC} & Time Stamp Counter (\tb{rdtscp}) \\
 \tb{VCID} & Virtual Channel Identifier \\
+\bottomrule
 \end{tabularx}}\par\medskip
 
 \begin{thebibliography}{99}
 
 \bibitem{saberifard2026sentinel_bench}
-K.~Saberifard, ``Sentinel-Bench: A 14-dimensional hardware-aware, closed-loop benchmark standard and dual-PCAP digital twin for cyber-physical active defense,'' \emph{CERN / Zenodo Digital Repository}, 2026. DOI: \tb{10.5281/zenodo.23598779}.
+K.~Saberifard, ``Sentinel-Bench: A 14-Dimensional Unified Benchmark Standard for Hardware-Aware, Closed-Loop CPS Active Defense,'' \emph{CERN / Zenodo Digital Repository}, Oct.~2026. DOI: \tb{10.5281/zenodo.23598779}.
 
 \bibitem{hartmann2013vulnerability}
 K.~Hartmann and C.~Steup, ``The vulnerability of UAVs to cyber attacks -- An approach to the risk assessment,'' in \emph{Proc. 5th Int. Conf. Cyber Conflict (CyCon)}, Tallinn, Estonia, IEEE, 2013, pp. 1--23.
@@ -428,6 +462,16 @@ National Institute of Standards and Technology (NIST), ``Module-lattice-based ke
 
 \bibitem{nistfips204}
 National Institute of Standards and Technology (NIST), ``Module-lattice-based digital signature standard,'' FIPS PUB 204, August 2024.
+
+
+\bibitem{saberifard2026ssrn_base}
+K.~Saberifard, ``Sentinel-Lab: A 14-Dimensional Deterministic Verification Workbench for Cyber-Physical AI Systems,'' \emph{Elsevier SSRN Preprint}, 2026. DOI: \tb{10.2139/ssrn.7753821}.
+
+\bibitem{saberifard2026ssrn_multibus}
+K.~Saberifard, ``Deterministic Multi-Bus Active Defense for Cyber-Physical Systems: A Five-Tier Sovereign Architecture, Sub-120\,ns Control Barrier Cartridges, and 50-Scenario Empirical Evaluation,'' \emph{Elsevier SSRN Preprint}, 2026. DOI: \tb{10.2139/ssrn.7761780}. License: CC~BY~4.0.
+
+\bibitem{saberifard2025xtorch}
+K.~Saberifard and A.~M.~Lashkaryani, ``Performance Comparison of Convolutional Neural Networks Using PyTorch and xtorch on Diverse Datasets,'' \emph{Elsevier SSRN Preprint}, 2025. DOI: \tb{10.2139/ssrn.5446575}.
 
 \end{thebibliography}
 
