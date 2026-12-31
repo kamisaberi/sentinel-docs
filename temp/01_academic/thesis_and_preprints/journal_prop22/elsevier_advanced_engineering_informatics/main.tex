@@ -121,7 +121,7 @@ Xin \& Goulet (AEI 2026)~\cite{xin2026aei} & $\times$ & Partial & $\times$ & $\t
 Chahine \& Noura (Future Int.\ 2026)~\cite{chahine2026fi} & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & PID feat.\ + IF (HAI) \\
 Fernandes Novo et al.\ (PHME 2026)~\cite{fernandesnovo2026picvae} & $\times$ & \checkmark & $\times$\newline(FiLM) & $\times$ & $\times$ & $\times$ & Breaker coil currents \\
 \midrule
-\textbf{Ours (\texttt{prop22}, AEI sub.)} & \textbf{\checkmark}\newline\textbf{(3-way)} & \textbf{\checkmark}\newline\textbf{(TCN)} & \textbf{\checkmark}\newline\textbf{(RBF)} & \textbf{\checkmark}\newline\textbf{($\alpha{=}0.01$)} & \textbf{\checkmark}\newline\textbf{(FQR)} & \textbf{\checkmark}\newline\textbf{(12.05\,ns)} & \textbf{42.10\,$\mu$s CPU; 3 HW corp.} \\
+\textbf{Ours (Proposed)} & \textbf{\checkmark}\newline\textbf{(3-way)} & \textbf{\checkmark}\newline\textbf{(TCN)} & \textbf{\checkmark}\newline\textbf{(RBF)} & \textbf{\checkmark}\newline\textbf{($\alpha{=}0.01$)} & \textbf{\checkmark}\newline\textbf{(FQR)} & \textbf{\checkmark}\newline\textbf{(12.05\,ns)} & \textbf{42.10\,$\mu$s CPU; 3 HW corp.} \\
 \bottomrule
 \end{tabularx}
 \par\vspace{2pt}\raggedright\textsuperscript{a}Explicit partitioning into nominal physics ($\mathbf{z}_{\text{phys}}$), monotonic aging/wear ($\mathbf{z}_{\text{wear}}$), and cyber FDI ($\mathbf{z}_{\text{cyber}}$).
@@ -239,7 +239,7 @@ EMI-Robust Conformal Gate ($\tau_{0.01}$) & 1 float32 scalar (4\,B) & Inline CPU
 \end{table*}
 
 \section{Experimental Setup and Live Twin Integration}
-All experiments execute within the sovereign Blackbox Sentinel workbench (\texttt{prop22\_disentangled\_physics\_bvae}, Scenario~76 on isolated Docker subnet \texttt{10.240.176.0/24}) using single-threaded CPU execution (\texttt{intra\_op\_num\_threads=1}) to mirror constrained industrial edge gateways:
+All experiments execute within the sovereign Blackbox Sentinel workbench (archived experiment slug \texttt{prop22\_disentangled\_physics\_bvae}, Scenario~76 on isolated Docker subnet \texttt{10.240.176.0/24}) using single-threaded CPU execution (\texttt{intra\_op\_num\_threads=1}) to mirror constrained industrial edge gateways:
 \begin{itemize}
     \item \textbf{Stage 0--4 Live Docker Twin:} 4,500 factorized 16-channel frames across \texttt{.npz/.csv/.pcap/.slab} vaults verified against live \texttt{ics-guard}.
     \item \textbf{Stage 5 Hold-Out Benchmark:} 10,000 64-channel temporal sequences (6,400 train, 1,200 conformal calibration, 2,400 hold-out test) with 32 overlapping wear/cyber sensors; $\alpha=0.01$ yields $\tau_\alpha=0.01183$.
@@ -381,7 +381,7 @@ Every experimental figure reported above is cryptographically bound to 13 SHA-25
 
 \begin{table}[htbp]
 \centering
-\caption{Selected SHA-256 Audited Provenance Artifacts (13 Total in \texttt{prop22\_provenance\_sha256.json}).}
+\caption{Selected SHA-256 Audited Provenance Artifacts (13 Total in \texttt{prop22\_provenance\_sha256.json}; archived filenames retain the internal slug verbatim for checksum reproducibility).}
 \label{tab:els_prov}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lrl@{}}
@@ -485,32 +485,33 @@ EU AI Act Art.~13 & Interpretability for high-risk infrastructure AI & Explicit 
 \end{table*}
 
 
+% PROP22_GSN_CLEAN_V1
 \begin{figure*}[htbp]
 \centering
-\resizebox{0.94\textwidth}{!}{\begin{tikzpicture}[
-    node distance=0.55cm and 0.45cm,
-    goal/.style={rectangle, draw=blue!65!black, fill=blue!6, text width=3.5cm, align=center, font=\scriptsize, inner sep=3.5pt},
-    strat/.style={trapezium, trapezium left angle=75, trapezium right angle=105, draw=teal!65!black, fill=teal!7, text width=7.0cm, align=center, font=\scriptsize, inner sep=3pt},
-    ev/.style={ellipse, draw=green!55!black, fill=green!7, text width=2.7cm, align=center, font=\scriptsize, inner sep=3pt},
+\resizebox{0.96\textwidth}{!}{\begin{tikzpicture}[
+    goal/.style={rectangle, draw=blue!65!black, fill=blue!6, text width=3.45cm, minimum height=1.15cm, align=center, font=\scriptsize, inner sep=4pt},
+    strat/.style={trapezium, trapezium left angle=75, trapezium right angle=105, draw=teal!65!black, fill=teal!7, text width=8.6cm, align=center, font=\scriptsize, inner sep=4pt},
+    ev/.style={ellipse, draw=green!55!black, fill=green!7, text width=2.45cm, minimum height=1.15cm, align=center, font=\scriptsize, inner sep=2.5pt},
     arr/.style={-{Stealth[length=2mm]}, thick, draw=black!75}
 ]
-\node[goal, text width=7.6cm] (G0) {\textbf{G0 (Top Safety Claim):} \texttt{PhysicsDisentangledTemporalBVAE} eliminates wear-induced false quarantines while guaranteeing deterministic physical safety in critical ICS.};
-\node[strat, below=0.5cm of G0] (S1) {\textbf{S1 (Assurance Strategy):} Decompose over (a) RBF-HSIC wear/cyber orthogonality, (b) conformal EMI robustness, and (c) hardware CBF invariance.};
-\node[goal, below left=0.6cm and 0.5cm of S1] (G1) {\textbf{G1:} Wear/Cyber Independence Across 32 Shared Sensors};
-\node[goal, below=0.6cm of S1] (G2) {\textbf{G2:} Bounded FQR Under $3\times$ Wear \& $10\,\text{dB}$ EMI};
-\node[goal, below right=0.6cm and 0.5cm of S1] (G3) {\textbf{G3:} Sub-50\,$\mu$s Edge Execution \& Zero Breaches};
-\node[ev, below=0.5cm of G1] (E1) {\textbf{Sn1:} Stage~5/7 ($r_w{=}0.9964$, NASA $r_w{=}0.9988$)};
-\node[ev, below=0.5cm of G2] (E2) {\textbf{Sn2:} Split-Conformal $\tau_{0.01}$ (2.81\% FQR, $p{\le}5.86\times 10^{-3}$)};
-\node[ev, below=0.5cm of G3] (E3) {\textbf{Sn3:} 42.10\,$\mu$s ONNX + 12.05\,ns \texttt{ics-guard} + 13 SHA-256};
-\draw[arr] (G0) -- (S1);
-\draw[arr] (S1) -- (G1);
-\draw[arr] (S1) -- (G2);
-\draw[arr] (S1) -- (G3);
-\draw[arr] (G1) -- (E1);
-\draw[arr] (G2) -- (E2);
-\draw[arr] (G3) -- (E3);
+\node[goal, text width=9.6cm, minimum height=0.95cm] (G0) {\textbf{G0 (Top Safety Claim):} \texttt{PhysicsDisentangledTemporalBVAE} eliminates wear-induced false quarantines while guaranteeing deterministic physical safety in critical ICS.};
+\node[strat, below=0.55cm of G0] (S1) {\textbf{S1 (Assurance Strategy):} Decompose over (a) RBF-HSIC wear/cyber orthogonality, (b) conformal EMI robustness, and (c) hardware CBF invariance.};
+\node[goal, below=0.80cm of S1] (G2) {\textbf{G2:} Bounded FQR Under\\$3\times$ Wear \& $10\,\text{dB}$ EMI};
+\node[goal, left=1.05cm of G2] (G1) {\textbf{G1:} Wear/Cyber Independence\\Across 32 Shared Sensors};
+\node[goal, right=1.05cm of G2] (G3) {\textbf{G3:} Sub-50\,$\mu$s Edge Execution\\\& Zero Safety Breaches};
+\node[ev, below=0.65cm of G1] (E1) {\textbf{Sn1:} Stage~5/7\\($r_w{=}0.9964$,\\NASA $r_w{=}0.9988$)};
+\node[ev, below=0.65cm of G2] (E2) {\textbf{Sn2:} Split-Conformal\\$\tau_{0.01}$ (2.81\% FQR,\\$p{\le}5.86\times 10^{-3}$)};
+\node[ev, below=0.65cm of G3] (E3) {\textbf{Sn3:} 42.10\,$\mu$s ONNX\\+ 12.05\,ns \texttt{ics-guard}\\+ 13 SHA-256};
+\draw[arr] (G0.south) -- (S1.north);
+\draw[thick, draw=black!75] (S1.south) -- ++(0,-0.32cm) coordinate (branch);
+\draw[arr] (branch) -| (G1.north);
+\draw[arr] (branch) -- (G2.north);
+\draw[arr] (branch) -| (G3.north);
+\draw[arr] (G1.south) -- (E1.north);
+\draw[arr] (G2.south) -- (E2.north);
+\draw[arr] (G3.south) -- (E3.north);
 \end{tikzpicture}}
-\caption{Goal Structuring Notation (GSN) industrial safety assurance case connecting Proposition~22's top resilience claim (\textbf{G0}) to verifiable RBF-HSIC, Split-Conformal, and \texttt{ics-guard} artifacts.}
+\caption{Goal Structuring Notation (GSN) industrial safety assurance case connecting \texttt{PhysicsDisentangledTemporalBVAE}'s top resilience claim (\textbf{G0}) to verifiable RBF-HSIC, Split-Conformal, and \texttt{ics-guard} artifacts.}
 \label{fig:els_gsn}
 \end{figure*}
 
