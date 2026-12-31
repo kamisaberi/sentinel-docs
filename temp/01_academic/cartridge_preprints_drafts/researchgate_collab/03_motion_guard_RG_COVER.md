@@ -10,7 +10,7 @@
 **Existing Lineage:** `ssrn.7753821` | `ssrn.7761780` | `ssrn.5446575` | Archival standard `zenodo.23598779`
 
 ## 1. Already Built & Reproducibly Verified
-22,112 B plugin (sha256: 1a7423279634); 30,646,698 live Clang 21 libFuzzer+ASan+UBSan runs (913,571.3 exec/s -- fastest fuzzer; 0 crashes/UB; 246 edges saturated); 1M -O3 calls in 3.29 ms (3.3 ns/pkt, 303.73 Mpps, 13,296 KB RSS, 60,600 drops) -- fastest cartridge; L4 formal proofs verified via CBMC 6.6.0 (TestCbmcMotionFormal, 0.50 s) and Z3 4.13.3 (TestZ3MotionFormal, 0.07 s, symmetric v==0 Nagumo + ISO/TS 15066 SSM UNSAT; 12/12 CTests PASS).
+22,112 B plugin (sha256: 1a7423279634); 30,646,698 live Clang 21 libFuzzer+ASan+UBSan runs (913,571.3 exec/s -- fastest fuzzer; 0 crashes/UB; 246 edges saturated); 1M -O3 calls in 3.29 ms (3.3 ns/pkt, 303.73 Mpps, 13,296 KB RSS, 60,600 drops) -- fastest cartridge; L4 formal proofs verified via CBMC 6.6.0 (TestCbmcMotionFormal, 0.50 s) and Z3 4.13.3 (TestZ3MotionFormal, 0.07 s, symmetric v==0 Nagumo + ISO/TS 15066 SSM UNSAT; 12/12 CTests PASS); apples-to-apples 1M -O3 in-memory SocketCAN <linux/can.h>: 1.74 ns/pkt (574.80 Mpps, 7.4% faster than 1.88 ns minimal decoder, 375,000 vs. 62,500 rejects); Option A MotionCbfGate::evaluate: 3.77 ns/pkt.
 
 ## 2. Open Next-Stage Extensions (Substantive Co-Authorship Opportunities)
 * **Proposed Extension Scope:** Physical collaborative robot (cobot) / servo-drive / EtherCAT / CAN-FD / TSN-switch testbed validation, IEEE-754 rounding bounds, or Lean 4 / dReal hybrid reachability proofs.

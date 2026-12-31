@@ -1,6 +1,6 @@
 # Main Files Index (Click Any Title to Open)
 
-**Updated:** 2026-12-31 00:40 | **Main Files:** **219** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
+**Updated:** 2026-12-31 21:18 | **Main Files:** **219** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
 
 ## 1. Mobility, Relocation, Visa, Job & PhD Suite (21)
 
@@ -217,9 +217,9 @@
 | **[Prop #17 10-Sec Supervisor Sign-Off Email (QUAR.)](01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/_prop17_supervisor_only/00_10_SECOND_SUPERVISOR_SIGN_OFF_EMAIL.pdf)** | 1 | 61.8 KB | 2026-12-29 |
 | **[CCSDS-Guard Elsevier / SSRN Preprint Copy](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf)** | 12 | 609.5 KB | 2026-12-30 |
 | **[Vision-Guard Elsevier / SSRN Preprint (5.2 ns/pkt)](01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/vision_guard_SSRN.pdf)** | 7 | 570.3 KB | 2026-12-31 |
-| **[Motion-Guard Elsevier / SSRN Preprint (3.3 ns/pkt)](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/motion_guard_SSRN.pdf)** | 7 | 584.5 KB | 2026-12-31 |
+| **[Motion-Guard Elsevier / SSRN Preprint (3.3 ns/pkt)](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/motion_guard_SSRN.pdf)** | 7 | 587.8 KB | 2026-12-31 |
 | **[Net-Guard Elsevier / SSRN Preprint (6.1 ns/pkt)](01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/net_guard_SSRN.pdf)** | 7 | 570.7 KB | 2026-12-31 |
-| **[ICS-Guard Elsevier / SSRN Preprint (4.8 ns/pkt)](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/ics_guard_SSRN.pdf)** | 7 | 580.7 KB | 2026-12-30 |
+| **[ICS-Guard Elsevier / SSRN Preprint (4.8 ns/pkt)](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/ics_guard_SSRN.pdf)** | 8 | 584.2 KB | 2026-12-31 |
 | **[Prop #22 AEI Complete Cover Letter (ORCID + To: EiC)](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf)** | 1 | 126.2 KB | 2026-12-30 |
 | **[Platform Upload Matrix (SSRN Primary / RG)](01_academic/independent_publication_launch_kit_2026_12_29/platform_upload_packs/00_PLATFORM_SELECTION_MATRIX.pdf)** | 1 | 139.0 KB | 2026-12-29 |
 | **[All 18 Independent Cover Letters (20 pp.)](01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/00_ALL_18_INDEPENDENT_COVER_LETTERS.pdf)** | 20 | 204.7 KB | 2026-12-29 |
@@ -228,8 +228,8 @@
 | **[Publication Progress Dashboard (19x7 Checkboxes)](01_academic/independent_publication_launch_kit_2026_12_29/00_PUBLICATION_PROGRESS_DASHBOARD.md)** | md | 9.3 KB | 2026-12-30 |
 | **[Cartridge preprints drafts — ccsds guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf)** | 12 | 609.5 KB | 2026-12-30 |
 | **[Cartridge preprints drafts — ccsds guard](01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf)** | 14 | 616.1 KB | 2026-12-30 |
-| **[Cartridge preprints drafts — ics guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/main.pdf)** | 7 | 580.7 KB | 2026-12-30 |
-| **[Cartridge preprints drafts — motion guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/main.pdf)** | 7 | 584.5 KB | 2026-12-31 |
+| **[Cartridge preprints drafts — ics guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/main.pdf)** | 8 | 584.2 KB | 2026-12-31 |
+| **[Cartridge preprints drafts — motion guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/main.pdf)** | 7 | 587.8 KB | 2026-12-31 |
 | **[Cartridge preprints drafts — net guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/main.pdf)** | 7 | 570.7 KB | 2026-12-31 |
 | **[Cartridge preprints drafts — vision guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/main.pdf)** | 7 | 570.3 KB | 2026-12-31 |
 | **[Independent publication launch kit 2026 12 29 — templates — 05 non thesis independence confir...](01_academic/independent_publication_launch_kit_2026_12_29/templates/05_non_thesis_independence_confirmation.pdf)** | 1 | 220.4 KB | 2026-12-29 |

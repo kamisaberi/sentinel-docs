@@ -33,13 +33,14 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Binary wire frame layouts validated via zero-copy \texttt  {\small  std::span} views by \textbf  {motion-guard} (pure Elsevier \texttt  {\small  booktabs} framing).}}{3}{figure.1}\protected@file@percent }
 \newlabel{fig:frames}{{1}{3}{Binary wire frame layouts validated via zero-copy \tb {std::span} views by \textbf {motion-guard} (pure Elsevier \tb {booktabs} framing)}{figure.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Fastest Cartridge Profile Across the Five-Guard Ecosystem}{3}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Apples-to-Apples In-Memory SocketCAN Microbenchmark}{3}{subsection.5.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {6}Discussion, Reproducibility, and Limitations}{3}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}L4 Formal Verification and Boundary Hardening}{3}{subsection.6.1}\protected@file@percent }
 \citation{saberifard2026sentinel_bench}
 \citation{saberifard2026ssrn_base}
 \citation{saberifard2026ssrn_multibus}
 \citation{saberifard2025xtorch}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Nanosecond Motion-Safety Barrier Check (\texttt  {\small  motion\_guard\_eval})}}{4}{algorithm.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}L4 Formal Verification and Boundary Hardening}{4}{subsection.6.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Operational Limitations and Threats to Validity}{4}{subsection.6.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {7}Conclusions}{4}{section.7}\protected@file@percent }
 \bibcite{saberifard2026sentinel_bench}{{1}{}{{}}{{}}}
@@ -48,18 +49,20 @@
 \bibcite{saberifard2025xtorch}{{4}{}{{}}{{}}}
 \bibcite{hoiland2018express}{{5}{}{{}}{{}}}
 \bibcite{ames2019control}{{6}{}{{}}{{}}}
-\bibcite{mirsky2018kitsune}{{7}{}{{}}{{}}}
-\providecommand\NAT@force@numbers{}\NAT@force@numbers
 \@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Stage~0 verified binary artifacts, SHA-256 prefixes, and golden corpus seed counts (verbatim ledger, Dec~27, 2026).}}{5}{table.2}\protected@file@percent }
 \newlabel{tab:artifacts}{{2}{5}{Stage~0 verified binary artifacts, SHA-256 prefixes, and golden corpus seed counts (verbatim ledger, Dec~27, 2026)}{table.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Stage~1 (12\,s undirected) and Stage~6 (20\,s protocol-dictionary-guided) Clang~21.1.8 \texttt  {\small  libFuzzer}+ASan+UBSan campaigns (0 crashes/UB/hangs across all 134,599,343 total runs).}}{5}{table.3}\protected@file@percent }
 \newlabel{tab:fuzz_ablation}{{3}{5}{Stage~1 (12\,s undirected) and Stage~6 (20\,s protocol-dictionary-guided) Clang~21.1.8 \tb {libFuzzer}+ASan+UBSan campaigns (0 crashes/UB/hangs across all 134,599,343 total runs)}{table.3}{}}
+\bibcite{mirsky2018kitsune}{{7}{}{{}}{{}}}
+\providecommand\NAT@force@numbers{}\NAT@force@numbers
 \@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Stage~1 (undirected 12\,s) vs.\ Stage~6 (protocol-dictionary-guided 20\,s) Clang~21.1.8 \texttt  {\small  libFuzzer}+ASan+UBSan edge coverage across all five cartridges (134,599,343 total runs, 0 crashes/UB/hangs). Active paper: \textbf  {motion-guard}.}}{6}{figure.2}\protected@file@percent }
 \newlabel{fig:fuzz_bar}{{2}{6}{Stage~1 (undirected 12\,s) vs.\ Stage~6 (protocol-dictionary-guided 20\,s) Clang~21.1.8 \tb {libFuzzer}+ASan+UBSan edge coverage across all five cartridges (134,599,343 total runs, 0 crashes/UB/hangs). Active paper: \textbf {motion-guard}}{figure.2}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Stage~5 head-to-head 10,000-packet benchmark: installed \texttt  {\small  -O3} Sentinel plugins ($100\times 10\text  {K}=1\text  {M}$ calls via \texttt  {\small  RTLD\_NODELETE}) vs.\ TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3.}}{6}{table.4}\protected@file@percent }
 \newlabel{tab:head_to_head}{{4}{6}{Stage~5 head-to-head 10,000-packet benchmark: installed \tb {-O3} Sentinel plugins ($100\times 10\text {K}=1\text {M}$ calls via \tb {RTLD\_NODELETE}) vs.\ TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3}{table.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Same-host 10K-packet mean per-packet latency (log scale): all five \texttt  {\small  -O3} Sentinel cartridges (3.3--6.1\,ns, 5-guard chain 25.4\,ns) vs.\ cold batch CLI runs of TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3. Highlighted target: \textbf  {motion-guard}.}}{6}{figure.3}\protected@file@percent }
-\newlabel{fig:latency_bar}{{3}{6}{Same-host 10K-packet mean per-packet latency (log scale): all five \tb {-O3} Sentinel cartridges (3.3--6.1\,ns, 5-guard chain 25.4\,ns) vs.\ cold batch CLI runs of TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3. Highlighted target: \textbf {motion-guard}}{figure.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Verified L4 formal-verification CTests in \texttt  {\small  motion-guard} (\texttt  {\small  CBMC~6.6.0} and \texttt  {\small  Z3~4.13.3}, Ubuntu~26.04 LTS, Dec~30--31, 2026).}}{7}{table.5}\protected@file@percent }
-\newlabel{tab:motion_l4_formal}{{5}{7}{Verified L4 formal-verification CTests in \tb {motion-guard} (\tb {CBMC~6.6.0} and \tb {Z3~4.13.3}, Ubuntu~26.04 LTS, Dec~30--31, 2026)}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Same-host 10K-packet mean per-packet latency (log scale): all five \texttt  {\small  -O3} Sentinel cartridges (3.3--6.1\,ns, 5-guard chain 25.4\,ns) vs.\ cold batch CLI runs of TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3. Highlighted target: \textbf  {motion-guard}.}}{7}{figure.3}\protected@file@percent }
+\newlabel{fig:latency_bar}{{3}{7}{Same-host 10K-packet mean per-packet latency (log scale): all five \tb {-O3} Sentinel cartridges (3.3--6.1\,ns, 5-guard chain 25.4\,ns) vs.\ cold batch CLI runs of TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3. Highlighted target: \textbf {motion-guard}}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Apples-to-apples in-memory SocketCAN microbenchmark in \texttt  {\small  motion-guard} (1,000,000 mixed calls @ \texttt  {\small  -O3 -march=native}, TSC 3.187\,GHz, Dec~31, 2026).}}{7}{table.5}\protected@file@percent }
+\newlabel{tab:motion_a2a}{{5}{7}{Apples-to-apples in-memory SocketCAN microbenchmark in \tb {motion-guard} (1,000,000 mixed calls @ \tb {-O3 -march=native}, TSC 3.187\,GHz, Dec~31, 2026)}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Verified L4 formal-verification CTests in \texttt  {\small  motion-guard} (\texttt  {\small  CBMC~6.6.0} and \texttt  {\small  Z3~4.13.3}, Ubuntu~26.04 LTS, Dec~30--31, 2026).}}{7}{table.6}\protected@file@percent }
+\newlabel{tab:motion_l4_formal}{{6}{7}{Verified L4 formal-verification CTests in \tb {motion-guard} (\tb {CBMC~6.6.0} and \tb {Z3~4.13.3}, Ubuntu~26.04 LTS, Dec~30--31, 2026)}{table.6}{}}
 \gdef \@abspage@last{7}
