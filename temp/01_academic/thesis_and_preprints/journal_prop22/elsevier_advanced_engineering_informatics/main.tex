@@ -28,13 +28,13 @@
 
 \begin{document}
 \begin{frontmatter}
-\title{Physics-Disentangled Temporal $\beta$-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation}
-\author[aryo]{Kamran Saberifard\corref{cor1}}
-\ead{kamran@aryorithm.com}
-\fntext[orcid]{ORCID: \href{https://orcid.org/0009-0002-7822-6168}{0009-0002-7822-6168}. Manuscript date: December 29, 2026.}
-\author[aryo]{Maarten van den Berg}
+% PROP22_DESK_FIX_V1
+\title{Separating Benign Physical Wear from Stealth Cyber Attacks: Physics-Disentangled Temporal $\beta$-VAEs with Conformal Guarantees}
+\author[mau]{Kamran Saberifard\corref{cor1}\fnref{orcid}}
 \cortext[cor1]{Corresponding author.}
-\address[aryo]{Aryorithm Technologies B.V., Science Park 402, 1098 XH Amsterdam, The Netherlands}
+\fntext[orcid]{ORCID: \href{https://orcid.org/0009-0002-7822-6168}{0009-0002-7822-6168}. Secondary email: \texttt{kamisaberi@gmail.com}. Web: \url{https://www.aryorithm.com}. Manuscript date: December 31, 2026.}
+\ead{kamran.saberifard@stu.mehrastan.ac.ir}
+\address[mau]{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
 
 \begin{abstract}
 Deep anomaly detection in Industrial Control Systems (ICS) faces an entrenched operational barrier: conventional reconstruction models (USAD, TranAD, Vanilla Autoencoders) conflate benign physical equipment aging—bearing wear, impeller cavitation, valve stiction, and battery capacity fade—with malicious False Data Injection (FDI) attacks whenever both phenomena excite overlapping physical sensors. This conflation triggers 34.59\%--100.00\% Benign-Wear False Quarantine Rates (FQR), causing operator alarm fatigue and costly spurious plant shutdowns. Conversely, unsupervised disentanglement VAEs (FactorVAE, $\beta$-TCVAE) lack physical conservation and temporal smoothness priors, fracturing under accelerated $3\times$ mechanical degradation (26.75\%--63.29\% FQR). We introduce \texttt{PhysicsDisentangledTemporalBVAE}—a 261,830-parameter multi-scale dilated Temporal Convolutional $\beta$-VAE partitioning the latent manifold into nominal physics ($\mathbf{z}_{\text{phys}} \in \mathbb{R}^8$), monotonic mechanical wear ($\mathbf{z}_{\text{wear}} \in \mathbb{R}^4$), and cyber injections ($\mathbf{z}_{\text{cyber}} \in \mathbb{R}^4$). Nonlinear independence across 32 overlapping wear-and-cyber sensors is enforced via a differentiable RBF-kernel Hilbert--Schmidt Independence Criterion (HSIC), frame-level physical wear smoothness/monotonicity priors, denoising EMI augmentation, strictly non-negative Softplus severity heads, and EMI-Robust Split-Conformal calibration ($\alpha=0.01$, $\tau_\alpha=0.01183$). Exported to a self-contained 589.88\,KB ONNX binary (parity 7.15e-07) and integrated inside live Docker twin \texttt{76\_dl\_disentangled\_bvae} with our 12.05\,ns C++20 \texttt{ics-guard} Control Barrier Function interlock, our model streams on single-threaded CPU in \textbf{42.10\,$\mu$s} (23,753.1\,fps). Across five non-saturated industrial stress regimes—including $3\times$ wear, slow-ramp cyber camouflage, and 10\,dB EMI—it achieves \textbf{0.9827 macro F1} and \textbf{2.81\% FQR}, cutting false quarantines by \textbf{8.9$\times$--35.6$\times$} over all five SOTA baselines ($p \le 5.86\times 10^{-3}$). On authentic real-world hardware corpora, it delivers \textbf{0.9639 F1} ($r_{\text{wear}}=0.9988$, 19.63\,$\mu$s) on NASA 18650 Li-Ion cycles, \textbf{0.8301 F1} (vs.\ 0.1056 USAD) on SKAB water loops, and \textbf{0.9503 F1} on UCI 6-axis robotics.
@@ -538,6 +538,21 @@ Two practical boundaries merit transparent documentation. First, on low-cardinal
 
 \section{Conclusion}
 We presented \texttt{Physics\allowbreak Disentangled\allowbreak Temporal\allowbreak BVAE}, resolving the industrial trade-off between cyber-attack recall and mechanical-wear false quarantines. Uniting multi-scale dilated TCNs, RBF-HSIC nonlinear orthogonalization, physical monotonicity priors, non-negative Softplus heads, EMI-robust split-conformal calibration, and $12.05\,\text{ns}$ \texttt{ics-guard} CBF enforcement yields 0.9827 macro F1, an 8.9$\times$--35.6$\times$ FQR reduction over five SOTA baselines, sub-50\,$\mu$s single-threaded ONNX execution (42.10\,$\mu$s), and verified generalization across NASA 18650, SKAB, and UCI 6-Axis physical hardware corpora. Future work integrates this engine with our TRiSM GenAI copilot guardrails inside a unified Modbus/TCP Hardware-in-the-Loop qualification test bench.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Kamran Saberifard:} Conceptualization, Methodology, Software, Formal Analysis, Investigation, Validation, Data Curation, Writing -- Original Draft, Writing -- Review \& Editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper. The author is the sole independent developer of the Sentinel software suite (pre-incorporation; no registered Dutch B.V. entity exists at the time of writing).
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data Availability}
+All experiments rely on open hardware benchmarks (NASA 18650 Li-Ion, SKAB water loops, UCI 6-Axis robotics) and reproducible simulation scripts documented in this manuscript. Related foundational artifacts and open preprints are archived under CERN/Zenodo DOI \texttt{10.5281/zenodo.23598779} and Elsevier SSRN DOI \texttt{10.2139/ssrn.7753821}. Additional evaluation scripts are available from the corresponding author upon reasonable request.
+
+\section*{Declaration of Generative AI Assistance}
+Large language model assistance was used solely for \LaTeX{} formatting, language polishing, and consistency verification. All modeling, experiments, code, and scientific conclusions were authored and verified by the human author.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

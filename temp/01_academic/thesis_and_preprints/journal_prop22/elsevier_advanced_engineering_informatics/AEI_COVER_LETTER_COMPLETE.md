@@ -5,29 +5,32 @@
 **Email:** kamran.saberifard@stu.mehrastan.ac.ir | kamran.saberifard@aryorithm.com  
 **Website:** https://www.aryorithm.com  
 **ORCID:** https://orcid.org/0009-0002-7822-6168  
-**Date:** December 29, 2026
+**Date:** December 31, 2026
 
 **To:**  
 Editors-in-Chief (Dr. Edward Huang, Auburn University, and Dr. Nan Li, Tsinghua University)  
 *Advanced Engineering Informatics* (ISSN 1474-0346), Elsevier
 
-**Subject:** Original Manuscript Submission — *"Physics-Disentangled Temporal beta-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation"*  
+**Subject:** Original Manuscript Submission — *"Separating Benign Physical Wear from Stealth Cyber Attacks: Physics-Disentangled Temporal beta-VAEs with Conformal Guarantees"*  
 **Publishing Track Requested:** Traditional Subscription / Hybrid Non-Open-Access (**USD 0 APC**)
 
 ---
 
 Dear Editors-in-Chief,
 
-I am pleased to submit our original manuscript entitled **"Physics-Disentangled Temporal beta-Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Conformal Calibration for Cyber-Physical Wear-Versus-Attack Separation"** for consideration as a full-length research article in ***Advanced Engineering Informatics*** under the traditional subscription (USD 0 APC) publishing track.
+I am pleased to submit our original manuscript entitled **"Separating Benign Physical Wear from Stealth Cyber Attacks: Physics-Disentangled Temporal beta-VAEs with Conformal Guarantees"** for consideration as a full-length research article in ***Advanced Engineering Informatics*** under the traditional subscription (USD 0 APC) publishing track.
 
-**Engineering Informatics Fit & Novelty:** *Advanced Engineering Informatics* advances data-driven and AI-enabled methods supporting reliable, knowledge-intensive engineering systems. Addressing a persistent limitation in industrial anomaly detection, this manuscript introduces a physics-disentangled beta-VAE architecture paired with independence regularization and conformal prediction—providing calibrated uncertainty estimates, physically interpretable latent representations, and reliable fault detection suitable for complex engineering assets.
+**Engineering Informatics Fit & Key Novelty:** *Advanced Engineering Informatics* advances knowledge-intensive AI methods for reliable engineering assets. Existing reconstruction detectors conflate benign physical equipment aging with malicious False Data Injection (FDI) across overlapping sensors (34.59%-100.00% Benign-Wear False Quarantine Rates, FQR), while unsupervised disentanglement VAEs fracture under 3x wear (26.75%-63.29% FQR). Our solver-free three-way TCN beta-VAE (`PhysicsDisentangledTemporalBVAE`, 261,830 parameters) unites differentiable RBF-HSIC orthogonalization, monotonic physical wear priors, and EMI-robust split-conformal calibration (`alpha=0.01`) to deliver:
+- **0.9827 macro F1** and **2.81% FQR** across five hard industrial stress regimes (**8.9x-35.6x** lower FQR than five SOTA baselines, Wilcoxon `p <= 5.86e-3`).
+- **Real-world physical hardware validation:** **0.9639 F1** (`r_wear=0.9988`, `19.63 us`) on NASA 18650 Li-Ion, **0.8301 F1** (vs. `0.1056` USAD) on SKAB water loops, and **0.9503 F1** on UCI 6-axis robotics.
+- **Sub-50 us edge deployment:** `589.88 KB` ONNX streaming in **42.10 us** (`23,753.1 fps`) on single-threaded CPU alongside a `12.05 ns` C++20 Control Barrier Function interlock.
 
 **Highlights (Each <= 85 Characters):**
-* Physics-disentangled beta-VAE isolates genuine anomalies from normal drift.
-* Independence regularization decouples latent safety and nuisance factors.
-* Conformal prediction supplies calibrated uncertainty bounds for alerts.
-* Evaluated cleanly with transparent assumptions and reproducible metrics.
-* Zero-APC hybrid submission aligned with AI-enabled engineering informatics.
+* 3-way TCN beta-VAE separates physical wear, nominal physics, and cyber FDI.
+* RBF-HSIC and monotonic priors cut Benign-Wear FQR 8.9x-35.6x to 2.81%.
+* EMI-robust split-conformal calibration bounds FQR at alpha=0.01 (0.9827 F1).
+* On real hardware: 0.9639 F1 NASA Li-Ion, 0.8301 SKAB, 0.9503 UCI robotics.
+* 589.88 KB ONNX runs in 42.10 us CPU beside a 12.05 ns C++20 safety gate.
 
 **Mandatory Editorial Declarations:**
 1. **Originality & Single-Venue Exclusivity:** This manuscript is original, has not been published previously, and is **not** under simultaneous consideration at any other journal or conference. (Only this single formatted *Advanced Engineering Informatics* manuscript is submitted.)
