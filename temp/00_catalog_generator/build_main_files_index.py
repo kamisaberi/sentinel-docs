@@ -282,7 +282,7 @@ if acad_root.is_dir():
             keep = False
             if low == "main.pdf":
                 keep = True
-            elif low.endswith(".pdf") and any(k in low for k in ("deck", "slides", "presentation", "thesis", "monograph", "ranking", "dossier")):
+            elif low.endswith(".pdf") and any(k in low for k in ("deck", "slides", "presentation", "thesis", "monograph", "ranking", "dossier", "top20")):
                 if not any(b in low for b in ("fig", "plot", "chart", "diagram", "tmp")):
                     keep = True
             elif low == "academic_master_provenance_manifest.json":
