@@ -193,6 +193,22 @@ Suricata 8.0.3 (10K) & 12,000.99 & 1,200.1\,$\mu$s & -- & 833.3\,pkt/s & 642,380
 \subsection{Fastest Cartridge Profile Across the Five-Guard Ecosystem}
 Across the entire five-plugin Sentinel suite ($100 \times 10{,}000 = 1{,}000{,}000$ invocations per guard under \tb{-O3}), \tb{motion-guard} (\tb{22,112\,B}, \tb{sha256=1a7423279634...}) achieves the \textbf{highest throughput and lowest latency}: \textbf{3.29\,ms} total wall time (\textbf{3.3\,ns/pkt} mean, \textbf{18/21/28\,ns} p50/p95/p99, \textbf{303.73\,Mpps}, \textbf{13,296\,KB} RSS, \textbf{60,600} drops). It also achieved the \textbf{highest fuzzing execution rate} across all five targets: \textbf{913,571.3\,exec/s} under ASan+UBSan.
 
+\subsection{Apples-to-Apples In-Memory SocketCAN Microbenchmark}
+To isolate pure in-memory parsing cost without CLI startup overhead, we executed \tb{bench\_apples\_to\_apples} (1,000,000 mixed calls @ \tb{-O3 -march=native}, TSC 3.187\,GHz, anti-DCE barriers) comparing a minimal \tb{<linux/can.h>} \tb{struct can\_frame} syntax decoder directly against \tb{motion-guard} (Table~\ref{tab:motion_a2a}). \tb{CanFdBusValidator::validate\_frame} runs \textbf{7.4\% faster} (1.74\,ns vs.\ 1.88\,ns) because unauthorized CAN IDs short-circuit prior to payload decoding, while blocking 312,500 additional ID-spoof, NaN, and actuator-override frames.
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Apples-to-apples in-memory SocketCAN microbenchmark in \tb{motion-guard} (1,000,000 mixed calls @ \tb{-O3 -march=native}, TSC 3.187\,GHz, Dec~31, 2026).}
+\label{tab:motion_a2a}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.34\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\textbf{In-Memory Contender} & \textbf{Wall (ms)} & \textbf{Mean (ns)} & \textbf{Mpps} & \textbf{p50/p95/p99 (ns)} & \textbf{Rejects} \\ \midrule
+SocketCAN \tb{<linux/can.h>} Minimal & 1.880 & 1.88 & 531.83 & 11.3 / 12.2 / 12.2 & 62,500 \\
+\textbf{\tb{CanFdBusValidator::validate\_frame}} & \textbf{1.740} & \textbf{1.74} & \textbf{574.80} & 11.9 / 12.9 / 13.5 & \textbf{375,000} \\
+\tb{GuardEngine::process\_canfd} (+air-gap) & 3.783 & 3.78 & 264.33 & 12.6 / 13.5 / 14.1 & 375,000 \\
+\tb{MotionCbfGate::evaluate} (Option~A) & 3.771 & 3.77 & 265.17 & 12.6 / 13.5 / 13.8 & 312,500 \\ \bottomrule
+\end{tabularx}
+\par\vspace{2pt}\raggedright\footnotesize\textit{Disclosure:} The SocketCAN baseline performs syntax/bounds decoding only (no ID whitelist, NaN finiteness, or actuator limits), whereas \tb{motion-guard} links \tb{libmotion\_guard.so} and enforces full semantic and Option~A symmetric Nagumo checks. Individual \tb{rdtscp} percentiles include counter serialization overhead on VMware; the 1M-call \tb{steady\_clock} loop measures amortized compute.
+\end{table*}
+
 \section{Discussion, Reproducibility, and Limitations}
 Across 30,646,698 combined live sanitized libFuzzer runs (11,461,700 undirected + 19,184,998 dictionary-guided at 913,571.3\,exec/s), coverage saturated cleanly at \textbf{246 edges and 263 features} with zero crashes, UB, or hangs, reflecting compact, straight-line, branch-minimal control-loop logic ideal for safety-certified embedded deployment. All five replay CTests (\tb{replay\_fuzz\_*\_guard}) execute in 0.10\,s total alongside \tb{TestProdSo10kSmoke} (0.01\,s, \tb{RTLD\_NODELETE}). Stage~4 differential checks on the 33-packet corpus confirmed TShark~4.6.4 (\tb{99.9\,ms}, 8 malformed, 13 expert error/warning frames via stdin under AppArmor) and Suricata~8.0.3 (\tb{12,095.92\,ms}, 72 EVE events, 50 alerts, 0 protocol anomalies).
 

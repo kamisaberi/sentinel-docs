@@ -193,6 +193,24 @@ Suricata 8.0.3 (10K) & 12,000.99 & 1,200.1\,$\mu$s & -- & 833.3\,pkt/s & 642,380
 \caption{Same-host 10K-packet mean per-packet latency (log scale): all five \tb{-O3} Sentinel cartridges (3.3--6.1\,ns, 5-guard chain 25.4\,ns) vs.\ cold batch CLI runs of TShark~4.6.4, Zeek~9.0.2 (Docker), and Suricata~8.0.3. Highlighted target: \textbf{ics-guard}.}
 \label{fig:latency_bar}\end{figure*}
 
+\subsection{Apples-to-Apples In-Memory Microbenchmarks}
+Because Table~\ref{tab:head_to_head} compares in-memory \tb{-O3} plugins against cold batch CLI analyzers, we additionally ran an apples-to-apples in-memory microbenchmark (\tb{bench\_apples\_to\_apples}, 1,000,000 calls rotating over 16-frame mixed valid/malformed corpora at \tb{-O3 -march=native}, TSC 3.186\,GHz, anti-DCE barriers; Table~\ref{tab:ics_a2a}). Full semantic Modbus TCP validation adds only \textbf{+0.28\,ns/pkt} (1.84\,ns vs.\ 1.56\,ns) over a bare syntax-only decoder while blocking 187,500 additional write/illegal-FC attacks.
+
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\caption{Apples-to-apples in-memory microbenchmark in \tb{ics-guard} (1,000,000 mixed calls @ \tb{-O3 -march=native}, TSC 3.186\,GHz, Dec~31, 2026).}
+\label{tab:ics_a2a}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.34\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\textbf{Protocol \& In-Memory Contender} & \textbf{Wall (ms)} & \textbf{Mean (ns)} & \textbf{Mpps} & \textbf{p50/p95/p99 (ns)} & \textbf{Rejects} \\ \midrule
+Modbus Minimal Syntax-Only (\tb{noinline}) & 1.564 & 1.56 & 639.24 & 11.6 / 12.2 / 12.9 & 250,000 \\
+\textbf{\tb{ModbusTcpValidator::validate}} & \textbf{1.844} & \textbf{1.84} & \textbf{542.18} & 11.6 / 12.6 / 12.9 & \textbf{437,500} \\
+\tb{GuardEngine::process\_modbus} (+air-gap) & 3.371 & 3.37 & 296.69 & 12.9 / 13.8 / 14.1 & 437,500 \\ \midrule
+IEC-104 Minimal Syntax-Only (\tb{noinline}) & 1.684 & 1.68 & 593.72 & 12.2 / 15.4 / 15.7 & 250,000 \\
+\textbf{\tb{Iec104Validator::validate}} & \textbf{3.868} & \textbf{3.87} & \textbf{258.50} & 14.8 / 16.0 / 16.6 & \textbf{375,000} \\
+\tb{GuardEngine::process\_iec104} (+air-gap) & 6.686 & 6.69 & 149.57 & 14.8 / 16.0 / 16.6 & 375,000 \\ \bottomrule
+\end{tabularx}
+\par\vspace{2pt}\raggedright\footnotesize\textit{Disclosure:} System \tb{libmodbus} and \tb{lib60870} are not installed locally; baselines are minimal local \tb{noinline} C-style syntax/bounds decoders (no semantic policy), whereas \tb{ics-guard} executes full policies across \tb{libics\_guard.so}. Individual \tb{rdtscp} percentiles include per-call counter serialization overhead on VMware; the tight 1M-call \tb{steady\_clock} loop measures amortized per-call compute.
+\end{table*}
+
 \subsection{Tier-2 Rare-Anomaly Calibration Rescue (Paper B v2 Cross-Verification)}
 Physical OT fault events are scarce in real telemetry. In our companion 100-pillar real-dataset L3 ONNX study, unconstrained Platt scaling inverted decision slopes across six ultra-rare \tb{hai\_86ch} pillars ($n_{1,\mathrm{cal}}=34$). Enabling the live Theorem~1 Wald sign-consistency guard rescued all 6/6 pillars (+0.2305 to +0.5384 AUROC), as listed verbatim in Table~\ref{tab:ics_wald}.
 

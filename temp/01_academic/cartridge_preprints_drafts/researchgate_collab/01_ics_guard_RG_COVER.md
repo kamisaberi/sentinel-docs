@@ -10,7 +10,7 @@
 **Existing Lineage:** `ssrn.7753821` | `ssrn.7761780` | `ssrn.5446575` | Archival standard `zenodo.23598779`
 
 ## 1. Already Built & Reproducibly Verified
-21,800 B plugin (sha256: 8f1633a7e247); 30,611,040 live Clang 21 libFuzzer+ASan+UBSan runs (0 crashes/UB; dict edge gain 189 -> 361, +91.0%); 1M -O3 calls in 4.84 ms (4.8 ns/pkt, 206.74 Mpps, 13,168 KB RSS, 242,500 drops); Paper B v2 hai_86ch Wald sign-consistency guard rescued 6/6 rare pillars (+0.2305 to +0.5384 AUROC); L4 formal verification verified via CBMC 6.6.0 (TestCbmcIcsFormal, 0.07 s) and Z3 4.13.3 (TestZ3IcsFormal, 0.04 s) -- Z3 caught & fixed a real cooling-valve u3 Nagumo edge case (12/12 CTests PASS).
+21,800 B plugin (sha256: 8f1633a7e247); 30,611,040 live Clang 21 libFuzzer+ASan+UBSan runs (0 crashes/UB; dict edge gain 189 -> 361, +91.0%); 1M -O3 calls in 4.84 ms (4.8 ns/pkt, 206.74 Mpps, 13,168 KB RSS, 242,500 drops); Paper B v2 hai_86ch Wald sign-consistency guard rescued 6/6 rare pillars (+0.2305 to +0.5384 AUROC); L4 formal verification verified via CBMC 6.6.0 (TestCbmcIcsFormal, 0.07 s) and Z3 4.13.3 (TestZ3IcsFormal, 0.04 s) -- Z3 caught & fixed a real cooling-valve u3 Nagumo edge case (12/12 CTests PASS); apples-to-apples 1M -O3 in-memory Modbus TCP: 1.84 ns/pkt (542.18 Mpps, +0.28 ns vs. syntax-only, 437,500 vs. 250,000 rejects); IEC-104: 3.87 ns/pkt (258.50 Mpps).
 
 ## 2. Open Next-Stage Extensions (Substantive Co-Authorship Opportunities)
 * **Proposed Extension Scope:** Physical PLC / hardware-in-the-loop (HIL) validation, gated industrial dataset cross-validation (SWaT/WADI where licensed), IEC-61850/DNP3 field captures, IEEE-754 boundary rounding proofs, or Lean 4 / dReal formalization.
