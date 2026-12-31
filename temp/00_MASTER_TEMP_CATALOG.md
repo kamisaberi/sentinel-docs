@@ -1,7 +1,7 @@
 # Master Live Context Catalog: `/home/kami/sentinel-docs/temp/` (Clickable Edition)
 
-**Generated:** 2026-12-31 21:18 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
-**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **6,853** files (**653.22 MB**)  
+**Generated:** 2026-12-31 23:07 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
+**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **6,853** files (**653.34 MB**)  
 **Symlinks Detected:** **0**  
 **Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **1,552**  
 **LaTeX Auxiliary Files Excluded from Detailed Listing:** 1,126
@@ -37,7 +37,7 @@
 | Directory | Files | Size | Symlinks | Purpose / Description |
 | :--- | ---: | ---: | ---: | :--- |
 | `(root)` | 2 | 205.7 KB | 0 | Additional folder inside temp/. |
-| **[01_academic/](01_academic/)** | 2,995 | 233.49 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| **[01_academic/](01_academic/)** | 2,995 | 233.60 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
 | **[02_commercial_and_startups/](02_commercial_and_startups/)** | 644 | 241.55 MB | 0 | All commercial, venture, startup, business-plan, Q&A, launch-kit, and international relocation/visa/job/PhD playbooks, reusable date-free forms, 2D country x topic matrix, and priority submission drafts. |
 | **[03_engineering_tracks/](03_engineering_tracks/)** | 2,418 | 42.35 MB | 0 | Source, harness, benchmark, and JSON ledger artifacts for Track 1 (.spkg eBPF/Wasm3), Track 2 (Paper B v2 real L3 ONNX + v1 unfixed archive), and Track 3 (Paper C v2 libFuzzer + 10K -O3 dissectors). |
 | **[04_releases_and_assurance/](04_releases_and_assurance/)** | 129 | 85.55 MB | 0 | Sealed releases and assurance packages: Sentinel-50-CPS v1.0.0, sentinel-cps-qual-v3 (50/50 PASS), Hugging Face staging bundle, bare-metal HIL, formal/fuzz soak, and regulatory compliance artifacts. |
@@ -49,7 +49,7 @@
 
 | Folder Path | Files | Size | Top Types | Description |
 | :--- | ---: | ---: | :--- | :--- |
-| [01_academic/](01_academic/) | 2,995 | 233.49 MB | .tex:662, .pdf:549, .aux:277 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| [01_academic/](01_academic/) | 2,995 | 233.60 MB | .tex:662, .pdf:549, .aux:277 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
 | [01_academic/cartridge_preprints_drafts/](01_academic/cartridge_preprints_drafts/) | 87 | 13.72 MB | .pdf:23, .aux:12, .log:12 | Project / archive subfolder. |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/](01_academic/cartridge_preprints_drafts/ccsds_guard/) | 13 | 2.03 MB | .pdf:3, .aux:2, .log:2 | Project / archive subfolder. |
 | [01_academic/cartridge_preprints_drafts/ics_guard/](01_academic/cartridge_preprints_drafts/ics_guard/) | 8 | 1.27 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
@@ -71,14 +71,14 @@
 | [01_academic/independent_publication_launch_kit_2026_12_29/templates/](01_academic/independent_publication_launch_kit_2026_12_29/templates/) | 10 | 986.2 KB | .md:5, .pdf:5 | Project / archive subfolder. |
 | [01_academic/roadmaps_and_reports/](01_academic/roadmaps_and_reports/) | 11 | 684.8 KB | .md:3, .py:2, .aux:1 | Project / archive subfolder. |
 | [01_academic/scripts/](01_academic/scripts/) | 1 | 4.3 KB | .py:1 | Project / archive subfolder. |
-| [01_academic/thesis_and_preprints/](01_academic/thesis_and_preprints/) | 2,181 | 147.95 MB | .tex:564, .pdf:299, .aux:179 | Core publication hub: all multi-venue suites, Elsevier submission triads, unified journal_propXX/ and thesis_prop17/, venue rankings, and academic_master_provenance_manifest.json. |
+| [01_academic/thesis_and_preprints/](01_academic/thesis_and_preprints/) | 2,181 | 148.06 MB | .tex:564, .pdf:299, .aux:179 | Core publication hub: all multi-venue suites, Elsevier submission triads, unified journal_propXX/ and thesis_prop17/, venue rankings, and academic_master_provenance_manifest.json. |
 | [01_academic/thesis_and_preprints/academic_whole_documents/](01_academic/thesis_and_preprints/academic_whole_documents/) | 8 | 200.3 KB | .md:6, .tex:2 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/century_100_pillars_and_150_candidates/](01_academic/thesis_and_preprints/century_100_pillars_and_150_candidates/) | 3 | 538.3 KB | .md:1, .pdf:1, .tex:1 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop04/](01_academic/thesis_and_preprints/journal_prop04/) | 76 | 6.56 MB | .pdf:12, .tex:8, .aux:7 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop05/](01_academic/thesis_and_preprints/journal_prop05/) | 88 | 8.11 MB | .pdf:15, .tex:11, .aux:9 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop17/](01_academic/thesis_and_preprints/journal_prop17/) | 79 | 5.79 MB | .pdf:22, .tex:12, .bst:6 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop21/](01_academic/thesis_and_preprints/journal_prop21/) | 85 | 6.63 MB | .pdf:14, .tex:10, .aux:9 | Project / archive subfolder. |
-| [01_academic/thesis_and_preprints/journal_prop22/](01_academic/thesis_and_preprints/journal_prop22/) | 115 | 8.26 MB | .pdf:19, .tex:14, .aux:13 | Project / archive subfolder. |
+| [01_academic/thesis_and_preprints/journal_prop22/](01_academic/thesis_and_preprints/journal_prop22/) | 115 | 8.37 MB | .pdf:19, .tex:14, .aux:13 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop26/](01_academic/thesis_and_preprints/journal_prop26/) | 85 | 6.45 MB | .pdf:14, .tex:10, .aux:9 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/) | 70 | 7.60 MB | .pdf:15, .tex:11, .aux:10 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/) | 93 | 8.19 MB | .pdf:13, .tex:9, .sh:8 | 23-page industrial qualification v2 preprint. |
@@ -676,11 +676,11 @@
 | [01_academic/thesis_and_preprints/journal_prop22/elsevier/graphical_abstract.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier/graphical_abstract.pdf) | `.pdf` | 1 | 245.6 KB | 2026-12-20 | PDF inside journal_prop22/elsevier |
 | [01_academic/thesis_and_preprints/journal_prop22/elsevier/main.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier/main.pdf) | `.pdf` | 10 | 533.8 KB | 2026-12-20 | Physics-Disentangled Temporal -Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Con... |
 | [01_academic/thesis_and_preprints/journal_prop22/elsevier/submission_cover_letter_and_highlights.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier/submission_cover_letter_and_highlights.pdf) | `.pdf` | 3 | 247.9 KB | 2026-12-20 | PDF inside journal_prop22/elsevier |
-| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.md](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.md) | `.md` | - | 4.3 KB | 2026-12-30 | Submission Cover Letter  *Advanced Engineering Informatics* (Elsevier) |
-| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf) | `.pdf` | 1 | 126.2 KB | 2026-12-30 | PDF inside journal_prop22/elsevier_advanced_engineering_informatics |
-| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/_aei_cl_build/aei_cover_letter.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/_aei_cl_build/aei_cover_letter.pdf) | `.pdf` | 1 | 126.2 KB | 2026-12-30 | PDF inside elsevier_advanced_engineering_informatics/_aei_cl_build |
+| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.md](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.md) | `.md` | - | 4.8 KB | 2026-12-31 | Submission Cover Letter  *Advanced Engineering Informatics* (Elsevier) |
+| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf) | `.pdf` | 1 | 174.5 KB | 2026-12-31 | PDF inside journal_prop22/elsevier_advanced_engineering_informatics |
+| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/_aei_cl_build/aei_cover_letter.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/_aei_cl_build/aei_cover_letter.pdf) | `.pdf` | 1 | 174.5 KB | 2026-12-31 | PDF inside elsevier_advanced_engineering_informatics/_aei_cl_build |
 | [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/graphical_abstract.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/graphical_abstract.pdf) | `.pdf` | 1 | 245.6 KB | 2026-12-20 | PDF inside journal_prop22/elsevier_advanced_engineering_informatics |
-| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/main.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/main.pdf) | `.pdf` | 11 | 585.0 KB | 2026-12-30 | Physics-Disentangled Temporal -Variational Autoencoders with RBF-HSIC Orthogonalization and EMI-Robust Split-Con... |
+| [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/main.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/main.pdf) | `.pdf` | 12 | 595.6 KB | 2026-12-31 | Separating Benign Physical Wear from Stealth Cyber Attacks: Physics-Disentangled Temporal -VAEs with Conformal G... |
 | [01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/submission_cover_letter_and_highlights.pdf](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/submission_cover_letter_and_highlights.pdf) | `.pdf` | 3 | 272.2 KB | 2026-12-29 | PDF inside journal_prop22/elsevier_advanced_engineering_informatics |
 | [01_academic/thesis_and_preprints/journal_prop22/ieee/main.pdf](01_academic/thesis_and_preprints/journal_prop22/ieee/main.pdf) | `.pdf` | 8 | 413.8 KB | 2026-12-29 | PDF inside journal_prop22/ieee |
 | [01_academic/thesis_and_preprints/journal_prop22/industrial_dossier/main.pdf](01_academic/thesis_and_preprints/journal_prop22/industrial_dossier/main.pdf) | `.pdf` | 10 | 391.1 KB | 2026-12-29 | PDF inside journal_prop22/industrial_dossier |
