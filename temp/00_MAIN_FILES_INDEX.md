@@ -1,6 +1,6 @@
 # Main Files Index (Click Any Title to Open)
 
-**Updated:** 2026-12-31 23:07 | **Main Files:** **219** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
+**Updated:** 2027-01-01 01:19 | **Main Files:** **223** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
 
 ## 1. Mobility, Relocation, Visa, Job & PhD Suite (21)
 
@@ -49,7 +49,7 @@
 | **[Launch Kit — Accelerators And Grants Submissions](02_commercial_and_startups/direction6_launch_kit/03_accelerators_and_grants/accelerators_and_grants_submissions.md)** | md | 4.0 KB | 2026-12-28 |
 | **[Launch Kit — Narration Scripts And Srt](02_commercial_and_startups/direction6_launch_kit/04_demo_runners/narration_scripts_and_srt.md)** | md | 2.5 KB | 2026-12-07 |
 
-## 3. Academic Journals, Multi-Venue Suites & Preprints (139)
+## 3. Academic Journals, Multi-Venue Suites & Preprints (142)
 
 | Document (Click to Open) | Pg / Type | Size | Modified |
 | :--- | :---: | ---: | :---: |
@@ -78,7 +78,10 @@
 | **[Journal Prop #21 — USENIX](01_academic/thesis_and_preprints/journal_prop21/usenix/main.pdf)** | 9 | 187.3 KB | 2026-12-29 |
 | **[Journal Prop #22 — ACM](01_academic/thesis_and_preprints/journal_prop22/acm/main.pdf)** | 8 | 636.1 KB | 2026-12-29 |
 | **[Journal Prop #22 — Elsevier](01_academic/thesis_and_preprints/journal_prop22/elsevier/main.pdf)** | 10 | 533.8 KB | 2026-12-20 |
-| **[Journal Prop #22 — Elsevier advanced engineering informatics](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/main.pdf)** | 12 | 595.6 KB | 2026-12-31 |
+| **[Journal Prop #22 — Elsevier advanced engineering informatics](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/main.pdf)** | 12 | 595.3 KB | 2026-12-31 |
+| **[Journal Prop #22 — Elsevier ijcip](01_academic/thesis_and_preprints/journal_prop22/elsevier_ijcip/main.pdf)** | 12 | 595.3 KB | 2027-01-01 |
+| **[Journal Prop #22 — Elsevier jisa](01_academic/thesis_and_preprints/journal_prop22/elsevier_jisa/main.pdf)** | 12 | 595.3 KB | 2027-01-01 |
+| **[Journal Prop #22 — Elsevier micpro](01_academic/thesis_and_preprints/journal_prop22/elsevier_micpro/main.pdf)** | 12 | 595.3 KB | 2027-01-01 |
 | **[Journal Prop #22 — IEEE](01_academic/thesis_and_preprints/journal_prop22/ieee/main.pdf)** | 8 | 413.8 KB | 2026-12-29 |
 | **[Journal Prop #22 — industrial dossier](01_academic/thesis_and_preprints/journal_prop22/industrial_dossier/main.pdf)** | 10 | 391.1 KB | 2026-12-29 |
 | **[Journal Prop #22 — MDPI](01_academic/thesis_and_preprints/journal_prop22/mdpi/main.pdf)** | 11 | 260.4 KB | 2026-12-10 |
@@ -210,7 +213,7 @@
 | **[Thesis Prop #22 disentangled bvae](01_academic/thesis_and_preprints/thesis_prop22_disentangled_bvae/main.pdf)** | 92 | 987.4 KB | 2026-12-20 |
 | **[Thesis Prop #26 trism cbf copilot](01_academic/thesis_and_preprints/thesis_prop26_trism_cbf_copilot/main.pdf)** | 95 | 1.03 MB | 2026-12-20 |
 
-## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (22)
+## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (23)
 
 | Document (Click to Open) | Pg / Type | Size | Modified |
 | :--- | :---: | ---: | :---: |
@@ -220,7 +223,7 @@
 | **[Motion-Guard Elsevier / SSRN Preprint (3.3 ns/pkt)](01_academic/cartridge_preprints_drafts/motion_guard/elsevier_ssrn/motion_guard_SSRN.pdf)** | 7 | 587.8 KB | 2026-12-31 |
 | **[Net-Guard Elsevier / SSRN Preprint (6.1 ns/pkt)](01_academic/cartridge_preprints_drafts/net_guard/elsevier_ssrn/net_guard_SSRN.pdf)** | 7 | 570.7 KB | 2026-12-31 |
 | **[ICS-Guard Elsevier / SSRN Preprint (4.8 ns/pkt)](01_academic/cartridge_preprints_drafts/ics_guard/elsevier_ssrn/ics_guard_SSRN.pdf)** | 8 | 584.2 KB | 2026-12-31 |
-| **[Prop #22 AEI Complete Cover Letter (ORCID + To: EiC)](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf)** | 1 | 174.5 KB | 2026-12-31 |
+| **[Prop #22 AEI Complete Cover Letter (ORCID + To: EiC)](01_academic/thesis_and_preprints/journal_prop22/elsevier_advanced_engineering_informatics/AEI_COVER_LETTER_COMPLETE.pdf)** | 1 | 174.6 KB | 2026-12-31 |
 | **[Platform Upload Matrix (SSRN Primary / RG)](01_academic/independent_publication_launch_kit_2026_12_29/platform_upload_packs/00_PLATFORM_SELECTION_MATRIX.pdf)** | 1 | 139.0 KB | 2026-12-29 |
 | **[All 18 Independent Cover Letters (20 pp.)](01_academic/independent_publication_launch_kit_2026_12_29/cover_letters/00_ALL_18_INDEPENDENT_COVER_LETTERS.pdf)** | 20 | 204.7 KB | 2026-12-29 |
 | **[All 18 Titles, Abstracts & Key Results (20 pp.)](01_academic/independent_publication_launch_kit_2026_12_29/teasers/00_ALL_18_TITLES_ABSTRACTS_RESULTS.pdf)** | 20 | 412.3 KB | 2026-12-29 |
@@ -234,6 +237,7 @@
 | **[Cartridge preprints drafts — vision guard — Elsevier ssrn](01_academic/cartridge_preprints_drafts/vision_guard/elsevier_ssrn/main.pdf)** | 7 | 570.3 KB | 2026-12-31 |
 | **[Independent publication launch kit 2026 12 29 — templates — 05 non thesis independence confir...](01_academic/independent_publication_launch_kit_2026_12_29/templates/05_non_thesis_independence_confirmation.pdf)** | 1 | 220.4 KB | 2026-12-29 |
 | **[Academic master provenance manifest](01_academic/thesis_and_preprints/academic_master_provenance_manifest.json)** | json | 10.2 KB | 2026-12-29 |
+| **[Academic whole documents — 09 100 thesis and paper tracks catalog CLEAN](01_academic/thesis_and_preprints/academic_whole_documents/09_100_thesis_and_paper_tracks_catalog_CLEAN.pdf)** | 25 | 435.7 KB | 2027-01-01 |
 | **[Publication venue ranking and stratification](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification/main.pdf)** | 3 | 409.6 KB | 2026-12-20 |
 | **[Publication venue ranking and stratification v2 2026 12 27](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification_v2_2026_12_27/main.pdf)** | 4 | 216.4 KB | 2026-12-28 |
 
