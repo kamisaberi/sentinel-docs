@@ -1,10 +1,10 @@
 # Master Live Context Catalog: `/home/kami/sentinel-docs/temp/` (Clickable Edition)
 
-**Generated:** 2027-01-01 17:12 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
-**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **7,034** files (**692.21 MB**)  
+**Generated:** 2027-01-02 01:22 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
+**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **7,042** files (**693.30 MB**)  
 **Symlinks Detected:** **0**  
-**Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **1,603**  
-**LaTeX Auxiliary Files Excluded from Detailed Listing:** 1,201
+**Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **1,605**  
+**LaTeX Auxiliary Files Excluded from Detailed Listing:** 1,204
 
 > **How to Open Links:** Click any path link in VS Code, Obsidian, Zensical, or your local Markdown viewer to open that exact file or directory immediately (portable relative links).
 
@@ -36,8 +36,8 @@
 
 | Directory | Files | Size | Symlinks | Purpose / Description |
 | :--- | ---: | ---: | ---: | :--- |
-| `(root)` | 2 | 210.7 KB | 0 | Additional folder inside temp/. |
-| **[01_academic/](01_academic/)** | 3,176 | 272.47 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| `(root)` | 2 | 211.0 KB | 0 | Additional folder inside temp/. |
+| **[01_academic/](01_academic/)** | 3,184 | 273.56 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
 | **[02_commercial_and_startups/](02_commercial_and_startups/)** | 644 | 241.55 MB | 0 | All commercial, venture, startup, business-plan, Q&A, launch-kit, and international relocation/visa/job/PhD playbooks, reusable date-free forms, 2D country x topic matrix, and priority submission drafts. |
 | **[03_engineering_tracks/](03_engineering_tracks/)** | 2,418 | 42.35 MB | 0 | Source, harness, benchmark, and JSON ledger artifacts for Track 1 (.spkg eBPF/Wasm3), Track 2 (Paper B v2 real L3 ONNX + v1 unfixed archive), and Track 3 (Paper C v2 libFuzzer + 10K -O3 dissectors). |
 | **[04_releases_and_assurance/](04_releases_and_assurance/)** | 129 | 85.55 MB | 0 | Sealed releases and assurance packages: Sentinel-50-CPS v1.0.0, sentinel-cps-qual-v3 (50/50 PASS), Hugging Face staging bundle, bare-metal HIL, formal/fuzz soak, and regulatory compliance artifacts. |
@@ -49,7 +49,7 @@
 
 | Folder Path | Files | Size | Top Types | Description |
 | :--- | ---: | ---: | :--- | :--- |
-| [01_academic/](01_academic/) | 3,176 | 272.47 MB | .tex:683, .pdf:585, .aux:298 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| [01_academic/](01_academic/) | 3,184 | 273.56 MB | .tex:684, .pdf:587, .aux:299 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
 | [01_academic/cartridge_preprints_drafts/](01_academic/cartridge_preprints_drafts/) | 87 | 13.72 MB | .pdf:23, .aux:12, .log:12 | Project / archive subfolder. |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/](01_academic/cartridge_preprints_drafts/ccsds_guard/) | 13 | 2.03 MB | .pdf:3, .aux:2, .log:2 | Project / archive subfolder. |
 | [01_academic/cartridge_preprints_drafts/ics_guard/](01_academic/cartridge_preprints_drafts/ics_guard/) | 8 | 1.27 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
@@ -71,7 +71,7 @@
 | [01_academic/independent_publication_launch_kit_2026_12_29/templates/](01_academic/independent_publication_launch_kit_2026_12_29/templates/) | 10 | 986.2 KB | .md:5, .pdf:5 | Project / archive subfolder. |
 | [01_academic/roadmaps_and_reports/](01_academic/roadmaps_and_reports/) | 11 | 684.8 KB | .md:3, .py:2, .aux:1 | Project / archive subfolder. |
 | [01_academic/scripts/](01_academic/scripts/) | 1 | 4.3 KB | .py:1 | Project / archive subfolder. |
-| [01_academic/thesis_and_preprints/](01_academic/thesis_and_preprints/) | 2,362 | 186.94 MB | .tex:585, .pdf:335, .aux:200 | Core publication hub: all multi-venue suites, Elsevier submission triads, unified journal_propXX/ and thesis_prop17/, venue rankings, and academic_master_provenance_manifest.json. |
+| [01_academic/thesis_and_preprints/](01_academic/thesis_and_preprints/) | 2,370 | 188.03 MB | .tex:586, .pdf:337, .aux:201 | Core publication hub: all multi-venue suites, Elsevier submission triads, unified journal_propXX/ and thesis_prop17/, venue rankings, and academic_master_provenance_manifest.json. |
 | [01_academic/thesis_and_preprints/academic_whole_documents/](01_academic/thesis_and_preprints/academic_whole_documents/) | 117 | 34.80 MB | .pdf:24, .md:18, .tex:14 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/century_100_pillars_and_150_candidates/](01_academic/thesis_and_preprints/century_100_pillars_and_150_candidates/) | 3 | 538.3 KB | .md:1, .pdf:1, .tex:1 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop04/](01_academic/thesis_and_preprints/journal_prop04/) | 76 | 6.56 MB | .pdf:12, .tex:8, .aux:7 | Project / archive subfolder. |
@@ -81,6 +81,7 @@
 | [01_academic/thesis_and_preprints/journal_prop22/](01_academic/thesis_and_preprints/journal_prop22/) | 187 | 12.64 MB | .pdf:31, .tex:23, .aux:22 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop26/](01_academic/thesis_and_preprints/journal_prop26/) | 85 | 6.45 MB | .pdf:14, .tex:10, .aux:9 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/) | 70 | 7.60 MB | .pdf:15, .tex:11, .aux:10 | Project / archive subfolder. |
+| [01_academic/thesis_and_preprints/journal_t121_cegis_formal_hardening/](01_academic/thesis_and_preprints/journal_t121_cegis_formal_hardening/) | 8 | 1.09 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/) | 93 | 8.19 MB | .pdf:13, .tex:9, .sh:8 | 23-page industrial qualification v2 preprint. |
 | [01_academic/thesis_and_preprints/project5_aerospace_robotics_benchmark_papers/](01_academic/thesis_and_preprints/project5_aerospace_robotics_benchmark_papers/) | 56 | 5.85 MB | .pdf:12, .tex:8, .bst:7 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification/](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification/) | 5 | 473.1 KB | .aux:1, .log:1, .out:1 | Original Dec 20 3-page venue ranking report (preserved untouched). |
@@ -190,8 +191,8 @@
 
 | Clickable File Path | Type | Pages | Size | Modified | Description |
 | :--- | :---: | :---: | ---: | :---: | :--- |
-| [00_MAIN_FILES_INDEX.md](00_MAIN_FILES_INDEX.md) | `.md` | - | 41.8 KB | 2027-01-01 | Main Files Index (Click Any Title to Open) |
-| [00_MAIN_FILES_INDEX.pdf](00_MAIN_FILES_INDEX.pdf) | `.pdf` | 7 | 168.9 KB | 2027-01-01 | Main Files Index (Click Any Title to Open) |
+| [00_MAIN_FILES_INDEX.md](00_MAIN_FILES_INDEX.md) | `.md` | - | 42.0 KB | 2027-01-02 | Main Files Index (Click Any Title to Open) |
+| [00_MAIN_FILES_INDEX.pdf](00_MAIN_FILES_INDEX.pdf) | `.pdf` | 7 | 169.0 KB | 2027-01-02 | Main Files Index (Click Any Title to Open) |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf) | `.pdf` | 12 | 609.5 KB | 2026-12-30 | CCSDS-Guard: A Deterministic Sub-120ns Telecommand Validation Engine and Two-Tier Neuro-Symbolic Cascade for Aut... |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf) | `.pdf` | 12 | 609.5 KB | 2026-12-30 | CCSDS-Guard: A Deterministic Sub-120ns Telecommand Validation Engine and Two-Tier Neuro-Symbolic Cascade for Aut... |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf) | `.pdf` | 14 | 616.1 KB | 2026-12-30 | PDF inside cartridge_preprints_drafts/ccsds_guard |
@@ -772,6 +773,8 @@
 | [01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/springer/main.pdf](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/springer/main.pdf) | `.pdf` | 18 | 542.4 KB | 2026-12-29 | PDF inside journal_sentinel_sovereign_soc/springer |
 | [01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/submission_cover_letter_and_highlights.pdf](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/submission_cover_letter_and_highlights.pdf) | `.pdf` | 2 | 290.1 KB | 2026-12-26 | PDF inside thesis_and_preprints/journal_sentinel_sovereign_soc |
 | [01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/usenix/main.pdf](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/usenix/main.pdf) | `.pdf` | 10 | 252.7 KB | 2026-12-29 | PDF inside journal_sentinel_sovereign_soc/usenix |
+| [01_academic/thesis_and_preprints/journal_t121_cegis_formal_hardening/elsevier_ssrn/T121_CEGIS_Formal_Hardening_SSRN.pdf](01_academic/thesis_and_preprints/journal_t121_cegis_formal_hardening/elsevier_ssrn/T121_CEGIS_Formal_Hardening_SSRN.pdf) | `.pdf` | 6 | 492.6 KB | 2027-01-02 | Closing the Gap Between Fuzzing and Formal Proof: Counterexample-Guided Hardening of Nanosecond Cyber-Physical S... |
+| [01_academic/thesis_and_preprints/journal_t121_cegis_formal_hardening/elsevier_ssrn/main.pdf](01_academic/thesis_and_preprints/journal_t121_cegis_formal_hardening/elsevier_ssrn/main.pdf) | `.pdf` | 6 | 492.6 KB | 2027-01-02 | Closing the Gap Between Fuzzing and Formal Proof: Counterexample-Guided Hardening of Nanosecond Cyber-Physical S... |
 | [01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/acm/main.pdf](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/acm/main.pdf) | `.pdf` | 11 | 658.6 KB | 2026-12-29 | Sovereign Cyber-Physical Qualification at Sub-Millisecond Line Rates: A Six-Pillar Neuro-Symbolic, Multi-Protoco... |
 | [01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/elsevier/main.pdf](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/elsevier/main.pdf) | `.pdf` | 16 | 710.1 KB | 2026-12-29 | Sovereign Cyber-Physical Qualification at Sub-Millisecond Line Rates: A Six-Pillar Neuro-Symbolic, Multi-Protoco... |
 | [01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/ieee/main.pdf](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/ieee/main.pdf) | `.pdf` | 11 | 360.3 KB | 2026-12-29 | PDF inside preprint_industrial_qualification_v2/ieee |

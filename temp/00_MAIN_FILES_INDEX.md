@@ -1,6 +1,6 @@
 # Main Files Index (Click Any Title to Open)
 
-**Updated:** 2027-01-01 17:12 | **Main Files:** **234** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
+**Updated:** 2027-01-02 01:22 | **Main Files:** **235** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
 
 ## 1. Mobility, Relocation, Visa, Job & PhD Suite (21)
 
@@ -49,7 +49,7 @@
 | **[Launch Kit — Accelerators And Grants Submissions](02_commercial_and_startups/direction6_launch_kit/03_accelerators_and_grants/accelerators_and_grants_submissions.md)** | md | 4.0 KB | 2026-12-28 |
 | **[Launch Kit — Narration Scripts And Srt](02_commercial_and_startups/direction6_launch_kit/04_demo_runners/narration_scripts_and_srt.md)** | md | 2.5 KB | 2026-12-07 |
 
-## 3. Academic Journals, Multi-Venue Suites & Preprints (142)
+## 3. Academic Journals, Multi-Venue Suites & Preprints (143)
 
 | Document (Click to Open) | Pg / Type | Size | Modified |
 | :--- | :---: | ---: | :---: |
@@ -102,6 +102,7 @@
 | **[Journal sentinel sovereign SOC — MDPI](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/mdpi/main.pdf)** | 14 | 413.0 KB | 2026-12-29 |
 | **[Journal sentinel sovereign SOC — Springer](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/springer/main.pdf)** | 18 | 542.4 KB | 2026-12-29 |
 | **[Journal sentinel sovereign SOC — USENIX](01_academic/thesis_and_preprints/journal_sentinel_sovereign_soc/usenix/main.pdf)** | 10 | 252.7 KB | 2026-12-29 |
+| **[Journal t121 cegis formal hardening — Elsevier ssrn](01_academic/thesis_and_preprints/journal_t121_cegis_formal_hardening/elsevier_ssrn/main.pdf)** | 6 | 492.6 KB | 2027-01-02 |
 | **[Preprint industrial qualification v2 — ACM](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/acm/main.pdf)** | 11 | 658.6 KB | 2026-12-29 |
 | **[Preprint industrial qualification v2 — Elsevier](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/elsevier/main.pdf)** | 16 | 710.1 KB | 2026-12-29 |
 | **[Preprint industrial qualification v2 — IEEE](01_academic/thesis_and_preprints/preprint_industrial_qualification_v2/ieee/main.pdf)** | 11 | 360.3 KB | 2026-12-29 |
