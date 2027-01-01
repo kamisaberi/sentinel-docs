@@ -1,0 +1,395 @@
+\documentclass[3p,twocolumn]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs,tabularx,array,ragged2e,enumitem}
+\usepackage{algorithm,algpseudocode}
+\usepackage{listings}
+\usepackage{xcolor,graphicx,tikz,pgfplots,microtype,xurl}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks=true,linkcolor=aryoblue,citecolor=aryoblue,urlcolor=aryoblue]{hyperref}
+
+\definecolor{aryoblue}{HTML}{0F3D6E}
+\definecolor{slatebar}{HTML}{8A9BAE}
+\definecolor{tealok}{HTML}{0F6E5C}
+\definecolor{codebg}{HTML}{F5F7FA}
+\definecolor{codeframe}{HTML}{D0D7E2}
+
+\lstset{
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    columns=fullflexible,
+    keepspaces=true,
+    aboveskip=4pt,
+    belowskip=4pt,
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    keywordstyle=\color{aryoblue}\bfseries,
+    commentstyle=\color{black!55}\itshape,
+    showstringspaces=false
+}
+
+\newcommand{\tb}[1]{\texttt{\small #1}}
+\newtheorem{definition}{Definition}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\parskip}{3pt plus 1pt minus 0.5pt}
+\emergencystretch=3.0em
+\sloppy
+\journal{Elsevier SSRN Preprint}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Closing the Gap Between Fuzzing and Formal Proof: Counterexample-Guided Hardening of Nanosecond Cyber-Physical Safety Gates}
+\author[1]{Kamran Saberifard\corref{cor1}\fnref{orcid}}
+\cortext[cor1]{Corresponding author.}
+\fntext[orcid]{ORCID: \href{https://orcid.org/0009-0002-7822-6168}{0009-0002-7822-6168}. Secondary email: \texttt{kamisaberi@gmail.com}. Web: \url{https://www.aryorithm.com}. Extended Preprint v2 --- January 2, 2027.}
+\ead{kamran.saberifard@stu.mehrastan.ac.ir}
+\address[1]{Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran}
+
+\begin{abstract}
+Dynamic coverage-guided fuzzing rapidly detects memory-corruption errors inside cyber-physical wire parsers, yet tens of millions of sanitized executions routinely leave subtle mathematical edge cases in control-barrier logic untouched. Conversely, standalone formal verification often stalls on modern C++20 abstractions, floating-point headers, and solver scaling limits. This extended empirical study operationalizes a practical Counterexample-Guided Inductive Hardening (\textbf{CEGIS}) pipeline uniting \tb{Clang~21.1.8 libFuzzer} (ASan+UBSan), bounded model checking (\tb{CBMC~6.6.0}), and SMT theorem proving (\tb{Z3~4.13.3}) inside standard CMake/CTest workflows across five production C++20 cyber-physical safety-gate cartridges (\tb{ics-guard}, \tb{ccsds-guard}, \tb{net-guard}, \tb{motion-guard}, and \tb{vision-guard}; \textbf{103/103} active ecosystem CTests). Even after \textbf{134,599,343} sanitized fuzzing runs yielded zero crashes, undefined behavior, or hangs, formal modeling and pre-proof auditing uncovered three real defects: (i) an unactuated cooling-valve fallback ($u_3$) in \tb{ics-guard} under $\text{rhs}\in[-0.1,0)$ (flipped from \tb{sat} to \tb{UNSAT}); (ii) an asymmetric zero-velocity Nagumo branch ($v=0$, $a<-\alpha v_{\max}$) in \tb{motion-guard} (fixed via Clarke-subdifferential symmetry, $\dot{h}_v = -|a|$); and (iii) missing \tb{std::isfinite} policy checks in \tb{CanFdBusValidator}. We present concrete before-and-after code fixes, the glibc~2.43 \tb{<math.h>} compatibility workaround, per-cartridge proof profiles, and complete \textbf{5/5} apples-to-apples 1,000,000-call \tb{-O3 -march=native} in-memory microbenchmarks. Semantic enforcement adds only \textbf{+0.28\,ns/pkt} on Modbus TCP, \textbf{+0.37\,ns/pkt} on ITCH, and executes \textbf{7.4\% faster} on SocketCAN (\textbf{$-0.14$\,ns/pkt}) via early ID rejection. All proof boundaries—distinguishing direct C11 verification from faithful C11 models of C++20 code and exact real arithmetic from IEEE-754 rounding—are reported transparently.
+\end{abstract}
+
+\begin{keyword}
+Formal Verification \sep CBMC \sep Z3 SMT \sep libFuzzer \sep Counterexample-Guided Hardening \sep Control Barrier Functions \sep Cyber-Physical Systems \sep In-Memory Microbenchmarking
+\end{keyword}
+\end{frontmatter}
+
+% =========================================================================
+\section{Introduction}
+Safety-critical cyber-physical systems (CPS)—covering water utilities, electrical substations, collaborative robotics, industrial vision sensors, and aerospace telemetry—rely on ultra-fast C and C++20 gatekeepers positioned directly in front of physical actuators~\cite{ames2019control,hoiland2018express}. A single malformed length field can crash an embedded parser, while a single subtle sign error in a Control Barrier Function (CBF) can let an unsafe acceleration or valve command slip through to hardware.
+
+Engineering teams typically choose between two imperfect tools. \emph{Dynamic sanitizer fuzzing} (\tb{libFuzzer} paired with AddressSanitizer and UndefinedBehaviorSanitizer) hammers wire parsers millions of times per minute, making it superb at exposing byte-level memory bugs. Yet random mutation struggles to hit razor-thin mathematical boundaries, such as a stationary joint with exact velocity $v = 0.0$ receiving an extreme negative acceleration.
+
+\emph{Formal verification}—bounded model checking (\tb{CBMC}~\cite{kroening2014cbmc}) and Satisfiability Modulo Theories (\tb{Z3}~\cite{demoura2008z3})—solves the complementary problem by exploring entire symbolic input domains exhaustively. In practice, however, engineers hesitate to integrate formal tools into daily C++20 builds because of perceived setup friction, header incompatibilities, and opaque runtime overheads.
+
+\begin{table}[h]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}>{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Core Reading Takeaway (Why This Paper Matters)} \\ \midrule
+Combining \tb{libFuzzer} + \tb{CBMC~6.6.0} + \tb{Z3~4.13.3} inside ordinary CTest runs takes under one second for four of five cartridges, costs zero licensing fees, catches real bugs invisible to 134.60\,M fuzzing runs, and imposes sub-nanosecond to single-digit-nanosecond overhead at \tb{-O3}. \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Research Questions}
+This extended study evaluates our complete five-cartridge ecosystem on Ubuntu~26.04~LTS around four concrete questions:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{RQ1 (Defect Complementarity):} Which concrete edge-case defects survive 134,599,343 sanitized fuzzing executions yet are caught by formal modeling and audit?
+  \item \textbf{RQ2 (Toolchain Integration):} What minimal adaptations enable \tb{CBMC~6.6.0} and \tb{Z3~4.13.3} to run cleanly inside standard CMake/CTest suites on modern glibc~2.43 Linux?
+  \item \textbf{RQ3 (Semantic Safety Cost):} What is the exact amortized \tb{-O3} latency difference between minimal syntax-only decoders and full semantic, replay, and CBF guards across all five cartridges?
+  \item \textbf{RQ4 (Honest Assurance Scope):} Where do bounded C11 proofs and exact-real (\tb{QF\_NRA}) theorems end, and what remains open for deductive verification and hardware testing?
+\end{enumerate}
+
+\subsection{Contributions}
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+  \item \textbf{CI-Native CEGIS Pipeline:} A reproducible four-stage workflow (Algorithm~\ref{alg:cegis}) embedding ten live \tb{CBMC~6.6.0} and \tb{Z3~4.13.3} CTest targets directly alongside dynamic replay suites across five cartridges (103/103 total ecosystem CTests passing).
+  \item \textbf{Three Real Counterexample-Driven Fixes:} Detailed walkthroughs, counterexamples, and verbatim before-and-after patches for \tb{ics-guard} ($u_3$ cooling-valve fallback) and \tb{motion-guard} ($v=0$ Clarke symmetry and CAN-FD policy finiteness).
+  \item \textbf{Complete 5/5 Apples-to-Apples Microbenchmarks:} Identical 1,000,000-call mixed \tb{-O3 -march=native} benchmarks across nine wire protocols plus 64-subcarrier Wi-Fi CSI sanitization.
+  \item \textbf{Practical Engineering Guide:} Concrete handling of Ubuntu~26.04 glibc~2.43 \tb{<math.h>} parsing, solver-time diagnosis (\tb{TestCbmcVisionFormal}), and honest scope boundaries.
+\end{itemize}
+
+% =========================================================================
+\section{Background and Sentinel Research Lineage}
+Modern network-defense frameworks such as XDP~\cite{hoiland2018express} and lightweight autoencoder monitors like Kitsune~\cite{mirsky2018kitsune} demonstrate that packet-rate security demands careful decoupling between fast deterministic checks and heavier analytical engines. Deep multivariate detectors including USAD~\cite{audibert2020usad} and TranAD~\cite{tuli2022tranad} excel on complex temporal patterns, yet cannot substitute for nanosecond memory-safety and physical-envelope enforcement.
+
+Control Barrier Functions (CBFs)~\cite{ames2019control} enforce forward invariance of a safe operating set $\mathcal{C} = \{x : h(x) \ge 0\}$ via Nagumo's condition: whenever the system approaches the boundary, the control input must satisfy $\dot{h}(x,u) + \alpha\,h(x) \ge 0$ for $\alpha \ge 0$. Checking this inequality symbolically in \tb{Z3}~\cite{demoura2008z3} over \tb{QF\_NRA} verifies feasibility across the entire continuous domain rather than sampled test points. Similarly, \tb{CBMC}~\cite{kroening2014cbmc} unwinds bounded C loops into SAT formulas to guarantee absence of out-of-bounds accesses, null dereferences, undefined shifts, and integer overflows.
+
+Table~\ref{tab:cegis_lineage} clarifies how this paper complements our archived SSRN and Zenodo work without duplicating prior experiments.
+
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{Scope and contribution map across the author's verified research lineage.}
+\label{tab:cegis_lineage}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.27\textwidth} >{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}p{0.16\textwidth} >{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Work / Identifier} & \textbf{Primary Focus} & \textbf{Assurance Layer} & \textbf{Distinct Role vs.\ This Paper} \\ \midrule
+Saberifard \& Lashkaryani (2025)~\cite{saberifard2025xtorch} (\tb{ssrn.5446575}) & PyTorch vs.\ \tb{xtorch} & Runtime study & Motivates lightweight C++20 Tier-1/Tier-2 decoupling. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_base} (\tb{ssrn.7753821}) & Base architecture & Ecosystem corpus & Establishes \tb{Sentinel-50-CPS} foundation. \\
+Saberifard (2026)~\cite{saberifard2026ssrn_multibus} (\tb{ssrn.7761780}) & 5-tier multi-bus & Architecture & General 50-scenario active-defense design. \\
+Saberifard (Oct.\ 2026)~\cite{saberifard2026sentinel_bench} (\tb{zenodo.23598779}) & Benchmark standard & 14-D protocol & Hardware-aware evaluation standard. \\ \midrule
+\textbf{This Paper (Extended v2)} & \textbf{5-cartridge CEGIS} & \textbf{L3 Fuzz + L4 SMT/BMC} & \textbf{Cross-guard CBMC/Z3 proofs, 3 real fixes, code walkthroughs \& 5/5 benches.} \\ \bottomrule
+\end{tabularx}
+\end{table*}
+
+% =========================================================================
+\section{CEGIS Verification Architecture and Toolchain}
+Our verification loop treats fuzzing, bounded model checking, and SMT proving as sequential filters of increasing mathematical precision (Figure~\ref{fig:cegis_loop} and Algorithm~\ref{alg:cegis}). Crucially, every check is invoked through standard \tb{ctest} commands using system packages (\tb{cbmc 6.6.0-4ubuntu2}, \tb{z3 4.13.3-1build1}, and \tb{minisat 1:2.2.1-8build2})—requiring zero proprietary licenses or external Python SMT bindings.
+
+\begin{figure*}[t]\centering
+\resizebox{0.96\textwidth}{!}{\begin{tikzpicture}[
+    box/.style={rectangle, draw=aryoblue, fill=aryoblue!6, rounded corners=2pt, text width=3.35cm, minimum height=1.35cm, align=center, font=\scriptsize, inner sep=4pt},
+    fix/.style={rectangle, draw=tealok, fill=tealok!8, rounded corners=2pt, text width=3.35cm, minimum height=1.35cm, align=center, font=\scriptsize, inner sep=4pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75}
+]
+\node[box] (S1) {\textbf{Stage 1: Dynamic Fuzzing}\\Clang~21.1.8 \tb{libFuzzer}\\+ ASan + UBSan\\(134.60\,M runs, 0 hits)};
+\node[box, right=0.8cm of S1] (S2) {\textbf{Stage 2: Bounded Model Check}\\\tb{CBMC~6.6.0} (C11 harnesses)\\bounds, ptr, shift, overflow\\(\tb{-DCB\_FORMAL\_CBMC=1})};
+\node[box, right=0.8cm of S2] (S3) {\textbf{Stage 3: SMT Proving}\\\tb{Z3~4.13.3} (\tb{QF\_BV}/\tb{QF\_NRA})\\$2^{32}$--$2^{64}$ states \& reals\\(\tb{sat} $\rightarrow$ counterexample)};
+\node[fix, right=0.8cm of S3] (S4) {\textbf{Stage 4: Patch + Gate}\\Minimal C++20 refinement\\Confirm \tb{UNSAT} + 100\%\\CTest (103/103 passing)};
+\draw[arr] (S1.east) -- (S2.west);
+\draw[arr] (S2.east) -- (S3.west);
+\draw[arr] (S3.east) -- (S4.west);
+\draw[arr] (S4.south) -- ++(0,-0.48cm) -| node[pos=0.25, below, font=\tiny]{Repeat until \tb{CBMC} passes, \tb{Z3} returns \tb{UNSAT}, and all CTests pass} (S2.south);
+\end{tikzpicture}}
+\caption{Four-stage CEGIS hardening pipeline integrating dynamic sanitizer fuzzing, \tb{CBMC~6.6.0} bounded model checking, and \tb{Z3~4.13.3} SMT theorem proving across all five installed safety-gate cartridges.}
+\label{fig:cegis_loop}
+\end{figure*}
+
+\begin{algorithm}[t]\scriptsize
+\caption{CEGIS Safety-Gate Hardening Loop}
+\label{alg:cegis}
+\begin{algorithmic}[1]
+\Require Production cartridge $G$, protocol specification $\Phi$, safety invariant $\Psi$
+\Ensure Hardened cartridge $G^\star$ passing fuzz, BMC, SMT, and CTest gates
+\State Run undirected + dictionary-guided \tb{libFuzzer} (ASan+UBSan) on $G$
+\State Fix any crash, OOB access, or UB found dynamically
+\State Construct C11 harness $H_G$ (directly including C code where pure C, else faithful C11 model)
+\State Run \tb{CBMC~6.6.0} on $H_G$ with \tb{--unwind 66 --unwinding-assertions}
+\State Encode negated universal properties $\neg(\Phi \wedge \Psi)$ in SMT-LIB2 (\tb{QF\_BV}/\tb{QF\_NRA})
+\State Invoke \tb{z3 -smt2 -in} via Python \tb{subprocess}
+\If{solver returns \tb{sat} with counterexample $\mathbf{c}$}
+  \State Reproduce $\mathbf{c}$ against production C++20 code
+  \State Apply minimal backward-compatible patch $G \leftarrow \mathrm{patch}(G, \mathbf{c})$
+  \State Update $H_G$ and SMT model to mirror the patched logic
+  \State \textbf{goto} Line 4
+\EndIf
+\State Rebuild with \tb{-O3 -march=native -Wall -Wextra} and verify 100\% \tb{ctest} pass
+\State Re-run \tb{bench\_apples\_to\_apples} to verify zero latency regression
+\State \Return $G^\star$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{RQ2: Practical Workaround for glibc~2.43 \tb{<math.h>}}
+When compiling C11 proof harnesses on Ubuntu~26.04~LTS, glibc~2.43 defines \tb{isfinite()} using C11 \tb{\_Generic} and \tb{\_\_builtin\_isfinite}, which causes \tb{CBMC~6.6.0} to abort while parsing \tb{<math.h>}. Bypassing \tb{<math.h>} solely under \tb{-DCB\_FORMAL\_CBMC=1} preserves exact IEEE-754 finiteness without altering production binaries:
+
+\begin{lstlisting}[language=C,caption={Minimal glibc 2.43 \tb{<math.h>} bypass used in \tb{cbmc\_ics\_proof.c}, \tb{cbmc\_motion\_proof.c}, and \tb{cbmc\_vision\_proof.c}.}]
+#if defined(__CPROVER__) || defined(CB_FORMAL_CBMC)
+#define _MATH_H 1
+#define _BITS_MATHCALLS_H 1
+#define INFINITY (__builtin_inff())
+#define NAN      (__builtin_nanf(""))
+static inline bool cbmc_isfinite(double x) {
+    return (x - x) == 0.0; // false for NaN, +Inf, -Inf
+}
+#define isfinite(x) cbmc_isfinite((double)(x))
+#endif
+\end{lstlisting}
+
+For floating-point identities in \tb{Z3}, note a second practical tip: SMT-LIB2's \tb{QF\_NRA} logic does not define a \tb{sqrt} symbol and rejects \tb{Int} declarations. We handle square roots exactly by introducing a non-negative witness variable $s_{\text{disc}} \ge 0$ constrained by $s_{\text{disc}}^2 = \text{disc}$, and we separate discrete subcarrier indexing (such as Wi-Fi CSI $k \in [0,63]$) into companion \tb{QF\_BV} queries.
+
+% =========================================================================
+\section{RQ1: Three Real Defects Caught Beyond 134.60\,M Fuzzing Runs}
+Before formal modeling began, every cartridge completed extensive undirected (Stage~1, 12\,s) and protocol-dictionary-guided (Stage~6, 20\,s) \tb{libFuzzer}+ASan+UBSan campaigns (Table~\ref{tab:cegis_fuzz}). Across \textbf{134,599,343} total executions, zero crashes, undefined behaviors, or hangs were observed.
+
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Dynamic sanitizer-verified \tb{libFuzzer}+ASan+UBSan baselines across all five installed \tb{.so} cartridges (0 findings in 134,599,343 runs).}
+\label{tab:cegis_fuzz}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.15\textwidth} >{\RaggedRight\arraybackslash}p{0.23\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\textbf{Cartridge} & \textbf{Installed Plugin (SHA-256)} & \textbf{S1 Runs} & \textbf{S6 Dict Runs} & \textbf{S6 Exec/s} & \textbf{Cov S1$\rightarrow$S6} & \textbf{Total Runs} \\ \midrule
+\tb{ics-guard} & 21,800\,B (\tb{8f1633a7e247}) & 13,230,701 & 17,380,339 & 827,635.2 & 189$\rightarrow$361 & 30,611,040 \\
+\tb{ccsds-guard} & 26,272\,B (\tb{77ab942daf28}) & 7,730,270 & 15,414,244 & 734,011.6 & 442$\rightarrow$442 & 23,144,514 \\
+\tb{net-guard} & 26,320\,B (\tb{5062dc9ca895}) & 9,036,807 & 16,257,528 & 774,168.0 & 381$\rightarrow$400 & 25,294,335 \\
+\tb{motion-guard} & 22,112\,B (\tb{1a7423279634}) & 11,461,700 & 19,184,998 & 913,571.3 & 246$\rightarrow$246 & 30,646,698 \\
+\tb{vision-guard} & 22,120\,B (\tb{fe75399f636c}) & 9,242,768 & 15,659,988 & 745,713.7 & 333$\rightarrow$338 & 24,902,756 \\ \midrule
+\textbf{Total} & \textbf{5 installed \tb{.so}} & \textbf{50,702,246} & \textbf{83,897,097} & -- & -- & \textbf{134,599,343} \\ \bottomrule
+\end{tabularx}
+\end{table*}
+
+Despite those clean fuzzing campaigns, formal verification and pre-proof auditing uncovered \textbf{three real defects} summarized in Table~\ref{tab:cegis_bugs} and dissected below.
+
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Three real boundary defects surfaced by formal modeling and audit after 134,599,343 fuzzing executions yielded zero crashes.}
+\label{tab:cegis_bugs}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.19\textwidth} >{\RaggedRight\arraybackslash}p{0.20\textwidth} >{\RaggedRight\arraybackslash}p{0.27\textwidth} >{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Cartridge / Source} & \textbf{Triggering Region} & \textbf{Defect Before Hardening} & \textbf{Minimal Patch \& Result} \\ \midrule
+\tb{ics-guard}\newline \tb{cbf\_safety\_gate.cpp} & $\text{rhs} \in [-0.1, 0)$\newline (cooling feasible) & Heater $u_1$ clamped to $0.0$ without opening cooling valve $u_3$; \tb{Z3} returned \tb{sat}. & Added second-stage fallback for $u_3$; flipped \tb{Z3} to universal \textbf{\tb{UNSAT}}. \\ \addlinespace[2pt]
+\tb{motion-guard}\newline \tb{motion\_cbf\_gate.cpp} & $v = 0.0$, $a < -\alpha v_{\max}$\newline (e.g., $-50\,\text{m/s}^2$) & Branch \tb{v >= 0.0} returned \tb{PASS} and left $a$ unclamped despite rejecting at $v = -10^{-9}$. & Clarke-subdifferential symmetry ($\dot{h}_v = -|a|$ and symmetric clamp at $v=0$); \textbf{\tb{UNSAT}}. \\ \addlinespace[2pt]
+\tb{motion-guard}\newline \tb{canfd\_bus.cpp} & Non-finite \tb{policy.}\allowbreak\tb{max\_steer\_deg} / \tb{max\_torque\_nm} & Checked payload finiteness only; a \tb{NaN} policy made \tb{>} checks silently evaluate \tb{false}. & Added \tb{std::isfinite} policy guards matching \tb{ethercat\_l2.cpp}; verified via \tb{CBMC}. \\ \bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Case Study 1: Unactuated Cooling-Valve Fallback (\tb{ics-guard})}
+In \tb{ics-guard}'s thermal plant model, safe control requires $5.0\,u_1 - 0.1\,u_3 \le \text{rhs}$, where $u_1 \in [0,1]$ is heater power and $u_3 \in [0,1]$ is cooling-valve opening. Even when full cooling makes the inequality feasible ($\text{rhs} \ge -0.1$), the initial projection could clamp $u_1$ to $0.0$ without driving $u_3$ far enough open whenever $\text{rhs} \in [-0.1, 0)$.
+
+\tb{Z3}'s \tb{QF\_NRA} solver immediately returned \textbf{\tb{sat}}. Adding a second-stage cooling-valve fallback inside \tb{src/defense/cbf\_safety\_gate.cpp}:
+\begin{equation}
+u_3^{\text{final}} = \mathrm{clamp}_{[0,1]}\!\left(\frac{5.0\,u_1^{\text{final}} - \text{rhs}}{0.1}\right)
+\end{equation}
+guarantees universal satisfaction across the entire feasible domain, flipping \tb{Z3} to \textbf{\tb{UNSAT}} in 0.04\,s.
+
+\subsection{Case Study 2: Zero-Velocity Nagumo Asymmetry (\tb{motion-guard})}
+Consider a joint with velocity limit $v_{\max} = 2.5\,\text{m/s}$, Nagumo gain $\alpha = 4.0$ (so $\alpha v_{\max} = 10.0\,\text{m/s}^2$), and barrier $h_v(v) = v_{\max} - |v|$. At $v = 0.0$, the original code selected \tb{sign\_v = +1.0} via \tb{v >= 0.0}:
+\begin{lstlisting}[language=C++,caption={Before (asymmetric at $v=0$) vs.\ After (Clarke-symmetric) inside \tb{motion\_cbf\_gate.cpp}.}]
+// BEFORE: at v == 0.0 and a == -50.0, h_v_dot = +50.0 -> PASS!
+const double sign_v = (state.velocity_mps >= 0.0) ? 1.0 : -1.0;
+const double h_v_dot = -sign_v * state.accel_mps2;
+
+// AFTER: Clarke subdifferential of h_v = v_max - |v| at v == 0
+const double h_v_dot = (state.velocity_mps > 0.0)
+    ? -state.accel_mps2
+    : ((state.velocity_mps < 0.0)
+           ? state.accel_mps2
+           : -std::abs(state.accel_mps2));
+\end{lstlisting}
+Concretely, commanding $a = -50.0\,\text{m/s}^2$ at $v = -10^{-9}\,\text{m/s}$ triggered \tb{REJECT\_CBF\_BOUNDARY\_BREACH}, yet commanding the exact same acceleration at $v = 0.0$ returned \tb{PASS} and left \tb{clamp\_safe\_acceleration()} unclamped at $-50.0$. Replacing the one-sided branch with symmetric Clarke semantics ($\dot{h}_v = -|a|$ and clamping to $[-\alpha v_{\max}, +\alpha v_{\max}]$ at $v=0$) eliminated the discontinuity and proved closure and idempotence (\tb{UNSAT}) across \emph{all} $v \in [-v_{\max}, +v_{\max}]$.
+
+\subsection{Case Study 3: Missing Policy Finiteness Guard (\tb{motion-guard})}
+Unlike \tb{ethercat\_l2.cpp}, \tb{CanFdBusValidator::validate\_frame} verified finiteness only for incoming frame floats (\tb{steer\_deg}, \tb{torque\_nm}), omitting the policy ceiling fields:
+\begin{lstlisting}[language=C++,caption={Policy finiteness hardening added to \tb{src/protocols/canfd\_bus.cpp}.}]
+if (!std::isfinite(steer_deg) || !std::isfinite(torque_nm) ||
+    !std::isfinite(policy.max_steer_deg) ||
+    !std::isfinite(policy.max_torque_nm)) {
+    return GuardStatus::REJECT_MALFORMED_FRAME;
+}
+\end{lstlisting}
+Under IEEE-754 arithmetic, a \tb{NaN} policy threshold causes \tb{std::abs(x) > NaN} to evaluate \tb{false}, bypassing rejection silently. Closing this check harmonized CAN-FD validation with EtherCAT and passed \tb{CBMC} verification.
+
+% =========================================================================
+\section{Per-Cartridge Formal Verification Profiles (5/5)}
+Table~\ref{tab:cegis_formal} summarizes all ten active \tb{CBMC} and \tb{Z3} CTest targets across the five cartridges (total active ecosystem ledger: \textbf{103/103} passing CTests).
+
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Complete L4 formal-verification CTest matrix across all five cartridges (Ubuntu~26.04~LTS, \tb{CBMC~6.6.0} and \tb{Z3~4.13.3}).}
+\label{tab:cegis_formal}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.18\textwidth} >{\raggedleft\arraybackslash}p{0.08\textwidth} >{\raggedleft\arraybackslash}p{0.07\textwidth} >{\RaggedRight\arraybackslash}p{0.14\textwidth} >{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Cartridge (CTests)} & \textbf{CBMC (s)} & \textbf{Z3 (s)} & \textbf{SMT Logics} & \textbf{Verified Properties} \\ \midrule
+\tb{ics-guard} (12/12) & 0.07 & 0.04 & \tb{QF\_BV}, \tb{QF\_NRA} & Direct \tb{plant\_ode.c} + C11 Modbus ($\le$9,000\,B), regs 40000--40100, and $(u_1,u_3)$ Nagumo \tb{UNSAT}. \\
+\tb{ccsds-guard} (11/11) & 0.29 & 0.12 & \tb{QF\_BV} & 128-bit \tb{SlidingWindow} over all $2^{64}$ $(s_0,s_1)$ pairs (replay rejection, shift $\in[0,63]$) + 32\,B STANAG. \\
+\tb{net-guard} (12/12) & 0.38 & 0.08 & \tb{QF\_BV} & GTP-U 8-ext IPv4/IPv6 slice isolation ($2^{32}$ TEIDs), GOOSE \tb{stNum}/\tb{sqNum} ($\Delta\le 64$), ITCH, E2AP, ML-KEM. \\
+\tb{motion-guard} (12/12) & 0.48 & 0.07 & \tb{QF\_NRA}, \tb{QF\_BV} & Option~A symmetric Nagumo closure \& idempotence, ISO/TS~15066 SSM ($S_p\le S$), CAN-FD, EtherCAT, TSN PTP. \\
+\tb{vision-guard} (11/11) & 42.30 & 0.08 & \tb{QF\_BV}, \tb{QF\_NRA} & RAM-only flag, \tb{secure\_zeroize} post-condition, air-gap latch, GVCP writes, YUYV mean, 64-CSI ($12+52$) \& $\sigma>0$. \\ \bottomrule
+\end{tabularx}
+\par\vspace{2pt}\raggedright\footnotesize\textit{Honest Scope Note:} Production C code is included directly only for \tb{ics-guard/plant\_ode.c}; all C++20 runtime classes are verified via faithful C11 models in \tb{CBMC}. Exact real arithmetic (\tb{QF\_NRA}) does not bound runtime IEEE-754 rounding residuals.
+\end{table*}
+
+\begin{itemize}[leftmargin=1.25em,itemsep=2pt]
+  \item \textbf{\tb{ics-guard}:} Combines direct production verification of \tb{plant\_ode.c} with a C11 model of \tb{ModbusTcpValidator} and universal \tb{Z3} proofs of 9,000\,B frame bounds and the two-stage $(u_1,u_3)$ Nagumo projection.
+  \item \textbf{\tb{ccsds-guard}:} Exhaustively checks all $2^{32}\times 2^{32}$ pairs $(s_0,s_1)$ on the 128-bit \tb{SlidingWindow} bitmap, proving zero undefined shifts, unconditional acceptance of strictly newer sequences, and unconditional rejection of replayed $s_0$.
+  \item \textbf{\tb{net-guard}:} Proves across disjoint slice policies that an eMBB G-PDU targeting critical OT ports $\{502,102,2404,20000,44818\}$ cannot pass, alongside GOOSE monotonicity ($\Delta\text{stNum}\le 64$ without unsigned wrap), ITCH risk collars, O-RAN E2AP control blocks, and ML-KEM NamedGroup checks.
+  \item \textbf{\tb{motion-guard}:} Unites \tb{QF\_NRA} proofs of symmetric Nagumo closure/idempotence and ISO/TS~15066 SSM stopping-distance inversion ($S_p \le S$) with \tb{QF\_BV} proofs for CAN-FD ID masks, EtherCAT WKC, and 64-bit PTP jitter bounds.
+  \item \textbf{\tb{vision-guard}:} Verifies HIPAA/GDPR RAM-only flag enforcement, volatile zeroization post-conditions, irreversible \tb{PrivacyAirGap} latching, GVCP write blocks, V4L2 YUYV mean bounds ($\le 255$), and 64-subcarrier Wi-Fi CSI guard/DC masking. \emph{Solver note:} \tb{TestCbmcVisionFormal} runs in 42.30\,s (vs.\ $<0.5$\,s for the other four) solely because bit-blasting a 64-iteration double-precision variance accumulation inside \tb{WifiCsiSanitizer} generates a large SAT formula; switching to an algebraic variance check avoids \tb{libm::sqrt} while preserving soundness.
+\end{itemize}
+
+% =========================================================================
+\section{RQ3: Complete 5/5 Apples-to-Apples Microbenchmarks}
+Comparing in-memory C++20 plugins directly against cold-start CLI analyzers (such as TShark or Suricata) mixes process startup and disk logging with parsing cost. To isolate \emph{pure in-memory semantic overhead}, we executed \tb{bench\_apples\_to\_apples} across all five cartridges on the exact same Ubuntu~26.04 VMware host (TSC 3.186--3.187\,GHz, \tb{-O3 -march=native}).
+
+Each test warms up for 10,000 calls, measures \textbf{1,000,000 mixed valid and malformed calls} inside a tight \tb{steady\_clock} loop with \tb{asm volatile} anti-DCE barriers, and then records 100,000 per-call \tb{rdtscp} samples. Table~\ref{tab:cegis_a2a} lists every verbatim result, while Figure~\ref{fig:delta_overhead} isolates the exact net latency delta $\Delta = t_{\text{guard}} - t_{\text{minimal}}$.
+
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Complete 5/5 apples-to-apples in-memory microbenchmarks (1,000,000 mixed calls @ \tb{-O3 -march=native}, Dec~31, 2026--Jan~1, 2027).}
+\label{tab:cegis_a2a}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.37\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\textbf{Cartridge / Contender} & \textbf{Wall (ms)} & \textbf{Mean (ns)} & \textbf{Mpps} & \textbf{p50/p95/p99 (ns)} & \textbf{Rejects} \\ \midrule
+Modbus Syntax-Only (\tb{noinline}) & 1.564 & 1.56 & 639.24 & 11.6 / 12.2 / 12.9 & 250,000 \\
+\textbf{\tb{ModbusTcpValidator::validate}} & \textbf{1.844} & \textbf{1.84} & \textbf{542.18} & 11.6 / 12.6 / 12.9 & \textbf{437,500} \\
+\tb{GuardEngine::process\_modbus} & 3.371 & 3.37 & 296.69 & 12.9 / 13.8 / 14.1 & 437,500 \\ \addlinespace[1.5pt]
+IEC-104 Syntax-Only (\tb{noinline}) & 1.684 & 1.68 & 593.72 & 12.2 / 15.4 / 15.7 & 250,000 \\
+\textbf{\tb{Iec104Validator::validate}} & \textbf{3.868} & \textbf{3.87} & \textbf{258.50} & 14.8 / 16.0 / 16.6 & \textbf{375,000} \\
+\tb{GuardEngine::process\_iec104} & 6.686 & 6.69 & 149.57 & 14.8 / 16.0 / 16.6 & 375,000 \\ \addlinespace[1.5pt]
+SocketCAN \tb{<linux/can.h>} Minimal & 1.880 & 1.88 & 531.83 & 11.3 / 12.2 / 12.2 & 62,500 \\
+\textbf{\tb{CanFdBusValidator::validate\_frame}} & \textbf{1.740} & \textbf{1.74} & \textbf{574.80} & 11.9 / 12.9 / 13.5 & \textbf{375,000} \\
+\tb{GuardEngine::process\_canfd} & 3.783 & 3.78 & 264.33 & 12.6 / 13.5 / 14.1 & 375,000 \\
+\tb{MotionCbfGate::evaluate} (Option~A) & 3.771 & 3.77 & 265.17 & 12.6 / 13.5 / 13.8 & 312,500 \\ \addlinespace[1.5pt]
+GTP-U Syntax-Only (\tb{noinline}) & 1.782 & 1.78 & 561.24 & 11.3 / 11.9 / 12.2 & 125,000 \\
+\textbf{\tb{GtpuPfcpValidator::validate\_gtpu}} & \textbf{5.166} & \textbf{5.17} & \textbf{193.56} & 15.7 / 16.9 / 17.3 & \textbf{375,000} \\
+\tb{GuardEngine::process\_gtpu} & 6.356 & 6.36 & 157.33 & 16.6 / 18.2 / 18.5 & 375,000 \\ \addlinespace[1.5pt]
+GOOSE Syntax-Only (\tb{noinline}) & 1.848 & 1.85 & 541.21 & 11.3 / 12.2 / 12.2 & 62,500 \\
+\textbf{\tb{GooseSvL2Validator::validate\_pdu}} & \textbf{2.973} & \textbf{2.97} & \textbf{336.35} & 11.9 / 12.9 / 19.1 & \textbf{250,000} \\ \addlinespace[1.5pt]
+ITCH Syntax-Only (\tb{noinline}) & 1.411 & 1.41 & 708.78 & 10.7 / 11.3 / 11.6 & 62,500 \\
+\textbf{\tb{ItchMdpValidator::validate\_order}} & \textbf{1.784} & \textbf{1.78} & \textbf{560.44} & 11.3 / 12.2 / 12.2 & \textbf{312,500} \\ \addlinespace[1.5pt]
+ShmVision Syntax-Only (\tb{noinline}) & 2.483 & 2.48 & 402.66 & 11.3 / 11.6 / 12.2 & 125,000 \\
+\textbf{\tb{ShmVisionValidator::validate\_frame}} & \textbf{4.492} & \textbf{4.49} & \textbf{222.63} & 18.2 / 19.8 / 20.4 & \textbf{437,500} \\
+\tb{GuardEngine::process\_shm\_vision} & 5.326 & 5.33 & 187.75 & 15.4 / 16.3 / 16.6 & 437,500 \\ \addlinespace[1.5pt]
+GigE GVCP Syntax-Only (\tb{noinline}) & 1.005 & 1.01 & 994.88 & 11.0 / 11.6 / 11.9 & 250,000 \\
+\textbf{\tb{GigeVisionValidator::validate\_gvcp}} & \textbf{1.912} & \textbf{1.91} & \textbf{523.06} & 11.3 / 12.2 / 12.2 & \textbf{500,000} \\ \addlinespace[1.5pt]
+Wi-Fi CSI 64f Raw Copy (\tb{noinline}) & 1.140 & 1.14 & 876.94 & 11.6 / 12.6 / 12.9 & 0 \\
+\textbf{\tb{WifiCsiSanitizer::sanitize\_64}} & \textbf{62.025} & \textbf{62.03} & \textbf{16.12} & 84.4 / 104.2 / 106.1 & \textbf{500,000} \\ \addlinespace[1.5pt]
+STANAG 4586 Syntax-Only (\tb{noinline}) & 1.978 & 1.98 & 505.68 & 12.9 / 13.5 / 13.8 & 62,500 \\
+\textbf{\tb{GuardEngine::process\_stanag}} & \textbf{9.086} & \textbf{9.09} & \textbf{110.06} & 23.5 / 24.8 / 24.8 & \textbf{133,750} \\ \bottomrule
+\end{tabularx}
+\par\vspace{2pt}\raggedright\footnotesize\textit{Baseline Disclosure:} System \tb{libmodbus} and \tb{lib60870} are not installed locally; baselines are minimal local \tb{noinline} syntax/copy decoders (no semantic policy), whereas Sentinel validators link \tb{lib*.so}. Individual \tb{rdtscp} percentiles include ~10--11\,ns counter serialization overhead on VMware; the tight 1M-call \tb{steady\_clock} loop measures amortized per-call compute.
+\end{table*}
+
+\begin{figure*}[t]\centering
+\begin{tikzpicture}\begin{axis}[
+    ybar, bar width=15pt, width=0.94\textwidth, height=4.4cm,
+    ylabel={Net Semantic Overhead $\Delta$ (ns / pkt)}, ymin=-1.0, ymax=8.6,
+    symbolic x coords={CANFD,Modbus,ITCH,GVCP,GOOSE,ShmVis,IEC104,GTPU,STANAG},
+    xtick=data, xticklabel style={font=\scriptsize}, yticklabel style={font=\scriptsize},
+    ylabel style={font=\footnotesize},
+    nodes near coords, nodes near coords style={font=\tiny, above},
+    grid=major, grid style={dashed,gray!35}
+]
+\addplot[fill=tealok!80, draw=black] coordinates {
+    (CANFD,-0.14) (Modbus,0.28) (ITCH,0.37) (GVCP,0.91) (GOOSE,1.13)
+    (ShmVis,2.01) (IEC104,2.18) (GTPU,3.38) (STANAG,7.11)
+};
+\draw[thick, black!60] (axis cs:CANFD,0) -- (axis cs:STANAG,0);
+\end{axis}\end{tikzpicture}
+\caption{Exact amortized latency delta $\Delta = t_{\text{guard}} - t_{\text{minimal}}$ (ns/pkt, computed from unrounded 1M-call wall times). Negative delta on SocketCAN reflects early ID-range rejection before payload decoding; STANAG 4586 includes 128-bit replay tracking, kinematic checks, and tripwire management.}
+\label{fig:delta_overhead}
+\end{figure*}
+
+% =========================================================================
+\section{Reproduction Guide and Practitioner Takeaways}
+Every formal proof and microbenchmark in this paper is reproducible on stock Ubuntu~26.04~LTS without commercial licenses:
+
+\begin{lstlisting}[language=bash,caption={Reproducing formal verification and microbenchmarks across all five cartridges.}]
+# Install free local solvers
+sudo apt-get install cbmc z3 minisat
+
+# Configure, build, and verify any cartridge (e.g., motion-guard)
+cmake -S /home/kami/motion-guard -B /home/kami/motion-guard/build
+cmake --build /home/kami/motion-guard/build -j16
+ctest --test-dir /home/kami/motion-guard/build --output-on-failure
+/home/kami/motion-guard/build/bench_apples_to_apples
+\end{lstlisting}
+
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Four actionable takeaways for teams adopting fuzzing + \tb{CBMC}/\tb{Z3} on real-time C++20 safety gates.}
+\label{tab:takeaways}
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.23\textwidth} >{\RaggedRight\arraybackslash}X@{}}\toprule
+\textbf{Lesson Learned} & \textbf{Concrete Engineering Action} \\ \midrule
+\textbf{1. Fuzzing $\ne$ Proof} & Keep \tb{libFuzzer} for byte-level branch exploration (+91.0\% edge gain on \tb{ics-guard} with dictionaries), and add compact \tb{Z3} scripts specifically for algebraic boundaries ($v=0$, saturation fallbacks, \tb{NaN} policies). \\
+\textbf{2. Avoid Solver Bloat} & Invoke \tb{z3 -smt2 -in} directly via \tb{subprocess} rather than heavy bindings, and split discrete indexing (\tb{QF\_BV}) from continuous inequalities (\tb{QF\_NRA}). \\
+\textbf{3. Watch Float Loops} & Symbolic double-precision loops (e.g., 64-element variance in \tb{vision-guard}) expand SAT formulas sharply; verify algebraic equivalents where sound and isolate \tb{<math.h>} via \tb{-DCB\_FORMAL\_CBMC=1}. \\
+\textbf{4. Measure Honestly} & Report both cold-start CLI analyzer comparisons and tight in-memory \tb{-O3} apples-to-apples baselines with explicit disclosures of counter serialization overhead and C11-vs.-C++20 scope. \\ \bottomrule
+\end{tabularx}
+\end{table*}
+
+% =========================================================================
+\section{RQ4: Limitations and Threats to Validity}
+To prevent over-claiming, four scope boundaries apply strictly:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Virtualized Host:} All experiments executed on a 16-vCPU Ubuntu~26.04 VMware guest; physical PLCs, cobots, cameras, SDR/RF rigs, hardware TPM~2.0 chips, and bare-metal \tb{PREEMPT\_RT} kernels are absent locally.
+  \item \textbf{Model vs.\ Runtime Gap:} Production C is directly included only for \tb{ics-guard/plant\_ode.c}. All C++20 runtime paths (\tb{std::span}, OpenVINO, gRPC) are covered by dynamic \tb{libFuzzer} (134.60\,M runs) and CTest alongside faithful C11 \tb{CBMC} models.
+  \item \textbf{Exact Reals vs.\ IEEE-754:} \tb{Z3} \tb{QF\_NRA} theorems hold in exact real arithmetic and do not bound ULP rounding inside runtime \tb{std::sqrt} or \tb{double} operations; \tb{QF\_FP} / interval bounds, \tb{Lean~4}, and \tb{dReal} remain future work.
+  \item \textbf{External Reference Baselines:} System \tb{libmodbus} and \tb{lib60870} are absent locally; syntax-only \tb{noinline} decoders serve as transparent lower-bound baselines.
+\end{enumerate}
+
+% =========================================================================
+\section{Conclusions}
+Integrating \tb{CBMC~6.6.0} and \tb{Z3~4.13.3} directly alongside 134,599,343 sanitized \tb{libFuzzer} runs uncovered and closed three real boundary defects across five cyber-physical safety-gate cartridges while keeping \textbf{103/103} ecosystem CTests passing. Complete 5/5 apples-to-apples \tb{-O3} microbenchmarks confirm that full semantic enforcement fits cleanly within sub-nanosecond to single-digit-nanosecond budgets—even running \textbf{7.4\% faster} than bare SocketCAN decoding via early rejection. This workflow provides a low-friction, zero-cost blueprint for raising real-time safety-gate assurance from stochastic testing toward formal proof.
+
+\noindent\textbf{Data Availability:} Open foundational baselines are archived under CERN/Zenodo DOI \tb{10.5281/zenodo.23598779}~\cite{saberifard2026sentinel_bench} and Elsevier SSRN DOIs \tb{10.2139/ssrn.7753821}~\cite{saberifard2026ssrn_base}, \tb{10.2139/ssrn.7761780}~\cite{saberifard2026ssrn_multibus}, and \tb{10.2139/ssrn.5446575}~\cite{saberifard2025xtorch}.\par\smallskip
+\noindent\textbf{Funding \& Conflicts of Interest:} No external funding. Sole author and independent developer (pre-incorporation; no registered Dutch B.V. entity exists at the time of writing).\par\smallskip
+\noindent\textbf{Declaration of Generative AI Assistance:} Large language model assistance was used solely for \LaTeX{} formatting and consistency verification; all code, proofs, fixes, and benchmarks were executed and verified on the author's host.
+
+\begin{thebibliography}{99}
+\bibitem{kroening2014cbmc} D.~Kroening and M.~Tautschnig, ``CBMC -- C Bounded Model Checker,'' in \emph{Proc. TACAS}, LNCS~8413, 2014, pp.~389--391.
+\bibitem{demoura2008z3} L.~de~Moura and N.~Bj{\o}rner, ``Z3: An Efficient SMT Solver,'' in \emph{Proc. TACAS}, LNCS~4963, 2008, pp.~337--340.
+\bibitem{ames2019control} A.~D.~Ames \emph{et al.}, ``Control barrier functions: Theory and applications,'' in \emph{Proc. 18th European Control Conf. (ECC)}, 2019, pp.~3420--3431.
+\bibitem{hoiland2018express} T.~H{\o}iland-J{\o}rgensen \emph{et al.}, ``The eXpress Data Path: Fast programmable packet processing in the operating system kernel,'' in \emph{Proc. ACM CoNEXT}, 2018, pp.~54--66.
+\bibitem{mirsky2018kitsune} Y.~Mirsky \emph{et al.}, ``Kitsune: An ensemble of autoencoders for online network intrusion detection,'' in \emph{Proc. NDSS}, 2018.
+\bibitem{audibert2020usad} J.~Audibert \emph{et al.}, ``USAD: UnSupervised Anomaly Detection on Multivariate Time Series,'' in \emph{Proc. ACM KDD}, 2020, pp.~3395--3404.
+\bibitem{tuli2022tranad} S.~Tuli, G.~Casale, and N.~R.~Jennings, ``TranAD: Deep Transformer Networks for Anomaly Detection in Multivariate Time Series Data,'' \emph{Proc. VLDB Endow.}, vol.~15, no.~6, pp.~1201--1214, 2022.
+\bibitem{saberifard2026sentinel_bench} K.~Saberifard, ``Sentinel-Bench: A 14-Dimensional Unified Benchmark Standard for Hardware-Aware, Closed-Loop CPS Active Defense,'' \emph{CERN / Zenodo}, Oct.~2026. DOI: \tb{10.5281/zenodo.23598779}.
+\bibitem{saberifard2026ssrn_base} K.~Saberifard, ``Sentinel-Lab: A 14-Dimensional Deterministic Verification Workbench for Cyber-Physical AI Systems,'' \emph{Elsevier SSRN Preprint}, 2026. DOI: \tb{10.2139/ssrn.7753821}.
+\bibitem{saberifard2026ssrn_multibus} K.~Saberifard, ``Deterministic Multi-Bus Active Defense for Cyber-Physical Systems: A Five-Tier Sovereign Architecture, Sub-120\,ns Control Barrier Cartridges, and 50-Scenario Empirical Evaluation,'' \emph{Elsevier SSRN Preprint}, 2026. DOI: \tb{10.2139/ssrn.7761780}.
+\bibitem{saberifard2025xtorch} K.~Saberifard and A.~M.~Lashkaryani, ``Performance Comparison of Convolutional Neural Networks Using PyTorch and xtorch on Diverse Datasets,'' \emph{Elsevier SSRN Preprint}, 2025. DOI: \tb{10.2139/ssrn.5446575}.
+\end{thebibliography}
+
+\end{document}
