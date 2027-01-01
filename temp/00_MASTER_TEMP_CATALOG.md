@@ -1,10 +1,10 @@
 # Master Live Context Catalog: `/home/kami/sentinel-docs/temp/` (Clickable Edition)
 
-**Generated:** 2027-01-01 16:10 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
-**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **7,017** files (**673.20 MB**)  
+**Generated:** 2027-01-01 17:03 (read-only live scan; refresh anytime via `python3 00_catalog_generator/build_temp_master_catalog.py`)  
+**Total Live Files Scanned (excl. `_tex_build` / `_integrated*_build` / `00_catalog_generator`):** **7,025** files (**690.74 MB**)  
 **Symlinks Detected:** **0**  
-**Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **1,595**  
-**LaTeX Auxiliary Files Excluded from Detailed Listing:** 1,195
+**Cataloged Key Documents (`.pdf` / `.md` / top `.json`):** **1,599**  
+**LaTeX Auxiliary Files Excluded from Detailed Listing:** 1,198
 
 > **How to Open Links:** Click any path link in VS Code, Obsidian, Zensical, or your local Markdown viewer to open that exact file or directory immediately (portable relative links).
 
@@ -36,8 +36,8 @@
 
 | Directory | Files | Size | Symlinks | Purpose / Description |
 | :--- | ---: | ---: | ---: | :--- |
-| `(root)` | 2 | 210.3 KB | 0 | Additional folder inside temp/. |
-| **[01_academic/](01_academic/)** | 3,159 | 253.46 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| `(root)` | 2 | 210.6 KB | 0 | Additional folder inside temp/. |
+| **[01_academic/](01_academic/)** | 3,167 | 271.00 MB | 0 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
 | **[02_commercial_and_startups/](02_commercial_and_startups/)** | 644 | 241.55 MB | 0 | All commercial, venture, startup, business-plan, Q&A, launch-kit, and international relocation/visa/job/PhD playbooks, reusable date-free forms, 2D country x topic matrix, and priority submission drafts. |
 | **[03_engineering_tracks/](03_engineering_tracks/)** | 2,418 | 42.35 MB | 0 | Source, harness, benchmark, and JSON ledger artifacts for Track 1 (.spkg eBPF/Wasm3), Track 2 (Paper B v2 real L3 ONNX + v1 unfixed archive), and Track 3 (Paper C v2 libFuzzer + 10K -O3 dissectors). |
 | **[04_releases_and_assurance/](04_releases_and_assurance/)** | 129 | 85.55 MB | 0 | Sealed releases and assurance packages: Sentinel-50-CPS v1.0.0, sentinel-cps-qual-v3 (50/50 PASS), Hugging Face staging bundle, bare-metal HIL, formal/fuzz soak, and regulatory compliance artifacts. |
@@ -49,7 +49,7 @@
 
 | Folder Path | Files | Size | Top Types | Description |
 | :--- | ---: | ---: | :--- | :--- |
-| [01_academic/](01_academic/) | 3,159 | 253.46 MB | .tex:681, .pdf:581, .aux:296 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
+| [01_academic/](01_academic/) | 3,167 | 271.00 MB | .tex:682, .pdf:583, .aux:297 | All academic publications, 10 seven-venue suites (70 PDFs), Track 1 / Paper B v2 / Paper C v2 (21 new Dec 27-28 PDFs), unified journal_propXX/ & thesis_prop17/, 6 M.Sc. thesis monographs, venue rankings, and academic_master_provenance_manifest.json. |
 | [01_academic/cartridge_preprints_drafts/](01_academic/cartridge_preprints_drafts/) | 87 | 13.72 MB | .pdf:23, .aux:12, .log:12 | Project / archive subfolder. |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/](01_academic/cartridge_preprints_drafts/ccsds_guard/) | 13 | 2.03 MB | .pdf:3, .aux:2, .log:2 | Project / archive subfolder. |
 | [01_academic/cartridge_preprints_drafts/ics_guard/](01_academic/cartridge_preprints_drafts/ics_guard/) | 8 | 1.27 MB | .pdf:2, .cls:1, .aux:1 | Project / archive subfolder. |
@@ -71,8 +71,8 @@
 | [01_academic/independent_publication_launch_kit_2026_12_29/templates/](01_academic/independent_publication_launch_kit_2026_12_29/templates/) | 10 | 986.2 KB | .md:5, .pdf:5 | Project / archive subfolder. |
 | [01_academic/roadmaps_and_reports/](01_academic/roadmaps_and_reports/) | 11 | 684.8 KB | .md:3, .py:2, .aux:1 | Project / archive subfolder. |
 | [01_academic/scripts/](01_academic/scripts/) | 1 | 4.3 KB | .py:1 | Project / archive subfolder. |
-| [01_academic/thesis_and_preprints/](01_academic/thesis_and_preprints/) | 2,345 | 167.92 MB | .tex:583, .pdf:331, .aux:198 | Core publication hub: all multi-venue suites, Elsevier submission triads, unified journal_propXX/ and thesis_prop17/, venue rankings, and academic_master_provenance_manifest.json. |
-| [01_academic/thesis_and_preprints/academic_whole_documents/](01_academic/thesis_and_preprints/academic_whole_documents/) | 100 | 15.78 MB | .pdf:20, .md:16, .tex:12 | Project / archive subfolder. |
+| [01_academic/thesis_and_preprints/](01_academic/thesis_and_preprints/) | 2,353 | 185.47 MB | .tex:584, .pdf:333, .aux:199 | Core publication hub: all multi-venue suites, Elsevier submission triads, unified journal_propXX/ and thesis_prop17/, venue rankings, and academic_master_provenance_manifest.json. |
+| [01_academic/thesis_and_preprints/academic_whole_documents/](01_academic/thesis_and_preprints/academic_whole_documents/) | 108 | 33.33 MB | .pdf:22, .md:17, .tex:13 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/century_100_pillars_and_150_candidates/](01_academic/thesis_and_preprints/century_100_pillars_and_150_candidates/) | 3 | 538.3 KB | .md:1, .pdf:1, .tex:1 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop04/](01_academic/thesis_and_preprints/journal_prop04/) | 76 | 6.56 MB | .pdf:12, .tex:8, .aux:7 | Project / archive subfolder. |
 | [01_academic/thesis_and_preprints/journal_prop05/](01_academic/thesis_and_preprints/journal_prop05/) | 88 | 8.11 MB | .pdf:15, .tex:11, .aux:9 | Project / archive subfolder. |
@@ -190,8 +190,8 @@
 
 | Clickable File Path | Type | Pages | Size | Modified | Description |
 | :--- | :---: | :---: | ---: | :---: | :--- |
-| [00_MAIN_FILES_INDEX.md](00_MAIN_FILES_INDEX.md) | `.md` | - | 41.4 KB | 2027-01-01 | Main Files Index (Click Any Title to Open) |
-| [00_MAIN_FILES_INDEX.pdf](00_MAIN_FILES_INDEX.pdf) | `.pdf` | 7 | 168.9 KB | 2027-01-01 | Main Files Index (Click Any Title to Open) |
+| [00_MAIN_FILES_INDEX.md](00_MAIN_FILES_INDEX.md) | `.md` | - | 41.6 KB | 2027-01-01 | Main Files Index (Click Any Title to Open) |
+| [00_MAIN_FILES_INDEX.pdf](00_MAIN_FILES_INDEX.pdf) | `.pdf` | 7 | 169.0 KB | 2027-01-01 | Main Files Index (Click Any Title to Open) |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/ccsds_guard_SSRN.pdf) | `.pdf` | 12 | 609.5 KB | 2026-12-30 | CCSDS-Guard: A Deterministic Sub-120ns Telecommand Validation Engine and Two-Tier Neuro-Symbolic Cascade for Aut... |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/elsevier_ssrn/main.pdf) | `.pdf` | 12 | 609.5 KB | 2026-12-30 | CCSDS-Guard: A Deterministic Sub-120ns Telecommand Validation Engine and Two-Tier Neuro-Symbolic Cascade for Aut... |
 | [01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf](01_academic/cartridge_preprints_drafts/ccsds_guard/main.pdf) | `.pdf` | 14 | 616.1 KB | 2026-12-30 | PDF inside cartridge_preprints_drafts/ccsds_guard |
@@ -628,12 +628,16 @@
 | [01_academic/thesis_and_preprints/academic_whole_documents/17_master_500_tracks_enriched_abstracts_queries_anchors.pdf](01_academic/thesis_and_preprints/academic_whole_documents/17_master_500_tracks_enriched_abstracts_queries_anchors.pdf) | `.pdf` | 148 | 1.09 MB | 2027-01-01 | PDF inside thesis_and_preprints/academic_whole_documents |
 | [01_academic/thesis_and_preprints/academic_whole_documents/18_live_verified_papers_openalex_supplement.md](01_academic/thesis_and_preprints/academic_whole_documents/18_live_verified_papers_openalex_supplement.md) | `.md` | - | 43.2 KB | 2027-01-01 | Live Verified Literature Supplement (OpenAlex API) |
 | [01_academic/thesis_and_preprints/academic_whole_documents/18_live_verified_papers_openalex_supplement.pdf](01_academic/thesis_and_preprints/academic_whole_documents/18_live_verified_papers_openalex_supplement.pdf) | `.pdf` | 12 | 376.6 KB | 2027-01-01 | PDF inside thesis_and_preprints/academic_whole_documents |
+| [01_academic/thesis_and_preprints/academic_whole_documents/19_MASTER_500_TRACKS_WITH_15_REAL_PAPERS_EACH.json](01_academic/thesis_and_preprints/academic_whole_documents/19_MASTER_500_TRACKS_WITH_15_REAL_PAPERS_EACH.json) | `.json` | - | 4.30 MB | 2027-01-01 | JSON ledger/manifest (thesis_and_preprints/academic_whole_documents) |
+| [01_academic/thesis_and_preprints/academic_whole_documents/19_MASTER_500_TRACKS_WITH_15_REAL_PAPERS_EACH.md](01_academic/thesis_and_preprints/academic_whole_documents/19_MASTER_500_TRACKS_WITH_15_REAL_PAPERS_EACH.md) | `.md` | - | 2.20 MB | 2027-01-01 | Master 500-Track Research Compendium With Real Linked Literature (Tracks 001-500) |
+| [01_academic/thesis_and_preprints/academic_whole_documents/19_MASTER_500_TRACKS_WITH_15_REAL_PAPERS_EACH.pdf](01_academic/thesis_and_preprints/academic_whole_documents/19_MASTER_500_TRACKS_WITH_15_REAL_PAPERS_EACH.pdf) | `.pdf` | 206 | 2.68 MB | 2027-01-01 | PDF inside thesis_and_preprints/academic_whole_documents |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/beyond_horizon_tracks_201_to_250.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/beyond_horizon_tracks_201_to_250.pdf) | `.pdf` | 11 | 410.6 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/catalog_100_tracks_clean.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/catalog_100_tracks_clean.pdf) | `.pdf` | 25 | 435.7 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/frontier_tracks_151_to_200_bio_health.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/frontier_tracks_151_to_200_bio_health.pdf) | `.pdf` | 12 | 418.2 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/horizon_2027_2032_tracks_101_to_150.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/horizon_2027_2032_tracks_101_to_150.pdf) | `.pdf` | 12 | 389.5 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/live_verified_papers_openalex_supplement.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/live_verified_papers_openalex_supplement.pdf) | `.pdf` | 12 | 376.6 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/master_500_tracks_enriched.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/master_500_tracks_enriched.pdf) | `.pdf` | 148 | 1.09 MB | 2027-01-01 | PDF inside academic_whole_documents/_build |
+| [01_academic/thesis_and_preprints/academic_whole_documents/_build/master_500_x_15_papers.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/master_500_x_15_papers.pdf) | `.pdf` | 206 | 2.68 MB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/sensing_rf_medical_defensive_251_to_300.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/sensing_rf_medical_defensive_251_to_300.pdf) | `.pdf` | 12 | 410.1 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/top20_titles_and_methodologies_clean.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/top20_titles_and_methodologies_clean.pdf) | `.pdf` | 12 | 551.5 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
 | [01_academic/thesis_and_preprints/academic_whole_documents/_build/tracks_301_to_400_systems_ai_web_crypto.pdf](01_academic/thesis_and_preprints/academic_whole_documents/_build/tracks_301_to_400_systems_ai_web_crypto.pdf) | `.pdf` | 17 | 420.8 KB | 2027-01-01 | PDF inside academic_whole_documents/_build |
