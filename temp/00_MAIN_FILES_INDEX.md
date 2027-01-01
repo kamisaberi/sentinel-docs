@@ -1,6 +1,6 @@
 # Main Files Index (Click Any Title to Open)
 
-**Updated:** 2027-01-01 01:27 | **Main Files:** **224** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
+**Updated:** 2027-01-01 15:07 | **Main Files:** **225** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
 
 ## 1. Mobility, Relocation, Visa, Job & PhD Suite (21)
 
@@ -213,7 +213,7 @@
 | **[Thesis Prop #22 disentangled bvae](01_academic/thesis_and_preprints/thesis_prop22_disentangled_bvae/main.pdf)** | 92 | 987.4 KB | 2026-12-20 |
 | **[Thesis Prop #26 trism cbf copilot](01_academic/thesis_and_preprints/thesis_prop26_trism_cbf_copilot/main.pdf)** | 95 | 1.03 MB | 2026-12-20 |
 
-## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (24)
+## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (25)
 
 | Document (Click to Open) | Pg / Type | Size | Modified |
 | :--- | :---: | ---: | :---: |
@@ -239,6 +239,7 @@
 | **[Academic master provenance manifest](01_academic/thesis_and_preprints/academic_master_provenance_manifest.json)** | json | 10.2 KB | 2026-12-29 |
 | **[Academic whole documents — 09 100 thesis and paper tracks catalog CLEAN](01_academic/thesis_and_preprints/academic_whole_documents/09_100_thesis_and_paper_tracks_catalog_CLEAN.pdf)** | 25 | 435.7 KB | 2027-01-01 |
 | **[Academic whole documents — 10 top20 titles and research methodologies CLEAN](01_academic/thesis_and_preprints/academic_whole_documents/10_top20_titles_and_research_methodologies_CLEAN.pdf)** | 12 | 551.5 KB | 2027-01-01 |
+| **[Academic whole documents — 11 horizon 2027 2032 expansion tracks 101 to 150](01_academic/thesis_and_preprints/academic_whole_documents/11_horizon_2027_2032_expansion_tracks_101_to_150.pdf)** | 12 | 389.5 KB | 2027-01-01 |
 | **[Publication venue ranking and stratification](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification/main.pdf)** | 3 | 409.6 KB | 2026-12-20 |
 | **[Publication venue ranking and stratification v2 2026 12 27](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification_v2_2026_12_27/main.pdf)** | 4 | 216.4 KB | 2026-12-28 |
 
