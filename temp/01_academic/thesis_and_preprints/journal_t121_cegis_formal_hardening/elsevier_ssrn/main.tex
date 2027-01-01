@@ -92,12 +92,12 @@ On Ubuntu~26.04~LTS, glibc~2.43 implements \tb{isfinite()} using C11 \tb{\_Gener
 \section{Empirical Verification Results}
 
 \subsection{RQ1: Three Real Defects Caught Beyond 134.60\,M Fuzzing Runs}
-Table~\ref{tab:cegis_fuzz} summarizes the Stage~1/Stage~6 \tb{libFuzzer}+ASan+UBSan campaigns across all five installed \tb{.so} plugins: zero crashes, undefined behavior, or hangs occurred across \textbf{134,599,343} executions. Yet formal modeling and pre-proof auditing uncovered **three genuine edge-case defects** summarized in Table~\ref{tab:cegis_bugs}.
+Table~\ref{tab:cegis_fuzz} summarizes the Stage~1/Stage~6 \tb{libFuzzer}+ASan+UBSan campaigns across all five installed \tb{.so} plugins: zero crashes, undefined behavior, or hangs occurred across \textbf{134,599,343} executions. Yet formal modeling and pre-proof auditing uncovered \textbf{three genuine edge-case defects} summarized in Table~\ref{tab:cegis_bugs}.
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
 \caption{Dynamic sanitizer-verified \tb{libFuzzer}+ASan+UBSan baselines across all five installed cartridges (0 findings in 134,599,343 runs).}
 \label{tab:cegis_fuzz}
-\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.18\textwidth} >{\RaggedRight\arraybackslash}p{0.18\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.14\textwidth} >{\RaggedRight\arraybackslash}p{0.23\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
 \textbf{Cartridge} & \textbf{Plugin Size (SHA-256)} & \textbf{S1 Runs} & \textbf{S6 Dict Runs} & \textbf{S6 Exec/s} & \textbf{Cov S1$\rightarrow$S6} & \textbf{Total Runs} \\ \midrule
 \tb{ics-guard} & 21,800\,B (\tb{8f1633a7e247}) & 13,230,701 & 17,380,339 & 827,635.2 & 189$\rightarrow$361 & 30,611,040 \\
 \tb{ccsds-guard} & 26,272\,B (\tb{77ab942daf28}) & 7,730,270 & 15,414,244 & 734,011.6 & 442$\rightarrow$442 & 23,144,514 \\
@@ -139,10 +139,10 @@ Table~\ref{tab:cegis_formal} compiles all ten live \tb{CBMC~6.6.0} and \tb{Z3~4.
 \subsection{RQ3: Complete 5/5 Apples-to-Apples In-Memory Microbenchmarks}
 To isolate pure per-call security cost without CLI cold-start overhead, we benchmarked all five installed libraries over \textbf{1,000,000 mixed valid/malformed calls} at \tb{-O3 -march=native} (anti-DCE \tb{asm volatile} barriers, 10,000-call warmup, tight \tb{steady\_clock} wall loop + separate 100,000-call \tb{rdtscp} percentile pass; TSC 3.186--3.187\,GHz). Table~\ref{tab:cegis_a2a} and Figure~\ref{fig:a2a_latency} report every verified result verbatim.
 
-\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{table*}[t]\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
 \caption{Complete 5/5 apples-to-apples in-memory microbenchmarks (1,000,000 mixed calls @ \tb{-O3 -march=native}, VMware host, Dec~31, 2026--Jan~1, 2027).}
 \label{tab:cegis_a2a}
-\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.31\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
+\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{0.37\textwidth} *{5}{>{\raggedleft\arraybackslash}X}@{}}\toprule
 \textbf{Cartridge / Contender} & \textbf{Wall (ms)} & \textbf{Mean (ns)} & \textbf{Mpps} & \textbf{p50/p95/p99 (ns)} & \textbf{Rejects} \\ \midrule
 Modbus Syntax-Only (\tb{noinline}) & 1.564 & 1.56 & 639.24 & 11.6 / 12.2 / 12.9 & 250,000 \\
 \textbf{\tb{ModbusTcpValidator::validate}} & \textbf{1.844} & \textbf{1.84} & \textbf{542.18} & 11.6 / 12.6 / 12.9 & \textbf{437,500} \\
