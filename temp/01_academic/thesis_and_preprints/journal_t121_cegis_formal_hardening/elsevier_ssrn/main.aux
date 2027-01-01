@@ -12,18 +12,47 @@
 \citation{demoura2008z3}
 \citation{hoiland2018express}
 \citation{mirsky2018kitsune}
+\citation{audibert2020usad}
+\citation{tuli2022tranad}
+\citation{ames2019control}
+\citation{demoura2008z3}
+\citation{kroening2014cbmc}
 \citation{saberifard2025xtorch}
 \citation{saberifard2026ssrn_base}
 \citation{saberifard2026ssrn_multibus}
 \citation{saberifard2026sentinel_bench}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work and Sentinel Lineage}{2}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Counterexample-Guided Hardening Architecture}{2}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Solving Ubuntu 26.04 glibc~2.43 \texttt  {\small  <math.h>} Friction}{2}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Empirical Verification Results}{2}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}RQ1: Three Real Defects Caught Beyond 134.60\,M Fuzzing Runs}{2}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}RQ2: Complete L4 Formal Verification Matrix (5/5 Cartridges)}{2}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}RQ3: Complete 5/5 Apples-to-Apples In-Memory Microbenchmarks}{2}{subsection.4.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}Discussion, Limitations, and Threats to Validity}{2}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Research Questions}{2}{subsection.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.2}Contributions}{2}{subsection.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Sentinel Research Lineage}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}CEGIS Verification Architecture and Toolchain}{2}{section.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Scope and contribution map across the author's verified research lineage.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:cegis_lineage}{{1}{3}{Scope and contribution map across the author's verified research lineage}{table.1}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces CEGIS Safety-Gate Hardening Loop}}{3}{algorithm.1}\protected@file@percent }
+\newlabel{alg:cegis}{{1}{3}{CEGIS Verification Architecture and Toolchain}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}RQ2: Practical Workaround for glibc~2.43 \texttt  {\small  <math.h>}}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}Minimal glibc 2.43 \texttt  {\small  <math.h>} bypass used in \texttt  {\small  cbmc\_ics\_proof.c}, \texttt  {\small  cbmc\_motion\_proof.c}, and \texttt  {\small  cbmc\_vision\_proof.c}.}{3}{lstlisting.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}RQ1: Three Real Defects Caught Beyond 134.60\,M Fuzzing Runs}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Case Study 1: Unactuated Cooling-Valve Fallback (\texttt  {\small  ics-guard})}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Four-stage CEGIS hardening pipeline integrating dynamic sanitizer fuzzing, \texttt  {\small  CBMC~6.6.0} bounded model checking, and \texttt  {\small  Z3~4.13.3} SMT theorem proving across all five installed safety-gate cartridges.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:cegis_loop}{{1}{4}{Four-stage CEGIS hardening pipeline integrating dynamic sanitizer fuzzing, \tb {CBMC~6.6.0} bounded model checking, and \tb {Z3~4.13.3} SMT theorem proving across all five installed safety-gate cartridges}{figure.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Dynamic sanitizer-verified \texttt  {\small  libFuzzer}+ASan+UBSan baselines across all five installed \texttt  {\small  .so} cartridges (0 findings in 134,599,343 runs).}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:cegis_fuzz}{{2}{4}{Dynamic sanitizer-verified \tb {libFuzzer}+ASan+UBSan baselines across all five installed \tb {.so} cartridges (0 findings in 134,599,343 runs)}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Case Study 2: Zero-Velocity Nagumo Asymmetry (\texttt  {\small  motion-guard})}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}Before (asymmetric at $v=0$) vs.\ After (Clarke-symmetric) inside \texttt  {\small  motion\_cbf\_gate.cpp}.}{4}{lstlisting.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Case Study 3: Missing Policy Finiteness Guard (\texttt  {\small  motion-guard})}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {3}Policy finiteness hardening added to \texttt  {\small  src/protocols/canfd\_bus.cpp}.}{4}{lstlisting.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Three real boundary defects surfaced by formal modeling and audit after 134,599,343 fuzzing executions yielded zero crashes.}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:cegis_bugs}{{3}{5}{Three real boundary defects surfaced by formal modeling and audit after 134,599,343 fuzzing executions yielded zero crashes}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Per-Cartridge Formal Verification Profiles (5/5)}{5}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}RQ3: Complete 5/5 Apples-to-Apples Microbenchmarks}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Reproduction Guide and Practitioner Takeaways}{5}{section.7}\protected@file@percent }
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {4}Reproducing formal verification and microbenchmarks across all five cartridges.}{5}{lstlisting.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Complete L4 formal-verification CTest matrix across all five cartridges (Ubuntu~26.04~LTS, \texttt  {\small  CBMC~6.6.0} and \texttt  {\small  Z3~4.13.3}).}}{6}{table.4}\protected@file@percent }
+\newlabel{tab:cegis_formal}{{4}{6}{Complete L4 formal-verification CTest matrix across all five cartridges (Ubuntu~26.04~LTS, \tb {CBMC~6.6.0} and \tb {Z3~4.13.3})}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Exact amortized latency delta $\Delta = t_{\text  {guard}} - t_{\text  {minimal}}$ (ns/pkt, computed from unrounded 1M-call wall times). Negative delta on SocketCAN reflects early ID-range rejection before payload decoding; STANAG 4586 includes 128-bit replay tracking, kinematic checks, and tripwire management.}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:delta_overhead}{{2}{6}{Exact amortized latency delta $\Delta = t_{\text {guard}} - t_{\text {minimal}}$ (ns/pkt, computed from unrounded 1M-call wall times). Negative delta on SocketCAN reflects early ID-range rejection before payload decoding; STANAG 4586 includes 128-bit replay tracking, kinematic checks, and tripwire management}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}RQ4: Limitations and Threats to Validity}{6}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusions}{6}{section.9}\protected@file@percent }
 \citation{saberifard2026sentinel_bench}
 \citation{saberifard2026ssrn_base}
 \citation{saberifard2026ssrn_multibus}
@@ -32,25 +61,16 @@
 \bibcite{demoura2008z3}{{2}{}{{}}{{}}}
 \bibcite{ames2019control}{{3}{}{{}}{{}}}
 \bibcite{hoiland2018express}{{4}{}{{}}{{}}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Positioning of this CEGIS formal-hardening study relative to the author's verified research lineage.}}{3}{table.1}\protected@file@percent }
-\newlabel{tab:cegis_lineage}{{1}{3}{Positioning of this CEGIS formal-hardening study relative to the author's verified research lineage}{table.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Four-stage CEGIS verification pipeline combining dynamic sanitizer fuzzing, \texttt  {\small  CBMC~6.6.0} bounded model checking, and \texttt  {\small  Z3~4.13.3} SMT proving across all five flagship cartridges.}}{3}{figure.1}\protected@file@percent }
-\newlabel{fig:cegis_loop}{{1}{3}{Four-stage CEGIS verification pipeline combining dynamic sanitizer fuzzing, \tb {CBMC~6.6.0} bounded model checking, and \tb {Z3~4.13.3} SMT proving across all five flagship cartridges}{figure.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusions}{3}{section.6}\protected@file@percent }
 \bibcite{mirsky2018kitsune}{{5}{}{{}}{{}}}
-\bibcite{saberifard2026sentinel_bench}{{6}{}{{}}{{}}}
-\bibcite{saberifard2026ssrn_base}{{7}{}{{}}{{}}}
-\bibcite{saberifard2026ssrn_multibus}{{8}{}{{}}{{}}}
-\bibcite{saberifard2025xtorch}{{9}{}{{}}{{}}}
+\bibcite{audibert2020usad}{{6}{}{{}}{{}}}
+\bibcite{tuli2022tranad}{{7}{}{{}}{{}}}
+\bibcite{saberifard2026sentinel_bench}{{8}{}{{}}{{}}}
+\bibcite{saberifard2026ssrn_base}{{9}{}{{}}{{}}}
+\bibcite{saberifard2026ssrn_multibus}{{10}{}{{}}{{}}}
+\bibcite{saberifard2025xtorch}{{11}{}{{}}{{}}}
 \providecommand\NAT@force@numbers{}\NAT@force@numbers
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Dynamic sanitizer-verified \texttt  {\small  libFuzzer}+ASan+UBSan baselines across all five installed cartridges (0 findings in 134,599,343 runs).}}{4}{table.2}\protected@file@percent }
-\newlabel{tab:cegis_fuzz}{{2}{4}{Dynamic sanitizer-verified \tb {libFuzzer}+ASan+UBSan baselines across all five installed cartridges (0 findings in 134,599,343 runs)}{table.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Real defects uncovered by formal modeling and audit after 134,599,343 fuzzing executions produced 0 crashes.}}{4}{table.3}\protected@file@percent }
-\newlabel{tab:cegis_bugs}{{3}{4}{Real defects uncovered by formal modeling and audit after 134,599,343 fuzzing executions produced 0 crashes}{table.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Verified L4 formal-verification CTests across all five cartridges (Ubuntu~26.04~LTS, \texttt  {\small  CBMC~6.6.0} and \texttt  {\small  Z3~4.13.3}, Dec~30, 2026--Jan~1, 2027).}}{5}{table.4}\protected@file@percent }
-\newlabel{tab:cegis_formal}{{4}{5}{Verified L4 formal-verification CTests across all five cartridges (Ubuntu~26.04~LTS, \tb {CBMC~6.6.0} and \tb {Z3~4.13.3}, Dec~30, 2026--Jan~1, 2027)}{table.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Amortized per-packet latency (1,000,000 mixed calls @ \texttt  {\small  -O3 -march=native}): minimal syntax-only decoders vs.\ full semantic Sentinel validators across all five cartridges. (\texttt  {\small  WifiCsiSanitizer::sanitize\_64}: 62.03\,ns vs.\ 1.14\,ns raw copy, omitted from scale for readability.)}}{5}{figure.2}\protected@file@percent }
-\newlabel{fig:a2a_latency}{{2}{5}{Amortized per-packet latency (1,000,000 mixed calls @ \tb {-O3 -march=native}): minimal syntax-only decoders vs.\ full semantic Sentinel validators across all five cartridges. (\tb {WifiCsiSanitizer::sanitize\_64}: 62.03\,ns vs.\ 1.14\,ns raw copy, omitted from scale for readability.)}{figure.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Complete 5/5 apples-to-apples in-memory microbenchmarks (1,000,000 mixed calls @ \texttt  {\small  -O3 -march=native}, VMware host, Dec~31, 2026--Jan~1, 2027).}}{6}{table.5}\protected@file@percent }
-\newlabel{tab:cegis_a2a}{{5}{6}{Complete 5/5 apples-to-apples in-memory microbenchmarks (1,000,000 mixed calls @ \tb {-O3 -march=native}, VMware host, Dec~31, 2026--Jan~1, 2027)}{table.5}{}}
-\gdef \@abspage@last{6}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Complete 5/5 apples-to-apples in-memory microbenchmarks (1,000,000 mixed calls @ \texttt  {\small  -O3 -march=native}, Dec~31, 2026--Jan~1, 2027).}}{8}{table.5}\protected@file@percent }
+\newlabel{tab:cegis_a2a}{{5}{8}{Complete 5/5 apples-to-apples in-memory microbenchmarks (1,000,000 mixed calls @ \tb {-O3 -march=native}, Dec~31, 2026--Jan~1, 2027)}{table.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Four actionable takeaways for teams adopting fuzzing + \texttt  {\small  CBMC}/\texttt  {\small  Z3} on real-time C++20 safety gates.}}{9}{table.6}\protected@file@percent }
+\newlabel{tab:takeaways}{{6}{9}{Four actionable takeaways for teams adopting fuzzing + \tb {CBMC}/\tb {Z3} on real-time C++20 safety gates}{table.6}{}}
+\gdef \@abspage@last{9}
