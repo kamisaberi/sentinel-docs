@@ -1,0 +1,831 @@
+\documentclass[9.5pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[a4paper,margin=1.65cm,top=1.8cm,bottom=1.75cm]{geometry}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\emergencystretch=3em
+\sloppy
+\newcommand{\fitmath}[1]{\sbox0{$\displaystyle #1$}\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{\usebox0}\else\usebox0\fi}
+\titleformat{\section}{\large\bfseries\color{blue!45!black}}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Wave-6 Catalog: Systems, AI, Web, Crypto \& Infra (Tracks 301-400)}}
+\fancyhead[R]{\footnotesize\textsc{Mehr Astan University}}
+\fancyfoot[L]{\footnotesize Kamran Saberifard (ORCID: 0009-0002-7822-6168)}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Wave-6 Catalog: Systems, AI, Web, Crypto \& Infra (Tracks 301-400)}\\[4pt]
+{\small Advancing to 400 Unique Tracks: Kernels, Web, DeFi, Crawling, LLM Serving, Formal Methods, Cloud, APIs, Mobile, Telecom \& SRE}\\[4pt]
+{\footnotesize\textbf{Author:} Kamran Saberifard \;|\; \textbf{ORCID:} \texttt{0009-0002-7822-6168} \;|\; Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran\\
+\texttt{kamran.saberifard@stu.mehrastan.ac.ir} \;|\; \texttt{kamisaberi@gmail.com} \;|\; \texttt{https://www.aryorithm.com} \;|\; \textbf{Edition:} December 31, 2026}
+\end{center}
+\hrule\medskip
+{\small\tableofcontents}
+\clearpage
+
+\textbf{Author \& Chief Architect:} Kamran Saberifard (ORCID: \texttt{0009-0002-7822-6168}, Department of Computer Engineering, Mehr Astan University, Astaneh-ye Ashrafiyeh, Iran --- Pre-Incorporation Clean Edition, January 1, 2027)\par
+\textbf{Catalog Continuity:} Expands the clean zero-overlap roadmap from \texttt{300} to \textbf{\texttt{400} total unique tracks} (\texttt{09\_\allowbreak{}100} + \texttt{11\_\allowbreak{}horizon} + \texttt{12\_\allowbreak{}frontier} + \texttt{13\_\allowbreak{}beyond\_\allowbreak{}horizon} + \texttt{14\_\allowbreak{}sensing} + this volume \texttt{301-400}).\par
+\textbf{Scope:} OS kernels, web engines, DeFi/L2 rollups, crawling/search, LLM serving, multi-agent protocols, formal methods, applied crypto, core networking, cloud-native/K8s, streaming ETL, SQL/GraphQL, identity/passkeys, API gateways, mobile OS, telecom core, firmware/bootloaders, extended industrial protocols, SRE resilience, and fuzzing science.\par
+\textbf{Honest Scope Note:} Every track defines a concrete VM/emulation/open-dataset starting path (no unavailable physical boards/TPM/SDRs assumed locally). All research is strictly defensive.\par
+\textbf{Anchor DOI Lineage:} CERN / Zenodo \texttt{10.5281/\allowbreak{}zenodo.23598779} | Elsevier SSRN \texttt{10.2139/\allowbreak{}ssrn.7753821} | \texttt{10.2139/\allowbreak{}ssrn.7761780} | \texttt{10.2139/\allowbreak{}ssrn.5446575}\par
+
+\medskip\hrule\medskip
+
+\section{Domain D31: Operating-System Kernels, Schedulers, Filesystems \& Syscall Safety}
+
+\subsection{Track 301: Filesystem Image Fuzzing (ext4 / btrfs / ZFS Metadata Bounds)}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + QEMU} | \textbf{Target Zero-APC Venues:} JSA / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening Linux Filesystem Metadata Parsers Against Crafted USB/Disk Image Exploits}
+  \item \textbf{Ecosystem Primitives \& Methodology:} libFuzzer+ASan+UBSan on superblock/inode/extent decoders + CBMC offset-overflow checks.
+\end{itemize}
+
+\subsection{Track 302: Formal Verification of seccomp-bpf Policy Composition}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + Linux 7.0+} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Eliminating Syscall-Escape Gaps via SMT Verification of Layered seccomp-bpf Filters}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Translate BPF bytecode to Z3 QF\_BV; prove unreachable dangerous syscall+arg tuples.
+\end{itemize}
+
+\subsection{Track 303: eBPF Verifier Edge-Case \& Bounds-Tracking Soundness Audits}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Linux 7.0+ + CBMC/\allowbreak{}Z3} | \textbf{Target Zero-APC Venues:} JSA / Formal Aspects (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Differential Range-Analysis Auditing of eBPF Verifier Arithmetic Bounds on Modern Kernels}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Compare abstract interval semantics vs. Z3 QF\_BV across generated ALU/jump programs.
+\end{itemize}
+
+\subsection{Track 304: cgroups v2 Resource-Isolation \& Noisy-Neighbor Escape Guards}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Linux 7.0+ + eBPF} | \textbf{Target Zero-APC Venues:} JSA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Preventing Memory, I/O, and CPU Starvation Attacks Across Multi-Tenant cgroups v2 Hierarchies}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Monitor PSI pressure metrics via eBPF + conformal kill/throttle threshold control.
+\end{itemize}
+
+\subsection{Track 305: Linux Kernel Character-Driver \& ioctl Argument Bounds Hardening}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + QEMU/\allowbreak{}KASAN + CBMC} | \textbf{Target Zero-APC Venues:} JISA / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Automated Boundary Audits of Legacy Character-Device ioctl Handlers Without Physical Peripherals}
+  \item \textbf{Ecosystem Primitives \& Methodology:} CBMC symbolic ioctl structs + copy\_from\_user length proofs + synthetic fault injection.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D32: Web Platform, HTTP/3, Browser Engines \& Web-API Security}
+
+\subsection{Track 306: HTML5 / CSS Layout-Parser Grammar-Aware Fuzzing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Preventing Infinite Loops and Memory Exhaustion in Embedded Web-View HTML/CSS Tokenizers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Dict-guided libFuzzer + bounded recursion depth + differential parser consistency checks.
+\end{itemize}
+
+\subsection{Track 307: WebRTC (ICE / DTLS / SRTP) Signaling \& Media-Frame Hardening}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + libFuzzer + OpenSSL 3.5.5} | \textbf{Target Zero-APC Venues:} JISA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Zero-Copy Validation of WebRTC SDP Offers, SRTP Replay Windows, and DTLS Handshakes}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Adapt ccsds-guard replay window + bounded SDP/RTP parser + RAM-only media frames.
+\end{itemize}
+
+\subsection{Track 308: WebGPU / WGSL Shader Validation \& GPU-Memory Isolation}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Software Rasterizer/\allowbreak{}Lavapipe} | \textbf{Target Zero-APC Venues:} JSA / Computers \& Graphics (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Blocking Out-of-Bounds Reads and Infinite Loops in Untrusted Browser WebGPU Compute Shaders}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Static AST bounds rewriting + CBMC-style index guards + timeout watchdog policies.
+\end{itemize}
+
+\subsection{Track 309: OAuth 2.1 / PKCE / OIDC State-Machine Formal Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + Z3 4.13.3} | \textbf{Target Zero-APC Venues:} JISA / IJIS (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Eliminating Token-Substitution, Mix-Up, and CSRF Bugs in OAuth 2.1/OIDC Implementations}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Model redirect URI, state, nonce, and PKCE verifier flows in Z3; prove replay UNSAT.
+\end{itemize}
+
+\subsection{Track 310: Automated CSP / COOP / COEP / CORS Policy-Conflict Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + HTTP Traces} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Proving Cross-Origin Isolation Guarantees by Solving Browser Security-Header Compositions in SMT}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Encode header directives as Z3 predicates; flag bypassable script/frame trust chains.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D33: Decentralized Finance (DeFi), Layer-2 Rollups \& Consensus}
+
+\subsection{Track 311: ZK-SNARK / STARK Constraint-System Under-Constrained Bug Detection}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + R1CS/\allowbreak{}AIR Fixtures} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Finding Missing Range-Checks and Aliasing Bugs in Zero-Knowledge Circuits via SMT Solving}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Compile R1CS/AIR constraints to Z3 QF\_NIA/QF\_BV; search for duplicate witness pairs.
+\end{itemize}
+
+\subsection{Track 312: Layer-2 Rollup Sequencer Censorship \& Equivocation Detection}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Simulated L1/\allowbreak{}L2 Feeds} | \textbf{Target Zero-APC Venues:} JISA / Financial Innovation (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Real-Time Detection of L2 Transaction Censorship, Soft-Finality Reorgs, and Forced-Exit Delays}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Statistical arrival-time anomaly detection + signed inclusion-receipt verification.
+\end{itemize}
+
+\subsection{Track 313: ERC-4337 Account-Abstraction Bundler \& Paymaster Griefing Guards}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Local EVM Sim + libFuzzer} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Zero-Copy Validation and Simulation-Cost Bounds for Account-Abstraction UserOperation Bundlers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Bounded ABI/RLP decoding + deterministic gas-envelope gating prior to mempool entry.
+\end{itemize}
+
+\subsection{Track 314: DeFi Oracle Price-Feed Manipulation \& TWAP Resilience Barriers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Historical Public Price Traces} | \textbf{Target Zero-APC Venues:} Financial Innovation / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Physics-Style Volatility Control Barriers for Detecting Flash-Loan Oracle Skew Before Liquidation}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Adapt prop22 conformal anomaly bounds + median/trimmed-mean cross-exchange invariants.
+\end{itemize}
+
+\subsection{Track 315: DAO Governance Vote-Buying, Flash-Loan Voting \& Quorum Proofs}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + Z3 4.13.3} | \textbf{Target Zero-APC Venues:} JISA / Financial Innovation (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Formally Verifying Snapshot Timing, Timelock, and Quorum-Conservation Rules in On-Chain Governance}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Prove snapshot-to-execution invariants and flash-loan vote-amplification impossibility.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D34: Crawling, Search Engines, Indexing \& Knowledge-Graph Security}
+
+\subsection{Track 316: Sitemap / RSS / Atom Feed-Parser Hardening \& XXE Elimination}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + CBMC} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Zero-Allocation XML/Feed Dissectors Blocking Entity-Expansion Bombs and SSRF Redirects}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Strict non-expanding streaming parser + libFuzzer dictionaries + depth/size caps.
+\end{itemize}
+
+\subsection{Track 317: EPUB / PDF / Office Crawler Extraction Sandboxing (Wasm3)}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Wasm3 + eBPF LSM} | \textbf{Target Zero-APC Venues:} JSA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Isolating Untrusted Document Text-Extraction Workers in Search Crawlers via Wasm3 Sandboxes}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Track-1 Wasm3 sandbox + bpf LSM egress/disk blocks + differential crash auditing.
+\end{itemize}
+
+\subsection{Track 318: Schema.org / Structured-Data Cloaking \& Rich-Result Spoofing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Public Web-Crawl Samples} | \textbf{Target Zero-APC Venues:} IJIMAI / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Adversarial JSON-LD/Microdata Cloaking That Misleads Search Engines and AI Summaries}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Cross-check rendered-text embeddings vs. JSON-LD claims via calibrated ONNX scoring.
+\end{itemize}
+
+\subsection{Track 319: Hybrid BM25 + Dense-Vector Retrieval Ranking-Poisoning Defense}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Open BEIR/\allowbreak{}MS-MARCO Corpora} | \textbf{Target Zero-APC Venues:} TMLR / IJIMAI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Preventing Corpus-Poisoning Attacks That Hijack Top-k Search and RAG Context Slots}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Outlier/perplexity gating + conformal rank-stability checks under adversarial doc edits.
+\end{itemize}
+
+\subsection{Track 320: WARC Web-Archive Cryptographic Provenance \& Bit-Rot Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + OpenSSL 3.5.5 + WARC Files} | \textbf{Target Zero-APC Venues:} JISA / Digital Investigation (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Tamper-Evident Web Archiving Using Hash-Chained WARC Envelopes and Post-Quantum Receipts}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Stream-verify WARC record lengths (CBMC) + append ML-DSA Merkle inclusion proofs.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D35: Foundation-Model Serving, Quantization \& Multimodal Safety}
+
+\subsection{Track 321: vLLM / llama.cpp GGUF Model-Loader Fuzzing \& Bounds Auditing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + ASan} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening Local LLM Weight-Format Loaders Against Integer Overflows and Crafted Tensor Headers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Apply Paper C v2 fuzzing pipeline to synthetic malformed GGUF/safetensors headers.
+\end{itemize}
+
+\subsection{Track 322: KV-Cache Multi-Tenant Leakage \& Prefix-Sharing Isolation}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Local SLM + Timing Tests} | \textbf{Target Zero-APC Venues:} JISA / IJIS (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Prompt-Prefix Reconstruction via Cache-Timing Side Channels in Shared LLM Servers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Measure rdtscp latency deltas across shared vs. isolated prefixes; enforce salted buckets.
+\end{itemize}
+
+\subsection{Track 323: LoRA / PEFT Adapter Backdoor \& Weight-Delta Anomaly Screening}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Open Small Models + ONNX} | \textbf{Target Zero-APC Venues:} TMLR / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Spectral and Singular-Value Screening of Third-Party LoRA Adapters Before Production Merge}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Compare weight-delta spectra + calibrated activation-entropy tests on clean probes.
+\end{itemize}
+
+\subsection{Track 324: Grammar-Constrained Structured-Output Injection Resilience}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Local SLM + JSON Schema} | \textbf{Target Zero-APC Venues:} TMLR / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Preventing Semantic Policy Bypasses Inside Constrained JSON/Tool-Call LLM Decoders}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Pair CFG decoders with deterministic Z3/C++20 post-parse range and privilege barriers.
+\end{itemize}
+
+\subsection{Track 325: Vision-LLM Typographic \& Hidden-Contrast Attack Screening}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Open Image Corpora + ONNX} | \textbf{Target Zero-APC Venues:} IJIMAI / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Imperceptible and Typographic Text Prompts Embedded in Images Fed to Edge VLMs}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Apply lightweight spatial/frequency filters + RAM-only image scrubbing prior to VLM.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D36: Multi-Agent Protocols, Swarms \& Autonomous Enterprise Ops}
+
+\subsection{Track 326: Agent-to-Agent (A2A) Authenticated Envelope \& Replay Proofs}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + OpenSSL 3.5.5 + CBMC/\allowbreak{}Z3} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Post-Quantum Signed Message Framing and Anti-Replay Guarantees for Inter-Agent Discovery}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Combine net-guard bounds + ccsds-guard replay window + ML-DSA agent cards.
+\end{itemize}
+
+\subsection{Track 327: Cascading Tool-Loop \& Budget-Drain Circuit Breakers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Simulated Multi-Agent Traces} | \textbf{Target Zero-APC Venues:} TMLR / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Deterministic Token, Latency, and API-Call Control Barriers Stopping Infinite Agent Loops}
+  \item \textbf{Ecosystem Primitives \& Methodology:} State-machine CBFs bounding recursion depth, cumulative cost, and write-action rates.
+\end{itemize}
+
+\subsection{Track 328: Human-Approval Quorum Gates for High-Risk Agent Actions}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + Policy Engine} | \textbf{Target Zero-APC Venues:} JISA / IJCIP (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Formally Verifying Dual-Control and Escalation Invariants Before Autonomous Agents Mutate State}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Model separation-of-duties \& quorum timeouts in Z3; prove unapproved writes UNSAT.
+\end{itemize}
+
+\subsection{Track 329: Autonomous Code-Interpreter Sandbox Escape Auditing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Wasm3 /\allowbreak{} nsjail /\allowbreak{} eBPF LSM} | \textbf{Target Zero-APC Venues:} Cybersecurity / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Comparative Containment Study of Wasm3, Seccomp, and bpf LSM for Untrusted Agent Python/Shell}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Test filesystem, socket, fork-bomb, and /proc escape vectors; measure startup latency.
+\end{itemize}
+
+\subsection{Track 330: Formal Verification of Automated SOC SOAR Playbooks}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + Playbook Graphs} | \textbf{Target Zero-APC Venues:} IJCIP / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Conflicting Quarantine Rules, Deadlocks, and Self-DoS Loops in Incident-Response Playbooks}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Compile YAML playbooks to SMT; prove critical-asset availability and loop freedom.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D37: Formal Methods, SMT, Model Checking \& Verified Compilers}
+
+\subsection{Track 331: Automated CBMC Harness Synthesis From C/C++ Header Signatures}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang AST + CBMC 6.6.0} | \textbf{Target Zero-APC Venues:} Empirical SE / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Reducing Formal-Verification Engineering Effort via Automated Symbolic Harness Generation}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Generate bounded pointer/length/overflow harnesses automatically; measure bug recall.
+\end{itemize}
+
+\subsection{Track 332: Incremental Z3 Proof-Certificate Caching for Fast CI Pipelines}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + CTest} | \textbf{Target Zero-APC Venues:} Empirical SE / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Cutting Continuous-Verification SMT Latency via Unsat-Core Caching and Structural Query Hashing}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Hash normalized SMT-LIB2 ASTs; benchmark cold vs. cached CI test times across 5 guards.
+\end{itemize}
+
+\subsection{Track 333: TLA+ / Quint Verification of Distributed Failover State Machines}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Apalache /\allowbreak{} TLC + C++20} | \textbf{Target Zero-APC Venues:} JSA / Formal Aspects (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Bridging High-Level TLA+ Safety Invariants to Runtime C++20 Air-Gap and Quorum Implementations}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Specify air-gap/leader-election protocols; verify no split-brain across message loss.
+\end{itemize}
+
+\subsection{Track 334: Frama-C / ACSL vs. CBMC 6.6.0 Empirical Benchmark on OT Parsers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Open C11 Validators} | \textbf{Target Zero-APC Venues:} Empirical SE / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Comparing Deductive Verification Versus Bounded Model Checking on Real Industrial Wire Parsers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Measure annotation overhead, solver time, false alarms, and defect-catch parity.
+\end{itemize}
+
+\subsection{Track 335: Compiler-Optimization UB Detection in Security-Critical C++20}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + GCC 15 + Clang 21 + UBSan} | \textbf{Target Zero-APC Venues:} Empirical SE / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Catching Silent Security-Check Deletion Caused by Strict-Aliasing and Signed-Overflow Optimizations}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Differential -O0 vs. -O3 testing + assembly check-retention audits on safety gates.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D38: Applied Cryptography, Key Management \& Randomness Assurance}
+
+\subsection{Track 336: TRNG / CSPRNG Health \& Entropy-Starvation Formal Monitors}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + NIST SP 800-90B Sim + CBMC} | \textbf{Target Zero-APC Venues:} JISA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Zero-Allocation Continuous Entropy-Source Health Testing for Virtualized and Edge Appliances}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Implement repetition-count/adaptive-proportion tests verified by CBMC bounds.
+\end{itemize}
+
+\subsection{Track 337: HPKE (RFC 9180) Context-Schedule \& Header-Bounds Hardening}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + OpenSSL 3.5.5 + CBMC/\allowbreak{}Z3} | \textbf{Target Zero-APC Venues:} JISA / IJIS (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Formal Verification of Nonce-Progression and Mode-Separation Invariants in Hybrid Public-Key Encryption}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Verify base/PSK/auth mode binding + libFuzzer malformed-encap resilience.
+\end{itemize}
+
+\subsection{Track 338: AEAD Nonce-Reuse \& Key-Lifetime Exhaustion Runtime Guards}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + C++20 + Z3 4.13.3} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Deterministic Pre-Encryption Counter Guards Eliminating Catastrophic GCM/ChaCha20 Nonce Collisions}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Formal monotonic 64/96-bit counter proofs + fail-closed rekey enforcement.
+\end{itemize}
+
+\subsection{Track 339: X.509 Certificate-Chain Differential Fuzzing Across Crypto Stacks}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + OpenSSL 3.5.5 + Rustls/\allowbreak{}x509} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Exposing Path-Length, Name-Constraint, and Key-Usage Divergences Across TLS Libraries}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Differential libFuzzer corpus comparing accept/reject verdicts on crafted ASN.1 chains.
+\end{itemize}
+
+\subsection{Track 340: PKCS\#11 / SoftHSM API Marshaling \& Privilege-Boundary Fuzzing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + SoftHSMv2 + libFuzzer} | \textbf{Target Zero-APC Venues:} JISA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening Cryptographic-Token API Wrappers Against Buffer Overflows and Handle-Confusion Faults}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Zero-copy attribute validation + CBMC bounds checks on software-emulated HSM.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D39: Networking Core, Routing, VPNs \& Optical Transport}
+
+\subsection{Track 341: WireGuard / IKEv2 Handshake \& Anti-Replay Formal Assurance}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + Z3 4.13.3} | \textbf{Target Zero-APC Venues:} JISA / IJIS (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Universal Bit-Vector Verification of Cookie-Rate, Timestamp, and Replay-Window Rules in Modern VPNs}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Extend ccsds-guard 128-bit window template to RFC-compliant VPN replay windows.
+\end{itemize}
+
+\subsection{Track 342: QUIC Congestion-Control \& Optimistic-ACK Abuse Detection}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + veth + Simulated Loss Traces} | \textbf{Target Zero-APC Venues:} JISA / Computer Networks (USD 0 Hybrid)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Throughput-Stealing Optimistic-ACK and Spin-Bit Attacks in QUIC Edge Terminators}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Stateless eBPF packet-pacing checks + conformal RTT-variance outlier alerts.
+\end{itemize}
+
+\subsection{Track 343: SRv6 / MPLS Segment-List Hijack \& Loop-Prevention Dissectors}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + libFuzzer + CBMC} | \textbf{Target Zero-APC Venues:} JISA / IJCIP (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Bounded Zero-Copy Validation of Segment-Routing Headers Against Amplification Loops}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Strict segments-left checks + hop-limit invariants proven in Z3 QF\_BV.
+\end{itemize}
+
+\subsection{Track 344: NetFlow v9 / IPFIX / sFlow Collector Fuzzing \& Template-DoS Defense}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + ASan} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening High-Speed Telemetry Collectors Against Template-Exhaustion and Length-Lie Crashes}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Paper C v2 fuzzing harness + bounded per-exporter template-cache allocation.
+\end{itemize}
+
+\subsection{Track 345: NTP / NTS Clock-Skew \& KoD-Spoofing Protection Guards}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic NTP/\allowbreak{}NTS Streams} | \textbf{Target Zero-APC Venues:} IJCIP / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Bounding Time-Step Manipulation in Distributed Security Loggers Using NTS Verification and Slew Caps}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Combine OpenSSL 3.5.5 NTS checks + monotonic step-rate CBFs in Z3.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D40: Cloud-Native, Kubernetes, Service Mesh \& DevSecOps}
+
+\subsection{Track 346: Envoy / Istio xDS Control-Plane Config Fuzzing \& Validation}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + Schema} | \textbf{Target Zero-APC Venues:} JSA / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Preventing Mesh-Wide Outages From Malformed xDS Routes via Pre-Apply Zero-Copy Validators}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Bounded Protobuf checks + semantic shadow-route and loop detection.
+\end{itemize}
+
+\subsection{Track 347: Kubernetes RBAC Privilege-Escalation Graph Solving in Z3}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + Synthetic Manifests} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Proving Least-Privilege Cluster Isolation by Encoding RBAC Verbs, Roles, and Bindings as SMT}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Detect transitive impersonate/bind/create-pod paths automatically in <1 s.
+\end{itemize}
+
+\subsection{Track 348: Containerd / OCI Runtime Syscall \& Mount-Propagation Auditing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + eBPF/\allowbreak{}Tetragon + Linux 7.0+} | \textbf{Target Zero-APC Venues:} Cybersecurity / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Host-Mount, procfs, and Capability-Drop Failures During Container Startup}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Real-time bpf LSM enforcement + minimal reproducible escape-test suite.
+\end{itemize}
+
+\subsection{Track 349: Infrastructure-as-Code (Terraform / OpenTofu) Security-Invariant Proofs}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + HCL/\allowbreak{}JSON Plans} | \textbf{Target Zero-APC Venues:} Empirical SE / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Catching Accidental Public Buckets, Open Security Groups, and Egress Leaks Before Deployment}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Translate planned JSON graphs to Z3 reachability invariants; gate CI fail-closed.
+\end{itemize}
+
+\subsection{Track 350: Serverless Wallet-Drain / Denial-of-Wallet Rate Barriers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Simulated API/\allowbreak{}Lambda Traces} | \textbf{Target Zero-APC Venues:} JSA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Adaptive Conformal Anomaly Gating Against Low-and-Slow Cloud-Billing Exhaustion Attacks}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Track invocation cost-rate entropy + conformal burst-dampening without blocking users.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D41: Data Engineering, Streaming ETL, Lakehouses \& Storage}
+
+\subsection{Track 351: Parquet / Apache Arrow / ORC Zero-Copy Header Fuzzing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + CBMC} | \textbf{Target Zero-APC Venues:} JSA / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening High-Throughput Analytics File Decoders Against Decompression Bombs and Offset Lies}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Dict-guided fuzzing + bounded Thrift/FlatBuffers footer checks before allocation.
+\end{itemize}
+
+\subsection{Track 352: Iceberg / Delta Lake Metadata-Commit Tamper-Evident Vaults}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + OpenSSL 3.5.5 + Local Lake} | \textbf{Target Zero-APC Venues:} JISA / Data \& Knowledge Eng. (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Silent Snapshot Rollbacks and Manifest Poisoning in Open Data Lakehouses}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Append-only hash-chained ML-DSA table-version receipts + drift assertions.
+\end{itemize}
+
+\subsection{Track 353: Change-Data-Capture (CDC / Debezium) Schema-Drift \& Poisoning Gates}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic CDC Streams} | \textbf{Target Zero-APC Venues:} JSA / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Protecting Downstream ML Pipelines From Malicious Row Injections and Silent Type Coercion}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Deterministic row-schema validator + conformal distributional shift alerting.
+\end{itemize}
+
+\subsection{Track 354: Time-Series DB (ClickHouse / Timescale) Ingest-Flood Protection}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Docker + Benchmark Streams} | \textbf{Target Zero-APC Venues:} JSA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Sub-Microsecond Pre-Ingest Bounds and Cardinality-Explosion Guards for High-Volume Telemetry Stores}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Hash-bounded label cardinality filter + eBPF ingress pacing under flood stress.
+\end{itemize}
+
+\subsection{Track 355: Immutable-Backup Verification \& Silent Ransomware Corruption Traps}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic File/\allowbreak{}Block Streams} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Slow-Burn Bit-Flip and Encryption-Header Ransomware Inside Backup Retention Windows}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Sliding Shannon-entropy delta + Merkle integrity audits before snapshot rotation.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D42: Database Security, Query Engines \& Privacy-Preserving Analytics}
+
+\subsection{Track 356: AST-Verified Zero-Regex SQL-Injection Barriers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + C++20} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Eliminating Regex-Bypass SQL Injection Using Deterministic Lexical-State and AST Shape Guards}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Compare zero-copy token-stream parser vs. WAF regex rules on mutated bypass corpora.
+\end{itemize}
+
+\subsection{Track 357: GraphQL Depth, Alias \& Cost-Amplification Pre-Execution Gates}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + C++20 + libFuzzer} | \textbf{Target Zero-APC Venues:} JSA / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Preventing Exponential Resolver DoS in Public GraphQL APIs via Bounded Single-Pass AST Pricing}
+  \item \textbf{Ecosystem Primitives \& Methodology:} CBMC-checked recursion bounds + strict O(n) query-cost rejection prior to execution.
+\end{itemize}
+
+\subsection{Track 358: Searchable-Encryption Access-Pattern Leakage Auditing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Simulated Query Traces} | \textbf{Target Zero-APC Venues:} JISA / IJIS (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Quantifying Keyword-Recovery Risk From Encrypted-Index Access Frequencies Under Realistic Workloads}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Information-theoretic mutual-information audit + padding utility-overhead curves.
+\end{itemize}
+
+\subsection{Track 359: k-Anonymity \& l-Diversity Conformal Verification Under Updates}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Public Tabular Datasets} | \textbf{Target Zero-APC Venues:} JISA / IJIMAI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Maintaining Privacy-Guarantee Invariants Continuously Across Streaming Database Inserts and Deletions}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Incremental quasi-identifier bucket checks + conformal re-identification bounds.
+\end{itemize}
+
+\subsection{Track 360: Analytical-Query (OLAP) Timing \& Cache-Size Side-Channel Guards}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Local DuckDB/\allowbreak{}SQLite + rdtscp} | \textbf{Target Zero-APC Venues:} JISA / IJIS (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Existence-Inference Timing Attacks on Aggregate Analytics Dashboards}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Bucketed query-latency shaping + differential noise auditing.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D43: Identity, Authentication, Passkeys \& Account-Takeover Defense}
+
+\subsection{Track 361: FIDO2 / WebAuthn CBOR Attestation Formal Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + Z3 + libFuzzer} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening Passkey Registration and Assertion Verifiers Against Replay and Counter-Rollback Faults}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Bounded CBOR parser + Z3 sign-count monotonicity \& origin-binding proofs.
+\end{itemize}
+
+\subsection{Track 362: SAML 2.0 XML Signature-Wrapping Differential Fuzzing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + XML} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Eliminating Enterprise SSO Impersonation by Comparing DOM vs. Canonical-XML Verification Views}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Strict single-root schema enforcement + differential fuzzing against legacy parsers.
+\end{itemize}
+
+\subsection{Track 363: SIM-Swap \& Account-Takeover Conformal Risk Scoring}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic/\allowbreak{}Public Session Data} | \textbf{Target Zero-APC Venues:} JISA / IJIMAI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Cutting Legitimate-User Lockouts While Catching Credential-Stuffing via Split-Conformal Risk Bands}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Calibrated ONNX session-anomaly scorer with human-step-up abstention zone.
+\end{itemize}
+
+\subsection{Track 364: Privacy-Preserving Anti-Bot Behavioral Dynamics (Zero Raw Keystrokes)}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Open Keystroke Timing Sets} | \textbf{Target Zero-APC Venues:} Cybersecurity / IJIMAI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Automated Form Fillers From Quantized Inter-Key Statistics With Volatile RAM Processing}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Zero-disk timing-bucket summaries + entropy checks; never store raw character sequences.
+\end{itemize}
+
+\subsection{Track 365: Federated SCIM 2.0 Provisioning-Loop \& Privilege-Drift Proofs}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + JSON Fixtures} | \textbf{Target Zero-APC Venues:} JISA / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Orphaned Accounts and Circular Group-Sync Escalations Across SaaS Identity Connectors}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Model directory sync graphs in Z3; flag stale deprovisioning and privilege cycles.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D44: API Security, Microservices \& Third-Party Integration Gateways}
+
+\subsection{Track 366: OpenAPI / AsyncAPI Compiled Zero-Copy C++20 Validators}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Python Codegen + GCC 15} | \textbf{Target Zero-APC Venues:} JSA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Generating Sub-10 ns Strict Schema-Compliance Guards Directly From OpenAPI 3.1 Specifications}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Compile JSON-Schema constraints into zero-heap C++20 checks + CBMC sanity tests.
+\end{itemize}
+
+\subsection{Track 367: Webhook Replay, SSRF \& Signature-Canonicalization Hardening}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + libFuzzer + OpenSSL 3.5.5} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Securing Outbound/Inbound Webhook Integrations Against Timing-Leak HMAC Checks and SSRF Pivots}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Constant-time HMAC/ML-DSA verification + RFC1918/metadata egress blocklists.
+\end{itemize}
+
+\subsection{Track 368: gRPC-to-REST Transcoding Confusion \& Header-Smuggling Defense}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic HTTP/\allowbreak{}2 + Protobuf} | \textbf{Target Zero-APC Venues:} JSA / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Semantic Mismatches Between Reverse-Proxy JSON Frontends and Internal gRPC Backends}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Differential parser harness checking field duplication, truncation, and auth headers.
+\end{itemize}
+
+\subsection{Track 369: HTTP/2 Rapid-Reset \& Continuation-Flood eBPF Barriers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Linux 7.0+ + Synthetic Traffic} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Sub-Microsecond Stream-State Accounting Against Asymmetric HTTP/2 Control-Frame Exhaustion}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Stateless/bounded per-connection stream budgets verified via CBMC.
+\end{itemize}
+
+\subsection{Track 370: Passive Shadow-API \& Undocumented-Endpoint Discovery via eBPF}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Linux 7.0+ eBPF uprobes} | \textbf{Target Zero-APC Venues:} Cybersecurity / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Real-Time Inventory of Drift Between Deployed Microservice Endpoints and Approved API Specs}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Zero-instrumentation TLS/HTTP metadata tracing + automated schema-gap alerts.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D45: Mobile OS, App Sandboxing \& Cross-Platform Edge Devices}
+
+\subsection{Track 371: Android Binder / AIDL Parcel-Parser Fuzzing \& Bounds Checks}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer (Host Shim)} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening IPC Serialization Boundaries Against Integer-Wrap and Type-Confusion Exploits}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Build standalone parcel decoder shims; run Paper C v2 dict-guided fuzzing.
+\end{itemize}
+
+\subsection{Track 372: Mobile Deep-Link \& Intent-Hijack Formal Policy Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + Manifest XML} | \textbf{Target Zero-APC Venues:} JISA / Empirical SE (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Static SMT Auditing of Exported Activities, URI Schemes, and Implicit-Intent Escalations}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Parse app manifests into Z3 graphs; prove sensitive endpoints non-callable externally.
+\end{itemize}
+
+\subsection{Track 373: Mobile SDK Silent Telemetry-Exfiltration Firewall Audits}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + OpenWrt/\allowbreak{}eBPF Testbed} | \textbf{Target Zero-APC Venues:} Cybersecurity / IJIMAI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Characterizing and Blocking Third-Party Tracker Beacons Inside Local-First Mobile Gateways}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Passive DNS/SNI/size-entropy classification + privacy-first egress policy rules.
+\end{itemize}
+
+\subsection{Track 374: Cross-Platform Bridge (JS <-> Native C++) FFI Bounds Auditing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + libFuzzer + ASan/\allowbreak{}UBSan} | \textbf{Target Zero-APC Venues:} JSA / Empirical SE (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Eliminating Memory-Corruption Vulnerabilities at Hybrid Mobile-App Serialization Bridges}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Fuzz UTF-8/JSON/base64 conversion shims under ASan/UBSan + CBMC length proofs.
+\end{itemize}
+
+\subsection{Track 375: Offline-First Encrypted SQLite / Keystore Downgrade Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + SQLite + OpenSSL 3.5.5} | \textbf{Target Zero-APC Venues:} JISA / Digital Investigation (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Verifying Page-Auth, Salt-Uniqueness, and Crash-Recovery Integrity in Local Mobile Vaults}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Test truncated writes, replay copies, and schema migrations with automated checks.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D46: Telecom Core, VoIP, Messaging \& Network Functions}
+
+\subsection{Track 376: SIP / SDP / RTP Toll-Fraud \& Zero-Copy Parser-RCE Defense}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + CBMC} | \textbf{Target Zero-APC Venues:} JISA / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening VoIP Session-Border Controllers Against Malformed Headers and Call-Flood Amplification}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Zero-alloc SIP header parser + dict-guided fuzzing + rate-limiting CBFs.
+\end{itemize}
+
+\subsection{Track 377: SS7 / Diameter Telecom-Signaling Firewall Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic MAP/\allowbreak{}Diameter Frames} | \textbf{Target Zero-APC Venues:} IJCIP / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Formalizing Location-Tracking and SMS-Intercept Blocking Rules Across Legacy Telecom Gateways}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Model cross-network filtering tables in Z3; prove unauthenticated subscriber queries UNSAT.
+\end{itemize}
+
+\subsection{Track 378: RCS / SMS Sender-ID Spoofing \& Smishing URL Edge Triage}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Public Smishing Text Sets} | \textbf{Target Zero-APC Venues:} IJIMAI / Cybersecurity (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Privacy-Preserving On-Device Detection of Spoofed Telecom Alerts Using Compact Byte Models}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Quantized ONNX text/URL triage + conformal abstention; zero cloud forwarding.
+\end{itemize}
+
+\subsection{Track 379: 5G PFCP (N4) Session-Hijack \& UPF Deletion-Attack Proofs}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + Z3 4.13.3} | \textbf{Target Zero-APC Venues:} IJCIP / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Extending net-guard GTP-U Protections to the 5G PFCP Control Plane via Formal SEID Isolation}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Bounded PFCP TLV parser + Z3 QF\_BV proof preventing cross-tenant rule deletion.
+\end{itemize}
+
+\subsection{Track 380: SD-WAN Overlay-Tunnel Failover \& Control-Message Integrity}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Docker Multi-Hop Overlay} | \textbf{Target Zero-APC Venues:} JISA / Computer Networks (USD 0 Hybrid)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Spoofed Path-Quality Probes That Force Sensitive Traffic Onto Compromised WAN Links}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Signed probe frames + physics-bounded RTT/jitter plausibility checks.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D47: Firmware, Bootloaders \& Peripheral-Bus Emulation}
+
+\subsection{Track 381: UEFI / ACPI / SMBIOS Table-Parser Fuzzing Under QEMU}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + QEMU + libFuzzer} | \textbf{Target Zero-APC Venues:} JSA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Exposing Pre-Boot Buffer Overflows in Open-Source Firmware Table Decoders Without Hardware}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Extract EDK2-style table parsers to host shims; run ASan/UBSan + CBMC bounds.
+\end{itemize}
+
+\subsection{Track 382: USB / HID Descriptor Length-Lie \& BadUSB Fuzzing Guards}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic Descriptors + CBMC} | \textbf{Target Zero-APC Venues:} JISA / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Zero-Copy USB Configuration-Descriptor Validation Blocking Host-Driver Memory Corruption}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Strict descriptor-chain walker verified with CBMC --unwind assertions (like GTP-U!).
+\end{itemize}
+
+\subsection{Track 383: PCIe / DMA IOMMU-Mapping Policy Verification in Z3}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic ACPI DMAR Tables} | \textbf{Target Zero-APC Venues:} JSA / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Proving Zero Unauthorized Physical-Memory DMA Reachability From Untrusted Peripheral Devices}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Encode DMAR/RMRR address intervals in Z3 QF\_BV; prove disjointness from kernel pages.
+\end{itemize}
+
+\subsection{Track 384: I2C / SPI / UART Framing-Anomaly \& Injection Test Harnesses}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic Bitstream Captures} | \textbf{Target Zero-APC Venues:} MICPRO / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Low-Overhead Framing Validators and Checksum-Tamper Detection for Board-Level Serial Buses}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Lightweight C11/no-heap state machines verified with CBMC + emulated noise injection.
+\end{itemize}
+
+\subsection{Track 385: TPM 2.0 Command-Marshal Fuzzing Using Software TPM (swtpm)}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + swtpm + Clang 21 libFuzzer} | \textbf{Target Zero-APC Venues:} JISA / JSA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening User-Space TPM 2.0 Attestation Clients Against Malformed PCR/Quote Responses}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Fuzz TSS2 marshal/unmarshal shims against swtpm; no physical TPM chip required.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D48: Extended Industrial Protocols (Beyond Modbus / S7 / IEC-104)}
+
+\subsection{Track 386: PROFINET / PROFISafe CRC, Sequence \& Watchdog Formal Proofs}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + Z3 4.13.3} | \textbf{Target Zero-APC Venues:} IJCIP / Control Eng. Practice (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Formal Verification of Black-Channel Safety-Layer Sequence Numbers and Timeout Fail-Safe Transitions}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Model PROFISafe monitoring numbers \& CRC guards in CBMC + Z3 QF\_BV.
+\end{itemize}
+
+\subsection{Track 387: EtherNet/IP CIP Implicit/Explicit Packet Fuzzing \& Write Guards}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer + C++20} | \textbf{Target Zero-APC Venues:} IJCIP / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Sub-10 ns Encapsulation Validation and Tag-Write Allowlisting for Industrial EtherNet/IP Fabrics}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Build bounded CIP parser inside ics-guard style + Paper C v2 fuzzing ablation.
+\end{itemize}
+
+\subsection{Track 388: OPC-UA Binary Chunking, Session-Token \& DoS Resilience}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic OPC-UA Captures} | \textbf{Target Zero-APC Venues:} IJCIP / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Eliminating Reassembly-Memory Exhaustion and Auth-Bypass Risks in OPC-UA Industrial Gateways}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Bounded chunk-size/sequence state machine + libFuzzer+ASan+UBSan.
+\end{itemize}
+
+\subsection{Track 389: CC-Link IE \& Ethernet POWERLINK Cycle-Jitter Safety Barriers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic Isochronous Traces} | \textbf{Target Zero-APC Venues:} IJCIP / MICPRO (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Deterministic PTP/Cycle-Time Policing for Real-Time Factory Automation Ethernet Rings}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Extend motion-guard surgical\_tsn.cpp monotonicity/jitter proofs to factory rings.
+\end{itemize}
+
+\subsection{Track 390: HART-IP \& Foundation Fieldbus Process-Instrument Integrity}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Synthetic Fieldbus Frames} | \textbf{Target Zero-APC Venues:} IJCIP / AEI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Hardening Hybrid Analog-Digital Process-Control Gateways Against Calibration-Parameter Overrides}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Semantic write limits + SHA-256 calibration-baseline provenance.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D49: Software Reliability, Chaos Engineering \& SRE Resilience}
+
+\subsection{Track 391: eBPF Fault-Injection Retry-Storm \& Thundering-Herd Breakers}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Linux 7.0+ + Docker Mesh} | \textbf{Target Zero-APC Venues:} JSA / Empirical SE (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Stopping Cascading Microservice Outages via Kernel-Level Adaptive Backoff Control Barriers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Inject synthetic packet drops/delays; enforce retry-budget CBFs in eBPF.
+\end{itemize}
+
+\subsection{Track 392: Circuit-Breaker \& Bulkhead State-Machine Formal Verification}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + Z3 4.13.3} | \textbf{Target Zero-APC Venues:} JSA / Formal Aspects (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Proving Zero Stuck-Open Deadlocks and Bounded Recovery Times in Distributed Resilience Libraries}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Encode closed/open/half-open transitions + timers in Z3; verify liveness properties.
+\end{itemize}
+
+\subsection{Track 393: SLO \& Error-Budget Burn-Rate Conformal Forecasting}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Open Service Latency Traces} | \textbf{Target Zero-APC Venues:} Empirical SE / IJIMAI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Cutting False PagerDuty Alerts via Distribution-Free Conformal Tail-Latency Thresholds}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Apply prop22/Paper B v2 conformal calibration to p99 latency burn-rate detection.
+\end{itemize}
+
+\subsection{Track 394: Memory-Leak \& OOM-Killer Early-Warning Edge Predictors}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Cgroups v2 /\allowbreak{} Proc Traces} | \textbf{Target Zero-APC Venues:} JSA / AEI (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Predicting Container/Gateway Memory Exhaustion Minutes Ahead via Lightweight Monotonic Trend VAEs}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Disentangle benign traffic-load growth from genuine heap leaks using linear/TCN models.
+\end{itemize}
+
+\subsection{Track 395: Multi-Region Failover Split-Brain Prevention Proofs}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + Network Sim} | \textbf{Target Zero-APC Venues:} JSA / IJCIP (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Formalizing Fencing-Token and Lease-Expiry Invariants Across Active-Passive Data-Center Failovers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Prove mutual exclusion of write leaders under arbitrary asymmetric partitions.
+\end{itemize}
+
+\medskip\hrule\medskip
+
+\section{Domain D50: Fuzzing Science, Automated Security Testing \& 400-Track Milestone}
+
+\subsection{Track 396: Undirected vs. Dictionary vs. LLM-Seeded Fuzzing Benchmarks}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Clang 21 libFuzzer (5+ Parsers)} | \textbf{Target Zero-APC Venues:} Empirical SE / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Controlled Same-Machine Ablation of Seed-Corpus Strategies Across Binary Industrial and Web Parsers}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Extend Paper C v2 Stage-1 vs. Stage-6 methodology to LLM-generated initial seeds.
+\end{itemize}
+
+\subsection{Track 397: Coverage-Guided CBMC Unwind-Bound \& Slice Optimization}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + CBMC 6.6.0 + libFuzzer} | \textbf{Target Zero-APC Venues:} Empirical SE / Formal Aspects (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Accelerating Bounded Model Checking by Guiding Function Slicing With Dynamic Edge-Coverage Profiles}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Use libFuzzer hot-paths to prioritize formal verification harnesses quantitatively.
+\end{itemize}
+
+\subsection{Track 398: Automated STRIDE / Dataflow-Diagram Security-Invariant Checking}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Z3 4.13.3 + Graph Specs} | \textbf{Target Zero-APC Venues:} Cybersecurity / Empirical SE (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Machine-Checking Threat-Model Completeness by Compiling Architecture Diagrams Into SMT Queries}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Verify every trust-boundary crossing carries an explicit auth/bounds/crypto control.
+\end{itemize}
+
+\subsection{Track 399: MITRE ATT\&CK / ICS Mapping Consistency \& Coverage Auditing}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + JSON Rule Ledgers + Python} | \textbf{Target Zero-APC Venues:} Cybersecurity / JISA (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Detecting Dead Rules, Blind Spots, and Over-Claimed Detections Across Multi-Tier Security Matrices}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Cross-map CTest regression suites directly to ATT\&CK techniques; measure real coverage.
+\end{itemize}
+
+\subsection{Track 400: 400-Track Interim Synthesis: Unified Open-Assurance Engineering}
+\begin{itemize}
+  \item \textbf{Execution Environment (Honest Scope):} \texttt{VM + Full Ecosystem Archive} | \textbf{Target Zero-APC Venues:} Survey / Roadmap Monograph (USD 0)
+  \item \textbf{Thesis / Paper Title:} \textit{Four Hundred Paths to Verifiable Systems: Cross-Domain Patterns Uniting Parsers, Formal Proofs, Conformal AI, and Cloud/Edge Resilience}
+  \item \textbf{Ecosystem Primitives \& Methodology:} Mid-point synthesis linking Volumes 09 (01-100), 11 (101-150), 12 (151-200), 13 (201-250), 14 (251-300), and 15 (301-400).
+\end{itemize}
+
+\medskip\hrule\medskip
+\end{document}
