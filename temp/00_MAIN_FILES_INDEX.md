@@ -1,6 +1,6 @@
 # Main Files Index (Click Any Title to Open)
 
-**Updated:** 2027-01-01 15:41 | **Main Files:** **229** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
+**Updated:** 2027-01-01 15:43 | **Main Files:** **230** | **Full Archive Backup:** [Full 5,600+ File Catalog](00_MASTER_TEMP_CATALOG.md)
 
 ## 1. Mobility, Relocation, Visa, Job & PhD Suite (21)
 
@@ -213,7 +213,7 @@
 | **[Thesis Prop #22 disentangled bvae](01_academic/thesis_and_preprints/thesis_prop22_disentangled_bvae/main.pdf)** | 92 | 987.4 KB | 2026-12-20 |
 | **[Thesis Prop #26 trism cbf copilot](01_academic/thesis_and_preprints/thesis_prop26_trism_cbf_copilot/main.pdf)** | 95 | 1.03 MB | 2026-12-20 |
 
-## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (29)
+## 5. Venue Rankings, Academic Manifests & Other Main Academic Files (30)
 
 | Document (Click to Open) | Pg / Type | Size | Modified |
 | :--- | :---: | ---: | :---: |
@@ -244,6 +244,7 @@
 | **[Academic whole documents — 13 beyond horizon tracks 201 to 250](01_academic/thesis_and_preprints/academic_whole_documents/13_beyond_horizon_tracks_201_to_250.pdf)** | 11 | 410.6 KB | 2027-01-01 |
 | **[Academic whole documents — 14 sensing rf medical and defensive resilience tracks 251 to 300](01_academic/thesis_and_preprints/academic_whole_documents/14_sensing_rf_medical_and_defensive_resilience_tracks_251_to_300.pdf)** | 12 | 410.1 KB | 2027-01-01 |
 | **[Academic whole documents — 15 tracks 301 to 400 systems ai web crypto infra](01_academic/thesis_and_preprints/academic_whole_documents/15_tracks_301_to_400_systems_ai_web_crypto_infra.pdf)** | 17 | 420.8 KB | 2027-01-01 |
+| **[Academic whole documents — 16 tracks 401 to 500 science bio industry future](01_academic/thesis_and_preprints/academic_whole_documents/16_tracks_401_to_500_science_bio_industry_future.pdf)** | 17 | 436.7 KB | 2027-01-01 |
 | **[Publication venue ranking and stratification](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification/main.pdf)** | 3 | 409.6 KB | 2026-12-20 |
 | **[Publication venue ranking and stratification v2 2026 12 27](01_academic/thesis_and_preprints/publication_venue_ranking_and_stratification_v2_2026_12_27/main.pdf)** | 4 | 216.4 KB | 2026-12-28 |
 
